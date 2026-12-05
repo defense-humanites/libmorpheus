@@ -149,6 +149,47 @@ its *ascisco* block, which no header supports. One contracted perfect
 infinitive of *ambio* is recognized under another lemma only: the witness
 derives the verb where the header writes its parts.
 
-The LISTALL figures need a dispatch of `latin-combined-candidate.yml`:
-the count that matters is how many of the 591 lost forms of decision 3 are
-no longer lost.
+## Measurement on LISTALL — `b56955d`
+
+The [dispatched run](https://github.com/defense-humanites/libmorpheus/actions/runs/47577979466)
+succeeds in 31 minutes, with two LISTALL comparisons more than the run of
+the combination alone. Every earlier field of its
+[receipt](qualification/latin-combined-candidate-b56955d.json) is identical
+to the receipt of the combination on the same runtime,
+[`69ba91c`](qualification/latin-combined-candidate-69ba91c.json), except
+that the reading count of the original candidate is now a qualified one.
+The `extension` section is new.
+
+| Measure | Combination | Extended candidate |
+| --- | ---: | ---: |
+| Fingerprint | `ec3fc3d4…` | `02cbcf07…` |
+| Records | — | +22, none removed |
+| Family cells of the created records covered | 12 of 132 | 132 of 132 |
+| LISTALL forms recognized | 853,568 | 854,335 |
+| Readings | 2,151,190 | 2,154,660 |
+| Forms the combination recognizes, no longer recognized | — | 0 |
+| Readings added / removed | — | 3,475 / 5 |
+| Baseline forms not recognized | 5,413 | **4,821** |
+| Lemmas with such forms | 109 | 101 |
+| Baseline readings kept | 2,012,151 | 2,014,424 |
+| Baseline readings removed | 37,868 | 35,595 |
+| Forms recognized beyond the baseline | 20,993 | 21,168 |
+
+592 of the baseline forms the combination does not recognize are
+recognized by the extended candidate, under eight lemmas fewer. Decision 3
+counted 591 lost forms under seven lemmas with losses: the class is
+recovered, with one form more than its count, a form the attribution had
+placed under another heading. 767 forms are newly recognized in all, 175
+of them beyond the baseline.
+
+The five removed readings stand on two forms and are all enclitic retries
+on `-dum` that a new direct analysis displaces: the engine tries the
+enclitic only while no direct analysis exists, and each removed reading is
+reproduced on the form stripped of its enclitic. No form the combination
+recognizes is lost, which the run would have refused.
+
+The residual loss attribution has not been run on the extended candidate.
+Its headings for the combination stay those of the
+[open decisions](latin-open-decisions.md); a table by heading for the
+extended candidate needs the attribution to read it, which is left for the
+close of the bounded recipes.

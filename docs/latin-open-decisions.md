@@ -101,7 +101,10 @@ combination.** The eleven-stage candidate stays the measure of what the
 historical importers yield; the blocks below are created in a second
 candidate with its own fingerprint and its own section of the combined
 receipt. See the [vowel-initial extension](latin-vowel-initial-extension.md).
-The statement of the decision is kept as it was put.
+Measured over LISTALL, the extended candidate recognizes 592 of the 5,413
+forms the combination loses, leaving 4,821 under 101 lemmas, and loses no
+form the combination recognizes. The statement of the decision is kept as
+it was put.
 
 `is_spectype()` refuses any written part that begins with a vowel, so the
 lexer emits no block at all for these headers; the witness wrote the blocks
