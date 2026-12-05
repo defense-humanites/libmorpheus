@@ -16,6 +16,13 @@ already carries (its 18 records come from reconstruct-latin-qualified-candidate.
 it changes nothing on that input and stands here only so that a future input
 on which it does act is repaired before its records are copied. No recipe is
 changed; lexical values stay private.
+
+Extensions are kept apart. A stage repairs or recovers what the historical
+filters produced; an extension creates blocks they never emitted. prepare()
+and its fingerprint are the combination and do not change; extend() applies
+the extensions to its output and yields a second candidate with its own
+fingerprint, so that the combination stays the measure of what the
+historical importers yield from the source.
 """
 import argparse
 import hashlib
@@ -46,6 +53,11 @@ STAGES = (
     ('prefix-alternates', 'recover-latin-prefix-alternates'),
     ('backlinked-presents', 'recover-latin-backlinked-present-classes'),
     ('quoted-presents', 'recover-latin-backlinked-present-classes'),
+)
+
+
+EXTENSIONS = (
+    ('vowel-initial-parts', 'extend-latin-vowel-initial-parts'),
 )
 
 
@@ -84,14 +96,41 @@ def prepare(candidate, headers, lexica, filters, output):
             'stages': stages, 'output_sha256': hashlib.sha256(final.read_bytes()).hexdigest()}
 
 
+def extend(combined, headers, lexica, filters, output):
+    """Apply the extensions to a combined candidate; the combination itself is not touched."""
+    first = sibling('repair-latin-first-conjugation')
+    target = first.private_target(combined, headers, lexica, output)
+    target.mkdir(mode=0o700)
+    stages = []
+    current = combined
+    for name, tool in EXTENSIONS:
+        report = sibling(tool).prepare(current, headers, lexica, filters, target / name)
+        stages.append({'stage': name, 'tool': tool + '.py', 'counts': report['counts'],
+                       'input_sha256': hashlib.sha256(current.read_bytes()).hexdigest(),
+                       'output_sha256': report['output_sha256']})
+        current = target / name / 'after.stems'
+    final = target / 'extended.stems'
+    first.write_private(final, current.read_bytes())
+    return {'schema': 1,
+            'scope': 'extensions applied in sequence on the combined candidate: blocks the historical filters never emitted, created from header shapes named in advance; the combination and its fingerprint are unchanged',
+            'input_sha256': hashlib.sha256(combined.read_bytes()).hexdigest(),
+            'stages': stages, 'output_sha256': hashlib.sha256(final.read_bytes()).hexdigest()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('candidate', 'headers', 'lexica', 'filters', 'private-output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--extension-output', type=Path,
+                        help='also apply the extensions to the combined candidate, under this private directory')
     args = parser.parse_args()
     previous = os.umask(0o077)
     try:
         report = prepare(args.candidate, args.headers, args.lexica, args.filters, args.private_output)
+        if args.extension_output is not None:
+            report = {'combination': report,
+                      'extension': extend(args.private_output / 'combined.stems', args.headers, args.lexica, args.filters,
+                                          args.extension_output)}
     finally:
         os.umask(previous)
     print(json.dumps(report, sort_keys=True))

@@ -96,6 +96,13 @@ would make every repair of a wrong stem look like a regression.
 
 ## 3. Vowel-initial principal parts — 591 lost forms, 8 lemmas (7 with losses)
 
+**Decided on 5 December 2026: yes, as an extension kept apart from the
+combination.** The eleven-stage candidate stays the measure of what the
+historical importers yield; the blocks below are created in a second
+candidate with its own fingerprint and its own section of the combined
+receipt. See the [vowel-initial extension](latin-vowel-initial-extension.md).
+The statement of the decision is kept as it was put.
+
 `is_spectype()` refuses any written part that begins with a vowel, so the
 lexer emits no block at all for these headers; the witness wrote the blocks
 by hand. The eight headers have four shapes:

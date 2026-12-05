@@ -32,5 +32,11 @@ class Inventory(unittest.TestCase):
         self.assertEqual([name for name,_ in trial.combine.STAGES],list(trial.STAGE_SHA))
         self.assertEqual(trial.STAGE_SHA['quoted-presents'],trial.COMBINED_SHA)
 
+    def test_extension_is_a_second_candidate(self):
+        # The extended candidate has its own fingerprint; the combination keeps its stages and its own.
+        self.assertNotEqual(trial.EXTENDED_SHA,trial.COMBINED_SHA)
+        self.assertNotIn(trial.EXTENDED_SHA,trial.STAGE_SHA.values())
+        self.assertEqual([name for name,_ in trial.combine.EXTENSIONS],['vowel-initial-parts'])
+
 
 if __name__=='__main__':unittest.main()
