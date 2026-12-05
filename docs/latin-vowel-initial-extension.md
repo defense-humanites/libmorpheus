@@ -178,9 +178,9 @@ The `extension` section is new.
 592 of the baseline forms the combination does not recognize are
 recognized by the extended candidate, under eight lemmas fewer. Decision 3
 counted 591 lost forms under seven lemmas with losses: the class is
-recovered, with one form more than its count, a form the attribution had
-placed under another heading. 767 forms are newly recognized in all, 175
-of them beyond the baseline.
+recovered, with one form more than its count. Which heading that form stood
+under is not established; the headings overlap. 767 forms are newly
+recognized in all, 175 of them beyond the baseline.
 
 The five removed readings stand on two forms and are all enclitic retries
 on `-dum` that a new direct analysis displaces: the engine tries the
