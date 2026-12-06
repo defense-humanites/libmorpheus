@@ -130,6 +130,20 @@ Evidence: class
 
 ## 4. Curated lemmas without definition — 1,168 lost forms, 23 lemmas
 
+**Decided on 6 December 2026 for the bounded part: yes, as a second
+extension, limited to the grammars where the header itself imposes the
+class.** Nine named grammars are read, by a written infinitive or an ending
+that leaves no doubt; a perfect alone (`a_vi`), the irregular bare
+infinitive (`ecferre`) and the parts split between two fields (`i^lu^i`
+then `ultum, 4`) stay out, and the headers the verbal candidate source does
+not hold are refused. See the
+[residual-grammar extension](latin-residual-grammars-extension.md).
+Measured over LISTALL, the extended candidate recognizes 419 of the 4,821
+forms the first extension leaves, leaving 4,402 under 95 lemmas, and loses
+no form the candidate before it recognizes. The lemma-identity and
+admission policies of the three other categories stay open. The statement
+of the decision is kept as it was put.
+
 | Category | Lost forms | Lemmas | Source situation | Choice |
 | --- | ---: | ---: | --- | --- |
 | Deponent article for an active lemma | 403 | 9 | the article is deponent (*hortor*), the witness also lists the active lemma (*horto*) | lemma identity: whether active forms of a deponent article deserve a lemma of their own; every form is recognized under the deponent article, with a passive voice |

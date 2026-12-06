@@ -117,7 +117,7 @@ alternate recipes could add.
 The combined qualification (`tools/qualify-latin-combined-candidate.py`)
 checks, for the extended candidate:
 
-- its fingerprint, pinned as `EXTENDED_SHA`;
+- its fingerprint, pinned in `EXTENSION_SHA`;
 - that it removes no record of the combination;
 - the family cells of every created record, natively, under its exact
   lemma and class, and that no cell the combination covers is lost;
@@ -187,6 +187,9 @@ on `-dum` that a new direct analysis displaces: the engine tries the
 enclitic only while no direct analysis exists, and each removed reading is
 reproduced on the form stripped of its enclitic. No form the combination
 recognizes is lost, which the run would have refused.
+
+A [second extension](latin-residual-grammars-extension.md) now follows this
+one, on the output `02cbcf07…` measured here, which it leaves unchanged.
 
 The residual loss attribution has not been run on the extended candidate.
 Its headings for the combination stay those of the

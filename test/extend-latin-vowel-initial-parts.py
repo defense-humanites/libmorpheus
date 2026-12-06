@@ -124,7 +124,8 @@ class Transform(unittest.TestCase):
                  'withheld_header_echo_not_unique': echo(header) * 2}
         for reason, candidate in cases.items():
             self.assertEqual(run(candidate, [header]), (candidate, {'named_shape_headers': 1, reason: 1}), reason)
-        self.assertEqual(run(b'', [header])[1], {'named_shape_headers': 1, 'withheld_header_echo_not_unique': 1})
+        # A header the candidate source does not hold has no echo to replace.
+        self.assertEqual(run(b'', [header]), (b'', {'named_shape_headers': 1, 'withheld_header_not_in_candidate': 1}))
         reads = lambda r, f, t, n: block
         with patch.object(m, 'filter_output', reads):
             self.assertEqual(m.transform(echo(header), [header], Path('.'), Path('.'))[1],

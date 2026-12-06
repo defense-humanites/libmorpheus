@@ -58,6 +58,7 @@ STAGES = (
 
 EXTENSIONS = (
     ('vowel-initial-parts', 'extend-latin-vowel-initial-parts'),
+    ('residual-grammars', 'extend-latin-residual-grammars'),
 )
 
 
