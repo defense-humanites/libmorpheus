@@ -35,6 +35,11 @@ four strings and claims nothing about other vowel-initial grammars.
 
 Alternates of the created blocks are left to the alternate recipes; lexical
 values stay private.
+
+transform() and prepare() take the table of named grammars and the handlers
+of their shapes as arguments, so that a later extension can name other
+grammars under the same proof (extend-latin-residual-grammars.py); their
+defaults are the eight strings and the two handlers of this one.
 """
 import argparse
 from collections import Counter
@@ -148,36 +153,53 @@ def icio_compound(lines, records, row):
     return output, added
 
 
-def transform(candidate, rows, filters, target):
+def rewritten_header(row, readable):
+    """The header with its first grammar field rewritten and its other grammar fields dropped."""
+    fields = []; done = False
+    for field in row['fields']:
+        if field['name'] != 'itype':
+            fields.append(field)
+        elif not done:
+            fields.append(dict(field, projection=readable)); done = True
+    return dict(row, fields=fields)
+
+
+# Shape -> what completes or checks the replayed block; a shape without a handler keeps the block as replayed.
+HANDLERS = {'vowel_anchor': lambda lines, records, row, grammars: vowel_anchor(lines, records, grammars[0]),
+            'icio_compound': lambda lines, records, row, grammars: icio_compound(lines, records, row)}
+
+
+def transform(candidate, rows, filters, target, named=None, handlers=None):
+    """Create the blocks of the named grammars: a string for a single grammar field, a tuple for several."""
+    named = NAMED if named is None else named
+    handlers = HANDLERS if handlers is None else handlers
     counts = Counter(); replacements = []
     lemmas = Counter(line[4:].strip() for line in candidate.splitlines() if line.startswith(b':le:'))
     for index, row in enumerate(rows):
         if row.get('projection_error') is not None:
             continue
         grammars = [f['projection'] for f in row['fields'] if f['name'] == 'itype']
-        if len(grammars) != 1 or grammars[0] not in NAMED:
+        entry = named.get(grammars[0] if len(grammars) == 1 else tuple(grammars)) if grammars else None
+        if entry is None:
             continue
-        shape, readable = NAMED[grammars[0]]
+        shape, readable, *ending = entry
         counts['named_shape_headers'] += 1
+        if ending and not re.search(ending[0], row['headword']):
+            counts['withheld_headword_ending'] += 1; continue
         lemma = row['headword'].translate(NOTATION).encode('ascii')
         if lemmas[lemma]:
             counts['withheld_candidate_block_exists'] += 1; continue
         echo = filter_output(row, filters, target, 'header%d-unchanged' % index)
         if block(echo)[0] is not None:
             counts['withheld_lexer_reads_the_header'] += 1; continue
-        if candidate.count(echo) != 1:
-            counts['withheld_header_echo_not_unique'] += 1; continue
-        rewritten = dict(row, fields=[dict(f, projection=readable) if f['name'] == 'itype' else f for f in row['fields']])
-        replayed_lemma, records, lines = block(filter_output(rewritten, filters, target, 'header%d-rewritten' % index))
+        held = candidate.count(echo)
+        if held != 1:
+            counts['withheld_header_echo_not_unique' if held else 'withheld_header_not_in_candidate'] += 1; continue
+        replayed_lemma, records, lines = block(filter_output(rewritten_header(row, readable), filters, target,
+                                                             'header%d-rewritten' % index))
         if replayed_lemma != lemma:
             counts['withheld_replay_yields_no_block_for_the_lemma'] += 1; continue
-        extra = 0
-        if shape == 'vowel_anchor':
-            result = vowel_anchor(lines, records, grammars[0])
-        elif shape == 'icio_compound':
-            result = icio_compound(lines, records, row)
-        else:
-            result = (lines, 0)
+        result = handlers[shape](lines, records, row, grammars) if shape in handlers else (lines, 0)
         if result is None:
             counts['withheld_unexpected_replayed_block'] += 1; continue
         lines, extra = result
@@ -192,19 +214,22 @@ def transform(candidate, rows, filters, target):
     return data, dict(sorted(counts.items()))
 
 
-def prepare(candidate, headers, lexica, filters, output, expected=None):
+SCOPE = 'extension, not repair: blocks created for headers of eight named grammar strings the historical lexer refuses; single-header replay of the unchanged filters on the equivalent they read; vowel anchor on four named strings; alternates of the created blocks not expanded'
+
+
+def prepare(candidate, headers, lexica, filters, output, expected=None, named=None, handlers=None, scope=SCOPE):
+    named = NAMED if named is None else named
     target = first.private_target(candidate, headers, lexica, output)
     rows, source, revision = first.source_rows(headers, lexica)
     if any(not (filters / stage).is_file() for stage in FILTERS):
         raise ValueError('historical filter binaries missing')
     target.mkdir(mode=0o700)
     (target / 'replay').mkdir(mode=0o700)
-    data, counts = transform(candidate.read_bytes(), rows, filters, target / 'replay')
+    data, counts = transform(candidate.read_bytes(), rows, filters, target / 'replay', named, handlers)
     if expected is not None and counts.get('created_lemma_blocks', 0) != expected:
         raise ValueError('unexpected created block count')
-    report = {'schema': 1,
-              'scope': 'extension, not repair: blocks created for headers of eight named grammar strings the historical lexer refuses; single-header replay of the unchanged filters on the equivalent they read; vowel anchor on four named strings; alternates of the created blocks not expanded',
-              'source_revision': revision, 'counts': counts, 'filters': FILTERS, 'named_shapes': len(NAMED),
+    report = {'schema': 1, 'scope': scope,
+              'source_revision': revision, 'counts': counts, 'filters': FILTERS, 'named_shapes': len(named),
               'input_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (candidate, headers, source)},
               'filter_sha256': {stage: hashlib.sha256((filters / stage).read_bytes()).hexdigest() for stage in FILTERS},
               'output_sha256': hashlib.sha256(data).hexdigest()}
