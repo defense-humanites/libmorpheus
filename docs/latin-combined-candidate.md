@@ -32,10 +32,11 @@ and with it the reading counts over LISTALL: the
 figures move, which checks are pinned per runtime, and how the combination
 is measured again.
 
-The [vowel-initial extension](latin-vowel-initial-extension.md) is not a
-stage of this chain. It creates blocks the historical filters never
+The [vowel-initial extension](latin-vowel-initial-extension.md) and the
+[residual-grammar extension](latin-residual-grammars-extension.md) are not
+stages of this chain. They create blocks the historical filters never
 emitted, in a second candidate built from the combination, whose stages and
-fingerprint it leaves as they are.
+fingerprint they leave as they are.
 
 ## Stage chain (eleven stages)
 

@@ -22,6 +22,8 @@ on:
       - 'test/repair-latin-joined-itypes.py'
       - 'tools/extend-latin-vowel-initial-parts.py'
       - 'test/extend-latin-vowel-initial-parts.py'
+      - 'tools/extend-latin-residual-grammars.py'
+      - 'test/extend-latin-residual-grammars.py'
   workflow_dispatch:
 
 permissions:
@@ -195,6 +197,7 @@ jobs:
           umask 077
           "$RUNNER_TEMP/lexical-python/bin/python" test/repair-latin-joined-itypes.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-vowel-initial-parts.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-residual-grammars.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/reconstruct-latin-combined-candidate.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/qualify-latin-combined-candidate.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/review-latin-removed-lemma-identity.py
