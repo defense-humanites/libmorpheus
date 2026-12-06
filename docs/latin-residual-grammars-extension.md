@@ -169,6 +169,50 @@ and reads each under the same lemma except twelve forms of *aspicio* that
 carry first-conjugation endings, which come from the witness's present and
 which the header does not support.
 
-The measurement on LISTALL is the dispatched run of
-`latin-combined-candidate.yml` on this branch; its receipt and figures are
-added below once it has run.
+## Measurement on LISTALL — `83f4364`
+
+The [dispatched run](https://github.com/defense-humanites/libmorpheus/actions/runs/47641013429)
+succeeds in 27 minutes. Every field of its
+[receipt](qualification/latin-combined-candidate-83f4364.json) outside the
+`extension` section is identical to the receipt of the first extension,
+[`b56955d`](qualification/latin-combined-candidate-b56955d.json). Inside it,
+the first extension's stage is identical too, and the comparison of the
+baseline with the candidate before this extension, measured again here,
+equals the one that receipt archived (4,821 forms, 35,595 readings).
+
+| Measure | First extension | Extended candidate |
+| --- | ---: | ---: |
+| Fingerprint | `02cbcf07…` | `bcf4f7f4…` |
+| Records | — | +17, none removed |
+| Family cells of the created records covered | 6 of 102 | 102 of 102 |
+| LISTALL forms recognized | 854,335 | 854,944 |
+| Readings | 2,154,660 | 2,158,941 |
+| Forms the candidate before recognizes, no longer recognized | — | 0 |
+| Readings added / removed | — | 4,284 / 3 |
+| Baseline forms not recognized | 4,821 | **4,402** |
+| Lemmas with such forms | 101 | 95 |
+| Baseline readings kept | 2,014,424 | 2,017,334 |
+| Baseline readings removed | 35,595 | 32,685 |
+| Forms recognized beyond the baseline | 21,168 | 21,358 |
+
+419 of the baseline forms the candidate before does not recognize are
+recognized by the extended candidate, under six lemmas fewer. 609 forms are
+newly recognized in all, 190 of them beyond the baseline.
+
+The open decisions counted 417 lost forms under the two headings this
+extension draws from, and 29 under the bare infinitives. The extension
+reads only part of those lemmas, since three grammars stay out and five
+named headers are refused, and it recovers 419 forms. How the 419 distribute over the headings is
+not established: the headings overlap, and the residual loss attribution
+has not been run on an extended candidate.
+
+The three removed readings stand on one form and are enclitic retries on
+`-dum` that a new direct analysis displaces; each is reproduced on the form
+stripped of its enclitic. No form the candidate before recognizes is lost,
+which the run would have refused.
+
+Against the combination, the two extensions together add 39 records and
+remove none, cover 234 of 234 family cells, lose no form, add 7,759
+readings and remove 8 (three forms, all `-dum` retries), and recognize
+1,011 of the 5,413 baseline forms the combination does not: 5,413 → 4,402,
+under 95 lemmas instead of 109.

@@ -137,9 +137,12 @@ that leaves no doubt; a perfect alone (`a_vi`), the irregular bare
 infinitive (`ecferre`) and the parts split between two fields (`i^lu^i`
 then `ultum, 4`) stay out, and the headers the verbal candidate source does
 not hold are refused. See the
-[residual-grammar extension](latin-residual-grammars-extension.md). The
-lemma-identity and admission policies of the three other categories stay
-open. The statement of the decision is kept as it was put.
+[residual-grammar extension](latin-residual-grammars-extension.md).
+Measured over LISTALL, the extended candidate recognizes 419 of the 4,821
+forms the first extension leaves, leaving 4,402 under 95 lemmas, and loses
+no form the candidate before it recognizes. The lemma-identity and
+admission policies of the three other categories stay open. The statement
+of the decision is kept as it was put.
 
 | Category | Lost forms | Lemmas | Source situation | Choice |
 | --- | ---: | ---: | --- | --- |
