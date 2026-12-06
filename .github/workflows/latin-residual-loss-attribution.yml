@@ -1,13 +1,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 name: Latin residual loss attribution
 
-# One LISTALL pass, about 25 minutes: the diagnostic reads the qualified
-# combined candidate (the tool pins each qualified combination by hash) and
-# changes nothing. It runs on manual dispatch only (it has run once, so
-# GitHub lists it for dispatch); editing this file does not launch a run, and
-# the concurrency group cancels a run superseded by a newer dispatch.
+# One LISTALL pass: the diagnostic reads a qualified candidate (the tool pins
+# each qualified candidate by hash) and changes nothing. By default it reads
+# the extended candidate, the combination followed by its extensions, and adds
+# the measures of the policy decisions 1 and 2; the other choice reads the
+# combination alone, as the earlier receipts did. It runs on manual dispatch
+# only (it has run once, so GitHub lists it for dispatch); editing this file
+# does not launch a run, and the concurrency group cancels a run superseded
+# by a newer dispatch.
 on:
   workflow_dispatch:
+    inputs:
+      candidate:
+        description: Candidate to attribute
+        type: choice
+        default: extended
+        options:
+          - extended
+          - combination
 
 permissions:
   contents: read
@@ -149,15 +160,25 @@ jobs:
           PY
           python3 tools/prepare-latin-listall.py \
             --archive "$RUNNER_TEMP/combined-listall.zip" --output "$RUNNER_TEMP/combined-listall"
-      - name: Attribute the residual losses of the combined candidate privately
+      - name: Attribute the residual losses of the candidate privately
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
         run: |
           set -euo pipefail
           exec 2> >(tee -a "$RUNNER_TEMP/steps.err" >&2)
           umask 077
+          case "$CANDIDATE" in
+            extended) options=(--extended --open-decisions) ;;
+            combination) options=() ;;
+            *) echo "unknown candidate: $CANDIDATE" >&2; exit 2 ;;
+          esac
           "$RUNNER_TEMP/lexical-python/bin/python" test/reconstruct-latin-combined-candidate.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/screen-latin-witness-backlog.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/review-latin-removed-lemma-identity.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/attribute-latin-residual-losses.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-vowel-initial-parts.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-residual-grammars.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/measure-latin-open-decisions.py
           "$RUNNER_TEMP/lexical-python/bin/python" tools/attribute-latin-residual-losses.py \
             --candidate "$RUNNER_TEMP/qualified-candidate/candidate.stems" \
             --headers "$RUNNER_TEMP/compounds/Latin.headers.jsonl" \
@@ -168,6 +189,7 @@ jobs:
             --forms "$RUNNER_TEMP/combined-listall/LISTALL.distinct-literal.txt" \
             --witness stemlib/Latin/stemsrc/vbs.latin \
             --output "$RUNNER_TEMP/residual-loss-attribution" \
+            "${options[@]}" \
             2> "$RUNNER_TEMP/residual-loss-attribution.err" \
             | tee "$RUNNER_TEMP/residual-loss-receipt.json"
       - name: Report the exception lines of a failure on the open pull request

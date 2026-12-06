@@ -25,6 +25,10 @@ before the witness, and the losses of the 113 curated or candidate lemmas
 whose names the engine also reports for a native composition — *abdo* for
 `ab-do`, *abicio* for `ab-jicio` — were labelled compositions.)
 
+The figures of this page are those of the combination. The tool can also
+attribute the extended candidate and add measures for the policy decisions
+1 and 2: see the [measures for the policy decisions](latin-open-decision-measures.md).
+
 After the combined candidate and its lemma-identity review, two residues
 remain against the controlled rebuilt baseline: the 8,447 readings on the
 5,413 forms the candidate no longer recognizes at all, and the 4,904 removed

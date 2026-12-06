@@ -60,6 +60,10 @@ QUALIFIED_BASELINE_COMPARISON = {
     # Receipt latin-combined-candidate-69ba91c.json.
     ('ec3fc3d4b154db5ad0b9df0d7f337716f7ceb7e94eea760857800fc5c74ed46e',
      '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9'): {'removed_rows': 37868, 'forms': 5413},
+    # The extended candidate (the combination followed by its two extensions),
+    # receipt latin-combined-candidate-83f4364.json.
+    ('bcf4f7f4daea22576e4b294d0d788fe8a0df9a5a04e971e12f003b29564e3bc2',
+     '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9'): {'removed_rows': 32685, 'forms': 4402},
 }
 
 
@@ -134,7 +138,8 @@ def difference_size(fields):
     return size + ('_and_lemma' if 'lemma' in names else '')
 
 
-def attribute(delta_path, after_signatures, categories, candidate_blocks, composed=frozenset()):
+def attribute(delta_path, after_signatures, categories, candidate_blocks, composed=frozenset(), voice_only_by_lemma=None):
+    """Attribute the removed readings; voice_only_by_lemma, a Counter, receives the voice-only readings per lemma."""
     lost = {'readings': Counter(), 'forms': Counter(), 'lemmas': {}}
     unmatched = {'readings': Counter(), 'lemmas': {}}
     by_fields = Counter(); fields_by_category = Counter(); by_size = Counter(); counts = Counter(); by_pos = Counter()
@@ -173,6 +178,8 @@ def attribute(delta_path, after_signatures, categories, candidate_blocks, compos
             if fields == 'voice':
                 key = (category, voice_pair(signature, after), str(signature[FIELDS.index('mood')]), str(signature[FIELDS.index('tense')]))
                 voice_only[key] += count; voice_only_lemmas.setdefault(key[:2], set()).add(signature[1])
+                if voice_only_by_lemma is not None:
+                    voice_only_by_lemma[(signature[1], key[1])] += count
     def table(part):
         return {c: {'readings': part['readings'][c], **({'forms': part['forms'][c]} if 'forms' in part else {}),
                     'lemmas': len(part['lemmas'][c])} for c in sorted(part['readings'])}
@@ -207,12 +214,18 @@ def prepare(args):
     target = changed.loss.private_target(args.output, [*paths.values(), args.library, args.baseline, args.tools, args.filters, args.witness])
     target.mkdir(mode=0o700)
     runtime = native.digest(args.baseline / changed.reproduction.candidate.RUNTIME_TABLE)
-    expected = qualified_comparison(combined.COMBINED_SHA, runtime)
+    expected = qualified_comparison(combined.EXTENDED_SHA if args.extended else combined.COMBINED_SHA, runtime)
     baseline_indexes = {n: native.digest(args.baseline / 'Latin/steminds' / n) for n in changed.reproduction.candidate.INDEXES}
     combination = combined.combine.prepare(args.candidate, args.headers, args.tei, args.filters, target / 'combination')
     if combination['output_sha256'] != combined.COMBINED_SHA:
         raise ValueError('residual loss attribution combined candidate differs from the qualified one')
     stems = target / 'combination/combined.stems'
+    combined_sha = native.digest(stems)
+    if args.extended:
+        # The extended candidate is attributed in place of the combination; its fingerprint is the qualified one.
+        if combined.combine.extend(stems, args.headers, args.tei, args.filters, target / 'extension')['output_sha256'] != combined.EXTENDED_SHA:
+            raise ValueError('residual loss attribution extended candidate differs from the qualified one')
+        stems = target / 'extension/extended.stems'
     trial_indexes = native.build_trial(args.baseline, stems, args.tools, target / 'trial')
     rows, _, _ = screen.alternates.source_alternates(args.headers, args.tei)
     categories = screen.classify(stems.read_bytes(), args.witness.read_bytes(), rows)
@@ -226,7 +239,17 @@ def prepare(args):
         if (comparison['global_eleven_field_multisets']['removed_rows'] != expected['removed_rows']
                 or comparison['lost_forms_diagnostic']['forms'] != expected['forms']):
             raise ValueError('residual loss attribution baseline comparison differs from the qualified receipt')
-        report = attribute(target / 'baseline-combined.jsonl', combined.text_readings(readers['after']), categories, candidate_blocks, composed)
+        voice_only = Counter()
+        report = attribute(target / 'baseline-combined.jsonl', combined.text_readings(readers['after']), categories, candidate_blocks,
+                           composed, voice_only)
+        if args.open_decisions:
+            measures = sibling('measure-latin-open-decisions')
+            entries, _, _ = screen.first.review.load_entries(args.tei)
+            report['open_decision_measures'] = measures.measure(
+                target / 'baseline-combined.jsonl', measures.reader_readings(readers['baseline']),
+                lambda lemma: lemma_category(lemma, 2, categories, candidate_blocks, composed),
+                candidate_blocks, screen.blocks(args.witness.read_bytes()), measures.compound_names(args.compounds.read_bytes()),
+                rows, entries, screen.first.review.projection.normalize, voice_only)
     finally:
         for reader in readers.values():
             reader.close()
@@ -234,9 +257,12 @@ def prepare(args):
             native.digest(args.baseline / 'Latin/steminds' / n) != baseline_indexes[n] for n in baseline_indexes):
         raise ValueError('residual loss attribution changed an input')
     return {'schema': 1,
-            'scope': 'readings of the controlled rebuilt baseline that the combined candidate removes on LISTALL and that lemma identity does not explain, attributed by lemma category of the open decisions and by differing fields; witness used for membership only; no candidate changed, no production promotion',
+            'scope': 'readings of the controlled rebuilt baseline that the %s removes on LISTALL and that lemma identity does not explain, attributed by lemma category of the open decisions and by differing fields; witness used for membership only; no candidate changed, no production promotion'
+                     % ('extended candidate (the combination followed by its extensions)' if args.extended else 'combined candidate'),
             'input_sha256': receipts, 'witness_sha256': native.digest(args.witness), 'compounds_sha256': native.digest(args.compounds),
-            'combined_source_sha256': native.digest(stems), 'trial_indexes_sha256': trial_indexes,
+            'attributed_candidate': 'extended' if args.extended else 'combination',
+            'combined_source_sha256': combined_sha, 'attributed_source_sha256': native.digest(stems),
+            'trial_indexes_sha256': trial_indexes,
             'runtime_ending_table_sha256': runtime,
             'baseline_comparison': {k: comparison[k] for k in ('counts', 'global_eleven_field_multisets')},
             'lemma_categories': dict(sorted(Counter(categories.values()).items())),
@@ -249,6 +275,10 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--compounds', type=Path, default=COMPOUNDS,
                         help='vbs.cmp.ml: the lemma names the engine reports for native preverb compositions')
+    parser.add_argument('--extended', action='store_true',
+                        help='attribute the extended candidate (the combination followed by its extensions) in place of the combination')
+    parser.add_argument('--open-decisions', action='store_true',
+                        help='add the measures of the policy decisions 1 and 2 over the completely lost forms')
     args = parser.parse_args()
     previous = os.umask(0o077)
     try:
