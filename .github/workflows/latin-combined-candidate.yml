@@ -20,6 +20,8 @@ on:
       - 'tools/repair-latin-residual-attachments.py'
       - 'tools/repair-latin-joined-itypes.py'
       - 'test/repair-latin-joined-itypes.py'
+      - 'tools/extend-latin-vowel-initial-parts.py'
+      - 'test/extend-latin-vowel-initial-parts.py'
   workflow_dispatch:
 
 permissions:
@@ -192,6 +194,7 @@ jobs:
           exec 2> >(tee -a "$RUNNER_TEMP/steps.err" >&2)
           umask 077
           "$RUNNER_TEMP/lexical-python/bin/python" test/repair-latin-joined-itypes.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-vowel-initial-parts.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/reconstruct-latin-combined-candidate.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/qualify-latin-combined-candidate.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/review-latin-removed-lemma-identity.py

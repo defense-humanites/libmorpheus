@@ -48,6 +48,32 @@ class Chain(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 m.prepare(candidate, p / 'headers', p / 'lexica', p / 'filters', p / 'out')
 
+    def test_extensions_follow_the_combination_without_touching_it(self):
+        real = m.sibling
+        class Extension:
+            def __init__(self, name): self.name = name
+            def prepare(self, candidate, headers, lexica, filters, output):
+                data = candidate.read_bytes() + b'extended by ' + self.name.encode() + b'\n'
+                output.mkdir(); (output / 'after.stems').write_bytes(data)
+                return {'counts': {'created_lemma_blocks': 1}, 'output_sha256': hashlib.sha256(data).hexdigest()}
+        fake = lambda name: real(name) if name == 'repair-latin-first-conjugation' else Extension(name)
+        self.assertEqual(m.EXTENSIONS, (('vowel-initial-parts', 'extend-latin-vowel-initial-parts'),))
+        self.assertFalse({name for name, _ in m.EXTENSIONS} & {name for name, _ in m.STAGES})
+        with tempfile.TemporaryDirectory(dir=SCRIPT.parents[2]) as directory, patch.object(m, 'sibling', fake):
+            p = Path(directory); combined = p / 'combined.stems'; combined.write_bytes(b':le:x\n')
+            (p / 'lexica').mkdir(); (p / 'headers').write_bytes(b''); (p / 'filters').mkdir()
+            report = m.extend(combined, p / 'headers', p / 'lexica', p / 'filters', p / 'extension')
+            final = (p / 'extension/extended.stems').read_bytes()
+            self.assertEqual(final, b':le:x\nextended by extend-latin-vowel-initial-parts\n')
+            self.assertEqual(combined.read_bytes(), b':le:x\n')
+            self.assertEqual(report['input_sha256'], hashlib.sha256(b':le:x\n').hexdigest())
+            self.assertEqual(report['output_sha256'], hashlib.sha256(final).hexdigest())
+            self.assertEqual([(s['stage'], s['input_sha256'], s['output_sha256']) for s in report['stages']],
+                             [('vowel-initial-parts', report['input_sha256'], report['output_sha256'])])
+            self.assertEqual((p / 'extension/extended.stems').stat().st_mode & 0o777, 0o600)
+            with self.assertRaises(FileExistsError):
+                m.extend(combined, p / 'headers', p / 'lexica', p / 'filters', p / 'extension')
+
     def test_private_output_boundary(self):
         with self.assertRaises(ValueError):
             m.prepare(Path('candidate'), Path('headers'), Path('lexica'), Path('filters'), SCRIPT.parents[1] / 'inside')

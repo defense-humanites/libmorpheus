@@ -19,6 +19,9 @@ spec=importlib.util.spec_from_file_location('residual',Path(__file__).with_name(
 residual=importlib.util.module_from_spec(spec);spec.loader.exec_module(residual)
 primary=prefix.primary;changed=prefix.changed;review=prefix.review;native=prefix.native;supines=prefix.supines
 COMBINED_SHA='ec3fc3d4b154db5ad0b9df0d7f337716f7ceb7e94eea760857800fc5c74ed46e'
+# The combination followed by the vowel-initial extension: a second candidate,
+# qualified apart, that leaves the combination and its receipts as they are.
+EXTENDED_SHA='02cbcf07ea17f2a92f09b03593fa8716940321531dd122e173fb964d198c6849'
 # The earlier combination of nine stages, qualified on 1d91bb1.
 PREVIOUS_COMBINED_SHA='d02f4bdb4a3a10c56ae25779cb5c4dd65d8f027d359d4d040daec05ce88944f0'
 STAGE_SHA={
@@ -59,6 +62,47 @@ def classify_removed(gone):
         elif kind==b'conj1' and not flags:classes['reclassed_conj1_present']+=1
         else:classes['replaced_'+kind.decode()]+=1
     return dict(classes)
+
+
+def extension(args,target,stems,readers,lost_forms):
+    """Qualify the extended candidate against the combination, which stays the reference.
+
+    The extension creates blocks; it must remove no record, lose no covered
+    cell and, over LISTALL, leave no form the combination recognizes
+    unrecognized. A reading may still move: a new direct analysis displaces
+    an enclitic retry, which the displacement review counts."""
+    report=combine.extend(stems,args.headers,args.tei,args.filters,target/'extension')
+    if report['output_sha256']!=EXTENDED_SHA:
+        raise ValueError('extended candidate differs from the qualified one')
+    extended=target/'extension/extended.stems'
+    gone,came=record_delta(stems.read_bytes(),extended.read_bytes())
+    if gone:raise ValueError('extension removes a record of the combination')
+    trial_indexes=native.build_trial(args.baseline,extended,args.tools,target/'extension-trial')
+    cells,classes=prefix.family_cells(came)
+    reader=supines.direct.StrictRows(args.library,target/'extension-trial')
+    try:
+        before_counts,covered_before=prefix.check_cells(readers['after'],cells)
+        after_counts,covered_after=prefix.check_cells(reader,cells)
+        if covered_before-covered_after:raise ValueError('extended candidate loses a covered added record')
+        result={'scope':'extension, not repair: the combined candidate followed by blocks the historical filters never emitted; family cells of every created record and, with LISTALL, comparison against the combination and against the controlled rebuilt baseline; the combination stays the reference',
+                'extension':report,'extended_source_sha256':native.digest(extended),'added_record_classes':classes,
+                'added_records':len(came),'removed_records':len(gone),'created_lemmas':len({lemma for lemma,_,_,_ in came}),
+                'trial_indexes_sha256':trial_indexes,'native_family_before':before_counts,'native_family_after':after_counts,
+                'records_without_covered_cell_after':len({(l,s,k) for _,_,l,s,k in cells})-len(covered_after),
+                'unsupported_added_records':sum(n for c,n in classes.items() if c.startswith('unsupported_')),'global_listall':None}
+        if args.forms is not None:
+            delta=supines.direct.audit.audit(args.forms,readers['after'],reader,target/'extension-delta.jsonl')
+            if delta['counts'].get('recognized_curated__absent_rebuilt'):
+                raise ValueError('extended candidate loses a form the combination recognizes')
+            baseline_extended=supines.direct.audit.audit(args.forms,readers['baseline'],reader,target/'baseline-extended.jsonl')
+            keys=('counts','analysis_rows','global_eleven_field_multisets','changed_analysis_counts')
+            result['global_listall']={'combination_to_extended':{k:delta[k] for k in keys},
+                'removed_reading_displacement':prefix.displacement_review(target/'extension-delta.jsonl',reader),
+                'controlled_baseline_to_extended':{k:baseline_extended[k] for k in keys+('lost_forms_diagnostic',)},
+                'completely_lost_forms_no_longer_lost':lost_forms-baseline_extended['lost_forms_diagnostic']['forms']}
+    finally:
+        reader.close()
+    return result
 
 
 def prepare(args):
@@ -157,6 +201,8 @@ def prepare(args):
                            'controlled_baseline_to_combined':{k:baseline_combined[k] for k in ('counts','analysis_rows','global_eleven_field_multisets','changed_analysis_counts','lost_forms_diagnostic')},
                            'historical_readings_no_longer_removed':baseline_original['global_eleven_field_multisets']['removed_rows']-baseline_combined['global_eleven_field_multisets']['removed_rows'],
                            'completely_lost_forms_no_longer_lost':baseline_original['lost_forms_diagnostic']['forms']-baseline_combined['lost_forms_diagnostic']['forms']}
+        extended=extension(args,target,stems,readers,
+                           baseline_combined['lost_forms_diagnostic']['forms'] if args.forms is not None else None)
     finally:
         for reader in readers.values():reader.close()
     native.write_private(target/'family-evidence.jsonl',b''.join((json.dumps(r,sort_keys=True)+'\n').encode() for r in private))
@@ -176,7 +222,7 @@ def prepare(args):
             'distinct_family_forms':len(forms),'family_sixteen_field_multisets':dict(sixteen),
             'historical_restoration_on_family_forms':dict(restored),
             'changed_definition_loss_cases':per_case,'family_comparison':delta,'identical_root_control':control,
-            'global_listall':global_report,'private_family_evidence_sha256':native.digest(target/'family-evidence.jsonl'),
+            'global_listall':global_report,'extension':extended,'private_family_evidence_sha256':native.digest(target/'family-evidence.jsonl'),
             'original_inputs_unchanged':True}
 
 
