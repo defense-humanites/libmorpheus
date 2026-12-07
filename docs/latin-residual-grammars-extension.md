@@ -202,9 +202,11 @@ newly recognized in all, 190 of them beyond the baseline.
 The open decisions counted 417 lost forms under the two headings this
 extension draws from, and 29 under the bare infinitives. The extension
 reads only part of those lemmas, since three grammars stay out and five
-named headers are refused, and it recovers 419 forms. How the 419 distribute over the headings is
-not established: the headings overlap, and the residual loss attribution
-has not been run on an extended candidate.
+named headers are refused, and it recovers 419 forms. How the 419 distribute over the headings was
+not established when this was measured: the headings overlap, and the
+residual loss attribution had not read an extended candidate. It has since:
+see the headings after the two extensions in the
+[measures for the policy decisions](latin-open-decision-measures.md).
 
 The three removed readings stand on one form and are enclitic retries on
 `-dum` that a new direct analysis displaces; each is reproduced on the form

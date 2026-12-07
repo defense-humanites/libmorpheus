@@ -35,6 +35,15 @@ under the mapped compositions of decision 2 (see the
 
 ## 1. Changed-definition dossiers — 2,249 lost forms, 39 lemmas
 
+**Measured on 7 December 2026, on the extended candidate; still open.** The
+2,249 forms were read through 58 witness stems. The article writes a whole
+form of 25 of them (1,278 forms), an alternate spelling for nine more (462
+forms), and nothing of 22 (379 forms); one lemma is not joined to a single
+header (130 forms). This is a screen of where a per-dossier reading would
+start, not a proof. See the
+[measures for the policy decisions](latin-open-decision-measures.md). The
+statement of the decision is kept as it was put.
+
 These are the 59 lemmas whose candidate block differs from the witness
 block and whose source header the
 [source review](latin-loss-source-review.md) read without finding a
@@ -65,6 +74,15 @@ what the article quotes. Evidence:
 reading of each dossier; the dossiers themselves are private.
 
 ## 2. Native preverb compositions — 1,553 lost forms, 40 lemmas
+
+**Measured on 7 December 2026, on the extended candidate; still open.**
+1,523 forms remain under 38 names. 1,115 of them are lost with a stem of
+their base lemma: 731 on a stem a changed-definition dossier lacks, which
+decision 1 governs, and 384 on a base without candidate block, which the
+rest of decision 4 governs. 216 are lost although the base's block writes
+the stem, and 201 have a base the screen does not identify. See the
+[measures for the policy decisions](latin-open-decision-measures.md). The
+statement of the decision is kept as it was put.
 
 The engine composes any preverb of its table with any indexed stem and
 reports the lemma as `preverb-lemma`; `vbs.cmp.ml` maps some of those
