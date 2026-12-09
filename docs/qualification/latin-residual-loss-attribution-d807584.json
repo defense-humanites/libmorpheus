@@ -1,0 +1,1566 @@
+{
+ "latin_residual_loss_attribution": {
+  "attributed_candidate": "extended",
+  "attributed_source_sha256": "bcf4f7f4daea22576e4b294d0d788fe8a0df9a5a04e971e12f003b29564e3bc2",
+  "baseline_comparison": {
+   "counts": {
+    "absent_curated__absent_rebuilt": 174233,
+    "absent_curated__recognized_rebuilt": 21358,
+    "distinct_forms": 1033579,
+    "input_lines": 1033579,
+    "recognized_curated__absent_rebuilt": 4402,
+    "recognized_curated__recognized_rebuilt": 833586
+   },
+   "global_eleven_field_multisets": {
+    "added_rows": 141607,
+    "removed_rows": 32685,
+    "retained_rows": 2017334
+   }
+  },
+  "combined_source_sha256": "ec3fc3d4b154db5ad0b9df0d7f337716f7ceb7e94eea760857800fc5c74ed46e",
+  "completely_lost_forms_by_lemma_category": {
+   "curated_lemma_with_candidate_definition": {
+    "forms": 2249,
+    "lemmas": 39,
+    "readings": 3589
+   },
+   "curated_lemma_without_definition:joined:bare_infinitive": {
+    "forms": 29,
+    "lemmas": 2,
+    "readings": 29
+   },
+   "curated_lemma_without_definition:joined:no_inflection_field": {
+    "forms": 288,
+    "lemmas": 4,
+    "readings": 439
+   },
+   "curated_lemma_without_definition:joined:several_inflection_fields": {
+    "forms": 27,
+    "lemmas": 1,
+    "readings": 32
+   },
+   "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma": {
+    "forms": 312,
+    "lemmas": 8,
+    "readings": 367
+   },
+   "curated_lemma_without_definition:unjoined:no_projected_header": {
+    "forms": 31,
+    "lemmas": 3,
+    "readings": 66
+   },
+   "native_preverb_identifier:hyphenated": {
+    "forms": 1107,
+    "lemmas": 31,
+    "readings": 1697
+   },
+   "native_preverb_identifier:mapped_composition": {
+    "forms": 416,
+    "lemmas": 7,
+    "readings": 543
+   }
+  },
+  "compounds_sha256": "d02a893ebd1f567fa7e33c8940322a407947fe38f2a0fb438c988187a0815689",
+  "counts": {
+   "completely_lost_forms": 4402,
+   "readings_on_completely_lost_forms": 6762,
+   "removed_readings_matched_by_lemma_identity": 21003,
+   "unmatched_readings_on_recognized_forms": 4920
+  },
+  "input_sha256": {
+   "candidate": "6caf089d03e62d745aebc94d1b1cc5cf06938626db4af8c794a2326ca7a94cd9",
+   "forms": "1df0800fb1443b2cfd64d787c257319aa72b69f453c3c37ec60c359c70cebd93",
+   "headers": "85658956fa68024d032f944f7920d38fa8b424318be6454eebdb6bd74c76cc34",
+   "tei": "ccbd2f79db1006edc607fe51227babab6872fbdaa4e925f4c1999a3b978041ee"
+  },
+  "lemma_categories": {
+   "joined:bare_infinitive": 2,
+   "joined:no_inflection_field": 7,
+   "joined:other_grammar": 2,
+   "joined:several_inflection_fields": 2,
+   "unjoined:active_article_for_deponent_lemma": 6,
+   "unjoined:alternate_spelling_kept_as_lemma": 3,
+   "unjoined:deponent_article_for_active_lemma": 14,
+   "unjoined:homograph_numbering_differs": 4,
+   "unjoined:no_projected_header": 15,
+   "with_candidate_definitions": 6718
+  },
+  "open_decision_measures": {
+   "completely_lost_forms": 4402,
+   "decision_1_changed_definition_dossiers": {
+    "lemmas": 39,
+    "lemmas_by_article_evidence": {
+     "every_stem_written": 22,
+     "no_article_join": 1,
+     "no_stem_written": 14,
+     "some_stems_written": 2
+    },
+    "lemmas_by_article_join": {
+     "no_article_join": 1,
+     "unique_article": 38
+    },
+    "lost_forms": 2249,
+    "lost_forms_by_best_article_evidence": {
+     "alternate_spelling_of_the_header": 462,
+     "article_head": 374,
+     "elsewhere_in_article": 303,
+     "latin_quotation": 601,
+     "no_article_join": 130,
+     "nothing_in_article": 379
+    },
+    "lost_forms_by_stem_state": {
+     "stem_outside_the_witness_block": 1,
+     "witness_stem_absent_from_candidate_block": 2113,
+     "witness_stem_in_candidate_block": 146,
+     "witness_stem_respells_a_candidate_stem_with_u_or_v": 2
+    },
+    "lost_forms_by_stem_state_and_article_evidence": [
+     {
+      "article_evidence": "nothing_in_article",
+      "forms": 1,
+      "stem_state": "stem_outside_the_witness_block"
+     },
+     {
+      "article_evidence": "alternate_spelling_of_the_header",
+      "forms": 468,
+      "stem_state": "witness_stem_absent_from_candidate_block"
+     },
+     {
+      "article_evidence": "article_head",
+      "forms": 241,
+      "stem_state": "witness_stem_absent_from_candidate_block"
+     },
+     {
+      "article_evidence": "elsewhere_in_article",
+      "forms": 306,
+      "stem_state": "witness_stem_absent_from_candidate_block"
+     },
+     {
+      "article_evidence": "latin_quotation",
+      "forms": 601,
+      "stem_state": "witness_stem_absent_from_candidate_block"
+     },
+     {
+      "article_evidence": "no_article_join",
+      "forms": 130,
+      "stem_state": "witness_stem_absent_from_candidate_block"
+     },
+     {
+      "article_evidence": "nothing_in_article",
+      "forms": 377,
+      "stem_state": "witness_stem_absent_from_candidate_block"
+     },
+     {
+      "article_evidence": "article_head",
+      "forms": 133,
+      "stem_state": "witness_stem_in_candidate_block"
+     },
+     {
+      "article_evidence": "nothing_in_article",
+      "forms": 13,
+      "stem_state": "witness_stem_in_candidate_block"
+     },
+     {
+      "article_evidence": "nothing_in_article",
+      "forms": 2,
+      "stem_state": "witness_stem_respells_a_candidate_stem_with_u_or_v"
+     }
+    ],
+    "lost_forms_read_only_through_a_composition_mapped_to_the_lemma": 0,
+    "lost_forms_written_in_their_article": 50,
+    "witness_stems": 58,
+    "witness_stems_by_article_evidence": {
+     "alternate_spelling_of_the_header": 9,
+     "article_head": 9,
+     "elsewhere_in_article": 4,
+     "latin_quotation": 12,
+     "no_article_join": 2,
+     "nothing_in_article": 22
+    },
+    "witness_stems_by_state": {
+     "stem_outside_the_witness_block": 1,
+     "witness_stem_absent_from_candidate_block": 52,
+     "witness_stem_in_candidate_block": 4,
+     "witness_stem_respells_a_candidate_stem_with_u_or_v": 1
+    },
+    "witness_stems_by_state_and_article_evidence": [
+     {
+      "article_evidence": "nothing_in_article",
+      "stem_state": "stem_outside_the_witness_block",
+      "stems": 1
+     },
+     {
+      "article_evidence": "alternate_spelling_of_the_header",
+      "stem_state": "witness_stem_absent_from_candidate_block",
+      "stems": 9
+     },
+     {
+      "article_evidence": "article_head",
+      "stem_state": "witness_stem_absent_from_candidate_block",
+      "stems": 6
+     },
+     {
+      "article_evidence": "elsewhere_in_article",
+      "stem_state": "witness_stem_absent_from_candidate_block",
+      "stems": 4
+     },
+     {
+      "article_evidence": "latin_quotation",
+      "stem_state": "witness_stem_absent_from_candidate_block",
+      "stems": 12
+     },
+     {
+      "article_evidence": "no_article_join",
+      "stem_state": "witness_stem_absent_from_candidate_block",
+      "stems": 2
+     },
+     {
+      "article_evidence": "nothing_in_article",
+      "stem_state": "witness_stem_absent_from_candidate_block",
+      "stems": 19
+     },
+     {
+      "article_evidence": "article_head",
+      "stem_state": "witness_stem_in_candidate_block",
+      "stems": 3
+     },
+     {
+      "article_evidence": "nothing_in_article",
+      "stem_state": "witness_stem_in_candidate_block",
+      "stems": 1
+     },
+     {
+      "article_evidence": "nothing_in_article",
+      "stem_state": "witness_stem_respells_a_candidate_stem_with_u_or_v",
+      "stems": 1
+     }
+    ],
+    "witness_voice_doublets": {
+     "dossier_lemmas": 1,
+     "dossier_lemmas_with_lost_forms": 0,
+     "lost_forms": 0,
+     "voice_only_readings": [
+      {
+       "lemmas": "under_other_dossiers",
+       "readings": 4,
+       "voice_pair": "0>5"
+      },
+      {
+       "lemmas": "under_other_dossiers",
+       "readings": 66,
+       "voice_pair": "1>5"
+      },
+      {
+       "lemmas": "under_other_dossiers",
+       "readings": 72,
+       "voice_pair": "2>5"
+      },
+      {
+       "lemmas": "under_witness_voice_doublets",
+       "readings": 2,
+       "voice_pair": "5>0"
+      },
+      {
+       "lemmas": "under_witness_voice_doublets",
+       "readings": 33,
+       "voice_pair": "5>1"
+      },
+      {
+       "lemmas": "under_witness_voice_doublets",
+       "readings": 33,
+       "voice_pair": "5>2"
+      }
+     ]
+    }
+   },
+   "decision_2_native_preverb_compositions": {
+    "groups": [
+     {
+      "base_category": "curated_lemma_with_candidate_definition",
+      "base_stem": "base_stem_absent_from_candidate_block",
+      "compound_name": "compound_name_has_candidate_block",
+      "forms": 287,
+      "identifier": "hyphenated",
+      "names": 6,
+      "readings": 291
+     },
+     {
+      "base_category": "curated_lemma_with_candidate_definition",
+      "base_stem": "base_stem_absent_from_candidate_block",
+      "compound_name": "no_article_under_the_compound_name",
+      "forms": 298,
+      "identifier": "hyphenated",
+      "names": 12,
+      "readings": 305
+     },
+     {
+      "base_category": "curated_lemma_with_candidate_definition",
+      "base_stem": "base_stem_in_candidate_block",
+      "compound_name": "no_article_under_the_compound_name",
+      "forms": 147,
+      "identifier": "hyphenated",
+      "names": 3,
+      "readings": 147
+     },
+     {
+      "base_category": "curated_lemma_without_definition:joined:bare_infinitive",
+      "base_stem": "base_without_candidate_block",
+      "compound_name": "no_article_under_the_compound_name",
+      "forms": 96,
+      "identifier": "hyphenated",
+      "names": 2,
+      "readings": 96
+     },
+     {
+      "base_category": "curated_lemma_without_definition:joined:bare_infinitive",
+      "base_stem": "base_without_candidate_block",
+      "compound_name": "other_voice_of_compound_name_has_article",
+      "forms": 32,
+      "identifier": "hyphenated",
+      "names": 1,
+      "readings": 32
+     },
+     {
+      "base_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+      "base_stem": "base_without_candidate_block",
+      "compound_name": "no_article_under_the_compound_name",
+      "forms": 64,
+      "identifier": "hyphenated",
+      "names": 1,
+      "readings": 64
+     },
+     {
+      "base_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+      "base_stem": "base_without_candidate_block",
+      "compound_name": "other_voice_of_compound_name_has_article",
+      "forms": 192,
+      "identifier": "hyphenated",
+      "names": 6,
+      "readings": 192
+     },
+     {
+      "base_category": "base_not_identified",
+      "base_stem": "base_not_identified",
+      "compound_name": "base_not_identified",
+      "forms": 201,
+      "identifier": "mapped_composition",
+      "names": 4,
+      "readings": 201
+     },
+     {
+      "base_category": "curated_lemma_with_candidate_definition",
+      "base_stem": "base_stem_absent_from_candidate_block",
+      "compound_name": "no_article_under_the_compound_name",
+      "forms": 146,
+      "identifier": "mapped_composition",
+      "names": 2,
+      "readings": 149
+     },
+     {
+      "base_category": "curated_lemma_with_candidate_definition",
+      "base_stem": "base_stem_in_candidate_block",
+      "compound_name": "compound_name_has_projected_header",
+      "forms": 69,
+      "identifier": "mapped_composition",
+      "names": 1,
+      "readings": 69
+     }
+    ],
+    "lost_forms": 1523,
+    "lost_forms_by_base_category": {
+     "base_not_identified": 201,
+     "curated_lemma_with_candidate_definition": 938,
+     "curated_lemma_without_definition:joined:bare_infinitive": 128,
+     "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma": 256
+    },
+    "lost_forms_by_base_stem": {
+     "base_not_identified": 201,
+     "base_stem_absent_from_candidate_block": 731,
+     "base_stem_in_candidate_block": 216,
+     "base_without_candidate_block": 384
+    },
+    "lost_forms_by_compound_name": {
+     "base_not_identified": 201,
+     "compound_name_has_candidate_block": 287,
+     "compound_name_has_projected_header": 69,
+     "no_article_under_the_compound_name": 742,
+     "other_voice_of_compound_name_has_article": 224
+    },
+    "names": 38,
+    "readings": 1546
+   },
+   "scope": "completely lost forms of the candidate only; decision 1: witness stems of the changed-definition dossiers, whole words of the joined article that the baseline reads through them and alternate spellings of its header, a screen and not a proof; decision 2: base lemma, base stem and literal compound name of each lost composition; witness used for membership and for the stems the baseline reads through; no candidate changed, nothing admitted"
+  },
+  "original_inputs_unchanged": true,
+  "readings_by_part_of_speech": {
+   "completely_lost_forms": {
+    "2": 6762
+   },
+   "unmatched_on_recognized_forms": {
+    "1": 27,
+    "2": 4848,
+    "3": 44,
+    "4": 1
+   }
+  },
+  "runtime_ending_table_sha256": "3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9",
+  "schema": 1,
+  "scope": "readings of the controlled rebuilt baseline that the extended candidate (the combination followed by its extensions) removes on LISTALL and that lemma identity does not explain, attributed by lemma category of the open decisions and by differing fields; witness used for membership only; no candidate changed, no production promotion",
+  "trial_indexes_sha256": {
+   "nomind": "106592a19b3b34a343c271fadcc559cdef10363c0d7f4ea024a71ae613e1bd54",
+   "nomind.lindex": "e70bc11f301cbdf9765cb56b30109f0fc53539c19056168c2e09c05503d05210",
+   "vbind": "bde09e270d2d04c26a4f88c1c52d54391ecaaa256212095ac057e5bb7c75e71a",
+   "vbind.lindex": "6e7027be6142332d2cb3942ffd8b298229b255d62c9274243f9dc649e2bfbfba"
+  },
+  "unmatched_readings_by_category_and_fields": [
+   {
+    "differing_fields": "identical_reading_at_lower_multiplicity",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1620
+   },
+   {
+    "differing_fields": "lemma+mood",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 326
+   },
+   {
+    "differing_fields": "identical_reading_at_lower_multiplicity",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 312
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 228
+   },
+   {
+    "differing_fields": "voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 210
+   },
+   {
+    "differing_fields": "lemma+tense+mood",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 148
+   },
+   {
+    "differing_fields": "voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 139
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+tense+mood+voice+degree",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 134
+   },
+   {
+    "differing_fields": "workword",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 103
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 96
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 82
+   },
+   {
+    "differing_fields": "workword",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 78
+   },
+   {
+    "differing_fields": "lemma+tense",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 66
+   },
+   {
+    "differing_fields": "mood",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 64
+   },
+   {
+    "differing_fields": "lemma+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 58
+   },
+   {
+    "differing_fields": "mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 58
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 49
+   },
+   {
+    "differing_fields": "mood",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 45
+   },
+   {
+    "differing_fields": "tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 43
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 42
+   },
+   {
+    "differing_fields": "person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 42
+   },
+   {
+    "differing_fields": "lemma+tense",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 40
+   },
+   {
+    "differing_fields": "lemma+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 38
+   },
+   {
+    "differing_fields": "tense+mood",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 36
+   },
+   {
+    "differing_fields": "person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 32
+   },
+   {
+    "differing_fields": "tense",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 31
+   },
+   {
+    "differing_fields": "tense+mood",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 27
+   },
+   {
+    "differing_fields": "lemma+person+number+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 26
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+gender+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 22
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+mood+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 22
+   },
+   {
+    "differing_fields": "workword+lemma+tense",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 21
+   },
+   {
+    "differing_fields": "lemma+tense+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 21
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 20
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 19
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+grammatical_case+mood+degree",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 19
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+gender+grammatical_case+mood",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 18
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 17
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 16
+   },
+   {
+    "differing_fields": "tense+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 16
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 15
+   },
+   {
+    "differing_fields": "lemma+tense",
+    "lemma_category": "curated_lemma_without_definition:unjoined:no_projected_header",
+    "readings": 15
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+gender+grammatical_case+mood+degree",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 15
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 14
+   },
+   {
+    "differing_fields": "person+number+tense+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 14
+   },
+   {
+    "differing_fields": "tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 14
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 12
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 12
+   },
+   {
+    "differing_fields": "workword+lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 12
+   },
+   {
+    "differing_fields": "person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 12
+   },
+   {
+    "differing_fields": "lemma+tense",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 11
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 10
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 10
+   },
+   {
+    "differing_fields": "workword+lemma",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 10
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 8
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+number+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 8
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+gender+grammatical_case+mood+degree",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 8
+   },
+   {
+    "differing_fields": "workword+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 8
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 7
+   },
+   {
+    "differing_fields": "lemma+person+number+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 7
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 7
+   },
+   {
+    "differing_fields": "person+number+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 7
+   },
+   {
+    "differing_fields": "lemma+number+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 6
+   },
+   {
+    "differing_fields": "lemma+person+number+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 6
+   },
+   {
+    "differing_fields": "person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 6
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+gender+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 6
+   },
+   {
+    "differing_fields": "workword+lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 6
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+grammatical_case+mood",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 6
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 6
+   },
+   {
+    "differing_fields": "person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 6
+   },
+   {
+    "differing_fields": "workword+lemma+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 6
+   },
+   {
+    "differing_fields": "identical_reading_at_lower_multiplicity",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 6
+   },
+   {
+    "differing_fields": "workword+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 6
+   },
+   {
+    "differing_fields": "person+number+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 5
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+gender+grammatical_case+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 5
+   },
+   {
+    "differing_fields": "workword+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 5
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:no_inflection_field",
+    "readings": 5
+   },
+   {
+    "differing_fields": "lemma+mood",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 5
+   },
+   {
+    "differing_fields": "lemma+tense+mood",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 5
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+gender+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 4
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 4
+   },
+   {
+    "differing_fields": "lemma+tense+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 4
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 4
+   },
+   {
+    "differing_fields": "lemma+part_of_speech",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 4
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+mood+degree",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 4
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 4
+   },
+   {
+    "differing_fields": "person+number+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 4
+   },
+   {
+    "differing_fields": "workword+lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 4
+   },
+   {
+    "differing_fields": "workword+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 4
+   },
+   {
+    "differing_fields": "part_of_speech+person+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 4
+   },
+   {
+    "differing_fields": "workword+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 4
+   },
+   {
+    "differing_fields": "lemma+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+number+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+number+grammatical_case+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+person+number+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "person+gender+grammatical_case+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "workword+lemma+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:bare_infinitive",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma",
+    "readings": 3
+   },
+   {
+    "differing_fields": "workword+lemma+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 3
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+mood",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+gender+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+person+number+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 3
+   },
+   {
+    "differing_fields": "lemma+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+gender+grammatical_case+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+gender+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+person+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "tense+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+number+gender+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+number+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+number+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+gender+grammatical_case+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:bare_infinitive",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:bare_infinitive",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+person+number+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:no_projected_header",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+person+number+tense+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:no_projected_header",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:no_projected_header",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+tense+voice",
+    "lemma_category": "curated_lemma_without_definition:unjoined:no_projected_header",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+mood+degree",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+number+mood",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "workword+lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 2
+   },
+   {
+    "differing_fields": "lemma+number",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+number+gender+grammatical_case+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+number+tense",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+number+gender+grammatical_case+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "person+number+gender+grammatical_case+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "person+number+tense+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+gender+grammatical_case+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+grammatical_case+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+gender+grammatical_case+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+gender+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+grammatical_case+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+person+number+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+person+tense+mood",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+tense+mood+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+tense+voice",
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:bare_infinitive",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+person+number+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:bare_infinitive",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+number+gender+grammatical_case+tense+mood",
+    "lemma_category": "curated_lemma_without_definition:joined:no_inflection_field",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:no_inflection_field",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:no_inflection_field",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:no_inflection_field",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+person+number+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:no_inflection_field",
+    "readings": 1
+   },
+   {
+    "differing_fields": "person+gender+grammatical_case+mood+voice",
+    "lemma_category": "curated_lemma_without_definition:joined:no_inflection_field",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+grammatical_case+tense+mood+voice",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+part_of_speech+number+gender+grammatical_case+mood",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+person+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "lemma_outside_curated_witness_and_candidate",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice+degree",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 1
+   },
+   {
+    "differing_fields": "workword+lemma+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:hyphenated",
+    "readings": 1
+   },
+   {
+    "differing_fields": "lemma+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "part_of_speech+person+number+gender+grammatical_case+tense+mood+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 1
+   },
+   {
+    "differing_fields": "tense+voice",
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "readings": 1
+   }
+  ],
+  "unmatched_readings_by_difference_size": {
+   "four_or_more_grammatical_fields": 173,
+   "four_or_more_grammatical_fields_and_lemma": 1091,
+   "identical_reading_at_lower_multiplicity": 1938,
+   "one_grammatical_field": 547,
+   "one_grammatical_field_and_lemma": 547,
+   "two_or_three_grammatical_fields": 322,
+   "two_or_three_grammatical_fields_and_lemma": 302
+  },
+  "unmatched_readings_by_differing_fields": {
+   "identical_reading_at_lower_multiplicity": 1938,
+   "lemma+mood": 389,
+   "lemma+mood+voice": 2,
+   "lemma+number": 1,
+   "lemma+number+gender+grammatical_case+mood+voice": 1,
+   "lemma+number+gender+grammatical_case+tense+mood+voice": 3,
+   "lemma+number+mood": 8,
+   "lemma+number+tense": 1,
+   "lemma+part_of_speech": 4,
+   "lemma+part_of_speech+gender+grammatical_case+mood": 2,
+   "lemma+part_of_speech+gender+grammatical_case+tense+mood+voice": 16,
+   "lemma+part_of_speech+gender+mood": 4,
+   "lemma+part_of_speech+gender+tense+mood+voice": 25,
+   "lemma+part_of_speech+gender+tense+mood+voice+degree": 2,
+   "lemma+part_of_speech+grammatical_case+tense+mood+voice": 8,
+   "lemma+part_of_speech+mood": 10,
+   "lemma+part_of_speech+mood+degree": 26,
+   "lemma+part_of_speech+number+gender+grammatical_case+tense+mood": 2,
+   "lemma+part_of_speech+number+gender+grammatical_case+tense+mood+voice": 19,
+   "lemma+part_of_speech+number+gender+grammatical_case+tense+mood+voice+degree": 3,
+   "lemma+part_of_speech+number+grammatical_case+mood": 3,
+   "lemma+part_of_speech+number+grammatical_case+tense+mood+voice": 8,
+   "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice": 29,
+   "lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice+degree": 16,
+   "lemma+part_of_speech+person+gender+tense+mood+voice": 1,
+   "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice": 22,
+   "lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice+degree": 4,
+   "lemma+part_of_speech+person+number+gender+tense+mood+voice+degree": 3,
+   "lemma+part_of_speech+person+number+tense+mood+voice": 2,
+   "lemma+part_of_speech+tense+mood+voice": 45,
+   "lemma+part_of_speech+tense+mood+voice+degree": 230,
+   "lemma+person+gender+grammatical_case+tense+mood": 14,
+   "lemma+person+gender+grammatical_case+tense+mood+voice": 308,
+   "lemma+person+gender+grammatical_case+tense+mood+voice+degree": 9,
+   "lemma+person+number+gender+grammatical_case+tense+mood": 18,
+   "lemma+person+number+gender+grammatical_case+tense+mood+voice": 109,
+   "lemma+person+number+mood+voice": 41,
+   "lemma+person+number+tense+mood+voice": 8,
+   "lemma+person+number+tense+voice": 2,
+   "lemma+person+tense+mood": 2,
+   "lemma+tense": 132,
+   "lemma+tense+mood": 191,
+   "lemma+tense+mood+voice": 2,
+   "lemma+tense+voice": 27,
+   "mood": 167,
+   "part_of_speech+person+gender+grammatical_case+tense+mood+voice": 2,
+   "part_of_speech+person+gender+grammatical_case+tense+mood+voice+degree": 4,
+   "part_of_speech+person+number+gender+grammatical_case+tense+mood+voice": 1,
+   "person+gender+grammatical_case+mood+voice": 4,
+   "person+gender+grammatical_case+tense+mood+voice": 86,
+   "person+number+gender+grammatical_case+mood+voice": 1,
+   "person+number+gender+grammatical_case+tense+mood+voice": 15,
+   "person+number+mood+voice": 16,
+   "person+number+tense+voice": 15,
+   "tense": 31,
+   "tense+mood": 106,
+   "tense+mood+voice": 16,
+   "tense+voice": 19,
+   "voice": 349,
+   "workword": 181,
+   "workword+lemma": 10,
+   "workword+lemma+gender+grammatical_case+tense+mood+voice": 11,
+   "workword+lemma+grammatical_case+tense+mood+voice": 5,
+   "workword+lemma+number+gender+grammatical_case+tense+mood+voice": 2,
+   "workword+lemma+number+gender+tense+mood+voice": 2,
+   "workword+lemma+number+grammatical_case+tense+mood+voice": 2,
+   "workword+lemma+number+tense+mood+voice": 2,
+   "workword+lemma+part_of_speech+gender+grammatical_case+mood": 23,
+   "workword+lemma+part_of_speech+gender+grammatical_case+mood+degree": 15,
+   "workword+lemma+part_of_speech+gender+grammatical_case+tense+mood": 1,
+   "workword+lemma+part_of_speech+gender+tense+mood": 6,
+   "workword+lemma+part_of_speech+grammatical_case+mood": 7,
+   "workword+lemma+part_of_speech+grammatical_case+mood+degree": 19,
+   "workword+lemma+part_of_speech+mood": 3,
+   "workword+lemma+part_of_speech+mood+degree": 2,
+   "workword+lemma+part_of_speech+number+gender+grammatical_case+mood": 2,
+   "workword+lemma+part_of_speech+number+gender+grammatical_case+mood+degree": 8,
+   "workword+lemma+part_of_speech+number+gender+grammatical_case+tense+mood": 2,
+   "workword+lemma+part_of_speech+number+gender+grammatical_case+tense+mood+voice": 1,
+   "workword+lemma+part_of_speech+number+gender+mood": 1,
+   "workword+lemma+part_of_speech+number+grammatical_case+mood": 1,
+   "workword+lemma+part_of_speech+number+mood": 1,
+   "workword+lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice": 3,
+   "workword+lemma+part_of_speech+person+gender+grammatical_case+tense+mood+voice+degree": 1,
+   "workword+lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice": 2,
+   "workword+lemma+part_of_speech+person+number+gender+grammatical_case+tense+mood+voice+degree": 1,
+   "workword+lemma+person+gender+grammatical_case+tense+mood+voice": 21,
+   "workword+lemma+person+number+gender+grammatical_case+tense+mood+voice": 6,
+   "workword+lemma+person+number+tense+mood+voice": 1,
+   "workword+lemma+person+tense+mood": 1,
+   "workword+lemma+tense": 21,
+   "workword+lemma+tense+mood": 3,
+   "workword+lemma+tense+mood+voice": 1,
+   "workword+lemma+tense+voice": 1,
+   "workword+person+gender+grammatical_case+tense+mood+voice": 19,
+   "workword+person+number+gender+grammatical_case+tense+mood+voice": 10
+  },
+  "unmatched_readings_by_lemma_category": {
+   "curated_lemma_with_candidate_definition": {
+    "lemmas": 70,
+    "readings": 2762
+   },
+   "curated_lemma_without_definition:joined:bare_infinitive": {
+    "lemmas": 1,
+    "readings": 9
+   },
+   "curated_lemma_without_definition:joined:no_inflection_field": {
+    "lemmas": 4,
+    "readings": 11
+   },
+   "curated_lemma_without_definition:unjoined:deponent_article_for_active_lemma": {
+    "lemmas": 8,
+    "readings": 62
+   },
+   "curated_lemma_without_definition:unjoined:no_projected_header": {
+    "lemmas": 3,
+    "readings": 23
+   },
+   "lemma_outside_curated_witness_and_candidate": {
+    "lemmas": 27,
+    "readings": 77
+   },
+   "native_preverb_identifier:hyphenated": {
+    "lemmas": 134,
+    "readings": 1708
+   },
+   "native_preverb_identifier:mapped_composition": {
+    "lemmas": 13,
+    "readings": 268
+   }
+  },
+  "voice_only_readings_by_mood_and_tense": [
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "mood": "7",
+    "readings": 72,
+    "tense": "5",
+    "voice_pair": "2>5"
+   },
+   {
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "mood": "7",
+    "readings": 69,
+    "tense": "5",
+    "voice_pair": "2>5"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "mood": "7",
+    "readings": 66,
+    "tense": "3",
+    "voice_pair": "1>5"
+   },
+   {
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "mood": "7",
+    "readings": 66,
+    "tense": "3",
+    "voice_pair": "1>5"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "mood": "7",
+    "readings": 33,
+    "tense": "3",
+    "voice_pair": "5>1"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "mood": "7",
+    "readings": 33,
+    "tense": "5",
+    "voice_pair": "5>2"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "mood": "9",
+    "readings": 4,
+    "tense": "0",
+    "voice_pair": "0>5"
+   },
+   {
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "mood": "9",
+    "readings": 4,
+    "tense": "0",
+    "voice_pair": "0>5"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "mood": "9",
+    "readings": 2,
+    "tense": "0",
+    "voice_pair": "5>0"
+   }
+  ],
+  "voice_only_readings_by_voice_pair": [
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "lemmas": 2,
+    "readings": 4,
+    "voice_pair": "0>5"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "lemmas": 2,
+    "readings": 66,
+    "voice_pair": "1>5"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "lemmas": 2,
+    "readings": 72,
+    "voice_pair": "2>5"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "lemmas": 1,
+    "readings": 2,
+    "voice_pair": "5>0"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "lemmas": 1,
+    "readings": 33,
+    "voice_pair": "5>1"
+   },
+   {
+    "lemma_category": "curated_lemma_with_candidate_definition",
+    "lemmas": 1,
+    "readings": 33,
+    "voice_pair": "5>2"
+   },
+   {
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "lemmas": 1,
+    "readings": 4,
+    "voice_pair": "0>5"
+   },
+   {
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "lemmas": 1,
+    "readings": 66,
+    "voice_pair": "1>5"
+   },
+   {
+    "lemma_category": "native_preverb_identifier:mapped_composition",
+    "lemmas": 2,
+    "readings": 69,
+    "voice_pair": "2>5"
+   }
+  ],
+  "witness_sha256": "38e802ebeba3208f0c78b532a8f5a6a51d11ba349b2c9e5a90367fa56eefdc82"
+ }
+}

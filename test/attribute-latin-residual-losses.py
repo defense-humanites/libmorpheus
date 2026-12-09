@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Synthetic checks for the residual loss attribution."""
+from collections import Counter
 import importlib.util
 import json
 from pathlib import Path
@@ -98,7 +99,12 @@ class Attribution(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             delta = Path(directory) / 'delta.jsonl'
             delta.write_text(''.join(json.dumps(r) + '\n' for r in rows))
-            report = attribution.attribute(delta, lambda form: after.get(form, []), CATEGORIES, BLOCKS)
+            by_lemma = Counter()
+            report = attribution.attribute(delta, lambda form: after.get(form, []), CATEGORIES, BLOCKS, voice_only_by_lemma=by_lemma)
+            self.assertEqual(report, attribution.attribute(delta, lambda form: after.get(form, []), CATEGORIES, BLOCKS))
+        # The voice-only readings are also handed out per lemma, for the measures of the open decisions; the report keeps no lemma.
+        self.assertEqual(by_lemma, {('perdo', '5>2'): 1, ('perdo', '5>1+2'): 1})
+        self.assertNotIn('perdo', json.dumps(report))
         self.assertEqual(report['unmatched_readings_by_differing_fields'], {'voice': 2, 'tense+voice': 1})
         self.assertEqual(report['voice_only_readings_by_voice_pair'], [
             {'lemma_category': 'curated_lemma_with_candidate_definition', 'voice_pair': '5>1+2', 'readings': 1, 'lemmas': 1},
@@ -119,6 +125,15 @@ class Attribution(unittest.TestCase):
         for combined, runtime in ((six, current), (eleven, '0' * 64), ('0' * 64, current)):
             with self.assertRaisesRegex(ValueError, 'no qualified baseline comparison'):
                 attribution.qualified_comparison(combined, runtime)
+        # The extended candidate is qualified on the current runtime only, by the receipt of its last extension.
+        combined = attribution.sibling('qualify-latin-combined-candidate')
+        self.assertEqual(attribution.qualified_comparison(combined.EXTENDED_SHA, current), {'removed_rows': 32685, 'forms': 4402})
+        self.assertEqual(attribution.qualified_comparison(combined.COMBINED_SHA, current)['forms'], 5413)
+        with self.assertRaisesRegex(ValueError, 'no qualified baseline comparison'):
+            attribution.qualified_comparison(combined.EXTENDED_SHA, attribution.EARLIER_RUNTIME)
+        receipt = json.loads((Path(__file__).resolve().parents[1] / 'docs/qualification/latin-combined-candidate-83f4364.json').read_text())
+        extended = receipt['latin_combined_candidate']['extension']['global_listall']['controlled_baseline_to_extended']
+        self.assertEqual((extended['global_eleven_field_multisets']['removed_rows'], extended['lost_forms_diagnostic']['forms']), (32685, 4402))
         candidate = attribution.sibling('qualify-latin-historical-source-candidate')
         self.assertEqual({runtime for _, runtime in attribution.QUALIFIED_BASELINE_COMPARISON}, set(candidate.ORIGINAL_ROWS))
 
