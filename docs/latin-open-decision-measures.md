@@ -214,7 +214,9 @@ A form is filed under the best evidence of the stems it was read through.
   compositions, under the composed name, while an untouched composition
   stayed lost. The 384 forms on a base without block were not replayed.
 - 216 forms are lost although the candidate block of the base writes the
-  composed stem. This screen does not say why.
+  composed stem. This screen does not say why. Nine of them also carry a
+  reading on a stem the block lacks, so 408 forms stand outside the 1,115:
+  these 207 and the 201 below.
 - 201 forms belong to four mapped names for which `vbs.cmp.ml` gives no
   single literal composition with the reported preverb.
 - 580 forms have an article of their own under the compound name or its

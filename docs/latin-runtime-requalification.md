@@ -275,6 +275,13 @@ changed-definition dossiers of decision 1. The receipt gives the counts
 over LISTALL; that its lemmas are the ones of the local replay is likely
 from the matching lemma counts, not established.
 
+The [measures for the policy decisions](latin-open-decision-measures.md)
+have since established the second kind over LISTALL: the 68 readings whose
+baseline voice is deponent all fall under the one dossier lemma whose
+witness block derives a stem both as an active and as a deponent, and the
+142 dossier readings whose candidate voice is deponent all fall under other
+dossiers.
+
 ## What is not part of the resumption
 
 The witness backlog screen (`latin-witness-backlog.yml`) reads no analysis:
