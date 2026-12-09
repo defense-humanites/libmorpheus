@@ -115,8 +115,8 @@ A form is counted under each heading it has, so the headings sum to 4,459.
   come back with the dossier stem their base lacks, and 384 stand on a base
   without candidate block, which the rest of decision 4 governs. The
   question a policy on composition would still have to answer concerns the
-  other 417 forms: 216 lost although the block of the base writes the stem,
-  and 201 whose base the screen does not identify.
+  other 408 forms: 207 lost only through a stem the block of the base
+  writes, and 201 whose base the screen does not identify.
 - **Decision 4, what is left.** Three policies, unchanged: whether the
   active forms of a deponent article deserve a lemma of their own (312
   forms, each recognized under the deponent article), and whether lemmas
@@ -323,4 +323,4 @@ they belong to the same dossiers. Evidence: class
 | 4, digit-less grammars and split fields, yes | one recipe for the eight digit-less strings and the two split headers | up to 417 forms, 5 lemmas, one run | done for nine named grammars: 419 forms; three grammars left out by decision |
 | 1, per-dossier quotation proofs | a quotation-proof tool over the 39 dossiers | per lemma, measured on each | open; the screen says where a reading starts (34 of 58 stems have a word or a spelling in the article) |
 | 4, voice variants | a policy in `vbs.cmp.ml` or a lemma-identity rule | 403 forms become recognized under their own lemma, or stay under the article | open; 312 forms after the extensions |
-| 2, compositions | a policy on `vbs.cmp.ml` and on losses through withdrawn stems | redefines what the 1,553 forms count as | open; 1,115 of 1,523 forms follow their base lemma, 417 would fall to a policy |
+| 2, compositions | a policy on `vbs.cmp.ml` and on losses through withdrawn stems | redefines what the 1,553 forms count as | open; 1,115 of 1,523 forms follow their base lemma, 408 would fall to a policy |
