@@ -247,6 +247,6 @@ A form that the analyzer does not know is no error: the result is empty.
 
 - [How it works](/guide/how-it-works) presents the library, its contexts, and its data.
 - [Reading an analysis](/guide/reading-an-analysis) goes through the fields of a result.
-- [Greek text](/guide/greek-text) converts Unicode Greek to Beta Code and back: given in Unicode, a form has no analysis.
+- [Greek text](/guide/greek-text) converts Greek script to Beta Code and back: given in Greek script, a form has no analysis.
 - [Generation](/guide/generation) goes the other way, from a lemma to its forms.
 - [Lemmatize a text](/guide/recipes/lemmatize-a-text) puts these together.

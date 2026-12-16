@@ -1,7 +1,7 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Lemmatize a text"
-description: "From a Greek text in Unicode to the lemmas of each word, with a second try without accents, and what the analyzer leaves you to decide."
+description: "From a text in Greek script to the lemmas of each word, with a second try without accents, and what the analyzer leaves you to decide."
 ---
 
 # Lemmatize a text

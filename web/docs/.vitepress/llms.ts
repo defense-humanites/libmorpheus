@@ -83,7 +83,7 @@ export async function writeLlms(
   );
   await writeFile(
     join(outDir, "llms.txt"),
-    `# libmorpheus\n\n> ${description}\n\nPython: \`pip install libmorpheus\`. Node.js: \`npm install @libmorpheus/node\`. Browsers, Deno, Bun, and edge runtimes: \`npm install @libmorpheus/wasm\`. C: release archives on GitHub. No package contains linguistic data, which is acquired apart. Greek is given and returned in Beta Code, not in Unicode.\n\nEvery page of this site is also in Markdown: add \`.md\` to its address, as the links below do.\n\n${
+    `# libmorpheus\n\n> ${description}\n\nPython: \`pip install libmorpheus\`. Node.js: \`npm install @libmorpheus/node\`. Browsers, Deno, Bun, and edge runtimes: \`npm install @libmorpheus/wasm\`. C: release archives on GitHub. No package contains linguistic data, which is acquired apart. Greek is given and returned in Beta Code, not in Greek script.\n\nEvery page of this site is also in Markdown: add \`.md\` to its address, as the links below do.\n\n${
       sections.join("\n\n")
     }\n`,
   );

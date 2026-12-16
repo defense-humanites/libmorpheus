@@ -1,12 +1,12 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Greek text"
-description: "Beta Code, the form in which Greek goes in and comes out: its signs, how to convert Unicode text to it and back, and what the analyzer does with grave accents, elisions, and punctuation."
+description: "Beta Code, the form in which Greek goes in and comes out: its signs, how to convert a text in Greek script to it and back, and what the analyzer does with grave accents, elisions, and punctuation."
 ---
 
 # Greek text
 
-Morpheus reads and writes Greek in Beta Code, and a word in Unicode has no analysis, without an error to say so. This page gives the signs of Beta Code, and converts a text to it and back.
+Morpheus reads and writes Greek in Beta Code, and a word in Greek script has no analysis, without an error to say so. This page gives the signs of Beta Code, and converts a text to it and back.
 
 ## Beta Code
 
@@ -25,7 +25,7 @@ The marks of a letter come in this order: breathing, accent, iota subscript. Wri
 
 ## Convert a text
 
-[greek-conversion](https://greek-conversion.humanites.fr/), a library of the same association, converts Unicode Greek to Beta Code and back, in Python and in JavaScript.
+The [greek-conversion](https://greek-conversion.humanites.fr/) library converts Greek script to Beta Code and back, in Python and in JavaScript.
 
 ```sh [python]
 pip install greek-conversion

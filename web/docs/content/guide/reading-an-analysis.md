@@ -188,4 +188,4 @@ morpheus_result_free(result);
 
 The analyses come in the order in which the engine finds them, which is not one of likelihood, and two may differ by a quantity or a flag alone. To keep the lemmas of a form, remove the duplicates, as [Lemmatize a text](/guide/recipes/lemmatize-a-text) does.
 
-A form without analysis may be a word that the stem library lacks, a misspelling, a form in Unicode rather than in Beta Code, or a form whose accent or capital the analyzer does not accept, which [the options](/guide/analysis-options) can relax.
+A form without analysis may be a word that the stem library lacks, a misspelling, a form in Greek script rather than in Beta Code, or a form whose accent or capital the analyzer does not accept, which [the options](/guide/analysis-options) can relax.
