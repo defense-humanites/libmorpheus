@@ -1,0 +1,293 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* VitePress's default theme in the design system's tokens (tokens.css). */
+:root,
+.dark {
+  --vp-c-bg: var(--surface);
+  --vp-c-bg-alt: var(--surface);
+  --vp-c-bg-elv: var(--surface-raised);
+  --vp-c-bg-soft: var(--surface-raised);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-muted);
+  --vp-c-text-3: var(--ink-muted);
+  --vp-c-border: var(--line);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-brand-1: var(--link);
+  --vp-c-brand-2: var(--link-hover);
+  --vp-c-brand-3: var(--link);
+  --vp-c-brand-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --vp-c-default-soft: var(--surface-raised);
+  --vp-c-neutral: var(--ink);
+  --vp-c-neutral-inverse: var(--surface);
+
+  --vp-font-family-base: var(--face-text);
+  --vp-font-family-mono: var(--face-code);
+
+  --vp-code-color: var(--ink);
+  --vp-code-link-color: var(--link);
+  --vp-code-bg: var(--surface-raised);
+  --vp-code-block-bg: var(--surface-raised);
+  --vp-code-block-color: var(--ink);
+  --vp-code-block-divider-color: var(--line);
+  --vp-code-copy-code-bg: var(--surface-raised);
+  --vp-code-copy-code-border-color: var(--line);
+  --vp-code-copy-code-hover-bg: var(--surface);
+  --vp-code-copy-code-hover-border-color: var(--ink-muted);
+  --vp-code-copy-code-active-text: var(--ink-muted);
+
+  --vp-custom-block-tip-bg: var(--surface-raised);
+  --vp-custom-block-tip-border: var(--line);
+  --vp-custom-block-tip-text: var(--ink);
+  --vp-custom-block-info-bg: var(--surface-raised);
+  --vp-custom-block-info-border: var(--line);
+  --vp-custom-block-info-text: var(--ink);
+  --vp-custom-block-warning-bg: var(--surface-raised);
+  --vp-custom-block-warning-border: var(--accent);
+  --vp-custom-block-warning-text: var(--ink);
+  --vp-custom-block-tip-code-bg: var(--surface);
+  --vp-custom-block-info-code-bg: var(--surface);
+  --vp-custom-block-warning-code-bg: var(--surface);
+
+  --vp-nav-bg-color: var(--surface);
+  --vp-nav-logo-height: 30px;
+  --vp-sidebar-bg-color: var(--surface);
+  --vp-local-search-bg: var(--surface);
+  --vp-local-search-result-bg: var(--surface-raised);
+  --vp-local-search-highlight-bg: var(--link);
+  --vp-local-search-highlight-text: var(--surface);
+  --vp-shadow-3: 0 12px 32px rgb(42 34 25 / 0.14), 0 2px 6px rgb(42 34 25 / 0.08);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Greek in running text: a step above the text around it. */
+[lang="grc"] {
+  font-family: var(--face-greek);
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+/* Titles in Instrument Serif, always in italics and never bold. */
+.vp-doc :is(h1, h2, h3) {
+  font-family: var(--face-title);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.vp-doc h1 {
+  font-size: 44px;
+  line-height: 1.05;
+}
+.vp-doc h2 {
+  margin: 56px 0 16px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+.vp-doc h3 {
+  margin: 36px 0 12px;
+  font-size: 26px;
+  line-height: 1.15;
+}
+@media (min-width: 768px) {
+  .vp-doc h1 {
+    font-size: 56px;
+    line-height: 1;
+  }
+  .vp-doc h2 {
+    font-size: 36px;
+  }
+}
+.vp-doc :is(h1, h2, h3) code {
+  font-size: 0.72em;
+  font-style: normal;
+}
+
+/* The first paragraph of a page introduces it. */
+.vp-doc > div > h1 + p {
+  margin: 20px 0 0;
+  color: var(--ink-muted);
+  font-size: 20px;
+  line-height: 29px;
+  text-wrap: pretty;
+}
+
+.vp-doc a:not(.header-anchor, .action) {
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.vp-doc a:not(.header-anchor, .action):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Square corners, as a stele; 2px on small controls. */
+.vp-doc :not(pre) > code {
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.86em;
+}
+.vp-doc th code {
+  border: 0;
+  padding: 0;
+}
+.vp-doc div[class*="language-"] {
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.vp-doc [class*="language-"] code {
+  font-size: 14px;
+  line-height: 21px;
+}
+.vp-doc [class*="language-"] pre {
+  padding: 16px 0;
+}
+.vp-doc [class*="language-"] > span.lang {
+  color: var(--ink-muted);
+}
+.vp-doc [class*="language-"] > button.copy {
+  border-radius: 2px;
+}
+.custom-block {
+  border-radius: 0;
+}
+.custom-block .custom-block-title {
+  font-weight: 600;
+}
+
+/* Tables on the raised surface, headed by small capitals. */
+.vp-doc table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+.vp-doc :is(tr, tr:nth-child(2n)) {
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.vp-doc thead tr:nth-child(n) {
+  border-top: 0;
+}
+.vp-doc :is(th, td) {
+  padding: 9px 14px;
+  border: 0;
+  background: var(--surface-raised);
+  vertical-align: top;
+}
+.vp-doc th {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+.vp-doc td > code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+}
+.vp-doc :is(td, th)[style*="right"] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Navigation. */
+.VPNavBarTitle .title {
+  border-bottom-color: transparent !important;
+}
+.VPNavBar.has-sidebar .divider-line,
+.VPNavBar .divider-line {
+  background-color: var(--line) !important;
+}
+.VPNavBar .VPNavBarSearch {
+  flex-grow: 1;
+}
+.DocSearch-Button,
+.VPNavBarSearchButton {
+  border-radius: 2px !important;
+}
+.VPSidebarItem.level-0 > .item > .text {
+  color: var(--ink-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+.VPSidebar {
+  border-right: 1px solid var(--line);
+}
+.VPSidebarItem.level-1.is-active > .item > .link > .text {
+  font-weight: 600;
+}
+.pager-link {
+  border-radius: 0 !important;
+  background: var(--surface-raised);
+}
+
+/* The home page: its example in one centred column. */
+.home-example {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+}
+
+.home-example > div > p,
+.home-example > p {
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* The bold and the italics of the code theme, which VitePress leaves out. */
+.vp-code span {
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+}
+.dark .vp-code span {
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+}
+
+/* Definitions: the term, then its definition, on the indent of the lists. */
+.vp-doc dt {
+  margin-top: 16px;
+  font-weight: 600;
+}
+.vp-doc dd {
+  margin: 2px 0 0 20px;
+  line-height: 26px;
+}
+
+/* The search dialog, with the design system's corners, and one button to
+   clear it rather than the browser's beside VitePress's. */
+.VPLocalSearchBox :is(.shell, .search-bar, .result) {
+  border-radius: 2px !important;
+}
+.VPLocalSearchBox .search-input::-webkit-search-cancel-button {
+  display: none;
+}

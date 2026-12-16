@@ -1,0 +1,80 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+title: "Browsers"
+description: "Serve the module and the data as static files, load them in a web worker, and analyze forms without a server."
+---
+
+# Browsers
+
+A page can analyze forms by itself, without a server, once it has loaded the module and the data of a language. Serve both as static files, and run them in a web worker, so that the page never waits.
+
+::: warning Before you publish the data
+To serve a stem library is to redistribute it. Read [Licensing](/reference/licensing#the-stem-data) first.
+:::
+
+## The files to serve
+
+```sh
+npx @libmorpheus/data --dataset perseids --languages lat \
+  --subset runtime --manifest --output ./public/latin
+cp node_modules/@libmorpheus/wasm/dist/morpheus.* ./public/
+```
+
+Serve `morpheus.wasm` with the type `application/wasm`, so that the browser compiles it while it arrives. With a bundler that handles `new URL(…, import.meta.url)`, the two files of the module need no copy.
+
+## The worker
+
+```js [wasm] no-run
+// worker.js
+import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
+
+const ready = (async () => {
+  const morpheus = await createMorpheus({
+    moduleUrl: new URL("/morpheus.mjs", location.href),
+  });
+  const data = new URL("/latin/", location.href);
+  const manifest = await fetch(new URL("stemlib-manifest.json", data));
+  const { files } = await manifest.json();
+  const stemlib = await morpheus.fetchStemlib(
+    data,
+    files.map(({ path }) => path),
+  );
+  return morpheus.open({ stemlib, language: MorpheusLanguage.Latin });
+})();
+
+addEventListener("message", async ({ data: { id, form } }) => {
+  const latin = await ready;
+  const analyses = latin.analyze(form, { strictCase: false });
+  postMessage({ id, analyses });
+});
+```
+
+## The page
+
+```js [wasm] no-run
+const worker = new Worker(new URL("./worker.js", import.meta.url), {
+  type: "module",
+});
+const pending = new Map();
+let last = 0;
+
+worker.addEventListener("message", ({ data: { id, analyses } }) => {
+  pending.get(id)(analyses);
+  pending.delete(id);
+});
+
+function analyze(form) {
+  const { promise, resolve } = Promise.withResolvers();
+  pending.set(++last, resolve);
+  worker.postMessage({ id: last, form });
+  return promise;
+}
+
+console.log(await analyze("rosarum"));
+```
+
+## What the reader downloads
+
+Latin is 3 MiB of data, Greek 7 MiB, and the generation index 14 MiB more, before compression. Serve them compressed, at an address that changes with their version, and let the browser keep them: `Cache-Control: max-age=31536000, immutable`. Load the data when the reader first needs them, not with the page.
+
+The module uses neither threads nor shared memory, and so needs none of the headers that isolate a page.

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+.vitepress/cache/
+.vitepress/dist/
+node_modules/
+# Written at each build by scripts/sync.mjs.
+content/public/
+content/c/api.md
+content/reference/values.md
+content/reference/morphology-flags.md
+content/reference/versions.md
+.examples/

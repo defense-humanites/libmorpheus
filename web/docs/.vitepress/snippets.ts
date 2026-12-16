@@ -1,0 +1,169 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+/**
+ * The Markdown of the language selector.
+ *
+ * - **Snippets.** Code blocks that follow one another, one per language,
+ *   make one snippet with a tab for each language:
+ *
+ *       ```python
+ *       ```
+ *
+ *       ```js [node]
+ *       ```
+ *
+ *       ```js [wasm]
+ *       ```
+ *
+ *       ```c
+ *       ```
+ *
+ *   `js` alone is for both JavaScript packages. Another language, such as a
+ *   shell command, names its reader: ` ```sh [python] `. A language that
+ *   comes twice begins a new snippet.
+ * - **Names.** `:n[skipped_records / skippedRecords / …_skipped_records()]` writes
+ *   a name as the reader's language spells it: Python, JavaScript, C, or,
+ *   with four parts, Python, Node.js, WebAssembly, C.
+ * - **Passages.** `::: for python`, `::: for node wasm`: a passage for the
+ *   readers of these languages alone.
+ *
+ * Every variant is in the page; the stylesheet shows the reader's
+ * (`theme/snippets.css`), from the `data-code` attribute that a script in the
+ * head sets before the page is drawn. Without a choice, Python shows.
+ */
+import container from "markdown-it-container";
+import deflist from "markdown-it-deflist";
+import type MarkdownIt from "markdown-it";
+import { LABELS, NAMES, TABS, type Variant, VARIANTS, variantsOf } from "./languages.ts";
+
+const GREEK =
+  /[Ͱ-Ͽἀ-῿][̀-ͯͰ-Ͽἀ-῿’·]*(?:[ ,]+[Ͱ-Ͽἀ-῿][̀-ͯͰ-Ͽἀ-῿’·]*)*/g;
+
+export function snippets(md: MarkdownIt): void {
+  md.use(deflist);
+  md.use(container, "for", {
+    validate: (params: string) => /^for\s+\w/.test(params.trim()),
+    render(tokens: any[], index: number) {
+      if (tokens[index].nesting !== 1) return "</div>\n";
+      const variants = tokens[index].info.trim().split(/\s+/).slice(1)
+        .flatMap((name: string) => {
+          if (NAMES[name] === undefined) {
+            throw new Error(`unknown language in "for": ${name}`);
+          }
+          return NAMES[name];
+        });
+      return `<div class="only" data-for="${variants.join(" ")}">\n`;
+    },
+  });
+
+  md.core.ruler.push("snippets", (state) => {
+    const html = (content: string) => {
+      const token = new state.Token("html_block", "", 0);
+      token.content = content;
+      return token;
+    };
+    const { tokens } = state;
+    const out: typeof tokens = [];
+    for (let index = 0; index < tokens.length; index++) {
+      const group: { token: (typeof tokens)[number]; variants: readonly Variant[] }[] = [];
+      const seen = new Set<Variant>();
+      for (; index < tokens.length && tokens[index]!.type === "fence"; index++) {
+        const variants = variantsOf(tokens[index]!.info);
+        if (variants.length === 0 || variants.some((variant) => seen.has(variant))) break;
+        variants.forEach((variant) => seen.add(variant));
+        group.push({ token: tokens[index]!, variants });
+      }
+      if (group.length < 2) {
+        for (const { token } of group) out.push(token);
+        if (group.length === 0) out.push(tokens[index]!);
+        else index--;
+        continue;
+      }
+      index--;
+      const has = VARIANTS.filter((variant) => seen.has(variant));
+      out.push(html(
+        `<div class="snippet" data-has="${has.join(" ")}">\n${tabs(has)}`,
+      ));
+      group.forEach(({ token, variants }, position) => {
+        out.push(
+          html(
+            `<div class="variant" data-for="${variants.join(" ")}"${
+              position === 0 ? " data-first" : ""
+            }>\n`,
+          ),
+          token,
+          html("</div>\n"),
+        );
+      });
+      out.push(html("</div>\n"));
+    }
+    state.tokens = out;
+  });
+
+  md.inline.ruler.before("link", "names", (state, silent) => {
+    const match = /^:n\[((?:[^\[\]]|\[[^\[\]]*\])+)\]/.exec(state.src.slice(state.pos));
+    if (match === null) return false;
+    if (!silent) {
+      const token = state.push("html_inline", "", 0);
+      token.content = names(match[1]!.split(" / ")).map(([variants, name]) =>
+        `<code class="name" data-for="${variants.join(" ")}" v-pre>${
+          md.utils.escapeHtml(name)
+        }</code>`
+      ).join("");
+    }
+    state.pos += match[0].length;
+    return true;
+  });
+
+  // Greek in running text: its language, for screen readers and the typeface.
+  md.core.ruler.push("greek", (state) => {
+    state.tokens.forEach((block, index) => {
+      if (block.type !== "inline" || block.children === null) return;
+      if (state.tokens[index - 1]?.type === "heading_open") return;
+      block.children = block.children.flatMap((token) => {
+        if (token.type !== "text" || !/[Ͱ-Ͽἀ-῿]/.test(token.content)) {
+          return [token];
+        }
+        const made = new state.Token("html_inline", "", 0);
+        made.content = md.utils.escapeHtml(token.content).replace(
+          GREEK,
+          (greek) => `<span lang="grc">${greek}</span>`,
+        );
+        return [made];
+      });
+    });
+  });
+}
+
+/** The parts of `:n[…]`, with the variants each is for. */
+export function names(parts: readonly string[]): (readonly [readonly Variant[], string])[] {
+  if (parts.length === 3) {
+    return [[["python"], parts[0]!], [["node", "wasm"], parts[1]!], [["c"], parts[2]!]];
+  }
+  if (parts.length === 4) return VARIANTS.map((variant, index) => [[variant], parts[index]!]);
+  throw new Error(`:n[${parts.join(" / ")}] needs three or four parts`);
+}
+
+/** The tabs of a snippet, for the languages it has. */
+function tabs(has: readonly Variant[]): string {
+  const button = (label: string, variants: readonly Variant[], className: string) =>
+    `<button type="button" class="${className}" data-pick="${variants.join(" ")}">${label}</button>`;
+  const languages = TABS.flatMap(({ label, variants }) => {
+    const present = variants.filter((variant) => has.includes(variant));
+    return present.length === 0 ? [] : [button(label, present, "tab")];
+  });
+  const packages = TABS.flatMap(({ variants }) =>
+    variants.length > 1 && variants.every((variant) => has.includes(variant))
+      ? [
+        `<div class="packages" role="group" aria-label="JavaScript package" data-for="${
+          variants.join(" ")
+        }">${
+          variants.map((variant) => button(LABELS[variant], [variant], "package")).join("")
+        }</div>`,
+      ]
+      : []
+  );
+  return `<div class="tabs"><div class="languages" role="group" aria-label="Language of the snippet">${
+    languages.join("")
+  }</div>${packages.join("")}</div>\n`;
+}

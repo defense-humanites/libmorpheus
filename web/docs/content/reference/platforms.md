@@ -1,0 +1,32 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+title: "Platforms"
+description: "The systems, processors, and versions on which the native library and each package run, and what to do elsewhere."
+---
+
+# Platforms
+
+The native library is published for three platforms, on which the Python and Node.js packages run. WebAssembly covers the others, in JavaScript.
+
+| | C | Python | Node.js | WebAssembly |
+| --- | :---: | :---: | :---: | :---: |
+| Linux x86-64, glibc | yes | yes | yes | yes |
+| Linux aarch64, glibc | yes | yes | yes | yes |
+| macOS on Apple Silicon, from 11.0 | yes | yes | yes | yes |
+| macOS on Intel | – | – | – | yes |
+| Alpine and other musl systems | from source | with a library built from source | – | yes |
+| Windows | – | – | – | yes |
+| Browsers, edge runtimes | – | – | – | yes |
+
+A dash means that nothing is published or tested.
+
+| Package | Runs with |
+| --- | --- |
+| `libmorpheus` on PyPI | Python 3.11 and later. Tested with 3.11, 3.14, and 3.15. |
+| `@libmorpheus/node` | Node.js 20 and later |
+| `@libmorpheus/wasm` | Node.js 20 and later, Deno, Bun, and browsers |
+| `@libmorpheus/data` | Node.js 20 and later, Deno 2, and Bun |
+
+On Alpine, the library is built and tested at each release, but not published. [Building from source](/c/building) applies there. The commands that acquire the library refuse a platform for which there is none, rather than install one that would not load.
+
+The engine needs a little-endian processor, of 64 bits for the native library. [The platform notes](https://github.com/defense-humanites/libmorpheus/blob/main/docs/portability.md) of the repository say how each is tested.

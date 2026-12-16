@@ -1,0 +1,372 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+/**
+ * The reference pages made from the sources, at each build:
+ *
+ * - `reference/values.md`, every value of the analyses, the filters, the
+ *   options, and the statuses, with its code and its constant in each
+ *   language, from `morpheus.h`;
+ * - `reference/morphology-flags.md`, the flags, with an example of each;
+ * - `reference/versions.md`, the versions this documentation describes;
+ * - `c/api.md`, the functions and types of `morpheus.h` and `compat.h`, with
+ *   the comments of the headers.
+ *
+ * The names of the Python and Node.js constants are made from those of the C
+ * header, then looked up, with their values, in the sources of the bindings:
+ * the build fails when one is missing or differs.
+ */
+import { readFile, writeFile } from "node:fs/promises";
+import { convert } from "@humanities/greek-conversion";
+import { FLAG_EXAMPLES } from "./flag_examples.mjs";
+import { VERSIONS } from "./versions.mjs";
+
+const ROOT = new URL("../../../", import.meta.url);
+const CONTENT = new URL("../content/", import.meta.url);
+const read = (path) => readFile(new URL(path, ROOT), "utf8");
+
+const pascal = (name) =>
+  name.toLowerCase().replace(/(^|_)([a-z])/g, (_, __, letter) => letter.toUpperCase());
+const dashed = (name) => name.toLowerCase().replaceAll("_", "-");
+const camel = (name) => name.toLowerCase().replace(/_([a-z])/g, (_, l) => l.toUpperCase());
+
+function front(title, description) {
+  return `---\n# SPDX-License-Identifier: AGPL-3.0-or-later\ntitle: ${JSON.stringify(title)}\ndescription: ${
+    JSON.stringify(description)
+  }\neditLink: false\n---\n\n# ${title}\n`;
+}
+
+/** The numeric macros and enumerators of the header, resolved. */
+function constants(header) {
+  const values = new Map();
+  const text = header.replace(/\\\n/g, " ");
+  for (const [, name, body] of text.matchAll(/^#define (MORPHEUS_\w+)[ \t]+(.+)$/gm)) {
+    const expression = body
+      .replace(/UINT(?:32|64)_C\((\w+)\)/g, "$1")
+      .replace(/\(morpheus_options\)/g, "")
+      .replace(/(\d)u\b/g, "$1")
+      .replace(/MORPHEUS_\w+/g, (other) => {
+        if (!values.has(other)) throw new Error(`${name} uses ${other}, unknown`);
+        return String(values.get(other));
+      });
+    if (!/^[\d\s()|<+-]+$/.test(expression)) continue;
+    values.set(
+      name,
+      Function(`return ${expression.replace(/\b0+(?=[0-7])/g, "0o").replace(/\b(\d+|0o\d+)\b/g, "$1n")}`)(),
+    );
+  }
+  for (const [, name, value] of text.matchAll(/^\s+(MORPHEUS_\w+)=(\d+),?$/gm)) {
+    values.set(name, BigInt(value));
+  }
+  return values;
+}
+
+/** Python's enumerations, from the source of the binding. */
+function pythonEnums(source) {
+  const enums = new Map();
+  for (const [, name, body] of source.matchAll(/^class (\w+)\(Int(?:Enum|Flag)\):\n((?: {4}.+\n)+)/gm)) {
+    const members = new Map();
+    for (const [, key, expression] of body.matchAll(/^ {4}([A-Z_]+) = (.+)$/gm)) {
+      members.set(
+        key,
+        BigInt(Function(`return ${expression.replace(/[A-Z_]+/g, (other) => String(members.get(other)))}`)()),
+      );
+    }
+    enums.set(name, members);
+  }
+  return enums;
+}
+
+/** [title, C prefix, Python class, JavaScript object, introduction, record field] */
+const GROUPS = [
+  ["Part of speech", "PART_OF_SPEECH", "PartOfSpeech", "MorpheusPartOfSpeech",
+    "One value. A stem library's generic indeclinable class gives `unknown`: it names no part of speech.", ["part_of_speech", "partOfSpeech"]],
+  ["Person", "PERSON", "Person", "MorpheusPerson", "One value, for finite verbs and personal pronouns.", ["person", "person"]],
+  ["Number", "NUMBER", "Number", "MorpheusNumber", "One value.", ["grammatical_number", "grammaticalNumber"]],
+  ["Gender", "GENDER", "Gender", "MorpheusGender",
+    "A mask: a form of two genders, such as τῶν, has both. `adverbial` marks a form used as an adverb.", ["genders", "genders"]],
+  ["Case", "CASE", "Case", "MorpheusCase",
+    "A mask: a form that serves for several cases, such as a neuter, has them all. The ablative is Latin's.", ["grammatical_cases", "grammaticalCases"]],
+  ["Tense", "TENSE", "Tense", "MorpheusTense", "One value. The past absolute is Italian's.", ["tense", "tense"]],
+  ["Mood", "MOOD", "Mood", "MorpheusMood",
+    "One value, infinitive, participle, gerundive, and supine among them.", ["mood", "mood"]],
+  ["Voice", "VOICE", "Voice", "MorpheusVoice",
+    "A mask: the two combined values have a name of their own, which replaces those of their parts.", ["voices", "voices"]],
+  ["Degree", "DEGREE", "Degree", "MorpheusDegree", "One value, for adjectives and adverbs.", ["degree", "degree"]],
+  ["Dialect", "DIALECT", "Dialect", "MorpheusDialect",
+    "A mask. No dialect means no restriction, not an unknown one. `epic` is `homeric` and `non-homeric-epic` together, and replaces them.", ["dialects", "dialects"]],
+  ["Region", "REGION", "GeographicRegion", "MorpheusGeographicRegion",
+    "A mask, for the few forms that the stem library assigns to a region.", ["geographic_regions", "geographicRegions"]],
+];
+const SKIPPED = new Set(["MORPHEUS_DIALECT_KNOWN_MASK"]);
+
+function constantCell(values, enums, declarations, group, key, prefix) {
+  const [, , python, js] = group;
+  const name = `MORPHEUS_${prefix}_${key}`;
+  const value = values.get(name);
+  if (enums.get(python)?.get(key) !== value) {
+    throw new Error(`Python: ${python}.${key} is not ${name} (${value})`);
+  }
+  const block = declarations.match(new RegExp(`const ${js}: \\{([\\s\\S]*?)\\n\\};`))?.[1] ?? "";
+  const declared = block.match(new RegExp(`readonly ${pascal(key)}: (\\d+|bigint|number)`))?.[1];
+  if (declared === undefined || (/^\d+$/.test(declared) && BigInt(declared) !== value)) {
+    throw new Error(`Node.js: ${js}.${pascal(key)} is not ${name} (${value})`);
+  }
+  return { name, value, python: `${python}.${key}`, node: `${js}.${pascal(key)}` };
+}
+
+export async function generateReference() {
+  const header = await read("include/morpheus/morpheus.h");
+  const compat = await read("include/morpheus/compat.h");
+  const types = await read("bindings/python/src/libmorpheus/_types.py");
+  const declarations = await read("bindings/js/node/index.d.ts");
+  const values = constants(header);
+  const enums = pythonEnums(types);
+
+  const keysOf = (prefix) =>
+    [...values.keys()].filter((name) =>
+      name.startsWith(`MORPHEUS_${prefix}_`) && !SKIPPED.has(name)
+    ).map((name) => name.slice(`MORPHEUS_${prefix}_`.length));
+
+  // Values -----------------------------------------------------------------
+  const page = [front(
+    "Values and codes",
+    "Every value of an analysis, with its name, its numeric code, and its constant in Python, JavaScript, and C: parts of speech, cases, tenses, dialects, options, and statuses.",
+  )];
+  page.push(`This page lists every value of an analysis: its name, which Python and Node.js return, its code, which WebAssembly and C return, and its constant, which the filters of generation and the options take.
+
+The raw records of Python and Node.js have the codes too. The page is generated from the C header.
+
+A value is either **one** of a list, to compare for equality, or a **mask**, in which several values combine as bits: a tuple in Python and an array in Node.js; in WebAssembly and C, test each with \`&\`. Code 0 stands for a value that does not apply, ${"`None`"} in Python and \`null\` in Node.js, or, for a mask, for no value.
+
+::: for wasm
+\`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusOption\`, but no constants for the values of an analysis: write the codes below.
+:::
+`);
+  for (const group of GROUPS) {
+    const [title, prefix, , , introduction, [python, js]] = group;
+    page.push(`## ${title}\n\n:n[${python} / ${js} / ${camel(prefix === "REGION" ? "GEOGRAPHIC_REGION" : prefix === "CASE" ? "GRAMMATICAL_CASE" : prefix)} / ${
+      prefix === "REGION" ? "geographic_region" : prefix === "CASE" ? "grammatical_case" : prefix.toLowerCase()
+    }]. ${introduction}\n`);
+    const rows = keysOf(prefix).map((key) =>
+      [key, constantCell(values, enums, declarations, group, key, prefix)]
+    ).filter(([, { value }]) => value !== 0n || prefix === "PART_OF_SPEECH");
+    page.push(`| Name | Code | Constant |\n| --- | ---: | --- |\n${
+      rows.map(([key, { value, python, node, name }]) =>
+        `| \`${dashed(key)}\` | ${value} | :n[${python} / ${node} / ${value} / ${name}] |`
+      ).join("\n")
+    }\n`);
+  }
+
+  const options = ["Options", "OPTION", "Option", "MorpheusOption"];
+  const effects = {
+    STRICT_CASE: "Requires the capitalization given",
+    IGNORE_ACCENTS: "Falls back to a search without accents",
+    VERBS_ONLY: "Keeps verbal forms only",
+    NO_CRASIS: "Does not undo crasis",
+    QUICK: "Stops at the first dictionary class that answers",
+    HQ_DICTIONARY: "Uses the optional HQ dictionary, which no acquired dataset holds",
+  };
+  const optionKeys = keysOf("OPTION").filter((key) => !/^DIALECT_(SHIFT|MASK)$/.test(key));
+  page.push(`## Analysis options {#options}\n\nBits that combine with \`|\`, described in [Analysis options](/guide/analysis-options).\n\n| Effect | Constant |\n| --- | --- |\n${
+    optionKeys.map((key) => {
+      const { python, node, name } = constantCell(values, enums, declarations, options, key, "OPTION");
+      const effect = effects[key] ?? `Restricts to the \`${dashed(key.slice(8))}\` dialect`;
+      if (effect.includes("undefined")) throw new Error(key);
+      return `| ${effect} | :n[${python} / ${node} / ${node} / ${name}] |`;
+    }).join("\n")
+  }\n`);
+
+  const language = ["Language", "LANGUAGE", "Language", "MorpheusLanguage"];
+  page.push(`## Languages\n\nItalian is in the engine, but none of the datasets that the packages acquire holds it.\n\n| Language | Code | Constant |\n| --- | ---: | --- |\n${
+    keysOf("LANGUAGE").map((key) => {
+      const cell = constantCell(values, enums, declarations, language, key, "LANGUAGE");
+      return `| ${pascal(key)} | ${cell.value} | :n[${cell.python} / ${cell.node} / ${cell.name}] |`;
+    }).join("\n")
+  }\n`);
+
+  const statuses = header.match(/typedef enum \{\n([\s\S]*?)\} morpheus_status;/)[1]
+    .matchAll(/MORPHEUS_(\w+)=(\d+)/g);
+  const python = enums.get("Status");
+  page.push(`## Statuses\n\nThe reasons of a failure, described in [Errors](/guide/errors).\n\n| Code | Constant |\n| ---: | --- |\n${
+    [...statuses].map(([, key, value]) => {
+      if (python.get(key) !== BigInt(value)) throw new Error(`Python: Status.${key}`);
+      if (!declarations.includes(`readonly ${pascal(key)}: ${value}`)) throw new Error(`Node.js: ${key}`);
+      return `| ${value} | :n[Status.${key} / MorpheusStatus.${pascal(key)} / MORPHEUS_${key}] |`;
+    }).join("\n")
+  }`);
+  await writeFile(new URL("reference/values.md", CONTENT), `${page.join("\n")}\n`);
+
+  // Flags ------------------------------------------------------------------
+  const listed = [...types.match(/MORPH_FLAG_NAMES = \(([\s\S]*?)\n\)/)[1].matchAll(/"([\w-]+)"/g)]
+    .map(([, name]) => name);
+  const count = Number(values.get("MORPHEUS_MORPH_FLAG_COUNT"));
+  const flags = keysOf("MORPH_FLAG").filter((key) => !/^(COUNT|CAPACITY)$/.test(key));
+  if (flags.length !== count || listed.length !== count) {
+    throw new Error(`${flags.length} flags in C and ${listed.length} in Python, not ${count}`);
+  }
+  for (const name of Object.keys(FLAG_EXAMPLES)) {
+    if (!listed.includes(name)) throw new Error(`no flag ${name}`);
+  }
+  const greek = (beta) => convert(beta, "beta-code", "greek");
+  const rows = flags.map((key) => {
+    const index = Number(values.get(`MORPHEUS_MORPH_FLAG_${key}`));
+    const name = listed[index];
+    if (!declarations.includes(`"${name}"`)) throw new Error(`Node.js: no flag ${name}`);
+    const example = FLAG_EXAMPLES[name];
+    const [form, lemma] = example ?? [];
+    const shown = example === undefined
+      ? "–"
+      : form === lemma
+      ? greek(form)
+      : `${greek(form)}, from ${greek(lemma)}`;
+    return [name, index, key, shown];
+  });
+  await writeFile(
+    new URL("reference/morphology-flags.md", CONTENT),
+    `${
+      front(
+        "Morphology flags",
+        `The ${count} flags that an analysis or a generated form can carry, such as an augment, a preverb variant, or a movable nu, with their index and an example of each.`,
+      )
+    }
+An analysis and a generated form carry flags that say how the form is made: its augment, the variant of its preverb, its accent, the register of its stem. There are ${count} of them, and a form has those of its preverb, augment, stem, and ending together. This page is generated from the C header.
+
+:n[morph_flags / morphFlags / morphFlags / morph_flags] gives them by name in Python and Node.js. In WebAssembly, in C, and in the raw records, it is a set of bits on ${values.get("MORPHEUS_MORPH_FLAG_CAPACITY")} bytes: flag *n* is bit \`1 << (n % 8)\` of byte \`n / 8\`. [Records and ABI](/c/records-and-abi#morphology-flags) shows how to test one.
+
+The examples are forms that the analysis of the Alpheios stem library flags so, with their lemma; a dash means that this documentation has no example to give. The stem library, not the library, decides which stems carry a flag such as \`late\` or \`rare\`.
+
+| Flag | Index | Example | C constant |
+| --- | ---: | --- | --- |
+${rows.map(([name, index, key, shown]) => `| \`${name}\` | ${index} | ${shown} | \`…_${key}\` |`).join("\n")}
+
+The C constants begin with \`MORPHEUS_MORPH_FLAG\`: \`MORPHEUS_MORPH_FLAG_APOCOPE\`.
+`,
+  );
+
+  // Versions ---------------------------------------------------------------
+  await writeFile(
+    new URL("reference/versions.md", CONTENT),
+    `${
+      front(
+        "Versions and compatibility",
+        "The versions this documentation describes, how the packages and the native library are versioned, and what a new version may change.",
+      )
+    }
+The native library and each package have a version of their own. This page gives the versions this documentation describes, with which all its examples are run, and what each declares.
+
+| Package | Version | Declares |
+| --- | --- | --- |
+| Native library | ${VERSIONS.native} | C ABI ${VERSIONS.abi} |
+| \`libmorpheus\` on PyPI | ${VERSIONS.python} | Native ${VERSIONS.native}, C ABI ${VERSIONS.abi} |
+| \`@libmorpheus/node\` on npm | ${VERSIONS.node} | Native ${VERSIONS.native}, C ABI ${VERSIONS.abi}, data ${VERSIONS.data} |
+| \`@libmorpheus/wasm\` on npm and JSR | ${VERSIONS.wasm} | Native ${VERSIONS.native}, compiled in, C ABI ${VERSIONS.abi} |
+| \`@libmorpheus/data\` on npm and JSR | ${VERSIONS.data} | Pinned revisions of both datasets |
+
+## What a binding declares
+
+The Python and Node.js packages hold no native library: each declares the release it was qualified with, which its setup command acquires, and the version of the C ABI it needs, which it checks when it loads a library. :n[MORPHEUS_PYTHON_VERSION / MORPHEUS_NODE_VERSION / MORPHEUS_WASM_VERSION / MORPHEUS_ABI_VERSION] gives the version at run time. The WebAssembly module has the native library compiled in.
+
+A package may load another native release of the same ABI, but an option that a later release added needs that release: the one that leaves out the variants of a preverb needs 0.6.0.
+
+## What a version may change
+
+- **The C ABI.** Within ABI ${VERSIONS.abi}, functions and constants may be added; none is removed or given another meaning, and the records keep their layout. Any other change makes a new ABI.
+- **Before 1.0.0.** A minor version may change results or the interface of a package. A patch version keeps the interface, and changes a result only to correct it. The [changelog](https://github.com/defense-humanites/libmorpheus/blob/main/CHANGELOG.md) lists the changes of the native library, and the [releases](https://github.com/defense-humanites/libmorpheus/releases) those of each package.
+- **Generation** is experimental: what it returns for a lemma may still change from one minor version to the next.
+- **The stem libraries** are pinned to a revision, which a new version of a package may move: the analyses then change with the data, not with the code. The receipt that each acquisition writes gives the revision.
+`,
+  );
+
+  // C API ------------------------------------------------------------------
+  await writeFile(new URL("c/api.md", CONTENT), cApi(header, compat));
+}
+
+/** A comment of the header in Markdown. */
+function prose(comment) {
+  const text = comment.replace(/^\/\*\*+/, "").replace(/\*\/$/, "")
+    .split("\n").map((line) => line.replace(/^\s*\* ?/, "").trim()).join("\n").trim();
+  return text.split(/\n\n+/).map((paragraph) => {
+    const line = paragraph.replace(/\n/g, " ").trim()
+      .replace(/@p (\w+)/g, "`$1`")
+      .replace(/(^|[\s(])(morpheus_\w+(?:\(\))?|MORPHEUS_\w+|NULL|NUL|struct_size|result_limit|buffer_size|options|\*\w+|config->\w+)(?=[\s.,;:)]|$)/g, (whole, before, name) =>
+        name === "NUL" || name === "options" ? whole : `${before}\`${name}\``)
+      .replace("<stemlib_path>/gener.index", "`<stemlib_path>/gener.index`");
+    return line.startsWith("@warning ")
+      ? `::: warning\n${line.slice(9)}\n:::`
+      : line;
+  }).join("\n\n");
+}
+
+const FUNCTION_GROUPS = [
+  ["Library", /^morpheus_(abi_version|analysis_size|generation_size|status_message)$/],
+  ["Contexts", /^morpheus_(open|open_path|close)$/],
+  ["Analysis", /^morpheus_(analyze|result_\w+)$/],
+  ["Generation", /^morpheus_(generate|generation_result_\w+)$/],
+];
+
+function cApi(header, compat) {
+  const functions = [...header.matchAll(
+    /(\/\*\*(?:(?!\*\/)[\s\S])*\*\/)\nMORPHEUS_API ([\s\S]*?);/g,
+  )].map(([, comment, declaration]) => ({
+    comment,
+    declaration: `${declaration};`,
+    name: declaration.match(/(morpheus_\w+)\(/)[1],
+  }));
+  const declared = header.match(/^MORPHEUS_API /gm).length;
+  if (functions.length !== declared) {
+    throw new Error(`${functions.length} documented functions of ${declared}`);
+  }
+  const out = [
+    front(
+      "C API",
+      "Every function, structure, and type of morpheus.h, with the comments of the header, and the declarations of the compatibility API.",
+    ),
+    `The functions and structures of \`<morpheus/morpheus.h>\`, with the comments of the header, from which this page is generated. The enumerations and masks are in [Values and codes](/reference/values) and [Morphology flags](/reference/morphology-flags). [Memory and ownership](/c/memory-and-ownership) says who frees what, and [Errors](/guide/errors) what each status means.\n`,
+  ];
+  const placed = new Set();
+  for (const [title, pattern] of FUNCTION_GROUPS) {
+    out.push(`## ${title}\n`);
+    for (const { name, comment, declaration } of functions) {
+      if (!pattern.test(name)) continue;
+      placed.add(name);
+      out.push(`### \`${name}()\` {#${name}}\n\n\`\`\`c\n${declaration}\n\`\`\`\n\n${prose(comment)}\n`);
+    }
+  }
+  for (const { name } of functions) {
+    if (!placed.has(name)) throw new Error(`${name} has no group in the C API page`);
+  }
+  out.push("## Structures\n");
+  for (const [, comment, body, name] of header.matchAll(
+    /(\/\*\*(?:(?!\*\/)[\s\S])*\*\/)\ntypedef struct \{\n([\s\S]*?)\n\} (\w+);/g,
+  )) {
+    out.push(
+      `### \`${name}\` {#${name}}\n\n${prose(comment)}\n\n\`\`\`c\ntypedef struct {\n${body}\n} ${name};\n\`\`\`\n`,
+    );
+  }
+  const capacity = (name) => header.match(new RegExp(`#define ${name} (.+)`))[1];
+  out.push(`## Capacities and limits
+
+\`\`\`c
+${
+    [
+      "MORPHEUS_ABI_VERSION",
+      "MORPHEUS_TEXT_CAPACITY",
+      "MORPHEUS_DOMAIN_CAPACITY",
+      "MORPHEUS_MORPH_FLAG_COUNT",
+      "MORPHEUS_MORPH_FLAG_CAPACITY",
+      "MORPHEUS_GENERATION_OPTIONS_VERSION",
+      "MORPHEUS_GENERATION_DEFAULT_LIMIT",
+      "MORPHEUS_GENERATION_MAX_LIMIT",
+    ].map((name) => `#define ${name} ${capacity(name)}`).join("\n")
+  }
+\`\`\`
+
+The macros of the truncated fields begin with \`MORPHEUS_TRUNCATED_\`, and those of the generation flags are \`MORPHEUS_GENERATION_EXCLUDE_DUALS\` and \`MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS\`.
+`);
+  const declarations = compat.slice(
+    compat.indexOf("typedef struct morpheus_compat_output"),
+    compat.lastIndexOf("#ifdef __cplusplus"),
+  ).replace(/MORPHEUS_API /g, "").trim();
+  out.push(`## Compatibility API\n\n\`<morpheus/compat.h>\` gives the text output of the historical \`cruncher\`, as [cruncher and the compatibility API](/c/cruncher) explains.\n\n\`\`\`c\n${declarations}\n\`\`\``);
+  return `${out.join("\n")}\n`;
+}

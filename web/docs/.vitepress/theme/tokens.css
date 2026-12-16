@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * The tokens of the libmorpheus design system: Calcaire (light) and Terre
+ * d'ombre (dark), which follow the system's appearance. Instrument Serif in
+ * italics for titles, Inter for text, Noto Serif for Greek, the system's
+ * monospace for code and Beta Code.
+ */
+:root {
+  --surface: #e9e1d2;
+  --surface-raised: #f1ebdf;
+  --line: #cdbfa8;
+  --ink: #2a2219;
+  --ink-muted: #5c4a36;
+  --link: #6b4423;
+  --link-hover: #4a3020;
+  --focus-ring: #6b4423;
+  --accent: #a67c52;
+  --face-title: "Instrument Serif", Georgia, serif;
+  --face-text: Inter, system-ui, sans-serif;
+  --face-greek: "Noto Serif Variable", Georgia, serif;
+  /* The system's monospace has no polytonic Greek everywhere: Noto Sans Mono
+     supplies it, and the Greek letters around it, so that a word keeps one
+     face. */
+  --face-code: "Greek Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.dark {
+  --surface: #2a2219;
+  --surface-raised: #362c21;
+  --line: #4a3e30;
+  --ink: #f0e2c6;
+  --ink-muted: #c9b8a0;
+  --link: #e0be8f;
+  --link-hover: #f0e2c6;
+  --focus-ring: #e8d1a6;
+  --accent: #a67c52;
+}
+@font-face {
+  font-family: "Greek Code";
+  src: url("@fontsource-variable/noto-sans-mono/files/noto-sans-mono-greek-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Greek Code";
+  src: url("@fontsource-variable/noto-sans-mono/files/noto-sans-mono-greek-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1F00-1FFF;
+}
