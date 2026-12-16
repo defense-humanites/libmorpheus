@@ -180,6 +180,66 @@ The maintainer decided the four questions the close had left.
 
 Nothing is promoted by these decisions.
 
+### After decision 1 — 16 December 2026
+
+Decision 1 led to a third extension,
+[cited witness records](latin-cited-witness-records-extension.md): a
+witness record enters the candidate when the article of its lemma attests
+it. It copies 39 records and removes none. Over LISTALL, against the same
+controlled baseline (receipt `qualification/latin-combined-candidate-24b4d8b.json`):
+
+| Measure | Two extensions | Three extensions |
+| --- | ---: | ---: |
+| Fingerprint | `bcf4f7f4…` | `71d680e7…` |
+| LISTALL forms recognized | 854,944 | 856,699 |
+| Baseline forms recognized | 833,586 | 835,341 |
+| Baseline forms not recognized | 4,402 (0.53 %) | **2,647** (0.32 %) |
+| Lemmas with such forms | 95 | 63 |
+| Forms recognized beyond the baseline | 21,358 | 21,358 |
+| Baseline readings kept | 2,017,334 (98.41 %) | 2,023,595 (98.71 %) |
+| Baseline readings removed | 32,685 | 26,424 |
+
+The [residual loss attribution](latin-residual-loss-attribution.md) of the
+three-extension candidate (receipt
+`qualification/latin-residual-loss-attribution-8ecda11.json`) distributes
+the 2,647 forms as follows. A form is counted under each heading it has, so
+the headings sum to 2,704.
+
+| Heading | Two extensions | Three extensions |
+| --- | ---: | ---: |
+| Changed-definition dossiers (decision 1) | 2,249 forms, 39 lemmas | **1,130**, 24 |
+| Native compositions, hyphenated (decision 2) | 1,107, 31 | 798, 19 |
+| Native compositions, mapped (decision 2) | 416, 7 | 352, 6 |
+| Deponent article for an active lemma (decision 4) | 312, 8 | 312, 8 |
+| No inflection field (decision 4) | 288, 4 | 53, 1 |
+| No projected header (decision 4) | 31, 3 | 31, 3 |
+| Bare infinitive (decision 4) | 29, 2 | 1, 1 |
+| Several inflection fields (decision 4) | 27, 1 | 27, 1 |
+
+- **Decision 1.** The 1,130 dossier forms that remain were read through 35
+  witness stems. The article writes nothing of 20 of them (353 forms), only
+  an alternate spelling of the header for six (306), and a word elsewhere
+  in its text for three (186). Three stems have a word in the head and one
+  in a Latin quotation (155 forms); four stems, carrying 155 forms, are
+  written by the candidate block already, so their forms are lost for
+  another reason the rule does not reach. One lemma joins no single header
+  (130 forms).
+- **Decision 2.** 1,150 composition forms remain under 25 names. 806 still
+  follow their base: 550 on a dossier stem the candidate block lacks, 256
+  on a base without candidate block. 207 are lost although the block of
+  the base writes the stem, and 137 have a base the screen does not
+  identify.
+- **Decision 4.** The active forms under a deponent article (312) do not
+  move: their lemmas have no article of their own, and no lemma-identity
+  rule was added. The lemmas without principal parts fall from 288 forms
+  to 53.
+- On recognized forms, 4,269 removed readings agree with no candidate
+  reading (4,920 before), 2,511 of them under dossiers.
+
+This is where the research stands. What remains rests on stems the
+articles do not attest, on lemmas with no article of their own, and on
+the losses this screen does not explain.
+
 ## 1. Changed-definition dossiers — 2,249 lost forms, 39 lemmas
 
 **Decided on 10 December 2026: per dossier.** A witness record enters only
