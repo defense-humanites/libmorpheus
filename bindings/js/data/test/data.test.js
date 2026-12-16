@@ -14,7 +14,7 @@ import {
   selectFiles,
   sha256,
 } from "../internal/data-internal.js";
-import { isRuntimeFile, selectLanguages } from "../internal/runtime-subset.js";
+import { isLanguageFile, isRuntimeFile, selectLanguages } from "../internal/runtime-subset.js";
 import { MORPHEUS_DATASETS, parseMorpheusDataArgs } from "../data.js";
 
 function writeString(buffer, offset, length, value) {
@@ -120,6 +120,31 @@ test("the full subset writes the verified tree, its license and a receipt", asyn
     );
     assert.deepEqual(JSON.parse(await readFile(join(output, RECEIPT_FILE), "utf8")), receipt);
   });
+});
+
+test("the full subset keeps only the selected languages", async () => {
+  await withOutput("full-language", async (output) => {
+    const { compressed, definition, entries } = fixture();
+    const receipt = await acquireMorpheusDataWithDependencies(
+      { dataset: "perseids", output, languages: ["lat"] },
+      { datasets: { perseids: definition }, fetch: async () => new Response(compressed) },
+    );
+    const expected = entries.map(([path]) => path).filter((path) => !path.startsWith("Greek/"));
+    assert.ok(expected.length > 0 && expected.length < entries.length);
+    assert.deepEqual(receipt.languages, ["lat"]);
+    assert.equal(receipt.files.count, entries.length);
+    assert.equal(receipt.subset.name, "full");
+    assert.equal(receipt.subset.count, expected.length);
+    assert.notEqual(receipt.subset.treeSha256, definition.treeSha256);
+    assert.deepEqual(await listFiles(output), [RECEIPT_FILE, "UPSTREAM-LICENSE", ...expected].sort());
+  });
+});
+
+test("a file that belongs to no language is kept with any of them", () => {
+  assert.equal(isLanguageFile("README", ["lat"]), true);
+  assert.equal(isLanguageFile("shared/table", ["lat"]), true);
+  assert.equal(isLanguageFile("Latin/derivs/source", ["lat"]), true);
+  assert.equal(isLanguageFile("Greek/derivs/source", ["lat"]), false);
 });
 
 test("the runtime subset keeps only what the runtime reads, for the selected languages", async () => {

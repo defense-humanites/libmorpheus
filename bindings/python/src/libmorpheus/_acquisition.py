@@ -43,6 +43,7 @@ from ._manifest import (
     NATIVE_RECEIPT_FILE,
     Dataset,
     NativeTarget,
+    is_language_file,
     is_runtime_file,
     select_languages,
     select_native_target,
@@ -404,13 +405,12 @@ def _download_dataset(definition: Dataset, fetch: Fetcher) -> bytes:
 
 
 def select_files(files: Mapping[str, bytes], subset: str, languages: tuple[str, ...]) -> dict[str, bytes]:
-    """The files to write out of the verified ``files``: the whole tree, or
-    the runtime subset of the selected languages, in the dataset's order."""
-    if subset == "full":
-        return dict(files)
-    if subset != "runtime":
+    """The files to write out of the verified ``files``: every file of the
+    selected languages, or their runtime subset, in the dataset's order."""
+    if subset not in ("full", "runtime"):
         raise ValueError(f"unsupported subset: {subset}")
-    return {path: content for path, content in files.items() if is_runtime_file(path, languages)}
+    is_selected = is_language_file if subset == "full" else is_runtime_file
+    return {path: content for path, content in files.items() if is_selected(path, languages)}
 
 
 def _manifest_of(files: Mapping[str, bytes], receipt: Mapping[str, Any]) -> dict[str, Any]:

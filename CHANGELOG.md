@@ -20,6 +20,11 @@ the corpus.
 
 ### Fixed
 
+- `libmorpheus-data --languages` (`@libmorpheus/data` and the Python package)
+  keeps only the languages named in the `full` subset too. It wrote the whole
+  dataset unless `--subset runtime` was given, while the receipt named the
+  languages asked for (#124). The files written without `--languages` are
+  unchanged.
 - The longest words a request may hold, of 57 to 59 bytes, no longer write
   past the buffers of the engine, nor end in `MORPHEUS_INTERNAL_ERROR` for
   that reason. The engine spells a word longer than it was given; its buffers

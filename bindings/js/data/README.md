@@ -53,7 +53,7 @@ Under Deno, `-A` can be narrowed to
 |---|---|
 | `--dataset <alpheios\|perseids>` | Alpheios: Greek, generation supported. Perseids: Greek and Latin. |
 | `--output <directory>` | Created by the command; an existing path is refused. |
-| `--subset <full\|runtime>` | `full` (default) writes the whole dataset; `runtime` only what libmorpheus reads. |
+| `--subset <full\|runtime>` | `full` (default) writes every file of the languages kept; `runtime` only what libmorpheus reads. |
 | `--languages <grc,lat>` | Keep only these ISO 639-3 languages (default: all of the dataset). |
 | `--with-gener` | Build `gener.index` for experimental Greek generation (Alpheios only). |
 | `--manifest` | Also write `stemlib-manifest.json`: every written file with its size and SHA-256. |

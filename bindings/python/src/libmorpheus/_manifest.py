@@ -144,18 +144,28 @@ _RUNTIME_FILE = re.compile(
 )
 
 
+def _language_of(path: str) -> str | None:
+    """The language whose directory holds ``path``, or None if none does."""
+    directory, separator, _ = path.partition("/")
+    for code, name in LANGUAGE_DIRECTORIES.items():
+        if separator and name == directory:
+            return code
+    return None
+
+
+def is_language_file(path: str, languages: tuple[str, ...] | list[str]) -> bool:
+    """Whether the full subset of ``languages`` keeps ``path``: all but the
+    directories of the other languages."""
+    language = _language_of(path)
+    return language is None or language in languages
+
+
 def is_runtime_file(path: str, languages: tuple[str, ...] | list[str]) -> bool:
     """Whether ``path`` (relative to the stemlib root) is read at run time
     for one of ``languages``."""
     if path == "gener.index":
         return True
-    directory, separator, rest = path.partition("/")
-    if not separator:
-        return False
-    for code, name in LANGUAGE_DIRECTORIES.items():
-        if name == directory:
-            return code in languages and _RUNTIME_FILE.match(rest) is not None
-    return False
+    return _language_of(path) in languages and _RUNTIME_FILE.match(path.partition("/")[2]) is not None
 
 
 def select_languages(requested: list[str] | tuple[str, ...] | None, available: tuple[str, ...]) -> tuple[str, ...]:
@@ -191,6 +201,7 @@ __all__ = [
     "NATIVE_RECEIPT_FILE",
     "NATIVE_TARGETS",
     "NativeTarget",
+    "is_language_file",
     "is_runtime_file",
     "select_languages",
     "select_native_target",

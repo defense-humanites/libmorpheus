@@ -22,6 +22,7 @@ from libmorpheus._manifest import (
     GENER_INDEX_SHA256,
     MORPHEUS_NATIVE_VERSION,
     Dataset,
+    is_language_file,
     is_runtime_file,
     select_languages,
     select_native_target,
@@ -253,6 +254,22 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertEqual(manifest["schema"], 1)
         self.assertEqual([entry["path"] for entry in manifest["files"]], ["Latin/rule_files/ending", "Latin/stemsrc/vbs.cmp.ml"])
         self.assertEqual(manifest["files"][1]["sha256"], sha256(b"compounds"))
+
+    def test_full_subset_keeps_only_the_selected_languages(self) -> None:
+        output = self.parent / "latin"
+        receipt = acquire_data("synthetic", output, languages=["lat"], fetch=self.fetch, datasets=self.datasets)
+        written = sorted(path.relative_to(output).as_posix() for path in output.rglob("*") if path.is_file())
+        self.assertEqual(written, [
+            "Latin/rule_files/ending", "Latin/stemsrc/ls.nom", "Latin/stemsrc/vbs.cmp.ml",
+            "MORPHEUS-DATA.json", "UPSTREAM-LICENSE",
+        ])
+        self.assertEqual(receipt["languages"], ["lat"])
+        self.assertEqual(receipt["files"]["count"], len(DATA_FILES))
+        self.assertEqual(receipt["subset"]["name"], "full")
+        self.assertEqual(receipt["subset"]["count"], 3)
+        self.assertNotEqual(receipt["subset"]["treeSha256"], self.definition.tree_sha256)
+        self.assertTrue(is_language_file("README", ["lat"]))
+        self.assertFalse(is_language_file("Greek/stemsrc/nom01", ["lat"]))
 
     def test_rejects_a_tampered_tree_and_rolls_back(self) -> None:
         tampered, _ = synthetic_dataset({**DATA_FILES, "Greek/rule_files/ending": b"changed"}, b"MIT-like license\n")

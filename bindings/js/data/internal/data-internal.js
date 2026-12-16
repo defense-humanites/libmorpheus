@@ -9,7 +9,7 @@ import { gunzip } from "node:zlib";
 import { parseTarArchive } from "./archive.js";
 import { MORPHEUS_DATA_SCHEMA_VERSION, MORPHEUS_DATASETS } from "./data-manifest.js";
 import { prepareGenerIndex } from "./gener-runtime.js";
-import { isRuntimeFile, selectLanguages } from "./runtime-subset.js";
+import { isLanguageFile, isRuntimeFile, selectLanguages } from "./runtime-subset.js";
 import { MORPHEUS_DATA_VERSION } from "./version.js";
 
 const gunzipAsync = promisify(gunzip);
@@ -120,11 +120,11 @@ async function pathExists(path) {
  * the dataset's path order.
  */
 export function selectFiles(files, subset, languages) {
-  if (subset === "full") return new Map(files);
-  if (subset !== "runtime") throw new TypeError(`unsupported subset: ${subset}`);
+  if (subset !== "full" && subset !== "runtime") throw new TypeError(`unsupported subset: ${subset}`);
+  const isSelected = subset === "full" ? isLanguageFile : isRuntimeFile;
   const selected = new Map();
   for (const [path, content] of files) {
-    if (isRuntimeFile(path, languages)) selected.set(path, content);
+    if (isSelected(path, languages)) selected.set(path, content);
   }
   return selected;
 }
