@@ -54,7 +54,7 @@ morpheus_compat_analyze(
   morpheus_compat_output *owned;
   gk_word *word;
   FILE *stream;
-  char input[MAXWORDSIZE];
+  char input[MAXINPUTSIZE];
 
   if(!context || !beta_code || !output) return(MORPHEUS_INVALID_ARGUMENT);
   *output=NULL;

@@ -174,7 +174,7 @@ morpheus_status morpheus_analyze(morpheus_context *context, const uint8_t *beta_
   morpheus_result *owned;
   gk_word *word;
   PrntFlags flags=0;
-  char input[MAXWORDSIZE];
+  char input[MAXINPUTSIZE];
   size_t i;
   if(!context || !beta_code || !result) return(MORPHEUS_INVALID_ARGUMENT);
   *result=NULL;

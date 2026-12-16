@@ -18,6 +18,15 @@ the corpus.
   `@libmorpheus/data` 0.3.0, and Python's `--gener-index` verifies that
   package's index (`8ba328ca…`). C ABI 2 unchanged.
 
+### Fixed
+
+- The longest words a request may hold, of 57 to 59 bytes, no longer write
+  past the buffers of the engine, nor end in `MORPHEUS_INTERNAL_ERROR` for
+  that reason. The engine spells a word longer than it was given; its buffers
+  now leave room for it. The length accepted is unchanged (#135).
+- A Greek word that begins with an accent (`/k`) no longer reads one byte
+  before a buffer.
+
 ## [0.6.0] - 2026-11-17
 
 Target project version: **0.6.0**. C ABI: **2**. Shared-library SONAME: **1**.
