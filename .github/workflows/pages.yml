@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install the site's tools
-        run: npm ci --prefix web/docs
+        run: npm ci --ignore-scripts --prefix web/docs
       - name: Build the site
         run: npm run build --prefix web/docs
       - name: Acquire the published packages and the data
