@@ -24,6 +24,9 @@ on:
       - 'test/extend-latin-vowel-initial-parts.py'
       - 'tools/extend-latin-residual-grammars.py'
       - 'test/extend-latin-residual-grammars.py'
+      - 'tools/extend-latin-cited-witness-records.py'
+      - 'test/extend-latin-cited-witness-records.py'
+      - 'tools/measure-latin-open-decisions.py'
   workflow_dispatch:
 
 permissions:
@@ -198,6 +201,7 @@ jobs:
           "$RUNNER_TEMP/lexical-python/bin/python" test/repair-latin-joined-itypes.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-vowel-initial-parts.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-residual-grammars.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-cited-witness-records.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/reconstruct-latin-combined-candidate.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/qualify-latin-combined-candidate.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/review-latin-removed-lemma-identity.py

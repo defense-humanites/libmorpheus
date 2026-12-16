@@ -223,7 +223,8 @@ def prepare(args):
     combined_sha = native.digest(stems)
     if args.extended:
         # The extended candidate is attributed in place of the combination; its fingerprint is the qualified one.
-        if combined.combine.extend(stems, args.headers, args.tei, args.filters, target / 'extension')['output_sha256'] != combined.EXTENDED_SHA:
+        engine = {'library': args.library, 'baseline': args.baseline, 'tools': args.tools}
+        if combined.combine.extend(stems, args.headers, args.tei, args.filters, target / 'extension', engine)['output_sha256'] != combined.EXTENDED_SHA:
             raise ValueError('residual loss attribution extended candidate differs from the qualified one')
         stems = target / 'extension/extended.stems'
     trial_indexes = native.build_trial(args.baseline, stems, args.tools, target / 'trial')

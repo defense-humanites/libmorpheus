@@ -38,7 +38,7 @@ class Inventory(unittest.TestCase):
         self.assertNotIn(trial.EXTENDED_SHA,trial.STAGE_SHA.values())
         # Each extension keeps the fingerprint it was qualified with; the last one is the extended candidate.
         self.assertEqual([name for name,_ in trial.combine.EXTENSIONS],list(trial.EXTENSION_SHA))
-        self.assertEqual(list(trial.EXTENSION_SHA),['vowel-initial-parts','residual-grammars'])
+        self.assertEqual(list(trial.EXTENSION_SHA),['vowel-initial-parts','residual-grammars','cited-witness-records'])
         self.assertEqual(trial.EXTENDED_SHA,list(trial.EXTENSION_SHA.values())[-1])
         self.assertEqual(len(set(trial.EXTENSION_SHA.values())|set(trial.STAGE_SHA.values())),
                          len(trial.EXTENSION_SHA)+len(set(trial.STAGE_SHA.values())))
