@@ -8,7 +8,7 @@ description: "Install libmorpheus, acquire a stem library, and analyze a first G
 
 libmorpheus takes an inflected form of Ancient Greek or Latin and returns its lemmas, with the morphology of each. This page installs it, acquires the data it reads, and analyzes a first form.
 
-Every example of this documentation comes in three languages: pick yours above any of them, or in the header, and all the others follow.
+The examples of this documentation come in three languages: pick yours above any of them, or in the header, and all the others follow. Where yours is missing, the first one shows.
 
 ::: for node wasm
 JavaScript has two packages: `@libmorpheus/node`, for Node.js, calls the native library; `@libmorpheus/wasm` runs in browsers, Deno, Bun, and edge runtimes, and in Node.js where no native library is published.
@@ -47,17 +47,21 @@ The package requires Python 3.11 or later, and has no dependencies. It is typed.
 The package requires Node.js 20 or later, and is ESM-only. It ships its type declarations.
 :::
 
+::: for python node
+It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. **On Windows or on an Intel Mac**, use the WebAssembly package, from JavaScript: [Platforms](/reference/platforms) has the details.
+:::
+
 ::: for wasm
 The package is ESM-only, and ships its type declarations and the compiled module, which has the library in it.
 :::
 
 ::: for c
-[Install and link](/c/install-and-link) covers CMake, `pkg-config`, and the other platforms.
+There are archives for Linux with glibc and for macOS on Apple Silicon, and none for Windows or Intel Macs: [Install and link](/c/install-and-link) lists them, and covers CMake and `pkg-config`.
 :::
 
 ## Acquire the data
 
-The analyzer reads a **stem library**: the stems, endings, and rules of a language, compiled in a directory of binary files. No package contains one. A command downloads a pinned version from its publisher, verifies it, and writes it into a new directory. For Greek, take the Alpheios stem library:
+The analyzer reads a **stem library**: the stems, endings, and rules of a language, compiled in a directory of binary files. No package contains one. A command downloads a given version from its publisher, verifies it, and writes it to a new directory. For Greek, take the Alpheios stem library:
 
 ```sh [python]
 libmorpheus-setup --dataset alpheios
@@ -78,7 +82,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
 ```
 
 ::: for python
-The command also acquires the native library, which the package does not contain either. It writes two directories, `morpheus-native` and `morpheus-data`. [Generation](/guide/generation) needs an index besides, which its page acquires.
+The command also acquires the native library, which the package does not contain either. It writes two directories, `morpheus-native` and `morpheus-data`. Generation also needs an index: [its page](/guide/generation#the-index) shows how to prepare it.
 :::
 
 ::: for node
@@ -86,18 +90,34 @@ The command also acquires the native library, which the package does not contain
 :::
 
 ::: for wasm
-The command, which needs Node.js, writes `morpheus-data`. `--with-gener` adds the index that [generation](/guide/generation) needs, and `--manifest` the list of the files. Without Node.js, the `libmorpheus-data` command of the Python package does the same, but for the index.
+The command writes `morpheus-data`. `--with-gener` adds the index that [generation](/guide/generation) needs, and `--manifest` the list of the files. With Deno, run `deno run -A jsr:@libmorpheus/data` with the same options.
 :::
 
 ::: for c
-The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js where you prepare the data; your program does not. Without Node.js, the `libmorpheus-data` command of the [Python package](/packages/python) does the same, but for the index.
+The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js, Bun, or [Deno](/packages/data) where you prepare the data; your program does not. The `libmorpheus-data` command of the [Python package](/packages/python) does the same without them, except for the index.
 :::
 
-[Stem data](/guide/stem-data) describes the two datasets, and [Latin](/guide/latin) acquires the other one, for that language.
+To analyze Latin, get the other dataset: see [Latin](/guide/latin). [Stem data](/guide/stem-data) describes both.
 
 ## Analyze a form
 
 Open a context on the stem library for one language, then analyze a form. Greek is written in [Beta Code](/guide/greek-text): `e)/lusa` is ἔλυσα.
+
+::: for python
+Save this program as `first.py`, beside the two directories, and run `python first.py`:
+:::
+
+::: for node
+Save this program as `first.mjs`, beside the two directories, and run `node first.mjs`:
+:::
+
+::: for wasm
+Save this program as `first.mjs`, beside the directory of the data, and run `node first.mjs`:
+:::
+
+::: for c
+Save this program as `analyze.c`, beside the two directories:
+:::
 
 ```python
 import json
@@ -108,10 +128,11 @@ from libmorpheus import Language, Library
 native = Path("morpheus-native")
 receipt = json.loads((native / "MORPHEUS-NATIVE.json").read_text())
 
-with Library(native / receipt["libraryPath"]) as library:
-    with library.context("morpheus-data", Language.GREEK) as greek:
-        for analysis in greek.analyze("e)/lusa"):
-            print(analysis.lemma, analysis.tense, analysis.mood)
+library = Library(native / receipt["libraryPath"])
+greek = library.context("morpheus-data", Language.GREEK)
+
+for analysis in greek.analyze("e)/lusa"):
+    print(analysis.lemma, analysis.tense, analysis.mood)
 # → lu/w aorist indicative
 ```
 
@@ -125,13 +146,8 @@ const greek = library.createContext(
   MorpheusLanguage.Greek,
 );
 
-try {
-  for (const analysis of await greek.analyze("e)/lusa")) {
-    console.log(analysis.lemma, analysis.tense, analysis.mood);
-  }
-} finally {
-  await greek.close();
-  library.close();
+for (const analysis of await greek.analyze("e)/lusa")) {
+  console.log(analysis.lemma, analysis.tense, analysis.mood);
 }
 // → lu/w aorist indicative
 ```
@@ -148,7 +164,6 @@ const greek = morpheus.open({
 for (const analysis of greek.analyze("e)/lusa")) {
   console.log(analysis.lemma, analysis.tense, analysis.mood);
 }
-greek.close();
 // → lu/w 4 4
 ```
 
@@ -185,12 +200,16 @@ int main(void) {
 
 ἔλυσα is a form of λύω (`lu/w`), in the aorist indicative.
 
+::: for python
+The setup command wrote `MORPHEUS-NATIVE.json`, which gives the path of the library, whose name depends on the system.
+:::
+
 ::: for wasm
 WebAssembly returns the numeric codes of the C library rather than names: tense 4 is the aorist, and mood 4 the indicative. [Values and codes](/reference/values) lists them. `mountDirectory()` reads the data from the disk, in Node.js, Deno, and Bun: it suits a first try or a script, and [a server](/wasm/servers) or [a browser](/wasm/browsers) loads the files in memory.
 :::
 
 ::: for c
-Compile the program against the archive, and run it:
+Compile it against the archive, and run it:
 
 ```sh
 cc analyze.c -o analyze \
@@ -203,7 +222,15 @@ cc analyze.c -o analyze \
 Tense 4 is the aorist, and mood 4 the indicative: [Values and codes](/reference/values) lists the codes, each with its constant (`MORPHEUS_TENSE_AORIST`).
 :::
 
-The examples of the other pages go on from this program: they call `greek`, the context opened here, and `latin`, the one of the page on [Latin](/guide/latin).
+**The other examples go on from this program**, with `greek` open, on this page and on the next ones.
+
+::: for python node wasm
+Add them at its end.
+:::
+
+::: for c
+Put them in `main()`, after `morpheus_open_path()` and before `morpheus_close()`, in place of the analysis of ἔλυσα.
+:::
 
 ## One form, several analyses
 
@@ -254,12 +281,41 @@ morpheus_result_free(result);
 // → lu_ 2 24
 ```
 
-A form that the analyzer does not know is no error: the result is empty.
+A form that the analyzer does not know is not an error: the result is empty.
+
+## Close the context
+
+::: for python node wasm
+Keep a context open as long as you analyze, and close it at the end:
+
+```python
+greek.close()
+library.close()
+```
+
+```js [node]
+await greek.close();
+library.close();
+```
+
+```js [wasm]
+greek.close();
+```
+:::
+
+::: for c
+The program closes its context at the end, with `morpheus_close()`, after it has freed the results: [Memory and ownership](/c/memory-and-ownership) gives the rules.
+:::
+
+::: for python
+Both also work as context managers, with `with`, which closes them even after an error.
+:::
 
 ## Next steps
 
 - [How it works](/guide/how-it-works) presents the library, its contexts, and its data.
 - [Reading an analysis](/guide/reading-an-analysis) goes through the fields of a result.
-- [Greek text](/guide/greek-text) converts Greek script to Beta Code and back: given in Greek script, a form has no analysis.
+- [Greek text](/guide/greek-text) converts Greek script to Beta Code, which the analyzer reads, and back.
 - [Generation](/guide/generation) goes the other way, from a lemma to its forms.
 - [Lemmatize a text](/guide/recipes/lemmatize-a-text) puts these together.
+- The [Glossary](/guide/glossary) explains the words that this documentation uses.

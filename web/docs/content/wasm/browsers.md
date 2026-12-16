@@ -20,7 +20,7 @@ npx @libmorpheus/data --dataset perseids --languages lat \
 cp node_modules/@libmorpheus/wasm/dist/morpheus.* ./public/
 ```
 
-Serve `morpheus.wasm` with the type `application/wasm`, so that the browser compiles it while it arrives. With a bundler that handles `new URL(…, import.meta.url)`, the two files of the module need no copy.
+Serve `morpheus.wasm` with the type `application/wasm`, so that the browser compiles it while it arrives. With a bundler that handles `new URL(…, import.meta.url)`, you need not copy the two files of the module, and you can leave out `moduleUrl` below.
 
 ## The worker
 

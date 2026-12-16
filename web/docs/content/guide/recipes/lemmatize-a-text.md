@@ -6,7 +6,11 @@ description: "From a text in Greek script to the lemmas of each word, with a sec
 
 # Lemmatize a text
 
-This recipe gives the lemmas of each word of a Greek text. It divides the text into words, converts each to Beta Code, analyzes it, and tries again without accents when nothing is found. It uses [greek-conversion](https://greek-conversion.humanites.fr/) for the conversion.
+This recipe gives the lemmas of each word of a Greek text. It divides the text into words, converts each to Beta Code, analyzes it, and tries again without accents when nothing is found. It uses [greek-conversion](https://greek-conversion.humanites.fr/) for the conversion: [Greek text](/guide/greek-text#convert-a-text) installs it.
+
+::: for c
+The recipe is in Python and JavaScript, for which there is a library that converts Greek. In C, convert the text to Beta Code beforehand: the rest is the loop of [Getting started](/guide/getting-started#analyze-a-form).
+:::
 
 ```python
 import re
@@ -98,10 +102,6 @@ for (const [word] of text.matchAll(WORD)) {
 // → οὐλομένην οὐλόμενος
 ```
 
-::: for c
-The recipe exists in Python and JavaScript, for which there is a library that converts Greek. In C, convert the text to Beta Code beforehand: the rest is the loop of [Getting started](/guide/getting-started#analyze-a-form).
-:::
-
 ## Several lemmas for a word
 
 Most words of this verse have one lemma, but many words have several: ἄλγε’ may come from ἄλγος or from ἀλγέω. The analyzer does not read the sentence, and gives them all. To choose:
@@ -110,8 +110,12 @@ Most words of this verse have one lemma, but many words have several: ἄλγε�
 - **count the lemmas** that are sure in the same text, and prefer the most frequent;
 - **use a tagger**, trained on annotated sentences, and keep the analysis that agrees with the part of speech and the case that it predicts.
 
-Keep the words without analysis apart: proper nouns and rare words above all, which the stem library lacks.
+Keep a list of the words without analysis: they are mostly proper nouns and rare words, which the stem library lacks.
 
 ## A long text
 
-The same words come back often in a text: keep the lemmas of those already analyzed, in a dictionary. A word takes some 0.2 ms, so that a text of 100,000 words, with a quarter of them distinct, takes about five seconds in one context. [Contexts and threads](/guide/contexts) divides the work.
+The same words come back often in a text: keep the lemmas of those already analyzed, in a dictionary. A word takes about 0.2 ms, so that a text of 100,000 words, with a quarter of them distinct, takes about five seconds in one context. [Contexts and threads](/guide/contexts) shows how to divide the work.
+
+## Latin
+
+For Latin, leave out the conversion and the second try without accents, and try again in lowercase letters instead: a word in *V* that begins a sentence [needs it](/guide/latin#how-latin-is-written). Remove the macrons of the text first, if it has any.

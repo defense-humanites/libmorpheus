@@ -6,7 +6,7 @@
  * - `reference/values.md`, every value of the analyses, the filters, the
  *   options, and the statuses, with its code and its constant in each
  *   language, from `morpheus.h`;
- * - `reference/morphology-flags.md`, the flags, with an example of each;
+ * - `reference/morphology-flags.md`, the flags, with their meanings and examples;
  * - `reference/versions.md`, the versions this documentation describes;
  * - `c/api.md`, the functions and types of `morpheus.h` and `compat.h`, with
  *   the comments of the headers.
@@ -17,7 +17,7 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { convert } from "@humanities/greek-conversion";
-import { FLAG_EXAMPLES } from "./flag_examples.mjs";
+import { FLAGS } from "./flags.mjs";
 import { VERSIONS } from "./versions.mjs";
 
 const ROOT = new URL("../../../", import.meta.url);
@@ -79,8 +79,8 @@ function pythonEnums(source) {
 /** [title, C prefix, Python class, JavaScript object, introduction, record field] */
 const GROUPS = [
   ["Part of speech", "PART_OF_SPEECH", "PartOfSpeech", "MorpheusPartOfSpeech",
-    "One value. A stem library's generic indeclinable class gives `unknown`: it names no part of speech.", ["part_of_speech", "partOfSpeech"]],
-  ["Person", "PERSON", "Person", "MorpheusPerson", "One value, for finite verbs and personal pronouns.", ["person", "person"]],
+    "One value. An adverb made from an adjective, as καλῶς, is an `adjective`, whose gender is `adverbial`. A stem library's generic indeclinable class gives `unknown`: it names no part of speech.", ["part_of_speech", "partOfSpeech"]],
+  ["Person", "PERSON", "Person", "MorpheusPerson", "One value, for finite verbs, and for the personal pronouns of Greek.", ["person", "person"]],
   ["Number", "NUMBER", "Number", "MorpheusNumber", "One value.", ["grammatical_number", "grammaticalNumber"]],
   ["Gender", "GENDER", "Gender", "MorpheusGender",
     "A mask: a form of two genders, such as τῶν, has both. `adverbial` marks a form used as an adverb.", ["genders", "genders"]],
@@ -90,7 +90,7 @@ const GROUPS = [
   ["Mood", "MOOD", "Mood", "MorpheusMood",
     "One value, infinitive, participle, gerundive, and supine among them.", ["mood", "mood"]],
   ["Voice", "VOICE", "Voice", "MorpheusVoice",
-    "A mask: the two combined values have a name of their own, which replaces those of their parts.", ["voices", "voices"]],
+    "A mask: the two combined values have a name of their own, which replaces those of their parts. `deponent` is not the mark of a deponent verb: *loquitur* is `passive`, and γίγνομαι `medio-passive`. A few Latin forms have it, such as the perfect participle *hortatus*.", ["voices", "voices"]],
   ["Degree", "DEGREE", "Degree", "MorpheusDegree", "One value, for adjectives and adverbs.", ["degree", "degree"]],
   ["Dialect", "DIALECT", "Dialect", "MorpheusDialect",
     "A mask. No dialect means no restriction, not an unknown one. `epic` is `homeric` and `non-homeric-epic` together, and replaces them.", ["dialects", "dialects"]],
@@ -138,6 +138,10 @@ The raw records of Python and Node.js have the codes too. The page is generated 
 
 A value is either **one** of a list, to compare for equality, or a **mask**, in which several values combine as bits: a tuple in Python and an array in Node.js; in WebAssembly and C, test each with \`&\`. Code 0 stands for a value that does not apply, ${"`None`"} in Python and \`null\` in Node.js, or, for a mask, for no value.
 
+::: for wasm c
+Two voices are the sum of two others: the medio-passive, 6, has the bits of the middle, 4, and of the passive, 2; the deponent, 5, those of the middle and of the active. Compare a voice with 6 and 5 before you test its bits.
+:::
+
 ::: for wasm
 \`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusOption\`, but no constants for the values of an analysis: write the codes below.
 :::
@@ -150,18 +154,18 @@ A value is either **one** of a list, to compare for equality, or a **mask**, in 
     const rows = keysOf(prefix).map((key) =>
       [key, constantCell(values, enums, declarations, group, key, prefix)]
     ).filter(([, { value }]) => value !== 0n || prefix === "PART_OF_SPEECH");
-    page.push(`| Name | Code | Constant |\n| --- | ---: | --- |\n${
+    page.push(`<div class="codes">\n\n| Name | Code | Constant |\n| --- | ---: | --- |\n${
       rows.map(([key, { value, python, node, name }]) =>
         `| \`${dashed(key)}\` | ${value} | :n[${python} / ${node} / ${value} / ${name}] |`
       ).join("\n")
-    }\n`);
+    }\n\n</div>\n`);
   }
 
   const options = ["Options", "OPTION", "Option", "MorpheusOption"];
   const effects = {
     STRICT_CASE: "Requires the capitalization given",
-    IGNORE_ACCENTS: "Falls back to a search without accents",
-    VERBS_ONLY: "Keeps verbal forms only",
+    IGNORE_ACCENTS: "Ignores the accents, and not the breathings",
+    VERBS_ONLY: "Returns only the analyses of verbs",
     NO_CRASIS: "Does not undo crasis",
     QUICK: "Stops at the first dictionary class that answers",
     HQ_DICTIONARY: "Uses the optional HQ dictionary, which no acquired dataset holds",
@@ -204,7 +208,7 @@ A value is either **one** of a list, to compare for equality, or a **mask**, in 
   if (flags.length !== count || listed.length !== count) {
     throw new Error(`${flags.length} flags in C and ${listed.length} in Python, not ${count}`);
   }
-  for (const name of Object.keys(FLAG_EXAMPLES)) {
+  for (const name of Object.keys(FLAGS)) {
     if (!listed.includes(name)) throw new Error(`no flag ${name}`);
   }
   const greek = (beta) => convert(beta, "beta-code", "greek");
@@ -212,34 +216,40 @@ A value is either **one** of a list, to compare for equality, or a **mask**, in 
     const index = Number(values.get(`MORPHEUS_MORPH_FLAG_${key}`));
     const name = listed[index];
     if (!declarations.includes(`"${name}"`)) throw new Error(`Node.js: no flag ${name}`);
-    const example = FLAG_EXAMPLES[name];
-    const [form, lemma] = example ?? [];
-    const shown = example === undefined
+    if (FLAGS[name] === undefined) throw new Error(`flags.mjs: no meaning for ${name}`);
+    const [meaning, form, lemma, language] = FLAGS[name];
+    const show = language === "latin" ? (word) => `*${word.replace(/#\d+$/, "")}*` : greek;
+    const shown = form === undefined
       ? "–"
       : form === lemma
-      ? greek(form)
-      : `${greek(form)}, from ${greek(lemma)}`;
-    return [name, index, key, shown];
+      ? show(form)
+      : `${show(form)}, from ${show(lemma)}`;
+    return [name, index, key, meaning, shown];
   });
   await writeFile(
     new URL("reference/morphology-flags.md", CONTENT),
     `${
       front(
         "Morphology flags",
-        `The ${count} flags that an analysis or a generated form can carry, such as an augment, a preverb variant, or a movable nu, with their index and an example of each.`,
+        `The ${count} flags that an analysis or a generated form can carry, such as an augment, a preverb variant, or a movable nu, with their meanings, their indexes, and examples.`,
       )
     }
 An analysis and a generated form carry flags that say how the form is made: its augment, the variant of its preverb, its accent, the register of its stem. There are ${count} of them, and a form has those of its preverb, augment, stem, and ending together. This page is generated from the C header.
 
-:n[morph_flags / morphFlags / morphFlags / morph_flags] gives them by name in Python and Node.js. In WebAssembly, in C, and in the raw records, it is a set of bits on ${values.get("MORPHEUS_MORPH_FLAG_CAPACITY")} bytes: flag *n* is bit \`1 << (n % 8)\` of byte \`n / 8\`. [Records and ABI](/c/records-and-abi#morphology-flags) shows how to test one.
+:n[morph_flags / morphFlags / morphFlags / morph_flags] gives them by name in Python and Node.js. In WebAssembly, in C, and in the raw records, it is a set of bits on ${values.get("MORPHEUS_MORPH_FLAG_CAPACITY")} bytes: flag *n* is bit \`1 << (n % 8)\` of byte \`n / 8\`. [Reading an analysis](/guide/reading-an-analysis#flags) shows how to test one in each language.
 
-The examples are forms that the analysis of the Alpheios stem library flags so, with their lemma; a dash means that this documentation has no example to give. The stem library, not the library, decides which stems carry a flag such as \`late\` or \`rare\`.
+The examples are forms that the analysis flags so, with their lemmas. A dash means that this documentation has none to give: most of these flags come from the engine, and were on no analysis made with the published data. The data, not the library, decide which stems carry a flag such as \`late\` or \`rare\`.
 
-| Flag | Index | Example | C constant |
+| Flag | Index | Meaning | Example |
 | --- | ---: | --- | --- |
-${rows.map(([name, index, key, shown]) => `| \`${name}\` | ${index} | ${shown} | \`…_${key}\` |`).join("\n")}
+${rows.map(([name, index, , meaning, shown]) => `| \`${name}\` | ${index} | ${meaning} | ${shown} |`).join("\n")}
 
-The C constants begin with \`MORPHEUS_MORPH_FLAG\`: \`MORPHEUS_MORPH_FLAG_APOCOPE\`.
+::: for c
+The constant of a flag is its name in capitals after \`MORPHEUS_MORPH_FLAG\`: \`MORPHEUS_MORPH_FLAG_NU_MOVABLE\`. ${
+      rows.filter(([name, , key]) => dashed(key) !== name)
+        .map(([name, , key]) => `\`${name}\` is \`…_${key}\``).join(", and ")
+    }.
+:::
 `,
   );
 
@@ -264,7 +274,15 @@ The native library and each package have a version of their own. This page gives
 
 ## What a binding declares
 
-The Python and Node.js packages hold no native library: each declares the release it was qualified with, which its setup command acquires, and the version of the C ABI it needs, which it checks when it loads a library. :n[MORPHEUS_PYTHON_VERSION / MORPHEUS_NODE_VERSION / MORPHEUS_WASM_VERSION / MORPHEUS_ABI_VERSION] gives the version at run time. The WebAssembly module has the native library compiled in.
+The Python and Node.js packages hold no native library: each declares the release it was qualified with, which its setup command acquires, and the version of the C ABI it needs, which it checks when it loads a library. The WebAssembly module has the native library compiled in.
+
+::: for python node wasm
+:n[__version__ / MORPHEUS_NODE_VERSION / MORPHEUS_WASM_VERSION / MORPHEUS_ABI_VERSION] gives the version of the package when the program runs.
+:::
+
+::: for c
+\`morpheus_abi_version()\` gives the ABI of the library that the program has loaded, and \`MORPHEUS_ABI_VERSION\` that of the header with which it was compiled.
+:::
 
 A package may load another native release of the same ABI, but an option that a later release added needs that release: the one that leaves out the variants of a preverb needs 0.6.0.
 

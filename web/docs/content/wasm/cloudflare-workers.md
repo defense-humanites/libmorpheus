@@ -24,6 +24,16 @@ fallthrough = true
 
 The rule makes each file below `src/data/`, where the stem library goes, a module whose value is an `ArrayBuffer`. It names the directory rather than the files: some have no extension, or an unusual one.
 
+## The data
+
+Acquire the Latin stem library in `src/data/`, then write the module that imports its files, with the script [below](#the-module-of-the-data):
+
+```sh
+npx @libmorpheus/data --dataset perseids --languages lat \
+  --subset runtime --manifest --output src/data
+node make-stemlib.mjs
+```
+
 ## The Worker
 
 ```js [wasm] no-run
@@ -53,11 +63,14 @@ export default {
 };
 ```
 
-`src/stemlib.mjs` imports the files one by one. Make it from the manifest:
+Then try it on your computer, with `npx wrangler dev`, at `http://localhost:8787/?form=rosarum`.
+
+## The module of the data
+
+`src/stemlib.mjs` imports the files one by one. This script makes it from the manifest:
 
 ```js [wasm] no-run
-// make-stemlib.mjs, after: npx @libmorpheus/data --dataset perseids
-//   --languages lat --subset runtime --manifest --output src/data
+// make-stemlib.mjs
 import { readFile, writeFile } from "node:fs/promises";
 
 const { files } = JSON.parse(
@@ -77,8 +90,8 @@ await writeFile(
 
 ## Limits
 
-- **One initialization for each isolate.** `ready` keeps the context for the requests that follow. The first request pays for it: some 30 ms for Latin, on a computer.
-- **Size.** A Worker with Latin takes some 3 MiB, and with both languages and the index some 25 MiB, before compression.
+- **One initialization for each isolate.** `ready` keeps the context for the requests that follow. The first request pays for it: about 30 ms for Latin, on a computer.
+- **Size.** A Worker with Latin takes about 3 MiB, and with both languages and the index about 25 MiB, before compression.
 - **Memory.** Keep one instance, and no context for each request: an isolate has 128 MB for everything.
 - **CPU time.** An analysis takes a millisecond or less, and the initialization more than the free plan grants to a request.
 

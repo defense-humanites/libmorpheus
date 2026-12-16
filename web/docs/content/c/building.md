@@ -56,6 +56,6 @@ sh tools/prepare-runtime-data.sh "$PWD/morpheus-data"
 
 - **The Node.js addon**: configure with `-DMORPHEUS_BUILD_NODE_BINDING=ON`, and build `libmorpheus_node`. `MORPHEUS_NODE_ADDON` gives the package the path of the result.
 - **The WebAssembly module**: configure with `emcmake cmake`, from Emscripten 4.0.15, and build `morpheus_wasm`.
-- **The stem libraries** can be made again from their sources, for who works on the data.
+- **The stem libraries** can be made again from their sources, for those who work on the data.
 
 [The build guide](https://github.com/defense-humanites/libmorpheus/blob/main/docs/building.md) of the repository covers these in full, with the container image and the suites of tests.

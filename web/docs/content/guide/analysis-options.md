@@ -21,7 +21,7 @@ They are given by name, in an object, `greek.analyze(form, { ignoreAccents: true
 :::
 
 ::: for c
-They are the macros `MORPHEUS_OPTION_…`, which combine with `|`, in the fourth argument of `morpheus_analyze()`. 0 is for none.
+They are the macros `MORPHEUS_OPTION_…`, which combine with `|`, in the fourth argument of `morpheus_analyze()`. Pass 0 for no options.
 :::
 
 ## Capitals
@@ -81,15 +81,15 @@ for (int f = 0; f < 2; f++) {
 
 :::: for wasm
 ::: warning The default of WebAssembly
-`analyze()` of `@libmorpheus/wasm` requires the capitalization given unless you ask otherwise, with `strictCase: false`. In the other languages, it is the option that requires it.
+`analyze()` of `@libmorpheus/wasm` requires the capitalization given, when it has no options or an object of options: ask otherwise with `strictCase: false`. With the bits of `MorpheusOption`, capitals are free unless you give `StrictCase`, as in the other languages.
 :::
 ::::
 
-The reverse is not done: a proper noun written without its capital, `a)qh=nai`, is not found. A word all in capitals has no accent, and needs the next option too.
+The analyzer does not add a missing capital: `a)qh=nai` is not found. A word all in capitals usually has no accent: it needs the next option too.
 
 ## Accents
 
-:n[Option.IGNORE_ACCENTS / MorpheusOption.IgnoreAccents / ignoreAccents / MORPHEUS_OPTION_IGNORE_ACCENTS] reads the form whatever its accents and its breathing. It is for texts without accents, such as inscriptions or titles, and for queries typed without them. It finds more lemmas, right or wrong: use it when the analysis with accents has found nothing.
+:n[Option.IGNORE_ACCENTS / MorpheusOption.IgnoreAccents / ignoreAccents / MORPHEUS_OPTION_IGNORE_ACCENTS] reads the form whatever its accents. It is for texts without accents, such as inscriptions or titles, and for queries typed without them. It finds more lemmas, right or wrong: use it when the analysis with accents has found nothing.
 
 ```python
 from libmorpheus import Option
@@ -131,6 +131,8 @@ morpheus_result_free(result);
 // → lo/gos
 ```
 
+**The breathing still counts.** When the form has none and is not found, the analyzer tries the smooth breathing, then the rough one, and keeps the first that answers: `odos` gives οὐδός, and not ὁδός. A word in ῥ-, such as `rhtwr`, and a proper noun that begins with a vowel, such as `*aqhnai`, are not found without their breathing. If your text has no breathings, analyze `o)dos` and `o(dos` both, and keep all the lemmas.
+
 ## Dialects
 
 A dialect option leaves out the stems and the endings that belong to other dialects. λόγοιο, which is epic, has no analysis under :n[Option.DIALECT_ATTIC / MorpheusOption.DialectAttic / dialects: ["Attic"] / MORPHEUS_OPTION_DIALECT_ATTIC]. Several can be given together. They are for Greek: a Latin context refuses them.
@@ -141,9 +143,9 @@ The option does not act on the loss of the augment, which the analyzer admits fo
 
 | Option | Effect |
 | --- | --- |
-| :n[Option.VERBS_ONLY / MorpheusOption.VerbsOnly / verbsOnly / MORPHEUS_OPTION_VERBS_ONLY] | Keeps the analyses of verbs alone. |
+| :n[Option.VERBS_ONLY / MorpheusOption.VerbsOnly / verbsOnly / MORPHEUS_OPTION_VERBS_ONLY] | Returns only the analyses of verbs. |
 | :n[Option.NO_CRASIS / MorpheusOption.NoCrasis / noCrasis / MORPHEUS_OPTION_NO_CRASIS] | Does not undo crasis: κἀγώ has no analysis. |
-| :n[Option.QUICK / MorpheusOption.Quick / quick / MORPHEUS_OPTION_QUICK] | Stops at the first class of the dictionary that answers: φιλῶν is then a noun, and its verbs are left out. |
+| :n[Option.QUICK / MorpheusOption.Quick / quick / MORPHEUS_OPTION_QUICK] | Stops at the first part of the dictionary that has the form: φιλῶν is then a noun, and the verbs that it may come from are left out. |
 | :n[Option.HQ_DICTIONARY / MorpheusOption.HqDictionary / hqDictionary / MORPHEUS_OPTION_HQ_DICTIONARY] | Reads another dictionary, whose files neither dataset holds: the call fails without them. |
 
 ## For running text

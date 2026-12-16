@@ -95,7 +95,7 @@ The record of a generated form has the same twelve numbers, then `surface` at 48
 ## What a binding should keep
 
 - **One context for a thread**, or a lock on each: the library has none.
-- **The empty result and the error apart**: an unknown form is no error.
+- **The difference between an empty result and an error**: an unknown form is not an error.
 - **The skipped records** of a generation, with their count.
 - **The codes it does not know**: a later release may add a value. Give `unknown`, rather than fail.
 - **No data in the package**: [Licensing](/reference/licensing#the-stem-data) says why.

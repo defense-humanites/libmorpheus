@@ -6,7 +6,7 @@ description: "From a lemma to its forms: the index it needs, its filters, its li
 
 # Generation
 
-Generation returns the forms that analysis would attribute to a lemma. It serves to find a word in texts under all its forms, to make a table from form to lemma, or to check the stem library. It is for Ancient Greek alone.
+Generation returns the forms that analysis would attribute to a lemma. Use it to find a word in texts under all its forms, to make a table from form to lemma, or to check the stem library. It is for Ancient Greek alone.
 
 ::: warning Experimental
 Its interface is tested, but the forms it returns for a lemma may still change from one version to the next. [What it does not do yet](#what-is-missing) is below.
@@ -16,12 +16,17 @@ Its interface is tested, but the forms it returns for a lemma may still change f
 
 Generation reads `gener.index`, at the root of the Alpheios stem library. No one publishes this file: a tool prepares it from the sources of the stem library, and checks that it obtains the expected one.
 
+::: for python
+Preparing it takes Node.js, Bun, or Deno, once. The command writes a complete dataset, index included, to a new directory:
+:::
+
+::: for node wasm c
+If you followed [Getting started](/guide/getting-started#acquire-the-data), `morpheus-data` already has the index, which `--with-gener` prepared. Otherwise, remove or rename that directory, which the command would not overwrite, and run:
+:::
+
 ```sh [python]
-# Prepared by the Node.js tool, then verified and installed
 npx @libmorpheus/data --dataset alpheios --with-gener \
-  --output ./prepared
-libmorpheus-data --dataset alpheios \
-  --gener-index ./prepared/gener.index --output ./morpheus-data
+  --output ./greek-data
 ```
 
 ```sh [node]
@@ -34,14 +39,18 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
 ```
 
 ::: for python
-The directory `prepared` can also be opened as it is.
+Open it in place of `morpheus-data`: `greek = library.context("greek-data", Language.GREEK)`. On a computer without Node.js, the Python command can install an index prepared elsewhere, with `--gener-index`.
 :::
 
 A context reads the index at its first generation, then keeps it. Without it, generation fails, and analysis works.
 
 ## Generate, with filters
 
-A request takes the lemma as analysis writes it, and filters, which all must match: part of speech, person, number, gender, case, tense, mood, voice, degree, dialect, region. Here is the present indicative active of λύω in Attic, without its duals:
+A request takes a lemma, and filters, which a form must all match: part of speech, person, number, gender, case, tense, mood, voice, degree, dialect, region.
+
+**Take the lemma from an analysis, not from a dictionary.** The stem library numbers the homographs: λέγω is `le/gw2`, and ξένος `ce/nos1` or `ce/nos2`. Without the number, generation returns nothing, or the forms of another word.
+
+Here is the present indicative active of λύω in Attic, without its duals:
 
 ```python
 from libmorpheus import (
@@ -142,15 +151,16 @@ morpheus_generation_result_free(forms);
 ```
 
 - A **dialect filter** keeps the forms of the dialect, and those that belong to none in particular, which are most of them.
+- A **gender, case, voice, dialect, or region** is a mask, and a form matches when it shares one of its values: the middle also returns the medio-passive forms, and the medio-passive returns the middle and the passive ones too.
 - A form that several readings share comes once for each.
-- The duals come with the rest, unless you leave them out or filter by number.
-- An unknown lemma gives an empty result, and so do filters that nothing matches.
+- The duals come with the rest, unless you leave them out or filter by number. Asking for the dual while leaving the duals out is an invalid argument.
+- An unknown lemma gives an empty result, as does a request whose filters match no form.
 
 The surfaces carry [quantities](/guide/greek-text#quantities), to remove before you compare them with a text.
 
 ## The limit
 
-Without filters, a verb has thousands of forms: λύω has 2,233, and some compounds over 4,000. The request takes a limit, :n[result_limit / resultLimit / resultLimit / result_limit], of 65,536 at most, which is also the default. It is a guard, not a page size: beyond it, the request fails, and returns no partial result.
+Without filters, a verb has thousands of readings: λύω has 2,233, for about 1,360 distinct spellings, and some compounds have more than 10,000. The request takes a limit, :n[result_limit / resultLimit / resultLimit / result_limit], of 65,536 at most, which is also the default. It is a guard, not a page size: beyond it, the request fails, and returns no partial result.
 
 ```python
 from libmorpheus import GenerationOptions, MorpheusError, Status
@@ -212,7 +222,7 @@ printf("%d\n", status == MORPHEUS_RESULT_LIMIT_EXCEEDED);
 
 ## Skipped records
 
-A lemma has one or more records in the index, each with a stem. The engine may be unable to generate one, when its class has no table of endings for instance: it skips it, and generates the others. :n[skipped_records / skippedRecords / morpheus_generation_result_skipped_records()] gives the number of those it skipped, so that an empty result with skipped records is told apart from an unknown lemma.
+A lemma has one or more entries in the index, called records, each with a stem. The engine may be unable to use one, for instance when its class has no table of endings: it skips it, and generates the others. :n[skipped_records / skippedRecords / morpheus_generation_result_skipped_records()] gives the number of those it skipped. An empty result that skipped some is thus not that of an unknown lemma.
 
 ## What the forms are
 
@@ -231,4 +241,4 @@ The same form may also belong to another lemma: to search a text, confirm each m
 
 On the verbs, nouns, adjectives, and pronouns of the Perseus treebank (AGDT 2.1), generation returns 95.2 % of the readings that analysis gives. The rest are mostly readings that analysis gives without regard to accent, compounds that it makes up, and marks of running text, such as a second accent. In the other direction, more than 99.5 % of the generated forms, on samples, analyze back to their lemma.
 
-The verbal adjective in -τός is a lemma of its own, and is not among the forms of its verb. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#greek-lemma-generation) describes every case, and [its measures](https://github.com/defense-humanites/libmorpheus/blob/main/docs/gener-derivations.md#measures) how these figures were obtained.
+The verbal adjective in -τός is a lemma of its own, and is not among the forms of its verb. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#greek-lemma-generation) describes every case, and [the measurements](https://github.com/defense-humanites/libmorpheus/blob/main/docs/gener-derivations.md#measures) say how these figures were obtained.

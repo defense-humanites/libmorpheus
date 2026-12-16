@@ -10,16 +10,16 @@ A server creates one instance when it starts, puts the data in its memory, opens
 
 ## A service
 
-Acquire the data first, with their manifest:
+Acquire the data first, with their manifest, and without the sources that the library does not read:
 
 ```sh
 npx @libmorpheus/data --dataset alpheios --subset runtime --manifest \
-  --output ./morpheus-data
+  --output ./greek-data
 ```
 
 ```sh
 deno run -A jsr:@libmorpheus/data --dataset alpheios --subset runtime \
-  --manifest --output ./morpheus-data
+  --manifest --output ./greek-data
 ```
 
 ```js [wasm] no-run
@@ -27,7 +27,7 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
 
-const root = new URL("./morpheus-data/", import.meta.url);
+const root = new URL("./greek-data/", import.meta.url);
 const read = (path) => readFile(new URL(path, root));
 const { files } = JSON.parse(await read("stemlib-manifest.json"));
 
@@ -45,7 +45,10 @@ createServer((request, response) => {
     const analyses = greek.analyze(searchParams.get("form") ?? "", {
       strictCase: false,
     });
-    response.end(JSON.stringify(analyses));
+    // JSON writes a Uint8Array as an object: give the flags as an array
+    response.end(JSON.stringify(
+      analyses.map((a) => ({ ...a, morphFlags: [...a.morphFlags] })),
+    ));
   } catch (error) {
     response.statusCode = 400;
     response.end(JSON.stringify({ error: error.message }));
@@ -55,7 +58,7 @@ createServer((request, response) => {
 
 A call is synchronous: two requests cannot meet inside a context, and no queue is needed.
 
-`morphFlags` is a `Uint8Array`, which JSON writes as an object. Turn it into an array, `[...analysis.morphFlags]`, or into [the names of the flags](/reference/morphology-flags), before you send it.
+The service returns the codes of the analyses: [Values and codes](/reference/values) lists them, and [Morphology flags](/reference/morphology-flags) says how the flags are stored.
 
 ## Several cores
 
@@ -77,7 +80,34 @@ const workers = Array.from({ length: 4 }, () =>
 );
 ```
 
-In the worker, `createMorpheus({ wasmModule: workerData.wasmModule })` neither reads nor compiles it again. An instance takes some 25 MiB with the Greek data and the index.
+```js [wasm] no-run
+// worker.js
+import { readFile } from "node:fs/promises";
+import { parentPort, workerData } from "node:worker_threads";
+import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
+
+const root = new URL("./greek-data/", import.meta.url);
+const read = (path) => readFile(new URL(path, root));
+const { files } = JSON.parse(await read("stemlib-manifest.json"));
+
+// The module given by main.js is neither read nor compiled again
+const morpheus = await createMorpheus({
+  wasmModule: workerData.wasmModule,
+});
+const stemlib = morpheus.writeStemlib(
+  await Promise.all(
+    files.map(async ({ path }) => [path, await read(path)]),
+  ),
+);
+const greek = morpheus.open({ stemlib, language: MorpheusLanguage.Greek });
+
+parentPort.on("message", ({ id, form }) => {
+  const analyses = greek.analyze(form, { strictCase: false });
+  parentPort.postMessage({ id, analyses });
+});
+```
+
+Give each worker its share of the forms, with `workers[i].postMessage({ id, form })`, and hear its answers with `workers[i].on("message", …)`. [Performance](/guide/performance#what-the-first-call-costs) gives the memory that each instance takes.
 
 ## Deno
 

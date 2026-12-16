@@ -85,7 +85,7 @@ export const PROJECT: readonly (readonly [string, string])[] = [
   ["Changelog", "CHANGELOG.md"],
   ["Public C API contract", "docs/public-api.md"],
   ["Benchmarks", "docs/benchmarks.md"],
-  ["Generation measures", "docs/gener-derivations.md"],
+  ["Generation measurements", "docs/gener-derivations.md"],
   ["Architecture", "docs/architecture.md"],
   ["Source provenance", "docs/provenance.md"],
 ];

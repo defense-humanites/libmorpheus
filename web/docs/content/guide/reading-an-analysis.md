@@ -52,22 +52,24 @@ morpheus_result_free(result);
 
 An irregular form that the stem library lists whole, such as ἐστί, has it all in its stem, and no ending. A part that the form does not have is an empty string.
 
-The **workword** is the form that the engine analyzed, with its quantities. It differs from the form given when a crasis or an enclitic was undone: κἀγώ has the workword `e)gw/` and the crasis `kai/`, and the Latin *virumque* the workword `virum`.
+The **workword** is the form that the engine analyzed, with its quantities. It differs from the form given when an elision, a crasis, or an enclitic was undone: ἀπ’ has the workword `a)po/`, κἀγώ has `e)gw/`, with the crasis `kai/`, and the Latin *virumque* has `virum`. A capital or a grave accent that the analyzer changed is changed there too.
 
 ## Morphology
 
 Each trait has a field: part of speech, person, number, gender, case, tense, mood, voice, and degree.
 
 ::: for python
-The fields hold names. A trait with one value is a string, or `None` where it does not apply, as the tense of a noun. A trait that can have several is a tuple, empty where it does not apply: `genders`, `grammatical_cases`, `voices`, `dialects`.
+The fields hold names. A trait with one value is a string, or `None` where it does not apply, such as the tense of a noun. A trait that can have several is a tuple, empty where it does not apply: `genders`, `grammatical_cases`, `voices`, `dialects`.
 :::
 
 ::: for node
-The fields hold names. A trait with one value is a string, or `null` where it does not apply, as the tense of a noun. A trait that can have several is an array, empty where it does not apply: `genders`, `grammaticalCases`, `voices`, `dialects`. The arrays are frozen, and shared between the records that have the same values: copy one before you change it.
+The fields hold names. A trait with one value is a string, or `null` where it does not apply, such as the tense of a noun. A trait that can have several is an array, empty where it does not apply: `genders`, `grammaticalCases`, `voices`, `dialects`. The arrays are frozen, and shared between the records that have the same values: copy one before you change it.
 :::
 
 ::: for wasm c
 The fields hold the codes of [Values and codes](/reference/values), and 0 where a trait does not apply. The gender, the case, the voice, and the dialect are masks: test each value with `&`.
+
+The voice needs one more precaution. The medio-passive, 6, has the bits of the middle, 4, and of the passive, 2; the deponent, 5, those of the middle and of the active. Compare the voice with 6 and 5 before you test its bits.
 :::
 
 τῶν serves for the three genders. Its masculine and its neuter come in one analysis, and its feminine in another:
@@ -116,7 +118,11 @@ morpheus_result_free(result);
 // → 5 12 neuter
 ```
 
-The medio-passive and the deponent are voices of their own, and not two: :n[('medio-passive',) / ['medio-passive'] / 6 / MORPHEUS_VOICE_MEDIO_PASSIVE].
+::: for python node
+The medio-passive is one voice, and not two: :n[('medio-passive',) / ['medio-passive'] / 6 / MORPHEUS_VOICE_MEDIO_PASSIVE].
+:::
+
+The **deponent** voice is not the mark of a deponent verb: *loquitur* is passive, and γίγνομαι medio-passive. Only a few Latin forms have it, such as the perfect participle *hortatus*. An **adverb** made from an adjective, as καλῶς, is an adjective, whose gender is `adverbial`: do not look for it among the adverbs.
 
 ## Dialects
 
@@ -182,10 +188,10 @@ morpheus_result_free(result);
 // → 2 1
 ```
 
-[Morphology flags](/reference/morphology-flags) lists them, with an example of each.
+[Morphology flags](/reference/morphology-flags) lists them, with their meanings and examples.
 
 ## Several analyses, or none
 
-The analyses come in the order in which the engine finds them, which is not one of likelihood, and two may differ by a quantity or a flag alone. To keep the lemmas of a form, remove the duplicates, as [Lemmatize a text](/guide/recipes/lemmatize-a-text) does.
+The analyses are sorted by lemma, not by likelihood, and two may differ only by a quantity or a flag. To keep the lemmas of a form, remove the duplicates, as [Lemmatize a text](/guide/recipes/lemmatize-a-text) does.
 
 A form without analysis may be a word that the stem library lacks, a misspelling, a form in Greek script rather than in Beta Code, or a form whose accent or capital the analyzer does not accept, which [the options](/guide/analysis-options) can relax.

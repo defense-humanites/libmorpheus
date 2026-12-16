@@ -6,7 +6,7 @@ description: "The interface of each package: opening the library and a context, 
 
 # Functions and classes
 
-This page gives the interface of each package, in the language of your snippets. Choose it in the header.
+This page gives the interface of each package, in the language of your choice.
 
 ## Library and contexts
 

@@ -8,9 +8,13 @@ sidebar: false
 home: true
 ---
 
+<main>
+
 <HomeIntro />
 
 <div class="vp-doc home-example">
+
+In the examples, `greek` is a context, open on a stem library, and Greek is in [Beta Code](/guide/greek-text), its transcription in ASCII: `e)/lusa` is ἔλυσα. [Getting started](/guide/getting-started) opens one.
 
 ```python
 from libmorpheus import GenerationOptions, Number
@@ -48,13 +52,14 @@ for (const form of await greek.generate("lo/gos", dual)) {
 ```
 
 ```js [wasm]
-// ἔλυσα: its lemma, and how it is made
+// ἔλυσα: its lemma, and how it is made; tense 4, the aorist, and mood 4,
+// the indicative
 for (const a of greek.analyze("e)/lusa")) {
   console.log(a.lemma, a.augment, a.stem, a.ending, a.tense, a.mood);
 }
 // → lu/w e) lu_s a 4 4
 
-// The dual (2) of λόγος
+// The dual (number 2) of λόγος, with its cases, a sum of codes
 for (const form of greek.generate("lo/gos", { number: 2 })) {
   console.log(form.surface, form.grammaticalCase);
 }
@@ -75,9 +80,28 @@ if (morpheus_analyze(greek, (const uint8_t *)"e)/lusa", 7, 0, &result)
   }
 }
 morpheus_result_free(result);
+
+/* The dual of λόγος */
+morpheus_generation_options dual = {
+  .version = MORPHEUS_GENERATION_OPTIONS_VERSION,
+  .struct_size = sizeof dual,
+  .number = MORPHEUS_NUMBER_DUAL,
+};
+morpheus_generation_result *forms = NULL;
+morpheus_generation form;
+if (morpheus_generate(greek, (const uint8_t *)"lo/gos", 6, &dual, &forms)
+    == MORPHEUS_OK) {
+  for (size_t i = 0; i < morpheus_generation_result_count(forms); i++)
+    if (morpheus_generation_result_get(forms, i, &form) == MORPHEUS_OK)
+      puts(form.surface);
+}
+morpheus_generation_result_free(forms);
 // → lu/w e) lu_s a
+// → lo/goin
+// → lo/goii+n
+// → lo/gw
 ```
 
-`greek` is a context, open on a stem library, and Greek is in Beta Code: [Getting started](/guide/getting-started) opens one, in the language of your choice.
-
 </div>
+
+</main>

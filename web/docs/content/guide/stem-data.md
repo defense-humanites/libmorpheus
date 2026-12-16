@@ -6,7 +6,7 @@ description: "The two stem libraries that the packages acquire, how to choose be
 
 # Stem data
 
-The code knows no word: the lemmas, stems, and endings are in a stem library, which you acquire apart. This page presents the two that the packages know, and the command that acquires them.
+The code contains no vocabulary: the lemmas, stems, and endings are in a stem library, which you acquire separately. This page presents the two datasets that the packages know, each with its stem libraries, and the command that acquires them.
 
 ## Two datasets
 
@@ -16,7 +16,7 @@ The code knows no word: the lemmas, stems, and endings are in a stem library, wh
 | Ancient Greek | yes | yes |
 | Latin | no | yes |
 | Generation | yes, with the index | no |
-| Files that the runtime reads | 20 MiB with the index | 10 MiB, 3 of them for Latin |
+| Files that the runtime reads | 20 MiB, 14 of them for the index | 10 MiB, 3 of them for Latin |
 
 **For Greek, take `alpheios`**, the reference of this project: it is the one that is still maintained. **For Latin, take `perseids`.** An application for both acquires both, each in its directory, and opens a context on each.
 
@@ -31,10 +31,10 @@ Their analyses differ. Perseids also finds ἔλυσα under a verb ἐλύω, w
 | `--dataset <alpheios\|perseids>` | The dataset. |
 | `--output <directory>` | The directory to create. |
 | `--subset runtime` | Writes only the files that the library reads, without the sources from which they were made. |
-| `--languages <grc,lat>` | With `--subset runtime`, keeps these languages alone. The whole dataset is written otherwise. |
+| `--languages <grc,lat>` | With `--subset runtime`, keeps only these languages. The whole dataset is written otherwise. |
 | `--manifest` | Also writes `stemlib-manifest.json`, the list of the files with their sizes and digests, for [WebAssembly](/wasm/module-and-data). |
-| `--with-gener` | Prepares the generation index, with `alpheios`. Node.js tools only. |
-| `--gener-index <path>` | Installs an index already prepared, once its digest is verified. Python only. |
+| `--with-gener` | Prepares the generation index, with `alpheios`. Not in the Python command. |
+| `--gener-index <path>` | Installs an index already prepared, once its digest is verified. Only in the Python command. |
 
 Beside the data, it writes the license of the publisher, `UPSTREAM-LICENSE`, and a receipt, `MORPHEUS-DATA.json`, with the origin, the revision, and the digests: keep them with the data.
 
@@ -46,11 +46,19 @@ Installing a package runs no script and acquires no data, and the library downlo
 
 ## The generation index
 
-`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the Alpheios dataset, and is published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. The data of a version of the packages go with that version: the Python package refuses an index that another version prepared.
+`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the Alpheios dataset, and is published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. Use the index that the same version of the packages prepared: the Python command refuses another.
 
 ## Open a directory
 
-Give a context the directory that holds `Greek` or `Latin`, not these themselves. It checks the files it needs as it opens, and says which language and which directory failed:
+Give a context the directory that holds `Greek` or `Latin`, not these themselves. It checks the files it needs as it opens, and fails when one is missing.
+
+::: for python node wasm
+The message says which language and which directory failed:
+:::
+
+::: for c
+The status is `MORPHEUS_STEMLIB_ERROR`, whatever the language or the file:
+:::
 
 ```python
 from libmorpheus import Language, MorpheusError
@@ -71,6 +79,28 @@ try {
   console.log(error.message.split(": ")[0]);
 }
 // → opening morpheus-data for Latin failed
+```
+
+```js [wasm]
+import { MorpheusLanguage } from "@libmorpheus/wasm";
+
+const stemlib = morpheus.mountDirectory("morpheus-data", "/greek-data");
+try {
+  morpheus.open({ stemlib, language: MorpheusLanguage.Latin });
+} catch (error) {
+  console.log(error.message.split(": ")[0]);
+}
+// → opening /greek-data for Latin failed
+```
+
+```c
+const char *path = "morpheus-data";
+morpheus_context *none = NULL;
+morpheus_status status = morpheus_open_path(
+  MORPHEUS_ABI_VERSION, (const uint8_t *)path, strlen(path),
+  MORPHEUS_LANGUAGE_LATIN, &none);
+printf("%s\n", morpheus_status_message(status));
+// → stemlib is unavailable or incomplete
 ```
 
 ## Redistribution

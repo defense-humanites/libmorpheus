@@ -32,21 +32,33 @@ The last four, and `suffix`, come from the engine, but are empty in all the anal
 
 ## Morphology
 
-An analysis and a generated form have the same. [Values and codes](/reference/values) gives the values.
+An analysis and a generated form have the same morphology fields. [Values and codes](/reference/values) gives the values.
+
+::: for python
+A field that can have several values is a tuple of names, and one that has one value a name, or `None`.
+:::
+
+::: for node
+A field that can have several values is an array of names, and one that has one value a name, or `null`.
+:::
+
+::: for wasm c
+A field that can have several values is a mask, whose bits are the codes, and one that has one value a code, or 0.
+:::
 
 | Field | Holds |
 | --- | --- |
-| :n[part_of_speech / partOfSpeech / part_of_speech] | The part of speech: one value. |
+| :n[part_of_speech / partOfSpeech / part_of_speech] | The part of speech: one value. An adverb made from an adjective is an adjective, of the `adverbial` gender. |
 | :n[person / person / person] | The person: one value. |
 | :n[grammatical_number / grammaticalNumber / number / number] | The number: one value. |
-| :n[genders / genders / gender / gender] | The genders: a mask. |
-| :n[grammatical_cases / grammaticalCases / grammaticalCase / grammatical_case] | The cases: a mask. |
+| :n[genders / genders / gender / gender] | The genders: several values. |
+| :n[grammatical_cases / grammaticalCases / grammaticalCase / grammatical_case] | The cases: several values. |
 | :n[tense / tense / tense] | The tense: one value. |
 | :n[mood / mood / mood] | The mood: one value. |
-| :n[voices / voices / voice / voice] | The voice: a mask. |
+| :n[voices / voices / voice / voice] | The voice: one value, of which the medio-passive and the deponent each join two others. |
 | :n[degree / degree / degree] | The degree of an adjective or an adverb: one value. |
-| :n[dialects / dialects / dialect / dialect] | The dialects to which the form is restricted: a mask. None means no restriction. |
-| :n[geographic_regions / geographicRegions / geographicRegion / geographic_region] | The regions to which the form is restricted: a mask. |
+| :n[dialects / dialects / dialect / dialect] | The dialects to which the form is restricted: several values. None means no restriction. |
+| :n[geographic_regions / geographicRegions / geographicRegion / geographic_region] | The regions to which the form is restricted: several values. |
 | :n[morph_flags / morphFlags / morph_flags] | [The flags](/reference/morphology-flags). |
 | :n[truncated_fields / truncatedFields / truncatedFields / morpheus_result_truncated_fields()] | The text fields that were cut. Empty, or 0, for every ordinary word. |
 

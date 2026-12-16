@@ -18,7 +18,7 @@ deno run -A jsr:@libmorpheus/data --dataset alpheios --with-gener \
   --output ./morpheus-data
 ```
 
-[Stem data](/guide/stem-data) describes the datasets, the options, and what the command writes. `@libmorpheus/node` installs this tool, as `libmorpheus-data`; the Python package has a command of the same name and the same options, but for `--with-gener`.
+[Stem data](/guide/stem-data) describes the datasets, the options, and what the command writes. `@libmorpheus/node` installs this tool, as `libmorpheus-data`; the Python package has a command of the same name and the same options, except `--with-gener`.
 
 ## From a program
 

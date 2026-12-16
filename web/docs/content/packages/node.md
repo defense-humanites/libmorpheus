@@ -6,7 +6,7 @@ description: "What @libmorpheus/node contains, its commands, its prebuilt addons
 
 # The Node.js package
 
-`@libmorpheus/node` calls the C library through an addon, compiled beforehand for three platforms. This page describes what belongs to it alone. For another platform, or a browser, take [`@libmorpheus/wasm`](/wasm/module-and-data).
+`@libmorpheus/node` calls the C library through an addon, compiled beforehand for three platforms. This page describes what belongs to it alone, and [Functions and classes](/reference/functions) gives its interface. For another platform, or a browser, take [`@libmorpheus/wasm`](/wasm/module-and-data).
 
 ## What it contains
 
@@ -17,7 +17,7 @@ description: "What @libmorpheus/node contains, its commands, its prebuilt addons
 | The native library | no: `libmorpheus-setup`, or `libmorpheus-native` |
 | A stem library | no: `libmorpheus-setup`, or `libmorpheus-data` |
 
-The addons are for Linux x86-64 and aarch64, with glibc, and for macOS on Apple Silicon. npm chooses the one for the platform among the optional dependencies: do not install with `--omit=optional`. No script runs at the installation.
+The addons are for Linux x86-64 and aarch64, with glibc 2.34 or later on x86-64, and for macOS on Apple Silicon: see [Platforms](/reference/platforms). npm chooses the one for the platform among the optional dependencies: do not install with `--omit=optional`. No script runs at the installation.
 
 ## The commands
 

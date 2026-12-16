@@ -12,8 +12,8 @@ A result holds records of a fixed size, which the program copies into its own st
 
 `morpheus_analysis` has twelve numbers, thirteen texts, and the flags. [Fields](/reference/fields) describes each.
 
-- **The numbers** are `uint32_t`, and take the values of [Values and codes](/reference/values), 0 when the trait does not apply. Compare person, number, tense, mood, degree, and part of speech with `==`. Gender, case, voice, dialect, and region are masks: test them with `&`.
-- **The texts** are arrays of `MORPHEUS_TEXT_CAPACITY` bytes, 64, which end in NUL. They are in Beta Code for Greek.
+- **The numbers** are `uint32_t`, and take the values of [Values and codes](/reference/values), 0 when the trait does not apply. Compare person, number, tense, mood, degree, and part of speech with `==`. Gender, case, voice, dialect, and region are masks: test them with `&`, but compare the voice with the [two combined values](/reference/values#voice) first.
+- **The texts** are arrays of `MORPHEUS_TEXT_CAPACITY` bytes, 64, which end in NUL; `domains` has `MORPHEUS_DOMAIN_CAPACITY`, 24. They are in Beta Code for Greek.
 
 ```c
 morpheus_result *result = NULL;

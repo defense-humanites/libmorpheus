@@ -10,7 +10,7 @@ Morpheus reads and writes Greek in Beta Code, and a word in Greek script has no 
 
 ## Beta Code
 
-The letters are those of the Latin alphabet, in small letters, and the marks follow the letter that bears them.
+The letters are those of the Latin alphabet, in lowercase, and the marks follow the letter that bears them.
 
 | Greek | Beta Code |
 | --- | --- |
@@ -21,12 +21,17 @@ The letters are those of the Latin alphabet, in small letters, and the marks fol
 | Iota subscript, diaeresis: ᾳ, ϊ | <code v-pre>a&#124;</code>, `i+` |
 | Capital, with its marks before the letter: Ἀθῆναι | `*)aqh=nai` |
 
-The marks of a letter come in this order: breathing, accent, iota subscript. Write the letters small: the analyzer does not read `LO/GOS`.
+The marks of a letter come in this order: breathing, diaeresis, accent, iota subscript. Write the letters in lowercase: the analyzer does not read `LO/GOS`.
 
 ## Convert a text
 
 The [greek-conversion](https://greek-conversion.humanites.fr/) library converts Greek script to Beta Code and back, in Python and in JavaScript.
 
+::: for c
+There is no such library in C: convert the text beforehand, or include the table above in your program. The marks of a precomposed letter are those of its canonical decomposition (NFD), and the elision is the ASCII apostrophe, `'`: the analyzer does not read `’`.
+:::
+
+::: for python node wasm
 ```sh [python]
 pip install greek-conversion
 ```
@@ -52,12 +57,9 @@ const [{ lemma }] = await greek.analyze(form);
 console.log(form, lemma, convert(lemma, "beta-code", "greek"));
 // → e)ge/neto gi/gnomai γίγνομαι
 ```
-
-::: for c
-There is no such library in C: convert the text beforehand, or hold the table above in your program. The marks of a precomposed letter are those of its canonical decomposition (NFD).
 :::
 
-A lemma may end in a number, which tells homographs apart, as `ce/nos1` and `ce/nos2`: take it off before you convert it.
+A lemma may end in a number, which tells homographs apart, such as `ce/nos1` and `ce/nos2`. Remove it to convert or to show the lemma, but keep it to [generate](/guide/generation#generate-with-filters) its forms.
 
 ## Quantities
 
@@ -81,6 +83,22 @@ console.log(workword, plain, convert(plain, "beta-code", "greek"));
 // → e)/lu_sa e)/lusa ἔλυσα
 ```
 
+```c
+morpheus_result *result = NULL;
+morpheus_analysis a;
+if (morpheus_analyze(greek, (const uint8_t *)"e)/lusa", 7, 0, &result)
+      == MORPHEUS_OK &&
+    morpheus_result_get(result, 0, &a) == MORPHEUS_OK) {
+  char plain[MORPHEUS_TEXT_CAPACITY], *end = plain;
+  for (const char *c = a.workword; *c != '\0'; c++)
+    if (*c != '_' && *c != '^') *end++ = *c;
+  *end = '\0';
+  printf("%s %s\n", a.workword, plain);
+}
+morpheus_result_free(result);
+// → e)/lu_sa e)/lusa
+```
+
 ## What the analyzer reads of a text
 
 A word taken from a text needs no other preparation. The analyzer reads:
@@ -89,6 +107,6 @@ A word taken from a text needs no other preparation. The analyzer reads:
 - the **second accent** that an enclitic puts on the word before it: τοῦτό;
 - an **elision** marked by an apostrophe: `a)p'` is ἀπό, and `a)/lge'` ἄλγεα;
 - a **crasis**: κἀγώ, τοὔνομα;
-- a **punctuation mark** at the end of the word, as a comma or a full stop. Parentheses are breathings in Beta Code: take them off.
+- a **punctuation mark** at the end of the word, such as a comma or a full stop. Parentheses are breathings in Beta Code: remove them.
 
 It reads one word at a time: divide the text first. The apostrophe belongs to the word before it.

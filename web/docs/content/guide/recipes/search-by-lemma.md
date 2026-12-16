@@ -6,7 +6,11 @@ description: "Find a word in a text under all its forms: generate the forms of t
 
 # Search a text by lemma
 
-This recipe finds the forms of φέρω in a text, though ἤνεγκαν and οἴσει look nothing like it. It generates the forms of the lemma once, looks each word up among them, and confirms the match by an analysis. It needs [the generation index](/guide/generation#the-index).
+This recipe finds the forms of φέρω in a text, though ἤνεγκαν and οἴσει look nothing like it. It generates the forms of the lemma once, looks each word up among them, and confirms the match by an analysis. It needs [the generation index](/guide/generation#the-index), and [greek-conversion](/guide/greek-text#convert-a-text).
+
+::: for c
+The recipe is in Python and JavaScript, for which there is a library that converts Greek. In C, the steps are the same on a text in Beta Code: `morpheus_generate()`, a table of the surfaces without `_` and `^`, then `morpheus_analyze()` on each match.
+:::
 
 ```python
 import re
@@ -78,9 +82,9 @@ for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
 // → φέρων 1
 ```
 
-::: for c
-The recipe exists in Python and JavaScript, for which there is a library that converts Greek. In C, the steps are the same on a text in Beta Code: `morpheus_generate()`, a table of the surfaces without `_` and `^`, then `morpheus_analyze()` on each match.
-:::
+## The lemma to give
+
+φέρω has no number, but many lemmas have one, which tells homographs apart: λέγω is `le/gw2`, and ξένος `ce/nos1` or `ce/nos2`. `le/gw` gives no form at all, without an error. Find the lemma by analyzing one of its forms, and use it as the analysis writes it.
 
 ## Why confirm a match
 
@@ -88,14 +92,14 @@ A form of one lemma is often a form of another: the Doric aorist ἄγγελον
 
 ## Words of a running text
 
-A form in a sentence may be written otherwise than alone, and the table of the forms has it alone. Before you look a word up:
+A word can be written differently in a sentence than by itself, and the table holds the form by itself. Before you look a word up:
 
 - turn a **grave accent** into an acute, as above;
 - remove the **second accent** that an enclitic puts on the word before it: τοῦτό is τοῦτο;
 - remove the **diaeresis** on both sides, which editions and the stem library do not write alike;
-- put a word at the head of a sentence in **small letters**.
+- put a word at the head of a sentence in **lowercase**.
 
-Elisions and crases are in no table: analyze the words that end in an apostrophe, and those that you suspect, instead of looking them up.
+No table has elisions or crases: analyze the words that end in an apostrophe, and those that you suspect, instead of looking them up.
 
 ## A corpus
 

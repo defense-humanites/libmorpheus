@@ -6,7 +6,7 @@ description: "What libmorpheus on PyPI contains, its commands, its types, its ra
 
 # The Python package
 
-`libmorpheus` on PyPI calls the C library through `ctypes`, from the standard library. It is pure Python, without dependencies, for Python 3.11 and later. This page describes what belongs to it alone.
+`libmorpheus` on PyPI calls the C library through `ctypes`, from the standard library. It is pure Python, without dependencies, for Python 3.11 and later. This page describes what belongs to it alone, and [Functions and classes](/reference/functions) gives its interface. The native library that it calls is published for [some platforms](/reference/platforms) only.
 
 ## What it contains
 

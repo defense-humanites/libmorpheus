@@ -6,7 +6,7 @@ description: "Install the C library from a release archive, link a program with 
 
 # Install and link
 
-The C library is what every package calls: a shared library with a small interface, `<morpheus/morpheus.h>`, which hides the rest. This section is for the programs that call it directly, in C, in C++, or in a language that has no package yet.
+The C library is what every package calls: a shared library with a small interface, `<morpheus/morpheus.h>`, which hides the rest. This section is for the programs that call it directly, in C, in C++, or in a language that has no package yet, for which [Writing a binding](/c/writing-a-binding) goes further.
 
 ## Release archives
 
@@ -18,7 +18,18 @@ Each native release has an archive for three platforms, with its SHA-256 digest 
 | Linux aarch64, glibc | `libmorpheus-0.6.0-Linux-aarch64-glibc.tar.gz` |
 | macOS arm64, from 11.0 | `libmorpheus-0.6.0-macOS-arm64.tar.gz` |
 
-Take them from the [releases](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.6.0). An archive can be moved anywhere, and holds:
+Take them from the [releases](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.6.0), and extract one into `morpheus-native`, the directory that the examples use:
+
+```sh
+release=https://github.com/defense-humanites/libmorpheus/releases/download
+archive=libmorpheus-0.6.0-Linux-x86_64-glibc.tar.gz
+curl -LO "$release/v0.6.0/$archive" -LO "$release/v0.6.0/$archive.sha256"
+sha256sum --check "$archive.sha256"
+mkdir morpheus-native
+tar -xzf "$archive" --strip-components=1 -C morpheus-native
+```
+
+On macOS, `shasum -a 256 --check` takes the place of `sha256sum --check`. The directory can be moved anywhere, and holds:
 
 ```text
 include/morpheus/       morpheus.h, and compat.h
@@ -27,17 +38,26 @@ bin/cruncher            the historical program
 share/doc/libmorpheus/  the licenses
 ```
 
-For another platform, or to change the code, [build from source](/c/building). The [stem library](/guide/stem-data) is acquired apart: the `libmorpheus-data` command of the Python package, or that of `@libmorpheus/data` with Node.js, writes it.
+For another platform, or to change the code, [build from source](/c/building).
+
+## The data
+
+The library has no data. This command writes a [stem library](/guide/stem-data) for Greek to `morpheus-data`. It needs Node.js, Bun, or [Deno](/packages/data); the `libmorpheus-data` command of the [Python package](/packages/python) does the same, except for the generation index:
+
+```sh
+npx @libmorpheus/data --dataset alpheios --with-gener \
+  --output ./morpheus-data
+```
 
 ## With CMake
 
 ```cmake
 cmake_minimum_required(VERSION 3.25)
-project(analyzer C)
+project(analyze C)
 
 find_package(Morpheus 0.6 CONFIG REQUIRED)
-add_executable(analyzer analyzer.c)
-target_link_libraries(analyzer PRIVATE Morpheus::morpheus)
+add_executable(analyze analyze.c)
+target_link_libraries(analyze PRIVATE Morpheus::morpheus)
 ```
 
 ```sh
@@ -49,7 +69,7 @@ cmake --build build
 
 ```sh
 export PKG_CONFIG_PATH="$PWD/morpheus-native/lib/pkgconfig"
-cc analyzer.c -o analyzer $(pkg-config --cflags --libs libmorpheus) \
+cc analyze.c -o analyze $(pkg-config --cflags --libs libmorpheus) \
   -Wl,-rpath,"$PWD/morpheus-native/lib"
 ```
 

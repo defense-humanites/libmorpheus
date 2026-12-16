@@ -14,13 +14,13 @@ Morpheus was a set of C programs, which kept their state in global variables and
 
 ## Three parts
 
-- **The library** is the code: a shared library for C, Python, and Node.js, and a WebAssembly module for the rest. It knows no word.
-- **A stem library**, or *stemlib*, is the data: the stems of a language with their classes, its tables of endings, and the rules that join them. It is a directory of compiled files, published apart from the code. [Stem data](/guide/stem-data) presents those that exist.
-- **A context** joins the two, for one language. It checks the files as it opens, keeps the tables that it has read, and runs one request at a time. Open it once, and keep it: [Contexts and threads](/guide/contexts) says how to run several.
+- **The library** is the code: a shared library for C, Python, and Node.js, and a WebAssembly module for the rest. It contains no vocabulary.
+- **A stem library**, or *stemlib*, is the data: the stems of a language with their classes, its tables of endings, and the rules that join them. It is a directory of compiled files, published separately from the code. [Stem data](/guide/stem-data) presents those that exist.
+- **A context** joins the two, for one language. It checks the files as it opens, keeps in memory the tables that it has read, and runs one request at a time. Open it once, and keep it: [Contexts and threads](/guide/contexts) says how to run several.
 
 ## Two operations
 
-**Analysis** takes a form. It undoes what the rules of the language did to it, such as an elision, a crasis, an augment, or the assimilation of a preverb, cuts it into a stem and an ending in every way that the tables allow, and keeps the cuts whose two parts agree. Each gives an analysis, with its lemma. The analyzer does not read the sentence, and does not rank its analyses.
+**Analysis** takes a form. It first undoes what happened to the word: an elision, a crasis, an augment, the assimilation of a preverb. It then splits the word into every stem and ending that the tables allow, and keeps the pairs that are compatible. Each pair is an analysis, with its lemma. The analyzer does not read the sentence, and does not rank its analyses.
 
 **Generation** takes a lemma, and returns the forms that analysis would attribute to it. It is experimental, and for Greek alone.
 
@@ -43,8 +43,10 @@ Morpheus was a set of C programs, which kept their state in global variables and
 Three differences matter when you go from one to another:
 
 - **Node.js is asynchronous.** A call returns a promise, and runs outside the main thread. The others return when the work is done.
-- **WebAssembly and C return codes**, where Python and Node.js return names: `4`, and `aorist`. The two also give the codes, with :n[analyze_raw() / analyzeRaw() / analyze() / morpheus_analyze()].
+- **WebAssembly and C return codes**, where Python and Node.js return names: `4`, and `aorist`. Python and Node.js can return the codes too, with `analyze_raw()` and `analyzeRaw()`.
 - **Without options, WebAssembly requires the capitalization given**, and the others do not: [Analysis options](/guide/analysis-options#capitals) explains the effect.
+
+[Functions and classes](/reference/functions) gives the signatures.
 
 ## Beta Code
 

@@ -6,7 +6,7 @@ description: "What @libmorpheus/wasm contains, where it runs, how to load the mo
 
 # The module and its data
 
-`@libmorpheus/wasm` is the C library compiled to WebAssembly, behind a small JavaScript interface. It runs where no native library can go. This page says what it contains, and how to give it its data; the next ones treat of servers, browsers, and Cloudflare Workers.
+`@libmorpheus/wasm` is the C library compiled to WebAssembly, behind a small JavaScript interface. It runs where no native library can go. This page says what it contains, and how to give it its data; the next pages cover [servers](/wasm/servers), [browsers](/wasm/browsers), and [Cloudflare Workers](/wasm/cloudflare-workers).
 
 ## When to use it
 
@@ -20,7 +20,7 @@ description: "What @libmorpheus/wasm contains, where it runs, how to load the mo
 | --- | --- | --- |
 | A call | returns a promise | returns the result |
 | Values | by name | by [code](/reference/values) |
-| Capitals, by default | free | as given |
+| Capitals, without options | free | as given |
 | Options of an analysis | bits | an object, or bits |
 | Parallel work | several contexts | an instance for each worker |
 
@@ -36,7 +36,7 @@ console.log(morpheus.version, morpheus.abiVersion);
 // → 0.6.0 2
 ```
 
-The module is two files, `morpheus.mjs` and `morpheus.wasm`, of some 230 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
+The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 230 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
 
 | Option of `createMorpheus()` | For |
 | --- | --- |
@@ -84,7 +84,7 @@ Acquire them with `--subset runtime`, which leaves out what the library does not
 
 ```sh
 npx @libmorpheus/data --dataset alpheios --with-gener \
-  --subset runtime --manifest --output ./morpheus-data
+  --subset runtime --manifest --output ./greek-data
 ```
 
 | Language | Dataset | Size |

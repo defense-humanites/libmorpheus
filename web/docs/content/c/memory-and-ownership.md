@@ -17,7 +17,7 @@ The library gives two kinds of objects, contexts and results, which the caller o
 | `morpheus_generate()` | `morpheus_generation_result_free()` |
 | `morpheus_compat_analyze()` | `morpheus_compat_output_free()` |
 
-- **A result is to be freed even when it is empty.** No analysis is a success, with a result of count zero.
+- **Free a result even when it is empty.** No analysis is a success, with a result of count zero.
 - **A failure gives nothing to free.** The function returns its status and no object. With the pointer set to `NULL` beforehand, the same code serves for both: every function that frees accepts `NULL`.
 - **Never free with `free()`**: the library may have an allocator other than that of the program.
 
@@ -25,7 +25,7 @@ The library gives two kinds of objects, contexts and results, which the caller o
 
 - **A result does not depend on its context.** It can be read, and freed, after the context is closed, or from another thread.
 - **A record belongs to you.** `morpheus_result_get()` copies it into your structure, texts included, which lives on when the result is freed.
-- **The text of `morpheus_status_message()`** is the library's, is constant, and is not to be freed.
+- **The text of `morpheus_status_message()`** belongs to the library, and never changes: do not free it.
 - **The data of `morpheus_compat_output_data()`** belongs to its output: copy it before you free this.
 
 ```c
@@ -50,4 +50,4 @@ A form, a lemma, and a path are given by a pointer and a length in bytes. They n
 
 ## Threads
 
-Distinct contexts can work at the same time, each in its thread. The calls on one context, `morpheus_close()` included, must come one after the other: protect it with a lock, or give each thread its own, as [Contexts and threads](/guide/contexts) shows. A result that no one frees can be read by several threads.
+Distinct contexts can work at the same time, each in its thread. The calls on one context, `morpheus_close()` included, must come one after the other: protect it with a lock, or give each thread its own, as [Contexts and threads](/guide/contexts) shows. Several threads can read a result at the same time, as long as none frees it.

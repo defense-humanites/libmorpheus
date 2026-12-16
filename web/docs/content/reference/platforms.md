@@ -29,4 +29,6 @@ A dash means that nothing is published or tested.
 
 On Alpine, the library is built and tested at each release, but not published. [Building from source](/c/building) applies there. The commands that acquire the library refuse a platform for which there is none, rather than install one that would not load.
 
+The files compiled for Linux x86-64 need the GNU C library (glibc): 2.14 or later for the shared library, and 2.34 or later for the addon of the Node.js package and for `cruncher`, so that Debian 12, Ubuntu 22.04, and later systems run everything.
+
 The engine needs a little-endian processor, of 64 bits for the native library. [The platform notes](https://github.com/defense-humanites/libmorpheus/blob/main/docs/portability.md) of the repository say how each is tested.

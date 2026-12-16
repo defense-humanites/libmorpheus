@@ -19,6 +19,11 @@
  * data in `morpheus-data` and `latin-data`. An example that cannot run here,
  * as one for a browser, has `no-run` after its language, and no arrow.
  *
+ * The examples of a page are then run again one after the other, in one
+ * program, as a reader who follows the page runs them: the first goes on from
+ * Getting started, with `greek` alone, or is a whole program, and each sees
+ * what those before it defined, opened, and closed.
+ *
  * No line of a code block is wider than the column of text (76 columns).
  *
  * The examples run in `.examples/`, which `setup_examples.mjs` prepares, or in
@@ -29,7 +34,7 @@ import { execFile } from "node:child_process";
 import { access, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FLAG_EXAMPLES } from "./flag_examples.mjs";
+import { FLAGS } from "./flags.mjs";
 import { fences, readPages } from "./pages.mjs";
 
 const DIRECTORY = process.env.MORPHEUS_DOCS_EXAMPLES ??
@@ -87,24 +92,64 @@ function variantsOf(info) {
   return [];
 }
 
+/** Whether an example opens the library by itself. */
+function isWhole(variant, code) {
+  if (variant === "c") return /\bint main\(/.test(code);
+  if (variant === "python") return /\bLibrary\(/.test(code);
+  return /\b(new MorpheusLibrary|createMorpheus)\(/.test(code);
+}
+
+/**
+ * The examples of a page in one program: in Python, one after the other; in
+ * JavaScript and C, each in a block inside that of the one before, whose
+ * names it sees and may take for its own. The imports of JavaScript go first.
+ */
+function chain(variant, codes) {
+  if (variant === "python") return codes.join("\n");
+  const heads = new Set();
+  const bodies = codes.map((code) => {
+    if (variant === "c") {
+      const at = code.search(/^\/\* In main\(\)/m);
+      if (at > 0) heads.add(code.slice(0, at));
+      return at > 0 ? code.slice(at) : code;
+    }
+    return code.replace(/^import [\s\S]*? from ".+";\n/gm, (line) => {
+      for (const [, names, from] of line.matchAll(/^import \{([\s\S]*)\} from (".+");/g)) {
+        for (const name of names.split(",").map((part) => part.trim()).filter(Boolean)) {
+          heads.add(`import { ${name} } from ${from};`);
+        }
+      }
+      return "";
+    });
+  });
+  const last = bodies.length - 1;
+  return {
+    head: [...heads].join("\n"),
+    body: bodies.map((body, i) => i === 0 ? body : `{\n${body}`).join("\n") + "\n}".repeat(last),
+  };
+}
+
 function expected(code) {
   return code.split("\n").flatMap((line) => line.match(/(?:#|\/\/) → ?(.*)$/)?.[1] ?? []);
 }
 
-async function execute(variant, code, name) {
+async function execute(variant, code, name, { alone = true, head = "" } = {}) {
   const base = join(DIRECTORY, "run", name);
+  const whole = isWhole(variant, code);
+  // `latin` is open for an example that uses it without opening it. A page
+  // opens its own before it uses it.
+  const latin = alone && /\blatin\b/.test(code) && !/(^|const |\*)latin = /m.test(code);
+  const prelude = (text) => latin ? text : text.replace(/^.*\blatin = .*\n/m, "");
   if (variant === "python") {
-    const whole = /\bLibrary\(/.test(code);
-    await writeFile(`${base}.py`, `${whole ? "" : PRELUDES.python}${code}\n`);
+    await writeFile(`${base}.py`, `${whole ? "" : prelude(PRELUDES.python)}${code}\n`);
     return run(PYTHON, [`${base}.py`]);
   }
   if (variant === "c") {
-    const whole = /\bint main\(/.test(code);
     // The functions that an example defines stay before main.
-    const at = code.search(/^\/\* In main\(\)/m);
+    const at = alone ? code.search(/^\/\* In main\(\)/m) : 0;
     const source = whole
       ? code
-      : `${C_HEAD}${at > 0 ? code.slice(0, at) : ""}${C_OPEN}${at > 0 ? code.slice(at) : code}\n  return 0;\n}\n`;
+      : `${C_HEAD}${head}${at > 0 ? code.slice(0, at) : ""}${latin ? C_OPEN : C_OPEN.replace("*latin", "*unopened").replace("&latin", "&unopened")}${at > 0 ? code.slice(at) : code}\n  return 0;\n}\n`;
     await writeFile(`${base}.c`, source);
     const built = await run("cc", [
       "-std=c17", "-D_POSIX_C_SOURCE=200809L", "-Wall", "-Wextra", "-Werror", "-Wno-unused-variable",
@@ -114,8 +159,7 @@ async function execute(variant, code, name) {
     ]);
     return built.ok ? run(base, []) : built;
   }
-  const whole = /\b(new MorpheusLibrary|createMorpheus)\(/.test(code);
-  await writeFile(`${base}.mjs`, `${whole ? "" : PRELUDES[variant]}${code}\n`);
+  await writeFile(`${base}.mjs`, `${head}${whole ? "" : prelude(PRELUDES[variant])}${code}\n`);
   return run(process.execPath, [`${base}.mjs`]);
 }
 
@@ -129,6 +173,7 @@ await mkdir(join(DIRECTORY, "run"));
 const words = process.argv.slice(2);
 const failures = [];
 const jobs = [];
+const pages = new Map();
 for (const { path, text } of await readPages()) {
   if (words.length > 0 && !words.some((word) => path.includes(word))) continue;
   for (const { info, line, code } of fences(text)) {
@@ -147,17 +192,38 @@ for (const { path, text } of await readPages()) {
     }
     for (const variant of variantsOf(info)) {
       jobs.push({ place, variant, code, name: `${path.replace(/\W/g, "_")}_${line}_${variant}` });
+      const key = `${path} ${variant}`;
+      if (!pages.has(key)) pages.set(key, [[]]);
+      const chains = pages.get(key);
+      // A whole program begins again; in C, nothing goes on from one.
+      if (isWhole(variant, code)) chains.push([]);
+      if (variant !== "c" || !isWhole(variant, code)) chains.at(-1).push(code);
     }
   }
+}
+const alone = jobs.length;
+for (const [key, chains] of pages) {
+  const [path, variant] = key.split(" ");
+  chains.filter((codes) => codes.length > 1).forEach((codes, index) => {
+    const made = chain(variant, codes);
+    jobs.push({
+      place: `${path}, its examples one after the other`,
+      variant,
+      code: variant === "python" ? made : made.body,
+      options: { alone: false, head: variant === "python" ? "" : `${made.head}\n` },
+      wanted: codes.flatMap(expected).join("\n"),
+      name: `${path.replace(/\W/g, "_")}_page${index}_${variant}`,
+    });
+  });
 }
 const counts = {};
 let next = 0;
 await Promise.all(Array.from({ length: 2 }, async () => {
   while (next < jobs.length) {
-    const { place, variant, code, name } = jobs[next++];
-    const wanted = expected(code).join("\n").trimEnd();
-    const { ok, stdout, stderr } = await execute(variant, code, name);
-    counts[variant] = (counts[variant] ?? 0) + 1;
+    const { place, variant, code, name, options, wanted: whole } = jobs[next++];
+    const wanted = (whole ?? expected(code).join("\n")).trimEnd();
+    const { ok, stdout, stderr } = await execute(variant, code, name, options);
+    if (options === undefined) counts[variant] = (counts[variant] ?? 0) + 1;
     if (!ok) failures.push(`${place} (${variant}) fails:\n${stdout}${stderr}`);
     else if (stdout.trimEnd() !== wanted) {
       failures.push(`${place} (${variant}) prints:\n${stdout}\ninstead of:\n${wanted}`);
@@ -170,9 +236,12 @@ if (words.length === 0) {
   const { ok, stdout, stderr } = await execute(
     "python",
     `import json
-for flag, (form, lemma) in json.loads(r'''${JSON.stringify(FLAG_EXAMPLES)}''').items():
-    if not any(a.lemma == lemma and flag in a.morph_flags for a in greek.analyze(form)):
-        print(flag, form, [(a.lemma, a.morph_flags) for a in greek.analyze(form)])`,
+for flag, (meaning, *example) in json.loads(r'''${JSON.stringify(FLAGS)}''').items():
+    if not example: continue
+    form, lemma, *language = example
+    analyses = (latin if language else greek).analyze(form)
+    if not any(a.lemma == lemma and flag in a.morph_flags for a in analyses):
+        print(flag, form, [(a.lemma, a.morph_flags) for a in analyses])`,
     "flags",
   );
   if (!ok || stdout !== "") failures.push(`morphology flags:\n${stdout}${ok ? "" : stderr}`);
@@ -183,4 +252,4 @@ if (failures.length > 0) {
   console.error(`\n${failures.length} failures.`);
   process.exit(1);
 }
-console.log(`Examples run: ${Object.entries(counts).map(([variant, n]) => `${n} ${variant}`).join(", ")}.`);
+console.log(`Examples run: ${Object.entries(counts).map(([variant, n]) => `${n} ${variant}`).join(", ")}; pages run in one program: ${jobs.length - alone}.`);

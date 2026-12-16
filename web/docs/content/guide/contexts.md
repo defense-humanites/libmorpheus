@@ -37,9 +37,14 @@ The calls on one context wait for one another.
 :::
 
 ::: for c
-It is for you to keep two threads from using the same context.
+You must keep two threads from using the same context.
 :::
 
+::: for wasm
+To work in parallel, run one instance of the module in each worker, with its own contexts: [Several cores](/wasm/servers#several-cores) has the programs.
+:::
+
+::: for python node c
 To work in parallel, open several contexts, which share nothing:
 
 ```python
@@ -89,30 +94,6 @@ await Promise.all(contexts.map((context) => context.close()));
 // → a)pe/dwke 1
 ```
 
-```js [wasm] no-run
-// main.js: compile the module once, and give it to each worker
-import { readFile } from "node:fs/promises";
-import { Worker } from "node:worker_threads";
-
-const wasm = import.meta.resolve("@libmorpheus/wasm/morpheus.wasm");
-const wasmModule = await WebAssembly.compile(
-  await readFile(new URL(wasm)),
-);
-const workers = [0, 1].map(() =>
-  new Worker(new URL("./worker.js", import.meta.url), {
-    workerData: { wasmModule },
-  })
-);
-
-// worker.js: an instance of its own, with its own contexts
-import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
-import { workerData } from "node:worker_threads";
-
-const morpheus = await createMorpheus({
-  wasmModule: workerData.wasmModule,
-});
-```
-
 ```c
 #include <morpheus/morpheus.h>
 #include <pthread.h>
@@ -151,6 +132,7 @@ int main(void) {
 // → a)/nqrwpos 1
 // → lu/omen 4
 ```
+:::
 
 ## How many contexts
 
@@ -163,11 +145,17 @@ The calls run in the thread pool of Node.js, which has four threads unless `UV_T
 :::
 
 ::: for wasm
-The module has one thread. A call does not return until it is done, and blocks the page or the server meanwhile, for a millisecond or so. To use several cores, run one instance in each worker, with its own copy of the data in memory, and share the compiled module between them, as above.
+The module has one thread. A call does not return until it is done, and blocks the page or the server meanwhile, for a millisecond or so. To use several cores, run one instance in each worker, with its own copy of the data in memory, and share the compiled module between them.
 :::
 
 ::: for c
 Distinct contexts share no state that changes, so that they need no lock. Never use one context from two threads at once, nor close it while another thread uses it.
 :::
 
+::: for python node c
 Start with as many contexts as the machine has cores to give, and measure: [Performance](/guide/performance) shows what four of them bring.
+:::
+
+::: for wasm
+Start with as many instances as the machine has cores to give, and measure: [Performance](/guide/performance) shows what four of them bring.
+:::

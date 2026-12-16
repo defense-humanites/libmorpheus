@@ -6,11 +6,11 @@ description: "How Morpheus names a compound verb, listed or not, how to generate
 
 # Compound verbs
 
-The stem library holds simple verbs, with few compounds. Analysis takes the preverb off the form, analyzes the rest, then names the compound; generation goes the same way. This page explains the names, and the variants of the preverbs.
+The stem library holds simple verbs, with few compounds. Analysis removes the preverb from the form, analyzes the rest, then names the compound; generation starts from that name. This page explains the names, and the variants of the preverbs.
 
 ## The name of a compound
 
-A list of the stem library gives the lemma of some 19,000 compounds: ἀπέδωκε is under `a)podi/dwmi`. When it does not join a preverb and a verb, analysis names the compound with a hyphen, as it found it: ἀμφέλυσε is under `a)mfi/-lu/w`.
+A list of the stem library gives the lemma of about 19,000 compounds: ἀπέδωκε is under `a)podi/dwmi`. When the list has no entry for a preverb and a verb, analysis joins the two with a hyphen: ἀμφέλυσε is under `a)mfi/-lu/w`.
 
 ```python
 for form in "a)pe/dwke", "a)mfe/luse":
@@ -27,11 +27,27 @@ for (const form of ["a)pe/dwke", "a)mfe/luse"]) {
 // → a)mfe/luse [ 'a)mfi/-lu/w' ]
 ```
 
-A hyphen often marks a compound that Greek does not have, which the engine made up from a word that begins like a preverb. Prefer the other analyses of the form, when there are any.
+```c
+const char *compounds[] = {"a)pe/dwke", "a)mfe/luse"};
+for (int f = 0; f < 2; f++) {
+  morpheus_result *result = NULL;
+  morpheus_analysis a;
+  if (morpheus_analyze(greek, (const uint8_t *)compounds[f],
+                       strlen(compounds[f]), 0, &result)
+        == MORPHEUS_OK &&
+      morpheus_result_get(result, 0, &a) == MORPHEUS_OK)
+    printf("%s %s\n", compounds[f], a.lemma);
+  morpheus_result_free(result);
+}
+// → a)pe/dwke a)podi/dwmi
+// → a)mfe/luse a)mfi/-lu/w
+```
+
+A hyphen often marks a compound that does not exist in Greek: the engine took the beginning of a word for a preverb. Prefer the other analyses of the form, when there are any.
 
 ## Generate a compound
 
-Give the lemma as analysis writes it, hyphen included. A name that analysis never gives has no form: `a)po/-di/dwmi` returns nothing, since the list joins that compound.
+Give the lemma as analysis writes it, hyphen included. A name that analysis never gives has no forms: `a)po/-di/dwmi` returns nothing, since the list has that compound under `a)podi/dwmi`.
 
 ```python
 for lemma in "a)podi/dwmi", "a)mfi/-lu/w", "a)po/-di/dwmi":
@@ -117,4 +133,4 @@ for (int i = 0; i < 2; i++) {
 // → 3040
 ```
 
-Compounds of several preverbs, and hyphenated ones, come without variants. The elided and the dissimilated preverbs (ἀμπέχω) are not generated. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.
+Compounds of several preverbs come without variants. Two variants that analysis reads are not generated: the dissimilated ἀμπ-, as in ἀμπέχω, and the elided ἀμφ-, ἀντ-, περ-, and προτ- where the engine would keep the vowel. ἀμφέλυσε is thus analyzed, but not generated: its lemma gives ἀμφιέλυσε. The ordinary elision, as in ἀπέδωκε, is generated. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.

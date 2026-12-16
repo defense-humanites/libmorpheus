@@ -23,7 +23,7 @@ a)/nqrwpos
 <NL>N a)/nqrwpos  masc nom sg			os_ou</NL>
 ```
 
-Counts follow, on the standard error. In a release archive for Linux, the program does not find the library beside it by itself, hence `LD_LIBRARY_PATH`.
+The forms without analysis, and the counts, go to the standard error. In a release archive for Linux, the program does not find the library beside it by itself, hence `LD_LIBRARY_PATH`.
 
 | Option | Effect |
 | --- | --- |

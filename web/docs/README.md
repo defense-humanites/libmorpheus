@@ -26,11 +26,11 @@ Code blocks that follow one another, one for each language, make one snippet wit
 
 In the text, `:n[skipped_records / skippedRecords / morpheus_generation_result_skipped_records()]` writes a name as the reader's language has it: Python, JavaScript, C, or, with four parts, Python, Node.js, WebAssembly, C. `::: for python` … `:::` is a passage for one language alone, or for several: `::: for node wasm`.
 
-Each snippet shows the reader's language, and its first one when it does not have it. `?code=c` at the end of an address opens a page in a language.
+Each snippet shows the reader's language, and its first one when it does not have it: write every variant where you can, and say so before the snippet where you cannot. A heading stays out of a passage for one language, since the menu of the page shows them all. The search leaves out what is for C alone, except on the pages of the C library. `?code=c` at the end of an address opens a page in a language.
 
 ## Generated pages
 
-`scripts/generate_reference.mjs` writes `reference/values.md`, `reference/morphology-flags.md`, `reference/versions.md`, and `c/api.md` at each build, from the C headers and the sources of the bindings. Edit the sources, or the script. They are not committed.
+`scripts/generate_reference.mjs` writes `reference/values.md`, `reference/morphology-flags.md`, `reference/versions.md`, and `c/api.md` at each build, from the C headers and the sources of the bindings. Edit the sources, or the script; the meanings and the examples of the flags are in `scripts/flags.mjs`. The pages are not committed.
 
 ## Checks
 
@@ -41,7 +41,7 @@ npm run check                   # names, then examples
 npm run check:examples -- latin # the examples of some pages alone
 ```
 
-Every Python, JavaScript, and C example is run, and what it prints is compared with the comments that begin with an arrow (`# →`, `// →`). `scripts/check_examples.mjs` says how to write one. An example that cannot run there, as one for a browser, has `no-run` after its language: try it by hand. The build fails on a dead link.
+Every Python, JavaScript, and C example is run, and what it prints is compared with the comments that begin with an arrow (`# →`, `// →`). The examples of a page are then run one after the other, in one program, as a reader who follows the page runs them: an example that closes what the next one uses fails. `scripts/check_examples.mjs` says how to write one. An example that cannot run there, as one for a browser, has `no-run` after its language: try it by hand. The build fails on a dead link.
 
 ## Versions
 
