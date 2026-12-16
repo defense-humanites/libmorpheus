@@ -185,13 +185,17 @@
   font-weight: 600;
 }
 
-/* Tables on the raised surface, headed by small capitals. */
-.vp-doc table {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
+/* Tables on the raised surface, headed by small capitals, as wide as the text
+   whatever they hold. Their frame scrolls them when they are wider. */
+.vp-doc .table {
+  margin: 20px 0;
   overflow-x: auto;
   border: 1px solid var(--line);
+}
+.vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 0;
 }
 .vp-doc :is(tr, tr:nth-child(2n)) {
   border-top: 1px solid var(--line);

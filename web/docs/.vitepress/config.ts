@@ -83,7 +83,13 @@ export default async () =>
     ],
     markdown: {
       theme: CODE_THEMES as never,
-      config: snippets,
+      config(md) {
+        snippets(md);
+        // A frame scrolls a table wider than the page, so that the table
+        // itself can be a table, and take the whole width.
+        md.renderer.rules.table_open = () => '<div class="table" tabindex="0"><table>\n';
+        md.renderer.rules.table_close = () => "</table></div>\n";
+      },
     },
     vite: {
       publicDir: "public",
