@@ -18,7 +18,12 @@ export interface Group {
 export const GROUPS: readonly Group[] = [
   {
     label: "Start here",
-    pages: ["guide/getting-started", "guide/how-it-works", "guide/glossary"],
+    pages: [
+      "guide/getting-started",
+      "guide/how-it-works",
+      "guide/stem-data",
+      "guide/glossary",
+    ],
   },
   {
     label: "Analysis",
@@ -40,7 +45,6 @@ export const GROUPS: readonly Group[] = [
   {
     label: "Going further",
     pages: [
-      "guide/stem-data",
       "guide/contexts",
       "guide/errors",
       "guide/performance",

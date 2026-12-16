@@ -1,10 +1,10 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: "Greek text"
+title: "Greek text and Beta Code"
 description: "Beta Code, the form in which Greek goes in and comes out: its signs, how to convert a text in Greek script to it and back, and what the analyzer does with grave accents, elisions, and punctuation."
 ---
 
-# Greek text
+# Greek text and Beta Code
 
 Morpheus reads and writes Greek in Beta Code, and a word in Greek script has no analysis, without an error to say so. This page gives the signs of Beta Code, and converts a text to it and back.
 

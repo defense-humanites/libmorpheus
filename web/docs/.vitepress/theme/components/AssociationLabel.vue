@@ -2,7 +2,7 @@
 <!--
   The label of the association that carries the project, under each page, as on
   the site of greek-conversion. The logo is the association's own file, on its
-  site, light or dark as the page.
+  site, light or dark as the page: loaded from there, it changes in one place.
 -->
 <script setup lang="ts">
 defineProps<{ home?: boolean }>();

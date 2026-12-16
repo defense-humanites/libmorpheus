@@ -9,7 +9,7 @@ description: "From a lemma to its forms: the index it needs, its filters, its li
 Generation returns the forms that analysis would attribute to a lemma. Use it to find a word in texts under all its forms, to make a table from form to lemma, or to check the stem library. It is for Ancient Greek alone.
 
 ::: warning Experimental
-Its interface is tested, but the forms it returns for a lemma may still change from one version to the next. [What it does not do yet](#what-is-missing) is below.
+Its interface is tested, but the forms it returns for a lemma may still change from one version to the next. Its [known limits](#known-limits) are below.
 :::
 
 ## The index
@@ -237,7 +237,7 @@ Generation returns what analysis accepts, not what texts attest. Beside the usua
 
 The same form may also belong to another lemma: to search a text, confirm each match by an analysis, as [Search a text by lemma](/guide/recipes/search-by-lemma) does.
 
-## What is missing {#what-is-missing}
+## Known limits
 
 On the verbs, nouns, adjectives, and pronouns of the Perseus treebank (AGDT 2.1), generation returns 95.2 % of the readings that analysis gives. The rest are mostly readings that analysis gives without regard to accent, compounds that it makes up, and marks of running text, such as a second accent. In the other direction, more than 99.5 % of the generated forms, on samples, analyze back to their lemma.
 

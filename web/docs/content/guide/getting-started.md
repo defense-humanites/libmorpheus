@@ -315,7 +315,7 @@ Both also work as context managers, with `with`, which closes them even after an
 
 - [How it works](/guide/how-it-works) presents the library, its contexts, and its data.
 - [Reading an analysis](/guide/reading-an-analysis) goes through the fields of a result.
-- [Greek text](/guide/greek-text) converts Greek script to Beta Code, which the analyzer reads, and back.
+- [Greek text and Beta Code](/guide/greek-text) converts Greek script to Beta Code, which the analyzer reads, and back.
 - [Generation](/guide/generation) goes the other way, from a lemma to its forms.
 - [Lemmatize a text](/guide/recipes/lemmatize-a-text) puts these together.
 - The [Glossary](/guide/glossary) explains the words that this documentation uses.

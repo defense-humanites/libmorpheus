@@ -50,4 +50,4 @@ Three differences matter when you go from one to another:
 
 ## Beta Code
 
-Greek goes in and comes out in Beta Code, its transcription in ASCII, which Morpheus has always used: ἄνθρωπος is `a)/nqrwpos`. The results also carry marks of quantity, which Greek text does not write: `_` after a long vowel, `^` after a short one. Latin is written as it is. [Greek text](/guide/greek-text) says how to convert.
+Greek goes in and comes out in Beta Code, its transcription in ASCII, which Morpheus has always used: ἄνθρωπος is `a)/nqrwpos`. The results also carry marks of quantity, which Greek text does not write: `_` after a long vowel, `^` after a short one. Latin is written as it is. [Greek text and Beta Code](/guide/greek-text) says how to convert.

@@ -19,7 +19,7 @@ Words a second, warm, on the same computer with an Apple Silicon processor of 12
 | Python, native library 0.4.6 | 4,675 | 7,606 | 10,988 |
 | WebAssembly, module of 0.4.6 | 3,798 | 6,693 | 10,949 |
 
-The measurements come from different runs, and the differences of a few percent between the rows are noise. `cruncher`, the historical program, analyzes 4,964 words a second in one process with 0.6.0, and 1,500 with the first release of the library.
+The measurements come from different runs, and the differences of a few percent between the rows are noise.
 
 ## Generation
 

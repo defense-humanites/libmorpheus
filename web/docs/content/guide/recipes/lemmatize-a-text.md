@@ -6,7 +6,7 @@ description: "From a text in Greek script to the lemmas of each word, with a sec
 
 # Lemmatize a text
 
-This recipe gives the lemmas of each word of a Greek text. It divides the text into words, converts each to Beta Code, analyzes it, and tries again without accents when nothing is found. It uses [greek-conversion](https://greek-conversion.humanites.fr/) for the conversion: [Greek text](/guide/greek-text#convert-a-text) installs it.
+This recipe gives the lemmas of each word of a Greek text. It divides the text into words, converts each to Beta Code, analyzes it, and tries again without accents when nothing is found. It uses [greek-conversion](https://greek-conversion.humanites.fr/) for the conversion: [Greek text and Beta Code](/guide/greek-text#convert-a-text) installs it.
 
 ::: for c
 The recipe is in Python and JavaScript, for which there is a library that converts Greek. In C, convert the text to Beta Code beforehand: the rest is the loop of [Getting started](/guide/getting-started#analyze-a-form).

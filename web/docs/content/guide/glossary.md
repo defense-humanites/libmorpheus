@@ -21,7 +21,7 @@ augment
 : The ε- or the lengthened vowel that marks the past in the Greek indicative: ἔ-λυσα. Homer and the Ionic writers may leave it out.
 
 Beta Code
-: The transcription of Greek in ASCII that the *Thesaurus Linguae Graecae* made common, and that Morpheus reads and writes. See [Greek text](/guide/greek-text).
+: The transcription of Greek in ASCII that the *Thesaurus Linguae Graecae* made common, and that Morpheus reads and writes. See [Greek text and Beta Code](/guide/greek-text).
 
 binding
 : A package that gives a language the functions of the C library: those for Python and for Node.js.
