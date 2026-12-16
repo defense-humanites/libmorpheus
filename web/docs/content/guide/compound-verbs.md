@@ -43,7 +43,7 @@ for (int f = 0; f < 2; f++) {
 // → a)mfe/luse a)mfi/-lu/w
 ```
 
-A hyphen often marks a compound that does not exist in Greek: the engine took the beginning of a word for a preverb. Prefer the other analyses of the form, when there are any.
+A hyphen often marks a compound that does not exist in Greek: the engine took the beginning of a word for a preverb. Prefer the other analyses of the form, when there are any: [Lemmatize a text](/guide/recipes/lemmatize-a-text#several-lemmas-for-a-word) shows how.
 
 ## Generate a compound
 

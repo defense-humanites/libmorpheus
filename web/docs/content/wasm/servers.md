@@ -56,9 +56,7 @@ createServer((request, response) => {
 }).listen(8000);
 ```
 
-A call is synchronous: two requests cannot meet inside a context, and no queue is needed.
-
-The service returns the codes of the analyses: [Values and codes](/reference/values) lists them, and [Morphology flags](/reference/morphology-flags) says how the flags are stored.
+A call is synchronous: two requests cannot meet inside a context, and no queue is needed. The service returns the codes of the analyses: [Values and codes](/reference/values) lists them, and [Morphology flags](/reference/morphology-flags) says how the flags are stored. In an address, encode the form with `encodeURIComponent()`: the `+` of a diaeresis would otherwise become a space.
 
 ## Several cores
 

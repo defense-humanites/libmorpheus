@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <!--
   The opening of the home page, above the example given in the page's Markdown:
-  the logo, which is the page's heading, what the library is, and the ways in.
+  the logo, which is the page's heading, what the library is, and the way in.
 -->
 <script setup lang="ts">
 import { withBase } from "vitepress";
@@ -17,26 +17,12 @@ import { withBase } from "vitepress";
     </h1>
     <p class="description">
       A modernization of the Morpheus morphological analyzer for Ancient Greek and Latin,
-      as a thread&#8209;safe library for C, Python, Node.js, and WebAssembly.
-    </p>
-    <p class="what">
-      Give it an inflected form, such as <span lang="grc">ἔλυσα</span>: it returns the lemma,
-      <span lang="grc">λύω</span>, the stem and the ending, and the morphology, here the first
-      person singular of the aorist indicative active. For Greek, it also generates the forms
-      of a lemma.
+      as a library for Python, JavaScript, and C.
     </p>
     <div class="actions">
       <a class="action primary" :href="withBase('/guide/getting-started')">Get started</a>
       <a class="action" :href="withBase('/guide/how-it-works')">How it works</a>
     </div>
-    <p class="paths">
-      <span>Working on texts?
-        <a :href="withBase('/guide/recipes/lemmatize-a-text')">Lemmatize a text</a>, or
-        <a :href="withBase('/guide/recipes/search-by-lemma')">search it by lemma</a>.</span>
-      <span>Writing C? <a :href="withBase('/c/install-and-link')">The C library</a>.</span>
-      <span>In a browser or at the edge?
-        <a :href="withBase('/wasm/module-and-data')">WebAssembly</a>.</span>
-    </p>
   </section>
 </template>
 
@@ -65,13 +51,6 @@ h1 img {
   font-size: 22px;
   line-height: 30px;
   text-wrap: balance;
-}
-.what {
-  max-width: 40rem;
-  margin: 0;
-  font-size: 17px;
-  line-height: 27px;
-  text-wrap: pretty;
 }
 .actions {
   display: flex;
@@ -102,24 +81,6 @@ h1 img {
 .action.primary:hover {
   border-color: var(--link-hover);
   background: var(--link-hover);
-}
-.paths a {
-  color: var(--link);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  text-underline-offset: 0.2em;
-}
-.paths a:hover {
-  text-decoration-color: currentColor;
-}
-.paths {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 12px;
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 15px;
 }
 @media (max-width: 640px) {
   .intro {

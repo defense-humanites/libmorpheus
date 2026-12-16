@@ -20,7 +20,15 @@ npx @libmorpheus/data --dataset perseids --languages lat \
 cp node_modules/@libmorpheus/wasm/dist/morpheus.* ./public/
 ```
 
-Serve `morpheus.wasm` with the type `application/wasm`, so that the browser compiles it while it arrives. With a bundler that handles `new URL(…, import.meta.url)`, you need not copy the two files of the module, and you can leave out `moduleUrl` below.
+For Greek, take `--dataset alpheios` without `--languages`, and open the context with `MorpheusLanguage.Greek`. Serve `morpheus.wasm` with the type `application/wasm`, so that the browser compiles it while it arrives.
+
+The programs below are for a bundler, which finds the package by its name. Keep the two files of the module in `public`, and `moduleUrl`, which gives their address: a bundler may rename `morpheus.wasm`, and the module would not find it. With Vite, the worker must be an ES module, so `vite.config.js` needs:
+
+```js no-run
+export default { worker: { format: "es" } };
+```
+
+**Without a bundler**, copy the whole package instead, with `cp -r node_modules/@libmorpheus/wasm ./public/wasm`. Import it in the worker from `"/wasm/index.mjs"`, and leave out `moduleUrl`.
 
 ## The worker
 
@@ -70,7 +78,7 @@ function analyze(form) {
   return promise;
 }
 
-console.log(await analyze("rosarum"));
+analyze("rosarum").then((analyses) => console.log(analyses));
 ```
 
 ## What the reader downloads

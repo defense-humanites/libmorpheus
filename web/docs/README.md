@@ -24,7 +24,7 @@ npm run build --prefix web/docs # builds it into web/docs/.vitepress/dist/
 
 Code blocks that follow one another, one for each language, make one snippet with tabs: ` ```python `, ` ```js [node] `, ` ```js [wasm] `, ` ```c `. ` ```js ` alone is for both JavaScript packages. A command names its reader: ` ```sh [python] `.
 
-In the text, `:n[skipped_records / skippedRecords / morpheus_generation_result_skipped_records()]` writes a name as the reader's language has it: Python, JavaScript, C, or, with four parts, Python, Node.js, WebAssembly, C. `::: for python` … `:::` is a passage for one language alone, or for several: `::: for node wasm`.
+In the text, `:n[skipped_records / skippedRecords / morpheus_generation_result_skipped_records()]` writes a name as the reader's language has it: Python, JavaScript, C, or, with four parts, Python, Node.js, WebAssembly, C. `::: for python` … `:::` is a passage for one language alone, or for several: `::: for node wasm`. `:in[python]{ Run it.}` is a sentence for some languages inside a paragraph: prefer it to a passage of one line, which makes a paragraph of its own beside what every reader has.
 
 Each snippet shows the reader's language, and its first one when it does not have it: write every variant where you can, and say so before the snippet where you cannot. A heading stays out of a passage for one language, since the menu of the page shows them all. The search leaves out what is for C alone, except on the pages of the C library. `?code=c` at the end of an address opens a page in a language.
 

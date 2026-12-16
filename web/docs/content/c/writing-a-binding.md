@@ -92,6 +92,21 @@ A record begins with its twelve `uint32_t`, in the order of the structure, at th
 
 The record of a generated form has the same twelve numbers, then `surface` at 48, `lemma` at 112, and `morph_flags` at 176.
 
+To filter a generation, fill a `morpheus_generation_options`, of 64 bytes, all zero but for what you set, or pass `NULL` for no filter. Every field is on 32 bits, except `result_limit`, on 64:
+
+| Field | Offset | Field | Offset |
+| --- | ---: | --- | ---: |
+| `version`: 1 | 0 | `number` | 36 |
+| `struct_size`: 64 | 4 | `gender` | 40 |
+| `result_limit` | 8 | `grammatical_case` | 44 |
+| `flags` | 16 | `tense` | 48 |
+| `part_of_speech` | 20 | `mood` | 52 |
+| `dialect` | 24 | `voice` | 56 |
+| `geographic_region` | 28 | `degree` | 60 |
+| `person` | 32 | | |
+
+The mask of the truncated fields is on 32 bits, and the options of an analysis on 64.
+
 ## What a binding should keep
 
 - **One context for a thread**, or a lock on each: the library has none.

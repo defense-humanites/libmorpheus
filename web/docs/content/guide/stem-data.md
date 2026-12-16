@@ -38,11 +38,7 @@ Their analyses differ. Perseids also finds ἔλυσα under a verb ἐλύω, w
 
 Beside the data, it writes the license of the publisher, `UPSTREAM-LICENSE`, and a receipt, `MORPHEUS-DATA.json`, with the origin, the revision, and the digests: keep them with the data.
 
-::: for python node
-The package also has `libmorpheus-setup`, which acquires the native library and a dataset together, and `libmorpheus-native`, for the library alone.
-:::
-
-Installing a package runs no script and acquires no data, and the library downloads nothing when it runs.
+:in[python node]{The package also has `libmorpheus-setup`, which acquires the native library and a dataset together, and `libmorpheus-native`, for the library alone. }Nothing is acquired but by these commands: installing a package runs no script, and the library downloads nothing when it runs.
 
 ## The generation index
 
@@ -50,15 +46,7 @@ Installing a package runs no script and acquires no data, and the library downlo
 
 ## Open a directory
 
-Give a context the directory that holds `Greek` or `Latin`, not these themselves. It checks the files it needs as it opens, and fails when one is missing.
-
-::: for python node wasm
-The message says which language and which directory failed:
-:::
-
-::: for c
-The status is `MORPHEUS_STEMLIB_ERROR`, whatever the language or the file:
-:::
+Give a context the directory that holds `Greek` or `Latin`, not these themselves. It checks the files it needs as it opens, and fails when one is missing.:in[python node wasm]{ The message says which language and which directory failed:}:in[c]{ The status is `MORPHEUS_STEMLIB_ERROR`, whatever the language or the file:}
 
 ```python
 from libmorpheus import Language, MorpheusError

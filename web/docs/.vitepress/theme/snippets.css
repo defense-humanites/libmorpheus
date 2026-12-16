@@ -1,12 +1,13 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /*
- * The language selector: every variant of a snippet, name, or passage is in
+ * The language selector: every variant of a snippet, name, sentence, or passage is in
  * the page, and this shows the reader's, from `data-code` on the root
  * (`.vitepress/snippets.ts`). Without scripts, the root has no `data-code`:
  * the first variant of each shows, and a `noscript` sheet (`config.ts`) then
  * shows them all, with their names.
  */
 .only,
+.in,
 .snippet > .variant,
 .name,
 .snippet .packages {
@@ -19,11 +20,11 @@ html[data-code="wasm"] .only[data-for~="wasm"],
 html[data-code="c"] .only[data-for~="c"] {
   display: block;
 }
-html:not([data-code]) .name[data-for~="python"],
-html[data-code="python"] .name[data-for~="python"],
-html[data-code="node"] .name[data-for~="node"],
-html[data-code="wasm"] .name[data-for~="wasm"],
-html[data-code="c"] .name[data-for~="c"] {
+html:not([data-code]) :is(.name, .in)[data-for~="python"],
+html[data-code="python"] :is(.name, .in)[data-for~="python"],
+html[data-code="node"] :is(.name, .in)[data-for~="node"],
+html[data-code="wasm"] :is(.name, .in)[data-for~="wasm"],
+html[data-code="c"] :is(.name, .in)[data-for~="c"] {
   display: inline;
 }
 html:not([data-code]) .snippet > .variant[data-first],
@@ -149,7 +150,7 @@ html[data-code="wasm"] .codes tr > :last-child {
   display: none;
 }
 @media (max-width: 767px) {
-  .VPDoc:has(:is(.name, .only, .codes)):not(:has(.snippet)) .language-select.in-page {
+  .VPDoc:has(:is(.name, .in, .only, .codes)):not(:has(.snippet)) .language-select.in-page {
     display: flex;
     margin: 0 0 24px;
   }

@@ -30,22 +30,9 @@ A result outlives its context, and is freed on its own: [Memory and ownership](/
 
 ## One request at a time
 
-A context runs one request at a time, since each changes its state.
-
-::: for python node
-The calls on one context wait for one another.
-:::
-
-::: for c
-You must keep two threads from using the same context.
-:::
-
-::: for wasm
-To work in parallel, run one instance of the module in each worker, with its own contexts: [Several cores](/wasm/servers#several-cores) has the programs.
-:::
+A context runs one request at a time, since each changes its state.:in[python node]{ The calls on one context wait for one another. To work in parallel, open several contexts, which share nothing:}:in[c]{ The library has no lock: you must keep two threads from using the same context. To work in parallel, open several contexts, which share nothing:}:in[wasm]{ The calls are synchronous, so that two can never meet. To work in parallel, run one instance of the module in each worker, with its own contexts: [Several cores](/wasm/servers#several-cores) has the programs.}
 
 ::: for python node c
-To work in parallel, open several contexts, which share nothing:
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
@@ -136,26 +123,4 @@ int main(void) {
 
 ## How many contexts
 
-::: for python
-The calls release the interpreter's lock while the engine works, so that threads analyze in parallel. Making the Python objects takes the lock again, which limits generation more than analysis, since its results are many.
-:::
-
-::: for node
-The calls run in the thread pool of Node.js, which has four threads unless `UV_THREADPOOL_SIZE` says otherwise, and which file access and DNS share. More contexts than threads gain nothing.
-:::
-
-::: for wasm
-The module has one thread. A call does not return until it is done, and blocks the page or the server meanwhile, for a millisecond or so. To use several cores, run one instance in each worker, with its own copy of the data in memory, and share the compiled module between them.
-:::
-
-::: for c
-Distinct contexts share no state that changes, so that they need no lock. Never use one context from two threads at once, nor close it while another thread uses it.
-:::
-
-::: for python node c
-Start with as many contexts as the machine has cores to give, and measure: [Performance](/guide/performance) shows what four of them bring.
-:::
-
-::: for wasm
-Start with as many instances as the machine has cores to give, and measure: [Performance](/guide/performance) shows what four of them bring.
-:::
+Start with as many :in[python node c]{contexts}:in[wasm]{instances} as the machine has cores to give, and measure: [Performance](/guide/performance) shows what four of them bring.:in[python]{ The calls release the interpreter's lock while the engine works, so that threads analyze in parallel. Making the Python objects takes the lock again, which limits generation more than analysis, since its results are many.}:in[node]{ The calls run in the thread pool of Node.js, which has four threads unless `UV_THREADPOOL_SIZE` says otherwise, and which file access and DNS share: more contexts than threads gain nothing.}:in[wasm]{ The module has one thread: a call does not return until it is done, and blocks the page or the server meanwhile, for a millisecond or so. Give each worker its own copy of the data in memory, and share the compiled module between them.}:in[c]{ Distinct contexts share no state that changes, so that they need no lock. Never close a context while another thread uses it.}

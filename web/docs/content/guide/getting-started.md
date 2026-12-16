@@ -6,17 +6,15 @@ description: "Install libmorpheus, acquire a stem library, and analyze a first G
 
 # Getting started
 
-libmorpheus takes an inflected form of Ancient Greek or Latin and returns its lemmas, with the morphology of each. This page installs it, acquires the data it reads, and analyzes a first form.
+libmorpheus takes a word as a text writes it, in Ancient Greek or Latin, and returns its **lemmas**, the words under which a dictionary has it, with the grammar of each reading. This page installs it, acquires the data it reads, and analyzes a first form.
 
-The examples of this documentation come in three languages: pick yours above any of them, or in the header, and all the others follow. Where yours is missing, the first one shows.
-
-::: for node wasm
-JavaScript has two packages: `@libmorpheus/node`, for Node.js, calls the native library; `@libmorpheus/wasm` runs in browsers, Deno, Bun, and edge runtimes, and in Node.js where no native library is published.
-:::
+The examples of this documentation come in three languages: pick yours above any of them, or in the header, and all the others follow. Where yours is missing, the first one shows.:in[node wasm]{ JavaScript has two packages: `@libmorpheus/node`, for Node.js, calls the native library; `@libmorpheus/wasm` runs in browsers, Deno, Bun, and edge runtimes, and in Node.js where no native library is published.}
 
 ## Install
 
 ```sh [python]
+python3 -m venv .venv
+. .venv/bin/activate
 pip install libmorpheus
 ```
 
@@ -40,24 +38,28 @@ tar -xzf "$archive" --strip-components=1 -C morpheus-native
 ```
 
 ::: for python
-The package requires Python 3.11 or later, and has no dependencies. It is typed.
+The package requires Python 3.11 or later, has no dependencies, and is typed. It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. There is none for Windows or for Intel Macs, where the [WebAssembly package](/wasm/module-and-data) runs, from JavaScript.
 :::
 
 ::: for node
-The package requires Node.js 20 or later, and is ESM-only. It ships its type declarations.
-:::
-
-::: for python node
-It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. **On Windows or on an Intel Mac**, use the WebAssembly package, from JavaScript: [Platforms](/reference/platforms) has the details.
+The package requires Node.js 20 or later, is ESM-only, and ships its type declarations. It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. On Windows or on an Intel Mac, use the [WebAssembly package](/wasm/module-and-data).
 :::
 
 ::: for wasm
-The package is ESM-only, and ships its type declarations and the compiled module, which has the library in it.
+The package is ESM-only, and runs on every system. It ships its type declarations and the compiled module, which has the library in it.
 :::
 
 ::: for c
 There are archives for Linux with glibc and for macOS on Apple Silicon, and none for Windows or Intel Macs: [Install and link](/c/install-and-link) lists them, and covers CMake and `pkg-config`.
 :::
+
+:::: for python node
+::: tip Do you have Windows?
+The Linux library should work there in the Windows Subsystem for Linux (WSL), but no one has told us so yet. If you can spare ten minutes, [try it, and say how it went](https://github.com/defense-humanites/libmorpheus/issues/131).
+:::
+::::
+
+The packages are under the AGPL-3.0-or-later, a license that also covers use over a network. If you do not publish the sources of your application, read [Licensing](/reference/licensing) before you build on them.
 
 ## Acquire the data
 
@@ -101,23 +103,7 @@ To analyze Latin, get the other dataset: see [Latin](/guide/latin). [Stem data](
 
 ## Analyze a form
 
-Open a context on the stem library for one language, then analyze a form. Greek is written in [Beta Code](/guide/greek-text): `e)/lusa` is ἔλυσα.
-
-::: for python
-Save this program as `first.py`, beside the two directories, and run `python first.py`:
-:::
-
-::: for node
-Save this program as `first.mjs`, beside the two directories, and run `node first.mjs`:
-:::
-
-::: for wasm
-Save this program as `first.mjs`, beside the directory of the data, and run `node first.mjs`:
-:::
-
-::: for c
-Save this program as `analyze.c`, beside the two directories:
-:::
+Open a context on the stem library for one language, then analyze a form. Greek is written in [Beta Code](/guide/greek-text): `e)/lusa` is ἔλυσα.:in[python]{ Save this program as `first.py`, beside the two directories that the command wrote, and run `python first.py`:}:in[node]{ Save this program as `first.mjs`, beside the two directories that the command wrote, and run `node first.mjs`:}:in[wasm]{ Save this program as `first.mjs`, beside the directory that the command wrote, and run `node first.mjs`:}:in[c]{ Save this program as `analyze.c`, beside the directories of the library and of the data:}
 
 ```python
 import json
@@ -198,16 +184,6 @@ int main(void) {
 // → lu/w 4 4
 ```
 
-ἔλυσα is a form of λύω (`lu/w`), in the aorist indicative.
-
-::: for python
-The setup command wrote `MORPHEUS-NATIVE.json`, which gives the path of the library, whose name depends on the system.
-:::
-
-::: for wasm
-WebAssembly returns the numeric codes of the C library rather than names: tense 4 is the aorist, and mood 4 the indicative. [Values and codes](/reference/values) lists them. `mountDirectory()` reads the data from the disk, in Node.js, Deno, and Bun: it suits a first try or a script, and [a server](/wasm/servers) or [a browser](/wasm/browsers) loads the files in memory.
-:::
-
 ::: for c
 Compile it against the archive, and run it:
 
@@ -218,19 +194,15 @@ cc analyze.c -o analyze \
   -Wl,-rpath,"$PWD/morpheus-native/lib"
 ./analyze
 ```
-
-Tense 4 is the aorist, and mood 4 the indicative: [Values and codes](/reference/values) lists the codes, each with its constant (`MORPHEUS_TENSE_AORIST`).
 :::
 
-**The other examples go on from this program**, with `greek` open, on this page and on the next ones.
+ἔλυσα is a form of λύω (`lu/w`), “to release”, in the aorist indicative.:in[python]{ The program finds the native library through `MORPHEUS-NATIVE.json`, which the setup command wrote, since the name of the library depends on the system.}:in[node]{ `nativeLibraryPath()` finds the native library in its directory, since its name depends on the system.}:in[wasm c]{ The library returns numeric codes rather than names: tense 4 is the aorist, and mood 4 the indicative. [Values and codes](/reference/values) lists them}:in[wasm]{.}:in[c]{, each with its constant, such as `MORPHEUS_TENSE_AORIST`.}
 
-::: for python node wasm
-Add them at its end.
+::: for wasm
+`mountDirectory()` reads the data from the disk, in Node.js, Deno, and Bun: it suits a first try or a script, and [a server](/wasm/servers) or [a browser](/wasm/browsers) loads the files in memory.
 :::
 
-::: for c
-Put them in `main()`, after `morpheus_open_path()` and before `morpheus_close()`, in place of the analysis of ἔλυσα.
-:::
+**The other examples go on from this program**, on this page and on the next ones: they use `greek`, the context that it opens.:in[python node wasm]{ Add them at its end, but before the lines that [close the context](#close-the-context), which come last.}:in[c]{ Put them in `main()`, after `morpheus_open_path()` and before `morpheus_close()`, in place of the analysis of ἔλυσα.}
 
 ## One form, several analyses
 
@@ -286,7 +258,7 @@ A form that the analyzer does not know is not an error: the result is empty.
 ## Close the context
 
 ::: for python node wasm
-Keep a context open as long as you analyze, and close it at the end:
+Keep a context open as long as you analyze, and close it when the program ends.:in[python]{ The library and its contexts also work with `with`, which closes them even after an error.}
 
 ```python
 greek.close()
@@ -305,10 +277,6 @@ greek.close();
 
 ::: for c
 The program closes its context at the end, with `morpheus_close()`, after it has freed the results: [Memory and ownership](/c/memory-and-ownership) gives the rules.
-:::
-
-::: for python
-Both also work as context managers, with `with`, which closes them even after an error.
 :::
 
 ## Next steps

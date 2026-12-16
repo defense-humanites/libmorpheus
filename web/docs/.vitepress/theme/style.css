@@ -134,12 +134,22 @@
   font-style: normal;
 }
 
-/* The first paragraph of a page introduces it. */
+/* The first paragraph of a page introduces it: in the ink of the text, as a
+   paler one would count for less, and a step above it in size. */
 .vp-doc > div > h1 + p {
-  margin: 20px 0 0;
-  color: var(--ink-muted);
+  margin: 22px 0 0;
   font-size: 20px;
-  line-height: 29px;
+  line-height: 30px;
+}
+.vp-doc > div > h1 + p + :not(h2) {
+  margin-top: 28px;
+}
+@media (min-width: 768px) {
+  .vp-doc > div > h1 + p {
+    margin-top: 24px;
+    font-size: 22px;
+    line-height: 33px;
+  }
 }
 
 .vp-doc a:not(.header-anchor, .action) {
@@ -324,16 +334,13 @@
 
 /* The home page: its example in one centred column. */
 .home-example {
-  max-width: 46rem;
+  max-width: 44rem;
   margin: 0 auto;
-  padding: 0 24px 32px;
+  padding: 0 24px 40px;
 }
-
-.home-example > div > p,
-.home-example > p {
-  color: var(--ink-muted);
-  font-size: 15px;
-  line-height: 24px;
+.vp-doc.home-example > p {
+  margin-top: 24px;
+  line-height: 27px;
 }
 
 /* The bold and the italics of the code theme, which VitePress leaves out. */

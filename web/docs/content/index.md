@@ -14,93 +14,38 @@ home: true
 
 <div class="vp-doc home-example">
 
-In the examples, `greek` is a context, open on a stem library, and Greek is in [Beta Code](/guide/greek-text), its transcription in ASCII: `e)/lusa` is ἔλυσα. [Getting started](/guide/getting-started) opens one.
-
 ```python
-from libmorpheus import GenerationOptions, Number
-
-# ἔλυσα: its lemma, and how it is made
-for a in greek.analyze("e)/lusa"):
-    print(a.lemma, a.augment, a.stem, a.ending, a.tense, a.mood)
-# → lu/w e) lu_s a aorist indicative
-
-# The dual of λόγος
-for form in greek.generate("lo/gos", GenerationOptions(number=Number.DUAL)):
-    print(form.surface, *form.grammatical_cases)
-# → lo/goin dative genitive
-# → lo/goii+n dative genitive
-# → lo/gw accusative nominative vocative
+for a in greek.analyze("e)/lusa"):  # ἔλυσα
+    print(a.lemma, a.person, a.grammatical_number, a.tense, a.mood)
+# → lu/w first singular aorist indicative
 ```
 
 ```js [node]
-import { MorpheusNumber } from "@libmorpheus/node";
-
-// ἔλυσα: its lemma, and how it is made
-for (const a of await greek.analyze("e)/lusa")) {
-  console.log(a.lemma, a.augment, a.stem, a.ending, a.tense, a.mood);
+for (const a of await greek.analyze("e)/lusa")) { // ἔλυσα
+  console.log(a.lemma, a.person, a.grammaticalNumber, a.tense, a.mood);
 }
-// → lu/w e) lu_s a aorist indicative
-
-// The dual of λόγος
-const dual = { number: MorpheusNumber.Dual };
-for (const form of await greek.generate("lo/gos", dual)) {
-  console.log(form.surface, ...form.grammaticalCases);
-}
-// → lo/goin dative genitive
-// → lo/goii+n dative genitive
-// → lo/gw accusative nominative vocative
+// → lu/w first singular aorist indicative
 ```
 
 ```js [wasm]
-// ἔλυσα: its lemma, and how it is made; tense 4, the aorist, and mood 4,
-// the indicative
-for (const a of greek.analyze("e)/lusa")) {
-  console.log(a.lemma, a.augment, a.stem, a.ending, a.tense, a.mood);
+for (const a of greek.analyze("e)/lusa")) { // ἔλυσα
+  console.log(a.lemma, a.augment, a.stem, a.ending);
 }
-// → lu/w e) lu_s a 4 4
-
-// The dual (number 2) of λόγος, with its cases, a sum of codes
-for (const form of greek.generate("lo/gos", { number: 2 })) {
-  console.log(form.surface, form.grammaticalCase);
-}
-// → lo/goin 12
-// → lo/goii+n 12
-// → lo/gw 50
+// → lu/w e) lu_s a
 ```
 
 ```c
-/* ἔλυσα: its lemma, and how it is made */
-morpheus_result *result = NULL;
 morpheus_analysis a;
-if (morpheus_analyze(greek, (const uint8_t *)"e)/lusa", 7, 0, &result)
-    == MORPHEUS_OK) {
-  for (size_t i = 0; i < morpheus_result_count(result); i++) {
-    if (morpheus_result_get(result, i, &a) == MORPHEUS_OK)
-      printf("%s %s %s %s\n", a.lemma, a.augment, a.stem, a.ending);
-  }
-}
+morpheus_result *result = NULL;
+morpheus_analyze(greek, (const uint8_t *)"e)/lusa", 7, 0, &result);
+for (size_t i = 0; i < morpheus_result_count(result); i++)
+  if (morpheus_result_get(result, i, &a) == MORPHEUS_OK)
+    printf("%s %s %s %s\n", a.lemma, a.augment, a.stem, a.ending);
 morpheus_result_free(result);
-
-/* The dual of λόγος */
-morpheus_generation_options dual = {
-  .version = MORPHEUS_GENERATION_OPTIONS_VERSION,
-  .struct_size = sizeof dual,
-  .number = MORPHEUS_NUMBER_DUAL,
-};
-morpheus_generation_result *forms = NULL;
-morpheus_generation form;
-if (morpheus_generate(greek, (const uint8_t *)"lo/gos", 6, &dual, &forms)
-    == MORPHEUS_OK) {
-  for (size_t i = 0; i < morpheus_generation_result_count(forms); i++)
-    if (morpheus_generation_result_get(forms, i, &form) == MORPHEUS_OK)
-      puts(form.surface);
-}
-morpheus_generation_result_free(forms);
 // → lu/w e) lu_s a
-// → lo/goin
-// → lo/goii+n
-// → lo/gw
 ```
+
+ἔλυσα, here in [Beta Code](/guide/greek-text), is a form of λύω: the first person singular of the aorist indicative active. The library finds the lemma and the grammar of a Greek or Latin word, and [generates](/guide/generation) the forms of a Greek lemma. With it, you can [lemmatize a text](/guide/recipes/lemmatize-a-text), or [search it by lemma](/guide/recipes/search-by-lemma).
 
 </div>
 

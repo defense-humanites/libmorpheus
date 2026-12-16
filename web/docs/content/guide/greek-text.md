@@ -57,6 +57,8 @@ const [{ lemma }] = await greek.analyze(form);
 console.log(form, lemma, convert(lemma, "beta-code", "greek"));
 // → e)ge/neto gi/gnomai γίγνομαι
 ```
+
+The example takes the first analysis, which is enough for this form, since it has one lemma. In a program, go through them all: they are sorted by lemma, not by likelihood, and there may be none.
 :::
 
 A lemma may end in a number, which tells homographs apart, such as `ce/nos1` and `ce/nos2`. Remove it to convert or to show the lemma, but keep it to [generate](/guide/generation#generate-with-filters) its forms.

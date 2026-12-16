@@ -127,6 +127,4 @@ int main(int argc, char **argv) {
 // → a)/nqrwpos: a)/nqrwpos (a)nqrwp-os)
 ```
 
-The next pages explain what it relies on: [who frees what](/c/memory-and-ownership), and [the records](/c/records-and-abi). The [C API](/c/api) has every function.
-
-From C++, include the same header: its functions have C linkage.
+The next pages explain what it relies on: [who frees what](/c/memory-and-ownership), and [the records](/c/records-and-abi). The [C API](/c/api) has every function. From C++, include the same header: its functions have C linkage.

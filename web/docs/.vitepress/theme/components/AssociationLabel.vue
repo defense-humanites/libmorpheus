@@ -10,7 +10,7 @@ const LOGOS = "https://humanites.fr/logos/logo-horizontal";
 </script>
 
 <template>
-  <footer class="association" :class="{ home }">
+  <section class="association" :class="{ home }" aria-label="Publisher">
     <span>A project of</span>
     <a href="https://humanites.fr/" lang="fr">
       <picture>
@@ -25,7 +25,7 @@ const LOGOS = "https://humanites.fr/logos/logo-horizontal";
         />
       </picture>
     </a>
-  </footer>
+  </section>
 </template>
 
 <style scoped>

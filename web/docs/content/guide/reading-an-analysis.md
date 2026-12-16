@@ -10,7 +10,7 @@ An analysis has the lemma of the form, the parts into which it was cut, its morp
 
 ## The parts of the form
 
-ἀπέδωκε comes from ἀποδίδωμι: the preverb, the augment, the stem, and the ending have a field each.
+ἀπέδωκε comes from ἀποδίδωμι: the preverb, the augment, the stem, and the ending have a field each. The augment is `e)`, or, when it lengthens the first vowel, that vowel before and after: `a)>h)` in ἤκουσα.
 
 ```python
 a = greek.analyze("a)pe/dwke")[0]
@@ -56,18 +56,16 @@ The **workword** is the form that the engine analyzed, with its quantities. It d
 
 ## Morphology
 
-Each trait has a field: part of speech, person, number, gender, case, tense, mood, voice, and degree.
-
 ::: for python
-The fields hold names. A trait with one value is a string, or `None` where it does not apply, such as the tense of a noun. A trait that can have several is a tuple, empty where it does not apply: `genders`, `grammatical_cases`, `voices`, `dialects`.
+Each trait has a field, which holds names: part of speech, person, number, gender, case, tense, mood, voice, and degree. A trait with one value is a string, or `None` where it does not apply, such as the tense of a noun. A trait that can have several is a tuple, empty where it does not apply: `genders`, `grammatical_cases`, `voices`, `dialects`.
 :::
 
 ::: for node
-The fields hold names. A trait with one value is a string, or `null` where it does not apply, such as the tense of a noun. A trait that can have several is an array, empty where it does not apply: `genders`, `grammaticalCases`, `voices`, `dialects`. The arrays are frozen, and shared between the records that have the same values: copy one before you change it.
+Each trait has a field, which holds names: part of speech, person, number, gender, case, tense, mood, voice, and degree. A trait with one value is a string, or `null` where it does not apply, such as the tense of a noun. A trait that can have several is an array, empty where it does not apply: `genders`, `grammaticalCases`, `voices`, `dialects`. The arrays are frozen, and shared between the records that have the same values: copy one before you change it.
 :::
 
 ::: for wasm c
-The fields hold the codes of [Values and codes](/reference/values), and 0 where a trait does not apply. The gender, the case, the voice, and the dialect are masks: test each value with `&`.
+Each trait has a field: part of speech, person, number, gender, case, tense, mood, voice, and degree. It holds a code, which [Values and codes](/reference/values) explains, or 0 where the trait does not apply. The gender, the case, the voice, and the dialect are masks: test each value with `&`.
 
 The voice needs one more precaution. The medio-passive, 6, has the bits of the middle, 4, and of the passive, 2; the deponent, 5, those of the middle and of the active. Compare the voice with 6 and 5 before you test its bits.
 :::
@@ -118,11 +116,7 @@ morpheus_result_free(result);
 // → 5 12 neuter
 ```
 
-::: for python node
-The medio-passive is one voice, and not two: :n[('medio-passive',) / ['medio-passive'] / 6 / MORPHEUS_VOICE_MEDIO_PASSIVE].
-:::
-
-The **deponent** voice is not the mark of a deponent verb: *loquitur* is passive, and γίγνομαι medio-passive. Only a few Latin forms have it, such as the perfect participle *hortatus*. An **adverb** made from an adjective, as καλῶς, is an adjective, whose gender is `adverbial`: do not look for it among the adverbs.
+:in[python node]{The medio-passive is one voice, and not two: :n[('medio-passive',) / ['medio-passive'] / 6 / MORPHEUS_VOICE_MEDIO_PASSIVE]. }The **deponent** voice is not the mark of a deponent verb: *loquitur* is passive, and γίγνομαι medio-passive. Only a few Latin forms have it, such as the perfect participle *hortatus*. An **adverb** made from an adjective, as καλῶς, is an adjective, whose gender is `adverbial`: do not look for it among the adverbs.
 
 ## Dialects
 

@@ -48,6 +48,14 @@ Three differences matter when you go from one to another:
 
 [Functions and classes](/reference/functions) gives the signatures.
 
+## What to expect of it
+
+**It proposes, and does not choose.** The analyzer gives every reading that its rules and its vocabulary allow, and an analysis is not an attestation: it says that the form is possible, not that a text has it. ἄνδρα has three lemmas, ἀνήρ and two compound verbs that no reader would think of. A count of lemmas made from the raw output is therefore wrong: choose among the analyses first, as [Lemmatize a text](/guide/recipes/lemmatize-a-text#several-lemmas-for-a-word) shows.
+
+**Its vocabulary is that of its sources.** The files of the stem libraries name them: the lexicon of Liddell, Scott, and Jones for Greek, that of Lewis and Short for Latin, and Smith's dictionaries for the proper names, with additions made for the texts of Perseus. A word that they lack has no analysis.
+
+**Its coverage of a corpus has not been measured.** The figures of [Generation](/guide/generation#known-limits) compare generation with analysis, and say nothing of the share of words that analysis knows. Measure it on a sample of your own texts: count the words without analysis, and read them, since rare words, names, and misprints do not weigh the same. To publish results, [cite the versions and the data](/reference/versions#cite-and-report).
+
 ## Beta Code
 
 Greek goes in and comes out in Beta Code, its transcription in ASCII, which Morpheus has always used: ἄνθρωπος is `a)/nqrwpos`. The results also carry marks of quantity, which Greek text does not write: `_` after a long vowel, `^` after a short one. Latin is written as it is. [Greek text and Beta Code](/guide/greek-text) says how to convert.

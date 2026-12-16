@@ -41,7 +41,8 @@ const WITHOUT_SCRIPTS = `.language-select, .snippet .tabs { display: none !impor
 :is(.only, .variant)::before { content: attr(data-label); display: block; padding: 8px 24px 0; font-weight: 600; }
 .only { margin-top: 16px; }
 .only::before { padding: 0; }
-.name { display: inline !important; }
+.name, .in { display: inline !important; }
+.in::before { content: " " attr(data-label) ": "; font-weight: 600; }
 .name + .name::before { content: "/ "; }`;
 
 /**

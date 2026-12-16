@@ -12,7 +12,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { LABELS, NAMES } from "./languages.ts";
 import { GROUPS, PROJECT, REPOSITORY } from "./sidebar.ts";
-import { names } from "./snippets.ts";
+import { names, sentences } from "./snippets.ts";
 
 export interface Page {
   readonly title: string;
@@ -35,6 +35,12 @@ export async function readPage(srcDir: string, path: string): Promise<Page> {
     description: field("description"),
     body: text.slice(match[0].length).trim(),
   };
+}
+
+/** The sentences for some languages, in parentheses that name them. */
+function spoken(text: string): string {
+  return sentences(text, (variants, sentence) =>
+    `${/^\s/.test(sentence) ? " " : ""}(${variants.map((variant) => LABELS[variant]).join(", ")}: ${sentence.trim()})`);
 }
 
 /** A name in every language, each once, with the languages that write it so. */
@@ -82,7 +88,7 @@ export async function writeLlms(
     text.replace(/\]\((\/[^)#\s]*)(#[^)\s]*)?\)/g, (_, path, hash = "") =>
       `](${site}${path}.md${hash})`);
   const plain = (text: string) =>
-    quoted(link(text).replace(/:n\[((?:[^\[\]]|\[[^\[\]]*\])+)\]/g, (_, parts: string) => written(parts)))
+    quoted(link(spoken(text)).replace(/:n\[((?:[^\[\]]|\[[^\[\]]*\])+)\]/g, (_, parts: string) => written(parts)))
       .replace(/^<\/?div.*>\n\n?/gm, "")
       .replace(/ \{#[\w-]+\}$/gm, "");
 

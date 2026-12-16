@@ -132,9 +132,7 @@ export async function generateReference() {
     "Values and codes",
     "Every value of an analysis, with its name, its numeric code, and its constant in Python, JavaScript, and C: parts of speech, cases, tenses, dialects, options, and statuses.",
   )];
-  page.push(`This page lists every value of an analysis: its name, which Python and Node.js return, its code, which WebAssembly and C return, and its constant, which the filters of generation and the options take.
-
-The raw records of Python and Node.js have the codes too. The page is generated from the C header.
+  page.push(`This page lists every value of an analysis: its name, which Python and Node.js return, its code, which WebAssembly and C return, and its constant, which the filters of generation and the options take. The raw records of Python and Node.js have the codes too.
 
 A value is either **one** of a list, to compare for equality, or a **mask**, in which several values combine as bits: a tuple in Python and an array in Node.js; in WebAssembly and C, test each with \`&\`. Code 0 stands for a value that does not apply, ${"`None`"} in Python and \`null\` in Node.js, or, for a mask, for no value.
 
@@ -274,17 +272,17 @@ The native library and each package have a version of their own. This page gives
 
 ## What a binding declares
 
-The Python and Node.js packages hold no native library: each declares the release it was qualified with, which its setup command acquires, and the version of the C ABI it needs, which it checks when it loads a library. The WebAssembly module has the native library compiled in.
-
-::: for python node wasm
-:n[__version__ / MORPHEUS_NODE_VERSION / MORPHEUS_WASM_VERSION / MORPHEUS_ABI_VERSION] gives the version of the package when the program runs.
-:::
-
-::: for c
-\`morpheus_abi_version()\` gives the ABI of the library that the program has loaded, and \`MORPHEUS_ABI_VERSION\` that of the header with which it was compiled.
-:::
+The Python and Node.js packages hold no native library: each declares the release it was qualified with, which its setup command acquires, and the version of the C ABI it needs, which it checks when it loads a library. The WebAssembly module has the native library compiled in.:in[python node wasm]{ When the program runs, :n[__version__ / MORPHEUS_NODE_VERSION / MORPHEUS_WASM_VERSION / MORPHEUS_ABI_VERSION] gives the version of the package.}:in[c]{ When the program runs, \`morpheus_abi_version()\` gives the ABI of the library that it has loaded, and \`MORPHEUS_ABI_VERSION\` that of the header with which it was compiled.}
 
 A package may load another native release of the same ABI, but an option that a later release added needs that release: the one that leaves out the variants of a preverb needs 0.6.0.
+
+## Cite and report
+
+In a publication, give what another reader needs to obtain the same analyses: the version of the native library, the dataset and its revision, and the options. The commands write the first in \`MORPHEUS-NATIVE.json\`, beside the library, and the others in \`MORPHEUS-DATA.json\`, beside the data. For example:
+
+> libmorpheus ${VERSIONS.native}, with the Alpheios stem library at revision 4632415; accents ignored when a form had no analysis.
+
+For Morpheus itself, cite Gregory Crane, “Generating and Parsing Classical Greek”, *Literary and Linguistic Computing* 6.4 (1991), pp. 243–245.
 
 ## What a version may change
 

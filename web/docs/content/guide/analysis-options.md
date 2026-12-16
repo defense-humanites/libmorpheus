@@ -8,21 +8,7 @@ description: "Capitals, accents, crasis, verbs only, dialects: what each option 
 
 The options of an analysis say how strictly it reads the form: whether a capital counts, whether the accents must be right, which dialects are admitted. They hold for one call.
 
-::: for python
-They are the members of `Option`, which combine with `|`: `greek.analyze(form, Option.STRICT_CASE | Option.IGNORE_ACCENTS)`.
-:::
-
-::: for node
-They are the members of `MorpheusOption`, of type `bigint`, which combine with `|`: `greek.analyze(form, MorpheusOption.StrictCase | MorpheusOption.IgnoreAccents)`.
-:::
-
-::: for wasm
-They are given by name, in an object, `greek.analyze(form, { ignoreAccents: true })`, or as the members of `MorpheusOption`, which combine with `|`.
-:::
-
-::: for c
-They are the macros `MORPHEUS_OPTION_…`, which combine with `|`, in the fourth argument of `morpheus_analyze()`. Pass 0 for no options.
-:::
+An analysis without options suits most texts.:in[python]{ The options are the members of `Option`, which combine with `|`: `greek.analyze(form, Option.STRICT_CASE | Option.IGNORE_ACCENTS)`.}:in[node]{ The options are the members of `MorpheusOption`, of type `bigint`, which combine with `|`: `greek.analyze(form, MorpheusOption.StrictCase | MorpheusOption.IgnoreAccents)`.}:in[wasm]{ The options are given by name, in an object, `greek.analyze(form, { ignoreAccents: true })`, or as the members of `MorpheusOption`, which combine with `|`.}:in[c]{ The options are the macros `MORPHEUS_OPTION_…`, which combine with `|`, in the fourth argument of `morpheus_analyze()`. Pass 0 for no options.}
 
 ## Capitals
 
@@ -85,7 +71,7 @@ for (int f = 0; f < 2; f++) {
 :::
 ::::
 
-The analyzer does not add a missing capital: `a)qh=nai` is not found. A word all in capitals usually has no accent: it needs the next option too.
+The analyzer does not add a missing capital: `a)qh=nai` is not found. A word all in capitals has neither accents nor breathings: write it in lowercase, and use the next option. ΑΝΘΡΩΠΟΣ is found as `anqrwpos`, and not as `*a*n*q*r*w*p*o*s`.
 
 ## Accents
 
@@ -150,8 +136,4 @@ The option does not act on the loss of the augment, which the analyzer admits fo
 
 ## For running text
 
-Analyze each word without options first. When nothing is found, try again without accents, and mark what this finds as less certain. [Lemmatize a text](/guide/recipes/lemmatize-a-text) does so.
-
-::: for wasm
-Give `strictCase: false` from the first attempt: it is what the other languages do without options.
-:::
+Analyze each word without options first. When nothing is found, try again without accents, and take what this finds as less certain. [Lemmatize a text](/guide/recipes/lemmatize-a-text) makes the two attempts.:in[wasm]{ Give `strictCase: false` from the first: it is what the other languages do without options.}

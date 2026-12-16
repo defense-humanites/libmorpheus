@@ -15,7 +15,6 @@ Words a second, warm, on the same computer with an Apple Silicon processor of 12
 | | 1 context | 2 contexts | 4 contexts |
 | --- | ---: | ---: | ---: |
 | Node.js, native library 0.6.0 | 4,672 | 7,603 | 12,056 |
-| Node.js, native library 0.4.6 | 4,183 | 7,064 | 10,636 |
 | Python, native library 0.4.6 | 4,675 | 7,606 | 10,988 |
 | WebAssembly, module of 0.4.6 | 3,798 | 6,693 | 10,949 |
 

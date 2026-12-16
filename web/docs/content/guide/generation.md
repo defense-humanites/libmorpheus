@@ -14,11 +14,7 @@ Its interface is tested, but the forms it returns for a lemma may still change f
 
 ## The index
 
-Generation reads `gener.index`, at the root of the Alpheios stem library. No one publishes this file: a tool prepares it from the sources of the stem library, and checks that it obtains the expected one.
-
-::: for python
-Preparing it takes Node.js, Bun, or Deno, once. The command writes a complete dataset, index included, to a new directory:
-:::
+Generation reads `gener.index`, at the root of the Alpheios stem library. No one publishes this file: a tool prepares it from the sources of the stem library, and checks that it obtains the expected one.:in[python]{ Preparing it takes Node.js, Bun, or Deno, once. This command writes a complete dataset, index included, to a new directory:}
 
 ::: for node wasm c
 If you followed [Getting started](/guide/getting-started#acquire-the-data), `morpheus-data` already has the index, which `--with-gener` prepared. Otherwise, remove or rename that directory, which the command would not overwrite, and run:
@@ -38,11 +34,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
   --output ./morpheus-data
 ```
 
-::: for python
-Open it in place of `morpheus-data`: `greek = library.context("greek-data", Language.GREEK)`. On a computer without Node.js, the Python command can install an index prepared elsewhere, with `--gener-index`.
-:::
-
-A context reads the index at its first generation, then keeps it. Without it, generation fails, and analysis works.
+:in[python]{Open it in place of `morpheus-data`: `greek = library.context("greek-data", Language.GREEK)`. On a computer without Node.js, the Python command can install an index prepared elsewhere, with `--gener-index`. }A context reads the index at its first generation, then keeps it. Without it, generation fails, and analysis works.
 
 ## Generate, with filters
 
@@ -233,9 +225,7 @@ Generation returns what analysis accepts, not what texts attest. Beside the usua
 - the irregular forms with a movable ν, and the clitics with the accent that a following enclitic gives them;
 - regular forms that no text may contain.
 
-**It is not a paradigm to learn from.** To show one, choose among the forms with a dialect filter and the flags, and check them in a grammar.
-
-The same form may also belong to another lemma: to search a text, confirm each match by an analysis, as [Search a text by lemma](/guide/recipes/search-by-lemma) does.
+**It is not a paradigm to learn from.** To show one, choose among the forms with a dialect filter and the flags, and check them in a grammar. The same form may also belong to another lemma: to search a text, confirm each match by an analysis, as [Search a text by lemma](/guide/recipes/search-by-lemma) does.
 
 ## Known limits
 

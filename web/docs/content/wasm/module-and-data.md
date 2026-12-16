@@ -14,6 +14,8 @@ description: "What @libmorpheus/wasm contains, where it runs, how to load the mo
 - **In Node.js on Windows, on an Intel Mac, or on Alpine Linux**, for which no native library is published.
 - **In Node.js elsewhere**, take [`@libmorpheus/node`](/packages/node): it is faster, takes less memory, and names the values.
 
+The package is under the AGPL-3.0-or-later, which also covers use over a network. If you do not publish the sources of your application, read [Licensing](/reference/licensing) first.
+
 ## What differs from Node.js
 
 | | `@libmorpheus/node` | `@libmorpheus/wasm` |

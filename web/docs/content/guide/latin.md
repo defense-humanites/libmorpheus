@@ -6,7 +6,7 @@ description: "Analyze Latin: the stem library that has it, the spelling of u and
 
 # Latin
 
-Latin is analyzed as Greek is, with the same calls, over another stem library: that of Perseids. This page acquires it, and says how to write Latin for the analyzer.
+Latin is analyzed as Greek is, with the same calls, over another stem library: that of Perseids. This page acquires it, and says how to write Latin for the analyzer. Its examples go on from the program of [Getting started](/guide/getting-started#analyze-a-form).
 
 ## Acquire the Latin data
 
@@ -25,7 +25,7 @@ npx @libmorpheus/data --dataset perseids --subset runtime \
   --languages lat --output ./latin-data
 ```
 
-Open a context on it, for Latin:
+:in[python]{If you work on Latin alone, `libmorpheus-setup --dataset perseids` acquires the native library and the data at once: open `morpheus-data` in place of `latin-data`. }:in[node]{If you work on Latin alone, `npx libmorpheus-setup --dataset perseids` acquires the native library and the data at once: open `morpheus-data` in place of `latin-data`. }Open a context on the directory, for Latin:
 
 ```python
 from libmorpheus import Language
@@ -91,6 +91,8 @@ The examples below go on from this one, with `latin` open. Close it with the oth
 - **Quantities.** Give the forms without macrons: *virtūs* has no analysis. The results mark the long vowels with `_`.
 - **Capitals.** A word with a capital is also read in lowercase letters, unless [the option](/guide/analysis-options#capitals) requires the capital. A proper noun needs its capital: *roma* is not found.
 - **Enclitics.** The analyzer removes *-que*, *-ne*, and the like: it analyzes *virumque* as *virum*. No field names the enclitic: to find it, compare the form with the workword, without its `_` and `^`.
+- **Ligatures.** Write `ae` and `oe`: *sæpe* has no analysis.
+- **Hyphens.** A lemma with a hyphen is a compound that the engine made up: *divisa* is under `divido`, and also under `dis-video`. Prefer the others, when there are any.
 - **Homographs.** A number follows the lemma: `sum#1`, `os#1`, `os#2`.
 
 ```python
@@ -145,7 +147,7 @@ for (int f = 0; f < 4; f++) {
 ```
 
 ::: warning Words in *V*
-A word that begins with a consonantal *V* loses its analysis with its capital: *Verbum* and *Vir*, at the head of a sentence, have none, while *verbum* and *vir* do. All in capitals, a word with a *V* inside, as *DIVUS*, has none either. When nothing is found, analyze the word again in lowercase letters. This is [a defect of the engine](https://github.com/defense-humanites/libmorpheus/issues/130).
+A word that begins with a consonantal *V* loses its analysis with its capital: *Verbum* and *Vir*, at the head of a sentence, have none, while *verbum* and *vir* do. All in capitals, a word with a *V* inside, as *DIVUS*, has none either. Others are found under a name alone: *Vos* gives only `Vi`. Analyze such a word in lowercase too, and keep all the lemmas, as [Lemmatize a text](/guide/recipes/lemmatize-a-text#latin) does. This is [a defect of the engine](https://github.com/defense-humanites/libmorpheus/issues/130).
 :::
 
 ## What is missing

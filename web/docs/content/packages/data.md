@@ -35,9 +35,7 @@ const receipt = await acquireMorpheusData({
 console.log(receipt.source.revision, receipt.subset.count);
 ```
 
-The function rejects, and removes what it wrote, when a download or a verification fails, and when the directory exists.
-
-`MORPHEUS_DATASETS` describes the datasets that the version pins, and `isRuntimeFile()` says whether the library reads a file:
+The function rejects, and removes what it wrote, when a download or a verification fails, and when the directory exists. `MORPHEUS_DATASETS` describes the datasets that the version pins, and `isRuntimeFile()` says whether the library reads a file:
 
 ```js
 import { isRuntimeFile, MORPHEUS_DATASETS } from "@libmorpheus/data";

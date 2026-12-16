@@ -26,6 +26,9 @@
  *   with four parts, Python, Node.js, WebAssembly, C.
  * - **Passages.** `::: for python`, `::: for node wasm`: a passage for the
  *   readers of these languages alone.
+ * - **Sentences.** `:in[python]{ Run \`python first.py\`.}`: a part of a
+ *   paragraph for these readers alone, so that what they all read and what
+ *   each does makes one paragraph, and not two of a line.
  *
  * Every variant is in the page; the stylesheet shows the reader's
  * (`theme/snippets.css`), from the `data-code` attribute that a script in the
@@ -45,13 +48,7 @@ export function snippets(md: MarkdownIt): void {
     validate: (params: string) => /^for\s+\w/.test(params.trim()),
     render(tokens: any[], index: number) {
       if (tokens[index].nesting !== 1) return "</div>\n";
-      const variants = tokens[index].info.trim().split(/\s+/).slice(1)
-        .flatMap((name: string) => {
-          if (NAMES[name] === undefined) {
-            throw new Error(`unknown language in "for": ${name}`);
-          }
-          return NAMES[name];
-        });
+      const variants = variantsNamed(tokens[index].info.trim().replace(/^for\s+/, ""));
       return `<div class="only" data-for="${variants.join(" ")}" data-label="${label(variants)}">\n`;
     },
   });
@@ -116,6 +113,27 @@ export function snippets(md: MarkdownIt): void {
     return true;
   });
 
+  md.inline.ruler.before("link", "in", (state, silent) => {
+    const match = /^:in\[([\w ]+)\]\{/.exec(state.src.slice(state.pos, state.posMax));
+    if (match === null) return false;
+    const start = state.pos + match[0].length;
+    const end = closing(state.src, start);
+    if (end > state.posMax) return false;
+    if (!silent) {
+      const variants = variantsNamed(match[1]!);
+      const open = state.push("in_open", "span", 1);
+      open.attrs = [["class", "in"], ["data-for", variants.join(" ")], ["data-label", label(variants)]];
+      const { posMax } = state;
+      state.pos = start;
+      state.posMax = end;
+      state.md.inline.tokenize(state);
+      state.posMax = posMax;
+      state.push("in_close", "span", -1);
+    }
+    state.pos = end + 1;
+    return true;
+  });
+
   // The italics of the page on Latin are its Latin words.
   md.core.ruler.push("latin", (state) => {
     if (state.env.relativePath !== "guide/latin.md") return;
@@ -153,6 +171,38 @@ export function snippets(md: MarkdownIt): void {
   });
 }
 
+/** Where the brace opened before `start` closes; the braces inside go by two. */
+export function closing(source: string, start: number): number {
+  let depth = 1;
+  for (let at = start; at < source.length; at++) {
+    if (source[at] === "{") depth++;
+    else if (source[at] === "}" && --depth === 0) return at;
+  }
+  throw new Error(`":in" does not close: ${source.slice(start, start + 40)}`);
+}
+
+/** The variants of `for python node`, or of `:in[python node]`. */
+export function variantsNamed(names: string): Variant[] {
+  return names.trim().split(/\s+/).flatMap((name) => {
+    const variants = NAMES[name];
+    if (variants === undefined) throw new Error(`unknown language: ${name}`);
+    return variants;
+  });
+}
+
+/** Replaces every `:in[…]{…}` of a source. */
+export function sentences(source: string, replace: (variants: Variant[], text: string) => string): string {
+  let out = "";
+  let from = 0;
+  for (const match of source.matchAll(/:in\[([\w ]+)\]\{/g)) {
+    const start = match.index + match[0].length;
+    const end = closing(source, start);
+    out += source.slice(from, match.index) + replace(variantsNamed(match[1]!), source.slice(start, end));
+    from = end + 1;
+  }
+  return out + source.slice(from);
+}
+
 /** The names of variants, for a reader without scripts, who sees them all. */
 function label(variants: readonly Variant[]): string {
   return variants.map((variant) => LABELS[variant]).join(", ");
@@ -164,7 +214,7 @@ function label(variants: readonly Variant[]): string {
  * to a page on which the word shows.
  */
 export function withoutC(source: string): string {
-  return source
+  return sentences(source, (variants, text) => variants.join() === "c" ? "" : text)
     .replace(/^```c\b[\s\S]*?^```$/gm, "")
     .replace(/^(:{3,}) for c$[\s\S]*?^\1$/gm, "")
     .replace(/:n\[((?:[^\[\]]|\[[^\[\]]*\])+)\]/g, (_, parts: string) =>

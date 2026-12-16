@@ -18,7 +18,7 @@ They are in Beta Code for Greek, with quantities, and empty when the form has no
 | `workword` | The form that was analyzed: without its enclitic or the word joined by crasis, with its quantities. |
 | `lemma` | The lemma, in the spelling of the stem library. A number may tell homographs apart, and a hyphen may join [a compound](/guide/compound-verbs). |
 | `preverb` | The preverb, in its full form. Several are separated by a comma: `a)nti/,para/`. |
-| `augment` | The augment. |
+| `augment` | The augment: `e)`, or, when it lengthens the first vowel, that vowel before and after, as `a)>h)` in ἤκουσα. |
 | `stem` | The stem, or the whole of an irregular form. |
 | `suffix` | A suffix between the stem and the ending. |
 | `ending` | The ending. |
@@ -32,19 +32,7 @@ The last four, and `suffix`, come from the engine, but are empty in all the anal
 
 ## Morphology
 
-An analysis and a generated form have the same morphology fields. [Values and codes](/reference/values) gives the values.
-
-::: for python
-A field that can have several values is a tuple of names, and one that has one value a name, or `None`.
-:::
-
-::: for node
-A field that can have several values is an array of names, and one that has one value a name, or `null`.
-:::
-
-::: for wasm c
-A field that can have several values is a mask, whose bits are the codes, and one that has one value a code, or 0.
-:::
+An analysis and a generated form have the same morphology fields, whose values [Values and codes](/reference/values) gives.:in[python]{ A field that can have several values is a tuple of names, and one that has one value a name, or `None`.}:in[node]{ A field that can have several values is an array of names, and one that has one value a name, or `null`.}:in[wasm c]{ A field that can have several values is a mask, whose bits are the codes, and one that has one value a code, or 0.}
 
 | Field | Holds |
 | --- | --- |

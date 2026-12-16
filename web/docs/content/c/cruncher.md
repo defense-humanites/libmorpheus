@@ -78,4 +78,25 @@ The compatibility API writes the messages of the engine on the standard error, a
 
 ## Coming from another Morpheus
 
-The output of `cruncher` is that of the Perseids version, from which the library comes, but for the defects corrected since. To replace a process that runs `cruncher`, call the library: the analyses are the same, and nothing is left to parse. The text has two things that the records do not: the class of the stem (`aor1`, `reg_conj`) and that of the endings (`os_ou`).
+The output of `cruncher` is that of the Perseids version, from which the library comes, but for the defects corrected since. To replace a process that runs `cruncher`, call the library: the analyses come from the same engine, and nothing is left to parse. A line such as this one:
+
+```text
+<NL>V ba/llw  aor ind act 1st sg	homeric ionic	unaugmented	aor2</NL>
+```
+
+corresponds to these fields:
+
+| In the text | In the record |
+| --- | --- |
+| `V`, `N`, `P` | `part_of_speech`. In the text, `N` covers all that is declined, and `P` is a participle, which the record gives as a verb whose `mood` is the participle. |
+| `ba/llw` | `lemma`. The text puts the `workword` before it when it is not the form given: `lu_/omen,lu/w`. |
+| `aor ind act 1st sg` | `tense`, `mood`, `voice`, `person`, `number` |
+| `masc/neut`, `nom/voc` | Several values in one mask, `gender` or `grammatical_case` |
+| `homeric ionic`, after the first tab | `dialect` |
+| `unaugmented`, after the second | `morph_flags` |
+| `aor2`, after the third | The classes of the stem and of the endings: no field |
+
+Two habits of `cruncher` are for you to take up:
+
+- **The made-up compounds.** `cruncher` leaves out the analyses whose lemma has a hyphen, when the form has others. The library returns them: leave them out too, as [Lemmatize a text](/guide/recipes/lemmatize-a-text#several-lemmas-for-a-word) does.
+- **The capitals.** Without `-S`, `cruncher` requires the capitalization given, as the library does with `MORPHEUS_OPTION_STRICT_CASE`. With `-S`, it does as the library without options.
