@@ -79,9 +79,11 @@ for (int f = 0; f < 2; f++) {
 // → *)aqh=nai 1 1
 ```
 
+:::: for wasm
 ::: warning The default of WebAssembly
-`analyze()` of `@libmorpheus/wasm` requires the capitalization given unless you ask otherwise, with `strictCase: false`. In Python, Node.js, and C, it is the option that requires it.
+`analyze()` of `@libmorpheus/wasm` requires the capitalization given unless you ask otherwise, with `strictCase: false`. In the other languages, it is the option that requires it.
 :::
+::::
 
 The reverse is not done: a proper noun written without its capital, `a)qh=nai`, is not found. A word all in capitals has no accent, and needs the next option too.
 
@@ -146,4 +148,8 @@ The option does not act on the loss of the augment, which the analyzer admits fo
 
 ## For running text
 
-Analyze each word without options first, in WebAssembly with `strictCase: false`. When nothing is found, try again without accents, and mark what this finds as less certain. [Lemmatize a text](/guide/recipes/lemmatize-a-text) does so.
+Analyze each word without options first. When nothing is found, try again without accents, and mark what this finds as less certain. [Lemmatize a text](/guide/recipes/lemmatize-a-text) does so.
+
+::: for wasm
+Give `strictCase: false` from the first attempt: it is what the other languages do without options.
+:::

@@ -38,7 +38,11 @@ Their analyses differ. Perseids also finds ἔλυσα under a verb ἐλύω, w
 
 Beside the data, it writes the license of the publisher, `UPSTREAM-LICENSE`, and a receipt, `MORPHEUS-DATA.json`, with the origin, the revision, and the digests: keep them with the data.
 
-The Python and Node.js packages also have `libmorpheus-setup`, which acquires the native library and a dataset together, and `libmorpheus-native`, for the library alone. Installing a package runs no script and acquires no data, and the library downloads nothing when it runs.
+::: for python node
+The package also has `libmorpheus-setup`, which acquires the native library and a dataset together, and `libmorpheus-native`, for the library alone.
+:::
+
+Installing a package runs no script and acquires no data, and the library downloads nothing when it runs.
 
 ## The generation index
 

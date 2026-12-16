@@ -8,7 +8,11 @@ description: "Install libmorpheus, acquire a stem library, and analyze a first G
 
 libmorpheus takes an inflected form of Ancient Greek or Latin and returns its lemmas, with the morphology of each. This page installs it, acquires the data it reads, and analyzes a first form.
 
-Every example of this documentation comes in three languages: pick yours above any of them, or in the header, and all the others follow. JavaScript has two packages: `@libmorpheus/node`, for Node.js, calls the native library; `@libmorpheus/wasm` runs in browsers, Deno, Bun, and edge runtimes, and in Node.js where no native library is published.
+Every example of this documentation comes in three languages: pick yours above any of them, or in the header, and all the others follow.
+
+::: for node wasm
+JavaScript has two packages: `@libmorpheus/node`, for Node.js, calls the native library; `@libmorpheus/wasm` runs in browsers, Deno, Bun, and edge runtimes, and in Node.js where no native library is published.
+:::
 
 ## Install
 
@@ -63,21 +67,30 @@ libmorpheus-setup --dataset alpheios
 npx libmorpheus-setup --dataset alpheios --with-gener
 ```
 
-```sh [wasm c]
+```sh [wasm]
 npx @libmorpheus/data --dataset alpheios --with-gener --manifest \
   --output ./morpheus-data
 ```
 
+```sh [c]
+npx @libmorpheus/data --dataset alpheios --with-gener \
+  --output ./morpheus-data
+```
+
 ::: for python
-The command also acquires the native library, which the package does not contain either. It writes two directories, `morpheus-native` and `morpheus-data`. [Generation](/guide/generation) needs an index besides, which the Node.js tool prepares.
+The command also acquires the native library, which the package does not contain either. It writes two directories, `morpheus-native` and `morpheus-data`. [Generation](/guide/generation) needs an index besides, which its page acquires.
 :::
 
 ::: for node
 The command also acquires the native library, which the package does not contain either. It writes two directories, `morpheus-native` and `morpheus-data`. `--with-gener` adds the index that [generation](/guide/generation) needs.
 :::
 
-::: for wasm c
+::: for wasm
 The command, which needs Node.js, writes `morpheus-data`. `--with-gener` adds the index that [generation](/guide/generation) needs, and `--manifest` the list of the files. Without Node.js, the `libmorpheus-data` command of the Python package does the same, but for the index.
+:::
+
+::: for c
+The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js where you prepare the data; your program does not. Without Node.js, the `libmorpheus-data` command of the [Python package](/packages/python) does the same, but for the index.
 :::
 
 [Stem data](/guide/stem-data) describes the two datasets, and [Latin](/guide/latin) acquires the other one, for that language.

@@ -30,7 +30,17 @@ A result outlives its context, and is freed on its own: [Memory and ownership](/
 
 ## One request at a time
 
-A context runs one request at a time, since each changes its state. In Python and Node.js, the calls on one context wait for one another. In C, it is for you to keep two threads from using the same context. To work in parallel, open several contexts, which share nothing:
+A context runs one request at a time, since each changes its state.
+
+::: for python node
+The calls on one context wait for one another.
+:::
+
+::: for c
+It is for you to keep two threads from using the same context.
+:::
+
+To work in parallel, open several contexts, which share nothing:
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
