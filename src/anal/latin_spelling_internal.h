@@ -2,6 +2,7 @@
 #ifndef MORPHEUS_LATIN_SPELLING_INTERNAL_H
 #define MORPHEUS_LATIN_SPELLING_INTERNAL_H
 
+#include <ctype.h>
 #include <stddef.h>
 #include <string.h>
 
@@ -33,6 +34,63 @@ morpheus_latin_expand_ex(char *word, size_t capacity)
   memmove(word+3,word+2,length-2+1);
   word[2] = 's';
   return 1;
+}
+
+/* Whether the word has two letters or more, and no small one. */
+static inline int
+morpheus_latin_all_capitals(const char *word)
+{
+  size_t letters = 0;
+
+  for (; *word; word++) {
+    if (islower((unsigned char)*word)) return 0;
+    if (isupper((unsigned char)*word)) letters++;
+  }
+  return letters > 1;
+}
+
+/* Spell every v as u, in place. */
+static inline void
+morpheus_latin_v_to_u(char *word)
+{
+  for (; *word; word++)
+    if (*word == 'v') *word = 'u';
+}
+
+/* The spellings of a capital V, in the order they are tried. */
+enum {
+  /* v before a vowel, u elsewhere; VV that no vowel follows is vu: servus */
+  MORPHEUS_LATIN_V_SERVUS,
+  /* the same, but VV that no vowel follows is uu: versuum */
+  MORPHEUS_LATIN_V_VERSUUM,
+  /* u, as Morpheus always has read it: voluit. At the end v stays as it is */
+  MORPHEUS_LATIN_V_VOWEL,
+  MORPHEUS_LATIN_V_SPELLINGS
+};
+
+/* Lowercase a word, its v spelled as the given way has it. */
+static inline void
+morpheus_latin_spell_v(char *out, const char *word, size_t capacity, int way)
+{
+  size_t i;
+
+  for (i = 0; word[i] && i+1 < capacity; i++)
+    out[i] = (char)tolower((unsigned char)word[i]);
+  out[i] = '\0';
+
+  for (i = 0; out[i]; i++) {
+    const char next = out[i+1];
+
+    if (out[i] != 'v') continue;
+    if (way == MORPHEUS_LATIN_V_VOWEL) {
+      if (next) out[i] = 'u';
+    } else if (way == MORPHEUS_LATIN_V_SERVUS && next == 'v' &&
+               (!out[i+2] || !strchr("aeiou",out[i+2]))) {
+      out[++i] = 'u';
+    } else if (!next || !strchr("aeiou",next)) {
+      out[i] = 'u';
+    }
+  }
 }
 
 #endif
