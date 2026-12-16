@@ -6,7 +6,8 @@ This page was written when PR #18 was merged and is kept as it was put.
 The state reached since, after two extensions and the measures of the two
 policy decisions, is the section
 [State at the close of the bounded recipes](#state-at-the-close-of-the-bounded-recipes--9-december-2026)
-below: 4,402 forms, with decisions 1 and 2 and part of decision 4 open.
+below: 4,402 forms. The decisions it left open were taken on 10 December
+2026 and are recorded at its end.
 
 After the [eleven-stage combination](latin-combined-candidate.md) the
 controlled rebuilt baseline still recognizes **5,413 LISTALL forms** that
@@ -54,8 +55,9 @@ stops here. Since the statement above was written:
 - the bounded part of decision 4 was taken, and the
   [residual-grammar extension](latin-residual-grammars-extension.md)
   recovers 419 more;
-- decisions 1 and 2 were measured and stay open
+- decisions 1 and 2 were measured
   ([measures for the policy decisions](latin-open-decision-measures.md));
+  they were open at the close and were decided the next day, below;
 - the question the requalification had raised about voice fell: no written
   supine stands under a deponent present.
 
@@ -93,11 +95,11 @@ A form is counted under each heading it has, so the headings sum to 4,459.
 
 | Heading | Lost forms | Lemmas | State |
 | --- | ---: | ---: | --- |
-| Changed-definition dossiers (decision 1) | 2,249 | 39 | open, measured |
-| Native preverb compositions (decision 2) | 1,523 | 38 | open, measured: 1,115 forms follow their base lemma |
-| Deponent article for an active lemma (decision 4) | 312 | 8 | open: a lemma-identity policy |
-| No inflection field (decision 4) | 288 | 4 | open: admission without source support, or a quotation |
-| No projected header (decision 4) | 31 | 3 | open: admission without source support |
+| Changed-definition dossiers (decision 1) | 2,249 | 39 | decided on 10 December: per dossier, on a proof from the article |
+| Native preverb compositions (decision 2) | 1,523 | 38 | decided on 10 December: no policy of its own; 1,115 forms follow their base lemma |
+| Deponent article for an active lemma (decision 4) | 312 | 8 | decided on 10 December: the rule of decision 1, no lemma-identity rule |
+| No inflection field (decision 4) | 288 | 4 | decided on 10 December: the rule of decision 1 |
+| No projected header (decision 4) | 31 | 3 | decided on 10 December: nothing admitted |
 | Bare infinitive (decision 4) | 29 | 2 | left out: an irregular compound by decision, a header the verbal source does not hold |
 | Several inflection fields (decision 4) | 27 | 1 | left out: parts split between two fields, by decision |
 | Vowel-initial principal parts (decision 3) | 0 | — | recovered by the first extension |
@@ -119,9 +121,13 @@ A form is counted under each heading it has, so the headings sum to 4,459.
   writes, and 201 whose base the screen does not identify.
 - **Decision 4, what is left.** Three policies, unchanged: whether the
   active forms of a deponent article deserve a lemma of their own (312
-  forms, each recognized under the deponent article), and whether lemmas
-  with no principal parts (288) or no article (31) are admitted on the
-  witness alone.
+  forms), and whether lemmas with no principal parts (288) or no article
+  (31) are admitted on the witness alone. The 312 forms are not recognized
+  at all by the candidate. The statement of decision 4 below says every
+  such form is recognized under the deponent article; that holds for the
+  forms the two voices share, not for these. On the local replay they are
+  forms the deponent article does not yield, active endings for the most
+  part.
 - **Decision 5** was not touched: the nominal side, `vtags`, the irregular
   paradigms and the Hopper oracles have not been started.
 
@@ -150,9 +156,35 @@ The table at the end of this page says what each would start. Until then
 the default holds: nothing is admitted beyond the bounded recipes and the
 two extensions, and nothing is promoted.
 
+### Decisions of 10 December 2026
+
+The maintainer decided the four questions the close had left.
+
+- **Decision 1: per dossier.** A witness record may enter the candidate
+  only on a proof drawn from the article of its lemma. Admitting every
+  witness record and admitting none are both set aside. The proof, the
+  recipe and its measure are the work this decision starts; until they are
+  qualified the 2,249 forms stay lost.
+- **Decision 2: no policy of its own.** A composition follows its base
+  lemma: it comes back when the stem of the base does. No header is
+  invented for a composition, and a form recognized only through a
+  composition on a stem a repair withdrew as wrong is not counted as a loss.
+  The 408 forms the screen does not explain stay documented as they are.
+- **Decision 4, what was left.** Lemmas without article (31 forms): nothing
+  is admitted. Active forms under a deponent article (312) and lemmas
+  without principal parts (288): the rule of decision 1 applies, a form
+  enters only if the article writes it; no lemma-identity rule is added to
+  `vbs.cmp.ml`. The three lemmas left out of the second extension stay out.
+- **Decision 5: not opened.** The nominal side, `vtags`, the irregular
+  paradigms and the Hopper oracles are outside this research.
+
+Nothing is promoted by these decisions.
+
 ## 1. Changed-definition dossiers — 2,249 lost forms, 39 lemmas
 
-**Measured on 7 December 2026, on the extended candidate; still open.** The
+**Decided on 10 December 2026: per dossier.** A witness record enters only
+on a proof drawn from the article of its lemma; see the decisions of 10
+December above. Measured on 7 December 2026, on the extended candidate: the
 2,249 forms were read through 58 witness stems. The article writes a whole
 form of 25 of them (1,278 forms), an alternate spelling for nine more (462
 forms), and nothing of 22 (379 forms); one lemma is not joined to a single
@@ -192,8 +224,10 @@ reading of each dossier; the dossiers themselves are private.
 
 ## 2. Native preverb compositions — 1,553 lost forms, 40 lemmas
 
-**Measured on 7 December 2026, on the extended candidate; still open.**
-1,523 forms remain under 38 names. 1,115 of them are lost with a stem of
+**Decided on 10 December 2026: no policy of its own.** A composition
+follows its base lemma, no header is invented, and a composition on a
+withdrawn wrong stem is not a loss. Measured on 7 December 2026, on the
+extended candidate: 1,523 forms remain under 38 names. 1,115 of them are lost with a stem of
 their base lemma: 731 on a stem a changed-definition dossier lacks, which
 decision 1 governs, and 384 on a base without candidate block, which the
 rest of decision 4 governs. 216 are lost although the base's block writes
@@ -276,8 +310,11 @@ not hold are refused. See the
 Measured over LISTALL, the extended candidate recognizes 419 of the 4,821
 forms the first extension leaves, leaving 4,402 under 95 lemmas, and loses
 no form the candidate before it recognizes. The lemma-identity and
-admission policies of the three other categories stay open. The statement
-of the decision is kept as it was put.
+admission policies of the three other categories were decided on 10
+December 2026: nothing is admitted for the lemmas without article, and the
+rule of decision 1 applies to the active forms under a deponent article and
+to the lemmas without principal parts. The statement of the decision is
+kept as it was put.
 
 | Category | Lost forms | Lemmas | Source situation | Choice |
 | --- | ---: | ---: | --- | --- |
@@ -300,6 +337,8 @@ screen's receipt `qualification/latin-witness-backlog-screen-545281b.json`.
 
 ## 5. Beyond the verbal candidate
 
+**Decided on 10 December 2026: not opened.**
+
 The remaining 73 unmatched readings on recognized forms are non-verbal
 (participles and nouns of verbal blocks, 68) or belong to lemmas none of the
 four verbal inputs nor `vbs.cmp.ml` carries (5). The nominal side of the
@@ -317,10 +356,10 @@ they belong to the same dossiers. Evidence: class
 
 ## What a decision would start
 
-| Decision | Tool to write | Expected effect | State on 9 December 2026 |
+| Decision | Tool to write | Expected effect | State on 10 December 2026 |
 | --- | --- | --- | --- |
 | 3 (blocks from refused headers), yes | one recipe for the four vowel-initial shapes | up to 591 forms, 8 lemmas, one LISTALL run | done: 592 forms |
 | 4, digit-less grammars and split fields, yes | one recipe for the eight digit-less strings and the two split headers | up to 417 forms, 5 lemmas, one run | done for nine named grammars: 419 forms; three grammars left out by decision |
-| 1, per-dossier quotation proofs | a quotation-proof tool over the 39 dossiers | per lemma, measured on each | open; the screen says where a reading starts (34 of 58 stems have a word or a spelling in the article) |
-| 4, voice variants | a policy in `vbs.cmp.ml` or a lemma-identity rule | 403 forms become recognized under their own lemma, or stay under the article | open; 312 forms after the extensions |
-| 2, compositions | a policy on `vbs.cmp.ml` and on losses through withdrawn stems | redefines what the 1,553 forms count as | open; 1,115 of 1,523 forms follow their base lemma, 408 would fall to a policy |
+| 1, per-dossier quotation proofs | a quotation-proof tool over the 39 dossiers | per lemma, measured on each | decided: per dossier; the proof and its recipe are to be written (34 of 58 stems have a word or a spelling in the article) |
+| 4, voice variants | a policy in `vbs.cmp.ml` or a lemma-identity rule | 403 forms become recognized under their own lemma, or stay under the article | decided: no rule of its own, the rule of decision 1 applies; 312 forms after the extensions |
+| 2, compositions | a policy on `vbs.cmp.ml` and on losses through withdrawn stems | redefines what the 1,553 forms count as | decided: no policy; 1,115 of 1,523 forms follow their base lemma, 408 stay documented |
