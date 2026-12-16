@@ -61,8 +61,9 @@ export type MorpheusDialectOption =
   | "Epic"
   | "Prose";
 
-/** Named form of the analysis options. `strictCase` defaults to `true`. */
+/** Named form of the analysis options. Each one defaults to `false`. */
 export interface MorpheusAnalyzeOptions {
+  /** Require the capitalization given, instead of also trying a capitalized word in lowercase. */
   strictCase?: boolean;
   ignoreAccents?: boolean;
   verbsOnly?: boolean;

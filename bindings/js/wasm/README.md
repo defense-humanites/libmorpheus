@@ -204,6 +204,10 @@ export function analyze(language, betaCode) {
 console.log(analyze("greek", "e)/kstasis"));
 ```
 
+Without options, a capitalized word is also read in lowercase letters, as in
+the Python and Node.js packages: `*lo/gos`, at the head of a sentence, gives
+`lo/gos`. Pass `{ strictCase: true }` to require the capitalization given.
+
 Run as is, the script prints one analysis, a noun (`partOfSpeech: 1`) in the
 feminine (`gender: 2`) singular (`number: 1`) nominative (`grammaticalCase:
 16`), with the numeric codes of `include/morpheus/morpheus.h`:
