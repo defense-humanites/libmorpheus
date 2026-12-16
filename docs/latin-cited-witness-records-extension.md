@@ -122,6 +122,44 @@ endings; not LISTALL), this extension loses no form the candidate before it
 recognizes, removes no reading, adds 2,025, and recognizes 385 of the
 3,774 baseline forms that candidate does not.
 
-The measurement on LISTALL is the dispatched run of
-`latin-combined-candidate.yml` on this branch; its receipt and figures are
-added below once it has run.
+## Measurement on LISTALL — `24b4d8b`
+
+The [dispatched run](https://github.com/defense-humanites/libmorpheus/actions/runs/49771562313)
+succeeds in 27 minutes. Every field of its
+[receipt](qualification/latin-combined-candidate-24b4d8b.json) outside the
+`extension` section is identical to the receipt of the second extension,
+[`83f4364`](qualification/latin-combined-candidate-83f4364.json). Inside it,
+the first two stages are identical, and the baseline comparison of the
+candidate before this extension, measured again, equals the one that
+receipt archived.
+
+| Measure | Two extensions | Three extensions |
+| --- | ---: | ---: |
+| Fingerprint | `bcf4f7f4…` | `71d680e7…` |
+| Records | — | +39, none removed |
+| LISTALL forms recognized | 854,944 | 856,699 |
+| Forms the candidate before recognizes, no longer recognized | — | 0 |
+| Readings added / removed | — | 6,261 / 9 |
+| Baseline forms not recognized | 4,402 | **2,647** |
+| Lemmas with such forms | 95 | 63 |
+| Baseline readings kept | 2,017,334 | 2,023,595 |
+| Baseline readings removed | 32,685 | 26,424 |
+| Forms recognized beyond the baseline | 21,358 | 21,358 |
+
+**1,755 baseline forms recovered**, under 32 lemmas fewer. All 1,755 newly
+recognized forms are baseline forms: the extension recognizes nothing the
+baseline does not.
+
+The nine removed readings stand on three forms and are enclitic retries on
+`-dum` that a new direct analysis displaces; each is reproduced on the form
+stripped of its enclitic.
+
+Against the combination, the three extensions together add 78 records and
+remove none, lose no form, add 14,020 readings and remove 17, and recognize
+2,766 of the 5,413 baseline forms the combination does not: 5,413 → 2,647.
+98.71 % of the baseline readings are kept.
+
+How the 1,755 forms distribute over the headings of the open decisions is
+read by the residual loss attribution, which can now attribute this
+candidate: its pinned comparison is 26,424 removed readings and 2,647 lost
+forms.

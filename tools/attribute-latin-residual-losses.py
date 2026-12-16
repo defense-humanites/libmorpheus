@@ -64,6 +64,10 @@ QUALIFIED_BASELINE_COMPARISON = {
     # receipt latin-combined-candidate-83f4364.json.
     ('bcf4f7f4daea22576e4b294d0d788fe8a0df9a5a04e971e12f003b29564e3bc2',
      '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9'): {'removed_rows': 32685, 'forms': 4402},
+    # The combination followed by its three extensions,
+    # receipt latin-combined-candidate-24b4d8b.json.
+    ('71d680e7e90f27878712bc7304988e865956fec8ebc10d4dd0e9bc679b690963',
+     '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9'): {'removed_rows': 26424, 'forms': 2647},
 }
 
 
