@@ -265,6 +265,29 @@
   }
 }
 
+/* The side menu fades out under the logo as it scrolls, rather than being
+   cut. Its first title begins below the fade. */
+@media (min-width: 960px) {
+  .VPSidebar .curtain::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 32px;
+    background: linear-gradient(var(--vp-sidebar-bg-color), transparent);
+    pointer-events: none;
+  }
+  .VPSidebar .nav {
+    padding-top: 16px;
+  }
+}
+
+/* The logo is not text to select, in the header and on the home page. */
+.VPNavBarTitle,
+.intro h1 {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Navigation. */
 .VPNavBarTitle .title {
   border-bottom-color: transparent !important;
