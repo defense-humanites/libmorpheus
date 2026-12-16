@@ -334,13 +334,42 @@
 
 /* The home page: its example in one centred column. */
 .home-example {
-  max-width: 44rem;
+  max-width: 46rem;
   margin: 0 auto;
   padding: 0 24px 40px;
 }
 .vp-doc.home-example > p {
   margin-top: 24px;
   line-height: 27px;
+}
+/* Four ways in, under the example: a title, and what it leads to. */
+.vp-doc .ways ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .ways li {
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 23px;
+}
+.vp-doc .ways li > a {
+  display: block;
+  width: fit-content;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+}
+@media (max-width: 640px) {
+  .vp-doc .ways ul {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* The bold and the italics of the code theme, which VitePress leaves out. */

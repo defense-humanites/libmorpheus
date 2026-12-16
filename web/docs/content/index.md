@@ -15,26 +15,58 @@ home: true
 <div class="vp-doc home-example">
 
 ```python
-for a in greek.analyze("e)/lusa"):  # ἔλυσα
+from libmorpheus import GenerationOptions, Number
+
+# ἔλυσα: its lemma, and its grammar
+for a in greek.analyze("e)/lusa"):
     print(a.lemma, a.person, a.grammatical_number, a.tense, a.mood)
 # → lu/w first singular aorist indicative
+
+# The dual of λόγος
+for form in greek.generate("lo/gos", GenerationOptions(number=Number.DUAL)):
+    print(form.surface, *form.grammatical_cases)
+# → lo/goin dative genitive
+# → lo/goii+n dative genitive
+# → lo/gw accusative nominative vocative
 ```
 
 ```js [node]
-for (const a of await greek.analyze("e)/lusa")) { // ἔλυσα
+import { MorpheusNumber } from "@libmorpheus/node";
+
+// ἔλυσα: its lemma, and its grammar
+for (const a of await greek.analyze("e)/lusa")) {
   console.log(a.lemma, a.person, a.grammaticalNumber, a.tense, a.mood);
 }
 // → lu/w first singular aorist indicative
+
+// The dual of λόγος
+const dual = { number: MorpheusNumber.Dual };
+for (const form of await greek.generate("lo/gos", dual)) {
+  console.log(form.surface, ...form.grammaticalCases);
+}
+// → lo/goin dative genitive
+// → lo/goii+n dative genitive
+// → lo/gw accusative nominative vocative
 ```
 
 ```js [wasm]
-for (const a of greek.analyze("e)/lusa")) { // ἔλυσα
+// ἔλυσα: its lemma, its augment, its stem, and its ending
+for (const a of greek.analyze("e)/lusa")) {
   console.log(a.lemma, a.augment, a.stem, a.ending);
 }
 // → lu/w e) lu_s a
+
+// The dual of λόγος
+for (const form of greek.generate("lo/gos", { number: 2 })) {
+  console.log(form.surface);
+}
+// → lo/goin
+// → lo/goii+n
+// → lo/gw
 ```
 
 ```c
+/* ἔλυσα: its lemma, its augment, its stem, and its ending */
 morpheus_analysis a;
 morpheus_result *result = NULL;
 morpheus_analyze(greek, (const uint8_t *)"e)/lusa", 7, 0, &result);
@@ -45,7 +77,16 @@ morpheus_result_free(result);
 // → lu/w e) lu_s a
 ```
 
-ἔλυσα, here in [Beta Code](/guide/greek-text), is a form of λύω: the first person singular of the aorist indicative active. The library finds the lemma and the grammar of a Greek or Latin word, and [generates](/guide/generation) the forms of a Greek lemma. With it, you can [lemmatize a text](/guide/recipes/lemmatize-a-text), or [search it by lemma](/guide/recipes/search-by-lemma).
+The library finds the lemma and the grammar of a Greek or Latin word: ἔλυσα, here in [Beta Code](/guide/greek-text), is the first person singular of the aorist indicative active of λύω. The other way round, it [generates](/guide/generation) the forms of a Greek lemma.
+
+<div class="ways">
+
+- [Lemmatize a text](/guide/recipes/lemmatize-a-text) The lemmas of every word of a Greek or Latin text.
+- [Search a text by lemma](/guide/recipes/search-by-lemma) Find ἤνεγκαν and οἴσει under φέρω.
+- [The C library](/c/install-and-link) Link it to a program, or write a binding.
+- [WebAssembly](/wasm/module-and-data) For browsers, Deno, Bun, and edge runtimes.
+
+</div>
 
 </div>
 

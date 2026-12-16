@@ -17,7 +17,7 @@ import { withBase } from "vitepress";
     </h1>
     <p class="description">
       A modernization of the Morpheus morphological analyzer for Ancient Greek and Latin,
-      as a library for Python, JavaScript, and C.
+      as a thread&#8209;safe library for C, Python, Node.js, and WebAssembly.
     </p>
     <div class="actions">
       <a class="action primary" :href="withBase('/guide/getting-started')">Get started</a>
