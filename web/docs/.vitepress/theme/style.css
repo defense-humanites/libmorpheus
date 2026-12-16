@@ -114,6 +114,11 @@
     font-size: 36px;
   }
 }
+/* The anchor sits on the line of its title: VitePress lowers that of an h2 by
+   the rule and the padding that are removed above. */
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
 .vp-doc :is(h1, h2, h3) code {
   font-size: 0.72em;
   font-style: normal;
