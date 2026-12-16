@@ -33,8 +33,8 @@ Morpheus was a set of C programs, which kept their state in global variables and
 
 | | Python | Node.js | WebAssembly | C |
 | --- | --- | --- | --- | --- |
-| Load the library | `Library(path)` | `new MorpheusLibrary(path)` | `await createMorpheus()` | at link time |
-| Open a context | `library.context()` | `library.createContext()` | `morpheus.open()` | `morpheus_open_path()` |
+| Load the library | `Library()` | `new MorpheusLibrary()` | `await createMorpheus()` | at link time |
+| Open a context | `context()` | `createContext()` | `open()` | `morpheus_open_path()` |
 | Analyze | `analyze()` | `await analyze()` | `analyze()` | `morpheus_analyze()` |
 | Generate | `generate()` | `await generate()` | `generate()` | `morpheus_generate()` |
 | Values | names | names | codes | codes |
