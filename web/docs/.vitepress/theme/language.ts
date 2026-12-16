@@ -37,10 +37,36 @@ export function pick(variant: Variant, anchor?: Element): void {
   document.documentElement.dataset.code = variant;
   store(KEY, variant);
   if (variant === "node" || variant === "wasm") store(PACKAGE_KEY, variant);
+  // An address that names a language names the one that shows.
+  const url = new URL(location.href);
+  if (url.searchParams.has("code")) {
+    url.searchParams.set("code", variant);
+    history.replaceState(history.state, "", url);
+  }
   if (anchor !== undefined && before !== undefined) {
     const shift = anchor.getBoundingClientRect().top - before;
     if (shift !== 0) scrollBy({ top: shift, behavior: "instant" });
   }
+}
+
+/**
+ * What the reader is reading: the first title, paragraph, or item in sight,
+ * of those that every language has, to keep it in place when the selector of
+ * the header changes the text above it.
+ */
+export function place(): Element | undefined {
+  const header = document.querySelector(".VPLocalNav, .VPNav")?.getBoundingClientRect().bottom ?? 0;
+  const blocks = document.querySelectorAll(".vp-doc :is(h1, h2, h3, p, li, dt, tr)");
+  return [...blocks].find((block) =>
+    block.closest(".only, .snippet") === null &&
+    block.getBoundingClientRect().top >= Math.max(header, 0)
+  );
+}
+
+/** A link of the site that names a language, `?code=c`, as a first visit does. */
+export function address(): void {
+  const named = new URLSearchParams(location.search).get("code") as Variant | null;
+  if (named !== null && VARIANTS.includes(named) && named !== language.value) pick(named);
 }
 
 /** Takes up the choice made before the page was drawn, and hears the tabs. */

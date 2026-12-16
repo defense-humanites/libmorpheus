@@ -52,7 +52,7 @@ export function snippets(md: MarkdownIt): void {
           }
           return NAMES[name];
         });
-      return `<div class="only" data-for="${variants.join(" ")}">\n`;
+      return `<div class="only" data-for="${variants.join(" ")}" data-label="${label(variants)}">\n`;
     },
   });
 
@@ -87,7 +87,7 @@ export function snippets(md: MarkdownIt): void {
       group.forEach(({ token, variants }, position) => {
         out.push(
           html(
-            `<div class="variant" data-for="${variants.join(" ")}"${
+            `<div class="variant" data-for="${variants.join(" ")}" data-label="${label(variants)}"${
               position === 0 ? " data-first" : ""
             }>\n`,
           ),
@@ -107,12 +107,30 @@ export function snippets(md: MarkdownIt): void {
       const token = state.push("html_inline", "", 0);
       token.content = names(match[1]!.split(" / ")).map(([variants, name]) =>
         `<code class="name" data-for="${variants.join(" ")}" v-pre>${
-          md.utils.escapeHtml(name)
+          // A long name may break after a `_` or a dot.
+          md.utils.escapeHtml(name).replace(/[_.](?=\w)/g, "$&<wbr>")
         }</code>`
       ).join("");
     }
     state.pos += match[0].length;
     return true;
+  });
+
+  // The italics of the page on Latin are its Latin words.
+  md.core.ruler.push("latin", (state) => {
+    if (state.env.relativePath !== "guide/latin.md") return;
+    for (const { children } of state.tokens) {
+      for (const token of children ?? []) if (token.type === "em_open") token.attrSet("lang", "la");
+    }
+  });
+
+  // A column without a title, as the one that names the rows, has no header.
+  md.core.ruler.push("headers", (state) => {
+    state.tokens.forEach((token, index, tokens) => {
+      if (token.type !== "th_open" || tokens[index + 1]?.content !== "") return;
+      token.tag = "td";
+      tokens[index + 2]!.tag = "td";
+    });
   });
 
   // Greek in running text: its language, for screen readers and the typeface.
@@ -133,6 +151,24 @@ export function snippets(md: MarkdownIt): void {
       });
     });
   });
+}
+
+/** The names of variants, for a reader without scripts, who sees them all. */
+function label(variants: readonly Variant[]): string {
+  return variants.map((variant) => LABELS[variant]).join(", ");
+}
+
+/**
+ * The source of a page for the index of the search, without what is for C
+ * alone, which the pages of the C library have: a search then leads a reader
+ * to a page on which the word shows.
+ */
+export function withoutC(source: string): string {
+  return source
+    .replace(/^```c\b[\s\S]*?^```$/gm, "")
+    .replace(/^(:{3,}) for c$[\s\S]*?^\1$/gm, "")
+    .replace(/:n\[((?:[^\[\]]|\[[^\[\]]*\])+)\]/g, (_, parts: string) =>
+      [...new Set(parts.split(" / ").slice(0, -1))].map((name) => `\`${name}\``).join(" "));
 }
 
 /** The parts of `:n[…]`, with the variants each is for. */

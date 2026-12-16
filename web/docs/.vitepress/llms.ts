@@ -5,8 +5,8 @@
  * after the llms.txt convention (https://llmstxt.org/): `llms.txt`, an index
  * of the pages in the order of the sidebar, with their descriptions, and each
  * page in Markdown at its address followed by `.md`. The marks of the language
- * selector are written out: a name in every language, a passage with the
- * languages it is for.
+ * selector are written out: a name in every language, and a passage as a
+ * quotation that begins with the languages it is for.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -37,6 +37,41 @@ export async function readPage(srcDir: string, path: string): Promise<Page> {
   };
 }
 
+/** A name in every language, each once, with the languages that write it so. */
+function written(parts: string): string {
+  const spelled = new Map<string, string[]>();
+  for (const [variants, name] of names(parts.split(" / "))) {
+    // A code in place of a name, where WebAssembly has none.
+    if (/^\d+$/.test(name)) continue;
+    const labels = variants.length > 1 ? ["JavaScript"] : [LABELS[variants[0]!]];
+    spelled.set(name, [...spelled.get(name) ?? [], ...labels]);
+  }
+  if (spelled.size === 1) return `\`${[...spelled.keys()][0]}\``;
+  return [...spelled].map(([name, labels]) => `\`${name}\` (${labels.join(", ")})`).join(", ");
+}
+
+/** The passages for some languages, and the warnings, as quotations. */
+function quoted(text: string): string {
+  let depth = 0;
+  let fence = false;
+  return text.split("\n").map((line) => {
+    if (/^```/.test(line)) fence = !fence;
+    const mark = fence ? null : line.match(/^:{3,}[ \t]*(\w*)[ \t]*(.*)$/);
+    if (mark === null) return `${"> ".repeat(depth)}${line}`.trimEnd();
+    if (mark[1] === "") {
+      depth--;
+      return ">".repeat(depth);
+    }
+    depth++;
+    const title = mark[1] === "for"
+      ? mark[2]!.trim().split(/\s+/)
+        .map((name) => name === "js" ? "JavaScript" : LABELS[NAMES[name]![0]!]).join(", ")
+      : mark[2] || mark[1]![0]!.toUpperCase() + mark[1]!.slice(1);
+    const quote = "> ".repeat(depth);
+    return `${quote}**${title}:**\n${quote.trimEnd()}`;
+  }).join("\n");
+}
+
 export async function writeLlms(
   srcDir: string,
   outDir: string,
@@ -47,20 +82,8 @@ export async function writeLlms(
     text.replace(/\]\((\/[^)#\s]*)(#[^)\s]*)?\)/g, (_, path, hash = "") =>
       `](${site}${path}.md${hash})`);
   const plain = (text: string) =>
-    link(text)
-      .replace(/:n\[((?:[^\[\]]|\[[^\[\]]*\])+)\]/g, (_, parts: string) =>
-        names(parts.split(" / "))
-          .map(([variants, name]) =>
-            `\`${name}\` (${variants.length > 1 ? "JavaScript" : LABELS[variants[0]!]})`
-          ).join(", "))
-      .replace(/^:{3,} for (.+)$/gm, (_, list: string) =>
-        `**${
-          list.trim().split(/\s+/)
-            .map((name) => name === "js" ? "JavaScript" : LABELS[NAMES[name]![0]!]).join(", ")
-        }:**\n`)
-      .replace(/^:{3,} (\w+)(.*)$/gm, (_, kind: string, title: string) =>
-        `**${title.trim() || kind[0]!.toUpperCase() + kind.slice(1)}:**\n`)
-      .replace(/^:{3,}[ \t]*$/gm, "")
+    quoted(link(text).replace(/:n\[((?:[^\[\]]|\[[^\[\]]*\])+)\]/g, (_, parts: string) => written(parts)))
+      .replace(/^<\/?div.*>\n\n?/gm, "")
       .replace(/ \{#[\w-]+\}$/gm, "");
 
   const sections: string[] = [];
@@ -83,7 +106,7 @@ export async function writeLlms(
   );
   await writeFile(
     join(outDir, "llms.txt"),
-    `# libmorpheus\n\n> ${description}\n\nPython: \`pip install libmorpheus\`. Node.js: \`npm install @libmorpheus/node\`. Browsers, Deno, Bun, and edge runtimes: \`npm install @libmorpheus/wasm\`. C: release archives on GitHub. No package contains linguistic data, which is acquired apart. Greek is given and returned in Beta Code, not in Greek script.\n\nEvery page of this site is also in Markdown: add \`.md\` to its address, as the links below do.\n\n${
+    `# libmorpheus\n\n> ${description}\n\nPython: \`pip install libmorpheus\`. Node.js: \`npm install @libmorpheus/node\`. Browsers, Deno, Bun, and edge runtimes: \`npm install @libmorpheus/wasm\`. C: release archives on GitHub. No package contains linguistic data, which is acquired apart. Greek is given and returned in Beta Code, not in Greek script.\n\nEvery page of this site, but for the home page, is also in Markdown: add \`.md\` to its address, as the links below do.\n\n${
       sections.join("\n\n")
     }\n`,
   );

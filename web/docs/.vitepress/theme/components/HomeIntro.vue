@@ -19,11 +19,20 @@ import { withBase } from "vitepress";
       A modernization of the Morpheus morphological analyzer for Ancient Greek and Latin,
       as a thread&#8209;safe library for C, Python, Node.js, and WebAssembly.
     </p>
+    <p class="what">
+      Give it an inflected form, such as <span lang="grc">ἔλυσα</span>: it returns the lemma,
+      <span lang="grc">λύω</span>, the stem and the ending, and the morphology, here the first
+      person singular of the aorist indicative active. For Greek, it also generates the forms
+      of a lemma.
+    </p>
     <div class="actions">
       <a class="action primary" :href="withBase('/guide/getting-started')">Get started</a>
       <a class="action" :href="withBase('/guide/how-it-works')">How it works</a>
     </div>
     <p class="paths">
+      <span>Working on texts?
+        <a :href="withBase('/guide/recipes/lemmatize-a-text')">Lemmatize a text</a>, or
+        <a :href="withBase('/guide/recipes/search-by-lemma')">search it by lemma</a>.</span>
       <span>Writing C? <a :href="withBase('/c/install-and-link')">The C library</a>.</span>
       <span>In a browser or at the edge?
         <a :href="withBase('/wasm/module-and-data')">WebAssembly</a>.</span>
@@ -56,6 +65,13 @@ h1 img {
   font-size: 22px;
   line-height: 30px;
   text-wrap: balance;
+}
+.what {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 17px;
+  line-height: 27px;
+  text-wrap: pretty;
 }
 .actions {
   display: flex;

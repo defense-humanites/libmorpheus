@@ -6,10 +6,10 @@
 -->
 <script setup lang="ts">
 import { LABELS, TABS, type Variant } from "../../languages.ts";
-import { language, pick } from "../language.ts";
+import { language, pick, place } from "../language.ts";
 
 function change(event: Event) {
-  pick((event.target as HTMLSelectElement).value as Variant);
+  pick((event.target as HTMLSelectElement).value as Variant, place());
 }
 </script>
 
@@ -69,7 +69,7 @@ select:hover {
   display: flex;
   margin: 24px 0 8px;
 }
-.in-screen select {
+:is(.in-screen, .in-page) select {
   width: 100%;
   height: 44px;
   font-size: 16px;
@@ -78,6 +78,16 @@ select:hover {
   .in-bar {
     display: inline-flex;
     margin-left: 32px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .in-bar {
+    margin-left: 16px;
+  }
+  .in-bar select {
+    width: 122px;
+    padding: 0 22px 0 10px;
+    font-size: 13px;
   }
 }
 </style>

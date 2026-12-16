@@ -4,6 +4,10 @@
  * d'ombre (dark), which follow the system's appearance. Instrument Serif in
  * italics for titles, Inter for text, Noto Serif for Greek, the system's
  * monospace for code and Beta Code.
+ *
+ * The dark tokens follow the system by a media query, not VitePress's `.dark`
+ * class, which a script sets: the page is right without scripts, and paper
+ * has the light ones.
  */
 :root {
   --surface: #e9e1d2;
@@ -23,16 +27,33 @@
      face. */
   --face-code: "Greek Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-.dark {
-  --surface: #2a2219;
-  --surface-raised: #362c21;
-  --line: #4a3e30;
-  --ink: #f0e2c6;
-  --ink-muted: #c9b8a0;
-  --link: #e0be8f;
-  --link-hover: #f0e2c6;
-  --focus-ring: #e8d1a6;
-  --accent: #a67c52;
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --surface: #2a2219;
+    --surface-raised: #362c21;
+    --line: #4a3e30;
+    --ink: #f0e2c6;
+    --ink-muted: #c9b8a0;
+    --link: #e0be8f;
+    --link-hover: #f0e2c6;
+    --focus-ring: #e8d1a6;
+  }
+}
+/* Noto Serif, for Greek alone: the package's own sheet also has a subset for
+   mathematics, which holds the Greek letters again. */
+@font-face {
+  font-family: "Noto Serif Variable";
+  src: url("@fontsource-variable/noto-serif/files/noto-serif-greek-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Noto Serif Variable";
+  src: url("@fontsource-variable/noto-serif/files/noto-serif-greek-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1F00-1FFF;
 }
 @font-face {
   font-family: "Greek Code";

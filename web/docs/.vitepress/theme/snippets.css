@@ -3,7 +3,8 @@
  * The language selector: every variant of a snippet, name, or passage is in
  * the page, and this shows the reader's, from `data-code` on the root
  * (`.vitepress/snippets.ts`). Without scripts, the root has no `data-code`:
- * the first variant of each shows.
+ * the first variant of each shows, and a `noscript` sheet (`config.ts`) then
+ * shows them all, with their names.
  */
 .only,
 .snippet > .variant,
@@ -133,5 +134,28 @@ html[data-code="wasm"] .package[data-pick="wasm"] {
     margin-inline: -12px;
     padding: 6px 14px;
     border-top: 1px solid var(--line);
+  }
+}
+
+/* WebAssembly has no constants for the values: their column only repeats the
+   codes. */
+html[data-code="wasm"] .codes tr > :last-child {
+  display: none;
+}
+
+/* On a small screen, the selector is in the menu: a page whose text follows
+   it, and that has no snippet with tabs, has one of its own. */
+.language-select.in-page {
+  display: none;
+}
+@media (max-width: 767px) {
+  .VPDoc:has(:is(.name, .only, .codes)):not(:has(.snippet)) .language-select.in-page {
+    display: flex;
+    margin: 0 0 24px;
+  }
+}
+@media print {
+  .snippet {
+    break-inside: avoid;
   }
 }

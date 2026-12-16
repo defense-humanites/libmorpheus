@@ -48,6 +48,9 @@
   --vp-custom-block-info-code-bg: var(--surface);
   --vp-custom-block-warning-code-bg: var(--surface);
 
+  --vp-c-warning-1: var(--link);
+  --vp-c-warning-2: var(--link-hover);
+
   --vp-nav-bg-color: var(--surface);
   --vp-nav-logo-height: 30px;
   --vp-sidebar-bg-color: var(--surface);
@@ -58,7 +61,8 @@
   --vp-shadow-3: 0 12px 32px rgb(42 34 25 / 0.14), 0 2px 6px rgb(42 34 25 / 0.08);
 }
 
-:focus-visible {
+:focus-visible,
+:is(button, select, input):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -165,6 +169,13 @@
   border: 1px solid var(--line);
   border-radius: 0;
 }
+@media (max-width: 640px) {
+  /* To both edges of the screen, as a snippet with tabs. */
+  .vp-doc div[class*="language-"] {
+    margin-inline: -24px;
+    border-inline: 0;
+  }
+}
 .vp-doc [class*="language-"] code {
   font-size: 14px;
   line-height: 21px;
@@ -191,6 +202,10 @@
   margin: 20px 0;
   overflow-x: auto;
   border: 1px solid var(--line);
+}
+/* More columns on the right: the last one in sight fades (theme/tables.ts). */
+.vp-doc .table.goes-on {
+  mask-image: linear-gradient(to left, transparent, #000 40px);
 }
 .vp-doc table {
   display: table;
@@ -227,6 +242,27 @@
 .vp-doc :is(td, th)[style*="right"] {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* The header, between the widths at which the menu takes its place and at
+   which it holds everything. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .VPNavBar :is(.VPNavBarSocialLinks, .VPNavBarExtra, .DocSearch-Button-Keys, .DocSearch-Button-Placeholder) {
+    display: none !important;
+  }
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 12px !important;
+  }
+  .VPNavBar :is(.VPNavBarMenuLink, .VPNavBarMenuGroup > .button) {
+    padding-inline: 6px !important;
+  }
+}
+
+/* The menu of a small screen, once closed, is not on the way of the keyboard. */
+@media (max-width: 959px) {
+  .VPSidebar:not(.open) {
+    visibility: hidden;
+  }
 }
 
 /* Navigation. */
@@ -302,6 +338,73 @@
 .VPLocalSearchBox :is(.shell, .search-bar, .result) {
   border-radius: 2px !important;
 }
+.VPLocalSearchBox .search-input {
+  font-family: inherit;
+}
 .VPLocalSearchBox .search-input::-webkit-search-cancel-button {
   display: none;
+}
+
+/* The page that is not found. */
+.NotFound .title {
+  font-family: var(--face-title);
+  font-size: 34px !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.1 !important;
+  text-transform: none;
+}
+.NotFound .link {
+  border-radius: 2px !important;
+}
+
+/* Without scripts, VitePress sets no `.dark`: the code takes its dark colours
+   from the system, as the tokens do. */
+@media screen and (prefers-color-scheme: dark) {
+  html:not(.dark) .vp-code span {
+    color: var(--shiki-dark);
+  }
+  html:not(.dark) .VPImage.light {
+    display: none;
+  }
+  html:not(.dark) .VPImage.dark {
+    display: inline !important;
+  }
+}
+
+/* On paper: the page alone, in the light colours. */
+@media print {
+  * {
+    transition: none !important;
+  }
+  .VPNav,
+  .VPLocalNav,
+  .VPSidebar,
+  .VPDoc .aside,
+  .VPDocFooter,
+  .snippet .tabs,
+  .language-select,
+  .header-anchor,
+  button.copy {
+    display: none !important;
+  }
+  .VPContent,
+  .VPDoc {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .VPDoc :is(.container, .content, .content-container) {
+    max-width: none !important;
+  }
+  .vp-doc .table {
+    overflow: visible;
+    mask-image: none !important;
+  }
+  .vp-doc [class*="language-"] pre {
+    white-space: pre-wrap;
+  }
+  .dark .vp-code span {
+    color: var(--shiki-light) !important;
+  }
 }
