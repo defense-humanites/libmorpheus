@@ -180,6 +180,29 @@ The maintainer decided the four questions the close had left.
 
 Nothing is promoted by these decisions.
 
+### After decision 1 — 16 December 2026
+
+Decision 1 led to a third extension,
+[cited witness records](latin-cited-witness-records-extension.md): a
+witness record enters the candidate when the article of its lemma attests
+it. It copies 39 records and removes none. Over LISTALL, against the same
+controlled baseline (receipt `qualification/latin-combined-candidate-24b4d8b.json`):
+
+| Measure | Two extensions | Three extensions |
+| --- | ---: | ---: |
+| Fingerprint | `bcf4f7f4…` | `71d680e7…` |
+| LISTALL forms recognized | 854,944 | 856,699 |
+| Baseline forms recognized | 833,586 | 835,341 |
+| Baseline forms not recognized | 4,402 (0.53 %) | **2,647** (0.32 %) |
+| Lemmas with such forms | 95 | 63 |
+| Forms recognized beyond the baseline | 21,358 | 21,358 |
+| Baseline readings kept | 2,017,334 (98.41 %) | 2,023,595 (98.71 %) |
+| Baseline readings removed | 32,685 | 26,424 |
+
+How the 2,647 forms distribute over the headings above is read by the
+residual loss attribution of the three-extension candidate; its figures are
+added here once it has run.
+
 ## 1. Changed-definition dossiers — 2,249 lost forms, 39 lemmas
 
 **Decided on 10 December 2026: per dossier.** A witness record enters only
