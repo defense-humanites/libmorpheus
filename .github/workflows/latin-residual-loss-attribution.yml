@@ -178,6 +178,7 @@ jobs:
           "$RUNNER_TEMP/lexical-python/bin/python" test/attribute-latin-residual-losses.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-vowel-initial-parts.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-residual-grammars.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-cited-witness-records.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/measure-latin-open-decisions.py
           "$RUNNER_TEMP/lexical-python/bin/python" tools/attribute-latin-residual-losses.py \
             --candidate "$RUNNER_TEMP/qualified-candidate/candidate.stems" \

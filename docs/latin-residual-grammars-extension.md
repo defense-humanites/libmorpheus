@@ -27,6 +27,9 @@ combination and applied after it:
   records, and its output on the combination is byte-identical;
 - `extend()` applies the second extension to the output of the first and
   yields the extended candidate, `bcf4f7f4…`;
+- a [third extension](latin-cited-witness-records-extension.md) now
+  follows this one, on the output `bcf4f7f4…` measured here, which it leaves
+  unchanged;
 - the combined qualification pins one fingerprint per extension
   (`EXTENSION_SHA`), measures the extended candidate against the
   combination as before, and measures the last extension alone, against

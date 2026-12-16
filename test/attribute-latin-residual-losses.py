@@ -125,12 +125,17 @@ class Attribution(unittest.TestCase):
         for combined, runtime in ((six, current), (eleven, '0' * 64), ('0' * 64, current)):
             with self.assertRaisesRegex(ValueError, 'no qualified baseline comparison'):
                 attribution.qualified_comparison(combined, runtime)
-        # The extended candidate is qualified on the current runtime only, by the receipt of its last extension.
+        # An extended candidate is qualified on the current runtime only, by the receipt of its last extension.
         combined = attribution.sibling('qualify-latin-combined-candidate')
-        self.assertEqual(attribution.qualified_comparison(combined.EXTENDED_SHA, current), {'removed_rows': 32685, 'forms': 4402})
+        two_extensions = combined.EXTENSION_SHA['residual-grammars']
+        self.assertEqual(attribution.qualified_comparison(two_extensions, current), {'removed_rows': 32685, 'forms': 4402})
         self.assertEqual(attribution.qualified_comparison(combined.COMBINED_SHA, current)['forms'], 5413)
+        self.assertEqual(attribution.qualified_comparison(combined.EXTENDED_SHA, current), {'removed_rows': 26424, 'forms': 2647})
+        receipt = json.loads((Path(__file__).resolve().parents[1] / 'docs/qualification/latin-combined-candidate-24b4d8b.json').read_text())
+        three = receipt['latin_combined_candidate']['extension']['global_listall']['controlled_baseline_to_extended']
+        self.assertEqual((three['global_eleven_field_multisets']['removed_rows'], three['lost_forms_diagnostic']['forms']), (26424, 2647))
         with self.assertRaisesRegex(ValueError, 'no qualified baseline comparison'):
-            attribution.qualified_comparison(combined.EXTENDED_SHA, attribution.EARLIER_RUNTIME)
+            attribution.qualified_comparison(two_extensions, attribution.EARLIER_RUNTIME)
         receipt = json.loads((Path(__file__).resolve().parents[1] / 'docs/qualification/latin-combined-candidate-83f4364.json').read_text())
         extended = receipt['latin_combined_candidate']['extension']['global_listall']['controlled_baseline_to_extended']
         self.assertEqual((extended['global_eleven_field_multisets']['removed_rows'], extended['lost_forms_diagnostic']['forms']), (32685, 4402))

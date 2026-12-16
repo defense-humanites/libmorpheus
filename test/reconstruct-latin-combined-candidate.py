@@ -51,33 +51,43 @@ class Chain(unittest.TestCase):
     def test_extensions_follow_the_combination_without_touching_it(self):
         real = m.sibling
         class Extension:
-            def __init__(self, name): self.name = name
-            def prepare(self, candidate, headers, lexica, filters, output):
+            def __init__(self, name):
+                self.name = name; self.NEEDS_ENGINE = name == 'extend-latin-cited-witness-records'
+            def prepare(self, candidate, headers, lexica, filters, output, engine=None):
+                if self.NEEDS_ENGINE != (engine is not None):
+                    raise AssertionError('engine passed to the wrong extension')
                 data = candidate.read_bytes() + b'extended by ' + self.name.encode() + b'\n'
                 output.mkdir(); (output / 'after.stems').write_bytes(data)
                 return {'counts': {'created_lemma_blocks': 1}, 'output_sha256': hashlib.sha256(data).hexdigest()}
         fake = lambda name: real(name) if name == 'repair-latin-first-conjugation' else Extension(name)
         self.assertEqual(m.EXTENSIONS, (('vowel-initial-parts', 'extend-latin-vowel-initial-parts'),
-                                        ('residual-grammars', 'extend-latin-residual-grammars')))
+                                        ('residual-grammars', 'extend-latin-residual-grammars'),
+                                        ('cited-witness-records', 'extend-latin-cited-witness-records')))
         self.assertFalse({name for name, _ in m.EXTENSIONS} & {name for name, _ in m.STAGES})
         with tempfile.TemporaryDirectory(dir=SCRIPT.parents[2]) as directory, patch.object(m, 'sibling', fake):
             p = Path(directory); combined = p / 'combined.stems'; combined.write_bytes(b':le:x\n')
             (p / 'lexica').mkdir(); (p / 'headers').write_bytes(b''); (p / 'filters').mkdir()
-            report = m.extend(combined, p / 'headers', p / 'lexica', p / 'filters', p / 'extension')
+            # An extension whose proof reads the engine refuses to run without it.
+            with self.assertRaisesRegex(ValueError, 'needs the engine'):
+                m.extend(combined, p / 'headers', p / 'lexica', p / 'filters', p / 'refused')
+            engine = {'library': p / 'library', 'baseline': p / 'baseline', 'tools': p / 'tools'}
+            report = m.extend(combined, p / 'headers', p / 'lexica', p / 'filters', p / 'extension', engine)
             final = (p / 'extension/extended.stems').read_bytes()
             middle = b':le:x\nextended by extend-latin-vowel-initial-parts\n'
-            self.assertEqual(final, middle + b'extended by extend-latin-residual-grammars\n')
+            second = middle + b'extended by extend-latin-residual-grammars\n'
+            self.assertEqual(final, second + b'extended by extend-latin-cited-witness-records\n')
             self.assertEqual(combined.read_bytes(), b':le:x\n')
             self.assertEqual(report['input_sha256'], hashlib.sha256(b':le:x\n').hexdigest())
             self.assertEqual(report['output_sha256'], hashlib.sha256(final).hexdigest())
             # Each extension is applied to the output of the one before it.
             self.assertEqual([(s['stage'], s['input_sha256'], s['output_sha256']) for s in report['stages']],
                              [('vowel-initial-parts', report['input_sha256'], hashlib.sha256(middle).hexdigest()),
-                              ('residual-grammars', hashlib.sha256(middle).hexdigest(), report['output_sha256'])])
+                              ('residual-grammars', hashlib.sha256(middle).hexdigest(), hashlib.sha256(second).hexdigest()),
+                              ('cited-witness-records', hashlib.sha256(second).hexdigest(), report['output_sha256'])])
             self.assertEqual((p / 'extension/vowel-initial-parts/after.stems').read_bytes(), middle)
             self.assertEqual((p / 'extension/extended.stems').stat().st_mode & 0o777, 0o600)
             with self.assertRaises(FileExistsError):
-                m.extend(combined, p / 'headers', p / 'lexica', p / 'filters', p / 'extension')
+                m.extend(combined, p / 'headers', p / 'lexica', p / 'filters', p / 'extension', engine)
 
     def test_private_output_boundary(self):
         with self.assertRaises(ValueError):
