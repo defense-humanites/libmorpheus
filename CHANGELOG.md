@@ -48,6 +48,18 @@ the corpus.
   (*INIVRIA*).
 - The installed `cruncher` finds `libmorpheus` in the `lib` directory beside
   it, wherever the archive is unpacked. It needed `LD_LIBRARY_PATH` (#125).
+- WebAssembly binding: `createMorpheus()` rejects when the module cannot be
+  instantiated, instead of never settling (#145); `writeStemlib()` takes any
+  iterable, and no longer ignores an iterator (#146); `mountDirectory()` says
+  which directory it cannot mount, and why (#147); `fetchStemlib()` takes an
+  address relative to the page; `@libmorpheus/wasm/module` has types (#152).
+- Node.js and WebAssembly bindings: `generate()` refuses a filter that is not
+  one of the numeric values. The WebAssembly binding ignored `{ tense:
+  "present" }`, and both took `NaN` for no filter (#148).
+- Node.js binding: a second `close()` waits like the first (#149), and the
+  types declare the methods that `using` needs (#152).
+- Python package: a download that is not an archive raises `AcquisitionError`
+  instead of `zlib.error` (#150).
 
 ## [0.6.0] - 2026-11-17
 

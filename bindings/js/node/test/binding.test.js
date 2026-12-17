@@ -35,6 +35,30 @@ test("analyzes Greek and preserves multiple semantic records", async () => {
   }
 });
 
+test("a second close waits for the queued work like the first", async () => {
+  const library = new MorpheusLibrary(nativeLibrary);
+  const context = library.createContext(stemlib, MorpheusLanguage.Latin);
+  const analyses = context.analyze("rosarum");
+  context.close();
+  await context.close();
+  library.close();
+  assert.ok((await analyses).length > 0);
+  await context.close();
+});
+
+test("generate() refuses a filter that is not a number", async () => {
+  const library = new MorpheusLibrary(nativeLibrary);
+  const context = library.createContext(stemlib, MorpheusLanguage.Greek);
+  try {
+    for (const tense of ["present", Number.NaN, 1.5, -1]) {
+      assert.throws(() => context.generate("lu/w", { tense }), /^TypeError: tense must be/);
+    }
+  } finally {
+    await context.close();
+    library.close();
+  }
+});
+
 test("leaves out a compound's preverb variants on request", async () => {
   const library = new MorpheusLibrary(nativeLibrary);
   const context = library.createContext(stemlib, MorpheusLanguage.Greek);

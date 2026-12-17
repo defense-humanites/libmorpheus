@@ -76,7 +76,7 @@ A recursive checkout of the matching release remains useful for native
 development and for the current generation-index preparation workflow:
 
 ```sh
-git clone --depth 1 --branch v0.3.2 --recurse-submodules \
+git clone --depth 1 --branch v0.6.0 --recurse-submodules \
   --shallow-submodules \
   https://github.com/defense-humanites/libmorpheus.git libmorpheus-data
 ```
