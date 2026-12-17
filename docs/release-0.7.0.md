@@ -108,38 +108,68 @@ under a Turkish locale.
 - C ABI: **2**
 - SONAME major: **1**
 - Previous release tag: `v0.6.0`
-- Benchmark evidence: pending (maintainer's schema 3 report from the
-  controlled Apple Silicon host, on the candidate commit)
+- Benchmark evidence: **accepted**
 - Pre-release Linux CI: pending (the tagged commit's run)
 - Pre-release platform qualification: pending (manual dispatch with
   `package_artifacts` on the exact candidate commit)
 
-## Expected benchmark outcome
+## Benchmark evidence
 
-The release report is compared with
-[`benchmark-0.6.0.json`](../bench/release-evidence/benchmark-0.6.0.json),
-the accepted 0.6.0 report (`complete` scope):
+The schema 3 report from source revision
+`dad19fb9ec6575e3cd7ccb93e09c7665fe828784` (the merge of the release
+preparation) uses the pinned Alpheios stemlib revision
+`4632415fe93c85e9fdca47a0c5a13f31385f0023` on the controlled Apple Silicon
+host, with the tree's Node.js binding, 0.4.0. It is retained as
+[`benchmark-0.7.0.json`](../bench/release-evidence/benchmark-0.7.0.json);
+its SHA-256 is
+`ea296b3059ec404abf0749b010c93a72ab26dada89789d5712a08658cb446698`. The
+release validator passes with the recorded source revision and compiler,
+and the comparison with
+[`benchmark-0.6.0.json`](../bench/release-evidence/benchmark-0.6.0.json)
+has `complete` scope.
 
-```sh
-sh bench/release.sh benchmark-0.7.0.json \
-  bench/release-evidence/benchmark-0.6.0.json
-```
+The host was updated since the baseline: Apple Clang 21 build 2100.5.3.3
+instead of 2100.4.1.1, Node.js 26.15.0 instead of 26.13.1, and Darwin 27.3.0
+instead of 27.2.0. The comparison therefore does not isolate the runtime, and
+small differences either way are not attributed to it. The comparison on the
+Linux sandbox above uses one compiler for both versions.
 
-All thirteen result counts must equal the baseline's: the 24 words of the
-benchmark are Greek and give the same number of analyses, and generation is
-unchanged. Every row should stay within noise.
+The thirteen result counts equal the baseline's, as predicted: 740 analyses,
+360, 720, 1,440 and 180 records for `lo/gos`, and 58,980, 117,960, 235,920
+and 29,490 for `i(/hmi`.
+
+| Row | 0.6.0 (µs) | 0.7.0 (µs) | Change |
+| --- | --- | --- | --- |
+| `node`, 1 context | 214 | 218 | +1.7 % |
+| `node`, 2 contexts | 132 | 125 | −4.7 % |
+| `node`, 4 contexts | 83 | 83 | −0.2 % |
+| `cruncher-persistent` | 201 | 191 | −5.3 % |
+| `cruncher-cold` | 2,741 | 2,607 | −4.9 % |
+| maximal generation, warm, 1 / 2 / 4 contexts | 6,010 / 3,125 / 1,677 | 6,142 / 3,103 / 1,702 | +2.2 / −0.7 / +1.5 % |
+| small generation, warm, 1 / 2 / 4 contexts | 42 / 23 / 14 | 44 / 23 / 15 | +6.7 / +0.3 / +7.9 % |
+| maximal / small generation, cold | 27,089 / 19,908 | 26,314 / 19,307 | −2.9 / −3.0 % |
+
+No row shows a material regression. The two largest increases are of 1 to 3 µs,
+on rows that measure 20 to 80 operations of 14 to 44 µs.
+
+Peak RSS stays within 1.3 % for analysis, and moves by −2.5 to +3.6 % for
+generation. The report gives +500 % for the RSS growth of the cold maximal
+row: that is 1.2 MB instead of 0.2 MB, in a process of 145 MB.
+
+The words of the benchmark are Greek. It does not measure capitalized Latin
+words, which take longer, as said above.
+
+This report replaces `benchmark-0.6.0.json` as the baseline of the next
+native release.
 
 ## Remaining authorization
 
 Before publication, a maintainer must:
 
-1. run `bench/release.sh` on the candidate commit on the controlled host,
-   have the report reviewed against the baseline and committed with its
-   sidecar as `bench/release-evidence/benchmark-0.7.0.json`;
-2. dispatch the platform workflow with `package_artifacts` for the candidate
+1. dispatch the platform workflow with `package_artifacts` for the candidate
    commit and inspect the three native archives;
-3. confirm the final tagged Linux CI and platform runs and record their links
+2. confirm the final tagged Linux CI and platform runs and record their links
    above;
-4. explicitly authorize creation of `v0.7.0`, then of `wasm-v0.4.0` on the
+3. explicitly authorize creation of `v0.7.0`, then of `wasm-v0.4.0` on the
    same commit or a descendant with an unchanged runtime, and of
    `data-v0.3.1`.

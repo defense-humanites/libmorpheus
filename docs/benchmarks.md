@@ -357,7 +357,19 @@ release decision predicted, since ἵημι returns 2,949 records instead of
 2,918. Analysis is within noise. Generation is slower, by 51 to 78 % warm
 for the maximal lemma and 35 to 42 % cold: the passes that 0.6.0 adds
 cost this time. The
-[0.6.0 release decision](release-0.6.0.md#benchmark-evidence) reads it.
+[0.6.0 release decision](release-0.6.0.md#benchmark-evidence) reads it. It
+was the baseline of 0.7.0.
+
+The accepted 0.7.0 report is retained at
+[`bench/release-evidence/benchmark-0.7.0.json`](../bench/release-evidence/benchmark-0.7.0.json)
+with its companion SHA-256 file. It was produced on 2026-12-17 on the same
+host, through the tree's Node.js binding 0.4.0, from
+`dad19fb9ec6575e3cd7ccb93e09c7665fe828784`, the merge of the 0.7.0
+preparation. The compiler, Node.js, and macOS are newer than for the baseline
+(Apple Clang build 2100.5.3.3, Node.js 26.15.0, macOS kernel 27.3.0).
+Compared with `benchmark-0.6.0.json` (`complete` scope), the thirteen result
+counts are identical, and every row is within 8 %. The
+[0.7.0 release decision](release-0.7.0.md#benchmark-evidence) reads it.
 **This report is the baseline of the next native release.**
 
 The wrapper refuses a dirty tracked worktree or submodule, an uninitialized or
