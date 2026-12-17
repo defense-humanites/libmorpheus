@@ -40,11 +40,10 @@ const ready = (async () => {
   const morpheus = await createMorpheus({
     moduleUrl: new URL("/morpheus.mjs", location.href),
   });
-  const data = new URL("/latin/", location.href);
-  const manifest = await fetch(new URL("stemlib-manifest.json", data));
+  const manifest = await fetch("/latin/stemlib-manifest.json");
   const { files } = await manifest.json();
   const stemlib = await morpheus.fetchStemlib(
-    data,
+    "/latin/",
     files.map(({ path }) => path),
   );
   return morpheus.open({ stemlib, language: MorpheusLanguage.Latin });
@@ -52,7 +51,7 @@ const ready = (async () => {
 
 addEventListener("message", async ({ data: { id, form } }) => {
   const latin = await ready;
-  const analyses = latin.analyze(form, { strictCase: false });
+  const analyses = latin.analyze(form);
   postMessage({ id, analyses });
 });
 ```

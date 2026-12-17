@@ -89,7 +89,8 @@ The examples below go on from this one, with `latin` open. Close it with the oth
 
 - ***u* and *v*, *i* and *j*.** The stem library writes `v` and `j`, and the analyzer reads most words in both spellings: *uirtus* has the lemma `virtus`, and *iam* the lemma `jam`. A few words need their *v*: *uua* has no analysis, and *siue* gives only *si*. If your text has the *v*, keep it. When you search for a lemma, spell it with *v* and *j*; `Iuppiter` is an exception.
 - **Quantities.** Give the forms without macrons: *virtūs* has no analysis. The results mark the long vowels with `_`.
-- **Capitals.** A word with a capital is also read in lowercase letters, unless [the option](/guide/analysis-options#capitals) requires the capital. A proper noun needs its capital: *roma* is not found.
+- **Capitals.** A word with a capital is also read as the same word in lowercase, unless [the option](/guide/analysis-options#capitals) requires the capital. It keeps its readings as a name: *Iam* gives `Ia` and `jam`. A proper noun needs its capital: *roma* is not found.
+- **Words all in capitals.** They are read in the same way, with *V* for both letters: *VIRTVS* is *virtus*. A few rare forms lack readings, or all of them, as *EQVITATV*: write these in lowercase, with *u* for the vowel.
 - **Enclitics.** The analyzer removes *-que*, *-ne*, and the like: it analyzes *virumque* as *virum*. No field names the enclitic: to find it, compare the form with the workword, without its `_` and `^`.
 - **Ligatures.** Write `ae` and `oe`: *sæpe* has no analysis.
 - **Hyphens.** A lemma with a hyphen is a compound that the engine made up: *divisa* is under `divido`, and also under `dis-video`. Prefer the others, when there are any.
@@ -145,10 +146,6 @@ for (int f = 0; f < 4; f++) {
 // → virumque vir vir virus virus virus
 // → os os#1 os#2
 ```
-
-::: warning Words in *V*
-A word that begins with a consonantal *V* loses its analysis with its capital: *Verbum* and *Vir*, at the head of a sentence, have none, while *verbum* and *vir* do. All in capitals, a word with a *V* inside, as *DIVUS*, has none either. Others are found under a name alone: *Vos* gives only `Vi`. Analyze such a word in lowercase too, and keep all the lemmas, as [Lemmatize a text](/guide/recipes/lemmatize-a-text#latin) does. This is [a defect of the engine](https://github.com/defense-humanites/libmorpheus/issues/130).
-:::
 
 ## What is missing
 

@@ -157,7 +157,7 @@ The members of `MorpheusOption`, of type `bigint`, which combine with `|`: [Valu
 ::: for wasm
 ```ts
 interface MorpheusAnalyzeOptions {
-  strictCase?: boolean; // true by default
+  strictCase?: boolean; // each is false by default
   ignoreAccents?: boolean;
   verbsOnly?: boolean;
   noCrasis?: boolean;

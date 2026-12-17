@@ -101,10 +101,9 @@ const WORD = /[\p{L}\p{M}]+[’᾽']?/gu;
 
 function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
-  const options = { strictCase: false };
-  let analyses = greek.analyze(form, options);
+  let analyses = greek.analyze(form);
   if (analyses.length === 0) {
-    analyses = greek.analyze(form, { ...options, ignoreAccents: true });
+    analyses = greek.analyze(form, { ignoreAccents: true });
   }
   return new Set(analyses.map((a) => a.lemma));
 }

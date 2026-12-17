@@ -31,7 +31,7 @@ Their analyses differ. Perseids also finds ἔλυσα under a verb ἐλύω, w
 | `--dataset <alpheios\|perseids>` | The dataset. |
 | `--output <directory>` | The directory to create. |
 | `--subset runtime` | Writes only the files that the library reads, without the sources from which they were made. |
-| `--languages <grc,lat>` | With `--subset runtime`, keeps only these languages. The whole dataset is written otherwise. |
+| `--languages <grc,lat>` | Keeps only these languages. |
 | `--manifest` | Also writes `stemlib-manifest.json`, the list of the files with their sizes and digests, for [WebAssembly](/wasm/module-and-data). |
 | `--with-gener` | Prepares the generation index, with `alpheios`. Not in the Python command. |
 | `--gener-index <path>` | Installs an index already prepared, once its digest is verified. Only in the Python command. |

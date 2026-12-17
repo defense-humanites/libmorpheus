@@ -13,7 +13,6 @@ description: "The historical program of Morpheus, kept as a client of the librar
 It reads one form on each line of its standard input. The environment variable `MORPHLIB` gives the stem library:
 
 ```sh
-export LD_LIBRARY_PATH="$PWD/morpheus-native/lib"
 export MORPHLIB="$PWD/morpheus-data"
 echo 'a)/nqrwpos' | morpheus-native/bin/cruncher -S
 ```
@@ -23,7 +22,7 @@ a)/nqrwpos
 <NL>N a)/nqrwpos  masc nom sg			os_ou</NL>
 ```
 
-The forms without analysis, and the counts, go to the standard error. In a release archive for Linux, the program does not find the library beside it by itself, hence `LD_LIBRARY_PATH`.
+The forms without analysis, and the counts, go to the standard error.
 
 | Option | Effect |
 | --- | --- |

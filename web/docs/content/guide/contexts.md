@@ -121,6 +121,14 @@ int main(void) {
 ```
 :::
 
+::: for python
+**With several processes**, as `multiprocessing` starts them, open a context in each. Where the processes are made by a `fork()`, they can also share one opened before it, if no other thread was using it at that moment.
+:::
+
+::: for c
+**After a `fork()`**, each process can use a context opened before it, if no other thread was using it at that moment.
+:::
+
 ## How many contexts
 
 Start with as many :in[python node c]{contexts}:in[wasm]{instances} as the machine has cores to give, and measure: [Performance](/guide/performance) shows what four of them bring.:in[python]{ The calls release the interpreter's lock while the engine works, so that threads analyze in parallel. Making the Python objects takes the lock again, which limits generation more than analysis, since its results are many.}:in[node]{ The calls run in the thread pool of Node.js, which has four threads unless `UV_THREADPOOL_SIZE` says otherwise, and which file access and DNS share: more contexts than threads gain nothing.}:in[wasm]{ The module has one thread: a call does not return until it is done, and blocks the page or the server meanwhile, for a millisecond or so. Give each worker its own copy of the data in memory, and share the compiled module between them.}:in[c]{ Distinct contexts share no state that changes, so that they need no lock. Never close a context while another thread uses it.}

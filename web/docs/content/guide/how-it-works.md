@@ -40,11 +40,10 @@ Morpheus was a set of C programs, which kept their state in global variables and
 | Values | names | names | codes | codes |
 | Failure | exception | rejected promise | exception | status |
 
-Three differences matter when you go from one to another:
+Two differences matter when you go from one to another:
 
 - **Node.js is asynchronous.** A call returns a promise, and runs outside the main thread. The others return when the work is done.
 - **WebAssembly and C return codes**, where Python and Node.js return names: `4`, and `aorist`. Python and Node.js can return the codes too, with `analyze_raw()` and `analyzeRaw()`.
-- **Without options, WebAssembly requires the capitalization given**, and the others do not: [Analysis options](/guide/analysis-options#capitals) explains the effect.
 
 [Functions and classes](/reference/functions) gives the signatures.
 

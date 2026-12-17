@@ -42,9 +42,7 @@ createServer((request, response) => {
   const { searchParams } = new URL(request.url, "http://localhost");
   response.setHeader("Content-Type", "application/json");
   try {
-    const analyses = greek.analyze(searchParams.get("form") ?? "", {
-      strictCase: false,
-    });
+    const analyses = greek.analyze(searchParams.get("form") ?? "");
     // JSON writes a Uint8Array as an object: give the flags as an array
     response.end(JSON.stringify(
       analyses.map((a) => ({ ...a, morphFlags: [...a.morphFlags] })),
@@ -100,7 +98,7 @@ const stemlib = morpheus.writeStemlib(
 const greek = morpheus.open({ stemlib, language: MorpheusLanguage.Greek });
 
 parentPort.on("message", ({ id, form }) => {
-  const analyses = greek.analyze(form, { strictCase: false });
+  const analyses = greek.analyze(form);
   parentPort.postMessage({ id, analyses });
 });
 ```
