@@ -53,8 +53,8 @@ that it reads, verifies them, and writes them to `morpheus-native` and
 `morpheus-data`. `--with-gener` prepares the index that generation needs.
 `alpheios` is for Greek, and `perseids`, without `--with-gener`, for Latin.
 
-Binding `0.4.0` currently
-acquires native runtime `0.6.0`, which is published for Linux (x86-64 and
+Binding `0.5.0` currently
+acquires native runtime `0.7.0`, which is published for Linux (x86-64 and
 aarch64, with glibc) and macOS on Apple Silicon.
 
 ## Examples

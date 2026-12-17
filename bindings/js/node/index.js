@@ -588,7 +588,8 @@ function asMorpheusError(error) {
 function filterValue(options, name) {
   const value = options[name] ?? 0;
   if (!Number.isInteger(value) || value < 0 || value > 0xffff_ffff) {
-    throw new TypeError(`${name} must be one of its numeric values, not ${JSON.stringify(value) ?? typeof value}`);
+    const given = typeof value === "string" ? JSON.stringify(value) : String(value);
+    throw new TypeError(`${name} must be one of its numeric values, not ${given}`);
   }
   return value;
 }

@@ -9,6 +9,14 @@ the corpus.
 
 ## [Unreleased]
 
+### Changed
+
+- Node.js binding 0.5.0 (`docs/release-node-0.5.0.md`) and Python binding
+  0.5.0 (`docs/release-python-0.5.0.md`) declare native release 0.7.0
+  instead of 0.6.0, whose analyses are corrected for common words (see 0.7.0
+  below). Node.js pins `@libmorpheus/data` 0.3.1. The generation index is
+  unchanged (`8ba328ca…`), and so is C ABI 2.
+
 ### Fixed
 
 - Python package: `libmorpheus-data --languages` keeps only the languages
