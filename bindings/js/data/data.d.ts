@@ -22,7 +22,7 @@ export interface MorpheusDatasetDefinition {
 export interface AcquireMorpheusDataOptions {
   readonly dataset: MorpheusDatasetName;
   readonly output: string;
-  /** `full` (default) writes the whole dataset; `runtime` only what libmorpheus reads. */
+  /** `full` (default) writes every file of the languages kept; `runtime` only what libmorpheus reads. */
   readonly subset?: MorpheusDataSubset;
   /** Languages to keep (default: all of the dataset). */
   readonly languages?: readonly MorpheusLanguageCode[];
