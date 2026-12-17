@@ -181,6 +181,20 @@ main(void)
     check_long_words(context,seeds);
   }
   /*
+   * Each i may be read as a j: these took hours when every order of every
+   * set of them was tried (issue #142).
+   */
+  {
+    static const char *const words[] = {
+      "iiiiiiiiiiiiiiiiiiiiiiiiiiiiii", "iuiuiuiuiuiuiuiuiuiuiuiuiuiuiu",
+      "IUIUIUIUIUIUIUIUIUIUIUIUIUIUIU", "iiiiiiiiiiiiiiiiiiiiiiiiiiiii'"
+    };
+    size_t i;
+
+    for(i=0;i<sizeof words/sizeof words[0];i++)
+      analysis_count(context,words[i],0);
+  }
+  /*
    * A capital V is first read as a consonant before a vowel, which it never
    * was (issue #130), then as the vowel it stands for elsewhere.
    */
@@ -195,7 +209,13 @@ main(void)
       { "VERSVVM", "versus#3" }, { "Uir", "vir" },
       /* In capitals, both readings: volvit and voluit, calvius and Calvius. */
       { "VOLVIT", "volvo" }, { "VOLVIT", "volo#1" },
-      { "CALVIUS", "calvus#1" }, { "CALVIUS", "Calvius" }
+      { "CALVIUS", "calvus#1" }, { "CALVIUS", "Calvius" },
+      /* Issue #143: what only the lowercase word used to find. */
+      { "Iniuria", "injuria" }, { "INIURIA", "injuria" },
+      { "INIVRIA", "injuria" }, { "Conuersio", "conversio" },
+      { "CONUERSIO", "conversio" }, { "Aduersus", "adversus" },
+      { "Inuenitur", "invenio" }, { "SERUUS", "servus#1" },
+      { "VIRTUSQUE", "virtus" }, { "QVAMVIS", "quamvis" }
     };
     size_t i;
 
@@ -208,10 +228,12 @@ main(void)
          analysis_count(context,"vacuus",0));
   assert(analysis_count(context,"Vacuus",0) ==
          analysis_count(context,"vacuus",0));
-  /* With one capital, the second reading is tried only if the first fails. */
-  assert(analysis_count(context,"Volui",0) == 2);
-  assert(lemma_voice_count(context,"Volui",0,"volo#1",
-                           MORPHEUS_VOICE_NONE) == 1);
+  /* With one capital, all that the lowercase word has, and no more. */
+  assert(analysis_count(context,"Volui",0) ==
+         analysis_count(context,"volui",0));
+  assert(analysis_count(context,"Inuenitur",0) ==
+         analysis_count(context,"inuenitur",0));
+  assert(analysis_count(context,"Iniuria",strict) == 0);
   assert(analysis_count(context,"Verbum",strict) == 0);
   morpheus_close(context);
   return(0);

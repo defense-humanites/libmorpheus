@@ -6,6 +6,12 @@
 #include <stddef.h>
 #include <string.h>
 
+/*
+ * The most letters i of a word read as j at once. No entry of the stem
+ * library has more than two (jejunus).
+ */
+#define MORPHEUS_LATIN_J_LIMIT 2
+
 /* Only an interior i followed by a vowel can take this historical retry. */
 static inline int
 morpheus_latin_can_retry_j(const char *position)

@@ -43,9 +43,12 @@ the corpus.
   (*Vbi*, *VRBS*). A word all in capitals gets both readings, since VOLVIT is
   both *volvit* and *voluit*. A capital *U* written for the consonant is read
   the same way (*Uir*, *UIRTUS*). Lowercase words, and calls with
-  `MORPHEUS_OPTION_STRICT_CASE`, are unchanged. Enclitics are still not
-  found on a word in capitals (*VIRTUSQUE*), nor *I* read there for *j*
-  (*INIVRIA*).
+  `MORPHEUS_OPTION_STRICT_CASE`, are unchanged.
+- A capitalized Latin word has the analyses of the same word in lowercase,
+  with its consonants written *u* and *i* and its enclitics: *Iniuria*,
+  *Conuersio*, *INIVRIA*, *VIRTUSQUE* had none (#143).
+- A Latin word made of many *i* no longer keeps the analyzer busy for hours.
+  At most two of them are read as *j* at once (#142).
 - The installed `cruncher` finds `libmorpheus` in the `lib` directory beside
   it, wherever the archive is unpacked. It needed `LD_LIBRARY_PATH` (#125).
 

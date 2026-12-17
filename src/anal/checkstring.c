@@ -3,6 +3,7 @@
 #include "checkstring.proto.h"
 #include "checkgenwds.proto.h"
 #include "latin_spelling_internal.h"
+static int check_spellings(gk_word *, int, int, int);
 static int checkstring4(gk_word *);
 static void add_apostrvowel(char *, char *, char *);
 static int set_prefixed_workword(gk_word *, const char *, const char *);
@@ -327,6 +328,49 @@ static int same_but_for_v(gk_analysis *left, gk_analysis *right)
 }
 
 /*
+ * Give a lowercase spelling of a capitalized Latin word all the analyses it
+ * has when it is written so, with its preverbs in u, its i's for j's, and
+ * its enclitics: only checkstring4() is run on the other capitalized words.
+ *
+ * These last resorts may find something in a spelling that is not the right
+ * one. Unless anything is set, they only run on a word that has an analysis
+ * without them. Returns whether the spelling has one.
+ */
+static int check_latin_lowercase(gk_word *Gkword, const char *spelling, int anything)
+{
+  const int before = totanal_of(Gkword);
+
+  set_workword(Gkword,spelling);
+  if( !anything ) {
+    if( checkstring4(Gkword) <= 0 ) return(0);
+    set_totanal(Gkword,before);
+    set_workword(Gkword,spelling);
+  }
+  check_spellings(Gkword,0,0,1);
+  return(totanal_of(Gkword) > before);
+}
+
+/*
+ * The last attempt on a capitalized Latin word: its lowercase spellings, with
+ * every means, up to the first that has an analysis (Conuersio, VIRTUSQUE).
+ */
+static int check_latin_last_resort(gk_word *Gkword, const char *written)
+{
+  char spelling[MAXWORDSIZE];
+  char previous[MAXWORDSIZE] = "";
+  int n, found = 0;
+
+  for( n = 0; n < MORPHEUS_LATIN_V_SPELLINGS && !found; n++ ) {
+    morpheus_latin_spell_v(spelling,written,sizeof spelling,n);
+    if( !strcmp(spelling,previous) ) continue;
+    Xstrncpy(previous,spelling,MAXWORDSIZE);
+    found = check_latin_lowercase(Gkword,spelling,1);
+  }
+  set_workword(Gkword,written);
+  return(found);
+}
+
+/*
  * Analyze a capitalized Latin word that holds a v.
  *
  * The stem library writes the consonant with a v, but a capital V may also
@@ -366,8 +410,7 @@ static int check_latin_capital_v(gk_word *Gkword, const char *written)
     if( i < n ) continue;
 
     before = totanal_of(Gkword);
-    set_workword(Gkword,spelling);
-    if( checkstring4(Gkword) <= 0 ) {
+    if( !check_latin_lowercase(Gkword,spelling,0) ) {
       Xstrncpy(proper,spelling,MAXWORDSIZE);
       proper[0] = (char)toupper((unsigned char)proper[0]);
       if( strcmp(proper,written) ) {
@@ -392,6 +435,21 @@ static int check_latin_capital_v(gk_word *Gkword, const char *written)
 }
 
 int checkstring3(gk_word *Gkword)
+{
+  return(check_spellings(Gkword,0,0,0));
+}
+
+/*
+ * The work of checkstring3(), which calls itself on other spellings of the
+ * word. A Latin i may be read as a j. Each set of positions is tried once:
+ * a retry goes on from first_j, after the last i it changed, and no further
+ * than MORPHEUS_LATIN_J_LIMIT of them. Without that, a word made of i's kept
+ * the analyzer busy for hours (#142).
+ *
+ * nested is set on these calls. Only the first one ends with the lowercase
+ * spelling of a capitalized word.
+ */
+static int check_spellings(gk_word *Gkword, int first_j, int changed, int nested)
 {
   char saveword[MAXWORDSIZE];
   char workword[MAXWORDSIZE];
@@ -461,7 +519,13 @@ int checkstring3(gk_word *Gkword)
     } else
       beta_tolower(string);
 
-    if( (rval=checkstring4(Gkword)) > 0 ) {
+    if( cur_lang() == LATIN ) {
+      Xstrncpy(workword,string,(int)sizeof workword);
+      if( check_latin_lowercase(Gkword,workword,0) ) {
+	set_workword(Gkword,saveword);
+	return(totanal_of(Gkword));
+      }
+    } else if( (rval=checkstring4(Gkword)) > 0 ) {
       set_workword(Gkword,saveword);
       return(rval);
     }
@@ -475,7 +539,14 @@ int checkstring3(gk_word *Gkword)
 	    if (string[idx] == 'v' && strchr("aeiou", string[idx+1]) == 0)
 	      string[idx] = 'u';
 	}
-	if ((rval = checkstring4(Gkword)) > 0 )
+	if( cur_lang() == LATIN ) {
+	  Xstrncpy(workword,string,(int)sizeof workword);
+	  if( check_latin_lowercase(Gkword,workword,0) ) {
+	    set_workword(Gkword,saveword);
+	    return(totanal_of(Gkword));
+	  }
+	  set_workword(Gkword,workword);
+	} else if ((rval = checkstring4(Gkword)) > 0 )
 	{
 	  set_workword(Gkword,saveword);
 	  return(rval);
@@ -490,7 +561,8 @@ int checkstring3(gk_word *Gkword)
     Xstrncpy(string,saveword,MAXWORDSIZE);
   }
 
-  if( Has_apostr(workword_of(Gkword)) ) {
+  /* checkapostr() tries the i's as j's itself: not again on each such retry */
+  if( !changed && Has_apostr(workword_of(Gkword)) ) {
     if( (rval+=checkapostr(Gkword))) {
       set_workword(Gkword,saveword);
       return(rval);
@@ -519,7 +591,7 @@ int checkstring3(gk_word *Gkword)
   while ( !totanal_of(Gkword) && (*EnclitArr->enclitic != '\0') ) {
     if ( cmpend(workword_of(Gkword), EnclitArr->enclitic, workword) ) {
       set_workword(Gkword, workword);
-      rval += checkstring3(Gkword);
+      rval += check_spellings(Gkword,first_j,changed,1);
 
       /* If we need to check for application to a valid stemtype, */
       /* shift the analysis array down. */
@@ -565,7 +637,7 @@ int checkstring3(gk_word *Gkword)
       Xstrcpy(workword,workword_of(Gkword));
       workword[strlen(workword)-2] = 0;
       set_workword(Gkword,workword);
-      rval = checkstring3(Gkword);
+      rval = check_spellings(Gkword,first_j,changed,1);
       if (rval)
       {
         set_workword(Gkword,saveword);
@@ -579,7 +651,7 @@ int checkstring3(gk_word *Gkword)
       Xstrcpy(workword, workword_of(Gkword)); 
       workword[strlen(workword) - 1] = 0;
       set_workword(Gkword,workword);
-      rval = checkstring3(Gkword);
+      rval = check_spellings(Gkword,first_j,changed,1);
       if (rval)
       {
         set_workword(Gkword,saveword);
@@ -595,14 +667,14 @@ int checkstring3(gk_word *Gkword)
       Xstrcpy(workword, workword_of(Gkword));
       workword[strlen(workword) - 1] = 0;	/* try -is first */
       set_workword(Gkword,workword);
-      workval = checkstring3(Gkword);
+      workval = check_spellings(Gkword,first_j,changed,1);
       if (workval)
       {
 	rval += workval;
       }
       workword[strlen(workword) - 1] = 0;	/* now try -i */
       set_workword(Gkword,workword);
-      workval = checkstring3(Gkword);
+      workval = check_spellings(Gkword,first_j,changed,1);
       if (workval)
       {
 	rval += workval;
@@ -623,14 +695,14 @@ int checkstring3(gk_word *Gkword)
         Xstrcpy(workword, workword_of(Gkword));
         workword[strlen(workword) - 1] = 's';	/* ...s-ne -> ...n */
         set_workword(Gkword, workword);
-        workval = checkstring3(Gkword);
+        workval = check_spellings(Gkword,first_j,changed,1);
         if (workval)
         {
 	  rval += workval;
         }
         workword[strlen(workword) - 1] = 0;	/* ...Vne -> ...Vn */
         set_workword(Gkword,workword);
-        workval = checkstring3(Gkword);
+        workval = check_spellings(Gkword,first_j,changed,1);
         if (workval)
         {
 	  rval += workval;
@@ -649,7 +721,7 @@ int checkstring3(gk_word *Gkword)
 /*
   if( cur_lang() == LATIN && cmpend(workword_of(Gkword),"ne",workword)) {
     set_workword(Gkword,workword);
-    rval = checkstring3(Gkword);
+    rval = check_spellings(Gkword,first_j,changed,1);
     if( rval ) {
       set_workword(Gkword,saveword);
       return(rval);
@@ -662,7 +734,7 @@ int checkstring3(gk_word *Gkword)
    * am going to try to add o(/de at last to clean this up
    if( cmpend(workword_of(Gkword),"de",workword)) {
    set_workword(Gkword,workword);
-   rval = checkstring3(Gkword);
+   rval = check_spellings(Gkword,first_j,changed,1);
    if( rval ) {
    set_workword(Gkword,saveword);
    return(rval);
@@ -675,7 +747,7 @@ int checkstring3(gk_word *Gkword)
  
    if( cmpend(workword_of(Gkword),"ge",workword)) {
    set_workword(Gkword,workword);
-   rval = checkstring3(Gkword);
+   rval = check_spellings(Gkword,first_j,changed,1);
    if( rval ) {
    set_workword(Gkword,saveword);
    return(rval);
@@ -684,7 +756,7 @@ int checkstring3(gk_word *Gkword)
 
    if( cmpend(workword_of(Gkword),"te",workword)) {
    set_workword(Gkword,workword);
-   rval = checkstring3(Gkword);
+   rval = check_spellings(Gkword,first_j,changed,1);
    if( rval ) {
    set_workword(Gkword,saveword);
    return(rval);
@@ -703,7 +775,7 @@ int checkstring3(gk_word *Gkword)
     Xstrcpy(workword,saveword);
     if( u2v(workword) ) {
       set_workword(Gkword,workword);
-      rval = checkstring3(Gkword);
+      rval = check_spellings(Gkword,first_j,changed,1);
       if( rval ) {
 	set_workword(Gkword,saveword);
 	return(rval);
@@ -730,7 +802,7 @@ int checkstring3(gk_word *Gkword)
 
     if (acount) {
       set_workword(Gkword,workword);
-      rval += checkstring3(Gkword);
+      rval += check_spellings(Gkword,first_j,changed,1);
       if( rval ) {
 	set_workword(Gkword,saveword);
 	return(rval);
@@ -754,17 +826,19 @@ int checkstring3(gk_word *Gkword)
     char * a = workword;
     Xstrcpy(workword,saveword);
 
-    if( *a == 'I' ) {
+    if( *a == 'I' && changed < MORPHEUS_LATIN_J_LIMIT ) {
       *a = 'J';
       set_workword(Gkword,workword);
-      rval = checkstring3(Gkword);
+      rval = check_spellings(Gkword,first_j,changed+1,1);
       if( rval ) {
 	set_workword(Gkword,saveword);
 	return(rval);
       }
+      *a = 'I';
     }
 
-    while(*a) {
+    while(*a && a-workword < first_j) a++;
+    while(*a && changed < MORPHEUS_LATIN_J_LIMIT) {
       /*
        * don't look for "cupjo"
        */
@@ -772,7 +846,7 @@ int checkstring3(gk_word *Gkword)
 	*a = 'j';
 
 	set_workword(Gkword,workword);
-	rval = checkstring3(Gkword);
+	rval = check_spellings(Gkword,(int)(a-workword)+1,changed+1,1);
 	if( rval ) {
 	  set_workword(Gkword,saveword);
 	  return(rval);
@@ -797,7 +871,7 @@ int checkstring3(gk_word *Gkword)
       if (morpheus_latin_expand_ex(workword,sizeof workword))
       {
 	  set_workword(Gkword, workword);
-	  rval = checkstring3(Gkword);
+	  rval = check_spellings(Gkword,first_j,changed,1);
 	  if (rval)
 	  {
 	    set_workword(Gkword, saveword);
@@ -808,6 +882,10 @@ int checkstring3(gk_word *Gkword)
   }
 
   set_workword(Gkword,saveword);
+  if( cur_lang() == LATIN && !nested && !totanal_of(Gkword) &&
+      !(prntflags_of(Gkword)&STRICT_CASE) &&
+      strpbrk(saveword,"ABCDEFGHIJKLMNOPQRSTUVWXYZ") )
+    rval = check_latin_last_resort(Gkword,saveword);
   return(rval);
 }
 
