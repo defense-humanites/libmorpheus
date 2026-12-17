@@ -50,8 +50,11 @@ test("generate() refuses a filter that is not a number", async () => {
   const library = new MorpheusLibrary(nativeLibrary);
   const context = library.createContext(stemlib, MorpheusLanguage.Greek);
   try {
-    for (const tense of ["present", Number.NaN, 1.5, -1]) {
-      assert.throws(() => context.generate("lu/w", { tense }), /^TypeError: tense must be/);
+    for (const [tense, given] of [["present", '"present"'], [Number.NaN, "NaN"], [1.5, "1.5"], [-1, "-1"], [1n, "1"]]) {
+      assert.throws(() => context.generate("lu/w", { tense }), {
+        name: "TypeError",
+        message: `tense must be one of its numeric values, not ${given}`,
+      });
     }
   } finally {
     await context.close();

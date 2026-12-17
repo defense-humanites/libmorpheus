@@ -51,8 +51,8 @@ does not contain, the native library and the stems and endings that it reads,
 verifies them, and writes them to `morpheus-native` and `morpheus-data`.
 `alpheios` is for Greek, and `perseids` for Latin.
 
-Python binding `0.4.0` targets
-native runtime `0.6.0`, which is published for Linux (x86-64 and aarch64, with
+Python binding `0.5.0` targets
+native runtime `0.7.0`, which is published for Linux (x86-64 and aarch64, with
 glibc) and macOS on Apple Silicon. There is none for Windows, where the one for
 Linux should work in WSL: [tell us if you try
 it](https://github.com/defense-humanites/libmorpheus/issues/131).
