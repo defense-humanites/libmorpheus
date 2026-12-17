@@ -46,6 +46,8 @@ the corpus.
   `MORPHEUS_OPTION_STRICT_CASE`, are unchanged. Enclitics are still not
   found on a word in capitals (*VIRTUSQUE*), nor *I* read there for *j*
   (*INIVRIA*).
+- The installed `cruncher` finds `libmorpheus` in the `lib` directory beside
+  it, wherever the archive is unpacked. It needed `LD_LIBRARY_PATH` (#125).
 
 ## [0.6.0] - 2026-11-17
 

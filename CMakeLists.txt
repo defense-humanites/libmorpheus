@@ -2209,6 +2209,31 @@ if(MORPHEUS_BUILD_CRUNCHER)
       morpheus_build_options
   )
 
+  # The installed program finds the library from its own place, so that an
+  # archive works wherever it is unpacked.
+  if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")
+    set(morpheus_cruncher_rpath "${CMAKE_INSTALL_LIBDIR}")
+  else()
+    file(
+      RELATIVE_PATH morpheus_cruncher_rpath
+      "${CMAKE_INSTALL_FULL_BINDIR}"
+      "${CMAKE_INSTALL_FULL_LIBDIR}"
+    )
+    if(APPLE)
+      string(PREPEND morpheus_cruncher_rpath "@loader_path/")
+    else()
+      string(PREPEND morpheus_cruncher_rpath "$ORIGIN/")
+    endif()
+  endif()
+  # An empty entry would stand for the current directory.
+  if(CMAKE_INSTALL_RPATH)
+    list(APPEND morpheus_cruncher_rpath ${CMAKE_INSTALL_RPATH})
+  endif()
+  set_target_properties(
+    cruncher
+    PROPERTIES
+      INSTALL_RPATH "${morpheus_cruncher_rpath}"
+  )
   install(TARGETS cruncher RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 
   if(BUILD_TESTING)
