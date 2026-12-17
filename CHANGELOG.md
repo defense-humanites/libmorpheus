@@ -31,6 +31,9 @@ the corpus.
   dataset unless `--subset runtime` was given, while the receipt named the
   languages asked for (#124). The files written without `--languages` are
   unchanged.
+- A context opened before a `fork()`, as with `multiprocessing` in Python, gives
+  the same analyses in every process. The processes shared the positions of
+  its open files, and silently lost or gained readings (#141).
 - The longest words a request may hold, of 57 to 59 bytes, no longer write
   past the buffers of the engine, nor end in `MORPHEUS_INTERNAL_ERROR` for
   that reason. The engine spells a word longer than it was given; its buffers

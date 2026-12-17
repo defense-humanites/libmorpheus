@@ -34,6 +34,8 @@ requires another ABI review.
   with `morpheus_compat_output_free()`.
 - Distinct contexts may be used concurrently. Calls on one context, including
   destruction, must be serialized.
+- A context opened before a `fork()` can be used in every process it is left
+  to, if no other thread was using it at the time of the fork.
 - Results remain independent of their context after a successful call.
 - All documented `*_free(NULL)` operations and `morpheus_close(NULL)` are
   no-ops.

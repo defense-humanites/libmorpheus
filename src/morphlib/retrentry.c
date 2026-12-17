@@ -1,6 +1,13 @@
+#if !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include "morphlib_internal.h"
+#include <errno.h>
+#include <fcntl.h>
 #include <limits.h>
 #include <stdint.h>
+#include <sys/types.h>
+#include <unistd.h>
 #include <gkstring.h>
 #include <endtags.h>
 #define LINDEXSUFFIX "lindex"
@@ -163,59 +170,117 @@ return( roff  );
  * times per analyzed word. Opening the file each time made open() and
  * close() a measurable part of an analysis, so the context keeps the few
  * index files it reads open, keyed by their full path, until it is
- * destroyed. A file that fails a seek or a read is closed and forgotten.
+ * destroyed. A file that fails a read is closed and forgotten.
+ *
+ * The files are read with pread(), at an offset that belongs to the lookup.
+ * The position of an open file is shared by the processes that a fork()
+ * leaves with it: a seek of one would move the reads of the others.
  */
-static FILE *
+#define INDEX_BLOCK_SIZE 4096
+
+typedef struct {
+	int fd;
+	off_t offset;
+	size_t position;
+	size_t length;
+	int failed;
+	char block[INDEX_BLOCK_SIZE];
+} index_reader;
+
+/* Read a line as fgets() does: at most size-1 bytes, its newline kept. */
+static char *
+read_index_line(char *line, size_t size, index_reader *reader)
+{
+	size_t length = 0;
+
+	while (length+1 < size) {
+		char *start, *newline;
+		size_t count;
+
+		if (reader->position == reader->length) {
+			ssize_t got;
+
+			do {
+				got = pread(reader->fd,reader->block,
+				            sizeof reader->block,reader->offset);
+			} while (got < 0 && errno == EINTR);
+			if (got < 0) {
+				reader->failed = 1;
+				return(NULL);
+			}
+			if (got == 0) break;
+			reader->offset += got;
+			reader->position = 0;
+			reader->length = (size_t)got;
+		}
+		start = reader->block+reader->position;
+		count = reader->length-reader->position;
+		if (count > size-1-length) count = size-1-length;
+		newline = memchr(start,'\n',count);
+		if (newline) count = (size_t)(newline-start)+1;
+		memcpy(line+length,start,count);
+		length += count;
+		reader->position += count;
+		if (newline) break;
+	}
+	line[length] = 0;
+	return(length ? line : NULL);
+}
+
+static int
 open_index_file(char *fname, int *cached)
 {
 	morpheus_runtime_context *context = morpheus_runtime_context_current();
 	char path[BUFSIZ];
-	FILE *f;
+	int fd;
 	int i;
 
 	*cached = 0;
 	MorphPathName(fname,path);
-	if (!path[0]) return(NULL);
+	if (!path[0]) return(-1);
 	for (i = 0; i < MORPHEUS_INDEX_FILE_CACHE_SIZE; i++) {
-		if (context->index_files[i] &&
+		if (context->index_file_paths[i] &&
 		    strcmp(context->index_file_paths[i],path) == 0) {
 			*cached = 1;
 			return(context->index_files[i]);
 		}
 	}
-	if ((f = MorphFopen(fname,"r")) == NULL) return(NULL);
+	context->files_opened++;
+	do {
+		fd = open(path,O_RDONLY|O_CLOEXEC);
+	} while (fd < 0 && errno == EINTR);
+	if (fd < 0) return(-1);
 	for (i = 0; i < MORPHEUS_INDEX_FILE_CACHE_SIZE; i++) {
-		if (!context->index_files[i]) {
+		if (!context->index_file_paths[i]) {
 			char *copy = malloc(strlen(path) + 1);
 
 			if (!copy) break;
 			strcpy(copy,path);
 			context->index_file_paths[i] = copy;
-			context->index_files[i] = f;
+			context->index_files[i] = fd;
 			*cached = 1;
 			break;
 		}
 	}
-	return(f);
+	return(fd);
 }
 
 static void
-release_index_file(FILE *f, int cached, int failed)
+release_index_file(int fd, int cached, int failed)
 {
 	morpheus_runtime_context *context;
 	int i;
 
 	if (!cached) {
-		fclose(f);
+		close(fd);
 		return;
 	}
 	if (!failed) return;
 	context = morpheus_runtime_context_current();
 	for (i = 0; i < MORPHEUS_INDEX_FILE_CACHE_SIZE; i++) {
-		if (context->index_files[i] == f) {
-			fclose(f);
+		if (context->index_file_paths[i] && context->index_files[i] == fd) {
+			close(fd);
 			free(context->index_file_paths[i]);
-			context->index_files[i] = NULL;
 			context->index_file_paths[i] = NULL;
 			return;
 		}
@@ -225,9 +290,8 @@ release_index_file(FILE *f, int cached, int failed)
 int ChckFullIndex(char *s, char *keys, char *fname, long offset,
                   int (*scmp)(const char *, const char *, size_t))
 {
-	FILE * f;
+	index_reader reader;
 	int cached;
-	int failed = 0;
 	register char * a;
 	char buf[BUFSIZ*4];
 	size_t slen;
@@ -242,21 +306,24 @@ int firstline = 1;
 		return(0);
 	}
 
-	if( (f=open_index_file(fname,&cached))==NULL) {
+	if( (reader.fd=open_index_file(fname,&cached)) < 0) {
 		morpheus_runtime_diagnostic("ChckFullIndex(): could not open:%s\n", fname );
 		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
 		return(0);
 	}
-	if (offset < 0 || fseek(f,offset,SEEK_SET) != 0) {
+	if (offset < 0) {
 		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
-		release_index_file(f,cached,1);
+		release_index_file(reader.fd,cached,1);
 		return(0);
 	}
+	reader.offset = (off_t)offset;
+	reader.position = reader.length = 0;
+	reader.failed = 0;
 /*
 printf("starting off at %ld\n", offset);
 */
 	slen = strlen(s);
-	while(fgets(buf,(int)sizeof buf , f)) {
+	while(read_index_line(buf,sizeof buf,&reader)) {
 
 /*
  * this little dance splits the line into two parts, the initial
@@ -289,15 +356,14 @@ firstline = 0;
 			break;
 		}
 	}
-	if (ferror(f)) {
+	if (reader.failed) {
 		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
 		rval = 0;
-		failed = 1;
 	}
 /*
 morpheus_runtime_diagnostic("ends comp [%d] s [%s] buf [%s]\n", comp , s , buf );
 getchar();
 */
-	release_index_file(f,cached,failed);
+	release_index_file(reader.fd,cached,reader.failed);
 	return(rval);
 }
