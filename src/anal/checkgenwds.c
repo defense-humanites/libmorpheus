@@ -387,8 +387,16 @@ void merge_anal_dialects(gk_analysis *anal1, gk_analysis *anal2)
 	 * grc 3/10/91:  if anal1 has no dialects set, then this form can appear in
 	 * any dialect.  don't add false constraints here.
 	 */
-	 if( dialect_of(anal1) )
-		dialect_of(anal1) |= dialect_of(anal2);	
+	 if( ! dialect_of(anal1) ) return;
+	/*
+	 * Nor if anal2 has none: it is the ordinary form, and anal1 one that a
+	 * dialect makes the same way. Keep anal2, its stem and flags included.
+	 */
+	 if( ! dialect_of(anal2) ) {
+		*anal1 = *anal2;
+		return;
+	 }
+	 dialect_of(anal1) |= dialect_of(anal2);
 }
 
 int equiv_anal(gk_analysis *anal1, gk_analysis *anal2)
