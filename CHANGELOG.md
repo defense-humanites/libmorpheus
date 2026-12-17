@@ -37,6 +37,12 @@ the corpus.
   now leave room for it. The length accepted is unchanged (#135).
 - A Greek word that begins with an accent (`/k`) no longer reads one byte
   before a buffer.
+- Ordinary Greek forms that a dialect makes the same way are no longer given
+  to that dialect alone: ὁρῶντες was only epic, and ἡμέραι only Ionic (#153).
+- The flags of an irregular entry no longer mark the readings found after it.
+  The regular ἄλλα of ἄλλος was `irregular-form`, and with the Doric dialect
+  the article τοῦ was `enclitic` (#154).
+- A Greek crasis is analyzed when capitalized: Κἀγώ, Τοὔνομα (#155).
 - Latin words with a consonantal *V* are analyzed when capitalized: *Verbum*,
   *Vir*, *VIRTUS*, *DIVUS* (#130). The capital is read as a consonant where
   it can be one, and otherwise as the vowel it has always been taken for

@@ -74,6 +74,49 @@ part_of_speech_count(morpheus_context *context, const char *word,
   return(matches);
 }
 
+/* Analyses of `word` for `lemma` that no dialect restricts; then those that
+ * carry `flag`. */
+static size_t
+unrestricted_count(morpheus_context *context, const char *word,
+                   const char *lemma)
+{
+  morpheus_result *result = NULL;
+  morpheus_analysis analysis;
+  size_t matches=0;
+  size_t i;
+
+  assert(morpheus_analyze(context,(const uint8_t *)word,strlen(word),
+                          0,&result) == MORPHEUS_OK);
+  for(i=0;i<morpheus_result_count(result);i++) {
+    assert(morpheus_result_copy(result,i,&analysis,sizeof analysis) ==
+           MORPHEUS_OK);
+    if(!strcmp(analysis.lemma,lemma) && !analysis.dialect) matches++;
+  }
+  morpheus_result_free(result);
+  return(matches);
+}
+
+static size_t
+flag_count(morpheus_context *context, const char *word,
+           morpheus_options options, const char *lemma, unsigned int flag)
+{
+  morpheus_result *result = NULL;
+  morpheus_analysis analysis;
+  size_t matches=0;
+  size_t i;
+
+  assert(morpheus_analyze(context,(const uint8_t *)word,strlen(word),
+                          options,&result) == MORPHEUS_OK);
+  for(i=0;i<morpheus_result_count(result);i++) {
+    assert(morpheus_result_copy(result,i,&analysis,sizeof analysis) ==
+           MORPHEUS_OK);
+    if(!strcmp(analysis.lemma,lemma) &&
+       (analysis.morph_flags[flag/8] & (1u << (flag%8)))) matches++;
+  }
+  morpheus_result_free(result);
+  return(matches);
+}
+
 /*
  * The longest words a request may hold. The engine spells them longer still,
  * which used to overrun its buffers or to end in an internal error.
@@ -149,6 +192,24 @@ main(void)
     static const char *const seeds[] = { "a", "'", "lu", "ex'", "*a", NULL };
     check_long_words(context,seeds);
   }
+  /* A form both ordinary and dialectal is ordinary (issue #153). */
+  assert(unrestricted_count(context,"o(rw=ntes","o(ra/w") == 1);
+  assert(unrestricted_count(context,"h(me/rai","h(me/ra") == 1);
+  /* An irregular entry leaves no mark on the next readings (issue #154). */
+  assert(flag_count(context,"a)/gete",0,"a)/ge",
+                    MORPHEUS_MORPH_FLAG_IRREGULAR_FORM) == 1);
+  assert(flag_count(context,"a)/gete",0,"a)/gw",
+                    MORPHEUS_MORPH_FLAG_IRREGULAR_FORM) == 0);
+  assert(flag_count(context,"tou=",MORPHEUS_OPTION_DIALECT_DORIC,"o(",
+                    MORPHEUS_MORPH_FLAG_ENCLITIC) == 0);
+  /* A crasis at the head of a sentence (issue #155). */
+  assert(analysis_count(context,"*ka)gw/",0) ==
+         analysis_count(context,"ka)gw/",0));
+  assert(lemma_voice_count(context,"*ka)gw/",0,"e)gw/",
+                           MORPHEUS_VOICE_NONE) == 1);
+  assert(lemma_voice_count(context,"*(anh/r",0,"a)nh/r",
+                           MORPHEUS_VOICE_NONE) == 1);
+  assert(analysis_count(context,"*ka)gw/",strict) == 0);
   /* A preverb of which nothing is left without its accents. */
   assert(analysis_count(context,"/k",0) == 0);
   morpheus_close(context);

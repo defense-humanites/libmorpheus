@@ -175,6 +175,26 @@ void checkstring1(gk_word *Gkword)
 		checkstring2(Gkword);
 }
 
+/*
+ * Look for a crasis, then, for a capitalized word, for the same in lowercase
+ * (*ka)gw/, at the head of a sentence).
+ */
+static int check_crasis_in_any_case(gk_word *Gkword)
+{
+	char saveword[MAXWORDSIZE];
+	int rval = checkcrasis(Gkword);
+
+	if( rval || totanal_of(Gkword) || cur_lang() != GREEK ||
+	    *workword_of(Gkword) != BETA_UCASE_MARKER ||
+	    (prntflags_of(Gkword)&STRICT_CASE) ) return(rval);
+
+	Xstrncpy(saveword,workword_of(Gkword),MAXWORDSIZE);
+	beta_tolower(workword_of(Gkword));
+	rval = checkcrasis(Gkword);
+	set_workword(Gkword,saveword);
+	return(rval);
+}
+
 int checkstring2(gk_word *Gkword)
 {
 	int rval;
@@ -185,7 +205,7 @@ printf("raw [%s] work [%s]\n", rawword_of(Gkword) , workword_of(Gkword) );
 	rval = checkstring3(Gkword);
 
 	if( ! rval && ! totanal_of(Gkword) ) {
-		rval=checkcrasis(Gkword);
+		rval=check_crasis_in_any_case(Gkword);
 	}
 
 /*
@@ -220,7 +240,7 @@ printf("rval %d raw [%s] work [%s]\n", rval , rawword_of(Gkword) , workword_of(G
 		set_dialect(Gkword,(dialect_of(Gkword)|IONIC|EPIC));
 		rval = checkstring3(Gkword);
 		if( ! rval && ! totanal_of(Gkword) ) {
-			rval=checkcrasis(Gkword);
+			rval=check_crasis_in_any_case(Gkword);
 		}
 		set_dialect(Gkword,olddial);
 		set_gwmorphflags(Gkword,morphflags_of(&m));
@@ -241,7 +261,7 @@ printf("rval %d raw [%s] work [%s]\n", rval , rawword_of(Gkword) , workword_of(G
 			add_morphflag(morphflags_of(stem_gstr_of(Gkword)),UNAUGMENTED);
 			rval = checkstring3(Gkword);
 			if( ! rval && ! totanal_of(Gkword) ) {
-				rval=checkcrasis(Gkword);
+				rval=check_crasis_in_any_case(Gkword);
 			}
 			set_dialect(Gkword,olddial);
 			set_gwmorphflags(Gkword,morphflags_of(&m));

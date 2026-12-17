@@ -82,6 +82,16 @@ static int IndeclWorks(gk_word *Gkword, char *keys)
 	int i;
 	int rval = 0;
 	gk_word * Forms;
+	/*
+	 * GenIrregForm() marks the word that it is given, and leaves marks on
+	 * it: the next entry, and the regular forms looked up after, are not
+	 * to inherit them.
+	 */
+	gk_string word_flags = {0};
+	gk_string stem_flags = {0};
+
+	set_morphflags(&word_flags,morphflags_of(Gkword));
+	set_morphflags(&stem_flags,morphflags_of(stem_gstr_of(Gkword)));
 
 /*
 printf("keys [%s] workword [%s]\n", keys, workword ); getchar();
@@ -94,5 +104,7 @@ printf("keys [%s] workword [%s]\n", keys, workword ); getchar();
 	} /* else
 		ErrorMess("Forms was null!"); 
 	*/
+	set_gwmorphflags(Gkword,morphflags_of(&word_flags));
+	set_morphflags(stem_gstr_of(Gkword),morphflags_of(&stem_flags));
 	return(rval);
 }
