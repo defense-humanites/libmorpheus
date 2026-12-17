@@ -399,6 +399,6 @@ controlled-host run exposed.
 - The facade has been exercised under Node.js (binding tests, benchmark
   worker pool), Deno and the local
   Cloudflare Workers runtime (`wrangler dev`, see the
-  [binding README](../bindings/js/wasm/README.md#cloudflare-workers)); a
+  [its page](https://libmorpheus.humanites.fr/wasm/cloudflare-workers)); a
   browser smoke test (fetching a stemlib manifest into MEMFS) and a hosted
   Workers deployment belong in the release qualification.

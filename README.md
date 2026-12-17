@@ -1,3 +1,5 @@
+<br>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/libmorpheus-logo-sombre.svg">
@@ -6,115 +8,81 @@
 </p>
 
 <p align="center">
-  <b>A modernization of the Morpheus morphological analyzer for Ancient Greek and Latin.</b>
+  <b>A modernization of the Morpheus morphological analyzer for Ancient Greek
+  and Latin, as a thread-safe library for C, Python, Node.js, and WebAssembly.</b>
 </p>
 
 <p align="center">
-  <a href="docs/public-api.md">C API</a> ·
-  <a href="bindings/python/README.md">Python</a> ·
-  <a href="bindings/js/node/README.md">Node.js</a> ·
-  <a href="bindings/js/wasm/README.md">WebAssembly</a>
+  <a href="https://github.com/defense-humanites/libmorpheus/releases"><img src="https://img.shields.io/github/v/release/defense-humanites/libmorpheus" alt="Release"></a>
+  <a href="https://github.com/defense-humanites/libmorpheus/actions/workflows/test.yml"><img src="https://github.com/defense-humanites/libmorpheus/actions/workflows/test.yml/badge.svg" alt="CI"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MPL--2.0%20and%20AGPL--3.0--or--later-blue.svg" alt="License: MPL-2.0 and AGPL-3.0-or-later"></a>
+</p>
+
+<p align="center">
+  <a href="https://libmorpheus.humanites.fr/"><b>Documentation</b></a>
 </p>
 
 <br>
 
-`libmorpheus` modernizes the [Morpheus](https://github.com/PerseusDL/morpheus)
-morphological analyzer for Ancient Greek and Latin. It turns the historical C
-programs into an installable C17 shared library with a stable, opaque ABI, and
-comes with Python, Node.js and WebAssembly distributions.
+`libmorpheus` finds the lemma and the grammar of a Greek or Latin word. It is
+[Morpheus](https://github.com/PerseusDL/morpheus), the analyzer that Gregory
+Crane developed for the Perseus Project, made into a thread-safe library:
 
-Unlike the original programs, which kept their state in global variables, the
-library is thread-safe: each context holds its own state, so an application
-can give each thread its own context and analyze or generate forms in
-parallel. The runtime also
-analyzes about three times faster than the first release of the library (see
-[Performance](#performance)).
+- **Analysis**, for Ancient Greek and Latin: from a form as a text writes it to
+  its lemmas, with the stem, the ending, and the morphology of each reading.
+- **Generation**, for Ancient Greek: from a lemma to the forms that the analyzer
+  accepts for it. It is experimental, and not a reference paradigm.
 
-## Project status
-
-| Available operation | Ancient Greek | Latin | Status |
-| --- | :---: | :---: | --- |
-| Analyze an inflected form | Yes | Yes | Supported |
-| Generate forms from a lemma | Yes | No | Experimental |
-
-Generation is the inverse of analysis: it returns the forms that the analyzer
-accepts for a lemma, compound verbs included. These include dialectal, poetic
-and late variants, and regular forms that no text may attest. Use it to search texts by lemma, to
-precompute a form-to-lemma table or to check the stem data; it does not give
-a reference paradigm. See
-[Greek lemma generation](docs/public-api.md#greek-lemma-generation).
-
-The public runtime includes:
-
-- structured, caller-owned analysis and generation results;
-- per-request analysis options and generation filters;
-- isolated contexts that can be used concurrently;
-- `cruncher`, retained as a compatibility client of the public library;
-- CMake and `pkg-config` installation metadata.
+The historical C programs kept their state in global variables, and printed
+their results. The library keeps their engine and their linguistic rules, behind
+a small C interface with a stable ABI: each context has its own state, so that
+an application analyzes in parallel, with one context for each thread.
 
 ## Distributions
 
-| Distribution | Install | Guide |
+| Distribution | Install | Documentation |
 | --- | --- | --- |
-| C | Release archives for Linux x86-64, Linux aarch64 and macOS arm64, or [build from source](docs/building.md) | [Public C API](docs/public-api.md) |
-| Python 3.11+ | `pip install libmorpheus` | [Python guide](bindings/python/README.md) |
-| Node.js 20+ | `npm install @libmorpheus/node` | [Node.js guide](bindings/js/node/README.md) |
-| WebAssembly | `npm install @libmorpheus/wasm` | [WebAssembly guide](bindings/js/wasm/README.md) |
+| Python 3.11+ | `pip install libmorpheus` | [The Python package](https://libmorpheus.humanites.fr/packages/python) |
+| Node.js 20+ | `npm install @libmorpheus/node` | [The Node.js package](https://libmorpheus.humanites.fr/packages/node) |
+| Browsers, Deno, Bun, edge runtimes | `npm install @libmorpheus/wasm` | [WebAssembly](https://libmorpheus.humanites.fr/wasm/module-and-data) |
+| C | [Release archives](https://github.com/defense-humanites/libmorpheus/releases) for Linux x86-64, Linux aarch64, and macOS arm64 | [Install and link](https://libmorpheus.humanites.fr/c/install-and-link) |
 
-No distribution contains linguistic data: applications acquire it separately,
-as described under [Runtime data](#runtime-data).
-
-## Runtime data
-
-Morpheus reads compiled binary databases called stem libraries (stemlibs).
-Code and data are versioned and distributed separately: each guide explains
-how to acquire a stemlib and open a context on it, and
-[`@libmorpheus/data`](bindings/js/data/README.md) downloads and verifies the
-datasets for JavaScript applications.
-
-| Dataset | Analysis | Generation | Repository location |
-| --- | --- | --- | --- |
-| `perseids-tools` | Greek and Latin | No | `stemlib/` |
-| `alpheios-project` (pinned) | Greek | Requires a prepared `gener.index` | `vendor/alpheios-morpheus/dist/stemlib/` |
-
-The [runtime-data guide](docs/runtime-data.md) records exact pinned revisions,
-digests, acquisition permissions, and redistribution caveats. The
-[stem-library inventory](docs/stem-libraries.md) explains the origin and role of
-each dataset. The [build guide](docs/building.md#prepare-the-runtime-data)
-explains how to prepare the data from a source checkout, and how to rebuild and
-qualify the stemlibs from their sources.
+No distribution contains linguistic data: a command acquires a stem library, the
+stems and endings of a language, from its publisher. [Stem
+data](https://libmorpheus.humanites.fr/guide/stem-data) presents them.
 
 ## Example
 
-Every analysis that Morpheus accepts is returned. With the Perseids stem
-library, the Greek form λύομεν (`lu/omen`) is the first person plural of λύω,
-present or unaugmented imperfect, with a short or long stem vowel:
-
 ```python
-from libmorpheus import Language, Library, Option
-
-with Library("/usr/local/lib/libmorpheus.so") as library:
-    with library.context("/path/to/stemlib", Language.GREEK) as context:
-        for a in context.analyze("lu/omen", Option.STRICT_CASE):
-            print(a.lemma, a.stem, a.ending, a.tense, a.person,
-                  a.grammatical_number, a.dialects)
+for analysis in greek.analyze("e)/lusa"):  # ἔλυσα
+    print(analysis.lemma, analysis.tense, analysis.mood)
+# → lu/w aorist indicative
 ```
 
-```text
-lu/w lu omen present first plural ('epic',)
-lu/w lu_ omen present first plural ()
-lu/w lu omen imperfect first plural ('epic',)
-lu/w lu_ omen imperfect first plural ('ionic', 'homeric')
-```
+[Getting started](https://libmorpheus.humanites.fr/guide/getting-started) gives
+the whole program, in Python, JavaScript, and C.
+
+## Documentation
+
+- [The documentation site](https://libmorpheus.humanites.fr/), for all the
+  languages: the guides, recipes to [lemmatize a
+  text](https://libmorpheus.humanites.fr/guide/recipes/lemmatize-a-text) and to
+  [search it by
+  lemma](https://libmorpheus.humanites.fr/guide/recipes/search-by-lemma), the [C
+  library](https://libmorpheus.humanites.fr/c/install-and-link), and the
+  reference.
+- In this repository, the contracts and the evidence behind them: the [public C
+  API](docs/public-api.md), the [data and their pinned
+  revisions](docs/runtime-data.md), the [benchmarks](docs/benchmarks.md), and
+  the [changelog](CHANGELOG.md).
 
 ## Performance
 
 The figures below come from the release benchmark
 ([`bench/compare.mjs`](docs/benchmarks.md)), run on the same 12-core Apple
 Silicon host for every release with the pinned Alpheios stem library. Analysis
-times cover the 24 Greek words of the test corpus; generation produces the
-complete paradigm of ἵημι (`i(/hmi`). They give orders of magnitude, not
-guarantees: the reports are retained in
+times cover the 24 Greek words of the test corpus. They give orders of
+magnitude, not guarantees: the reports are retained in
 [`bench/release-evidence/`](bench/release-evidence/).
 
 **Since the first release.** Analysis time per word, warm:
@@ -130,24 +98,8 @@ Four contexts thus analyze about 11,000 words per second, where a single
 from 0.4.6, which removed thread-local reads and repeated file opening from the
 search for candidate stems ([release notes](docs/release-0.4.6.md)).
 
-**C and its distributions.** Analysis throughput, in words per second, with
-native 0.4.6:
-
-| Distribution | 1 context | 2 contexts | 4 contexts |
-| --- | ---: | ---: | ---: |
-| C (`cruncher`, one process) | 4,415 | – | – |
-| Python | 4,675 | 7,606 | 10,988 |
-| Node.js | 4,183 | 7,064 | 10,636 |
-| WebAssembly (one worker per context) | 3,798 | 6,693 | 10,949 |
-
-The Python and Node.js bindings analyze at the speed of the C runtime. The
-WebAssembly module, measured in a separate run against Node.js, reaches 86 to
-93 % of the native throughput; it needs 12 to 24 ms to start a pool and about
-25 MiB per instance, against a few milliseconds and a few MiB for native
-contexts ([comparison](docs/wasm.md#third-run-native-046-and-module-014)).
-Generating the paradigm of ἵημι takes 3.7 ms through Node.js and 9.8 ms
-through Python at one context, and up to 933 paradigms per second through
-Node.js with four contexts ([benchmarks](docs/benchmarks.md)).
+[Performance](https://libmorpheus.humanites.fr/guide/performance) gives the
+speed of each distribution.
 
 ## Build from source
 
@@ -163,9 +115,9 @@ cmake --build --preset dev
 ctest --preset dev
 ```
 
-The [build guide](docs/building.md) covers the other presets, installation and
-use from C, the preparation and rebuilding of the stemlibs, the Alpine container
-image, the historical `cruncher` command-line client and the test suites.
+[Building from source](docs/building.md) covers the other presets, the
+preparation and rebuilding of the stem libraries, the Alpine container image,
+the bindings, and the test suites.
 
 ## Releases and platform support
 
@@ -206,8 +158,7 @@ This is a mixed-license repository:
 - inherited engine, bridge, compatibility, and derived internal code remain
   under [MPL-2.0](LICENSE);
 - the normalized public API, the bindings, and marked independently written
-  support files use
-  [AGPL-3.0-or-later](LICENSE-AGPL-3.0-or-later).
+  support files use [AGPL-3.0-or-later](LICENSE-AGPL-3.0-or-later).
 
 A file's SPDX identifier controls when present; otherwise the root MPL-2.0
 license applies. See the [licensing guide](docs/licensing.md) for the precise
@@ -217,3 +168,16 @@ its rationale and provenance.
 The libmorpheus logos under `docs/assets/` are not covered by these licenses:
 all rights are reserved, as recorded in
 [`LicenseRef-libmorpheus-marks`](LICENSES/LicenseRef-libmorpheus-marks.txt).
+
+<br>
+
+<p align="center"><sub>A project of</sub></p>
+
+<p align="center">
+  <a href="https://humanites.fr/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://humanites.fr/logos/logo-horizontal-dark.svg">
+      <img src="https://humanites.fr/logos/logo-horizontal-light.svg" alt="Association pour la défense des humanités" width="184">
+    </picture>
+  </a>
+</p>

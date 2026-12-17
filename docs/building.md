@@ -250,6 +250,71 @@ Retained options include `-L` for Latin, `-S` for non-strict case, `-n` to
 ignore accents, `-d` for database format, `-e` for numeric feature indices,
 `-k` to retain Beta Code, `-l` for lemma-only output, and `-V` for verbs only.
 
+## The bindings
+
+Each binding is built and tested from a recursive checkout, at its root.
+
+**Python.** The package is pure Python: install it in editable mode, and give it
+the library of a build, `build/dev/libmorpheus.so` (`.dylib` on macOS), and the
+checkout's `stemlib/`. Its tests need a small generation index:
+
+```sh
+python -m pip install -e bindings/python
+cmake --preset dev
+cmake --build --preset dev --target \
+  morpheus morpheus_gener_index_builder
+build/dev/morpheus_gener_index_builder \
+  stemlib/gener.index test/generation-service-source.txt
+PYTHONDONTWRITEBYTECODE=1 \
+PYTHONPATH=bindings/python/src \
+python -B -m unittest discover -s bindings/python/test -v
+PYTHONDONTWRITEBYTECODE=1 \
+PYTHONPATH=bindings/python/src \
+python -B bindings/python/test/runtime_smoke.py \
+  build/dev/libmorpheus.so stemlib
+```
+
+`python -m build bindings/python` makes the distributions.
+
+**Node.js.** The addon needs a Node.js installation that provides `node_api.h`.
+If CMake does not find it, set
+`MORPHEUS_NODE_INCLUDE_DIR=/path/to/node/include/node`:
+
+```sh
+cmake --preset dev -DMORPHEUS_BUILD_NODE_BINDING=ON
+cmake --build --preset dev --target \
+  morpheus libmorpheus_node morpheus_gener_index_builder
+build/dev/morpheus_gener_index_builder \
+  stemlib/gener.index test/generation-service-source.txt
+MORPHEUS_NODE_ADDON="$PWD/build/dev/node/libmorpheus_node.node" \
+MORPHEUS_LIBRARY="$PWD/build/dev/libmorpheus.so" \
+MORPHEUS_STEMLIB="$PWD/stemlib" \
+npm --prefix bindings/js/node test
+```
+
+`MORPHEUS_NODE_ADDON`, an absolute path, points the package at an addon under
+development; a published package finds its own among its optional dependencies.
+The addon hands the records of an operation to JavaScript as one packed buffer,
+in the layout of the C ABI, and the package refuses an addon whose
+`recordEncoding` is not its own.
+
+**WebAssembly.** The package imports `./dist/morpheus.mjs`, which Emscripten
+4.0.15, the version that the project pins, builds:
+
+```sh
+emcmake cmake -S . -B build/wasm -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+cmake --build build/wasm --target morpheus_wasm
+mkdir -p bindings/js/wasm/dist
+cp build/wasm/wasm/morpheus.mjs build/wasm/wasm/morpheus.wasm bindings/js/wasm/dist/
+MORPHEUS_WASM_MODULE=build/wasm/wasm/morpheus.mjs MORPHEUS_STEMLIB=stemlib \
+  node --test bindings/js/wasm/test/*.test.js
+```
+
+Set `MORPHEUS_GENER_STEMLIB` to a prepared Greek directory that holds
+`gener.index` to exercise generation. With `-DBUILD_TESTING=ON`, the native C
+test suite is compiled to WebAssembly too, and `ctest` runs it under Node.js:
+see [WebAssembly build](wasm.md).
+
 ## Test suites
 
 Two separate fixture suites prevent stemlib differences from being mistaken for

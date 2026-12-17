@@ -5,6 +5,10 @@
   "type": "module",
   "types": "./data.d.ts",
   "license": "AGPL-3.0-or-later",
+  "homepage": "https://libmorpheus.humanites.fr/packages/data",
+  "bugs": {
+    "url": "https://github.com/defense-humanites/libmorpheus/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/defense-humanites/libmorpheus.git",
