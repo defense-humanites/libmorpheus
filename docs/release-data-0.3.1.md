@@ -4,8 +4,8 @@
 
 `@libmorpheus/data` 0.3.1 supersedes 0.3.0 for one correction: `--languages`
 applies to the `full` subset too. The package still
-contains no linguistic data. This document records the intended contract; its
-last section will record the publication.
+contains no linguistic data. This document records the intended contract and,
+in its last section, the publication.
 
 ## Release record
 
@@ -51,5 +51,28 @@ As for 0.3.0, `data-release.yml` does the following:
 4. It attaches the tarball and its digest to a pre-release, created from
    `docs/release-notes/data-v0.3.1.md`.
 
-After publication, the maintainer prepares an index from the published
-package and records here that its digest is `8ba328ca…`.
+## Publication record
+
+- Tag: `data-v0.3.1`, created by the maintainer on 2026-12-17 on
+  `9c0ac2e0710a2735267b7e7c8610827de60a4097`, the commit of
+  [`wasm-v0.4.0`](release-wasm-0.4.0.md).
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50106520223).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50106520174).
+  - The package checks passed, and the command installed from the tarball
+    acquired the Perseids Latin runtime subset.
+  - npm accepted the version: `latest` is now `0.3.1`, with tarball
+    integrity
+    `sha512-TsHEyMZgT7lQGwVv/7mPFGlKA3Hc5gfFgZXgwKmpOiVQD2mYXs4vx+VMU3dsJ4U08zwstDI5gNAJf6f1wh4MjA==`.
+  - JSR accepted the version.
+  - The [`data-v0.3.1` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/data-v0.3.1)
+    carries `libmorpheus-data-0.3.1.tgz` and `SHA256SUMS`. The tarball's
+    SHA-256 is
+    `2fb71f8f87dc6aa765d1352382eba2d66d3402e30a5fd3e5eaba3ca1dbda0998`, and
+    npm serves the same file.
+- npm check: the preparer of `@libmorpheus/data@0.3.1` installed from npm, run
+  on the pinned sources already present on the machine, gives the index
+  `8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2`. npm
+  served the version about two minutes after the publication step.
+- End-to-end check with downloads (`npx @libmorpheus/data@0.3.1 --dataset
+  alpheios --with-gener`, then from JSR with Deno): to be done by the
+  maintainer, and recorded here.
