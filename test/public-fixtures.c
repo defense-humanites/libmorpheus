@@ -74,6 +74,35 @@ part_of_speech_count(morpheus_context *context, const char *word,
   return(matches);
 }
 
+/*
+ * The longest words a request may hold. The engine spells them longer still,
+ * which used to overrun its buffers or to end in an internal error.
+ */
+static void
+check_long_words(morpheus_context *context, const char *const *seeds)
+{
+  static const morpheus_options options[] = {
+    0, MORPHEUS_OPTION_STRICT_CASE, MORPHEUS_OPTION_IGNORE_ACCENTS
+  };
+  char word[60];
+  size_t length;
+  size_t seed;
+  size_t i;
+
+  for(;*seeds;seeds++)
+    for(length=55;length<sizeof word;length++) {
+      seed=strlen(*seeds);
+      /* the seed ends the word, after as many b's as it takes: a's would be
+       * so many preverbs, which the engine refuses for another reason */
+      memset(word,'b',sizeof word);
+      memcpy(word+length-seed,*seeds,seed);
+      if(**seeds == '\'') word[0]='\'';
+      word[length]=0;
+      for(i=0;i<sizeof options/sizeof options[0];i++)
+        analysis_count(context,word,options[i]);
+    }
+}
+
 int
 main(void)
 {
@@ -116,6 +145,12 @@ main(void)
   assert(part_of_speech_count(context,"a)n",
                               strict|MORPHEUS_OPTION_IGNORE_ACCENTS,
                               MORPHEUS_PART_OF_SPEECH_PREPOSITION) >= 1);
+  {
+    static const char *const seeds[] = { "a", "'", "lu", "ex'", "*a", NULL };
+    check_long_words(context,seeds);
+  }
+  /* A preverb of which nothing is left without its accents. */
+  assert(analysis_count(context,"/k",0) == 0);
   morpheus_close(context);
 
   config.language=MORPHEUS_LANGUAGE_LATIN;
@@ -141,6 +176,10 @@ main(void)
                            MORPHEUS_VOICE_DEPONENT) == 1);
   assert(lemma_voice_count(context,"ingressus",strict,"ingredior",
                            MORPHEUS_VOICE_PASSIVE) == 1);
+  {
+    static const char *const seeds[] = { "a", "'", "que", "est", "V", NULL };
+    check_long_words(context,seeds);
+  }
   morpheus_close(context);
   return(0);
 }
