@@ -13,8 +13,8 @@ on:
   pull_request:
     # Lexical research files (the Latin and Greek Python tools and their
     # tests, the research workflows, their reference receipts and the
-    # documentation) do not touch the runtime contract this workflow
-    # qualifies. The research importers that carry no language in their
+    # documentation, its site included) do not touch the runtime contract
+    # this workflow qualifies. The research importers that carry no language in their
     # name are listed one by one, so that the production Python files stay
     # covered: tools/build-stemlib-lexical.py (the stemlib builder CMake
     # runs), tools/audit-stemlib-lexical.py, tools/package-stemlib-runtime.py,
@@ -22,6 +22,7 @@ on:
     # tests test/stemlib-*.py.
     paths-ignore:
       - 'docs/**'
+      - 'web/**'
       - 'tools/*-latin-*.py'
       - 'tools/*-greek-*.py'
       - 'tools/audit-lexical-stems.py'
@@ -43,6 +44,7 @@ on:
       - '.github/workflows/latin-*.yml'
       - '.github/workflows/lexical-import-research.yml'
       - '.github/workflows/documentation-license.yml'
+      - '.github/workflows/pages.yml'
 
 permissions:
   contents: read

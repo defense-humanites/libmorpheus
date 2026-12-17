@@ -1,0 +1,490 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* VitePress's default theme in the design system's tokens (tokens.css). */
+:root,
+.dark {
+  --vp-c-bg: var(--surface);
+  --vp-c-bg-alt: var(--surface);
+  --vp-c-bg-elv: var(--surface-raised);
+  --vp-c-bg-soft: var(--surface-raised);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-muted);
+  --vp-c-text-3: var(--ink-muted);
+  --vp-c-border: var(--line);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-brand-1: var(--link);
+  --vp-c-brand-2: var(--link-hover);
+  --vp-c-brand-3: var(--link);
+  --vp-c-brand-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --vp-c-default-soft: var(--surface-raised);
+  --vp-c-neutral: var(--ink);
+  --vp-c-neutral-inverse: var(--surface);
+
+  --vp-font-family-base: var(--face-text);
+  --vp-font-family-mono: var(--face-code);
+
+  --vp-code-color: var(--ink);
+  --vp-code-link-color: var(--link);
+  --vp-code-bg: var(--surface-raised);
+  --vp-code-block-bg: var(--surface-raised);
+  --vp-code-block-color: var(--ink);
+  --vp-code-block-divider-color: var(--line);
+  --vp-code-copy-code-bg: var(--surface-raised);
+  --vp-code-copy-code-border-color: var(--line);
+  --vp-code-copy-code-hover-bg: var(--surface);
+  --vp-code-copy-code-hover-border-color: var(--ink-muted);
+  --vp-code-copy-code-active-text: var(--ink-muted);
+
+  --vp-custom-block-tip-bg: var(--surface-raised);
+  --vp-custom-block-tip-border: var(--line);
+  --vp-custom-block-tip-text: var(--ink);
+  --vp-custom-block-info-bg: var(--surface-raised);
+  --vp-custom-block-info-border: var(--line);
+  --vp-custom-block-info-text: var(--ink);
+  --vp-custom-block-warning-bg: var(--surface-notice);
+  --vp-custom-block-warning-border: var(--accent);
+  --vp-custom-block-warning-text: var(--ink);
+  --vp-custom-block-tip-code-bg: var(--surface);
+  --vp-custom-block-info-code-bg: var(--surface);
+  --vp-custom-block-warning-code-bg: var(--surface);
+
+  --vp-c-warning-1: var(--link);
+  --vp-c-warning-2: var(--link-hover);
+
+  --vp-nav-bg-color: var(--surface);
+  --vp-nav-logo-height: 30px;
+  --vp-sidebar-bg-color: var(--surface);
+  --vp-local-search-bg: var(--surface);
+  --vp-local-search-result-bg: var(--surface-raised);
+  --vp-local-search-highlight-bg: var(--link);
+  --vp-local-search-highlight-text: var(--surface);
+  --vp-shadow-3: 0 12px 32px rgb(42 34 25 / 0.14), 0 2px 6px rgb(42 34 25 / 0.08);
+}
+
+:focus-visible,
+:is(button, select, input):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Greek in running text: a step above the text around it. */
+[lang="grc"] {
+  font-family: var(--face-greek);
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+/* No line with a single short word at the end of a paragraph, of an item, or
+   of a cell. A browser that does not know it breaks the lines as before. */
+.vp-doc {
+  text-wrap: pretty;
+}
+
+/* Titles in Instrument Serif, always in italics and never bold. */
+.vp-doc :is(h1, h2, h3) {
+  font-family: var(--face-title);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.vp-doc h1 {
+  font-size: 44px;
+  line-height: 1.05;
+}
+.vp-doc h2 {
+  margin: 56px 0 16px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+.vp-doc h3 {
+  margin: 36px 0 12px;
+  font-size: 26px;
+  line-height: 1.15;
+}
+@media (min-width: 768px) {
+  .vp-doc h1 {
+    font-size: 56px;
+    line-height: 1;
+  }
+  .vp-doc h2 {
+    font-size: 36px;
+  }
+}
+/* The anchor sits on the line of its title: VitePress lowers that of an h2 by
+   the rule and the padding that are removed above. */
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+.vp-doc :is(h1, h2, h3) code {
+  font-size: 0.72em;
+  font-style: normal;
+}
+
+/* The first paragraph of a page introduces it: in the ink of the text, as a
+   paler one would count for less, and a step above it in size. */
+.vp-doc > div > h1 + p {
+  margin: 22px 0 0;
+  font-size: 20px;
+  line-height: 30px;
+}
+.vp-doc > div > h1 + p + :not(h2) {
+  margin-top: 28px;
+}
+@media (min-width: 768px) {
+  .vp-doc > div > h1 + p {
+    margin-top: 24px;
+    font-size: 22px;
+    line-height: 33px;
+  }
+}
+
+.vp-doc a:not(.header-anchor, .action) {
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.vp-doc a:not(.header-anchor, .action):hover {
+  text-decoration-color: currentColor;
+}
+
+.vp-doc :not(pre) > code {
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  font-size: 0.86em;
+}
+.vp-doc th code {
+  border: 0;
+  padding: 0;
+}
+.vp-doc div[class*="language-"] {
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+@media (max-width: 640px) {
+  /* To both edges of the screen, as a snippet with tabs. */
+  .vp-doc div[class*="language-"] {
+    margin-inline: -24px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+.vp-doc [class*="language-"] code {
+  font-size: 14px;
+  line-height: 21px;
+}
+.vp-doc [class*="language-"] pre {
+  padding: 16px 0;
+}
+.vp-doc [class*="language-"] > span.lang {
+  color: var(--ink-muted);
+}
+.vp-doc [class*="language-"] > button.copy {
+  border-radius: var(--radius-small);
+}
+.custom-block {
+  border-radius: var(--radius);
+}
+.custom-block .custom-block-title {
+  font-weight: 600;
+}
+/* A warning also has a sign, so that its colour is not alone to tell it. */
+.custom-block.warning .custom-block-title {
+  color: var(--ink-notice);
+}
+.custom-block.warning .custom-block-title::before {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-right: 8px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 20h18.4Z'/%3E%3Cpath d='M12 10.5v4.2M12 17.4v.1'/%3E%3C/svg%3E") center / contain no-repeat;
+  vertical-align: -3px;
+}
+
+/* Tables on the raised surface, headed by small capitals, as wide as the text
+   whatever they hold. Their frame scrolls them when they are wider. */
+.vp-doc .table {
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+/* More columns on the right: the last one in sight fades (theme/tables.ts). */
+.vp-doc .table.goes-on {
+  mask-image: linear-gradient(to left, transparent, #000 40px);
+}
+.vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+.vp-doc :is(tr, tr:nth-child(2n)) {
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.vp-doc thead tr:nth-child(n) {
+  border-top: 0;
+}
+.vp-doc :is(th, td) {
+  padding: 9px 12px;
+  border: 0;
+  background: var(--surface-raised);
+  vertical-align: top;
+}
+.vp-doc th {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+.vp-doc td > code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+}
+.vp-doc :is(td, th)[style*="right"] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The header, between the widths at which the menu takes its place and at
+   which it holds everything. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .VPNavBar :is(.VPNavBarSocialLinks, .VPNavBarExtra, .DocSearch-Button-Keys, .DocSearch-Button-Placeholder) {
+    display: none !important;
+  }
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 12px !important;
+  }
+  .VPNavBar :is(.VPNavBarMenuLink, .VPNavBarMenuGroup > .button) {
+    padding-inline: 6px !important;
+  }
+}
+
+/* The menu of a small screen, once closed, is not on the way of the keyboard. */
+@media (max-width: 959px) {
+  .VPSidebar:not(.open) {
+    visibility: hidden;
+  }
+}
+
+/* The side menu fades out under the logo as it scrolls, rather than being
+   cut. Its first title begins below the fade. */
+@media (min-width: 960px) {
+  .VPSidebar .curtain::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 32px;
+    background: linear-gradient(var(--vp-sidebar-bg-color), transparent);
+    pointer-events: none;
+  }
+  .VPSidebar .nav {
+    padding-top: 16px;
+  }
+}
+
+/* The logo is not text to select, in the header and on the home page. */
+.VPNavBarTitle,
+.intro h1 {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Navigation. */
+.VPNavBarTitle .title {
+  border-bottom-color: transparent !important;
+}
+.VPNavBar.has-sidebar .divider-line,
+.VPNavBar .divider-line {
+  background-color: var(--line) !important;
+}
+.VPNavBar .VPNavBarSearch {
+  flex-grow: 1;
+}
+.DocSearch-Button,
+.VPNavBarSearchButton,
+.VPSkipLink,
+.VPMenu,
+.VPLocalNavOutlineDropdown .items {
+  border-radius: var(--radius) !important;
+}
+.VPMenuLink .link {
+  border-radius: var(--radius-small) !important;
+}
+.VPSidebarItem.level-0 > .item > .text {
+  color: var(--ink-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+.VPSidebar {
+  border-right: 1px solid var(--line);
+}
+.VPSidebarItem.level-1.is-active > .item > .link > .text {
+  font-weight: 600;
+}
+.pager-link {
+  border-radius: var(--radius) !important;
+  background: var(--surface-raised);
+}
+
+/* The home page: its example in one centred column. */
+.home-example {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+.vp-doc.home-example > p {
+  margin-top: 24px;
+  line-height: 27px;
+}
+/* Four ways in, under the example: a title, and what it leads to. */
+.vp-doc .ways ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-doc .ways li {
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 23px;
+}
+.vp-doc .ways li > a {
+  display: block;
+  width: fit-content;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+}
+@media (max-width: 640px) {
+  .vp-doc .ways ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The bold and the italics of the code theme, which VitePress leaves out. */
+.vp-code span {
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+}
+.dark .vp-code span {
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+}
+
+/* Definitions: the term, then its definition, on the indent of the lists. */
+.vp-doc dt {
+  margin-top: 16px;
+  font-weight: 600;
+}
+.vp-doc dd {
+  margin: 2px 0 0 20px;
+  line-height: 26px;
+}
+
+/* The search dialog, with the design system's corners, and one button to
+   clear it rather than the browser's beside VitePress's. */
+.VPLocalSearchBox :is(.shell, .search-bar, .result) {
+  border-radius: var(--radius) !important;
+}
+.VPLocalSearchBox .search-input {
+  font-family: inherit;
+}
+.VPLocalSearchBox .search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* The page that is not found. */
+.NotFound .title {
+  font-family: var(--face-title);
+  font-size: 34px !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.1 !important;
+  text-transform: none;
+}
+.NotFound .link {
+  border-radius: var(--radius) !important;
+}
+
+/* Without scripts, VitePress sets no `.dark`: the code takes its dark colours
+   from the system, as the tokens do. */
+@media screen and (prefers-color-scheme: dark) {
+  html:not(.dark) .vp-code span {
+    color: var(--shiki-dark);
+  }
+  html:not(.dark) .VPImage.light {
+    display: none;
+  }
+  html:not(.dark) .VPImage.dark {
+    display: inline !important;
+  }
+}
+
+/* On paper: the page alone, in the light colours. */
+@media print {
+  * {
+    transition: none !important;
+  }
+  .VPNav,
+  .VPLocalNav,
+  .VPSidebar,
+  .VPDoc .aside,
+  .VPDocFooter,
+  .snippet .tabs,
+  .language-select,
+  .header-anchor,
+  button.copy {
+    display: none !important;
+  }
+  .VPContent,
+  .VPDoc {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .VPDoc :is(.container, .content, .content-container) {
+    max-width: none !important;
+  }
+  .vp-doc .table {
+    overflow: visible;
+    mask-image: none !important;
+  }
+  .vp-doc [class*="language-"] pre {
+    white-space: pre-wrap;
+  }
+  .dark .vp-code span {
+    color: var(--shiki-light) !important;
+  }
+}

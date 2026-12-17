@@ -119,6 +119,17 @@ file(GLOB agpl_support_files
      "${MORPHEUS_SOURCE_DIR}/cmake/*.in"
      "${MORPHEUS_SOURCE_DIR}/docs/*.md"
      "${MORPHEUS_SOURCE_DIR}/docs/release-notes/*.md"
+     "${MORPHEUS_SOURCE_DIR}/.github/workflows/pages.yml"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/*.md"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/.vitepress/*.ts"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/.vitepress/theme/*.css"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/.vitepress/theme/*.ts"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/.vitepress/theme/*.vue"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/.vitepress/theme/components/*.vue"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/content/*.md"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/content/*/*.md"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/content/*/*/*.md"
+     "${MORPHEUS_SOURCE_DIR}/web/docs/scripts/*.mjs"
      "${MORPHEUS_SOURCE_DIR}/.github/scripts/*.cjs"
      "${MORPHEUS_SOURCE_DIR}/test/*.c"
      "${MORPHEUS_SOURCE_DIR}/test/*.cmake"
@@ -277,6 +288,17 @@ foreach(platform IN ITEMS
   if(platform_package_spdx_at EQUAL -1)
     message(FATAL_ERROR
       "AGPL SPDX sidecar missing for Node platform ${platform}")
+  endif()
+endforeach()
+
+foreach(site_sidecar IN ITEMS package.json package-lock.json)
+  file(READ "${MORPHEUS_SOURCE_DIR}/web/docs/${site_sidecar}.license"
+       site_sidecar_license)
+  string(FIND "${site_sidecar_license}"
+         "SPDX-License-Identifier: AGPL-3.0-or-later" site_sidecar_spdx_at)
+  if(site_sidecar_spdx_at EQUAL -1)
+    message(FATAL_ERROR
+            "AGPL SPDX sidecar missing for web/docs/${site_sidecar}")
   endif()
 endforeach()
 

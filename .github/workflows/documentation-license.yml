@@ -5,11 +5,13 @@ on:
   push:
     paths:
       - 'docs/*.md'
+      - 'web/docs/**'
       - 'test/license-boundary.cmake'
       - '.github/workflows/documentation-license.yml'
   pull_request:
     paths:
       - 'docs/*.md'
+      - 'web/docs/**'
       - 'test/license-boundary.cmake'
       - '.github/workflows/documentation-license.yml'
   workflow_dispatch:

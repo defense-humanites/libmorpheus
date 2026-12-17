@@ -1,0 +1,32 @@
+{
+  "name": "libmorpheus-docs",
+  "private": true,
+  "type": "module",
+  "documents": {
+    "native": "0.6.0",
+    "abi": 2,
+    "python": "0.4.0"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "npm run sync && vitepress dev",
+    "build": "npm run sync && vitepress build",
+    "preview": "vitepress preview",
+    "check": "npm run check:names && npm run check:examples",
+    "check:names": "node scripts/check_names.mjs",
+    "check:examples": "node scripts/check_examples.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-sans-mono": "5.3.1",
+    "@fontsource-variable/noto-serif": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
+    "@humanities/greek-conversion": "1.0.0",
+    "@libmorpheus/data": "0.3.0",
+    "@libmorpheus/node": "0.4.0",
+    "@libmorpheus/wasm": "0.3.0",
+    "markdown-it-container": "4.0.0",
+    "markdown-it-deflist": "3.0.0",
+    "vitepress": "1.6.4",
+    "vue": "3.5.47"
+  }
+}

@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * The language selector: every variant of a snippet, name, sentence, or passage is in
+ * the page, and this shows the reader's, from `data-code` on the root
+ * (`.vitepress/snippets.ts`). Without scripts, the root has no `data-code`:
+ * the first variant of each shows, and a `noscript` sheet (`config.ts`) then
+ * shows them all, with their names.
+ */
+.only,
+.in,
+.snippet > .variant,
+.name,
+.snippet .packages {
+  display: none;
+}
+html:not([data-code]) .only[data-for~="python"],
+html[data-code="python"] .only[data-for~="python"],
+html[data-code="node"] .only[data-for~="node"],
+html[data-code="wasm"] .only[data-for~="wasm"],
+html[data-code="c"] .only[data-for~="c"] {
+  display: block;
+}
+html:not([data-code]) :is(.name, .in)[data-for~="python"],
+html[data-code="python"] :is(.name, .in)[data-for~="python"],
+html[data-code="node"] :is(.name, .in)[data-for~="node"],
+html[data-code="wasm"] :is(.name, .in)[data-for~="wasm"],
+html[data-code="c"] :is(.name, .in)[data-for~="c"] {
+  display: inline;
+}
+html:not([data-code]) .snippet > .variant[data-first],
+html[data-code="python"] .snippet > .variant[data-for~="python"],
+html[data-code="node"] .snippet > .variant[data-for~="node"],
+html[data-code="wasm"] .snippet > .variant[data-for~="wasm"],
+html[data-code="c"] .snippet > .variant[data-for~="c"],
+/* A snippet without the reader's language shows its first one. */
+html[data-code="python"] .snippet:not([data-has~="python"]) > .variant[data-first],
+html[data-code="node"] .snippet:not([data-has~="node"]) > .variant[data-first],
+html[data-code="wasm"] .snippet:not([data-has~="wasm"]) > .variant[data-first],
+html[data-code="c"] .snippet:not([data-has~="c"]) > .variant[data-first] {
+  display: block;
+}
+
+.snippet {
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+}
+.vp-doc .snippet div[class*="language-"] {
+  margin: 0;
+  border: 0;
+  /* The frame's own, so that it keeps its corners. */
+  background: none;
+}
+.snippet .lang {
+  display: none;
+}
+.snippet .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.snippet .languages {
+  display: flex;
+}
+.snippet .tab {
+  position: relative;
+  height: 44px;
+  padding: 0 14px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.snippet .tab::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: -1px;
+  left: 14px;
+  height: 2px;
+}
+.snippet :is(.tab, .package):hover,
+.snippet :is(.tab, .package)[aria-pressed="true"],
+html[data-code="python"] .tab[data-pick~="python"],
+html[data-code="node"] :is(.tab, .package)[data-pick~="node"],
+html[data-code="wasm"] :is(.tab, .package)[data-pick~="wasm"],
+html[data-code="c"] .tab[data-pick~="c"] {
+  color: var(--ink);
+}
+.snippet .tab[aria-pressed="true"]::after,
+html[data-code="python"] .tab[data-pick~="python"]::after,
+html[data-code="node"] .tab[data-pick~="node"]::after,
+html[data-code="wasm"] .tab[data-pick~="wasm"]::after,
+html[data-code="c"] .tab[data-pick~="c"]::after {
+  background: var(--link);
+}
+/* JavaScript's two packages, beside its tab while it is the current one. */
+html[data-code="node"] .snippet .packages,
+html[data-code="wasm"] .snippet .packages {
+  display: flex;
+  gap: 2px;
+}
+.snippet .package {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+html[data-code="node"] .package[data-pick="node"],
+html[data-code="wasm"] .package[data-pick="wasm"] {
+  border-color: var(--line);
+  background: var(--surface);
+}
+.snippet :is(.tab, .package):focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 640px) {
+  /* A snippet runs to both edges of the screen, as a code block does. */
+  .vp-doc .snippet {
+    margin-inline: -24px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .snippet .tabs {
+    padding-inline: 12px;
+  }
+  .snippet .tab {
+    padding-inline: 12px;
+  }
+  /* Under the tabs, on a line of their own, aligned on them. */
+  .snippet .packages {
+    flex: 1 0 100%;
+    margin-inline: -12px;
+    padding: 6px 14px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* WebAssembly has no constants for the values: their column only repeats the
+   codes. */
+html[data-code="wasm"] .codes tr > :last-child {
+  display: none;
+}
+
+/* On a small screen, the selector is in the menu: a page whose text follows
+   it, and that has no snippet with tabs, has one of its own. */
+.language-select.in-page {
+  display: none;
+}
+@media (max-width: 767px) {
+  .VPDoc:has(:is(.name, .in, .only, .codes)):not(:has(.snippet)) .language-select.in-page {
+    display: flex;
+    margin: 0 0 24px;
+  }
+}
+@media print {
+  .snippet {
+    break-inside: avoid;
+  }
+}

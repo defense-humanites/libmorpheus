@@ -1,0 +1,61 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+title: "How it works"
+description: "The library, its contexts, and the stem library: what each is, what analysis and generation do with them, and how the calls compare in Python, JavaScript, and C."
+---
+
+# How it works
+
+libmorpheus is Morpheus, the analyzer that Gregory Crane developed for the Perseus Project, made into a library. This page presents its parts, its two operations, and the names that each language gives them.
+
+## From a program to a library
+
+Morpheus was a set of C programs, which kept their state in global variables and printed their results. libmorpheus keeps its engine and its linguistic rules, and puts them behind a small C interface, which returns structured results and can be used by several threads. The Python, Node.js, and WebAssembly packages call that interface, so that a form has the same analyses in every language.
+
+## Three parts
+
+- **The library** is the code: a shared library for C, Python, and Node.js, and a WebAssembly module for the rest. It contains no vocabulary.
+- **A stem library**, or *stemlib*, is the data: the stems of a language with their classes, its tables of endings, and the rules that join them. It is a directory of compiled files, published separately from the code. [Stem data](/guide/stem-data) presents those that exist.
+- **A context** joins the two, for one language. It checks the files as it opens, keeps in memory the tables that it has read, and runs one request at a time. Open it once, and keep it: [Contexts and threads](/guide/contexts) says how to run several.
+
+## Two operations
+
+**Analysis** takes a form. It first undoes what happened to the word: an elision, a crasis, an augment, the assimilation of a preverb. It then splits the word into every stem and ending that the tables allow, and keeps the pairs that are compatible. Each pair is an analysis, with its lemma. The analyzer does not read the sentence, and does not rank its analyses.
+
+**Generation** takes a lemma, and returns the forms that analysis would attribute to it. It is experimental, and for Greek alone.
+
+| | Ancient Greek | Latin | Status |
+| --- | :---: | :---: | --- |
+| Analysis | yes | yes | Supported |
+| Generation | yes | no | Experimental |
+
+## The same calls in each language
+
+| | Python | Node.js | WebAssembly | C |
+| --- | --- | --- | --- | --- |
+| Load the library | `Library()` | `new MorpheusLibrary()` | `await createMorpheus()` | at link time |
+| Open a context | `context()` | `createContext()` | `open()` | `morpheus_open_path()` |
+| Analyze | `analyze()` | `await analyze()` | `analyze()` | `morpheus_analyze()` |
+| Generate | `generate()` | `await generate()` | `generate()` | `morpheus_generate()` |
+| Values | names | names | codes | codes |
+| Failure | exception | rejected promise | exception | status |
+
+Three differences matter when you go from one to another:
+
+- **Node.js is asynchronous.** A call returns a promise, and runs outside the main thread. The others return when the work is done.
+- **WebAssembly and C return codes**, where Python and Node.js return names: `4`, and `aorist`. Python and Node.js can return the codes too, with `analyze_raw()` and `analyzeRaw()`.
+- **Without options, WebAssembly requires the capitalization given**, and the others do not: [Analysis options](/guide/analysis-options#capitals) explains the effect.
+
+[Functions and classes](/reference/functions) gives the signatures.
+
+## What to expect of it
+
+**It proposes, and does not choose.** The analyzer gives every reading that its rules and its vocabulary allow, and an analysis is not an attestation: it says that the form is possible, not that a text has it. ἄνδρα has three lemmas, ἀνήρ and two compound verbs that no reader would think of. A count of lemmas made from the raw output is therefore wrong: choose among the analyses first, as [Lemmatize a text](/guide/recipes/lemmatize-a-text#several-lemmas-for-a-word) shows.
+
+**Its vocabulary is that of its sources.** The files of the stem libraries name them: the lexicon of Liddell, Scott, and Jones for Greek, that of Lewis and Short for Latin, and Smith's dictionaries for the proper names, with additions made for the texts of Perseus. A word that they lack has no analysis.
+
+**Its coverage of a corpus has not been measured.** The figures of [Generation](/guide/generation#known-limits) compare generation with analysis, and say nothing of the share of words that analysis knows. Measure it on a sample of your own texts: count the words without analysis, and read them, since rare words, names, and misprints do not weigh the same. To publish results, [cite the versions and the data](/reference/versions#cite-and-report).
+
+## Beta Code
+
+Greek goes in and comes out in Beta Code, its transcription in ASCII, which Morpheus has always used: ἄνθρωπος is `a)/nqrwpos`. The results also carry marks of quantity, which Greek text does not write: `_` after a long vowel, `^` after a short one. Latin is written as it is. [Greek text and Beta Code](/guide/greek-text) says how to convert.
