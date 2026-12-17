@@ -11,6 +11,12 @@ the corpus.
 
 ### Changed
 
+- WebAssembly binding: without options, `analyze()` also reads a capitalized
+  word in lowercase letters, as the Python and Node.js packages and the C
+  library do. It required the capitalization given until now, so `*lo/gos`
+  had no analysis (#126). **Results change for callers that give no option,
+  or an object without `strictCase`**: pass `{ strictCase: true }` to keep the
+  former ones. `analyzeCompat()` is unchanged.
 - Node.js binding 0.4.0 (`docs/release-node-0.4.0.md`) and Python binding
   0.4.0 (`docs/release-python-0.4.0.md`) declare native release 0.6.0
   instead of 0.5.0, and pass `excludePreverbVariants` and

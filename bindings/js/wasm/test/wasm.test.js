@@ -158,6 +158,28 @@ test("Greek analysis with option object and dialect filter", async () => {
   }
 });
 
+test("a capitalized word is also read in lowercase unless strictCase is set", async () => {
+  const morpheus = await createMorpheus({ moduleUrl });
+  const root = morpheus.mountDirectory(stemlibRoot);
+  const greek = morpheus.open({ stemlib: root, language: MorpheusLanguage.Greek });
+  const latin = morpheus.open({ stemlib: root, language: MorpheusLanguage.Latin });
+  try {
+    for (const [context, word, lemma] of [[greek, "*lo/gos", "lo/gos"], [latin, "Rosa", "rosa"]]) {
+      const byDefault = context.analyze(word);
+      assert.ok(byDefault.some((analysis) => analysis.lemma === lemma), word);
+      assert.deepEqual(context.analyze(word, 0n), byDefault, word);
+      assert.deepEqual(context.analyze(word, {}), byDefault, word);
+      assert.deepEqual(context.analyze(word, { strictCase: false }), byDefault, word);
+      const strict = context.analyze(word, { strictCase: true });
+      assert.ok(!strict.some((analysis) => analysis.lemma === lemma), word);
+      assert.deepEqual(context.analyze(word, MorpheusOption.StrictCase), strict, word);
+    }
+  } finally {
+    greek.close();
+    latin.close();
+  }
+});
+
 test("in-memory stemlib written from host bytes", async () => {
   const morpheus = await createMorpheus({ moduleUrl });
   const latinDirectory = join(stemlibRoot, "Latin");

@@ -290,14 +290,14 @@ function encodeInput(text, label) {
 }
 
 function normalizeAnalyzeOptions(options) {
-  if (options === undefined) return MorpheusOption.StrictCase;
+  if (options === undefined) return 0n;
   if (typeof options === "bigint") return options;
   if (typeof options === "number") return BigInt(options);
   if (typeof options !== "object" || options === null) {
     throw new TypeError("analyze options must be a bigint, number, or object");
   }
   let flags = 0n;
-  if (options.strictCase ?? true) flags |= MorpheusOption.StrictCase;
+  if (options.strictCase) flags |= MorpheusOption.StrictCase;
   if (options.ignoreAccents) flags |= MorpheusOption.IgnoreAccents;
   if (options.verbsOnly) flags |= MorpheusOption.VerbsOnly;
   if (options.noCrasis) flags |= MorpheusOption.NoCrasis;
