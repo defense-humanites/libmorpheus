@@ -49,7 +49,8 @@ libmorpheus-data = "libmorpheus._cli:data_main"
 libmorpheus-setup = "libmorpheus._cli:setup_main"
 
 [project.urls]
-Documentation = "https://github.com/defense-humanites/libmorpheus/tree/main/bindings/python"
+Homepage = "https://libmorpheus.humanites.fr/packages/python"
+Documentation = "https://libmorpheus.humanites.fr/guide/getting-started?code=python"
 Issues = "https://github.com/defense-humanites/libmorpheus/issues"
 Repository = "https://github.com/defense-humanites/libmorpheus"
 
