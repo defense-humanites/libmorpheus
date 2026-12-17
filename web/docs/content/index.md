@@ -23,7 +23,8 @@ for a in greek.analyze("e)/lusa"):
 # → lu/w first singular aorist indicative
 
 # The dual of λόγος
-for form in greek.generate("lo/gos", GenerationOptions(number=Number.DUAL)):
+dual = GenerationOptions(number=Number.DUAL)
+for form in greek.generate("lo/gos", dual):
     print(form.surface, *form.grammatical_cases)
 # → lo/goin dative genitive
 # → lo/goii+n dative genitive

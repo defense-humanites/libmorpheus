@@ -80,10 +80,9 @@ const WORD = /[\p{L}\p{M}]+[’᾽']?/gu;
 
 function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
-  const options = { strictCase: false };
-  let analyses = greek.analyze(form, options);
+  let analyses = greek.analyze(form);
   if (analyses.length === 0) {
-    analyses = greek.analyze(form, { ...options, ignoreAccents: true });
+    analyses = greek.analyze(form, { ignoreAccents: true });
   }
   // A lemma once, without the number that tells homographs apart
   const found = analyses.map((a) => a.lemma.replace(/#?\d+$/, ""));
@@ -183,7 +182,7 @@ The same words come back often in a text: keep the lemmas of those already analy
 
 ## Latin
 
-Latin needs no conversion. It has other traps, which this program avoids: the ligatures, which the analyzer does not read; the words in *V*, which may lose their analysis with their capital; and the made-up compounds, as in Greek. It uses `latin`, the context of the page on [Latin](/guide/latin#acquire-the-latin-data). If your edition writes macrons, remove them first.
+Latin needs no conversion. This program avoids two other traps: the ligatures, which the analyzer does not read, and the made-up compounds, as in Greek. It uses `latin`, the context of the page on [Latin](/guide/latin#acquire-the-latin-data). If your edition writes macrons, remove them first.
 
 ```python
 import re
@@ -196,9 +195,6 @@ latin = library.context("latin-data", Language.LATIN)
 def latin_lemmas(word):
     word = word.replace("æ", "ae").replace("œ", "oe")
     analyses = latin.analyze(word)
-    # A word in V is read in both cases: its capital may hide it
-    if not analyses or word[0] == "V":
-        analyses += latin.analyze(word.lower())
     likely = [a for a in analyses if "-" not in a.lemma]
     return dict.fromkeys(
         a.lemma.rstrip("0123456789#") for a in likely or analyses
@@ -223,12 +219,7 @@ const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 
 async function latinLemmas(word) {
   const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
-  let analyses = await latin.analyze(form);
-  // A word in V is read in both cases: its capital may hide it
-  if (analyses.length === 0 || form.startsWith("V")) {
-    const lower = await latin.analyze(form.toLowerCase());
-    analyses = [...analyses, ...lower];
-  }
+  const analyses = await latin.analyze(form);
   const likely = analyses.filter((a) => !a.lemma.includes("-"));
   return new Set(
     (likely.length > 0 ? likely : analyses)
@@ -258,11 +249,7 @@ const latin = morpheus.open({
 
 function latinLemmas(word) {
   const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
-  const analyses = [...latin.analyze(form, { strictCase: false })];
-  // A word in V is read in both cases: its capital may hide it
-  if (analyses.length === 0 || form.startsWith("V")) {
-    analyses.push(...latin.analyze(form.toLowerCase()));
-  }
+  const analyses = latin.analyze(form);
   const likely = analyses.filter((a) => !a.lemma.includes("-"));
   return new Set(
     (likely.length > 0 ? likely : analyses)

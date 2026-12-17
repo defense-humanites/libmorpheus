@@ -58,7 +58,7 @@ export default {
     ready ??= open();
     const latin = await ready;
     const form = new URL(request.url).searchParams.get("form") ?? "";
-    return Response.json(latin.analyze(form, { strictCase: false }));
+    return Response.json(latin.analyze(form));
   },
 };
 ```

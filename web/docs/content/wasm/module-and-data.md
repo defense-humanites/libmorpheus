@@ -22,7 +22,6 @@ The package is under the AGPL-3.0-or-later, which also covers use over a network
 | --- | --- | --- |
 | A call | returns a promise | returns the result |
 | Values | by name | by [code](/reference/values) |
-| Capitals, without options | free | as given |
 | Options of an analysis | bits | an object, or bits |
 | Parallel work | several contexts | an instance for each worker |
 
@@ -35,10 +34,10 @@ import { createMorpheus } from "@libmorpheus/wasm";
 
 const morpheus = await createMorpheus();
 console.log(morpheus.version, morpheus.abiVersion);
-// → 0.6.0 2
+// → 0.7.0 2
 ```
 
-The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 230 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
+The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 240 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
 
 | Option of `createMorpheus()` | For |
 | --- | --- |

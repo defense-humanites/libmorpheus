@@ -38,8 +38,8 @@ for (const form of ["*lo/gos", "*)aqh=nai"]) {
 
 ```js [wasm]
 for (const form of ["*lo/gos", "*)aqh=nai"]) {
-  const free = greek.analyze(form, { strictCase: false });
-  const strict = greek.analyze(form);
+  const free = greek.analyze(form);
+  const strict = greek.analyze(form, { strictCase: true });
   console.log(form, free.length, strict.length);
 }
 // → *lo/gos 1 0
@@ -64,12 +64,6 @@ for (int f = 0; f < 2; f++) {
 // → *lo/gos 1 0
 // → *)aqh=nai 1 1
 ```
-
-:::: for wasm
-::: warning The default of WebAssembly
-`analyze()` of `@libmorpheus/wasm` requires the capitalization given, when it has no options or an object of options: ask otherwise with `strictCase: false`. With the bits of `MorpheusOption`, capitals are free unless you give `StrictCase`, as in the other languages.
-:::
-::::
 
 The analyzer does not add a missing capital: `a)qh=nai` is not found. A word all in capitals has neither accents nor breathings: write it in lowercase, and use the next option. ΑΝΘΡΩΠΟΣ is found as `anqrwpos`, and not as `*a*n*q*r*w*p*o*s`.
 
@@ -136,4 +130,4 @@ The option does not act on the loss of the augment, which the analyzer admits fo
 
 ## For running text
 
-Analyze each word without options first. When nothing is found, try again without accents, and take what this finds as less certain. [Lemmatize a text](/guide/recipes/lemmatize-a-text) makes the two attempts.:in[wasm]{ Give `strictCase: false` from the first: it is what the other languages do without options.}
+Analyze each word without options first. When nothing is found, try again without accents, and take what this finds as less certain. [Lemmatize a text](/guide/recipes/lemmatize-a-text) makes the two attempts.
