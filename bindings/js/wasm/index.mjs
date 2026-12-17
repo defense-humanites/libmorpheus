@@ -245,6 +245,16 @@ function decodeGeneration(bytes, truncatedFields) {
   };
 }
 
+// A filter is a number of the library; 0, null, and undefined mean none. A
+// name, or NaN, would be written as 0 and give every form.
+function filterValue(options, name) {
+  const value = options[name] ?? 0;
+  if (!Number.isInteger(value) || value < 0 || value > 0xffff_ffff) {
+    throw new TypeError(`${name} must be one of its numeric values, not ${JSON.stringify(value) ?? typeof value}`);
+  }
+  return value;
+}
+
 function encodeGenerationOptions(options) {
   const resultLimit = options.resultLimit ?? 0;
   if (
@@ -263,17 +273,17 @@ function encodeGenerationOptions(options) {
     (options.excludeDuals ? 1 : 0) | (options.excludePreverbVariants ? 2 : 0),
     true,
   );
-  view.setUint32(20, options.partOfSpeech ?? 0, true);
-  view.setUint32(24, options.dialect ?? 0, true);
-  view.setUint32(28, options.geographicRegion ?? 0, true);
-  view.setUint32(32, options.person ?? 0, true);
-  view.setUint32(36, options.number ?? 0, true);
-  view.setUint32(40, options.gender ?? 0, true);
-  view.setUint32(44, options.grammaticalCase ?? 0, true);
-  view.setUint32(48, options.tense ?? 0, true);
-  view.setUint32(52, options.mood ?? 0, true);
-  view.setUint32(56, options.voice ?? 0, true);
-  view.setUint32(60, options.degree ?? 0, true);
+  view.setUint32(20, filterValue(options, "partOfSpeech"), true);
+  view.setUint32(24, filterValue(options, "dialect"), true);
+  view.setUint32(28, filterValue(options, "geographicRegion"), true);
+  view.setUint32(32, filterValue(options, "person"), true);
+  view.setUint32(36, filterValue(options, "number"), true);
+  view.setUint32(40, filterValue(options, "gender"), true);
+  view.setUint32(44, filterValue(options, "grammaticalCase"), true);
+  view.setUint32(48, filterValue(options, "tense"), true);
+  view.setUint32(52, filterValue(options, "mood"), true);
+  view.setUint32(56, filterValue(options, "voice"), true);
+  view.setUint32(60, filterValue(options, "degree"), true);
   return bytes;
 }
 
@@ -290,14 +300,14 @@ function encodeInput(text, label) {
 }
 
 function normalizeAnalyzeOptions(options) {
-  if (options === undefined) return MorpheusOption.StrictCase;
+  if (options === undefined) return 0n;
   if (typeof options === "bigint") return options;
   if (typeof options === "number") return BigInt(options);
   if (typeof options !== "object" || options === null) {
     throw new TypeError("analyze options must be a bigint, number, or object");
   }
   let flags = 0n;
-  if (options.strictCase ?? true) flags |= MorpheusOption.StrictCase;
+  if (options.strictCase) flags |= MorpheusOption.StrictCase;
   if (options.ignoreAccents) flags |= MorpheusOption.IgnoreAccents;
   if (options.verbsOnly) flags |= MorpheusOption.VerbsOnly;
   if (options.noCrasis) flags |= MorpheusOption.NoCrasis;
@@ -613,8 +623,23 @@ export class Morpheus {
     if (!NODEFS) {
       throw new Error("NODEFS is unavailable in this environment; use writeStemlib()");
     }
-    this.#ensureDirectory(mountPoint);
-    FS.mount(NODEFS, { root: hostPath }, mountPoint);
+    try {
+      this.#ensureDirectory(mountPoint);
+      FS.mount(NODEFS, { root: hostPath }, mountPoint);
+    } catch (error) {
+      // Emscripten throws an ErrnoError without a message
+      const ENOENT = 44;
+      const EBUSY = 10;
+      const reason = error?.errno === ENOENT
+        ? "no such directory"
+        : error?.errno === EBUSY
+        ? "something is already mounted there"
+        : error?.message ?? `errno ${error?.errno}`;
+      throw new MorpheusError(
+        MorpheusStatus.StemlibError,
+        `mounting ${hostPath} at ${mountPoint} failed: ${reason}`,
+      );
+    }
     return mountPoint;
   }
 
@@ -632,7 +657,7 @@ export class Morpheus {
    */
   writeStemlib(entries, root = "/stemlib") {
     const FS = this.#module.FS;
-    const iterable = entries instanceof Map || Array.isArray(entries)
+    const iterable = typeof entries?.[Symbol.iterator] === "function"
       ? entries
       : Object.entries(entries);
     const directories = new Set();
@@ -666,7 +691,9 @@ export class Morpheus {
    */
   async fetchStemlib(baseUrl, paths, { root = "/stemlib", fetch: fetcher = globalThis.fetch, concurrency = 8 } = {}) {
     if (typeof fetcher !== "function") throw new Error("fetch is unavailable; pass options.fetch");
-    const base = String(baseUrl).endsWith("/") ? String(baseUrl) : `${baseUrl}/`;
+    const directory = String(baseUrl).endsWith("/") ? String(baseUrl) : `${baseUrl}/`;
+    // In a page or a worker, a relative address starts from its own.
+    const base = new URL(directory, globalThis.location?.href);
     const queue = [...paths];
     const entries = [];
     const worker = async () => {
@@ -803,21 +830,24 @@ export async function createMorpheus(
     throw new TypeError("the module factory must be the default export of morpheus.mjs");
   }
   const options = { noInitialRun: true, ...moduleOptions };
+  // The factory waits for the instance, and never hears of a failure.
+  let instantiation;
   if (wasmModule) {
     if (!(wasmModule instanceof WebAssembly.Module)) {
       throw new TypeError("wasmModule must be a WebAssembly.Module");
     }
-    options.instantiateWasm = (imports, receive) => {
-      WebAssembly.instantiate(wasmModule, alignImports(wasmModule, imports)).then(
-        (instance) => receive(instance, wasmModule),
-        (error) => {
-          throw error;
-        },
-      );
-      return {};
-    };
+    instantiation = new Promise((_, reject) => {
+      options.instantiateWasm = (imports, receive) => {
+        WebAssembly.instantiate(wasmModule, alignImports(wasmModule, imports))
+          .then((instance) => receive(instance, wasmModule))
+          .catch(reject);
+        return {};
+      };
+    });
   }
-  const module = await create(options);
+  const module = await (instantiation
+    ? Promise.race([create(options), instantiation])
+    : create(options));
   return new Morpheus(module);
 }
 

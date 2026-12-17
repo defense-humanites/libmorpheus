@@ -74,6 +74,78 @@ part_of_speech_count(morpheus_context *context, const char *word,
   return(matches);
 }
 
+/* Analyses of `word` for `lemma` that no dialect restricts; then those that
+ * carry `flag`. */
+static size_t
+unrestricted_count(morpheus_context *context, const char *word,
+                   const char *lemma)
+{
+  morpheus_result *result = NULL;
+  morpheus_analysis analysis;
+  size_t matches=0;
+  size_t i;
+
+  assert(morpheus_analyze(context,(const uint8_t *)word,strlen(word),
+                          0,&result) == MORPHEUS_OK);
+  for(i=0;i<morpheus_result_count(result);i++) {
+    assert(morpheus_result_copy(result,i,&analysis,sizeof analysis) ==
+           MORPHEUS_OK);
+    if(!strcmp(analysis.lemma,lemma) && !analysis.dialect) matches++;
+  }
+  morpheus_result_free(result);
+  return(matches);
+}
+
+static size_t
+flag_count(morpheus_context *context, const char *word,
+           morpheus_options options, const char *lemma, unsigned int flag)
+{
+  morpheus_result *result = NULL;
+  morpheus_analysis analysis;
+  size_t matches=0;
+  size_t i;
+
+  assert(morpheus_analyze(context,(const uint8_t *)word,strlen(word),
+                          options,&result) == MORPHEUS_OK);
+  for(i=0;i<morpheus_result_count(result);i++) {
+    assert(morpheus_result_copy(result,i,&analysis,sizeof analysis) ==
+           MORPHEUS_OK);
+    if(!strcmp(analysis.lemma,lemma) &&
+       (analysis.morph_flags[flag/8] & (1u << (flag%8)))) matches++;
+  }
+  morpheus_result_free(result);
+  return(matches);
+}
+
+/*
+ * The longest words a request may hold. The engine spells them longer still,
+ * which used to overrun its buffers or to end in an internal error.
+ */
+static void
+check_long_words(morpheus_context *context, const char *const *seeds)
+{
+  static const morpheus_options options[] = {
+    0, MORPHEUS_OPTION_STRICT_CASE, MORPHEUS_OPTION_IGNORE_ACCENTS
+  };
+  char word[60];
+  size_t length;
+  size_t seed;
+  size_t i;
+
+  for(;*seeds;seeds++)
+    for(length=55;length<sizeof word;length++) {
+      seed=strlen(*seeds);
+      /* the seed ends the word, after as many b's as it takes: a's would be
+       * so many preverbs, which the engine refuses for another reason */
+      memset(word,'b',sizeof word);
+      memcpy(word+length-seed,*seeds,seed);
+      if(**seeds == '\'') word[0]='\'';
+      word[length]=0;
+      for(i=0;i<sizeof options/sizeof options[0];i++)
+        analysis_count(context,word,options[i]);
+    }
+}
+
 int
 main(void)
 {
@@ -116,6 +188,30 @@ main(void)
   assert(part_of_speech_count(context,"a)n",
                               strict|MORPHEUS_OPTION_IGNORE_ACCENTS,
                               MORPHEUS_PART_OF_SPEECH_PREPOSITION) >= 1);
+  {
+    static const char *const seeds[] = { "a", "'", "lu", "ex'", "*a", NULL };
+    check_long_words(context,seeds);
+  }
+  /* A form both ordinary and dialectal is ordinary (issue #153). */
+  assert(unrestricted_count(context,"o(rw=ntes","o(ra/w") == 1);
+  assert(unrestricted_count(context,"h(me/rai","h(me/ra") == 1);
+  /* An irregular entry leaves no mark on the next readings (issue #154). */
+  assert(flag_count(context,"a)/gete",0,"a)/ge",
+                    MORPHEUS_MORPH_FLAG_IRREGULAR_FORM) == 1);
+  assert(flag_count(context,"a)/gete",0,"a)/gw",
+                    MORPHEUS_MORPH_FLAG_IRREGULAR_FORM) == 0);
+  assert(flag_count(context,"tou=",MORPHEUS_OPTION_DIALECT_DORIC,"o(",
+                    MORPHEUS_MORPH_FLAG_ENCLITIC) == 0);
+  /* A crasis at the head of a sentence (issue #155). */
+  assert(analysis_count(context,"*ka)gw/",0) ==
+         analysis_count(context,"ka)gw/",0));
+  assert(lemma_voice_count(context,"*ka)gw/",0,"e)gw/",
+                           MORPHEUS_VOICE_NONE) == 1);
+  assert(lemma_voice_count(context,"*(anh/r",0,"a)nh/r",
+                           MORPHEUS_VOICE_NONE) == 1);
+  assert(analysis_count(context,"*ka)gw/",strict) == 0);
+  /* A preverb of which nothing is left without its accents. */
+  assert(analysis_count(context,"/k",0) == 0);
   morpheus_close(context);
 
   config.language=MORPHEUS_LANGUAGE_LATIN;
@@ -141,6 +237,69 @@ main(void)
                            MORPHEUS_VOICE_DEPONENT) == 1);
   assert(lemma_voice_count(context,"ingressus",strict,"ingredior",
                            MORPHEUS_VOICE_PASSIVE) == 1);
+  {
+    static const char *const seeds[] = { "a", "'", "que", "est", "V", NULL };
+    check_long_words(context,seeds);
+  }
+  /*
+   * Each i may be read as a j: these took hours when every order of every
+   * set of them was tried (issue #142).
+   */
+  {
+    static const char *const words[] = {
+      "iiiiiiiiiiiiiiiiiiiiiiiiiiiiii", "iuiuiuiuiuiuiuiuiuiuiuiuiuiuiu",
+      "IUIUIUIUIUIUIUIUIUIUIUIUIUIUIU", "iiiiiiiiiiiiiiiiiiiiiiiiiiiii'"
+    };
+    size_t i;
+
+    for(i=0;i<sizeof words/sizeof words[0];i++)
+      analysis_count(context,words[i],0);
+  }
+  /*
+   * A capital V is first read as a consonant before a vowel, which it never
+   * was (issue #130), then as the vowel it stands for elsewhere.
+   */
+  {
+    static const struct { const char *word, *lemma; } capitals[] = {
+      { "Verbum", "verbum" }, { "Vir", "vir" }, { "VIRTUS", "virtus" },
+      { "DIVUS", "divus" }, { "Virumque", "vir" },
+      { "Vbi", "ubi" }, { "Vtinam", "utinam" }, { "Vrbs", "urbs" },
+      { "VRBS", "urbs" }, { "VIRTVS", "virtus" }, { "CORNV", "cornu" },
+      { "ABEQVITO", "ab-equito" }, { "VERGILIUS", "Vergilius" },
+      { "SERVVS", "servus#1" }, { "VVLT", "volo#1" }, { "VVA", "uva" },
+      { "VERSVVM", "versus#3" }, { "Uir", "vir" },
+      /* In capitals, both readings: volvit and voluit, calvius and Calvius. */
+      { "VOLVIT", "volvo" }, { "VOLVIT", "volo#1" },
+      { "CALVIUS", "calvus#1" }, { "CALVIUS", "Calvius" },
+      /* Issue #143: what only the lowercase word used to find. */
+      { "Iniuria", "injuria" }, { "INIURIA", "injuria" },
+      { "INIVRIA", "injuria" }, { "Conuersio", "conversio" },
+      { "CONUERSIO", "conversio" }, { "Aduersus", "adversus" },
+      { "Inuenitur", "invenio" }, { "SERUUS", "servus#1" },
+      { "VIRTUSQUE", "virtus" }, { "QVAMVIS", "quamvis" },
+      /* In capitals, the proper noun does not hide the common word. */
+      { "IAM", "jam" }, { "IAM", "Ia" }, { "IUS", "jus" },
+      { "IVS", "jus" }, { "IUS", "Ius" }, { "CAUA", "cavus" },
+      { "Niniue", "Ninive" }
+    };
+    size_t i;
+
+    for(i=0;i<sizeof capitals/sizeof capitals[0];i++)
+      assert(lemma_voice_count(context,capitals[i].word,0,capitals[i].lemma,
+                               MORPHEUS_VOICE_NONE) >= 1);
+  }
+  /* No analysis comes twice, under v and under u. */
+  assert(analysis_count(context,"VACUUS",0) ==
+         analysis_count(context,"vacuus",0));
+  assert(analysis_count(context,"Vacuus",0) ==
+         analysis_count(context,"vacuus",0));
+  /* With one capital, all that the lowercase word has, and no more. */
+  assert(analysis_count(context,"Volui",0) ==
+         analysis_count(context,"volui",0));
+  assert(analysis_count(context,"Inuenitur",0) ==
+         analysis_count(context,"inuenitur",0));
+  assert(analysis_count(context,"Iniuria",strict) == 0);
+  assert(analysis_count(context,"Verbum",strict) == 0);
   morpheus_close(context);
   return(0);
 }

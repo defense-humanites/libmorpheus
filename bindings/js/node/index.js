@@ -583,6 +583,16 @@ function asMorpheusError(error) {
   return error;
 }
 
+// A filter is a number of the library; 0, null, and undefined mean none. A
+// name, or NaN, would be written as 0 and give every form.
+function filterValue(options, name) {
+  const value = options[name] ?? 0;
+  if (!Number.isInteger(value) || value < 0 || value > 0xffff_ffff) {
+    throw new TypeError(`${name} must be one of its numeric values, not ${JSON.stringify(value) ?? typeof value}`);
+  }
+  return value;
+}
+
 function nativeGenerationOptions(options) {
   const resultLimit = options.resultLimit ?? 0;
   if (!Number.isSafeInteger(resultLimit) || resultLimit < 0 ||
@@ -593,17 +603,17 @@ function nativeGenerationOptions(options) {
     resultLimit,
     excludeDuals: options.excludeDuals ? 1 : 0,
     excludePreverbVariants: options.excludePreverbVariants ? 1 : 0,
-    partOfSpeech: options.partOfSpeech ?? 0,
-    dialect: options.dialect ?? 0,
-    geographicRegion: options.geographicRegion ?? 0,
-    person: options.person ?? 0,
-    number: options.number ?? 0,
-    gender: options.gender ?? 0,
-    grammaticalCase: options.grammaticalCase ?? 0,
-    tense: options.tense ?? 0,
-    mood: options.mood ?? 0,
-    voice: options.voice ?? 0,
-    degree: options.degree ?? 0,
+    partOfSpeech: filterValue(options, "partOfSpeech"),
+    dialect: filterValue(options, "dialect"),
+    geographicRegion: filterValue(options, "geographicRegion"),
+    person: filterValue(options, "person"),
+    number: filterValue(options, "number"),
+    gender: filterValue(options, "gender"),
+    grammaticalCase: filterValue(options, "grammaticalCase"),
+    tense: filterValue(options, "tense"),
+    mood: filterValue(options, "mood"),
+    voice: filterValue(options, "voice"),
+    degree: filterValue(options, "degree"),
   };
 }
 
@@ -655,6 +665,7 @@ export class MorpheusContext {
   #onClose;
   #tail = Promise.resolve();
   #closed = false;
+  #closing;
 
   constructor(native, onClose) {
     this.#native = native;
@@ -683,8 +694,12 @@ export class MorpheusContext {
       .then(decodeRawGenerationResult, (error) => { throw asMorpheusError(error); }));
   }
 
-  async close() {
-    if (this.#closed) return;
+  close() {
+    this.#closing ??= this.#close();
+    return this.#closing;
+  }
+
+  async #close() {
     this.#closed = true;
     await this.#tail;
     addon.closeContext(this.#native);

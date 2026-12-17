@@ -1,6 +1,7 @@
 #include "morphlib_internal.h"
 #include <stdarg.h>
 #include <stdio.h>
+#include <unistd.h>
 
 static _Thread_local morpheus_runtime_context default_context = { 0, 0 };
 static _Thread_local morpheus_runtime_context *active_context;
@@ -48,8 +49,8 @@ morpheus_runtime_context_destroy(morpheus_runtime_context *context)
 	if (context->suffix_table_file)
 		fclose(context->suffix_table_file);
 	for (i = 0; i < MORPHEUS_INDEX_FILE_CACHE_SIZE; i++) {
-		if (context->index_files[i])
-			fclose(context->index_files[i]);
+		if (context->index_file_paths[i])
+			close(context->index_files[i]);
 		free(context->index_file_paths[i]);
 	}
 	if (context->ending_store)

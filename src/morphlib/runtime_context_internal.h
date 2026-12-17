@@ -48,7 +48,8 @@ struct morpheus_runtime_context {
 	int ending_start_match;
 	FILE *suffix_table_file;
 	char *index_file_paths[MORPHEUS_INDEX_FILE_CACHE_SIZE];
-	FILE *index_files[MORPHEUS_INDEX_FILE_CACHE_SIZE];
+	/* descriptors, each meaningful where its path is set */
+	int index_files[MORPHEUS_INDEX_FILE_CACHE_SIZE];
 	int suffix_table_unavailable;
 	gk_string *ending_store;
 	int ending_store_count;

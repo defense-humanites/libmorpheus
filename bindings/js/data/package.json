@@ -1,10 +1,14 @@
 {
   "name": "@libmorpheus/data",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Acquires pinned Morpheus stem datasets from their upstream repositories for libmorpheus: verifies them, writes the runtime subset and a manifest, builds the generation index. Contains no linguistic data.",
   "type": "module",
   "types": "./data.d.ts",
   "license": "AGPL-3.0-or-later",
+  "homepage": "https://libmorpheus.humanites.fr/packages/data",
+  "bugs": {
+    "url": "https://github.com/defense-humanites/libmorpheus/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/defense-humanites/libmorpheus.git",

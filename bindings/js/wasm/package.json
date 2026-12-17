@@ -1,6 +1,6 @@
 {
   "name": "@libmorpheus/wasm",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "WebAssembly build of the libmorpheus morphological analyzer for browsers and JavaScript runtimes",
   "keywords": [
     "morpheus",
@@ -13,6 +13,10 @@
   "type": "module",
   "types": "./index.d.ts",
   "license": "AGPL-3.0-or-later",
+  "homepage": "https://libmorpheus.humanites.fr/wasm/module-and-data",
+  "bugs": {
+    "url": "https://github.com/defense-humanites/libmorpheus/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/defense-humanites/libmorpheus.git",
@@ -29,7 +33,10 @@
       "types": "./index.d.ts",
       "import": "./index.mjs"
     },
-    "./module": "./dist/morpheus.mjs",
+    "./module": {
+      "types": "./module.d.ts",
+      "import": "./dist/morpheus.mjs"
+    },
     "./morpheus.wasm": "./dist/morpheus.wasm"
   },
   "sideEffects": false,
@@ -42,7 +49,8 @@
     "dist/morpheus.wasm",
     "index.d.ts",
     "index.mjs",
-    "internal/version.mjs"
+    "internal/version.mjs",
+    "module.d.ts"
   ],
   "scripts": {
     "test": "node --test test/*.test.js",

@@ -9,7 +9,7 @@ from C++.
 
 ## Versioning
 
-The current project version is 0.6.0, the SONAME major is 1, and
+The current project version is 0.7.0, the SONAME major is 1, and
 `MORPHEUS_ABI_VERSION` is 2. Version 0.4.0 adds opt-in, non-installed stemlib
 production and qualification infrastructure: the public C declarations and
 symbol set remain identical to 0.3.2. The generation surface remains
@@ -34,6 +34,8 @@ requires another ABI review.
   with `morpheus_compat_output_free()`.
 - Distinct contexts may be used concurrently. Calls on one context, including
   destruction, must be serialized.
+- A context opened before a `fork()` can be used in every process it is left
+  to, if no other thread was using it at the time of the fork.
 - Results remain independent of their context after a successful call.
 - All documented `*_free(NULL)` operations and `morpheus_close(NULL)` are
   no-ops.

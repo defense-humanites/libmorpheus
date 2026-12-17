@@ -25,9 +25,10 @@ COMBINED_SHA='ec3fc3d4b154db5ad0b9df0d7f337716f7ceb7e94eea760857800fc5c74ed46e'
 # extended candidate.
 EXTENSION_SHA={
            'vowel-initial-parts': '02cbcf07ea17f2a92f09b03593fa8716940321531dd122e173fb964d198c6849',
-           'residual-grammars': 'bcf4f7f4daea22576e4b294d0d788fe8a0df9a5a04e971e12f003b29564e3bc2'
+           'residual-grammars': 'bcf4f7f4daea22576e4b294d0d788fe8a0df9a5a04e971e12f003b29564e3bc2',
+           'cited-witness-records': '71d680e7e90f27878712bc7304988e865956fec8ebc10d4dd0e9bc679b690963'
 }
-EXTENDED_SHA=EXTENSION_SHA['residual-grammars']
+EXTENDED_SHA=EXTENSION_SHA['cited-witness-records']
 # The earlier combination of nine stages, qualified on 1d91bb1.
 PREVIOUS_COMBINED_SHA='d02f4bdb4a3a10c56ae25779cb5c4dd65d8f027d359d4d040daec05ce88944f0'
 STAGE_SHA={
@@ -92,7 +93,8 @@ def extension(args,target,stems,readers,lost_forms):
     an enclitic retry, which the displacement review counts. The last
     extension is also measured alone, against the extended candidate
     qualified before it, under the same three conditions."""
-    report=combine.extend(stems,args.headers,args.tei,args.filters,target/'extension')
+    report=combine.extend(stems,args.headers,args.tei,args.filters,target/'extension',
+                          {'library':args.library,'baseline':args.baseline,'tools':args.tools})
     if [(s['stage'],s['output_sha256']) for s in report['stages']]!=list(EXTENSION_SHA.items()) or report['output_sha256']!=EXTENDED_SHA:
         raise ValueError('extended candidate differs from the qualified one')
     extended=target/'extension/extended.stems'

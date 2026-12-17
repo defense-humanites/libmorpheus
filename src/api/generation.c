@@ -202,7 +202,7 @@ morpheus_status morpheus_generate(
   morpheus_generation_result *owned;
   morpheus_generation_normalize_status normalized_status;
   morpheus_status status;
-  char canonical[MAXWORDSIZE];
+  char canonical[MAXINPUTSIZE];
   size_t limit;
   size_t input;
   size_t output=0;

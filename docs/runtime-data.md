@@ -40,8 +40,7 @@ standalone acquisition package, which contains no data itself:
 npx @libmorpheus/data --dataset perseids --subset runtime --manifest --output ./stemlib
 ```
 
-`--subset runtime` writes only the files the runtime reads (see the
-WebAssembly binding's README for the list) and `--manifest` adds a
+`--subset runtime` writes only the files the runtime reads and `--manifest` adds a
 `stemlib-manifest.json` with every file's path, size and SHA-256, for
 `fetchStemlib()`, bundlers and `writeStemlib()` callers. The command is the
 Node.js binding's `libmorpheus-data`, published on its own with those two
@@ -76,7 +75,7 @@ A recursive checkout of the matching release remains useful for native
 development and for the current generation-index preparation workflow:
 
 ```sh
-git clone --depth 1 --branch v0.3.2 --recurse-submodules \
+git clone --depth 1 --branch v0.6.0 --recurse-submodules \
   --shallow-submodules \
   https://github.com/defense-humanites/libmorpheus.git libmorpheus-data
 ```
@@ -114,7 +113,8 @@ is:
 8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2
 ```
 
-Native 0.6.0 and `@libmorpheus/data` 0.3.0 prepare this index. Native 0.5.0
+Native releases from 0.6.0 and `@libmorpheus/data` from 0.3.0 prepare this
+index. Native 0.5.0
 and `@libmorpheus/data` 0.2.0 prepare
 `a2f9767708a488fb6e5e6672a8bf4d1701ca259bab1fb733a12299e2bd2aa331`, which
 drops the compound-only stems. Native releases up to 0.4.6 and

@@ -87,7 +87,7 @@ unpatched loader throws in `createRequire(undefined)` before a precompiled
 module can be instantiated. The stamp refuses to run if the expected
 detection line changes in a future Emscripten. `MORPHEUS_WASM_OUTPUT_DIRECTORY` (default
 `build/wasm/wasm`) chooses where both files land. In the Release
-configuration `morpheus.wasm` is about 150 KiB and `morpheus.mjs` about
+configuration `morpheus.wasm` is about 163 KiB and `morpheus.mjs` about
 70 KiB.
 
 ## Qualification: the native suite under Node.js
@@ -141,13 +141,13 @@ Greek) and then reads lazily, by stem class and analysis path,
 (compound verbs) and `stemsrc/lemlist` (dictionary entries), plus
 `gener.index` at the stemlib root for generation. A missing lazy file surfaces
 as an internal error on the forms that need it, so applications ship the whole
-set. Measured on the Perseids stemlib, that is about 3 MiB for Latin and 8 MiB
+set. Measured on the Perseids stemlib, that is about 3 MiB for Latin and 7 MiB
 for Greek. Under Node.js the facade mounts a host directory
 (NODEFS) or places host bytes in MEMFS; in a browser it fetches the files
 into MEMFS from a manifest of paths. In both MEMFS cases the facade hands
 Emscripten the caller's arrays with `canOwn` rather than copying them (the
 copy into the module's heap happens at each `read()` either way), and
-creates each directory once per call: placing the 8 MiB Greek subset went
+creates each directory once per call: placing the 7 MiB Greek subset went
 from about 20 ms to 7 ms on a fresh Node.js process, which is the cost a
 serverless isolate pays at every cold start. The arrays become the module's
 and must not be modified afterwards; the runtime only reads them. The distribution boundary is unchanged: neither the module nor the
@@ -399,6 +399,6 @@ controlled-host run exposed.
 - The facade has been exercised under Node.js (binding tests, benchmark
   worker pool), Deno and the local
   Cloudflare Workers runtime (`wrangler dev`, see the
-  [binding README](../bindings/js/wasm/README.md#cloudflare-workers)); a
+  [its page](https://libmorpheus.humanites.fr/wasm/cloudflare-workers)); a
   browser smoke test (fetching a stemlib manifest into MEMFS) and a hosted
   Workers deployment belong in the release qualification.

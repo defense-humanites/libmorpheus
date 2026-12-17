@@ -218,7 +218,11 @@ int CombPbStemG(char *curpb, char *restofs, Dialect dial, MorphFlags *pbflags)
    * if you have "e)n", lastc2 should == 'e', not ')'
    */
   
-  lastc = *(noaccpb+Xstrlen(noaccpb)-1);
+  /* nothing is left of a preverb made of accents alone, as in "/k" */
+  if(Xstrlen(noaccpb) > 0 )
+    lastc = *(noaccpb+Xstrlen(noaccpb)-1);
+  else
+    lastc = 0;
   if(Xstrlen(noaccpb) > 1 )
     lastc2 = *(noaccpb+Xstrlen(noaccpb)-2);
   else

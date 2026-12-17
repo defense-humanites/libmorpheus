@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Antoine Boquet
+/// <reference lib="esnext.disposable" />
 
 export declare const MORPHEUS_NODE_VERSION = "0.4.0";
 
@@ -303,6 +304,7 @@ export declare class MorpheusLibrary {
     language: MorpheusLanguage,
   ): MorpheusContext;
   close(): void;
+  [Symbol.dispose](): void;
 }
 
 /**
@@ -331,4 +333,5 @@ export declare class MorpheusContext {
     options?: MorpheusGenerationOptions,
   ): Promise<MorpheusGenerations<MorpheusRawGeneration>>;
   close(): Promise<void>;
+  [Symbol.asyncDispose](): Promise<void>;
 }

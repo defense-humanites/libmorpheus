@@ -61,8 +61,9 @@ export type MorpheusDialectOption =
   | "Epic"
   | "Prose";
 
-/** Named form of the analysis options. `strictCase` defaults to `true`. */
+/** Named form of the analysis options. Each one defaults to `false`. */
 export interface MorpheusAnalyzeOptions {
+  /** Require the capitalization given, instead of also trying a capitalized word in lowercase. */
   strictCase?: boolean;
   ignoreAccents?: boolean;
   verbsOnly?: boolean;
@@ -197,7 +198,7 @@ export class MorpheusContext {
   analyzeCompat(betaCode: string, flags?: number): MorpheusCompatOutput;
   generate(lemma: string, options?: MorpheusGenerationOptions): MorpheusGenerations;
   close(): void;
-  [Symbol.dispose]?(): void;
+  [Symbol.dispose](): void;
 }
 
 /** Minimal view of the Emscripten module used by the facade. */

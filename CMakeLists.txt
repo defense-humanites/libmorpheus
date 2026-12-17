@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(
   libmorpheus
-  VERSION 0.6.0
+  VERSION 0.7.0
   DESCRIPTION "Modernization of the Morpheus morphological analyzer"
   LANGUAGES C
 )
@@ -1080,6 +1080,12 @@ if(MORPHEUS_BUILD_JS_GENER_PREPARER)
   target_compile_options(
     morpheus_build_options INTERFACE "-Wno-error=sign-conversion"
   )
+  # The preparer reads the pinned stem sources, never a request: it does not
+  # need the room that greek.h leaves for one. At its former size the module
+  # that @libmorpheus/data ships does not change.
+  target_compile_definitions(
+    morpheus_build_options INTERFACE MAXWORDSIZE=60
+  )
   add_custom_command(
     TARGET morpheus_gener_source_preparer POST_BUILD
     COMMAND
@@ -2113,6 +2119,17 @@ if(BUILD_TESTING)
     morpheus_public_fixture_test PRIVATE morpheus morpheus_build_options
   )
   add_test(NAME public_fixtures COMMAND morpheus_public_fixture_test)
+  if(NOT EMSCRIPTEN)
+    add_executable(morpheus_public_fork_test test/public-fork.c)
+    target_compile_definitions(
+      morpheus_public_fork_test
+      PRIVATE MORPHEUS_TEST_STEMLIB="${PROJECT_SOURCE_DIR}/stemlib"
+    )
+    target_link_libraries(
+      morpheus_public_fork_test PRIVATE morpheus morpheus_build_options
+    )
+    add_test(NAME public_fork COMMAND morpheus_public_fork_test)
+  endif()
   add_executable(
     morpheus_public_parallel_context_test
     test/public-parallel-contexts.c
@@ -2203,6 +2220,31 @@ if(MORPHEUS_BUILD_CRUNCHER)
       morpheus_build_options
   )
 
+  # The installed program finds the library from its own place, so that an
+  # archive works wherever it is unpacked.
+  if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")
+    set(morpheus_cruncher_rpath "${CMAKE_INSTALL_LIBDIR}")
+  else()
+    file(
+      RELATIVE_PATH morpheus_cruncher_rpath
+      "${CMAKE_INSTALL_FULL_BINDIR}"
+      "${CMAKE_INSTALL_FULL_LIBDIR}"
+    )
+    if(APPLE)
+      string(PREPEND morpheus_cruncher_rpath "@loader_path/")
+    else()
+      string(PREPEND morpheus_cruncher_rpath "$ORIGIN/")
+    endif()
+  endif()
+  # An empty entry would stand for the current directory.
+  if(CMAKE_INSTALL_RPATH)
+    list(APPEND morpheus_cruncher_rpath ${CMAKE_INSTALL_RPATH})
+  endif()
+  set_target_properties(
+    cruncher
+    PROPERTIES
+      INSTALL_RPATH "${morpheus_cruncher_rpath}"
+  )
   install(TARGETS cruncher RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 
   if(BUILD_TESTING)

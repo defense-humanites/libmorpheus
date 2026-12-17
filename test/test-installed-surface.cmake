@@ -10,6 +10,8 @@ if(NOT DEFINED MORPHEUS_BUILD_DIR OR
   message(FATAL_ERROR "installed-surface test arguments are incomplete")
 endif()
 
+include("${CMAKE_CURRENT_LIST_DIR}/test-cruncher-runs.cmake")
+
 set(test_root "${MORPHEUS_BUILD_DIR}/installed-surface-test")
 set(prefix "${test_root}/prefix")
 file(REMOVE_RECURSE "${test_root}")
@@ -55,6 +57,14 @@ if(MORPHEUS_EXPECT_CRUNCHER)
   if(NOT EXISTS "${cruncher}")
     message(FATAL_ERROR "installed cruncher is missing: ${cruncher}")
   endif()
+  # The prefix moves, as an archive does when it is unpacked elsewhere.
+  file(RENAME "${prefix}" "${test_root}/moved")
+  set(moved_cruncher
+      "${test_root}/moved/${MORPHEUS_INSTALL_BINDIR}/${MORPHEUS_CRUNCHER_FILE_NAME}")
+  if(NOT IS_ABSOLUTE "${MORPHEUS_INSTALL_LIBDIR}")
+    morpheus_check_cruncher_runs("${moved_cruncher}" "${test_root}")
+  endif()
+  file(RENAME "${test_root}/moved" "${prefix}")
 endif()
 
 file(

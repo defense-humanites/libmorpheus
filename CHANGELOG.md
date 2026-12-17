@@ -9,14 +9,94 @@ the corpus.
 
 ## [Unreleased]
 
+### Fixed
+
+- Python package: `libmorpheus-data --languages` keeps only the languages
+  named in the `full` subset too, as `@libmorpheus/data` 0.3.1 does (#124).
+- Node.js binding: `generate()` refuses a filter that is not one of the
+  numeric values; it took `NaN` for no filter (#148).
+- Node.js binding: a second `close()` waits like the first (#149), and the
+  types declare the methods that `using` needs (#152).
+- Python package: a download that is not an archive raises `AcquisitionError`
+  instead of `zlib.error` (#150).
+
+## [0.7.0] - 2026-12-17
+
+Target project version: **0.7.0**. C ABI: **2**. Shared-library SONAME: **1**.
+
+This native release corrects the analyses of common words. A capitalized
+Latin word is also read as the same word in lowercase. Ordinary Greek forms
+are no longer given to one dialect, nor marked by the entry read before them.
+A context can be used in several processes after a fork, no word keeps the
+analyzer busy for hours, and the longest ones no longer overrun its buffers.
+Generation returns the same
+records, and the C ABI is unchanged. It is the release WebAssembly binding
+0.4.0 is compiled from and declares. `@libmorpheus/data` 0.3.1 prepares the
+same index as 0.3.0 (`8ba328ca…`). The binding releases published since 0.6.0
+(Node.js 0.4.0 and Python 0.4.0) are listed below; the Node.js and Python
+bindings declare this release in their next versions.
+
 ### Changed
 
+- WebAssembly binding: without options, `analyze()` also reads a capitalized
+  word in lowercase letters, as the Python and Node.js packages and the C
+  library do. It required the capitalization given until now, so `*lo/gos`
+  had no analysis (#126). **Results change for callers that give no option,
+  or an object without `strictCase`**: pass `{ strictCase: true }` to keep the
+  former ones. `analyzeCompat()` is unchanged.
 - Node.js binding 0.4.0 (`docs/release-node-0.4.0.md`) and Python binding
   0.4.0 (`docs/release-python-0.4.0.md`) declare native release 0.6.0
   instead of 0.5.0, and pass `excludePreverbVariants` and
   `exclude_preverb_variants` (see 0.6.0 below). Node.js pins
   `@libmorpheus/data` 0.3.0, and Python's `--gener-index` verifies that
   package's index (`8ba328ca…`). C ABI 2 unchanged.
+
+### Fixed
+
+- `libmorpheus-data --languages` (`@libmorpheus/data`) keeps only the
+  languages named in the `full` subset too. It wrote the whole dataset unless
+  `--subset runtime` was given, while the receipt named the languages asked
+  for (#124). The files written without `--languages` are unchanged.
+- A context opened before a `fork()`, as with `multiprocessing` in Python, gives
+  the same analyses in every process. The processes shared the positions of
+  its open files, and silently lost or gained readings (#141).
+- The longest words a request may hold, of 57 to 59 bytes, no longer write
+  past the buffers of the engine, nor end in `MORPHEUS_INTERNAL_ERROR` for
+  that reason. The engine spells a word longer than it was given; its buffers
+  now leave room for it. The length accepted is unchanged (#135).
+- A Greek word that begins with an accent (`/k`) no longer reads one byte
+  before a buffer.
+- Ordinary Greek forms that a dialect makes the same way are no longer given
+  to that dialect alone: ὁρῶντες was only epic, and ἡμέραι only Ionic (#153).
+- The flags of an irregular entry no longer mark the readings found after it.
+  The regular ἄλλα of ἄλλος was `irregular-form`, and with the Doric dialect
+  the article τοῦ was `enclitic` (#154).
+- A Greek crasis is analyzed when capitalized: Κἀγώ, Τοὔνομα (#155).
+- Latin words with a consonantal *V* are analyzed when capitalized: *Verbum*,
+  *Vir*, *VIRTUS*, *DIVUS* (#130). The capital is read as a consonant where
+  it can be one, and otherwise as the vowel it has always been taken for
+  (*Vbi*, *VRBS*). A word all in capitals gets both readings, since VOLVIT is
+  both *volvit* and *voluit*. A capital *U* written for the consonant is read
+  the same way (*Uir*, *UIRTUS*). Lowercase words, and calls with
+  `MORPHEUS_OPTION_STRICT_CASE`, are unchanged.
+- A capitalized Latin word is also read as the same word in lowercase, with
+  its consonants written *u* and *i* and its enclitics: *Iniuria*,
+  *Conuersio*, *INIVRIA*, *VIRTUSQUE* had no analysis (#143). In capitals, a
+  proper noun no longer hides the common word: *IAM* and *IUS* only gave *Ia*
+  and *Ius*. A few rare words still lack some readings of the lowercase
+  (*LATINE*, as a participle of *fero*).
+- A Latin word made of many *i* no longer keeps the analyzer busy for hours.
+  At most two of them are read as *j* at once (#142).
+- The installed `cruncher` finds `libmorpheus` in the `lib` directory beside
+  it, wherever the archive is unpacked. It needed `LD_LIBRARY_PATH` (#125).
+- WebAssembly binding: `createMorpheus()` rejects when the module cannot be
+  instantiated, instead of never settling (#145); `writeStemlib()` takes any
+  iterable, and no longer ignores an iterator (#146); `mountDirectory()` says
+  which directory it cannot mount, and why (#147); `fetchStemlib()` takes an
+  address relative to the page; `@libmorpheus/wasm/module` has types (#152).
+- WebAssembly binding: `generate()` refuses a filter that is not one of the
+  numeric values. It ignored `{ tense: "present" }`, and returned every form
+  (#148).
 
 ## [0.6.0] - 2026-11-17
 

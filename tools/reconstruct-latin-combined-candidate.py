@@ -59,6 +59,7 @@ STAGES = (
 EXTENSIONS = (
     ('vowel-initial-parts', 'extend-latin-vowel-initial-parts'),
     ('residual-grammars', 'extend-latin-residual-grammars'),
+    ('cited-witness-records', 'extend-latin-cited-witness-records'),
 )
 
 
@@ -97,15 +98,24 @@ def prepare(candidate, headers, lexica, filters, output):
             'stages': stages, 'output_sha256': hashlib.sha256(final.read_bytes()).hexdigest()}
 
 
-def extend(combined, headers, lexica, filters, output):
-    """Apply the extensions to a combined candidate; the combination itself is not touched."""
+def extend(combined, headers, lexica, filters, output, engine=None):
+    """Apply the extensions to a combined candidate; the combination itself is not touched.
+
+    engine names the library, the baseline and the native tools, for an
+    extension whose proof reads the engine (NEEDS_ENGINE)."""
     first = sibling('repair-latin-first-conjugation')
     target = first.private_target(combined, headers, lexica, output)
     target.mkdir(mode=0o700)
     stages = []
     current = combined
     for name, tool in EXTENSIONS:
-        report = sibling(tool).prepare(current, headers, lexica, filters, target / name)
+        module = sibling(tool)
+        if getattr(module, 'NEEDS_ENGINE', False):
+            if engine is None:
+                raise ValueError('extension %s needs the engine' % name)
+            report = module.prepare(current, headers, lexica, filters, target / name, engine=engine)
+        else:
+            report = module.prepare(current, headers, lexica, filters, target / name)
         stages.append({'stage': name, 'tool': tool + '.py', 'counts': report['counts'],
                        'input_sha256': hashlib.sha256(current.read_bytes()).hexdigest(),
                        'output_sha256': report['output_sha256']})
@@ -113,7 +123,7 @@ def extend(combined, headers, lexica, filters, output):
     final = target / 'extended.stems'
     first.write_private(final, current.read_bytes())
     return {'schema': 1,
-            'scope': 'extensions applied in sequence on the combined candidate: blocks the historical filters never emitted, created from header shapes named in advance; the combination and its fingerprint are unchanged',
+            'scope': 'extensions applied in sequence on the combined candidate: blocks the historical filters never emitted, created from header shapes named in advance, then witness records the article of their lemma attests; the combination and its fingerprint are unchanged',
             'input_sha256': hashlib.sha256(combined.read_bytes()).hexdigest(),
             'stages': stages, 'output_sha256': hashlib.sha256(final.read_bytes()).hexdigest()}
 
@@ -124,6 +134,8 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--extension-output', type=Path,
                         help='also apply the extensions to the combined candidate, under this private directory')
+    for name in ('library', 'baseline', 'tools'):
+        parser.add_argument('--' + name, type=Path, help='engine for the extensions whose proof reads it')
     args = parser.parse_args()
     previous = os.umask(0o077)
     try:
@@ -131,7 +143,9 @@ def main():
         if args.extension_output is not None:
             report = {'combination': report,
                       'extension': extend(args.private_output / 'combined.stems', args.headers, args.lexica, args.filters,
-                                          args.extension_output)}
+                                          args.extension_output,
+                                          {'library': args.library, 'baseline': args.baseline, 'tools': args.tools}
+                                          if args.library else None)}
     finally:
         os.umask(previous)
     print(json.dumps(report, sort_keys=True))

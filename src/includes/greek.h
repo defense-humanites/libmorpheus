@@ -37,7 +37,16 @@ typedef uint32_t int32;
 /*	GENERAL PURPOSE DEFINES		*/
 /*======================================*/
 
-#define	MAXWORDSIZE	60
+/*
+ * The longest word a request may hold, its final 0 included, and the size of
+ * the buffers that hold it. The engine spells a word longer than it was given
+ * (a dictionary prefix, a breathing, an accent, an elided vowel, exs- for
+ * ex-), mostly without checking for room: the difference is that room.
+ */
+#define	MAXINPUTSIZE	60
+#ifndef MAXWORDSIZE
+#define	MAXWORDSIZE	80
+#endif
 #define MAXENTRYSIZE	sizeof(analysis)
 /* NB this got away from us. Assume "analysis" struct (entry for ANL_EXC
 	file) is the largest entry in any of the lists. If this is not

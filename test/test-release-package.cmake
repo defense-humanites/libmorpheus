@@ -6,6 +6,7 @@ if(NOT DEFINED MORPHEUS_BUILD_DIR OR
 endif()
 
 include("${MORPHEUS_BUILD_DIR}/MorpheusPackageLayout.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/test-cruncher-runs.cmake")
 
 set(archive
     "${MORPHEUS_PACKAGE_DIR}/${MORPHEUS_PACKAGE_BASENAME}.tar.gz")
@@ -91,6 +92,7 @@ if(MORPHEUS_PACKAGE_CRUNCHER)
   if(NOT EXISTS "${cruncher}")
     message(FATAL_ERROR "packaged cruncher is missing: ${cruncher}")
   endif()
+  morpheus_check_cruncher_runs("${cruncher}" "${extract_root}")
 endif()
 
 file(
