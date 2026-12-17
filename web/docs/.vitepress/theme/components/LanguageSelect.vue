@@ -50,7 +50,7 @@ select {
   height: 36px;
   padding: 0 30px 0 12px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   color: var(--ink);
   font-family: inherit;

@@ -163,11 +163,10 @@
   text-decoration-color: currentColor;
 }
 
-/* Square corners, as a stele; 2px on small controls. */
 .vp-doc :not(pre) > code {
   padding: 2px 5px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--radius-small);
   font-size: 0.86em;
 }
 .vp-doc th code {
@@ -177,13 +176,14 @@
 .vp-doc div[class*="language-"] {
   margin: 20px 0;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius);
 }
 @media (max-width: 640px) {
   /* To both edges of the screen, as a snippet with tabs. */
   .vp-doc div[class*="language-"] {
     margin-inline: -24px;
     border-inline: 0;
+    border-radius: 0;
   }
 }
 .vp-doc [class*="language-"] code {
@@ -197,10 +197,10 @@
   color: var(--ink-muted);
 }
 .vp-doc [class*="language-"] > button.copy {
-  border-radius: 2px;
+  border-radius: var(--radius-small);
 }
 .custom-block {
-  border-radius: 0;
+  border-radius: var(--radius);
 }
 .custom-block .custom-block-title {
   font-weight: 600;
@@ -212,6 +212,7 @@
   margin: 20px 0;
   overflow-x: auto;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 /* More columns on the right: the last one in sight fades (theme/tables.ts). */
 .vp-doc .table.goes-on {
@@ -310,8 +311,14 @@
   flex-grow: 1;
 }
 .DocSearch-Button,
-.VPNavBarSearchButton {
-  border-radius: 2px !important;
+.VPNavBarSearchButton,
+.VPSkipLink,
+.VPMenu,
+.VPLocalNavOutlineDropdown .items {
+  border-radius: var(--radius) !important;
+}
+.VPMenuLink .link {
+  border-radius: var(--radius-small) !important;
 }
 .VPSidebarItem.level-0 > .item > .text {
   color: var(--ink-muted) !important;
@@ -328,7 +335,7 @@
   font-weight: 600;
 }
 .pager-link {
-  border-radius: 0 !important;
+  border-radius: var(--radius) !important;
   background: var(--surface-raised);
 }
 
@@ -395,7 +402,7 @@
 /* The search dialog, with the design system's corners, and one button to
    clear it rather than the browser's beside VitePress's. */
 .VPLocalSearchBox :is(.shell, .search-bar, .result) {
-  border-radius: 2px !important;
+  border-radius: var(--radius) !important;
 }
 .VPLocalSearchBox .search-input {
   font-family: inherit;
@@ -415,7 +422,7 @@
   text-transform: none;
 }
 .NotFound .link {
-  border-radius: 2px !important;
+  border-radius: var(--radius) !important;
 }
 
 /* Without scripts, VitePress sets no `.dark`: the code takes its dark colours

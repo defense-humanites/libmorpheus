@@ -43,11 +43,14 @@ html[data-code="c"] .snippet:not([data-has~="c"]) > .variant[data-first] {
 .snippet {
   margin: 20px 0;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface-raised);
 }
 .vp-doc .snippet div[class*="language-"] {
   margin: 0;
   border: 0;
+  /* The frame's own, so that it keeps its corners. */
+  background: none;
 }
 .snippet .lang {
   display: none;
@@ -104,7 +107,7 @@ html[data-code="wasm"] .snippet .packages {
   height: 28px;
   padding: 0 10px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--radius-small);
   color: var(--ink-muted);
   font-size: 13px;
   font-weight: 500;
@@ -122,6 +125,7 @@ html[data-code="wasm"] .package[data-pick="wasm"] {
   .vp-doc .snippet {
     margin-inline: -24px;
     border-inline: 0;
+    border-radius: 0;
   }
   .snippet .tabs {
     padding-inline: 12px;

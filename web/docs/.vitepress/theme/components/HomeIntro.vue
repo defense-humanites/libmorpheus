@@ -61,7 +61,7 @@ h1 img {
 .action {
   padding: 12px 24px;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   color: var(--ink);
   font-weight: 600;

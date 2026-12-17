@@ -19,6 +19,10 @@
   --link-hover: #4a3020;
   --focus-ring: #6b4423;
   --accent: #a67c52;
+  /* The corners of an interface: controls and frames, then what is inside a
+     line of text or a frame. */
+  --radius: 4px;
+  --radius-small: 3px;
   --face-title: "Instrument Serif", Georgia, serif;
   --face-text: Inter, system-ui, sans-serif;
   --face-greek: "Noto Serif Variable", Georgia, serif;
