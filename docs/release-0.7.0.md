@@ -109,9 +109,13 @@ under a Turkish locale.
 - SONAME major: **1**
 - Previous release tag: `v0.6.0`
 - Benchmark evidence: **accepted**
-- Pre-release Linux CI: pending (the tagged commit's run)
-- Pre-release platform qualification: pending (manual dispatch with
-  `package_artifacts` on the exact candidate commit)
+- Pre-release platform qualification: [passed on `8938f8b`](https://github.com/defense-humanites/libmorpheus/actions/runs/50090935344)
+  (the run of the release preparation's pull request)
+- Tagged Linux CI: [passed on `d47d3ab`](https://github.com/defense-humanites/libmorpheus/actions/runs/50099841364)
+- Tagged platform run and release publication: [passed on `d47d3ab`](https://github.com/defense-humanites/libmorpheus/actions/runs/50099841051)
+  (fourth attempt, see below)
+- Release: [`v0.7.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.7.0),
+  created on 2026-12-17 on `d47d3abc07fd6aaed536099e1511130a532aff80`
 
 ## Benchmark evidence
 
@@ -162,14 +166,57 @@ words, which take longer, as said above.
 This report replaces `benchmark-0.6.0.json` as the baseline of the next
 native release.
 
-## Remaining authorization
+## Publication record
 
-Before publication, a maintainer must:
+The tag was created by the maintainer on 2026-12-17 on `d47d3ab`, the merge
+of the accepted benchmark evidence. That commit descends from the measured
+revision `dad19fb` and differs from it only by that evidence, its
+documentation, and the checks that read it.
 
-1. dispatch the platform workflow with `package_artifacts` for the candidate
-   commit and inspect the three native archives;
-2. confirm the final tagged Linux CI and platform runs and record their links
-   above;
-3. explicitly authorize creation of `v0.7.0`, then of `wasm-v0.4.0` on the
-   same commit or a descendant with an unchanged runtime, and of
-   `data-v0.3.1`.
+No platform run was dispatched by hand on the candidate commit. The run of
+the release preparation's pull request qualified the same runtime sources.
+The Linux CI of `d47d3ab` on `main` was cancelled by the next merge, and the
+tag's own runs replaced it: Linux CI and WebAssembly passed at their first
+attempt.
+
+The platform run took four attempts, and the tag never moved:
+
+1. The `apple-silicon` job waited fifteen minutes without a macOS runner and
+   was cancelled, as for 0.6.0. The other qualification jobs passed.
+2. Apple Silicon passed. GitHub refused the creation of the release (403).
+   The documentation site (#122) had been merged after the tagged commit, and
+   it changes files of `.github/workflows/`: a workflow token cannot create a
+   release on a tag whose workflow files differ from those of `main`.
+3. The publication job was run again, with the same refusal.
+4. The maintainer created the release from his machine, with the archives of
+   the run and the evidence and notes of the tag. The job then found the
+   release complete, with its eight files.
+
+`releasing.md` now says to merge no workflow change before the publications
+end.
+
+The release carries the three native archives and their digests, plus the
+accepted benchmark report and its sidecar:
+
+| Asset | SHA-256 |
+|---|---|
+| `libmorpheus-0.7.0-Linux-x86_64-glibc.tar.gz` | `75aaa4e699f5db538f6ca4d03a42c32b737ab2936be7fff177ebd7cb858c661b` |
+| `libmorpheus-0.7.0-Linux-aarch64-glibc.tar.gz` | `de2518653e0262c05becc678885e6350b0d9671ee38a80d8a80458fe1d8baf80` |
+| `libmorpheus-0.7.0-macOS-arm64.tar.gz` | `35d0df9731cff4231d001b158f3e6f9d3bcfd45751346cda911cf8f71f28d225` |
+| `benchmark-0.7.0.json` | `ea296b3059ec404abf0749b010c93a72ab26dada89789d5712a08658cb446698` |
+
+After publication, the four files were downloaded and checked against their
+sidecars. The library of the Linux x86-64 archive was exercised through the
+Python binding of the tree:
+
+- δίδωμι generates 3,317 records, with one record skipped;
+- καταβάλλω generates 5,825 records, 3,040 with `exclude_preverb_variants`;
+- *Verbum* and VERBVM give *verbum*, VOLVIT gives *volo* and *volvo*, and IAM
+  gives *Ia* and *jam*.
+
+The archive's `cruncher` runs from the directory where it is unpacked.
+
+WebAssembly binding 0.4.0 and data package 0.3.1 were tagged afterwards on
+`9c0ac2e`, the merge of the site, whose runtime and packages are those of
+`d47d3ab`; see [`release-wasm-0.4.0.md`](release-wasm-0.4.0.md) and
+[`release-data-0.3.1.md`](release-data-0.3.1.md).

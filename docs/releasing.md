@@ -268,6 +268,16 @@ never moves, and a wrong publication is corrected by a new version.
   completed from a maintainer's machine with
   `sh tools/backfill-binding-releases.sh` (`gh` with the `workflow` scope),
   which attaches the registry files verified against the registry's digests.
+- For the same reason, merge nothing that changes `.github/workflows/` from
+  the moment a commit is chosen for a tag until its release is published. If
+  it happened, running the job again does not help, and the tag must not move.
+  A binding tag not pushed yet goes on the new `main`, if the runtime and the
+  packages are unchanged there. For a native tag already pushed, download the
+  run's `libmorpheus-native-*` artifacts, add the benchmark evidence of the
+  tag, check the digests of the eight files, and create the release from a
+  maintainer's machine with `gh release create <tag> --verify-tag --latest`
+  (`workflow` scope). Then re-run the failed job, which accepts a complete
+  release (see [release-0.7.0.md](release-0.7.0.md#publication-record)).
 - Integrate the release-preparation branch into `main` with a normal merge
   commit. Do not squash or rebase when the branch contains reviewable release
   history that must remain visible.
