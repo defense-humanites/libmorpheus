@@ -10,6 +10,7 @@ on:
       - 'CMakeLists.txt'
       - 'CMakePresets.json'
       - 'Dockerfile'
+      - 'test/test-cruncher-runs.cmake'
       - 'test/test-fixtures.cmake'
       - 'test/test-installed-package.cmake'
       - 'test/test-installed-pkgconfig.cmake'
