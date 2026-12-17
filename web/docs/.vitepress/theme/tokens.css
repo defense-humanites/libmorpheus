@@ -12,6 +12,9 @@
 :root {
   --surface: #e9e1d2;
   --surface-raised: #f1ebdf;
+  /* The crown of the mark, thinned to carry text: warnings. */
+  --surface-notice: #ecdbbd;
+  --ink-notice: #6b4423;
   --line: #cdbfa8;
   --ink: #2a2219;
   --ink-muted: #5c4a36;
@@ -35,6 +38,8 @@
   :root {
     --surface: #2a2219;
     --surface-raised: #362c21;
+    --surface-notice: #4a3928;
+    --ink-notice: #e8d1a6;
     --line: #4a3e30;
     --ink: #f0e2c6;
     --ink-muted: #c9b8a0;

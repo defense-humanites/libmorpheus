@@ -41,7 +41,7 @@
   --vp-custom-block-info-bg: var(--surface-raised);
   --vp-custom-block-info-border: var(--line);
   --vp-custom-block-info-text: var(--ink);
-  --vp-custom-block-warning-bg: var(--surface-raised);
+  --vp-custom-block-warning-bg: var(--surface-notice);
   --vp-custom-block-warning-border: var(--accent);
   --vp-custom-block-warning-text: var(--ink);
   --vp-custom-block-tip-code-bg: var(--surface);
@@ -204,6 +204,20 @@
 }
 .custom-block .custom-block-title {
   font-weight: 600;
+}
+/* A warning also has a sign, so that its colour is not alone to tell it. */
+.custom-block.warning .custom-block-title {
+  color: var(--ink-notice);
+}
+.custom-block.warning .custom-block-title::before {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-right: 8px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 20h18.4Z'/%3E%3Cpath d='M12 10.5v4.2M12 17.4v.1'/%3E%3C/svg%3E") center / contain no-repeat;
+  vertical-align: -3px;
 }
 
 /* Tables on the raised surface, headed by small capitals, as wide as the text
