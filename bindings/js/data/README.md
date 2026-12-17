@@ -87,7 +87,7 @@ scripts next to the compiled tables. The runtime reads, per language,
 `stemsrc/{vbs.cmp.ml,lemlist}` (where the dataset has them; Perseids Latin
 has no `lemlist`), plus `gener.index` at the stemlib root for
 Greek generation. `--subset runtime` writes exactly that: 275 files and
-10 MiB for Perseids (both languages), 156 files and 19 MiB for Alpheios
+10 MiB for Perseids (both languages), 156 files and 20 MiB for Alpheios
 with `gener.index`. `isRuntimeFile(path, languages)` exposes the predicate.
 
 ## Feeding the WebAssembly binding

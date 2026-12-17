@@ -98,7 +98,7 @@ mkdir -p bindings/js/wasm/dist
 cp build/wasm/wasm/morpheus.mjs build/wasm/wasm/morpheus.wasm bindings/js/wasm/dist/
 ```
 
-`morpheus.wasm` is about 150 KiB; `morpheus.mjs` is the Emscripten loader.
+`morpheus.wasm` is about 163 KiB; `morpheus.mjs` is the Emscripten loader.
 Configuring with `-DBUILD_TESTING=ON` additionally compiles the native C test
 suite to WebAssembly so that `ctest` runs it under Node.js against the same
 object code; see [docs/wasm.md](https://github.com/defense-humanites/libmorpheus/blob/main/docs/wasm.md).
@@ -159,8 +159,8 @@ stemsrc/vbs.cmp.ml  stemsrc/lemlist        (when the dataset has them)
 ```
 
 plus `<root>/gener.index` for Greek generation. In the Perseids stemlib that is
-about 3 MiB for Latin and 8 MiB for Greek; the qualified Greek generation index
-adds 11 MiB. `@libmorpheus/data --subset runtime --manifest` writes exactly
+about 3 MiB for Latin and 7 MiB for Greek; the qualified Greek generation index
+adds 14 MiB. `@libmorpheus/data --subset runtime --manifest` writes exactly
 this set with a `stemlib-manifest.json` listing every file's path, size and
 SHA-256; the facade takes any iterable of `[path, bytes]`, and
 `fetchStemlib()` takes the manifest's paths.
@@ -356,12 +356,12 @@ language trees you ship. Points that matter on this platform:
 - **Size.** Workers count the uncompressed bundle, with a 64 MiB limit and no
   compressed limit. The Latin subset bundles to about 2.9 MiB in total
   (measured with `wrangler deploy --dry-run`); Latin plus Greek plus the Greek
-  generation index stays around 22 MiB. Data modules keep the data versioned
+  generation index stays around 24 MiB. Data modules keep the data versioned
   with the code; for larger datasets, R2 or Static Assets fetched at `init()`
   are the alternative, at the price of network time on the first request.
 - **Memory.** An isolate has 128 MB for the JavaScript heap and WebAssembly
-  memory together. One instance with both languages holds about 11 MiB of
-  data plus the analyzer's working memory; keep a single instance per isolate
+  memory together. One instance with both languages holds about 10 MiB of
+  data, 24 MiB with the index, plus the analyzer's working memory; keep a single instance per isolate
   and do not create per-request contexts.
 - **CPU time.** A warm analysis is on the order of a millisecond; the first
   request also pays initialization. On the Free plan the limit is 10 ms per
