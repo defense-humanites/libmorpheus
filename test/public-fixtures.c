@@ -180,6 +180,39 @@ main(void)
     static const char *const seeds[] = { "a", "'", "que", "est", "V", NULL };
     check_long_words(context,seeds);
   }
+  /*
+   * A capital V is first read as a consonant before a vowel, which it never
+   * was (issue #130), then as the vowel it stands for elsewhere.
+   */
+  {
+    static const struct { const char *word, *lemma; } capitals[] = {
+      { "Verbum", "verbum" }, { "Vir", "vir" }, { "VIRTUS", "virtus" },
+      { "DIVUS", "divus" }, { "Virumque", "vir" },
+      { "Vbi", "ubi" }, { "Vtinam", "utinam" }, { "Vrbs", "urbs" },
+      { "VRBS", "urbs" }, { "VIRTVS", "virtus" }, { "CORNV", "cornu" },
+      { "ABEQVITO", "ab-equito" }, { "VERGILIUS", "Vergilius" },
+      { "SERVVS", "servus#1" }, { "VVLT", "volo#1" }, { "VVA", "uva" },
+      { "VERSVVM", "versus#3" }, { "Uir", "vir" },
+      /* In capitals, both readings: volvit and voluit, calvius and Calvius. */
+      { "VOLVIT", "volvo" }, { "VOLVIT", "volo#1" },
+      { "CALVIUS", "calvus#1" }, { "CALVIUS", "Calvius" }
+    };
+    size_t i;
+
+    for(i=0;i<sizeof capitals/sizeof capitals[0];i++)
+      assert(lemma_voice_count(context,capitals[i].word,0,capitals[i].lemma,
+                               MORPHEUS_VOICE_NONE) >= 1);
+  }
+  /* No analysis comes twice, under v and under u. */
+  assert(analysis_count(context,"VACUUS",0) ==
+         analysis_count(context,"vacuus",0));
+  assert(analysis_count(context,"Vacuus",0) ==
+         analysis_count(context,"vacuus",0));
+  /* With one capital, the second reading is tried only if the first fails. */
+  assert(analysis_count(context,"Volui",0) == 2);
+  assert(lemma_voice_count(context,"Volui",0,"volo#1",
+                           MORPHEUS_VOICE_NONE) == 1);
+  assert(analysis_count(context,"Verbum",strict) == 0);
   morpheus_close(context);
   return(0);
 }

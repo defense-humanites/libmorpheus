@@ -50,5 +50,34 @@ int main(void)
     assert(morpheus_latin_can_retry_j("ier"));
     assert(morpheus_latin_can_retry_j("iur"));
   }
+  assert(morpheus_latin_all_capitals("VIR"));
+  assert(!morpheus_latin_all_capitals("Vir"));
+  assert(!morpheus_latin_all_capitals("V"));
+  assert(!morpheus_latin_all_capitals(""));
+  {
+    static const struct { const char *word, *spellings[3]; } words[] = {
+      { "VIRTVS", { "virtus", "virtus", "uirtus" } },
+      { "Vbi", { "ubi", "ubi", "ubi" } },
+      { "ABEQVITO", { "abeqvito", "abeqvito", "abequito" } },
+      { "SERVVS", { "servus", "seruus", "seruus" } },
+      { "VERSVVM", { "versvum", "versuum", "uersuum" } },
+      { "VVA", { "uva", "uva", "uua" } },
+      { "CORNV", { "cornu", "cornu", "cornv" } },
+      { "VV", { "vu", "uu", "uv" } },
+      { "V", { "u", "u", "v" } },
+      { "", { "", "", "" } }
+    };
+    char out[16];
+    char tiny[4];
+    int way;
+
+    for (i = 0; i < sizeof words/sizeof words[0]; ++i)
+      for (way = 0; way < MORPHEUS_LATIN_V_SPELLINGS; ++way) {
+        morpheus_latin_spell_v(out,words[i].word,sizeof out,way);
+        assert(!strcmp(out,words[i].spellings[way]));
+      }
+    morpheus_latin_spell_v(tiny,"VIRTVS",sizeof tiny,MORPHEUS_LATIN_V_SERVUS);
+    assert(!strcmp(tiny,"vir"));
+  }
   return 0;
 }

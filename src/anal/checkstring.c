@@ -1,6 +1,7 @@
 #include "anal_internal.h"
 #include "../morphlib/runtime_context_internal.h"
 #include "checkstring.proto.h"
+#include "checkgenwds.proto.h"
 #include "latin_spelling_internal.h"
 static int checkstring4(gk_word *);
 static void add_apostrvowel(char *, char *, char *);
@@ -310,6 +311,86 @@ static const enclitic_word ItalianSuff[] = {
 };
 
 
+/*
+ * Whether two analyses are the same once u and v are spelled alike.
+ */
+static int same_but_for_v(gk_analysis *left, gk_analysis *right)
+{
+  gk_analysis first = *left;
+  gk_analysis second = *right;
+
+  morpheus_latin_v_to_u(workword_of(&first));
+  morpheus_latin_v_to_u(workword_of(&second));
+  morpheus_latin_v_to_u(endstring_of(&first));
+  morpheus_latin_v_to_u(endstring_of(&second));
+  return(equiv_anal(&first,&second));
+}
+
+/*
+ * Analyze a capitalized Latin word that holds a v.
+ *
+ * The stem library writes the consonant with a v, but a capital V may also
+ * stand for the vowel (Vbi, ABEQVITO). The spellings to try, in order, are
+ * those of morpheus_latin_spell_v(): first as a consonant where it can be
+ * one, last as the vowel Morpheus always took it for. Each is looked up in
+ * lowercase, then with a capital, as a proper noun.
+ *
+ * - Where a small letter is left, the first spelling that has an analysis
+ *   ends the search. The caller tries the vowel itself, after this returns 0.
+ * - In a word all in capitals every V is ambiguous (VOLVIT is both volvit
+ *   and voluit): all the spellings are tried. The analyses that only repeat
+ *   one of an earlier spelling are dropped.
+ *
+ * Returns the number of analyses added. The workword is left as written.
+ */
+static int check_latin_capital_v(gk_word *Gkword, const char *written)
+{
+  char spellings[MORPHEUS_LATIN_V_SPELLINGS][MAXWORDSIZE];
+  char proper[MAXWORDSIZE];
+  const int capitals = morpheus_latin_all_capitals(written);
+  const int tried = capitals ? MORPHEUS_LATIN_V_SPELLINGS
+                             : MORPHEUS_LATIN_V_VOWEL;
+  const int first = totanal_of(Gkword);
+  int n, i, j, kept, before;
+
+  for( n = 0; n < tried; n++ ) {
+    char *spelling = spellings[n];
+
+    /* the vowel alone is no new reading: leave it to the caller */
+    if( n == MORPHEUS_LATIN_V_VOWEL && totanal_of(Gkword) == first ) break;
+
+    morpheus_latin_spell_v(spelling,written,MAXWORDSIZE,n);
+    /* a spelling already read would only find its own analyses again */
+    for( i = 0; i < n; i++ )
+      if( !strcmp(spelling,spellings[i]) ) break;
+    if( i < n ) continue;
+
+    before = totanal_of(Gkword);
+    set_workword(Gkword,spelling);
+    if( checkstring4(Gkword) <= 0 ) {
+      Xstrncpy(proper,spelling,MAXWORDSIZE);
+      proper[0] = (char)toupper((unsigned char)proper[0]);
+      if( strcmp(proper,written) ) {
+	set_workword(Gkword,proper);
+	checkstring4(Gkword);
+      }
+    }
+    if( !capitals && totanal_of(Gkword) > before ) break;
+
+    for( i = kept = before; i < totanal_of(Gkword); i++ ) {
+      for( j = first; j < before; j++ )
+	if( same_but_for_v(analysis_of(Gkword)+i,analysis_of(Gkword)+j) )
+	  break;
+      if( j < before ) continue;
+      if( kept != i ) analysis_of(Gkword)[kept] = analysis_of(Gkword)[i];
+      kept++;
+    }
+    set_totanal(Gkword,kept);
+  }
+  set_workword(Gkword,written);
+  return(totanal_of(Gkword)-first);
+}
+
 int checkstring3(gk_word *Gkword)
 {
   char saveword[MAXWORDSIZE];
@@ -356,6 +437,10 @@ int checkstring3(gk_word *Gkword)
      * be able to set STRICT_CASE
      * grc -- 8/14/93
      */
+    if( cur_lang() == LATIN && strpbrk(saveword,"vV") ) {
+      if( (rval=check_latin_capital_v(Gkword,saveword)) > 0 )
+	return(rval);
+    }
     if( cur_lang() == LATIN || cur_lang() == ITALIAN ) {
       *string = (char)tolower((unsigned char)*string);
       /*

@@ -26,6 +26,15 @@ the corpus.
   now leave room for it. The length accepted is unchanged (#135).
 - A Greek word that begins with an accent (`/k`) no longer reads one byte
   before a buffer.
+- Latin words with a consonantal *V* are analyzed when capitalized: *Verbum*,
+  *Vir*, *VIRTUS*, *DIVUS* (#130). The capital is read as a consonant where
+  it can be one, and otherwise as the vowel it has always been taken for
+  (*Vbi*, *VRBS*). A word all in capitals gets both readings, since VOLVIT is
+  both *volvit* and *voluit*. A capital *U* written for the consonant is read
+  the same way (*Uir*, *UIRTUS*). Lowercase words, and calls with
+  `MORPHEUS_OPTION_STRICT_CASE`, are unchanged. Enclitics are still not
+  found on a word in capitals (*VIRTUSQUE*), nor *I* read there for *j*
+  (*INIVRIA*).
 
 ## [0.6.0] - 2026-11-17
 
