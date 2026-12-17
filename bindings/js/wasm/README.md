@@ -304,12 +304,16 @@ compatibility_date = "2026-10-01"
 
 [[rules]]
 type = "Data"
-globs = [
-  "**/*.table", "**/nomind", "**/nomind.lindex", "**/vbind", "**/vbind.lindex",
-  "**/nendind", "**/vbendind", "**/*.out", "**/derivind",
-  "**/vbs.cmp.ml", "**/lemlist", "**/gener.index",
-]
+globs = ["**/data/**"]
 fallthrough = true
+```
+
+The rule names the directory of the data, `src/data/`, rather than its files:
+some have no extension, or one that no other rule covers, and a file that no
+rule matches makes the bundling fail. Acquire the data there:
+
+```sh
+npx @libmorpheus/data --dataset perseids --subset runtime --manifest --output src/data
 ```
 
 ```js
@@ -343,8 +347,23 @@ export default {
 ```
 
 `stemlib-manifest.mjs` is a generated file with one `import` per data file and
-the `[path, buffer]` array; generate it from the directory listing of the
-language trees you ship. Points that matter on this platform:
+the `[path, buffer]` array. This script makes it from the manifest of the data;
+run it again when the data change:
+
+```js
+// make-stemlib-manifest.mjs
+import { readFile, writeFile } from "node:fs/promises";
+
+const { files } = JSON.parse(await readFile("src/data/stemlib-manifest.json", "utf8"));
+await writeFile("src/stemlib-manifest.mjs", [
+  ...files.map(({ path }, i) => `import f${i} from ${JSON.stringify(`./data/${path}`)};`),
+  "export const stemlibEntries = [",
+  ...files.map(({ path }, i) => `  [${JSON.stringify(path)}, f${i}],`),
+  "];\n",
+].join("\n"));
+```
+
+Points that matter on this platform:
 
 - **Initialize once per isolate.** The memoized `init()` above runs on the
   first request and is reused by every later request in that isolate.
