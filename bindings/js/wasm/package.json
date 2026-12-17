@@ -29,7 +29,10 @@
       "types": "./index.d.ts",
       "import": "./index.mjs"
     },
-    "./module": "./dist/morpheus.mjs",
+    "./module": {
+      "types": "./module.d.ts",
+      "import": "./dist/morpheus.mjs"
+    },
     "./morpheus.wasm": "./dist/morpheus.wasm"
   },
   "sideEffects": false,
@@ -42,7 +45,8 @@
     "dist/morpheus.wasm",
     "index.d.ts",
     "index.mjs",
-    "internal/version.mjs"
+    "internal/version.mjs",
+    "module.d.ts"
   ],
   "scripts": {
     "test": "node --test test/*.test.js",

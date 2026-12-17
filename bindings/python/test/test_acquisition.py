@@ -144,6 +144,13 @@ class NativeAcquisitionTest(TemporaryDirectoryTest):
             acquire_native(output, fetch=fetch, host=HOST)
         self.assertFalse(output.exists())
 
+    def test_refuses_what_is_not_an_archive(self) -> None:
+        page = b"<html>Sign in to the network</html>"
+        output = self.parent / "runtime"
+        with self.assertRaisesRegex(AcquisitionError, "not a valid gzip archive"):
+            acquire_native(output, fetch=native_fetcher(page, sidecar_for(page)), host=HOST)
+        self.assertFalse(output.exists())
+
     def test_refuses_an_unsafe_redirect_and_an_existing_output(self) -> None:
         compressed = gzip.compress(native_archive())
         fetch = Fetcher({

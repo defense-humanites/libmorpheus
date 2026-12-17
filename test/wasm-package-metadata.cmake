@@ -146,11 +146,13 @@ if(NOT json_error)
 endif()
 string(JSON npm_default_import GET "${npm_config}" exports . import)
 string(JSON npm_default_types GET "${npm_config}" exports . types)
-string(JSON npm_module_export GET "${npm_config}" exports ./module)
+string(JSON npm_module_export GET "${npm_config}" exports ./module import)
+string(JSON npm_module_types GET "${npm_config}" exports ./module types)
 string(JSON npm_wasm_export GET "${npm_config}" exports ./morpheus.wasm)
 if(NOT npm_default_import STREQUAL "./index.mjs" OR
    NOT npm_default_types STREQUAL "./index.d.ts" OR
    NOT npm_module_export STREQUAL "./dist/morpheus.mjs" OR
+   NOT npm_module_types STREQUAL "./module.d.ts" OR
    NOT npm_wasm_export STREQUAL "./dist/morpheus.wasm")
   message(FATAL_ERROR "Unexpected npm package exports")
 endif()
@@ -159,7 +161,7 @@ endif()
 # two license texts the module needs.
 set(expected_npm_files
     LICENSE LICENSES NOTICE README.md dist/morpheus.mjs dist/morpheus.wasm
-    index.d.ts index.mjs internal/version.mjs)
+    index.d.ts index.mjs internal/version.mjs module.d.ts)
 string(JSON npm_files_count ERROR_VARIABLE json_error
        LENGTH "${npm_config}" files)
 if(json_error)
@@ -245,7 +247,7 @@ endif()
 foreach(required IN ITEMS
         LICENSE LICENSES/EMSCRIPTEN.txt LICENSES/MPL-2.0.txt NOTICE README.md
         index.d.ts index.mjs internal/version.mjs jsr.json jsr.json.license
-        package.json package.json.license tools/bootstrap-npm.mjs
+        module.d.ts package.json package.json.license tools/bootstrap-npm.mjs
         test/bootstrap-npm.test.js test/rewrite-wasm-imports.py
         test/wasm.test.js)
   if(NOT EXISTS "${binding_dir}/${required}")
@@ -258,7 +260,7 @@ file(GLOB binding_root_files
      "${binding_dir}/*")
 set(expected_root_files
     LICENSE NOTICE README.md index.d.ts index.mjs jsr.json jsr.json.license
-    package.json package.json.license)
+    module.d.ts package.json package.json.license)
 foreach(root_file IN LISTS binding_root_files)
   list(FIND expected_root_files "${root_file}" expected_at)
   if(expected_at EQUAL -1)
@@ -321,7 +323,8 @@ endforeach()
 # expectation lists themselves against a future edit that would ship
 # development files.
 foreach(packaged IN ITEMS LICENSE LICENSES NOTICE README.md dist/morpheus.mjs
-        dist/morpheus.wasm index.d.ts index.mjs internal/version.mjs)
+        dist/morpheus.wasm index.d.ts index.mjs internal/version.mjs
+        module.d.ts)
   if(packaged MATCHES "^(tools|test)/")
     message(FATAL_ERROR
       "WebAssembly package lists must not ship tools/ or test/: ${packaged}")

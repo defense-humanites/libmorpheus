@@ -151,7 +151,10 @@ def _gunzip_limited(compressed: bytes, limit: int, description: str) -> bytes:
     size = 0
     data = compressed
     while data:
-        chunk = decompressor.decompress(data, _CHUNK)
+        try:
+            chunk = decompressor.decompress(data, _CHUNK)
+        except zlib.error as error:
+            raise AcquisitionError(f"{description} is not a valid gzip archive: {error}") from error
         size += len(chunk)
         if size > limit:
             raise AcquisitionError(f"{description} exceeds size limit once decompressed")

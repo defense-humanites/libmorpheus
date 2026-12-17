@@ -57,6 +57,74 @@ test("module reports the expected ABI and layouts", async () => {
   assert.equal(morpheus.statusMessage(MorpheusStatus.Ok).length > 0, true);
 });
 
+test("a module that cannot be instantiated rejects the promise", { timeout: 10_000 }, async () => {
+  // (module (import "x" "y" (func))): an import that no loader supplies
+  const wasmModule = new WebAssembly.Module(new Uint8Array([
+    0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 2, 7, 1, 1, 120, 1, 121, 0, 0,
+  ]));
+  await assert.rejects(createMorpheus({ moduleUrl, wasmModule }));
+});
+
+test("mounting a missing or an occupied directory says so", async () => {
+  const morpheus = await createMorpheus({ moduleUrl });
+  const failure = (reason) => (error) =>
+    error instanceof MorpheusError && error.status === MorpheusStatus.StemlibError &&
+    error.message.includes(reason);
+  assert.throws(() => morpheus.mountDirectory("/nonexistent-morpheus"), failure("no such directory"));
+  morpheus.mountDirectory(stemlibRoot);
+  assert.throws(() => morpheus.mountDirectory(stemlibRoot), failure("already mounted"));
+});
+
+test("writeStemlib takes any iterable of entries", async () => {
+  const morpheus = await createMorpheus({ moduleUrl });
+  const entries = new Map([["Latin/a", "a"], ["Latin/b", "b"]]);
+  const given = {
+    map: entries,
+    iterator: entries.entries(),
+    generator: (function* () { yield* entries; })(),
+    array: [...entries],
+    object: Object.fromEntries(entries),
+  };
+  for (const [name, value] of Object.entries(given)) {
+    const root = morpheus.writeStemlib(value, `/${name}`);
+    assert.equal(morpheus.fs.readFile(`${root}/Latin/b`, { encoding: "utf8" }), "b", name);
+  }
+});
+
+test("fetchStemlib resolves a relative address against the page", async () => {
+  const morpheus = await createMorpheus({ moduleUrl });
+  const requested = [];
+  const options = {
+    fetch: async (url) => {
+      requested.push(String(url));
+      return new Response("a");
+    },
+  };
+  await assert.rejects(morpheus.fetchStemlib("./stemlib/", ["Latin/a"], options), TypeError);
+  globalThis.location = { href: "https://example.org/app/page.html" };
+  try {
+    await morpheus.fetchStemlib("./stemlib", ["Latin/a"], options);
+  } finally {
+    delete globalThis.location;
+  }
+  assert.deepEqual(requested, ["https://example.org/app/stemlib/Latin/a"]);
+});
+
+test("generate() refuses a filter that is not a number", async () => {
+  const morpheus = await createMorpheus({ moduleUrl });
+  const context = morpheus.open({
+    stemlib: morpheus.mountDirectory(stemlibRoot),
+    language: MorpheusLanguage.Greek,
+  });
+  try {
+    for (const tense of ["present", Number.NaN, 1.5, -1]) {
+      assert.throws(() => context.generate("lu/w", { tense }), /^TypeError: tense must be/);
+    }
+  } finally {
+    context.close();
+  }
+});
+
 test("a precompiled WebAssembly.Module is instantiated without fetching", async () => {
   const wasmModule = await WebAssembly.compile(
     readFileSync(new URL("./morpheus.wasm", moduleUrl)),

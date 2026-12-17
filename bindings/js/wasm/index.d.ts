@@ -198,7 +198,7 @@ export class MorpheusContext {
   analyzeCompat(betaCode: string, flags?: number): MorpheusCompatOutput;
   generate(lemma: string, options?: MorpheusGenerationOptions): MorpheusGenerations;
   close(): void;
-  [Symbol.dispose]?(): void;
+  [Symbol.dispose](): void;
 }
 
 /** Minimal view of the Emscripten module used by the facade. */
