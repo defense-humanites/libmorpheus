@@ -67,17 +67,24 @@ for (const form of greek.generate("lo/gos", { number: 2 })) {
 
 ```c
 /* ἔλυσα: its lemma, its augment, its stem, and its ending */
-morpheus_analysis a;
+const char *form = "e)/lusa";
 morpheus_result *result = NULL;
-morpheus_analyze(greek, (const uint8_t *)"e)/lusa", 7, 0, &result);
-for (size_t i = 0; i < morpheus_result_count(result); i++)
-  if (morpheus_result_get(result, i, &a) == MORPHEUS_OK)
+morpheus_analysis a;
+
+morpheus_analyze(
+  greek, (const uint8_t *)form, strlen(form), 0, &result);
+
+for (size_t i = 0; i < morpheus_result_count(result); i++) {
+  if (morpheus_result_get(result, i, &a) == MORPHEUS_OK) {
     printf("%s %s %s %s\n", a.lemma, a.augment, a.stem, a.ending);
+  }
+}
+
 morpheus_result_free(result);
 // → lu/w e) lu_s a
 ```
 
-The library finds the lemma and the grammar of a Greek or Latin word: ἔλυσα, here in [Beta Code](/guide/greek-text), is the first person singular of the aorist indicative active of λύω. The other way round, it [generates](/guide/generation) the forms of a Greek lemma.
+The library finds the lemma and the grammar of a Greek or Latin word: ἔλυσα, here in [Beta Code](/guide/greek-text), is the first person singular of the aorist indicative active of λύω. The other way round, it [generates](/guide/generation) the forms of a Greek lemma. Here, `greek` is a context, already open on its data: [Getting started](/guide/getting-started) gives the whole program.
 
 <div class="ways">
 
