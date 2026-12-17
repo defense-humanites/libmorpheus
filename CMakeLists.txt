@@ -2119,6 +2119,17 @@ if(BUILD_TESTING)
     morpheus_public_fixture_test PRIVATE morpheus morpheus_build_options
   )
   add_test(NAME public_fixtures COMMAND morpheus_public_fixture_test)
+  if(NOT EMSCRIPTEN)
+    add_executable(morpheus_public_fork_test test/public-fork.c)
+    target_compile_definitions(
+      morpheus_public_fork_test
+      PRIVATE MORPHEUS_TEST_STEMLIB="${PROJECT_SOURCE_DIR}/stemlib"
+    )
+    target_link_libraries(
+      morpheus_public_fork_test PRIVATE morpheus morpheus_build_options
+    )
+    add_test(NAME public_fork COMMAND morpheus_public_fork_test)
+  endif()
   add_executable(
     morpheus_public_parallel_context_test
     test/public-parallel-contexts.c
