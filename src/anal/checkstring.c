@@ -348,15 +348,15 @@ static int same_but_for_v(gk_analysis *left, gk_analysis *right)
 }
 
 /*
- * Give a lowercase spelling of a capitalized Latin word all the analyses it
- * has when it is written so, with its preverbs in u, its i's for j's, and
- * its enclitics: only checkstring4() is run on the other capitalized words.
+ * Give a capitalized Latin word all the analyses that it has in another
+ * spelling, in lowercase or as a proper noun, with its preverbs in u, its i's
+ * for j's, and its enclitics.
  *
  * These last resorts may find something in a spelling that is not the right
  * one. Unless anything is set, they only run on a word that has an analysis
  * without them. Returns whether the spelling has one.
  */
-static int check_latin_lowercase(gk_word *Gkword, const char *spelling, int anything)
+static int check_latin_spelling(gk_word *Gkword, const char *spelling, int anything)
 {
   const int before = totanal_of(Gkword);
 
@@ -384,7 +384,7 @@ static int check_latin_last_resort(gk_word *Gkword, const char *written)
     morpheus_latin_spell_v(spelling,written,sizeof spelling,n);
     if( !strcmp(spelling,previous) ) continue;
     Xstrncpy(previous,spelling,MAXWORDSIZE);
-    found = check_latin_lowercase(Gkword,spelling,1);
+    found = check_latin_spelling(Gkword,spelling,1);
   }
   set_workword(Gkword,written);
   return(found);
@@ -430,12 +430,11 @@ static int check_latin_capital_v(gk_word *Gkword, const char *written)
     if( i < n ) continue;
 
     before = totanal_of(Gkword);
-    if( !check_latin_lowercase(Gkword,spelling,0) ) {
+    if( !check_latin_spelling(Gkword,spelling,0) ) {
       Xstrncpy(proper,spelling,MAXWORDSIZE);
       proper[0] = (char)toupper((unsigned char)proper[0]);
       if( strcmp(proper,written) ) {
-	set_workword(Gkword,proper);
-	checkstring4(Gkword);
+	check_latin_spelling(Gkword,proper,0);
       }
     }
     if( !capitals && totanal_of(Gkword) > before ) break;
@@ -541,7 +540,7 @@ static int check_spellings(gk_word *Gkword, int first_j, int changed, int nested
 
     if( cur_lang() == LATIN ) {
       Xstrncpy(workword,string,(int)sizeof workword);
-      if( check_latin_lowercase(Gkword,workword,0) ) {
+      if( check_latin_spelling(Gkword,workword,0) ) {
 	set_workword(Gkword,saveword);
 	return(totanal_of(Gkword));
       }
@@ -561,7 +560,7 @@ static int check_spellings(gk_word *Gkword, int first_j, int changed, int nested
 	}
 	if( cur_lang() == LATIN ) {
 	  Xstrncpy(workword,string,(int)sizeof workword);
-	  if( check_latin_lowercase(Gkword,workword,0) ) {
+	  if( check_latin_spelling(Gkword,workword,0) ) {
 	    set_workword(Gkword,saveword);
 	    return(totanal_of(Gkword));
 	  }
@@ -572,7 +571,17 @@ static int check_spellings(gk_word *Gkword, int first_j, int changed, int nested
 	  return(rval);
         }
 	*string = (char)toupper((unsigned char)*string);
-	if ((rval = checkstring4(Gkword)) > 0 )
+	if( cur_lang() == LATIN ) {
+	  /* IUS is Ius, the proper noun, and jus: go on as for Ius */
+	  Xstrncpy(workword,string,(int)sizeof workword);
+	  if( strcmp(workword,saveword) &&
+	      check_latin_spelling(Gkword,workword,0) ) {
+	    set_workword(Gkword,saveword);
+	    return(totanal_of(Gkword));
+	  }
+	  /* what the word has as written does not end the search */
+	  rval = 0;
+	} else if ((rval = checkstring4(Gkword)) > 0 )
 	{
 	  set_workword(Gkword,saveword);
 	  return(rval);

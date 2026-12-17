@@ -276,7 +276,11 @@ main(void)
       { "INIVRIA", "injuria" }, { "Conuersio", "conversio" },
       { "CONUERSIO", "conversio" }, { "Aduersus", "adversus" },
       { "Inuenitur", "invenio" }, { "SERUUS", "servus#1" },
-      { "VIRTUSQUE", "virtus" }, { "QVAMVIS", "quamvis" }
+      { "VIRTUSQUE", "virtus" }, { "QVAMVIS", "quamvis" },
+      /* In capitals, the proper noun does not hide the common word. */
+      { "IAM", "jam" }, { "IAM", "Ia" }, { "IUS", "jus" },
+      { "IVS", "jus" }, { "IUS", "Ius" }, { "CAUA", "cavus" },
+      { "Niniue", "Ninive" }
     };
     size_t i;
 

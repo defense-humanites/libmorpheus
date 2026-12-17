@@ -53,9 +53,12 @@ the corpus.
   both *volvit* and *voluit*. A capital *U* written for the consonant is read
   the same way (*Uir*, *UIRTUS*). Lowercase words, and calls with
   `MORPHEUS_OPTION_STRICT_CASE`, are unchanged.
-- A capitalized Latin word has the analyses of the same word in lowercase,
-  with its consonants written *u* and *i* and its enclitics: *Iniuria*,
-  *Conuersio*, *INIVRIA*, *VIRTUSQUE* had none (#143).
+- A capitalized Latin word is also read as the same word in lowercase, with
+  its consonants written *u* and *i* and its enclitics: *Iniuria*,
+  *Conuersio*, *INIVRIA*, *VIRTUSQUE* had no analysis (#143). In capitals, a
+  proper noun no longer hides the common word: *IAM* and *IUS* only gave *Ia*
+  and *Ius*. A few rare words still lack some readings of the lowercase
+  (*LATINE*, as a participle of *fero*).
 - A Latin word made of many *i* no longer keeps the analyzer busy for hours.
   At most two of them are read as *j* at once (#142).
 - The installed `cruncher` finds `libmorpheus` in the `lib` directory beside
