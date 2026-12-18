@@ -80,8 +80,16 @@ a {
 .edit:hover {
   color: var(--link);
 }
-/* Where the line is too short, the logo goes under its words. */
+/* Where the line is too short, the logo goes under its words, and shrinks if
+   it must. */
 @media (max-width: 479px) {
+  .association:not(.home) {
+    flex-wrap: nowrap;
+  }
+  .association:not(.home) :is(.project, .project a, picture) {
+    min-width: 0;
+    max-width: 100%;
+  }
   .association:not(.home) .project {
     flex-direction: column;
     align-items: flex-start;
@@ -95,7 +103,10 @@ a {
 }
 img {
   width: auto;
+  max-width: 100%;
   height: 36px;
+  object-fit: contain;
+  object-position: left;
   pointer-events: none;
 }
 </style>
