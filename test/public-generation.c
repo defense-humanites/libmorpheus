@@ -145,6 +145,28 @@ static void write_file(const char *path, const char *buffer, size_t size)
   assert(!fclose(file));
 }
 
+/* A relative path still serves after a change of directory (issue #160). */
+static void check_relative_path(const char *root)
+{
+#ifdef HAVE_DESCRIPTOR_LIMIT
+  morpheus_context *reference=open_context(root);
+  const size_t expected=generated_count(reference,"a)polu/w");
+  morpheus_context *context;
+  char previous[4096];
+
+  morpheus_close(reference);
+  assert(getcwd(previous,sizeof previous));
+  assert(!chdir(root));
+  context=open_context(".");
+  assert(!chdir("/"));
+  assert(generated_count(context,"a)polu/w")==expected);
+  morpheus_close(context);
+  assert(!chdir(previous));
+#else
+  (void)root;
+#endif
+}
+
 /*
  * Cuts a data file once the context is open, when only keep bytes are left,
  * then restores it: the request fails, and the next one is complete. root is
@@ -1039,6 +1061,7 @@ int main(int argc, char **argv)
            MORPHEUS_INVALID_ARGUMENT);
     morpheus_close(context);
   }
+  check_relative_path(argv[1]);
   check_unreadable_files(argv[1],"a)polu/w",NULL,0);
   check_unreadable_files(argv[1],"a)polu/w",NULL,1);
   check_unreadable_files(argv[1],"a)polu/w","lo/gos",0);

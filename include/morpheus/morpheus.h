@@ -446,6 +446,11 @@ MORPHEUS_API const char *morpheus_status_message(morpheus_status status);
  * structure and is therefore preferred by FFI bindings. The path must not
  * contain an embedded NUL. Required files for the selected language are
  * checked before the context is created. On success, the caller owns *context.
+ *
+ * A relative path is resolved against the current directory once, here: the
+ * process may change directory afterwards. It stays relative, and so needs
+ * the same directory, when the absolute path would take 448 bytes or more. The
+ * files are read when a word first needs them, and must stay in place.
  */
 MORPHEUS_API morpheus_status morpheus_open_path(
     uint32_t abi_version, const uint8_t *stemlib_path,

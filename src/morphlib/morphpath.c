@@ -110,7 +110,11 @@ void MorphPathName(char *shorts, char *full)
 			s++;
 		}
 	} else if (DIRCHAR == '/' ) {
-		s=full;
+		/*
+		 * Only the name of the data file: a directory of the stemlib
+		 * path may have a colon in its name.
+		 */
+		s=full+strlen(s);
 		while(*s) {
 			if( *s == ':' ) *s = DIRCHAR;
 			s++;

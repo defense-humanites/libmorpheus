@@ -1962,6 +1962,26 @@ if(BUILD_TESTING)
       "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
       -P "${PROJECT_SOURCE_DIR}/test/public-generation.cmake"
   )
+  # The Emscripten tests run on files of the host, with its directories.
+  if(NOT EMSCRIPTEN)
+    add_executable(
+      morpheus_public_stemlib_path_test
+      test/public-stemlib-path.c
+    )
+    target_link_libraries(
+      morpheus_public_stemlib_path_test
+      PRIVATE morpheus morpheus_build_options
+    )
+    add_test(
+      NAME public_stemlib_path
+      COMMAND
+        "${CMAKE_COMMAND}"
+        -DMORPHEUS_PUBLIC_STEMLIB_PATH_TEST=$<TARGET_FILE:morpheus_public_stemlib_path_test>
+        -DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib
+        -DMORPHEUS_PUBLIC_STEMLIB_PATH_WORK_DIR=${PROJECT_BINARY_DIR}/test-public-stemlib-path
+        -P "${PROJECT_SOURCE_DIR}/test/public-stemlib-path.cmake"
+    )
+  endif()
   add_executable(
     morpheus_public_preverb_table_test
     test/public-preverb-table.c
