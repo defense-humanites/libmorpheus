@@ -7,7 +7,8 @@
  * nextpreverb() finds its place in the table again by the raw preverb it
  * last returned, so each must come once: with a line given twice, it would
  * return the same preverb forever. A second line for a raw preverb is
- * ignored.
+ * ignored. The order of the table still counts: the first reading that
+ * works is kept, so the longer of two preverbs should come first.
  */
 static int drop_repeated_preverbs(gk_string *table, int count)
 {

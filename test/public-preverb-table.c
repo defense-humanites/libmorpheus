@@ -25,6 +25,7 @@ static void count_analyses(const char *root, size_t *counts)
   morpheus_context *context=NULL;
   morpheus_result *result=NULL;
   char chain[32];
+  size_t length;
   size_t i;
 
   assert(morpheus_open(&config,&context)==MORPHEUS_OK);
@@ -38,11 +39,13 @@ static void count_analyses(const char *root, size_t *counts)
    * More preverbs than the engine has room to name: the word is no compound.
    * Their names were written past their buffer.
    */
-  memset(chain,'e',27);
-  memcpy(chain+27,"fero",5);
-  assert(morpheus_analyze(context,(const uint8_t *)chain,strlen(chain),0,
-                          &result)==MORPHEUS_OK);
-  morpheus_result_free(result);
+  for(length=15;length!=28;length++) {
+    memset(chain,'e',length);
+    memcpy(chain+length,"fero",5);
+    assert(morpheus_analyze(context,(const uint8_t *)chain,strlen(chain),0,
+                            &result)==MORPHEUS_OK);
+    morpheus_result_free(result);
+  }
   morpheus_close(context);
 }
 
