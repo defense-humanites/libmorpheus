@@ -224,7 +224,9 @@ main(void)
     }
     assert(analysis_count(context,"*)axilleu/s",0) > 0);
     assert(analysis_count(context,"autos",MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
-    assert(analysis_count(context,"ai+dws",MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
+    /* Not ai)dw/s: the diaeresis parts the two vowels. */
+    assert(lemma_voice_count(context,"\"ai+dws",MORPHEUS_OPTION_IGNORE_ACCENTS,
+                             "a)idh/s",MORPHEUS_VOICE_NONE) > 0);
   }
   /* A crasis at the head of a sentence (issue #155). */
   assert(analysis_count(context,"*ka)gw/",0) ==
