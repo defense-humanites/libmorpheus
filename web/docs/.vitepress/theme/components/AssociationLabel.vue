@@ -80,20 +80,22 @@ a {
 .edit:hover {
   color: var(--link);
 }
-/* Where the line is too short, the logo goes under its words, and shrinks if
-   it must. */
+/* Where the line is too short, the logo goes under it. */
 @media (max-width: 479px) {
   .association:not(.home) {
-    flex-wrap: nowrap;
-  }
-  .association:not(.home) :is(.project, .project a, picture) {
-    min-width: 0;
-    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
   }
   .association:not(.home) .project {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    display: contents;
+  }
+  .association:not(.home) .project a {
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: start;
+  }
+  .edit {
+    grid-area: 1 / 2;
   }
 }
 @media print {
@@ -103,10 +105,7 @@ a {
 }
 img {
   width: auto;
-  max-width: 100%;
   height: 36px;
-  object-fit: contain;
-  object-position: left;
   pointer-events: none;
 }
 </style>
