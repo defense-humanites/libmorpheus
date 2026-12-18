@@ -2,7 +2,6 @@
 
 import DefaultTheme from "vitepress/theme";
 import type { Theme } from "vitepress";
-import "@fontsource/instrument-serif/400-italic.css";
 import Layout from "./Layout.vue";
 import HomeIntro from "./components/HomeIntro.vue";
 import "./tokens.css";

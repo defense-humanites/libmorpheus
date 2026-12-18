@@ -35,6 +35,26 @@ const PICK_LANGUAGE = `(() => {
   document.documentElement.dataset.code = known.includes(picked) ? picked : "python";
 })();`;
 
+/**
+ * Cloudflare Web Analytics: visits counted without cookies, on the published
+ * site alone, whose build runs in the CI. The beacon counts each change of
+ * address as a view of a page: those that stay on the page, a title of the
+ * outline or a language in `?code=`, are hidden from it. `async`: the script
+ * runs when it comes, and holds back none of the page's.
+ */
+const ANALYTICS: HeadConfig[] = process.env.CI === undefined ? [] : [
+  ["script", {}, `window.navigation?.addEventListener("navigate", (event) => {
+  const { sameDocument, url } = event.destination;
+  if (sameDocument && new URL(url).pathname === location.pathname) event.stopImmediatePropagation();
+});`],
+  ["script", {
+    type: "module",
+    async: "",
+    src: "https://static.cloudflareinsights.com/beacon.min.js",
+    "data-cf-beacon": '{"token": "c219fdf36cf749968b0083a27bbf086d"}',
+  }],
+];
+
 /** Without scripts: every variant, with its name, and no selector to press. */
 const WITHOUT_SCRIPTS = `.language-select, .snippet .tabs { display: none !important; }
 .snippet > .variant, .only { display: block !important; }
@@ -119,6 +139,7 @@ export default async () =>
           "libmorpheus: a modernization of the Morpheus morphological analyzer for Ancient Greek and Latin. C, Python, Node.js, WebAssembly.",
       }],
       ["meta", { name: "twitter:card", content: "summary_large_image" }],
+      ...ANALYTICS,
     ],
     markdown: {
       theme: CODE_THEMES as never,
@@ -134,7 +155,13 @@ export default async () =>
       publicDir: "public",
       server: { fs: { allow: ["../.."] } },
     },
-    transformHead({ pageData }): HeadConfig[] {
+    // VitePress lays out the header beside the sidebar once its scripts run:
+    // the page has it from the start, so that the header does not move.
+    transformHtml(code, _id, { pageData }) {
+      if (pageData.isNotFound || pageData.frontmatter.sidebar === false) return;
+      return code.replace('class="VPNavBar"', 'class="VPNavBar has-sidebar"');
+    },
+    transformHead({ pageData, assets }): HeadConfig[] {
       if (pageData.isNotFound || pageData.relativePath === "404.md") {
         return [["meta", { name: "robots", content: "noindex" }]];
       }
@@ -142,7 +169,13 @@ export default async () =>
       const markdown: HeadConfig[] = path === "" ? [] : [
         ["link", { rel: "alternate", type: "text/markdown", href: `${SITE}/${path}.md` }],
       ];
+      // The home page has no title in this face, but leads to pages that do.
+      const title = assets.find((file) => /instrument-serif-latin-400-italic\.[\w-]+\.woff2$/.test(file));
+      const fonts: HeadConfig[] = title === undefined ? [] : [
+        ["link", { rel: path === "" ? "prefetch" : "preload", href: title, as: "font", type: "font/woff2", crossorigin: "" }],
+      ];
       return [
+        ...fonts,
         ...markdown,
         ["link", { rel: "canonical", href: `${SITE}/${path}` }],
         ["meta", { property: "og:url", content: `${SITE}/${path}` }],
@@ -177,10 +210,7 @@ export default async () =>
       ],
       sidebar: await sidebar(),
       outline: { level: [2, 3], label: "On this page" },
-      editLink: {
-        pattern: `${REPOSITORY}/edit/main/web/docs/content/:path`,
-        text: "Edit this page",
-      },
+      docFooter: { prev: "Previous", next: "Next" },
       socialLinks: [
         { icon: "github", link: REPOSITORY, ariaLabel: "Source on GitHub" },
         { icon: "pypi", link: "https://pypi.org/project/libmorpheus/", ariaLabel: "PyPI" },

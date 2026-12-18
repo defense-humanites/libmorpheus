@@ -348,9 +348,65 @@
 .VPSidebarItem.level-1.is-active > .item > .link > .text {
   font-weight: 600;
 }
-.pager-link {
-  border-radius: var(--radius) !important;
-  background: var(--surface-raised);
+/* The previous and the next pages: their titles, in the face of titles, each
+   under its direction. */
+.VPDocFooter .prev-next {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  border-top-color: var(--line);
+  padding-top: 22px;
+}
+.VPDocFooter .pager-link {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+}
+.VPDocFooter .pager-link .desc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.VPDocFooter .pager-link.next .desc {
+  flex-direction: row-reverse;
+}
+.VPDocFooter .pager-link .desc::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12H3M9 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: translate 0.2s;
+}
+.VPDocFooter .pager-link.next .desc::before {
+  rotate: 180deg;
+}
+.VPDocFooter .pager-link .title {
+  margin-top: 4px;
+  font-family: var(--face-title);
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.VPDocFooter .pager-link:hover .title {
+  color: var(--link-hover);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .VPDocFooter .pager-link.prev:hover .desc::before {
+    translate: -3px;
+  }
+  .VPDocFooter .pager-link.next:hover .desc::before {
+    translate: 3px;
+  }
+}
+@media (min-width: 640px) {
+  .VPDocFooter .pager-link .title {
+    font-size: 28px;
+  }
 }
 
 /* The home page: its example in one centred column. */
