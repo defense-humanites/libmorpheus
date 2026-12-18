@@ -355,9 +355,9 @@ LISTALL counts move.
 | Three extensions: LISTALL forms recognized | 856,699 | 856,760 |
 | Forms recognized beyond the baseline | 21,358 | 21,358 |
 
-Both sides gain the same 59 baseline forms and two more forms move from
-lost to recognized under every candidate; the number of forms recognized
-beyond the baseline does not change. The counts of the new runtime are
+The baseline recognizes 59 more forms; each candidate recognizes 61 more of
+them, so two forms leave the lost under every candidate. The number of
+forms recognized beyond the baseline does not change. The counts of the new runtime are
 pinned: `ORIGINAL_ROWS` in the candidate qualifier, and the three baseline
 comparisons in the residual loss attribution.
 
