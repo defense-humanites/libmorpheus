@@ -210,6 +210,8 @@ main(void)
   assert(lemma_voice_count(context,"*(anh/r",0,"a)nh/r",
                            MORPHEUS_VOICE_NONE) == 1);
   assert(analysis_count(context,"*ka)gw/",strict) == 0);
+  /* In Beta Code, ? is the dot below an uncertain letter (issue #161). */
+  assert(analysis_count(context,"lo/?gos",0) == 1);
   /* A preverb of which nothing is left without its accents. */
   assert(analysis_count(context,"/k",0) == 0);
   morpheus_close(context);
@@ -287,6 +289,19 @@ main(void)
     for(i=0;i<sizeof capitals/sizeof capitals[0];i++)
       assert(lemma_voice_count(context,capitals[i].word,0,capitals[i].lemma,
                                MORPHEUS_VOICE_NONE) >= 1);
+  }
+  /* A question mark ends a word as a full stop does (issue #161). */
+  {
+    static const char *const marked[] = {
+      "nostra", "nostra?", "nostra.", "nostra?!", "\"nostra?\""
+    };
+    size_t i;
+
+    for(i=0;i<sizeof marked/sizeof marked[0];i++)
+      assert(analysis_count(context,marked[i],0) == 3);
+    assert(analysis_count(context,"Verbum?",0) ==
+           analysis_count(context,"Verbum",0));
+    assert(analysis_count(context,"?",0) == 0);
   }
   /* No analysis comes twice, under v and under u. */
   assert(analysis_count(context,"VACUUS",0) ==

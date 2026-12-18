@@ -21,6 +21,9 @@ the corpus.
 
 - Python package: `libmorpheus-data --languages` keeps only the languages
   named in the `full` subset too, as `@libmorpheus/data` 0.3.1 does (#124).
+- A question mark is left out of a word, as the other punctuation marks are
+  (#161): `nostra?` had no analysis. In Beta Code, `?` is the dot below an
+  uncertain letter, and is left out too (`lo/?gos`).
 - Node.js binding: `generate()` refuses a filter that is not one of the
   numeric values; it took `NaN` for no filter (#148).
 - Node.js binding: a second `close()` waits like the first (#149), and the

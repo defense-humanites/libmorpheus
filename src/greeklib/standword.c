@@ -7,8 +7,12 @@
  * february 1987
  */
 
+/*
+ * '?' is a question mark in Latin; in Beta Code, the dot below a letter that
+ * the editor reads with doubt (the Greek question mark is ';').
+ */
 #define Is_junk(X) (X == ',' || X == '.' || X == ':' || X == ';' || X == '"' || X == '<' || \
-	X == '>' || X == '[' || X == ']' || X == '^' || X ==  '-')
+	X == '>' || X == '[' || X == ']' || X == '^' || X ==  '-' || X == '?')
 
 #include "standword.proto.h"
 	/*
