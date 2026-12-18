@@ -116,10 +116,11 @@ static morpheus_status validate_stemlib(const char *root, int language)
 /*
  * A copy of path, made absolute when it is relative: the files are opened
  * when a word first needs them, and the process may have changed directory.
- * The path stays as given when the current directory cannot be read, or when
- * the whole would be too long for the files under it. NULL: no memory.
+ * The path stays as given when the current directory cannot be read, when the
+ * whole would be too long for the files under it, or when it does not lead to
+ * them (a parent directory closed to the user). NULL: no memory.
  */
-static char *copy_stemlib_path(const char *path)
+static char *copy_stemlib_path(const char *path, int language)
 {
   char directory[MAXPATHNAME];
   size_t directory_length=0;
@@ -140,6 +141,8 @@ static char *copy_stemlib_path(const char *path)
   if(!copy) return(NULL);
   memcpy(copy,directory,directory_length);
   memcpy(copy+directory_length,path,path_length+1);
+  if(directory_length && validate_stemlib(copy,language) != MORPHEUS_OK)
+    memcpy(copy,path,path_length+1);
   return(copy);
 }
 
@@ -160,7 +163,7 @@ morpheus_status morpheus_open(const morpheus_config *config, morpheus_context **
   if(stemlib_status != MORPHEUS_OK) return(stemlib_status);
   runtime=morpheus_runtime_context_create();
   if(!runtime) return(MORPHEUS_NO_MEMORY);
-  runtime->stemlib_path=copy_stemlib_path(config->stemlib_path);
+  runtime->stemlib_path=copy_stemlib_path(config->stemlib_path,language);
   if(!runtime->stemlib_path) { morpheus_runtime_context_destroy(runtime); return(MORPHEUS_NO_MEMORY); }
   morpheus_runtime_context_set_language(runtime,language);
   /* Public contexts report failures by status, never on standard error. */

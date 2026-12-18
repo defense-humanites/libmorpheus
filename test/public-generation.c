@@ -167,6 +167,40 @@ static void check_relative_path(const char *root)
 #endif
 }
 
+/* The data moved while a context is open: the request fails. */
+static void check_moved_data(const char *root)
+{
+  char path[1024];
+  char moved[1024];
+  morpheus_context *context=open_context(root);
+  morpheus_generation_result *result=NULL;
+  size_t expected;
+
+  assert(morpheus_generate(context,(const uint8_t *)"lo/gos",6,NULL,
+                           &result)==MORPHEUS_OK);
+  morpheus_generation_result_free(result);
+  result=NULL;
+  assert(snprintf(path,sizeof path,"%s/Greek",root) < (int)sizeof path);
+  assert(snprintf(moved,sizeof moved,"%s/Moved",root) < (int)sizeof moved);
+  assert(!rename(path,moved));
+  assert(morpheus_generate(context,(const uint8_t *)"lu/w",4,NULL,
+                           &result)==MORPHEUS_STEMLIB_ERROR);
+  assert(!result);
+  assert(!rename(moved,path));
+  assert(morpheus_generate(context,(const uint8_t *)"lu/w",4,NULL,
+                           &result)==MORPHEUS_OK);
+  expected=morpheus_generation_result_count(result);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
+
+  context=open_context(root);
+  assert(morpheus_generate(context,(const uint8_t *)"lu/w",4,NULL,
+                           &result)==MORPHEUS_OK);
+  assert(morpheus_generation_result_count(result)==expected);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
+}
+
 /*
  * Cuts a data file once the context is open, when only keep bytes are left,
  * then restores it: the request fails, and the next one is complete. root is
@@ -1068,6 +1102,7 @@ int main(int argc, char **argv)
   check_unreadable_files(argv[1],"lo/gos","lu/w",0);
 
   /* An ending table that is there and cannot be read is not a missing one. */
+  check_moved_data(argv[4]);
   check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",0);
   check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",100);
   /* Tables of text, cut inside the first field of their first line. */

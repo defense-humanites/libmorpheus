@@ -449,8 +449,12 @@ MORPHEUS_API const char *morpheus_status_message(morpheus_status status);
  *
  * A relative path is resolved against the current directory once, here: the
  * process may change directory afterwards. It stays relative, and so needs
- * the same directory, when the absolute path would take 448 bytes or more. The
- * files are read when a word first needs them, and must stay in place.
+ * the same directory, when the absolute path would take 448 bytes or more, or
+ * when the current directory cannot be reached by its absolute path.
+ *
+ * The files are read when a word first needs them, and must stay in place.
+ * When they are gone, analysis fails with MORPHEUS_INTERNAL_ERROR and
+ * generation with MORPHEUS_STEMLIB_ERROR.
  */
 MORPHEUS_API morpheus_status morpheus_open_path(
     uint32_t abi_version, const uint8_t *stemlib_path,
