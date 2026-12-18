@@ -11,8 +11,8 @@
  * Turkish one, tolower('I') is not 'i', and *In* had no analysis. Python
  * applies the locale of the user when it starts.
  *
- * Emscripten has the C locale only: its modules keep the functions of the
- * system, and so the bytes that are checked in.
+ * The functions of Emscripten are ASCII in every locale: its modules keep
+ * them, and so the bytes that are checked in.
  */
 
 #include <ctype.h>

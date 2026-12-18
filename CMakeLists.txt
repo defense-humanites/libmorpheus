@@ -1979,7 +1979,7 @@ if(BUILD_TESTING)
       "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
       -P "${PROJECT_SOURCE_DIR}/test/public-preverb-table.cmake"
   )
-  # Emscripten has the C locale only.
+  # The <ctype.h> of Emscripten is ASCII in every locale.
   if(NOT EMSCRIPTEN)
     add_executable(morpheus_public_locale_test test/public-locale.c)
     target_link_libraries(

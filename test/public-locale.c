@@ -2,10 +2,14 @@
 
 /*
  * The analyses do not depend on the locale of the process (issue #159). The
- * locales to try come as arguments; those the system lacks are left out.
+ * locales to try come as arguments. Those the system lacks are left out, and
+ * those where its own tolower('I') is 'i': they would prove nothing. Where
+ * none is left, public_symbols still checks that the library calls nothing
+ * that follows the locale.
  */
 
 #include <assert.h>
+#include <ctype.h>
 #include <locale.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -49,7 +53,7 @@ int main(int argc, char **argv)
   count_analyses(argv[1],expected);
   for(i=0;i!=WORDS;i++) assert(expected[i]);
   for(locale=2;locale!=argc;locale++) {
-    if(!setlocale(LC_ALL,argv[locale])) continue;
+    if(!setlocale(LC_ALL,argv[locale]) || tolower('I')=='i') continue;
     tried++;
     count_analyses(argv[1],counts);
     for(i=0;i!=WORDS;i++) assert(counts[i]==expected[i]);
