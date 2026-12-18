@@ -9,6 +9,7 @@
 
 #include <assert.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 #include <morpheus/morpheus.h>
@@ -120,6 +121,68 @@ static void check_unreadable_files(const char *root, const char *lemma,
 #else
   (void)root; (void)lemma; (void)first; (void)descriptors;
 #endif
+}
+
+/* The size of the file, read into buffer. */
+static size_t read_file(const char *path, char *buffer, size_t capacity)
+{
+  FILE *file=fopen(path,"rb");
+  size_t size;
+
+  assert(file);
+  size=fread(buffer,1,capacity,file);
+  assert(size && size < capacity && !ferror(file));
+  fclose(file);
+  return(size);
+}
+
+static void write_file(const char *path, const char *buffer, size_t size)
+{
+  FILE *file=fopen(path,"wb");
+
+  assert(file);
+  assert(fwrite(buffer,1,size,file)==size);
+  assert(!fclose(file));
+}
+
+/*
+ * Cuts a data file once the context is open, when only keep bytes are left,
+ * then restores it: the request fails, and the next one is complete. root is
+ * a copy of the data, which the test may change.
+ */
+static void check_cut_file(const char *root, const char *name,
+                           const char *lemma, size_t keep)
+{
+  static char content[1 << 20];
+  char path[1024];
+  morpheus_context *context=open_context(root);
+  morpheus_generation_result *result=NULL;
+  size_t expected;
+  size_t size;
+
+  assert(snprintf(path,sizeof path,"%s/Greek/%s",root,name) <
+         (int)sizeof path);
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_OK);
+  expected=morpheus_generation_result_count(result);
+  assert(expected);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
+
+  context=open_context(root);
+  size=read_file(path,content,sizeof content);
+  assert(keep < size);
+  write_file(path,content,keep);
+  result=NULL;
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_STEMLIB_ERROR);
+  assert(!result);
+  write_file(path,content,size);
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_OK);
+  assert(morpheus_generation_result_count(result)==expected);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
 }
 
 /*
@@ -982,11 +1045,11 @@ int main(int argc, char **argv)
   check_unreadable_files(argv[1],"lo/gos","lu/w",0);
 
   /* An ending table that is there and cannot be read is not a missing one. */
-  context=open_context(argv[4]);
-  assert(morpheus_generate(context,(const uint8_t *)"lo/gos",6,NULL,
-                           &result)==MORPHEUS_STEMLIB_ERROR);
-  assert(!result);
-  morpheus_close(context);
+  check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",0);
+  check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",100);
+  /* Tables of text, cut inside the first field of their first line. */
+  check_cut_file(argv[4],"rule_files/raw_preverbs.table","a)polu/w",2);
+  check_cut_file(argv[4],"rule_files/stemtypes.table","a)polu/w",2);
 
   /* No compound could be generated: the request says so. */
   context=open_context(argv[3]);

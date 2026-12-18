@@ -21,10 +21,11 @@ the corpus.
 
 - `morpheus_generate()` fails with `MORPHEUS_STEMLIB_ERROR` when it cannot
   open or read a data file, for example because the process has no file
-  descriptor left, or because an ending table is truncated (#158). It returned a part of the paradigm, or nothing, with a status
-  of success, and the context could then lack every compound verb, or their
-  variants, until it was closed; a lack of memory could also cost it some
-  variants. It also fails when the list of compound verbs,
+  descriptor left, or when it finds one damaged, such as an ending table cut
+  inside a record (#158). It returned a part of the paradigm, or nothing,
+  with a status of success, and the context could then lack every compound
+  verb, or their variants, until it was closed; a lack of memory could also
+  cost it some variants. It also fails when the list of compound verbs,
   `stemsrc/vbs.cmp.ml`, is missing or empty.
 - Python package: `libmorpheus-data --languages` keeps only the languages
   named in the `full` subset too, as `@libmorpheus/data` 0.3.1 does (#124).

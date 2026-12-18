@@ -140,10 +140,11 @@ Greek) and then reads lazily, by stem class and analysis path,
 `endtables/out/*.out`, `derivs/indices/derivind`, `stemsrc/vbs.cmp.ml`
 (compound verbs) and `stemsrc/lemlist` (dictionary entries), plus
 `gener.index` at the stemlib root for generation. A missing lazy file surfaces
-as an internal error on the forms that need it (for generation, a stemlib
-error when `stemsrc/vbs.cmp.ml` or `gener.index` is missing), so applications
-ship the whole set. Measured on the Perseids stemlib, that is about 3 MiB for Latin and 7 MiB
-for Greek. Under Node.js the facade mounts a host directory
+as an internal error on the forms that need it. Generation fails with a
+stemlib error when `stemsrc/vbs.cmp.ml` or `gener.index` is missing, but only
+skips, and counts, the records whose ending table is. Applications therefore
+ship the whole set. Measured on the Perseids stemlib, that is about 3 MiB for
+Latin and 7 MiB for Greek. Under Node.js the facade mounts a host directory
 (NODEFS) or places host bytes in MEMFS; in a browser it fetches the files
 into MEMFS from a manifest of paths. In both MEMFS cases the facade hands
 Emscripten the caller's arrays with `canOwn` rather than copying them (the

@@ -36,11 +36,10 @@ set(incomplete "${MORPHEUS_PUBLIC_GENERATION_WORK_DIR}/incomplete")
 file(MAKE_DIRECTORY "${incomplete}")
 file(COPY "${root}/" DESTINATION "${incomplete}")
 file(REMOVE "${incomplete}/Greek/stemsrc/vbs.cmp.ml")
-# The same data with an ending table that opens and cannot be read.
+# A copy whose files the test cuts and restores.
 set(damaged "${MORPHEUS_PUBLIC_GENERATION_WORK_DIR}/damaged")
 file(MAKE_DIRECTORY "${damaged}")
 file(COPY "${root}/" DESTINATION "${damaged}")
-file(WRITE "${damaged}/Greek/endtables/out/os_ou.out" "")
 
 execute_process(
   COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_PUBLIC_GENERATION_TEST}" "${root}" "${MORPHEUS_STEMLIB}" "${incomplete}" "${damaged}"
