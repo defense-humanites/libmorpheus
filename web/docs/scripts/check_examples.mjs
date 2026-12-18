@@ -22,7 +22,9 @@
  * The examples of a page are then run again one after the other, in one
  * program, as a reader who follows the page runs them: the first goes on from
  * Getting started, with `greek` alone, or is a whole program, and each sees
- * what those before it defined, opened, and closed.
+ * what those before it defined, opened, and closed. One that cannot run
+ * without those before it has `goes-on` after its language, and runs there
+ * alone.
  *
  * No line of a code block is wider than the column of text (76 columns).
  *
@@ -191,7 +193,9 @@ for (const { path, text } of await readPages()) {
       continue;
     }
     for (const variant of variantsOf(info)) {
-      jobs.push({ place, variant, code, name: `${path.replace(/\W/g, "_")}_${line}_${variant}` });
+      if (!info.includes("goes-on")) {
+        jobs.push({ place, variant, code, name: `${path.replace(/\W/g, "_")}_${line}_${variant}` });
+      }
       const key = `${path} ${variant}`;
       if (!pages.has(key)) pages.set(key, [[]]);
       const chains = pages.get(key);

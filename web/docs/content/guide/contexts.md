@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Contexts and threads"
 description: "How long to keep a context, how many to open, and how to analyze in parallel in Python, Node.js, WebAssembly, and C."
+keywords: "multithreading, multiprocessing, concurrency, parallel, pool"
 ---
 
 # Contexts and threads
