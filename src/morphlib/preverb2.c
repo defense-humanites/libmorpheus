@@ -471,8 +471,10 @@ int exp_preverb(char *rawpb, char *fullpb, gk_string *gstr)
     Xstrncpy(fullpb,rawpb,MAXWORDSIZE);
     return(1);
   }
-  if( fullpb == NULL ) 
+  if( fullpb == NULL ) {
+    tmppb[0] = 0;
     fullpb = tmppb;
+  }
   /*
      set_morphflag(morphflags_of(gstr),0);
      */
@@ -525,9 +527,20 @@ int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
 
     if( ! rval ) return(0);
     
-    if( *fullpb )
-      strncat(fullpb,",",MAXWORDSIZE);
-    strncat(fullpb,pblemma,MAXWORDSIZE);
+    /*
+     * fullpb holds MAXWORDSIZE bytes, and the preverbs take more room there
+     * than in the word (di is dia/ and a comma): when they do not fit,
+     * the word is no chain of preverbs.
+     */
+    {
+      size_t used = strlen(fullpb);
+
+      if( used + (used != 0) + strlen(pblemma) >= MAXWORDSIZE )
+	return(0);
+      if( used )
+	fullpb[used++] = ',';
+      strcpy(fullpb+used,pblemma);
+    }
     
     if( ! CombPbStem(preverb,str,(Dialect)0,morphflags_of(&Gstr))) {
       return(0);

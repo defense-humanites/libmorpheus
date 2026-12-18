@@ -23,6 +23,12 @@ the corpus.
   named in the `full` subset too, as `@libmorpheus/data` 0.3.1 does (#124).
 - Node.js binding: `generate()` refuses a filter that is not one of the
   numeric values; it took `NaN` for no filter (#148).
+- A `raw_preverbs.table` that gives a preverb twice, or a short one before a
+  longer one that begins with it, no longer makes the analysis loop forever
+  (#162). The data as distributed have neither.
+- The preverbs read in a long word are no longer written past their buffer:
+  some made-up words of 30 to 59 bytes, such as a preverb repeated many
+  times, gave an internal error.
 - Node.js binding: a second `close()` waits like the first (#149), and the
   types declare the methods that `using` needs (#152).
 - Python package: a download that is not an archive raises `AcquisitionError`
