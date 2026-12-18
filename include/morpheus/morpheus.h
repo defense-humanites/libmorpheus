@@ -490,7 +490,7 @@ MORPHEUS_API morpheus_status morpheus_analyze(
  * A source record that the engine cannot generate (for example, one whose
  * stem class has no ending table) is skipped rather than failing the request;
  * morpheus_generation_result_skipped_records() reports how many were. A data
- * file that cannot be opened fails it with MORPHEUS_STEMLIB_ERROR.
+ * file that cannot be opened or read fails it with MORPHEUS_STEMLIB_ERROR.
  */
 MORPHEUS_API morpheus_status morpheus_generate(
     morpheus_context *context, const uint8_t *lemma, size_t length,

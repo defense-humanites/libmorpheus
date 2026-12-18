@@ -374,7 +374,7 @@ no_memory:
 	return(NULL);
 
 invalid_index:
-	morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
+	morpheus_runtime_data_file_failed();
 	if (f) xFclose(f);
 	free(buffer);
 	free(pointers);

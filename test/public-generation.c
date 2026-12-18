@@ -62,6 +62,7 @@ static void generated_surfaces(morpheus_context *context, const char *lemma,
   morpheus_generation_result_free(result);
 }
 
+#ifdef HAVE_DESCRIPTOR_LIMIT
 static size_t generated_count(morpheus_context *context, const char *lemma)
 {
   morpheus_generation_result *result=NULL;
@@ -73,6 +74,7 @@ static size_t generated_count(morpheus_context *context, const char *lemma)
   morpheus_generation_result_free(result);
   return(count);
 }
+#endif
 
 /*
  * Without a file descriptor, or with a single one, a request gives every
@@ -232,7 +234,7 @@ int main(int argc, char **argv)
   size_t duals=0;
   size_t duplicates=0;
 
-  assert(argc==4);
+  assert(argc==5);
   assert(morpheus_generation_size()==sizeof(morpheus_generation));
   context=open_context(argv[1]);
   assert(morpheus_generate(context,canonicalized,sizeof canonicalized-1,NULL,
@@ -978,6 +980,13 @@ int main(int argc, char **argv)
   check_unreadable_files(argv[1],"a)polu/w",NULL,1);
   check_unreadable_files(argv[1],"a)polu/w","lo/gos",0);
   check_unreadable_files(argv[1],"lo/gos","lu/w",0);
+
+  /* An ending table that is there and cannot be read is not a missing one. */
+  context=open_context(argv[4]);
+  assert(morpheus_generate(context,(const uint8_t *)"lo/gos",6,NULL,
+                           &result)==MORPHEUS_STEMLIB_ERROR);
+  assert(!result);
+  morpheus_close(context);
 
   /* No compound could be generated: the request says so. */
   context=open_context(argv[3]);

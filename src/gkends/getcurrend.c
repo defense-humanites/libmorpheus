@@ -87,7 +87,7 @@ GetCurrentEndList(gk_string *gstr, int *lnump)
 	lno = get_endheader(f,&maxend);
 	if( lno <= 0 ) {
 		morpheus_runtime_diagnostic("problem with endfile [%s]\n", NameOfStemtype(stemtype_of(gstr)) );
-		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
+		morpheus_runtime_data_file_failed();
 		xFclose(f);
 		f = NULL;
 		return(NULL);
@@ -119,7 +119,7 @@ morpheus_runtime_context_current()->ending_cache_current, lno,
 
 		if (rval <= 0 ) {
 			morpheus_runtime_diagnostic("hey! fname [%s] wanted [%d] endings got [%d]!\n", fname, lno , i );
-			morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
+			morpheus_runtime_data_file_failed();
 			xFclose(f);
 			FreeGkString(CurEndList);
 			return(NULL);

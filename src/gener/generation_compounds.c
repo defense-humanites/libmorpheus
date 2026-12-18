@@ -122,6 +122,22 @@ compare_simples(const void *left, const void *right)
 	return order ? order : strcmp(a->source,b->source);
 }
 
+static void
+forget_variants(morpheus_compound_table *table)
+{
+	int preverb;
+	int variant;
+
+	for (preverb = 0; preverb < MAX_PREVERB_LEMMAS; preverb++)
+		for (variant = 0; variant < MAX_PREVERB_VARIANTS; variant++) {
+			free(table->variant_text[preverb][variant]);
+			free(table->variant_prefixes[preverb][variant]);
+		}
+	memset(table->variant_text,0,sizeof table->variant_text);
+	memset(table->variant_prefixes,0,sizeof table->variant_prefixes);
+	memset(table->variants,0,sizeof table->variants);
+}
+
 void
 morpheus_compound_table_destroy(morpheus_compound_table *table)
 {
@@ -139,23 +155,15 @@ morpheus_compound_table_destroy(morpheus_compound_table *table)
 	}
 	free(table->entries);
 	free(table->simples);
-	{
-		int preverb;
-		int variant;
-
-		for (preverb = 0; preverb < MAX_PREVERB_LEMMAS; preverb++)
-			for (variant = 0; variant < MAX_PREVERB_VARIANTS; variant++) {
-				free(table->variant_text[preverb][variant]);
-				free(table->variant_prefixes[preverb][variant]);
-			}
-	}
+	forget_variants(table);
 	free(table);
 }
 
 /*
  * A stemlib without a compound list, or without a preverb table, has no
- * compounds: the table stays empty and simple lemmas are unaffected. One
- * whose files could not be opened is not such a stemlib.
+ * compounds: the table stays empty and simple lemmas are unaffected (the
+ * public API asks for the list). One whose files could not be read is not
+ * such a stemlib.
  */
 static morpheus_compound_status
 build_table(morpheus_compound_table **built)
@@ -568,7 +576,8 @@ add_prefix(char **list, const char *letters, size_t length)
 /*
  * Reads rule_files/raw_preverbs.table: "raw preverb flags...". A missing
  * table leaves only the unaspirated variant, as a missing compound list
- * leaves no compound.
+ * leaves no compound. After a failure nothing is kept, and the next request
+ * reads the table again.
  */
 static morpheus_compound_status
 read_variants(morpheus_compound_table *table)
@@ -582,7 +591,6 @@ read_variants(morpheus_compound_table *table)
 		morpheus_runtime_context_clear_error(morpheus_runtime_context_current());
 		return MORPHEUS_COMPOUND_UNREADABLE;
 	}
-	table->variants_read = 1;
 	while (file && fgets(line,sizeof line,file)) {
 		char flags[256];
 		size_t flags_length = 0;
@@ -646,6 +654,7 @@ read_variants(morpheus_compound_table *table)
 				    copy_text(flags,flags_length);
 				if (!table->variant_text[preverb][known]) {
 					fclose(file);
+					forget_variants(table);
 					return MORPHEUS_COMPOUND_NO_MEMORY;
 				}
 				list->items[known].keys = table->variant_text[preverb][known];
@@ -660,12 +669,18 @@ read_variants(morpheus_compound_table *table)
 			    !add_prefix(&table->variant_prefixes[preverb][known],letters,
 			                letter_count)) {
 				fclose(file);
+				forget_variants(table);
 				return MORPHEUS_COMPOUND_NO_MEMORY;
 			}
 			list->items[known].prefixes =
 			    table->variant_prefixes[preverb][known];
 			break;
 		}
+	}
+	if (file && ferror(file)) {
+		fclose(file);
+		forget_variants(table);
+		return MORPHEUS_COMPOUND_UNREADABLE;
 	}
 	if (file)
 		fclose(file);
@@ -677,6 +692,7 @@ read_variants(morpheus_compound_table *table)
 		list->items[list->count].keys = UNASPIRATED_VARIANT;
 		list->items[list->count++].prefixes = NULL;
 	}
+	table->variants_read = 1;
 	return MORPHEUS_COMPOUND_OK;
 }
 

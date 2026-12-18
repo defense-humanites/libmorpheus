@@ -139,9 +139,10 @@ struct morpheus_runtime_context {
 	morpheus_runtime_error runtime_error;
 	/*
 	 * Set when a data file that may exist could not be opened (no file
-	 * descriptor left, no permission). Data may lack a file, and the callers
-	 * go on without it; generation must not go on without one it could not
-	 * read. Only generation looks at it, and clears it at each request.
+	 * descriptor left, no permission), or could not be read. Data may lack a
+	 * file, and the callers go on without it; generation must not go on
+	 * without one it could not read. Only generation looks at it, and clears
+	 * it at each request.
 	 */
 	int data_file_unreadable;
 	char volume_name[128];

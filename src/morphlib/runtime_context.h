@@ -24,6 +24,12 @@ void morpheus_runtime_context_clear_error(morpheus_runtime_context *context);
 morpheus_runtime_error morpheus_runtime_context_error(
     const morpheus_runtime_context *context);
 void morpheus_runtime_error_record(morpheus_runtime_error error);
+/*
+ * Records the internal error of a data file that is there and could not be
+ * read: a read error, an empty or truncated file, content that is not what
+ * the file should hold. Does nothing after a lack of memory.
+ */
+void morpheus_runtime_data_file_failed(void);
 
 /*
  * Diagnostics are the inherited front ends' messages on standard error. They

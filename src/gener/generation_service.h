@@ -18,7 +18,7 @@ typedef enum {
 	MORPHEUS_GENERATION_NO_MEMORY = 3,
 	MORPHEUS_GENERATION_ENGINE_ERROR = 4,
 	MORPHEUS_GENERATION_STOPPED = 5,
-	/* A data file could not be opened: the forms would be incomplete. */
+	/* A data file could not be read: the forms would be incomplete. */
 	MORPHEUS_GENERATION_UNREADABLE = 6
 } morpheus_generation_status;
 
