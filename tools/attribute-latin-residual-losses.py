@@ -56,6 +56,7 @@ NOTATION = str.maketrans('', '', '_^-')
 runtimes = sibling('qualify-latin-historical-source-candidate')
 EARLIER_RUNTIME = runtimes.EARLIER_RUNTIME
 PP_SU_RUNTIME = runtimes.PP_SU_RUNTIME
+CAPITALS_RUNTIME = runtimes.CAPITALS_RUNTIME
 QUALIFIED_BASELINE_COMPARISON = {
     ('f719a4e118195bc0d7696c30121a11495fac21cdfadb70ad95dd378443812463', EARLIER_RUNTIME): {'removed_rows': 38066, 'forms': 5766},
     ('d02f4bdb4a3a10c56ae25779cb5c4dd65d8f027d359d4d040daec05ce88944f0', EARLIER_RUNTIME): {'removed_rows': 37609, 'forms': 5497},
@@ -71,6 +72,11 @@ QUALIFIED_BASELINE_COMPARISON = {
     # receipt latin-combined-candidate-24b4d8b.json.
     ('71d680e7e90f27878712bc7304988e865956fec8ebc10d4dd0e9bc679b690963',
      PP_SU_RUNTIME): {'removed_rows': 26424, 'forms': 2647},
+    # Release 0.7.0 reads words in capitals: receipt latin-combined-candidate-8efa08d.json,
+    # for the combination, the two-extension and the three-extension candidates.
+    ('ec3fc3d4b154db5ad0b9df0d7f337716f7ceb7e94eea760857800fc5c74ed46e', CAPITALS_RUNTIME): {'removed_rows': 37919, 'forms': 5411},
+    ('bcf4f7f4daea22576e4b294d0d788fe8a0df9a5a04e971e12f003b29564e3bc2', CAPITALS_RUNTIME): {'removed_rows': 32736, 'forms': 4400},
+    ('71d680e7e90f27878712bc7304988e865956fec8ebc10d4dd0e9bc679b690963', CAPITALS_RUNTIME): {'removed_rows': 26475, 'forms': 2645},
 }
 
 

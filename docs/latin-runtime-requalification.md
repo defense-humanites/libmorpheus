@@ -335,6 +335,32 @@ A probe is a sample: an engine change that none of its words shows keeps
 the runtime's name. Such a change is still caught, after the LISTALL pass,
 by the pinned counts, as this one was.
 
+### Measurement on release 0.7.0 — `8efa08d`
+
+The [combined qualification](https://github.com/defense-humanites/libmorpheus/actions/runs/50370492667)
+dispatched on this runtime succeeds in 35 minutes
+([receipt](qualification/latin-combined-candidate-8efa08d.json)). Every
+source fingerprint and every extension stage is unchanged; only the
+LISTALL counts move.
+
+| Measure | Release 0.6.0 | Release 0.7.0 |
+| --- | ---: | ---: |
+| Original candidate, analysis rows | 2,102,153 | 2,102,630 |
+| Baseline forms recognized | 837,988 | 838,047 |
+| Baseline readings | 2,050,019 | 2,050,477 |
+| Combination: baseline forms not recognized | 5,413 | 5,411 |
+| Combination: baseline readings removed | 37,868 | 37,919 |
+| Two extensions: forms not recognized / readings removed | 4,402 / 32,685 | 4,400 / 32,736 |
+| Three extensions: forms not recognized / readings removed | 2,647 / 26,424 | 2,645 / 26,475 |
+| Three extensions: LISTALL forms recognized | 856,699 | 856,760 |
+| Forms recognized beyond the baseline | 21,358 | 21,358 |
+
+Both sides gain the same 59 baseline forms and two more forms move from
+lost to recognized under every candidate; the number of forms recognized
+beyond the baseline does not change. The counts of the new runtime are
+pinned: `ORIGINAL_ROWS` in the candidate qualifier, and the three baseline
+comparisons in the residual loss attribution.
+
 ## Limits
 
 The local counts of the first section come from synthetic forms on the

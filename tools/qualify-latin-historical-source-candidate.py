@@ -29,14 +29,16 @@ INDEXES={'nomind':'106592a19b3b34a343c271fadcc559cdef10363c0d7f4ea024a71ae613e1b
 # SHA-256 of that ending table, and the SHA-256 of the engine's analysis counts
 # over RUNTIME_PROBE, words chosen where the two changes show. The first entry is
 # the runtime of every receipt archived up to 8bfd450, the second was measured
-# on 69ba91c (releases 0.4.5 to 0.6.0).
+# on 69ba91c (releases 0.4.5 to 0.6.0), the third on 8efa08d (release 0.7.0).
 RUNTIME_TABLE='Latin/endtables/out/pp4.out'
 RUNTIME_PROBE=('amo','amavit','sum','est','dixit','laudatus','hortatur','arma','virumque','cano','qui','primus','ab','oris',
     'Roma','Troiae','Veteres','Victoria','Victoriae','Vaga','Vallibus','Variana','Vilia','Venatu','Virtutibus','Vipereos',
     'Vinctumque','Vexere','VINEAE','ARBITROVE','RAVI','DIST','INAN','noLis','voTVM','saPisti','praeTORIO')
 EARLIER_RUNTIME='62b662c86b1844f3c2b7cc02b4f7cf12535536c92c049aeb2f16766da30e751c+4ad279cd83c204c1c866ac8fb09b84e26c9bb2da7d6ee45e6aeba6a6a314940b'
 PP_SU_RUNTIME='3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9+4ad279cd83c204c1c866ac8fb09b84e26c9bb2da7d6ee45e6aeba6a6a314940b'
-ORIGINAL_ROWS={EARLIER_RUNTIME:2100530,PP_SU_RUNTIME:2102153}
+# Release 0.7.0, measured on 8efa08d: same table, another engine.
+CAPITALS_RUNTIME='3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9+dd27eb97323f2cc1295aa04a5de2a10bfb7e013b2b494c2ecdb70db929bbd492'
+ORIGINAL_ROWS={EARLIER_RUNTIME:2100530,PP_SU_RUNTIME:2102153,CAPITALS_RUNTIME:2102630}
 
 
 def runtime_probe(library,baseline):

@@ -139,7 +139,20 @@ class Attribution(unittest.TestCase):
         receipt = json.loads((Path(__file__).resolve().parents[1] / 'docs/qualification/latin-combined-candidate-83f4364.json').read_text())
         extended = receipt['latin_combined_candidate']['extension']['global_listall']['controlled_baseline_to_extended']
         self.assertEqual((extended['global_eleven_field_multisets']['removed_rows'], extended['lost_forms_diagnostic']['forms']), (32685, 4402))
+        # Release 0.7.0: the same candidates, the engine reading words in capitals.
+        capitals = attribution.CAPITALS_RUNTIME
+        self.assertEqual([attribution.qualified_comparison(sha, capitals) for sha in (eleven, two_extensions, combined.EXTENDED_SHA)],
+                         [{'removed_rows': 37919, 'forms': 5411}, {'removed_rows': 32736, 'forms': 4400}, {'removed_rows': 26475, 'forms': 2645}])
+        receipt = json.loads((Path(__file__).resolve().parents[1] / 'docs/qualification/latin-combined-candidate-8efa08d.json').read_text())
+        section = receipt['latin_combined_candidate']
+        for comparison, pinned in ((section['global_listall']['controlled_baseline_to_combined'], (37919, 5411)),
+                                   (section['extension']['last_extension']['global_listall']['controlled_baseline_to_previous'], (32736, 4400)),
+                                   (section['extension']['global_listall']['controlled_baseline_to_extended'], (26475, 2645))):
+            self.assertEqual((comparison['global_eleven_field_multisets']['removed_rows'], comparison['lost_forms_diagnostic']['forms']), pinned)
+        rows = section['global_listall']['original_candidate_rows']
+        self.assertEqual(rows['runtime_ending_table_sha256'] + '+' + rows['runtime_probe_sha256'], capitals)
         candidate = attribution.sibling('qualify-latin-historical-source-candidate')
+        self.assertEqual(candidate.ORIGINAL_ROWS[capitals], rows['analysis_rows'])
         self.assertEqual({runtime for _, runtime in attribution.QUALIFIED_BASELINE_COMPARISON}, set(candidate.ORIGINAL_ROWS))
 
 
