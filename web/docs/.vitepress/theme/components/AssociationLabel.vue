@@ -22,20 +22,22 @@ const LOGOS = "https://humanites.fr/logos/logo-horizontal";
 
 <template>
   <section class="association" :class="{ home }" aria-label="Publisher">
-    <span>A project of</span>
-    <a href="https://humanites.fr/" lang="fr">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" :srcset="`${LOGOS}-dark.svg`" />
-        <img
-          :src="`${LOGOS}-light.svg`"
-          alt="Association pour la défense des humanités"
-          width="166"
-          height="36"
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-    </a>
+    <div class="project">
+      <span>A project of</span>
+      <a href="https://humanites.fr/" lang="fr">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" :srcset="`${LOGOS}-dark.svg`" />
+          <img
+            :src="`${LOGOS}-light.svg`"
+            alt="Association pour la défense des humanités"
+            width="166"
+            height="36"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+    </div>
     <a v-if="!home && edit" class="edit" :href="edit" target="_blank" rel="noopener">
       <span class="vpi-square-pen" aria-hidden="true" />Edit this page
     </a>
@@ -60,6 +62,11 @@ const LOGOS = "https://humanites.fr/logos/logo-horizontal";
   margin: 8px 0 64px;
   border-top: 0;
 }
+.project {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 a {
   display: inline-flex;
 }
@@ -73,11 +80,12 @@ a {
 .edit:hover {
   color: var(--link);
 }
-/* A line of its own, where the logo leaves it no room. */
+/* Where the line is too short, the logo goes under its words. */
 @media (max-width: 479px) {
-  .edit {
-    flex-basis: 100%;
-    margin: 4px 0 0;
+  .association:not(.home) .project {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }
 @media print {
