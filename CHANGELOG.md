@@ -47,6 +47,10 @@ the corpus.
   analyses. Before a capital, the word was read without it, and most proper
   names had no analysis (`"*)axilleu/s`). With
   `MORPHEUS_OPTION_IGNORE_ACCENTS`, a word beginning with a vowel had none.
+- The analyses no longer depend on the locale of the process (#159). Under a
+  Turkish or Azerbaijani one, which Python applies when the user has it, Latin
+  words with a capital I had no analysis: *In*, *Inter*, and most words in
+  capitals.
 - Python package: a download that is not an archive raises `AcquisitionError`
   instead of `zlib.error` (#150).
 

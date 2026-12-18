@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <ctype.h>
+#include <ascii_ctype.h>
 #include <string.h>
 #include "smk2beta.h"
 

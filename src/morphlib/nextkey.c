@@ -3,7 +3,7 @@
  * copyright Gregory Crane
  * February 1987
  */
-#include <ctype.h>
+#include <ascii_ctype.h>
 #include <string.h>
 
 #include "nextkey.proto.h"

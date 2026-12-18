@@ -3,7 +3,7 @@
 #ifndef MORPHEUS_MORPHLIB_INTERNAL_H
 #define MORPHEUS_MORPHLIB_INTERNAL_H
 
-#include <ctype.h>
+#include <ascii_ctype.h>
 #include <stdlib.h>
 #include <string.h>
 

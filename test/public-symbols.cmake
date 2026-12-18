@@ -83,4 +83,12 @@ foreach(undefined_line IN LISTS undefined_lines)
       "libmorpheus must not terminate its host process: ${undefined_line}"
     )
   endif()
+  # <ctype.h> as glibc, musl and macOS provide it, and other functions that
+  # follow the locale of the host (src/includes/ascii_ctype.h).
+  if(undefined_symbol MATCHES
+     "^(__ctype_.*|__maskrune|__istype|_*is(alnum|alpha|digit|lower|print|punct|space|upper)(_l)?|_*to(lower|upper)(_l)?|setlocale|strcoll|strxfrm|str(n)?casecmp)$")
+    message(FATAL_ERROR
+      "libmorpheus must not depend on the locale: ${undefined_line}"
+    )
+  endif()
 endforeach()

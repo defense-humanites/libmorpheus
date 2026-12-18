@@ -23,7 +23,7 @@ typedef uint32_t int32;
 #ifndef LIGHTSPEED
 #include <sys/file.h>
 #endif
-#include <ctype.h>
+#include <ascii_ctype.h>
 #include <errno.h>
 #include <stdio.h>
 #ifdef ANSI
