@@ -656,6 +656,7 @@ InitStemSuffs(char *fname, void (*curfunc)(gk_string *, unsigned long),
 	return(targs);
 
 failed:
+	morpheus_runtime_data_file_failed();
 	if (f) xFclose(f);
 	free(targs);
 	return(NULL);

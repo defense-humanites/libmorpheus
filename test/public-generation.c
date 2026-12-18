@@ -1,10 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+#if !defined(_WIN32) && !defined(__EMSCRIPTEN__)
+#define HAVE_DESCRIPTOR_LIMIT 1
+#if !defined(_DARWIN_C_SOURCE)
+#define _XOPEN_SOURCE 700
+#endif
+#endif
+
 #include <assert.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 #include <morpheus/morpheus.h>
+
+#ifdef HAVE_DESCRIPTOR_LIMIT
+#include <sys/resource.h>
+#include <unistd.h>
+#endif
 
 static morpheus_context *open_context(const char *root)
 {
@@ -48,6 +61,128 @@ static void generated_surfaces(morpheus_context *context, const char *lemma,
   }
   assert(morpheus_generation_result_count(result));
   morpheus_generation_result_free(result);
+}
+
+#ifdef HAVE_DESCRIPTOR_LIMIT
+static size_t generated_count(morpheus_context *context, const char *lemma)
+{
+  morpheus_generation_result *result=NULL;
+  size_t count;
+
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_OK);
+  count=morpheus_generation_result_count(result);
+  morpheus_generation_result_free(result);
+  return(count);
+}
+#endif
+
+/*
+ * Without a file descriptor, or with a single one, a request gives every
+ * form or fails, and the context gives every form again afterwards. first is
+ * a lemma to generate before, so that only some of the files are still to
+ * be read, or NULL.
+ */
+static void check_unreadable_files(const char *root, const char *lemma,
+                                   const char *first, int descriptors)
+{
+#ifdef HAVE_DESCRIPTOR_LIMIT
+  morpheus_context *reference=open_context(root);
+  const size_t expected=generated_count(reference,lemma);
+  morpheus_context *context=open_context(root);
+  morpheus_generation_result *result=NULL;
+  struct rlimit saved;
+  struct rlimit limited;
+  morpheus_status status;
+  int next;
+
+  morpheus_close(reference);
+  assert(expected);
+  if(first) assert(generated_count(context,first));
+  assert(!getrlimit(RLIMIT_NOFILE,&saved));
+  next=dup(0);
+  if(next < 0) next=dup(1);
+  assert(next >= 0);
+  close(next);
+  limited=saved;
+  limited.rlim_cur=(rlim_t)(next+descriptors);
+  assert(!setrlimit(RLIMIT_NOFILE,&limited));
+  status=morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result);
+  assert(!setrlimit(RLIMIT_NOFILE,&saved));
+  if(!descriptors) assert(status==MORPHEUS_STEMLIB_ERROR);
+  if(status==MORPHEUS_OK)
+    assert(morpheus_generation_result_count(result)==expected);
+  else
+    assert(status==MORPHEUS_STEMLIB_ERROR && !result);
+  morpheus_generation_result_free(result);
+  assert(generated_count(context,lemma)==expected);
+  morpheus_close(context);
+#else
+  (void)root; (void)lemma; (void)first; (void)descriptors;
+#endif
+}
+
+/* The size of the file, read into buffer. */
+static size_t read_file(const char *path, char *buffer, size_t capacity)
+{
+  FILE *file=fopen(path,"rb");
+  size_t size;
+
+  assert(file);
+  size=fread(buffer,1,capacity,file);
+  assert(size && size < capacity && !ferror(file));
+  fclose(file);
+  return(size);
+}
+
+static void write_file(const char *path, const char *buffer, size_t size)
+{
+  FILE *file=fopen(path,"wb");
+
+  assert(file);
+  assert(fwrite(buffer,1,size,file)==size);
+  assert(!fclose(file));
+}
+
+/*
+ * Cuts a data file once the context is open, when only keep bytes are left,
+ * then restores it: the request fails, and the next one is complete. root is
+ * a copy of the data, which the test may change.
+ */
+static void check_cut_file(const char *root, const char *name,
+                           const char *lemma, size_t keep)
+{
+  static char content[1 << 20];
+  char path[1024];
+  morpheus_context *context=open_context(root);
+  morpheus_generation_result *result=NULL;
+  size_t expected;
+  size_t size;
+
+  assert(snprintf(path,sizeof path,"%s/Greek/%s",root,name) <
+         (int)sizeof path);
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_OK);
+  expected=morpheus_generation_result_count(result);
+  assert(expected);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
+
+  context=open_context(root);
+  size=read_file(path,content,sizeof content);
+  assert(keep < size);
+  write_file(path,content,keep);
+  result=NULL;
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_STEMLIB_ERROR);
+  assert(!result);
+  write_file(path,content,size);
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_OK);
+  assert(morpheus_generation_result_count(result)==expected);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
 }
 
 /*
@@ -162,7 +297,7 @@ int main(int argc, char **argv)
   size_t duals=0;
   size_t duplicates=0;
 
-  assert(argc==3);
+  assert(argc==5);
   assert(morpheus_generation_size()==sizeof(morpheus_generation));
   context=open_context(argv[1]);
   assert(morpheus_generate(context,canonicalized,sizeof canonicalized-1,NULL,
@@ -904,6 +1039,24 @@ int main(int argc, char **argv)
            MORPHEUS_INVALID_ARGUMENT);
     morpheus_close(context);
   }
+  check_unreadable_files(argv[1],"a)polu/w",NULL,0);
+  check_unreadable_files(argv[1],"a)polu/w",NULL,1);
+  check_unreadable_files(argv[1],"a)polu/w","lo/gos",0);
+  check_unreadable_files(argv[1],"lo/gos","lu/w",0);
+
+  /* An ending table that is there and cannot be read is not a missing one. */
+  check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",0);
+  check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",100);
+  /* Tables of text, cut inside the first field of their first line. */
+  check_cut_file(argv[4],"rule_files/raw_preverbs.table","a)polu/w",2);
+  check_cut_file(argv[4],"rule_files/stemtypes.table","a)polu/w",2);
+
+  /* No compound could be generated: the request says so. */
+  context=open_context(argv[3]);
+  assert(morpheus_generate(context,(const uint8_t *)"a)polu/w",8,NULL,
+                           &result)==MORPHEUS_STEMLIB_ERROR);
+  assert(!result);
+  morpheus_close(context);
   morpheus_generation_result_free(NULL);
   assert(!morpheus_generation_result_count(NULL));
   return(0);

@@ -251,7 +251,10 @@ instead of failing the request, and none of its forms are returned.
 `morpheus_generation_result_skipped_records()` reports how many records were
 skipped; it counts records, not forms, and does not depend on the filters. A
 result with no records and a nonzero skipped count is a lemma whose records
-all failed, not an absent one. Allocation failures still fail the request.
+all failed, not an absent one. Allocation failures still fail the request, and
+so does a data file that is there but cannot be opened or read, when the
+process has no file descriptor left for example: `MORPHEUS_STEMLIB_ERROR`, and
+the same context can be used again.
 
 Generated surfaces omit the hyphen that marks the stem boundary in the stem
 source: `a)nqr-w/pwn` is returned as `a)nqrw/pwn`. Where πρό, περί or προτί
@@ -349,7 +352,8 @@ Generation is currently Greek-only. The context loads and validates
 `<stemlib_path>/gener.index` on its first generation call and retains it for
 warm lookups. The index is derived stem data and is not part of the installed
 C ABI package. Its absence does not affect analysis calls; generation reports
-`MORPHEUS_STEMLIB_ERROR` until a valid index is deployed.
+`MORPHEUS_STEMLIB_ERROR` until a valid index is deployed, and also when
+`Greek/stemsrc/vbs.cmp.ml`, the list of compound verbs, is missing or empty.
 
 ## Normalized analysis values
 

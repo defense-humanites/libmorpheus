@@ -146,6 +146,7 @@ no_memory:
 	morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);
 
 failed:
+	morpheus_runtime_data_file_failed();
 	if (f) xFclose(f);
 	if (TmpGkword) FreeGkword(TmpGkword);
 	if (euph_table) FreeGkString(euph_table);

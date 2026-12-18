@@ -22,7 +22,9 @@ typedef struct {
 
 typedef enum {
 	MORPHEUS_COMPOUND_OK = 0,
-	MORPHEUS_COMPOUND_NO_MEMORY = 1
+	MORPHEUS_COMPOUND_NO_MEMORY = 1,
+	/* A table could not be read; nothing was kept, and a later call retries. */
+	MORPHEUS_COMPOUND_UNREADABLE = 2
 } morpheus_compound_status;
 
 /*

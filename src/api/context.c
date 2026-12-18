@@ -52,7 +52,7 @@ static const char *runtime_language_directory(int language)
   }
 }
 
-static morpheus_status validate_stemlib_file(
+morpheus_status morpheus_validate_stemlib_file(
     const char *root, const char *directory, const char *relative_path)
 {
   char path[MAXPATHNAME];
@@ -94,12 +94,12 @@ static morpheus_status validate_stemlib(const char *root, int language)
 
   if(!directory) return(MORPHEUS_INVALID_ARGUMENT);
   for(i=0;i<sizeof required_files/sizeof required_files[0];i++) {
-    morpheus_status status=validate_stemlib_file(
+    morpheus_status status=morpheus_validate_stemlib_file(
         root,directory,required_files[i]);
     if(status != MORPHEUS_OK) return(status);
   }
   if(language == GREEK)
-    return(validate_stemlib_file(root,directory,PPASSLIST));
+    return(morpheus_validate_stemlib_file(root,directory,PPASSLIST));
   return(MORPHEUS_OK);
 }
 

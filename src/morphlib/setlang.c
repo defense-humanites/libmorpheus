@@ -154,6 +154,17 @@ morpheus_runtime_error_record(morpheus_runtime_error error)
 }
 
 void
+morpheus_runtime_data_file_failed(void)
+{
+	morpheus_runtime_context *context = morpheus_runtime_context_current();
+
+	if (context->runtime_error == MORPHEUS_RUNTIME_ERROR_NO_MEMORY)
+		return;
+	context->data_file_unreadable = 1;
+	morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
+}
+
+void
 morpheus_runtime_context_set_diagnostics(
 	morpheus_runtime_context *context, int enabled)
 {

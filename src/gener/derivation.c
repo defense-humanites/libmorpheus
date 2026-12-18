@@ -485,6 +485,7 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		return result;
 	}
 	if (ferror(table)) {
+		morpheus_runtime_data_file_failed();
 		fclose(table);
 		return -1;
 	}

@@ -17,7 +17,9 @@ typedef enum {
 	MORPHEUS_GENERATION_NOT_FOUND = 2,
 	MORPHEUS_GENERATION_NO_MEMORY = 3,
 	MORPHEUS_GENERATION_ENGINE_ERROR = 4,
-	MORPHEUS_GENERATION_STOPPED = 5
+	MORPHEUS_GENERATION_STOPPED = 5,
+	/* A data file could not be read: the forms would be incomplete. */
+	MORPHEUS_GENERATION_UNREADABLE = 6
 } morpheus_generation_status;
 
 /* The form is borrowed and remains valid only for the duration of the call. */
@@ -34,7 +36,10 @@ void morpheus_generation_service_destroy(morpheus_generation_service *service);
  * With skipped_records NULL, the first record the engine cannot generate fails
  * the request with MORPHEUS_GENERATION_ENGINE_ERROR. Otherwise such records
  * are skipped, none of their forms reach the visitor, and their number is
- * stored in *skipped_records.
+ * stored in *skipped_records. A record whose data could not be read (no file
+ * descriptor left) is not skipped: the request fails with
+ * MORPHEUS_GENERATION_UNREADABLE, after some forms may have reached the
+ * visitor, and may be made again.
  */
 morpheus_generation_status morpheus_generation_service_generate(
     morpheus_generation_service *service, const char *canonical_lemma,
