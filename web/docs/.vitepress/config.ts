@@ -210,10 +210,7 @@ export default async () =>
       ],
       sidebar: await sidebar(),
       outline: { level: [2, 3], label: "On this page" },
-      editLink: {
-        pattern: `${REPOSITORY}/edit/main/web/docs/content/:path`,
-        text: "Edit this page",
-      },
+      docFooter: { prev: "Previous", next: "Next" },
       socialLinks: [
         { icon: "github", link: REPOSITORY, ariaLabel: "Source on GitHub" },
         { icon: "pypi", link: "https://pypi.org/project/libmorpheus/", ariaLabel: "PyPI" },
