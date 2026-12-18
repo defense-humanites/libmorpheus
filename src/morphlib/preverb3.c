@@ -3,6 +3,29 @@
 
 #include "preverb3.proto.h"
 
+/*
+ * nextpreverb() finds its place in the table again by the raw preverb it
+ * last returned, so each must come once: with a line given twice, it would
+ * return the same preverb forever. A second line for a raw preverb is
+ * ignored. The order of the table still counts: the first reading that
+ * works is kept, so the longer of two preverbs should come first.
+ */
+static int drop_repeated_preverbs(gk_string *table, int count)
+{
+  int kept = 0;
+  int i;
+  int j;
+
+  for (i = 0; i < count; i++) {
+    for (j = 0; j < kept; j++)
+      if (!strcmp(gkstring_of(table+i),gkstring_of(table+j))) break;
+    if (j < kept) continue;
+    if (kept != i) table[kept] = table[i];
+    kept++;
+  }
+  return(kept);
+}
+
 static int ensure_preverb_table(void)
 {
   morpheus_runtime_context *context = morpheus_runtime_context_current();
@@ -23,6 +46,9 @@ static int ensure_preverb_table(void)
     morpheus_runtime_diagnostic("Could not create preverb table!\n");
     return(0);
   }
+  context->raw_preverb_count =
+    drop_repeated_preverbs(context->raw_preverb_table,
+                           context->raw_preverb_count);
   context->raw_preverb_language = cur_lang();
   return(1);
 }
@@ -50,10 +76,14 @@ int nextpreverb(char *word, char *oldprevb, char *pblemma, gk_string *gstr)
   prevb_table = context->raw_preverb_table;
   numprevb = context->raw_preverb_count;
 
+  /*
+   * Go on after oldprevb itself: not after a shorter preverb that begins it,
+   * or a table that gives "pro" before "prod" would return "prod" forever.
+   */
   for ( i = 0; i < numprevb; i++) {
     if ( !*oldprevb )
       break;
-    if ( has_rawpreverb(oldprevb, prevb_table+i) ) {
+    if ( !strcmp(oldprevb, gkstring_of(prevb_table+i)) ) {
       i++;
       break;
     }

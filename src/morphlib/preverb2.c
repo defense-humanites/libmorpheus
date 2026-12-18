@@ -471,8 +471,10 @@ int exp_preverb(char *rawpb, char *fullpb, gk_string *gstr)
     Xstrncpy(fullpb,rawpb,MAXWORDSIZE);
     return(1);
   }
-  if( fullpb == NULL ) 
+  if( fullpb == NULL ) {
+    tmppb[0] = 0;
     fullpb = tmppb;
+  }
   /*
      set_morphflag(morphflags_of(gstr),0);
      */
@@ -483,6 +485,14 @@ int exp_preverb(char *rawpb, char *fullpb, gk_string *gstr)
   return(rval);
 }
 
+
+/*
+ * Room for the names of the preverbs of one word, with their commas. Half of
+ * a word's buffer: rstprevb() adds the stem to them in a buffer of
+ * MAXWORDSIZE bytes, in a time that doubles with each preverb. The longest
+ * chains of the Greek corpora have three preverbs, about 20 bytes.
+ */
+#define MAX_PREVERB_NAMES (MAXWORDSIZE/2)
 
 /*
  * this does the real work of exp_preverb()
@@ -525,9 +535,20 @@ int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
 
     if( ! rval ) return(0);
     
-    if( *fullpb )
-      strncat(fullpb,",",MAXWORDSIZE);
-    strncat(fullpb,pblemma,MAXWORDSIZE);
+    /*
+     * The names take more room in fullpb than the preverbs in the word (di
+     * is dia/ and a comma). Past MAX_PREVERB_NAMES, the word is no chain of
+     * preverbs.
+     */
+    {
+      size_t used = strlen(fullpb);
+
+      if( used + (used != 0) + strlen(pblemma) >= MAX_PREVERB_NAMES )
+	return(0);
+      if( used )
+	fullpb[used++] = ',';
+      strcpy(fullpb+used,pblemma);
+    }
     
     if( ! CombPbStem(preverb,str,(Dialect)0,morphflags_of(&Gstr))) {
       return(0);
