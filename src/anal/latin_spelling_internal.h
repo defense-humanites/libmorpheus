@@ -2,7 +2,7 @@
 #ifndef MORPHEUS_LATIN_SPELLING_INTERNAL_H
 #define MORPHEUS_LATIN_SPELLING_INTERNAL_H
 
-#include <ctype.h>
+#include <ascii_ctype.h>
 #include <stddef.h>
 #include <string.h>
 

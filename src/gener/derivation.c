@@ -2,7 +2,7 @@
 
 #include "derivation.h"
 
-#include <ctype.h>
+#include <ascii_ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

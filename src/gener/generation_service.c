@@ -2,7 +2,7 @@
 
 #include "generation_service.h"
 
-#include <ctype.h>
+#include <ascii_ctype.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

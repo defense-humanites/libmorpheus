@@ -1979,6 +1979,25 @@ if(BUILD_TESTING)
       "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
       -P "${PROJECT_SOURCE_DIR}/test/public-preverb-table.cmake"
   )
+  # The <ctype.h> of Emscripten is ASCII in every locale.
+  if(NOT EMSCRIPTEN)
+    add_executable(morpheus_public_locale_test test/public-locale.c)
+    target_link_libraries(
+      morpheus_public_locale_test PRIVATE morpheus morpheus_build_options
+    )
+    add_test(
+      NAME public_locale
+      COMMAND
+        "${CMAKE_COMMAND}"
+        -DMORPHEUS_PUBLIC_LOCALE_TEST=$<TARGET_FILE:morpheus_public_locale_test>
+        -DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib
+        -DMORPHEUS_PUBLIC_LOCALE_WORK_DIR=${PROJECT_BINARY_DIR}/test-public-locale
+        -P "${PROJECT_SOURCE_DIR}/test/public-locale.cmake"
+    )
+    set_tests_properties(
+      public_locale PROPERTIES SKIP_REGULAR_EXPRESSION "SKIPPED: "
+    )
+  endif()
   add_executable(morpheus_runtime_error_test test/runtime-error.c)
   target_include_directories(
     morpheus_runtime_error_test

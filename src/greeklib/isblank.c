@@ -1,4 +1,4 @@
-#include <ctype.h>
+#include <ascii_ctype.h>
 
 #include "isblank.proto.h"
 
