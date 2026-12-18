@@ -15,6 +15,7 @@ gk_word * CreatGkword(int n);
 void 	checkstring1(gk_word * Gkword);
 void 	stand_phonetics(gk_word * Gkword);
 void 	standword(char * s);
+void 	stripmarks(char * word);
 int 	is_blank(char * s);
 int
 teststring(char *string)
@@ -57,9 +58,12 @@ morpheus_check_word(char *string, PrntFlags prntflags)
      !(prntflags & IGNORE_ACCENTS))
     return(word);
 
-  FreeGkword(word);
   Xstrncpy(retry,string,sizeof retry);
+  /* addbreath() looks for the breathing's place in the first letters. */
+  stripmarks(retry);
   stripbreath(retry);
+  if(is_blank(retry)) return(word);
+  FreeGkword(word);
   addbreath(retry,')');
   word=check_word_once(retry,prntflags);
   if(!word || totanal_of(word)) return(word);

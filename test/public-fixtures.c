@@ -202,6 +202,32 @@ main(void)
                     MORPHEUS_MORPH_FLAG_IRREGULAR_FORM) == 0);
   assert(flag_count(context,"tou=",MORPHEUS_OPTION_DIALECT_DORIC,"o(",
                     MORPHEUS_MORPH_FLAG_ENCLITIC) == 0);
+  /* A mark before a word changes nothing, capital or not. */
+  {
+    static const struct { const char *plain; const char *marked; } words[] = {
+      { "*)axilleu/s", "\"*)axilleu/s" },
+      { "*)axilleu/s", "[*)axilleu/s]" },
+      { "autos", "\"autos" },
+      { "autos", "a[utos]" },
+      { "ai+dws", "<ai+dws>" }
+    };
+    const uint32_t options[] = { 0, MORPHEUS_OPTION_IGNORE_ACCENTS };
+    size_t i;
+    size_t j;
+
+    for(j=0;j<2;j++) {
+      for(i=0;i<sizeof words/sizeof words[0];i++)
+        assert(analysis_count(context,words[i].marked,options[j]) ==
+               analysis_count(context,words[i].plain,options[j]));
+      /* Marks alone are no word, and no error. */
+      assert(analysis_count(context,"\"",options[j]) == 0);
+    }
+    assert(analysis_count(context,"*)axilleu/s",0) > 0);
+    assert(analysis_count(context,"autos",MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
+    /* Not ai)dw/s: the diaeresis parts the two vowels. */
+    assert(lemma_voice_count(context,"\"ai+dws",MORPHEUS_OPTION_IGNORE_ACCENTS,
+                             "a)idh/s",MORPHEUS_VOICE_NONE) > 0);
+  }
   /* A crasis at the head of a sentence (issue #155). */
   assert(analysis_count(context,"*ka)gw/",0) ==
          analysis_count(context,"ka)gw/",0));

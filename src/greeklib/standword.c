@@ -86,7 +86,7 @@ void standword(char *word)
 
 		if( *a == GRAVE )
 			*a = ACUTE;
-		if( *a == '*' && a > word ) {
+		if( *a == '*' && b > word ) {
 			a++;
 			continue;
 		}
@@ -96,6 +96,22 @@ void standword(char *word)
 			a++;
 	}
 	*b = 0;
+}
+
+/*
+ * Removes the marks that standword() leaves out, and nothing else: a caller
+ * that looks at the first letters must not find a bracket there, but still
+ * needs the diaeresis.
+ */
+void stripmarks(char *word)
+{
+	char *read;
+	char *write;
+
+	if (!word) return;
+	for (read = write = word; *read; read++)
+		if (!Is_junk(*read)) *write++ = *read;
+	*write = 0;
 }
 
 void zap2acc(char *s)

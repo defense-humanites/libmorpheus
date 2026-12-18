@@ -43,6 +43,10 @@ the corpus.
   times, gave an internal error or took several seconds.
 - Node.js binding: a second `close()` waits like the first (#149), and the
   types declare the methods that `using` needs (#152).
+- A quotation mark or a bracket before a Greek word no longer changes its
+  analyses. Before a capital, the word was read without it, and most proper
+  names had no analysis (`"*)axilleu/s`). With
+  `MORPHEUS_OPTION_IGNORE_ACCENTS`, a word beginning with a vowel had none.
 - Python package: a download that is not an archive raises `AcquisitionError`
   instead of `zlib.error` (#150).
 
