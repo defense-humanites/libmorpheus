@@ -295,6 +295,72 @@ runtime by its row counts (2,048,328 baseline and 2,100,530 candidate rows,
 now 2,050,019 and 2,102,153) and by the fingerprint of a private difference
 file that carries the voice. It documents the losses as first measured.
 
+## Release 0.7.0: a runtime the ending table does not name
+
+On 18 December 2026 the residual loss attribution of the three-extension
+candidate failed on `main`: the baseline comparison no longer matched the
+receipt it was pinned with. Release 0.7.0 changed the Latin engine, not its
+tables:
+
+- a word in capitals, or with a capital V, is read as its lower-case form
+  (`77dc432`, `3e0189f`, `cc3726f`);
+- a word the engine spells longer than its input is no longer cut short
+  (`f069907`).
+
+The stem libraries and every ending table are byte-identical to those of
+release 0.6.0, so the runtime kept its name, the SHA-256 of `pp4.out`, while
+its analyses moved. Over the 222,902 distinct words of the pinned TEI the
+two engines differ on 926: 922 with a capital letter, of which 745 are now
+recognized and were not, and 4 lower-case words with capitals inside them.
+
+A runtime is now named by two digests, joined by `+`:
+
+1. the SHA-256 of the fourth-principal-part ending table the controlled
+   baseline builds, as before;
+2. the SHA-256 of the engine's status and analysis count, on that
+   baseline, for each word of `RUNTIME_PROBE` in
+   `tools/qualify-latin-historical-source-candidate.py`: thirty-seven
+   words, among them words in capitals and with a capital V where release
+   0.7.0 shows.
+
+Built locally at the parent of the 0.4.5 merge and at `b14782a` (16
+December), the earlier engines give the same probe digest, `4ad279cd…`,
+under their two tables; `main` gives `dd27eb97…`. The pins of the earlier
+runtimes are renamed with that probe and keep their values. Every
+qualifier passes the library to the runtime name. A runtime not yet
+qualified is still reported, not refused, so the combined qualification
+can measure the counts to pin for release 0.7.0.
+
+A probe is a sample: an engine change that none of its words shows keeps
+the runtime's name. Such a change is still caught, after the LISTALL pass,
+by the pinned counts, as this one was.
+
+### Measurement on release 0.7.0 — `8efa08d`
+
+The [combined qualification](https://github.com/defense-humanites/libmorpheus/actions/runs/50370492667)
+dispatched on this runtime succeeds in 35 minutes
+([receipt](qualification/latin-combined-candidate-8efa08d.json)). Every
+source fingerprint and every extension stage is unchanged; only the
+LISTALL counts move.
+
+| Measure | Release 0.6.0 | Release 0.7.0 |
+| --- | ---: | ---: |
+| Original candidate, analysis rows | 2,102,153 | 2,102,630 |
+| Baseline forms recognized | 837,988 | 838,047 |
+| Baseline readings | 2,050,019 | 2,050,477 |
+| Combination: baseline forms not recognized | 5,413 | 5,411 |
+| Combination: baseline readings removed | 37,868 | 37,919 |
+| Two extensions: forms not recognized / readings removed | 4,402 / 32,685 | 4,400 / 32,736 |
+| Three extensions: forms not recognized / readings removed | 2,647 / 26,424 | 2,645 / 26,475 |
+| Three extensions: LISTALL forms recognized | 856,699 | 856,760 |
+| Forms recognized beyond the baseline | 21,358 | 21,358 |
+
+The baseline recognizes 59 more forms; each candidate recognizes 61 more of
+them, so two forms leave the lost under every candidate. The number of
+forms recognized beyond the baseline does not change. The counts of the new runtime are
+pinned: `ORIGINAL_ROWS` in the candidate qualifier, and the three baseline
+comparisons in the residual loss attribution.
+
 ## Limits
 
 The local counts of the first section come from synthetic forms on the

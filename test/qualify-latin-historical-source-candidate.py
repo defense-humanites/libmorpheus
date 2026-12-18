@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec=importlib.util.spec_from_file_location('candidate',Path(__file__).resolve().parents[1]/'tools/qualify-latin-historical-source-candidate.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -47,20 +48,29 @@ class CandidateTrial(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);table=root/m.RUNTIME_TABLE;table.parent.mkdir(parents=True)
             table.write_bytes(b'synthetic ending table')
-            digest=m.native.digest(table)
-            # A runtime nobody qualified yet: measured, never refused.
-            self.assertNotIn(digest,m.ORIGINAL_ROWS)
-            self.assertEqual(m.original_rows(root,7),{'runtime_ending_table_sha256':digest,
-                'analysis_rows':7,'qualified_analysis_rows':None})
-            self.assertFalse(m.original_rows_differ(root,7))
-            # A qualified runtime: its count is exact.
-            m.ORIGINAL_ROWS[digest]=7
-            try:
-                self.assertFalse(m.original_rows_differ(root,7));self.assertTrue(m.original_rows_differ(root,8))
-                self.assertEqual(m.original_rows(root,8)['qualified_analysis_rows'],7)
-            finally:del m.ORIGINAL_ROWS[digest]
-        self.assertEqual(m.ORIGINAL_ROWS,{'62b662c86b1844f3c2b7cc02b4f7cf12535536c92c049aeb2f16766da30e751c':2100530,
-            '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9':2102153})
+            digest=m.native.digest(table);probe='1'*64;name=digest+'+'+probe
+            with patch.object(m,'runtime_probe',return_value=probe):
+                self.assertEqual(m.runtime(root,root/'library'),name)
+                # A runtime nobody qualified yet: measured, never refused.
+                self.assertNotIn(name,m.ORIGINAL_ROWS)
+                self.assertEqual(m.original_rows(root,7,root/'library'),{'runtime_ending_table_sha256':digest,
+                    'runtime_probe_sha256':probe,'analysis_rows':7,'qualified_analysis_rows':None})
+                self.assertFalse(m.original_rows_differ(root,7,root/'library'))
+                # A qualified runtime: its count is exact.
+                m.ORIGINAL_ROWS[name]=7
+                try:
+                    self.assertFalse(m.original_rows_differ(root,7,root/'library'));self.assertTrue(m.original_rows_differ(root,8,root/'library'))
+                    self.assertEqual(m.original_rows(root,8,root/'library')['qualified_analysis_rows'],7)
+                finally:del m.ORIGINAL_ROWS[name]
+            # The same ending table under another engine is another runtime.
+            with patch.object(m,'runtime_probe',return_value='2'*64):
+                self.assertNotEqual(m.runtime(root,root/'library'),name)
+        probe='4ad279cd83c204c1c866ac8fb09b84e26c9bb2da7d6ee45e6aeba6a6a314940b'
+        self.assertEqual(m.ORIGINAL_ROWS,{'62b662c86b1844f3c2b7cc02b4f7cf12535536c92c049aeb2f16766da30e751c+'+probe:2100530,
+            '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9+'+probe:2102153,
+            '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9+dd27eb97323f2cc1295aa04a5de2a10bfb7e013b2b494c2ecdb70db929bbd492':2102630})
+        self.assertEqual(len(m.RUNTIME_PROBE),len(set(m.RUNTIME_PROBE)))
+        self.assertTrue(all(word.isascii() and word.isalpha() for word in m.RUNTIME_PROBE))
 
 
 if __name__=='__main__':unittest.main()

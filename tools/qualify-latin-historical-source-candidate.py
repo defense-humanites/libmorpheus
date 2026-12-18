@@ -3,6 +3,7 @@
 """Qualify one source-alternative replacement in a separate full candidate."""
 import argparse
 from collections import Counter
+import hashlib
 import importlib.util
 import json
 import os
@@ -20,29 +21,55 @@ INDEXES={'nomind':'106592a19b3b34a343c271fadcc559cdef10363c0d7f4ea024a71ae613e1b
     'vbind.lindex':'486c8641cb83a5d1b8dd2184aae9204b7f7a77ce3293daadbe4a7c1b3b36e954'}
 # LISTALL analysis rows of the original candidate, by analysis runtime. The same
 # candidate and the same indexes do not yield the same rows under every runtime:
-# release 0.4.5 resolved the pp_su stem class, and a perfect participle derived
-# from a deponent derivation is deponent since then, no longer passive. A runtime
-# is named by the SHA-256 of the fourth-principal-part ending table that its
-# controlled baseline builds, which that change rewrote. The first entry is the
-# runtime of every receipt archived up to 8bfd450 (base 8085e2d); the second
-# was measured on 69ba91c (releases 0.4.5 to 0.6.0).
+# release 0.4.5 resolved the pp_su stem class, so that a perfect participle
+# derived from a deponent derivation is deponent; release 0.7.0 reads a word in
+# capitals or with a capital V as its lower-case form. The first change rewrote
+# the fourth-principal-part ending table the controlled baseline builds, the
+# second changed only the engine. A runtime is therefore named by both: the
+# SHA-256 of that ending table, and the SHA-256 of the engine's analysis counts
+# over RUNTIME_PROBE, words chosen where the two changes show. The first entry is
+# the runtime of every receipt archived up to 8bfd450, the second was measured
+# on 69ba91c (releases 0.4.5 to 0.6.0), the third on 8efa08d (release 0.7.0).
 RUNTIME_TABLE='Latin/endtables/out/pp4.out'
-ORIGINAL_ROWS={'62b662c86b1844f3c2b7cc02b4f7cf12535536c92c049aeb2f16766da30e751c':2100530,
-    '3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9':2102153}
+RUNTIME_PROBE=('amo','amavit','sum','est','dixit','laudatus','hortatur','arma','virumque','cano','qui','primus','ab','oris',
+    'Roma','Troiae','Veteres','Victoria','Victoriae','Vaga','Vallibus','Variana','Vilia','Venatu','Virtutibus','Vipereos',
+    'Vinctumque','Vexere','VINEAE','ARBITROVE','RAVI','DIST','INAN','noLis','voTVM','saPisti','praeTORIO')
+EARLIER_RUNTIME='62b662c86b1844f3c2b7cc02b4f7cf12535536c92c049aeb2f16766da30e751c+4ad279cd83c204c1c866ac8fb09b84e26c9bb2da7d6ee45e6aeba6a6a314940b'
+PP_SU_RUNTIME='3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9+4ad279cd83c204c1c866ac8fb09b84e26c9bb2da7d6ee45e6aeba6a6a314940b'
+# Release 0.7.0, measured on 8efa08d: same table, another engine.
+CAPITALS_RUNTIME='3955d877e17378d1365c6462d8d6ab1b42fba4dcff435c21e260b47457e45ec9+dd27eb97323f2cc1295aa04a5de2a10bfb7e013b2b494c2ecdb70db929bbd492'
+ORIGINAL_ROWS={EARLIER_RUNTIME:2100530,PP_SU_RUNTIME:2102153,CAPITALS_RUNTIME:2102630}
 
 
-def original_rows(baseline,rows):
+def runtime_probe(library,baseline):
+    """SHA-256 of the engine's status and analysis count for each word of RUNTIME_PROBE, read on the baseline."""
+    spec=importlib.util.spec_from_file_location('listall',Path(__file__).with_name('audit-latin-listall.py'))
+    listall=importlib.util.module_from_spec(spec);spec.loader.exec_module(listall)
+    analyzer=listall.NativeAnalyzer(library,baseline)
+    try:
+        lines=[f'{word}\t{status}\t{count}\n' for word in RUNTIME_PROBE for status,count in [analyzer.analyze(word.encode('ascii'))]]
+    finally:analyzer.close()
+    return hashlib.sha256(''.join(lines).encode('ascii')).hexdigest()
+
+
+def runtime(baseline,library):
+    """The name of an analysis runtime: its ending table and its engine, each by SHA-256."""
+    return native.digest(baseline/RUNTIME_TABLE)+'+'+runtime_probe(library,baseline)
+
+
+def original_rows(baseline,rows,library):
     """Compare the original candidate's LISTALL rows with the count qualified for this runtime.
 
     A runtime without a qualified count is reported, not refused: its first
     qualification measures the count to pin in ORIGINAL_ROWS."""
-    table=native.digest(baseline/RUNTIME_TABLE)
-    return {'runtime_ending_table_sha256':table,'analysis_rows':rows,'qualified_analysis_rows':ORIGINAL_ROWS.get(table)}
+    name=runtime(baseline,library);table,probe=name.split('+')
+    return {'runtime_ending_table_sha256':table,'runtime_probe_sha256':probe,'analysis_rows':rows,
+            'qualified_analysis_rows':ORIGINAL_ROWS.get(name)}
 
 
-def original_rows_differ(baseline,rows):
+def original_rows_differ(baseline,rows,library):
     """Whether this runtime has a qualified count that the measured rows contradict."""
-    expected=original_rows(baseline,rows)['qualified_analysis_rows']
+    expected=original_rows(baseline,rows,library)['qualified_analysis_rows']
     return expected is not None and rows!=expected
 
 
@@ -107,7 +134,7 @@ def prepare(args):
         delta=supines.direct.audit.audit(args.forms,readers['before'],readers['after'],target/'global-differences.jsonl')
         if any(r['counts']['distinct_forms']!=1033579 or r['input_sha256']!=FORMS_SHA for r in (control,delta)):
             raise ValueError('full candidate LISTALL scope differs')
-        if original_rows_differ(args.baseline,delta['analysis_rows']['curated']):
+        if original_rows_differ(args.baseline,delta['analysis_rows']['curated'],args.library):
             raise ValueError('full candidate original reading count differs')
     finally:
         for reader in readers.values():reader.close()
