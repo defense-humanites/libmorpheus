@@ -168,7 +168,7 @@ jobs:
           exec 2> >(tee -a "$RUNNER_TEMP/steps.err" >&2)
           umask 077
           case "$CANDIDATE" in
-            extended) options=(--extended --open-decisions) ;;
+            extended) options=(--extended --open-decisions --beyond-baseline) ;;
             combination) options=() ;;
             *) echo "unknown candidate: $CANDIDATE" >&2; exit 2 ;;
           esac
@@ -180,6 +180,7 @@ jobs:
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-residual-grammars.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-cited-witness-records.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/measure-latin-open-decisions.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/measure-latin-beyond-baseline.py
           "$RUNNER_TEMP/lexical-python/bin/python" tools/attribute-latin-residual-losses.py \
             --candidate "$RUNNER_TEMP/qualified-candidate/candidate.stems" \
             --headers "$RUNNER_TEMP/compounds/Latin.headers.jsonl" \
