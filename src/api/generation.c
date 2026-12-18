@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <endfiles.h>
 #include <greek.h>
 
 #include "gener_index.h"
@@ -149,10 +150,14 @@ static morpheus_status ensure_generation_service(morpheus_context *context)
   morpheus_generation_service *service=NULL;
   morpheus_gener_index_status index_status;
   morpheus_generation_status service_status;
+  morpheus_status status;
   size_t root_length;
   char *path;
 
   if(context->public_generation_service) return(MORPHEUS_OK);
+  /* Without the list of compound verbs, a compound would have no form. */
+  status=morpheus_validate_stemlib_file(context->stemlib_path,"Greek",CMPVBLIST);
+  if(status != MORPHEUS_OK) return(status);
   root_length=strlen(context->stemlib_path);
   if(root_length > SIZE_MAX-sizeof suffix) return(MORPHEUS_INPUT_TOO_LONG);
   path=malloc(root_length+sizeof suffix);
@@ -184,6 +189,8 @@ static morpheus_status normalize_status(
   case MORPHEUS_GENERATION_NORMALIZE_NO_MEMORY: return(MORPHEUS_NO_MEMORY);
   case MORPHEUS_GENERATION_NORMALIZE_LIMIT:
     return(MORPHEUS_RESULT_LIMIT_EXCEEDED);
+  case MORPHEUS_GENERATION_NORMALIZE_UNREADABLE:
+    return(MORPHEUS_STEMLIB_ERROR);
   default: return(MORPHEUS_INTERNAL_ERROR);
   }
 }

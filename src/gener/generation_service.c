@@ -39,6 +39,14 @@ runtime_status(const morpheus_runtime_context *context)
 	}
 }
 
+static morpheus_generation_status
+compound_failure(morpheus_compound_status status)
+{
+	return status == MORPHEUS_COMPOUND_UNREADABLE
+	           ? MORPHEUS_GENERATION_UNREADABLE
+	           : MORPHEUS_GENERATION_NO_MEMORY;
+}
+
 static void
 release_input(gk_word *input)
 {
@@ -791,6 +799,8 @@ static morpheus_generation_status
 record_belongs(morpheus_generation_service *service, const char *lemma,
                const char *preverbs, const record_preverb *own, int *belongs)
 {
+	morpheus_compound_status status;
+
 	*belongs = 0;
 	if (own->root) {
 		*belongs = !preverbs;
@@ -804,13 +814,10 @@ record_belongs(morpheus_generation_service *service, const char *lemma,
 		           !strcmp(preverbs + length - own_length,own->value);
 		return MORPHEUS_GENERATION_OK;
 	}
-	switch (morpheus_compound_names_lemma(&service->compounds,own->value,lemma,
-	                                      belongs)) {
-	case MORPHEUS_COMPOUND_OK:
-		return MORPHEUS_GENERATION_OK;
-	default:
-		return MORPHEUS_GENERATION_NO_MEMORY;
-	}
+	status = morpheus_compound_names_lemma(&service->compounds,own->value,lemma,
+	                                       belongs);
+	return status == MORPHEUS_COMPOUND_OK ? MORPHEUS_GENERATION_OK
+	                                      : compound_failure(status);
 }
 
 /* Whether keys hold the token: "os_on reg_conj" holds os_on. */
@@ -985,6 +992,8 @@ generate_key(const generation_pass *pass, const char *key)
 					continue;
 			}
 			result = generate_record(pass,&record,&unusable);
+			if (service->context->data_file_unreadable)
+				return MORPHEUS_GENERATION_UNREADABLE;
 			if (unusable && pass->skipped_records) {
 				/* A record the engine cannot generate leaves the others usable. */
 				morpheus_runtime_context_clear_error(service->context);
@@ -1048,15 +1057,17 @@ generate_variants(generation_pass *pass,
 {
 	const morpheus_preverb_variant *variants = NULL;
 	morpheus_generation_status result = MORPHEUS_GENERATION_OK;
+	morpheus_compound_status status;
 	size_t count = 0;
 	size_t variant;
 
 	if (strchr(decomposition->preverbs,','))
 		return MORPHEUS_GENERATION_OK;
-	if (morpheus_compound_preverb_variants(&pass->service->compounds,
-	                                       decomposition->preverbs,&variants,
-	                                       &count) != MORPHEUS_COMPOUND_OK)
-		return MORPHEUS_GENERATION_NO_MEMORY;
+	status = morpheus_compound_preverb_variants(&pass->service->compounds,
+	                                            decomposition->preverbs,
+	                                            &variants,&count);
+	if (status != MORPHEUS_COMPOUND_OK)
+		return compound_failure(status);
 	for (variant = 0; variant != count && result == MORPHEUS_GENERATION_OK;
 	     variant++) {
 		surface_set added = { 0 };
@@ -1116,17 +1127,18 @@ generate_unaugmented(generation_pass *pass,
 	for (item = 0; pass->preverb_variants && item != count &&
 	               result == MORPHEUS_GENERATION_OK; item++) {
 		const morpheus_preverb_variant *variants = NULL;
+		morpheus_compound_status status;
 		size_t variant_count = 0;
 		size_t variant;
 
 		if (!composes(decompositions + item,pass->lemma) ||
 		    strchr(decompositions[item].preverbs,','))
 			continue;
-		if (morpheus_compound_preverb_variants(&pass->service->compounds,
-		                                       decompositions[item].preverbs,
-		                                       &variants,&variant_count) !=
-		    MORPHEUS_COMPOUND_OK) {
-			result = MORPHEUS_GENERATION_NO_MEMORY;
+		status = morpheus_compound_preverb_variants(
+		    &pass->service->compounds,decompositions[item].preverbs,&variants,
+		    &variant_count);
+		if (status != MORPHEUS_COMPOUND_OK) {
+			result = compound_failure(status);
 			break;
 		}
 		for (variant = 0; variant != variant_count &&
@@ -1261,6 +1273,7 @@ morpheus_generation_service_generate_flags(
 {
 	morpheus_runtime_context *previous;
 	morpheus_generation_status result = MORPHEUS_GENERATION_OK;
+	morpheus_compound_status compounds;
 	morpheus_compound_decomposition *decompositions = NULL;
 	size_t count = 0;
 	size_t item;
@@ -1288,10 +1301,11 @@ morpheus_generation_service_generate_flags(
 	previous = morpheus_runtime_context_activate(service->context);
 	morpheus_runtime_context_set_language(service->context,GREEK);
 	morpheus_runtime_context_clear_error(service->context);
-	if (morpheus_compound_decompositions(&service->compounds,canonical_lemma,
-	                                     &decompositions,&count) !=
-	    MORPHEUS_COMPOUND_OK)
-		result = MORPHEUS_GENERATION_NO_MEMORY;
+	service->context->data_file_unreadable = 0;
+	compounds = morpheus_compound_decompositions(
+	    &service->compounds,canonical_lemma,&decompositions,&count);
+	if (compounds != MORPHEUS_COMPOUND_OK)
+		result = compound_failure(compounds);
 	for (item = 0; item != count; item++)
 		if (composes(decompositions + item,canonical_lemma) &&
 		    !strchr(decompositions[item].preverbs,','))
@@ -1326,6 +1340,10 @@ morpheus_generation_service_generate_flags(
 		result = generate_nu_movable(&pass,decompositions,count);
 	if (clitics && result == MORPHEUS_GENERATION_OK)
 		result = generate_clitic_accents(&pass);
+	/* A step may have gone on without a file it could not read: do not. */
+	if (result == MORPHEUS_GENERATION_OK &&
+	    service->context->data_file_unreadable)
+		result = MORPHEUS_GENERATION_UNREADABLE;
 	morpheus_runtime_context_activate(previous);
 	free(decompositions);
 	surface_set_free(&seen);

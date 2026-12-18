@@ -489,7 +489,8 @@ MORPHEUS_API morpheus_status morpheus_analyze(
  * including when the lemma is absent and the result contains zero records.
  * A source record that the engine cannot generate (for example, one whose
  * stem class has no ending table) is skipped rather than failing the request;
- * morpheus_generation_result_skipped_records() reports how many were.
+ * morpheus_generation_result_skipped_records() reports how many were. A data
+ * file that cannot be opened fails it with MORPHEUS_STEMLIB_ERROR.
  */
 MORPHEUS_API morpheus_status morpheus_generate(
     morpheus_context *context, const uint8_t *lemma, size_t length,

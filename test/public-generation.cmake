@@ -31,8 +31,14 @@ if(NOT build_result EQUAL 0)
     "${build_output}${build_error}")
 endif()
 
+# The same data without the list of compound verbs.
+set(incomplete "${MORPHEUS_PUBLIC_GENERATION_WORK_DIR}/incomplete")
+file(MAKE_DIRECTORY "${incomplete}")
+file(COPY "${root}/" DESTINATION "${incomplete}")
+file(REMOVE "${incomplete}/Greek/stemsrc/vbs.cmp.ml")
+
 execute_process(
-  COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_PUBLIC_GENERATION_TEST}" "${root}" "${MORPHEUS_STEMLIB}"
+  COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_PUBLIC_GENERATION_TEST}" "${root}" "${MORPHEUS_STEMLIB}" "${incomplete}"
   RESULT_VARIABLE test_result
   OUTPUT_VARIABLE test_output
   ERROR_VARIABLE test_error

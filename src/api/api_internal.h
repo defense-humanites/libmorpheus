@@ -17,6 +17,9 @@ struct morpheus_generation_result {
   morpheus_truncated_fields *truncated_fields;
 };
 morpheus_result *morpheus_result_create(size_t count);
+/* MORPHEUS_STEMLIB_ERROR when the file is absent, unreadable or empty. */
+morpheus_status morpheus_validate_stemlib_file(
+    const char *root, const char *directory, const char *relative_path);
 static inline morpheus_status morpheus_runtime_status(
     const morpheus_runtime_context *context)
 {

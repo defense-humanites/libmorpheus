@@ -1,4 +1,5 @@
 #include "morphlib_internal.h"
+#include <errno.h>
 #include <gkstring.h>
 
 #include "morphpath.proto.h"
@@ -18,6 +19,8 @@ FILE *
 	if (!tmpname[0]) return(NULL);
 
 	if( !(f=fopen(tmpname,mode)) ) {
+		if( *mode == 'r' && errno != ENOENT && errno != ENOTDIR )
+			morpheus_runtime_context_current()->data_file_unreadable = 1;
 		morpheus_runtime_diagnostic("MorphFopen: could not open [%s]\n", tmpname );
 /* just die here -- should go up higher but will live with this for now. */
 

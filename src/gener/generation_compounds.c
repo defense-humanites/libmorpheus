@@ -154,7 +154,8 @@ morpheus_compound_table_destroy(morpheus_compound_table *table)
 
 /*
  * A stemlib without a compound list, or without a preverb table, has no
- * compounds: the table stays empty and simple lemmas are unaffected.
+ * compounds: the table stays empty and simple lemmas are unaffected. One
+ * whose files could not be opened is not such a stemlib.
  */
 static morpheus_compound_status
 build_table(morpheus_compound_table **built)
@@ -177,6 +178,10 @@ build_table(morpheus_compound_table **built)
 			return MORPHEUS_COMPOUND_NO_MEMORY;
 		}
 		morpheus_runtime_context_clear_error(context);
+		if (context->data_file_unreadable) {
+			morpheus_compound_table_destroy(table);
+			return MORPHEUS_COMPOUND_UNREADABLE;
+		}
 		table->preverb_count = 0;
 		*built = table;
 		return MORPHEUS_COMPOUND_OK;
@@ -572,8 +577,12 @@ read_variants(morpheus_compound_table *table)
 	char line[512];
 	int preverb;
 
-	table->variants_read = 1;
 	file = MorphFopen((char *)RAWPBLIST,(char *)"r");
+	if (!file && morpheus_runtime_context_current()->data_file_unreadable) {
+		morpheus_runtime_context_clear_error(morpheus_runtime_context_current());
+		return MORPHEUS_COMPOUND_UNREADABLE;
+	}
+	table->variants_read = 1;
 	while (file && fgets(line,sizeof line,file)) {
 		char flags[256];
 		size_t flags_length = 0;

@@ -19,6 +19,12 @@ the corpus.
 
 ### Fixed
 
+- `morpheus_generate()` fails with `MORPHEUS_STEMLIB_ERROR` when it cannot
+  open a data file, for example because the process has no file descriptor
+  left (#158). It returned a part of the paradigm, or nothing, with a status
+  of success, and the context could then lack every compound verb, or their
+  variants, until it was closed. It also fails when the data lack the list of
+  compound verbs, `stemsrc/vbs.cmp.ml`.
 - Python package: `libmorpheus-data --languages` keeps only the languages
   named in the `full` subset too, as `@libmorpheus/data` 0.3.1 does (#124).
 - Node.js binding: `generate()` refuses a filter that is not one of the
