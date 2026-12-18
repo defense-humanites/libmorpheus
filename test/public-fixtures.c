@@ -96,6 +96,37 @@ unrestricted_count(morpheus_context *context, const char *word,
   return(matches);
 }
 
+/* Analyses of `word` for `lemma` with exactly these dialects, marked late or
+ * poetic, or not. */
+static size_t
+usage_count(morpheus_context *context, const char *word, const char *lemma,
+            morpheus_dialect dialect, int marked)
+{
+  static const unsigned int marks[] = {
+    MORPHEUS_MORPH_FLAG_LATE, MORPHEUS_MORPH_FLAG_POETIC
+  };
+  morpheus_result *result = NULL;
+  morpheus_analysis analysis;
+  size_t matches=0;
+  size_t i;
+
+  assert(morpheus_analyze(context,(const uint8_t *)word,strlen(word),
+                          0,&result) == MORPHEUS_OK);
+  for(i=0;i<morpheus_result_count(result);i++) {
+    int has_mark=0;
+    size_t k;
+
+    assert(morpheus_result_copy(result,i,&analysis,sizeof analysis) ==
+           MORPHEUS_OK);
+    for(k=0;k<sizeof marks / sizeof marks[0];k++)
+      if(analysis.morph_flags[marks[k]/8] & (1u << (marks[k]%8))) has_mark=1;
+    if(!strcmp(analysis.lemma,lemma) && analysis.dialect == dialect &&
+       has_mark == marked) matches++;
+  }
+  morpheus_result_free(result);
+  return(matches);
+}
+
 static size_t
 flag_count(morpheus_context *context, const char *word,
            morpheus_options options, const char *lemma, unsigned int flag)
@@ -195,6 +226,23 @@ main(void)
   /* A form both ordinary and dialectal is ordinary (issue #153). */
   assert(unrestricted_count(context,"o(rw=ntes","o(ra/w") == 1);
   assert(unrestricted_count(context,"h(me/rai","h(me/ra") == 1);
+  /* One that is only late or poetic is not: it is given beside the form of a
+   * dialect. The Alpheios fixtures have one found the other way round. */
+  assert(usage_count(context,"ginw/skei","gignw/skw",
+                     MORPHEUS_DIALECT_IONIC,0) == 2);
+  assert(usage_count(context,"ginw/skei","gignw/skw",0,1) == 2);
+  assert(usage_count(context,"xruse/ois","xru/seos",
+                     MORPHEUS_DIALECT_EPIC,0) == 1);
+  assert(usage_count(context,"xruse/ois","xru/seos",0,1) == 1);
+  /* Nor does it mark the ordinary form that is found after it. */
+  assert(usage_count(context,"fu/goimen","feu/gw",0,0) == 1);
+  assert(usage_count(context,"fu/goimen","feu/gw",0,1) == 0);
+  /* Found last, the ordinary form replaces both. */
+  assert(usage_count(context,"o)sta=","o)ste/on",0,0) == 1);
+  assert(analysis_count(context,"o)sta=",0) == 1);
+  /* With the same mark on both, the dialect does not restrict the form. */
+  assert(usage_count(context,"u(lh/enti","u(lh/eis",0,1) == 1);
+  assert(analysis_count(context,"u(lh/enti",0) == 1);
   /* An irregular entry leaves no mark on the next readings (issue #154). */
   assert(flag_count(context,"a)/gete",0,"a)/ge",
                     MORPHEUS_MORPH_FLAG_IRREGULAR_FORM) == 1);

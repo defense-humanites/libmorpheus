@@ -187,6 +187,29 @@ printf("liked [%s] hits [%d]\n", checks , hits);
 	return(hits);
 }
 
+/*
+ * The ordinary form, once merged into an analysis, may be equivalent to later
+ * ones that were apart from it: a dialect's, or one only late or poetic.
+ */
+static void drop_equiv_anals(gk_word *Gkword, int kept)
+{
+	gk_analysis *anals = analysis_of(Gkword);
+	int i = kept + 1;
+
+	while( i < totanal_of(Gkword) ) {
+		if( ! equiv_anal(anals+i,anals+kept) ) {
+			i++;
+			continue;
+		}
+		merge_anal_dialects(anals+kept,anals+i);
+		totanal_of(Gkword)--;
+		morpheus_runtime_context_current()->analysis_total_analyses--;
+		memmove(anals+i,anals+i+1,
+		        (size_t)(totanal_of(Gkword)-i) * sizeof *anals);
+		memset(anals+totanal_of(Gkword),0,sizeof *anals);
+	}
+}
+
 int AddAnalysis(gk_word *Gkword, gk_word *gkform)
 {
 	gk_analysis * curanal;
@@ -355,6 +378,7 @@ printf("\n");
 	for(i=0;i<totanal_of(Gkword);i++) {
 		if( equiv_anal(curanal,analysis_of(Gkword)+i) ) {
 			merge_anal_dialects(analysis_of(Gkword)+i,curanal);
+			drop_equiv_anals(Gkword,i);
 
 			return(0);
 		}
@@ -378,6 +402,21 @@ int show_totlems(void)
 	return(morpheus_runtime_context_current()->analysis_total_lemmas);
 }
 
+/*
+ * Does anal2 carry a mark of restricted usage that anal1 does not?
+ */
+static int adds_usage_mark(gk_analysis *anal1, gk_analysis *anal2)
+{
+	static const int marks[] = { EARLY, LATE, LATER, POETIC, RARE };
+	size_t i;
+
+	for(i=0;i<sizeof marks / sizeof marks[0];i++) {
+		if( has_morphflag(morphflags_of(anal2),marks[i]) &&
+		    ! has_morphflag(morphflags_of(anal1),marks[i]) ) return(1);
+	}
+	return(0);
+}
+
 void merge_anal_dialects(gk_analysis *anal1, gk_analysis *anal2)
 {
 	if (!valid_analysis_argument(anal1) ||
@@ -387,7 +426,15 @@ void merge_anal_dialects(gk_analysis *anal1, gk_analysis *anal2)
 	 * grc 3/10/91:  if anal1 has no dialects set, then this form can appear in
 	 * any dialect.  don't add false constraints here.
 	 */
-	 if( ! dialect_of(anal1) ) return;
+	 if( ! dialect_of(anal1) ) {
+		/*
+		 * Nor has anal2, perhaps: of the two, the form that is not only
+		 * late or poetic is the ordinary one.
+		 */
+		if( ! dialect_of(anal2) && adds_usage_mark(anal2,anal1) &&
+		    ! adds_usage_mark(anal1,anal2) ) *anal1 = *anal2;
+		return;
+	 }
 	/*
 	 * Nor if anal2 has none: it is the ordinary form, and anal1 one that a
 	 * dialect makes the same way. Keep anal2, its stem and flags included.
@@ -484,6 +531,15 @@ int equiv_anal(gk_analysis *anal1, gk_analysis *anal2)
 			return(0);
 
 	if(stemtype_of(anal1) != stemtype_of(anal2)) return(0);
+
+	/*
+	 * A form that only a dialect has, and one that is only late or poetic,
+	 * are two: neither says what the other does.
+	 */
+	if( dialect_of(anal1) && ! dialect_of(anal2) &&
+	    adds_usage_mark(anal1,anal2) ) return(0);
+	if( dialect_of(anal2) && ! dialect_of(anal1) &&
+	    adds_usage_mark(anal2,anal1) ) return(0);
 	
 	return(1);
 }
