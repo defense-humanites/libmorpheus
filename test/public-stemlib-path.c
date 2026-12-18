@@ -50,19 +50,33 @@ static size_t analysis_count(morpheus_context *context, const char *word)
 
 /*
  * The current directory has a parent closed to the user: its absolute path
- * leads nowhere, the relative one works. Root is not stopped by the mode.
+ * leads nowhere, the relative one works. Root is not stopped by the mode, and
+ * checks nothing here. The mode is restored before any assertion.
  */
 static void check_closed_parent(const char *name, size_t expected)
 {
-  morpheus_context *context;
-  size_t count;
+  const char *word=words[2];
+  morpheus_config config={
+    MORPHEUS_ABI_VERSION,sizeof config,name,MORPHEUS_LANGUAGE_LATIN
+  };
+  morpheus_context *context=NULL;
+  morpheus_result *result=NULL;
+  morpheus_status opened;
+  morpheus_status analyzed=MORPHEUS_INTERNAL_ERROR;
+  int restored;
 
   assert(!chmod("..",0));
-  context=open_latin(name);
-  count=analysis_count(context,words[2]);
+  opened=morpheus_open(&config,&context);
+  if(opened==MORPHEUS_OK)
+    analyzed=morpheus_analyze(context,(const uint8_t *)word,strlen(word),0,
+                              &result);
+  restored=chmod("..",0755);
+  assert(!restored);
+  assert(opened==MORPHEUS_OK);
+  assert(analyzed==MORPHEUS_OK);
+  assert(morpheus_result_count(result)==expected);
+  morpheus_result_free(result);
   morpheus_close(context);
-  assert(!chmod("..",0755));
-  assert(count==expected);
 }
 
 int main(int argc, char **argv)

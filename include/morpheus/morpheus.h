@@ -453,8 +453,9 @@ MORPHEUS_API const char *morpheus_status_message(morpheus_status status);
  * when the current directory cannot be reached by its absolute path.
  *
  * The files are read when a word first needs them, and must stay in place.
- * When they are gone, analysis fails with MORPHEUS_INTERNAL_ERROR and
- * generation with MORPHEUS_STEMLIB_ERROR.
+ * When they are gone, what needs a file not read yet fails: analysis with
+ * MORPHEUS_INTERNAL_ERROR, generation with MORPHEUS_STEMLIB_ERROR. A library
+ * of which only a part is gone is not detected: generation may lack forms.
  */
 MORPHEUS_API morpheus_status morpheus_open_path(
     uint32_t abi_version, const uint8_t *stemlib_path,
