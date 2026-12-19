@@ -9,12 +9,28 @@ the corpus.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-19
+
+Target project version: **0.8.0**. C ABI: **2**. Shared-library SONAME: **1**.
+
+This native release finds words that a question mark, a quotation mark, or
+inscription capitals hid from the analyzer. It gives the late and poetic marks
+of a Greek form dialect by dialect. Generation fails, instead of returning a
+part of a paradigm, when a data file cannot be read. With the same data,
+generation returns the same records, and the C ABI is unchanged. It is the
+release WebAssembly binding 0.5.0 is compiled from and declares.
+`@libmorpheus/data` 0.4.0 corrects errors in the data that it downloads, Greek
+and Latin, and prepares a new generation index (`25ec6c82…`); the indexes
+prepared before stay valid. The binding releases published since 0.7.0
+(Node.js 0.5.0 and Python 0.5.0) are listed below; both bindings declare this
+release in their next versions.
+
 ### Added
 
-- `@libmorpheus/data`, and the Python and Node.js commands that acquire the data,
-  correct the Alpheios data before they write them (#197,
-  `docs/analysis-data-corrections.md`). The first correction declares six
-  inflection classes that the data use and do not declare. The analyzer and
+- `@libmorpheus/data` 0.4.0, and the next versions of the Python and Node.js
+  commands that acquire the data, correct the Alpheios data before they write
+  them (#197, `docs/analysis-data-corrections.md`). The first correction declares
+  six inflection classes that the data use and do not declare. The analyzer and
   generation skipped their records, in 98 nouns, and so knew nothing of
   **Ἀπόλλων**, Βαραββᾶς, or Περπέννας. No word loses a reading; βασιλέα and
   βασιλέας gain late ones. The receipt, `MORPHEUS-DATA.json`, and the manifest
@@ -25,9 +41,9 @@ the corpus.
   - **the list of compound verbs**, which was not in order, so that 38 verbs were
     never found under their name: ἐξέδειρε is now `e)kde/rw` and no longer
     `e)k-de/rw`, and παρεμβάλλω, ἐκδέω and ἀποκαίω are named too; two lines that
-    gave a wrong paradigm are left out. 20 lines, such
-    as that of ἐξαγίζω, had a misspelled key. Generation refused most of them, and gives
-    their paradigm;
+    gave a wrong paradigm are left out. 20 lines, such as that of ἐξαγίζω, had a
+    misspelled key. Generation refused most of these verbs, and gives their
+    paradigm;
   - **six records**: νεῶν is the Attic genitive plural of ναῦς, and νεών no longer
     is; καυχός is no longer χαλκός; ἄττα is Attic, and neither it nor ἄσσα and
     ἔασι is enclitic; subjunctives such as φανέωσι are Ionic and epic, and no
@@ -35,8 +51,8 @@ the corpus.
 - The same commands correct the Latin data of Perseids
   (`latin-classes-without-endings`). Four inflection classes that the data
   declare had no table of endings, so that **obses**, **praeses**, *discors*,
-  *concors*, *socors*, *vecors*, *Melas* and *semimas* had no analysis. Over the Latin words
-  of the coverage corpora, 33 gain their first analysis and none loses one; over
+  *concors*, *socors*, *vecors*, *Melas* and *semimas* had no analysis. Over the
+  Latin words of the coverage corpora, 33 gain their first analysis and none loses one; over
   six annotated corpora, 103 more words have the lemma the annotators chose.
 - A second Latin correction (`latin-unknown-classes`) gives 53 records the
   class that they mean: a misspelled class name, or a name that no table has for
@@ -54,7 +70,7 @@ the corpus.
   Aquinas. None loses one.
 - The generation index has the same Greek corrections, and a new digest
   (`25ec6c82…` instead of `8ba328ca…`): prepare it again with `--with-gener`.
-  The Python command refuses the former one.
+  The next version of the Python command only takes the new one.
 
 ### Changed
 
