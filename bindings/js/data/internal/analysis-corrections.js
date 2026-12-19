@@ -605,6 +605,79 @@ function correctLatinClasses(files) {
 }
 
 /**
+ * Entries of the Latin verb index marked `comp_only`, for compounds only, that
+ * the simple verb has too: the impersonal passive of eo, itur, eatur, ibitur,
+ * iretur, as ibatur, which has no such mark (sic itur ad astra). The index, the
+ * key of the line, the entry, and what it should be.
+ */
+const LATIN_MISLABELED = [
+  ["vbind", "1itur", "i_tur:eo#1:irreg_pp1:pres:ind:pass:3rd:sg:comp_only", "i_tur:eo#1:irreg_pp1:pres:ind:pass:3rd:sg"],
+  ["vbind", "1eatur", ":eo#1:irreg_pp1:pres:subj:pass:3rd:sg:comp_only", ":eo#1:irreg_pp1:pres:subj:pass:3rd:sg"],
+  ["vbind", "1ibitur", "i_bitur:eo#1:irreg_pp1:fut:ind:pass:3rd:sg:comp_only", "i_bitur:eo#1:irreg_pp1:fut:ind:pass:3rd:sg"],
+  ["vbind", "1iretur", "i_retur:eo#1:irreg_pp1:imperf:subj:pass:3rd:sg:comp_only", "i_retur:eo#1:irreg_pp1:imperf:subj:pass:3rd:sg"],
+];
+
+/**
+ * The record of ens, entis in `stemsrc/ls.nom`, by line and digest: its stem
+ * is empty, so that the indexer gave it no entry. Its forms, as whole words:
+ * the endings of `ens_entis.end` and of `decl3_i.end` that a neuter takes, with
+ * the class of the other whole-word nouns of the index.
+ */
+const LATIN_EMPTY_STEM = ["stemsrc/ls.nom", 66734, "ceb5132e531e798336d69fa5f75e5750864a5ee13b73f253dbf1e1447b6506b2"];
+const LATIN_WHOLE_WORDS = [
+  ["2ens", ":ens:irreg_nom3:neut:nom/voc/acc:sg"],
+  ["2entis", ":ens:irreg_nom3:neut:gen:sg"],
+  ["2enti", "enti_:ens:irreg_nom3:neut:dat:sg"],
+  ["2enti", "enti_:ens:irreg_nom3:neut:abl:sg"],
+  ["2ente", ":ens:irreg_nom3:neut:abl:sg"],
+  ["2entia", ":ens:irreg_nom3:neut:nom/voc/acc:pl"],
+  ["2entium", ":ens:irreg_nom3:neut:gen:pl"],
+  ["2entum", ":ens:irreg_nom3:neut:gen:pl"],
+  ["2entibus", ":ens:irreg_nom3:neut:dat:pl"],
+  ["2entibus", ":ens:irreg_nom3:neut:abl:pl"],
+];
+
+/** The Latin verb index without the marks of `LATIN_MISLABELED`. */
+function correctLatinLabels(files) {
+  const lines = read(files, "steminds/vbind").split("\n");
+  const where = new Map(lines.flatMap((line, number) => (line ? [[line.split(" ", 1)[0], number]] : [])));
+  for (const [, key, error, correct] of LATIN_MISLABELED) {
+    const entries = lines[where.get(key)].split(" ").slice(1);
+    if (entries.filter((entry) => entry === error).length !== 1) {
+      throw new Error(`vbind does not have the entry ${error} as expected`);
+    }
+    lines[where.get(key)] = [key, ...entries.map((entry) => (entry === error ? correct : entry)).sort(compare)].join(" ");
+  }
+  const index = lines.join("\n");
+  return new Map([
+    ["steminds/vbind", encode(index)],
+    ["steminds/vbind.lindex", indexLines(index)],
+  ]);
+}
+
+/** The Latin stem index with the whole words of `LATIN_WHOLE_WORDS`. */
+function indexEmptyStem(files) {
+  const [path, number, digest] = LATIN_EMPTY_STEM;
+  const record = read(files, path).split("\n")[number - 1];
+  if (createHash("sha256").update(encode(record)).digest("hex") !== digest) {
+    throw new Error(`${path}:${number} is not the expected record`);
+  }
+  const text = read(files, "steminds/nomind");
+  const lines = new Map(text.split("\n").filter(Boolean).map((line) => [line.split(" ", 1)[0], line]));
+  for (const [key, entry] of LATIN_WHOLE_WORDS) {
+    const entries = (lines.get(key) ?? key).split(" ").slice(1);
+    if (entries.includes(entry)) throw new Error(`nomind already has the entry ${entry}`);
+    lines.set(key, [key, ...[...entries.filter(Boolean), entry].sort(compare)].join(" "));
+  }
+  const index = [...lines.keys()].sort(compare).map((key) => lines.get(key)).join("\n") +
+    text.slice(text.replace(/\n+$/, "").length);
+  return new Map([
+    ["steminds/nomind", encode(index)],
+    ["steminds/nomind.lindex", indexLines(index)],
+  ]);
+}
+
+/**
  * The rules by the name that the receipts give them. A dataset applies those
  * that it names, in order; each one reads the files as the others left them, by
  * path relative to the stemlib of the language, and gives those that it changes
@@ -616,4 +689,6 @@ export const RULES = {
   "mislabeled-records": correctLabels,
   "latin-classes-without-endings": completeLatinClasses,
   "latin-unknown-classes": correctLatinClasses,
+  "latin-mislabeled-records": correctLatinLabels,
+  "latin-empty-stem": indexEmptyStem,
 };

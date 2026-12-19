@@ -576,6 +576,68 @@ def _correct_latin_classes(files: Mapping[str, bytes], sources: Mapping[str, byt
     return {"steminds/nomind": stems.encode("latin-1"), "steminds/nomind.lindex": _index_lines(stems)}
 
 
+#: Entries of the Latin verb index marked ``comp_only``, for compounds only,
+#: that the simple verb has too: the impersonal passive of *eo*, *itur*, *eatur*,
+#: *ibitur*, *iretur*, as *ibatur*, which has no such mark (*sic itur ad astra*).
+#: The index, the key of the line, the entry, and what it should be.
+_LATIN_MISLABELED = (
+    ("vbind", "1itur", "i_tur:eo#1:irreg_pp1:pres:ind:pass:3rd:sg:comp_only", "i_tur:eo#1:irreg_pp1:pres:ind:pass:3rd:sg"),
+    ("vbind", "1eatur", ":eo#1:irreg_pp1:pres:subj:pass:3rd:sg:comp_only", ":eo#1:irreg_pp1:pres:subj:pass:3rd:sg"),
+    ("vbind", "1ibitur", "i_bitur:eo#1:irreg_pp1:fut:ind:pass:3rd:sg:comp_only", "i_bitur:eo#1:irreg_pp1:fut:ind:pass:3rd:sg"),
+    ("vbind", "1iretur", "i_retur:eo#1:irreg_pp1:imperf:subj:pass:3rd:sg:comp_only", "i_retur:eo#1:irreg_pp1:imperf:subj:pass:3rd:sg"),
+)
+
+#: The record of *ens*, *entis* in ``stemsrc/ls.nom``, by line and digest: its
+#: stem is empty, so that the indexer gave it no entry. Its forms, as whole
+#: words: the endings of ``ens_entis.end`` and of ``decl3_i.end`` that a neuter
+#: takes, with the class of the other whole-word nouns of the index.
+_LATIN_EMPTY_STEM = ("stemsrc/ls.nom", 66734, "ceb5132e531e798336d69fa5f75e5750864a5ee13b73f253dbf1e1447b6506b2")
+_LATIN_WHOLE_WORDS = (
+    ("2ens", ":ens:irreg_nom3:neut:nom/voc/acc:sg"),
+    ("2entis", ":ens:irreg_nom3:neut:gen:sg"),
+    ("2enti", "enti_:ens:irreg_nom3:neut:dat:sg"),
+    ("2enti", "enti_:ens:irreg_nom3:neut:abl:sg"),
+    ("2ente", ":ens:irreg_nom3:neut:abl:sg"),
+    ("2entia", ":ens:irreg_nom3:neut:nom/voc/acc:pl"),
+    ("2entium", ":ens:irreg_nom3:neut:gen:pl"),
+    ("2entum", ":ens:irreg_nom3:neut:gen:pl"),
+    ("2entibus", ":ens:irreg_nom3:neut:dat:pl"),
+    ("2entibus", ":ens:irreg_nom3:neut:abl:pl"),
+)
+
+
+def _correct_latin_labels(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Latin verb index without the marks of ``_LATIN_MISLABELED``."""
+    del sources
+    lines = _read(files, "steminds/vbind").split("\n")
+    where = {line.split(" ", 1)[0]: number for number, line in enumerate(lines) if line}
+    for _, key, error, correct in _LATIN_MISLABELED:
+        entries = lines[where[key]].split(" ")
+        if entries.count(error) != 1:
+            raise ValueError(f"vbind does not have the entry {error} as expected")
+        lines[where[key]] = " ".join([key, *sorted(correct if entry == error else entry for entry in entries[1:])])
+    index = "\n".join(lines)
+    return {"steminds/vbind": index.encode("latin-1"), "steminds/vbind.lindex": _index_lines(index)}
+
+
+def _index_empty_stem(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Latin stem index with the whole words of ``_LATIN_WHOLE_WORDS``."""
+    del sources
+    path, number, digest = _LATIN_EMPTY_STEM
+    record = _read(files, path).split("\n")[number - 1]
+    if hashlib.sha256(record.encode("latin-1")).hexdigest() != digest:
+        raise ValueError(f"{path}:{number} is not the expected record")
+    text = _read(files, "steminds/nomind")
+    lines = {line.split(" ", 1)[0]: line for line in text.split("\n") if line}
+    for key, entry in _LATIN_WHOLE_WORDS:
+        entries = lines.get(key, key).split(" ")[1:]
+        if entry in entries:
+            raise ValueError(f"nomind already has the entry {entry}")
+        lines[key] = " ".join([key, *sorted([*filter(None, entries), entry])])
+    index = "\n".join(lines[key] for key in sorted(lines)) + text[len(text.rstrip("\n")):]
+    return {"steminds/nomind": index.encode("latin-1"), "steminds/nomind.lindex": _index_lines(index)}
+
+
 #: The rules by the name that the receipts give them. A dataset applies those
 #: that it names, in order; each one reads the files as the others left them, by
 #: path relative to the stemlib of the language, and gives those that it changes
@@ -586,6 +648,8 @@ RULES = {
     "mislabeled-records": _correct_labels,
     "latin-classes-without-endings": _complete_latin_classes,
     "latin-unknown-classes": _correct_latin_classes,
+    "latin-mislabeled-records": _correct_latin_labels,
+    "latin-empty-stem": _index_empty_stem,
 }
 
 __all__ = ["RULES"]

@@ -37,13 +37,17 @@ WORDS = {
     '0_e, albicolor': ('albicolor', ('albicoloris', 'albicolorem')),
     'irreg_decl3, paterfamilias': ('familia', ('paterfamilias', 'matresfamilias')),
     'iregg_decl3, Abel': ('Abel', ('Abel',)),
+    # The impersonal passive of the simple verb, marked for compounds only.
+    'comp_only, eo': ('eo#1', ('itur', 'eatur', 'ibitur', 'iretur')),
+    # A record with an empty stem, as whole words.
+    'empty stem, ens': ('ens', ('ens', 'entis', 'enti', 'entia', 'entium', 'entibus')),
 }
 # What two wrong entries of the index would give, and must not.
 LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi',
             # and what the staging corrections left out would give.
             'progenri', 'Liberttatis', 'Thelyphrontis')
 # Words of other classes, whose analyses must not change.
-UNCHANGED = ('miles', 'militibus', 'Mela', 'concordia', 'socordia', 'merces', 'mercedis', 'mercem', 'rex', 'amicus', 'arbor')
+UNCHANGED = ('miles', 'militibus', 'Mela', 'aditur', 'ibatur', 'eunt', 'praesens', 'absentis', 'concordia', 'socordia', 'merces', 'mercedis', 'mercem', 'rex', 'amicus', 'arbor')
 
 definition = DATASETS['perseids']
 published = source / definition.data_prefix
@@ -51,7 +55,8 @@ files = {path.relative_to(published).as_posix(): path.read_bytes()
          for path in sorted(published.rglob('*')) if path.is_file()}
 corrected, receipt = _correct_dataset(files, {}, definition.name, definition.corrections)
 assert receipt['count'] == len(definition.corrections.files), receipt
-assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-classes'], receipt
+assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-classes',
+                            'latin-mislabeled-records', 'latin-empty-stem'], receipt
 
 shutil.rmtree(work, ignore_errors=True)
 for name, tree in (('published', files), ('corrected', corrected)):
