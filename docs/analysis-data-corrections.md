@@ -254,6 +254,99 @@ analysis or that lemma. A few nouns are also read as a form of these words:
 where the rivers of this name are masculine. *praeses* is also neuter, with a
 plural *praesida*, but no neuter nominative singular.
 
+## `latin-unknown-classes`
+
+The second correction of the Latin data of Perseids follows the first.
+
+**The error.** 53 records name a class that the data do not know, either because
+the name is misspelled (`eLr_eLis` for `eLr_eLris`, `iregg_decl3`, `c_cis`
+for `x_cis`), or because no table has it while a declared class
+has the paradigm that the lemma needs:
+
+| In the record | Meant | Records | Examples |
+| --- | --- | ---: | --- |
+| `eLr_eLis` | `eLr_eLris` | 23 | *crater*, *-eris*; *character*, *stater*, *Soter* |
+| `0_e` | `0_adj3` | 15 | *albicolor*, *-oris*, declined as *par*, *vigil*, *uber* |
+| `er_i` | `er_ri` | 5 | *onager*, *onagri*; *Leander* |
+| `irreg_decl3`, `iregg_decl3` | `irreg_nom3` | 5 | *paterfamilias*, *Abel* |
+| `as_a`, `e_ae` | `as_ae`, `e_es` | 4 | *Hieremias* |
+| `c_cis` | `x_cis` | 1 | *Thraex* |
+
+The indexer kept the entries of these records in `steminds/nomind` and dropped
+their class, as in Greek, so that no ending joins them. 48 of the records are the
+only ones of their word, which had no analysis. Four others (*Menander*,
+*Arsinoe*, *Ezechias*, *Thraex*) repeat a record that has the right class, and
+change nothing; *Hieremias* was read under its own name, and is now also read
+under `Jeremiah`.
+
+**The correction** gives each entry its class back, after the lemma. It finds
+the records by file, line and the digest of the line, and changes only
+`steminds/nomind`, and `nomind.lindex`, which is computed again.
+
+These are the type substitutions that the
+[production graph](stemlib-production-manifest.md) makes in staging
+(`tools/stemlib-lexical-corrections.tsv`), with seven exceptions. Four of them
+would give forms that do not exist: *progenri* for *progeneri*, *Liberttatis*,
+*Thelyphrontis*, *Mosei*. The other two would give a paradigm that the lemma
+does not have: *Androgeos*, *Nympho*. The last one, *Anio*, would replace a right
+record that marks the river as a geographic name by one that does not. Two more
+change no entry and are left out. *Moses*, whose class would give *Mosei*, and
+*progener* therefore still have no analysis under their names.
+
+**Evidence.** Each of the 53 lines of `nomind` that the correction changes is,
+byte for byte, the line that the production graph writes from the corrected
+sources.
+
+**Status**: confirmed by the engine (`latin_analysis_data_corrections`, in CTest).
+Perseids has not been told.
+
+**Effect**, after `latin-classes-without-endings`:
+
+- Over the coverage corpora, 10 words gain their first analysis (*crateres*,
+  *staterem*, *onagri*, *Spintheri*, *Abel*…), and none loses one. The stem
+  library rebuilt by the production graph reads two more, both forms of
+  *dissilio*, which another of its corrections repairs.
+- Over the six annotated corpora, 26 words gain their first analysis, 21 of
+  them with the lemma that the annotators chose. The other five are read as the
+  lemma of these records, where the annotators chose another name for it
+  (*paterfamilias* for *familia*, *onagrus* for *onager*, *Spintherus* for
+  *Spinther*). No word loses an analysis or its lemma.
+
+## `latin-mislabeled-records`
+
+**The error.** `stemsrc/vbs.irreg` marks four forms of *eo* `comp_only`, for its
+compounds only: *itur*, *eatur*, *ibitur*, *iretur*. The simple verb has them
+too, as its impersonal passive (*sic itur ad astra*), and the data give it
+*ibatur* without the mark. The analyzer read *aditur* and *reditur*, but not
+*itur*.
+
+**The correction** takes the mark off these four entries of `steminds/vbind`,
+and computes `vbind.lindex` again (same keys and offsets as the published one
+when nothing changes, as for `nomind.lindex`). The compounds that share these
+forms, such as *aditur* and *praeteritur*, lose the flag `compound-only`, and
+nothing else.
+
+## `latin-empty-stem`
+
+**The error.** The record of *ens*, *entis* in `stemsrc/ls.nom` has an empty
+stem (`:no:` followed by its class, `ens_entis`), so that the indexer gave it no
+entry, and no form of the word has an analysis.
+
+**The correction** gives `steminds/nomind` its forms as whole words, as the
+index has for *paterfamilias* or *Argos*: the endings of
+`endtables/source/ens_entis.end` and of `basics/decl3_i.end` that a neuter takes
+(*ens*, *entis*, *enti*, *ente*, *entia*, *entium*, *entum*, *entibus*). The rule
+checks the record by its line and digest.
+
+**Effect of both**, after the two corrections above:
+
+- Over the coverage corpora, 21 more words have an analysis, all of them forms
+  of *eo* (*itur*, *eatur*, *iretur*, one of them in Caesar); none loses one.
+- Over the six annotated corpora, 494 words gain their first analysis, 480 of
+  them with the lemma that the annotators chose: 455 forms of *ens*, nearly all
+  in Thomas Aquinas, and 25 of *eo*. The other 14 are forms of *ens* that the
+  annotators gave to *sum*. No word loses an analysis or its lemma.
+
 ## Adding a correction
 
 1. Establish the error and its correction from the sources themselves, and measure

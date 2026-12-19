@@ -7,6 +7,8 @@
 // Python package applies the same rules (_corrections.py), checked against the
 // same digests.
 
+import { createHash } from "node:crypto";
+
 /**
  * The inflection classes that Greek records use and that `stemtypes.table`
  * does not declare, with their number and declension. The numbers are those
@@ -491,6 +493,190 @@ function completeLatinClasses(files) {
 }
 
 /**
+ * Latin records whose class the data do not know, by file, line and digest of
+ * the line, with the class that they mean: a misspelling of a declared class
+ * (`eLr_eLis`, `iregg_decl3`, `c_cis`) or a name that no table has for a
+ * declared class of the same paradigm (`0_e` for the adjectives in -color, like
+ * par, vigil; `er_i` for onager, onagri; `e_ae` for Greek names in -e, -es).
+ * The indexer kept their entries and dropped the class, so that no ending joins
+ * them. These are the type substitutions of the production graph's staging
+ * corrections (`tools/stemlib-lexical-corrections.tsv`), but for those that give
+ * forms that do not exist (progenri, Liberttatis, Thelyphrontis, Mosei) or a
+ * paradigm that the lemma does not have (Androgeos, Nympho), and for two that
+ * change no entry.
+ */
+const LATIN_RECORDS = [
+  ["stemsrc/ls.nom", 6671, "a95c96cc03ea1e7e8d31c10cac01a8f732ac6a8791c9fcbe6c406fdd8533f4ef", "0_adj3"],
+  ["stemsrc/ls.nom", 18964, "309ade118741e13442c5de9cef25078d5579e09f57412177eb6ca688aec51d5b", "0_adj3"],
+  ["stemsrc/ls.nom", 19936, "ac9f1377079988bdc0fe9148db0895a367fb3aabad25ea143acf201eeb2d2cd5", "0_adj3"],
+  ["stemsrc/ls.nom", 29743, "50733fb8a9eb78f7175d1006cfa09a51ea702450422c7c960c6f2ffd6cd304ae", "eLr_eLris"],
+  ["stemsrc/ls.nom", 33222, "80a458dbae589dc0c3383c1f0e10a3b5f3da8c40661a4a46d46211511c492cc3", "eLr_eLris"],
+  ["stemsrc/ls.nom", 33788, "510e831e3cbf59204c16fb887919be0f152684239d286e8130dd3a9b9fc7b023", "eLr_eLris"],
+  ["stemsrc/ls.nom", 36256, "4f2be18c7d7222a76a3763c7d3ded969e8ef27357ff482ab0ad250882b18fc6c", "eLr_eLris"],
+  ["stemsrc/ls.nom", 39817, "5122c8cc7d20b91b75f9c9384ca28c37f051d762f067c04178dc43a416f8cc50", "eLr_eLris"],
+  ["stemsrc/ls.nom", 40049, "1298b4fba272ca127f39a23263f350c31db553b499f83c63a2266966247d2c45", "eLr_eLris"],
+  ["stemsrc/ls.nom", 50223, "30e1efbda15cea052cea2efa623577cd03068b71e15649f45e28ad61112cd6f9", "eLr_eLris"],
+  ["stemsrc/ls.nom", 61629, "889f9977fa01fee39db17b6cece55c62a7b9ce5b7586d57af388df7dd3d36ba0", "0_adj3"],
+  ["stemsrc/ls.nom", 61630, "b2ce37b758a3f9e7be9f3d4718b9a01deeed1b28872fa06bcf346dc52a1ba810", "0_adj3"],
+  ["stemsrc/ls.nom", 76693, "dcb4e6e57629bcbe852cca0964cbdc1a091fb10a9ff7e2e02d3045693f672db6", "0_adj3"],
+  ["stemsrc/ls.nom", 84719, "711cae595e82fd32fc05f9eb3919f4a4c0b2693c1adbe70168ebb9d850cf9ceb", "eLr_eLris"],
+  ["stemsrc/ls.nom", 84888, "e082457c0026d89452ad60ffd9edd12b0c0a78de058bf6548393e53d02216f83", "eLr_eLris"],
+  ["stemsrc/ls.nom", 104650, "8b9842d742730b9b0bf6f42e254448e9776220ad4b08287067da842601274735", "0_adj3"],
+  ["stemsrc/ls.nom", 108051, "aa556b0931a26d6749084ff8380dcc4f8a62766697ae5ca5cd8691719c24bafa", "0_adj3"],
+  ["stemsrc/ls.nom", 110666, "51b23741be3b21b0fb67431c4d2e590009a94d10fb1b42261e03bd7f62b527c5", "er_ri"],
+  ["stemsrc/ls.nom", 116359, "9382e115a3e2ac013af42fc2b905eb4f2b2386713fb5ba9a13dc2f4ddfaada7c", "eLr_eLris"],
+  ["stemsrc/ls.nom", 123173, "b72c4b0baee7c83a8640ffab45ed99c8d00ff97285b6e3ea795082a49669af7d", "er_ri"],
+  ["stemsrc/ls.nom", 126482, "2a81afd03e85240ce8a98834436439828e7856c930e8af53a78ebbde2746882e", "eLr_eLris"],
+  ["stemsrc/ls.nom", 126487, "fcc2c88b2831dede21da7548814fcf7ce2ee86305336488d629cbb9d48ec4dfb", "eLr_eLris"],
+  ["stemsrc/ls.nom", 128852, "56cb3404b5dc2cdd1f49081f9527f2dab26368e84603b8337b2738d3ca736e6c", "0_adj3"],
+  ["stemsrc/ls.nom", 134017, "a6337425b71daa772907f734b660c802ca842d6adc8c80094b6dc938ceab5c5a", "0_adj3"],
+  ["stemsrc/ls.nom", 134566, "620fe169cee95be52618ed6f27d02d0e07b97601ee31d32e0b1dfafff372921f", "0_adj3"],
+  ["stemsrc/ls.nom", 140261, "dd36c20cc86033980bf2407741461eb52710aee134af1e09803af66c5aaca294", "0_adj3"],
+  ["stemsrc/ls.nom", 140447, "8ebb97e21c209604243943d85e6bd262101275c8fc927c5f4c3328803993bc98", "er_ri"],
+  ["stemsrc/ls.nom", 143109, "91aa2bbc26d462e4756e3e9094a528760590ef80ca10bc3d0a04e840ad4892b6", "0_adj3"],
+  ["stemsrc/ls.nom", 145263, "de98991a62144d1cf11d067fde60be6b947b527a137179362665e8af49278079", "eLr_eLris"],
+  ["stemsrc/ls.nom", 145700, "67120f0efe6a2b70be0c2fbdd024f9a37089c53bda16e9c61707c8d98a4e4f28", "eLr_eLris"],
+  ["stemsrc/ls.nom", 154346, "fdc5f76c7978e9b5cd7d6f362b0a8f715b87fa2a9aa5ba29874690ebb17458b0", "er_ri"],
+  ["stemsrc/ls.nom", 154347, "00b7d43957694aa69d77593cace4d72842f670f796f1b6df84f39924aafee180", "er_ri"],
+  ["stemsrc/ls.nom", 156343, "8d2a1729f70e71a94e4139248a2bc7205682352da2fd2ca3012c420e28997550", "eLr_eLris"],
+  ["stemsrc/ls.nom", 164490, "7c466bc2176334a59469b579b128f44b167decb68fb6972423f331626f853ecc", "eLr_eLris"],
+  ["stemsrc/ls.nom", 168975, "8745469a8a54dcfe981035a10cae8499a39cd3016824856a3c0262c4e30f29af", "0_adj3"],
+  ["stemsrc/ls.nom", 191248, "bb4166a70e819839db20f85c00ab15f2d50000a8f1316c1e4f972938117f3147", "eLr_eLris"],
+  ["stemsrc/ls.nom", 191913, "e48421baaa7d362241f8e7bb45b9882593c8254e474e182427a47ef614ebb6bd", "eLr_eLris"],
+  ["stemsrc/ls.nom", 192069, "34424c793ca7c03d72e5be805bdc71f8cbca040bbe06d5d0299196fc6cd177aa", "eLr_eLris"],
+  ["stemsrc/ls.nom", 192079, "60a61c10ad3aa62c7b2d45037af577ae86a1eab7ec4540e1d2da79432b34885c", "eLr_eLris"],
+  ["stemsrc/ls.nom", 193127, "8f3e6f0abc6559a44378dbfa5fec7a56a29c2c1a9ace4d4aa219ff41d0d390a1", "eLr_eLris"],
+  ["stemsrc/ls.nom", 212910, "d4690b77520fded754a3eed3e1ef054494102d502504c41c2672738fc64b68f4", "0_adj3"],
+  ["stemsrc/ls.nom", 221011, "132fd36d471fa7941bb332616454bf07351a2945221bc870ca46e4fde5fc23e0", "eLr_eLris"],
+  ["stemsrc/ls.nom", 221016, "e97cfa5617e13a8aec32aa9a341c70f8fef72960b7bc9e1a432d0fcec66a74f7", "eLr_eLris"],
+  ["stemsrc/nom.04", 162, "b0b004339d7bab7b045e94de667db5a4d953229501a5bf2e4af5361ef7b13277", "as_ae"],
+  ["stemsrc/nom.04", 217, "793bd27ece3ac9ed04e11e89615f5d1fe36b3c67ed86cc5d569984c351ee098f", "as_ae"],
+  ["stemsrc/nom.cic.pname", 949, "971bf74d81d21110d729242494653d213018a534b4c8c0e44ac31105b7122e30", "e_es"],
+  ["stemsrc/nom.latin.bas", 669, "0b20720d627460028327c61edded99b409632510f199daac41aeb71df4e75398", "irreg_nom3"],
+  ["stemsrc/nom.latin.bas", 670, "5a8caf0747556f4cc8186d342cc3874026e340a15ab60c9f31dd45447dfd2e24", "irreg_nom3"],
+  ["stemsrc/nom.latin.bas", 671, "a23ab66bef9f05f87e08be6045dc01d38ee9a519e1be5491813756010cc0590e", "irreg_nom3"],
+  ["stemsrc/nom.latin.bas", 672, "b666ebb1bafed00fa56237e03f3ad8e5825e9621bdecbfb39ad7546538c64c3d", "irreg_nom3"],
+  ["stemsrc/nom.livy", 9, "475f1a55a65b6588a66b899c959f70cb6095f52cb9e6d054e487940c1d84b35a", "irreg_nom3"],
+  ["stemsrc/nom.livy", 790, "4589967b0dd7dc629cd391d4b280b3bbdc868a46e5a2c5b35e618bb12f49ab58", "x_cis"],
+  ["stemsrc/nom.livy", 1460, "6c500a0ab0a09d2dbca839a8488f921ad520d6577a32098dd0c3248274cf6d80", "e_es"],
+];
+
+/**
+ * Gives each entry of the stem index of a record of `LATIN_RECORDS` the class
+ * that the record means, after its lemma.
+ */
+function classBack(files, text) {
+  const declared = new Set(read(files, "rule_files/stemtypes.table").split("\n").map((line) => words(line)[0]).filter(Boolean));
+  const lines = text.split("\n");
+  const where = new Map(lines.flatMap((line, number) => (line ? [[line.split(" ", 1)[0], number]] : [])));
+  for (const [path, number, digest, name] of LATIN_RECORDS) {
+    const source = read(files, path).split("\n");
+    const record = source[number - 1];
+    if (createHash("sha256").update(encode(record)).digest("hex") !== digest) {
+      throw new Error(`${path}:${number} is not the expected record`);
+    }
+    const lemma = source.slice(0, number).reverse().find((line) => line.startsWith(":le:")).slice(4).trim();
+    const [, kind, stem] = record.match(/^:(no|aj|wd):(\S+)/);
+    const key = kind === "wd" ? `2${stem}` : stem.replace(/[_^-]/g, "");
+    const written = kind === "wd" ? stem : stem.replace(/[\^-]/g, "");
+    const head = `${written === key || kind === "wd" ? "" : written}:${lemma}`;
+    const index = where.get(key);
+    const entries = lines[index].split(" ");
+    const found = entries.flatMap((entry, position) =>
+      position > 0 && (entry === head || entry.startsWith(`${head}:`)) && !declared.has(entry.split(":")[2]) ? [position] : []
+    );
+    if (found.length !== 1) throw new Error(`the stem index has no single entry for ${path}:${number}`);
+    const fields = entries[found[0]].split(":");
+    entries[found[0]] = [...fields.slice(0, 2), name, ...fields.slice(2)].join(":");
+    const trailing = entries.at(-1) === "" ? [""] : [];
+    lines[index] = [entries[0], ...[...new Set(entries.slice(1).filter(Boolean))].sort(compare), ...trailing].join(" ");
+  }
+  return lines.join("\n");
+}
+
+/** The Latin stem index, with the classes of `LATIN_RECORDS` given back. */
+function correctLatinClasses(files) {
+  const stems = classBack(files, read(files, "steminds/nomind"));
+  return new Map([
+    ["steminds/nomind", encode(stems)],
+    ["steminds/nomind.lindex", indexLines(stems)],
+  ]);
+}
+
+/**
+ * Entries of the Latin verb index marked `comp_only`, for compounds only, that
+ * the simple verb has too: the impersonal passive of eo, itur, eatur, ibitur,
+ * iretur, as ibatur, which has no such mark (sic itur ad astra). The index, the
+ * key of the line, the entry, and what it should be.
+ */
+const LATIN_MISLABELED = [
+  ["vbind", "1itur", "i_tur:eo#1:irreg_pp1:pres:ind:pass:3rd:sg:comp_only", "i_tur:eo#1:irreg_pp1:pres:ind:pass:3rd:sg"],
+  ["vbind", "1eatur", ":eo#1:irreg_pp1:pres:subj:pass:3rd:sg:comp_only", ":eo#1:irreg_pp1:pres:subj:pass:3rd:sg"],
+  ["vbind", "1ibitur", "i_bitur:eo#1:irreg_pp1:fut:ind:pass:3rd:sg:comp_only", "i_bitur:eo#1:irreg_pp1:fut:ind:pass:3rd:sg"],
+  ["vbind", "1iretur", "i_retur:eo#1:irreg_pp1:imperf:subj:pass:3rd:sg:comp_only", "i_retur:eo#1:irreg_pp1:imperf:subj:pass:3rd:sg"],
+];
+
+/**
+ * The record of ens, entis in `stemsrc/ls.nom`, by line and digest: its stem
+ * is empty, so that the indexer gave it no entry. Its forms, as whole words:
+ * the endings of `ens_entis.end` and of `decl3_i.end` that a neuter takes, with
+ * the class of the other whole-word nouns of the index.
+ */
+const LATIN_EMPTY_STEM = ["stemsrc/ls.nom", 66734, "ceb5132e531e798336d69fa5f75e5750864a5ee13b73f253dbf1e1447b6506b2"];
+const LATIN_WHOLE_WORDS = [
+  ["2ens", ":ens:irreg_nom3:neut:nom/voc/acc:sg"],
+  ["2entis", ":ens:irreg_nom3:neut:gen:sg"],
+  ["2enti", "enti_:ens:irreg_nom3:neut:dat:sg"],
+  ["2enti", "enti_:ens:irreg_nom3:neut:abl:sg"],
+  ["2ente", ":ens:irreg_nom3:neut:abl:sg"],
+  ["2entia", ":ens:irreg_nom3:neut:nom/voc/acc:pl"],
+  ["2entium", ":ens:irreg_nom3:neut:gen:pl"],
+  ["2entum", ":ens:irreg_nom3:neut:gen:pl"],
+  ["2entibus", ":ens:irreg_nom3:neut:dat:pl"],
+  ["2entibus", ":ens:irreg_nom3:neut:abl:pl"],
+];
+
+/** The Latin verb index without the marks of `LATIN_MISLABELED`. */
+function correctLatinLabels(files) {
+  const lines = read(files, "steminds/vbind").split("\n");
+  const where = new Map(lines.flatMap((line, number) => (line ? [[line.split(" ", 1)[0], number]] : [])));
+  for (const [, key, error, correct] of LATIN_MISLABELED) {
+    const entries = lines[where.get(key)].split(" ").slice(1);
+    if (entries.filter((entry) => entry === error).length !== 1) {
+      throw new Error(`vbind does not have the entry ${error} as expected`);
+    }
+    lines[where.get(key)] = [key, ...entries.map((entry) => (entry === error ? correct : entry)).sort(compare)].join(" ");
+  }
+  const index = lines.join("\n");
+  return new Map([
+    ["steminds/vbind", encode(index)],
+    ["steminds/vbind.lindex", indexLines(index)],
+  ]);
+}
+
+/** The Latin stem index with the whole words of `LATIN_WHOLE_WORDS`. */
+function indexEmptyStem(files) {
+  const [path, number, digest] = LATIN_EMPTY_STEM;
+  const record = read(files, path).split("\n")[number - 1];
+  if (createHash("sha256").update(encode(record)).digest("hex") !== digest) {
+    throw new Error(`${path}:${number} is not the expected record`);
+  }
+  const text = read(files, "steminds/nomind");
+  const lines = new Map(text.split("\n").filter(Boolean).map((line) => [line.split(" ", 1)[0], line]));
+  for (const [key, entry] of LATIN_WHOLE_WORDS) {
+    const entries = (lines.get(key) ?? key).split(" ").slice(1);
+    if (entries.includes(entry)) throw new Error(`nomind already has the entry ${entry}`);
+    lines.set(key, [key, ...[...entries.filter(Boolean), entry].sort(compare)].join(" "));
+  }
+  const index = [...lines.keys()].sort(compare).map((key) => lines.get(key)).join("\n") +
+    text.slice(text.replace(/\n+$/, "").length);
+  return new Map([
+    ["steminds/nomind", encode(index)],
+    ["steminds/nomind.lindex", indexLines(index)],
+  ]);
+}
+
+/**
  * The rules by the name that the receipts give them. A dataset applies those
  * that it names, in order; each one reads the files as the others left them, by
  * path relative to the stemlib of the language, and gives those that it changes
@@ -501,4 +687,7 @@ export const RULES = {
   "compound-verbs": correctCompoundVerbs,
   "mislabeled-records": correctLabels,
   "latin-classes-without-endings": completeLatinClasses,
+  "latin-unknown-classes": correctLatinClasses,
+  "latin-mislabeled-records": correctLatinLabels,
+  "latin-empty-stem": indexEmptyStem,
 };

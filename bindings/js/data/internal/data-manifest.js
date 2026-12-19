@@ -68,15 +68,17 @@ export const MORPHEUS_DATASETS = {
     // dataset, and the digests are those of the files they write, relative to
     // the Latin stemlib.
     corrections: {
-      names: ["latin-classes-without-endings"],
+      names: ["latin-classes-without-endings", "latin-unknown-classes", "latin-mislabeled-records", "latin-empty-stem"],
       sourcePrefix: "stemlib/Latin/",
       targetPrefix: "Latin/",
       sources: {},
       files: {
         "rule_files/stemtypes.table": "18fce70165760d6dc565c833cb545ce546cde8e452f8c17dae311a528433253e",
         "endtables/indices/nendind": "f1a7d414029078bc0b65b692f53fcfccb3e1eda88ace1f97fce7296ebcfd718c",
-        "steminds/nomind": "1024f91559106e28411d6eb407c9765e8676f336564fb46c9245da923291fb0d",
-        "steminds/nomind.lindex": "e41cfc80595b6ff617668defe9ff57097ec8bf878bc4fc6f7e148e8ddcf97db7",
+        "steminds/nomind": "04e1c354279af078477180292c1215cbb01c150077eb747c9eda7d6803371280",
+        "steminds/nomind.lindex": "b6e2d0450d589a756b9ab5f53e22a1d848cc0ccb8036321f43ee45269934297c",
+        "steminds/vbind": "e846ae2a679029b5f63d31fbb0ac326323ac39e8e2e30e3154862cf2a6395bfe",
+        "steminds/vbind.lindex": "a87f8d3b3d326350348db196c54f0b1ef3a81b7988b08e0e060128a1a91effb1",
         "endtables/out/es_idis.out": "49a5968bfebbd287402b311a3c2ec2af58b9cd711384b41d6fb1fc29eb63e531",
         "endtables/out/s_dis_adj.out": "b503d113f8956a660559031e68e822300a8e8552ba8cd47a41aee72d028fd525",
         "endtables/out/aLs_aris.out": "0678ae69595f0c00f76e39ed40037798dfc3892cedf8625c988b3ba6cf401b98",
