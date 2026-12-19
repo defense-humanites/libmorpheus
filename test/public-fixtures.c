@@ -362,6 +362,7 @@ main(void)
       { "VIDVA", "vidua" }, { "INVALVIT", "invalesco" },
       { "VOLVITQVE", "volvo" }, { "VOLVITQVE", "volo#1" },
       { "TENVISQVE", "tenuis" }, { "TENVISNE", "tenuis" },
+      { "Tenvisqve", "tenuis" }, { "ROMAQVE", "Roma" },
       /* In capitals, the proper noun does not hide the common word. */
       { "IAM", "jam" }, { "IAM", "Ia" }, { "IUS", "jus" },
       { "IVS", "jus" }, { "IUS", "Ius" }, { "CAUA", "cavus" },

@@ -434,18 +434,21 @@ static int check_latin_capital_v(gk_word *, const char *);
 
 /*
  * A word in capitals with an enclitic: what the word has without it, in all
- * its spellings. VOLVITQVE is volvit and voluit, as VOLVIT is.
+ * its spellings. VOLVITQVE is volvit and voluit, as VOLVIT is. And a word
+ * with v for every u, Tenvisqve.
  */
 static int check_latin_before_enclitic(gk_word *Gkword, const char *written)
 {
-  static const char *const enclitics[] = { "QVE", "QUE", "NE", "VE" };
+  static const char *const enclitics[] = { "QVE", "QUE", "NE", "VE", "qve" };
   char bare[MAXWORDSIZE];
   size_t i;
 
   for( i = 0; i < sizeof enclitics/sizeof enclitics[0]; i++ ) {
     if( !cmpend(written,enclitics[i],bare) ) continue;
-    if( !morpheus_latin_all_capitals(bare) ) continue;
-    if( check_latin_capital_v(Gkword,bare) > 0 ) return(1);
+    if( isupper((unsigned char)enclitics[i][0]) &&
+	!morpheus_latin_all_capitals(bare) ) continue;
+    if( check_latin_capital_v(Gkword,bare) > 0 ||
+	check_latin_mixed_v(Gkword,bare) ) return(1);
   }
   return(0);
 }
