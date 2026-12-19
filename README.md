@@ -32,6 +32,9 @@ Crane developed for the Perseus Project, made into a thread-safe library:
   its lemmas, with the stem, the ending, and the morphology of each reading.
 - **Generation**, for Ancient Greek: from a lemma to the forms that the analyzer
   accepts for it. It is experimental, and not a reference paradigm.
+- **Scansion**, for Ancient Greek and Latin: the quantity of each vowel and the
+  weight of each syllable, and the meter of hexameters, pentameters and iambic
+  trimeters. It is experimental, and offered [from C](docs/scansion.md) only.
 
 The historical C programs kept their state in global variables, and printed
 their results. The library keeps their engine and their linguistic rules, behind
