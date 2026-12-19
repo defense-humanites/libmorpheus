@@ -508,6 +508,9 @@ static void check_flags(morpheus_context *greek, morpheus_context *latin)
              MORPHEUS_SYLLABLE_CLOSED);
   check_flag(latin,none,"mihi",1,MORPHEUS_QUANTITY_UNKNOWN,
              MORPHEUS_EVIDENCE_READINGS,MORPHEUS_WEIGHT_EITHER,0);
+  check_flag(latin,none,"Teucri",0,MORPHEUS_QUANTITY_LONG,
+             MORPHEUS_EVIDENCE_SPELLING,MORPHEUS_WEIGHT_HEAVY,
+             MORPHEUS_SYLLABLE_STOP_AND_LIQUID);
   /* What the elision leaves is not in hiatus. */
   check_flag(greek,none,"muri/' *)axaioi=s",1,MORPHEUS_QUANTITY_SHORT,
              MORPHEUS_EVIDENCE_UNMARKED,MORPHEUS_WEIGHT_LIGHT,0);

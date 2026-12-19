@@ -126,8 +126,9 @@ The targets were set before the code was written, in the plan of the work, which
 not in this repository. Three, in bold, are missed, and are left as they came out.
 By text, the sure verses are right from 95.0 % (Theocritus) to 100 %.
 
-Some references are not a possible verse of their meter, for want of a syllable: 41
-verses of Theocritus, 11 of Callimachus, 26 of the other texts. They count as
+Some references are not a possible verse of their meter, for want of a syllable, or
+for one too many in the hypermetric verses of the *Georgics*: 41 verses of
+Theocritus, 11 of Callimachus, 26 of the other texts. They count as
 errors above. Without them, Theocritus goes from 94.7 to 96.3 %, the pentameters of
 Callimachus from 97.6 to 99.5 %, and all the sure Greek pentameters are right.
 
@@ -242,7 +243,7 @@ verses, and the test texts need `--open-test-texts`. The counts are in [`qualifi
   can be taken for a trimeter, and called sure.
 - **The stem library has errors.** It leaves unmarked long vowels such as those of
   *si*, *uocis*, *huc* and *donec*, or κῆρυξ and γίνεται, and marks as long short ones,
-  as in *dabat*. *rura* and *nemo* have no mark at all. `MORPHEUS_EVIDENCE_UNMARKED` is the weakest evidence for that reason.
+  as in *dabat*. *nemo* has no mark at all. `MORPHEUS_EVIDENCE_UNMARKED` is the weakest evidence for that reason.
 - **Vowels in closed syllables** are unknown unless the stem library marks them: the
   weight does not depend on them.
 - A text in Greek script has to be converted to Beta Code first.

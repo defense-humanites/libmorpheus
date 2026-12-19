@@ -611,7 +611,8 @@ static void scan_plain_word(prosody_language language,
     if(costs.light-costs.heavy >= PLAIN_MARGIN) {
       syllable->weight=MORPHEUS_WEIGHT_HEAVY;
       if(closure == PROSODY_CLOSED ||
-         (closure >= PROSODY_STOP_AND_LIQUID && !is_long(nucleus)))
+         (closure >= PROSODY_STOP_AND_LIQUID && !merged &&
+          !is_long(nucleus)))
         syllable->flags|=MORPHEUS_SYLLABLE_CLOSED;
     } else if(costs.heavy-costs.light >= PLAIN_MARGIN)
       syllable->weight=MORPHEUS_WEIGHT_LIGHT;

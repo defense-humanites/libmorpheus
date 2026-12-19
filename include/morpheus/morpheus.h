@@ -660,7 +660,8 @@ MORPHEUS_API morpheus_status morpheus_generate(
  * not fit the meter. A text without a vowel has no scansion. A word of 60
  * signs or more, the accents included but not _ and ^, fails with
  * MORPHEUS_INPUT_TOO_LONG, as in analysis. The time is that of the analysis of
- * the words, where a long run of vowels that is no word can take a second. On
+ * the words, where a long run of vowels that is no word can take a second: bound
+ * the length of a text that is not trusted. On
  * success, the caller owns *result.
  */
 MORPHEUS_API morpheus_status morpheus_scan(
