@@ -315,8 +315,9 @@ const repository = fileURLToPath(new URL("../../../../", import.meta.url));
 /**
  * An archive of the Perseids data that this repository holds. Four of its
  * Latin source files differ from the pinned archive, and the corrections read
- * none of them: the tree digest is that of this copy, the pins of what the
- * corrections write are the pinned ones.
+ * none of them; a build may also have written a file beside them. The count
+ * and the tree digest are those of this copy, the pins of what the corrections
+ * write are the pinned ones.
  */
 async function perseidsArchive() {
   const { archiveRoot, dataPrefix } = MORPHEUS_DATASETS.perseids;
@@ -330,13 +331,14 @@ async function perseidsArchive() {
   lines.sort((left, right) => (left.slice(66) < right.slice(66) ? -1 : 1));
   return {
     archive: gzipSync(Buffer.concat([...entries, Buffer.alloc(1024)]), { level: 1 }),
+    fileCount: paths.length,
     treeSha256: sha256(new TextEncoder().encode(`${lines.join("\n")}\n`)),
   };
 }
 
 test("the Latin corrections change the pinned files and no other", async () => {
-  const { archive, treeSha256 } = await perseidsArchive();
-  const definition = { ...MORPHEUS_DATASETS.perseids, treeSha256 };
+  const { archive, fileCount, treeSha256 } = await perseidsArchive();
+  const definition = { ...MORPHEUS_DATASETS.perseids, fileCount, treeSha256 };
   const dependencies = { datasets: { perseids: definition }, fetch: async () => new Response(archive) };
   await withOutput("latin-corrected", async (output) => {
     const receipt = await acquireMorpheusDataWithDependencies({ dataset: "perseids", output, languages: ["lat"] }, dependencies);
