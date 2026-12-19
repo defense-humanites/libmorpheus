@@ -32,6 +32,7 @@ export const GROUPS: readonly Group[] = [
       "guide/analysis-options",
       "guide/greek-text",
       "guide/latin",
+      "guide/coverage",
     ],
   },
   {

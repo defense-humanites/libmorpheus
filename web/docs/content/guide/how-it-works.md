@@ -54,7 +54,7 @@ Two differences matter when you go from one to another:
 
 **Its vocabulary is that of its sources.** The files of the stem libraries name them: the lexicon of Liddell, Scott, and Jones for Greek, that of Lewis and Short for Latin, and Smith's dictionaries for the proper names, with additions made for the texts of Perseus. A word that they lack has no analysis.
 
-**Its coverage of a corpus has not been measured.** The figures of [Generation](/guide/generation#known-limits) compare generation with analysis, and say nothing of the share of words that analysis knows. Measure it on a sample of your own texts: count the words without analysis, and read them, since rare words, names, and misprints do not weigh the same. To publish results, [cite the versions and the data](/reference/versions#cite-and-report).
+**It knows most of the words, but not all.** In classical Greek prose, about one word in a thousand has no analysis, and in classical Latin prose five: names, rare words, unusual spellings, misprints. [Coverage](/guide/coverage) gives the figures by genre and by work, and what they leave out. They count the words that have an analysis, not those that have the right one, which has not been measured.
 
 ## Beta Code
 
