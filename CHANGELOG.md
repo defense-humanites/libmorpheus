@@ -52,6 +52,9 @@ the corpus.
 
 ### Fixed
 
+- NOSSETQVE, COGNORAMQVE, COGNOROQVE and COGNOSSEMQVE are read as *nosset* and
+  *cognoram* with *-que*, as their lowercase spellings are (#200): the search
+  for contracted perfects took the V after a Q for a consonant.
 - `morpheus_generate()` fails with `MORPHEUS_STEMLIB_ERROR` when it cannot
   open or read a data file, for example because the process has no file
   descriptor left, or when it finds one damaged, such as an ending table cut

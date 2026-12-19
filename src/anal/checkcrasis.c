@@ -232,6 +232,12 @@ int checkcrasis(gk_word *Gkword)
 			if (string[i] == 0)
 				break;
 			string[i] = (char)tolower((unsigned char)string[i]);
+			/*
+			 * After a q, a v can only be the vowel: NOSSETQVE is the
+			 * contracted nosset with -que (#200).
+			 */
+			if (i > 0 && string[i] == 'v' && string[i-1] == 'q')
+				string[i] = 'u';
 		}
 		for(i=0;i<LENGTH_OF(LatSync);i++) {
 			mungedword = LatSync[i].mungedword;
