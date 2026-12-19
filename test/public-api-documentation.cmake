@@ -57,3 +57,8 @@ string(FIND "${public_header}"
 if(header_experimental_at EQUAL -1)
   message(FATAL_ERROR "Installed generation declaration is not experimental")
 endif()
+string(FIND "${public_header}"
+  "scansion surface is experimental" header_scansion_experimental_at)
+if(header_scansion_experimental_at EQUAL -1)
+  message(FATAL_ERROR "Installed scansion declaration is not experimental")
+endif()
