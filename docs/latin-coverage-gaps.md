@@ -10,14 +10,18 @@ stem library.
 
 ## Run it
 
-With the corpora of the coverage measure at its revisions, and a native
-build of the library and of the Latin stem library:
+With the corpora of the coverage measure at its revisions and a native
+build of the library, on the Latin stem library that the packages ship (the
+compiled snapshot under `stemlib/`):
 
 ```sh
 python3 tools/diagnose-latin-coverage-gaps.py --corpora CORPORA \
-  --library build/libmorpheus.so --stemlib build/stemlib-production/latin \
+  --library build/libmorpheus.so --stemlib stemlib \
   --source stemlib/Latin > gaps.json
 ```
+
+`--stemlib` can also name a stem library rebuilt from the sources by the
+production graph (`build/stemlib-production/latin`), to compare the two.
 
 The report holds counts only. `--private` writes the words, their lemma and
 their cause, for a reading: keep that file out of the repository, since the
@@ -47,30 +51,40 @@ on each word.
 
 ## Measurement on main — `e4d3cb3`
 
+On the shipped snapshot, as the coverage report reads it:
+
 | Texts | Words | Without analysis | Capitalized | Edition spelling | Class without endings | Article without stem | Form not read | Lemma absent | No lemma |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Classical prose | 116,382 | 614 | 184 | 38 | 24 | 66 | 136 | 164 | 2 |
-| Verse | 15,959 | 92 | 36 | 5 | 1 | 13 | 26 | 11 | 0 |
-| Vulgate | 110,230 | 1,337 | 575 | 31 | 9 | 147 | 290 | 258 | 27 |
-| Late prose | 29,458 | 1,127 | 464 | 35 | 1 | 57 | 391 | 179 | 0 |
-| **All** | **272,029** | **3,170** | **1,259** | **109** | **35** | **283** | **843** | **612** | **29** |
+| Classical prose | 116,382 | 619 | 185 | 38 | 26 | 66 | 136 | 166 | 2 |
+| Verse | 15,959 | 93 | 36 | 5 | 2 | 13 | 26 | 11 | 0 |
+| Vulgate | 110,230 | 1,340 | 577 | 31 | 10 | 147 | 290 | 258 | 27 |
+| Late prose | 29,458 | 1,130 | 464 | 35 | 4 | 57 | 391 | 179 | 0 |
+| **All** | **272,029** | **3,182** | **1,262** | **109** | **42** | **283** | **843** | **614** | **29** |
 
-The words without analysis are 3,170, where the report of release 0.7.0
-gives 3,182. The library of `v0.7.0` built from source finds 3,170 too, so
-the twelve words come from the files the report was made with, not from a
-change of the engine; they are not examined here.
+The words without analysis are the 3,182 of the report of release 0.7.0.
+The stem library that the production graph rebuilds from the sources
+leaves 3,170: it reads twelve words the snapshot does not, and none that
+the snapshot reads is lost. Most of them belong to lemmas whose records
+the [staging corrections](stemlib-production-manifest.md) move to a class
+that has endings (*onager*, *crater*, *cauter*, *character*, *stater*); the
+others to records those corrections repair otherwise. The snapshot,
+compiled in 2018, has none of these corrections.
 
 ### What the causes say
 
-**Classes without endings.** Twenty-nine stem classes named in the nominal
-source files have no table of endings. Six of them are declared in
+**Classes without endings.** Twenty-nine stem classes named in the
+nominal source files have no table of endings. Six of them are declared in
 `stemtypes.table`, four ordinary ones (`es_idis`, `s_dis_adj`, `as_anis`,
 `aLs_aris`) and two irregular ones; the 23 others are declared nowhere.
 They hold 157 records of 151 lemmas. A lemma with another record in a class
 that has endings is still read (*vulgus*, *rus*, *merces*, *inops*); one
-without, such as *obses*, *praeses*, *discors*, *concors* or *caelebs*, has
-no form read at all. In the texts they cost 35 words, 25 of them in
-classical texts, most of them forms of *obses* in Caesar.
+without has no form read at all. In the texts they cost 42 words, 28 of
+them in classical texts, most of them forms of *obses* in Caesar. The
+staging corrections of the production graph already move 139 of these
+records to a class that has endings; the 18 left are those of the four
+declared classes, of the two irregular ones, and one malformed record. They
+include *obses*, *praeses*, *discors* and *concors*, which neither the
+snapshot nor the rebuilt stem library reads.
 
 **Articles without stem.** `ls.nom` is the conversion of the Lewis & Short
 articles by the historical scanners (`splitlems`, `fixhesc`, `fixgend`,
