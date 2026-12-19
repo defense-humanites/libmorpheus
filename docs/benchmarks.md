@@ -369,7 +369,20 @@ preparation. The compiler, Node.js, and macOS are newer than for the baseline
 (Apple Clang build 2100.5.3.3, Node.js 26.15.0, macOS kernel 27.3.0).
 Compared with `benchmark-0.6.0.json` (`complete` scope), the thirteen result
 counts are identical, and every row is within 8 %. The
-[0.7.0 release decision](release-0.7.0.md#benchmark-evidence) reads it.
+[0.7.0 release decision](release-0.7.0.md#benchmark-evidence) reads it. It
+was the baseline of 0.8.0.
+
+The accepted 0.8.0 report is retained at
+[`bench/release-evidence/benchmark-0.8.0.json`](../bench/release-evidence/benchmark-0.8.0.json)
+with its companion SHA-256 file. It was produced on 2026-12-19 on the same
+host, through the tree's Node.js binding 0.5.0, from
+`41de2586b5871535b48e16ba74d9bc8ee2f6466d`, the merge of the 0.8.0
+preparation, with the same compiler as the baseline, and Node.js 26.15.1
+instead of 26.15.0. Compared with `benchmark-0.7.0.json` (`complete` scope),
+the thirteen result counts are identical. Every row is within 5 %, but for two
+short ones, which differ by 8 µs and 0.2 ms, and the small paradigm at two and
+four contexts, 6 % faster. The
+[0.8.0 release decision](release-0.8.0.md#benchmark-evidence) reads it.
 **This report is the baseline of the next native release.**
 
 The wrapper refuses a dirty tracked worktree or submodule, an uninitialized or
