@@ -16,6 +16,8 @@
 #include "preverb.proto.h"
 static void comp_preverb(char *, int, MorphFlags *);
 static void getprvbform(char *, char *, MorphFlags *);
+static void restore_preverb(char *, char *, gk_string *, int);
+static int count_names(const char *);
 
 static bool valid_preverb_pointer(const void *argument)
 {
@@ -228,6 +230,18 @@ void getrest(char *workrest, char *word, char *workw, char *workp)
 void rstprevb(char *word, char *prevb, gk_string *gstr)
 /* word <- prevb+word */
 /* prevb should be fully accented (i.e.,from the array) */
+{
+	restore_preverb(word,prevb,gstr,MAXWORDSIZE);
+}
+
+/*
+ * The work of rstprevb(). prevb, a name or several already put together, is
+ * taken for the preverbs found in it, most_names of them at most: more than
+ * were put together would be other preverbs, and a table of raw preverbs can
+ * be such that para/ is read as par and a, then para/ again, without end.
+ */
+static void restore_preverb(char *word, char *prevb, gk_string *gstr,
+                            int most_names)
 {
 	size_t max;
 	int i;
@@ -459,7 +473,7 @@ void rstprevb(char *word, char *prevb, gk_string *gstr)
 	set_morphflag(morphflags_of(&TmpGstr),0);
 	exp_preverb(prevb,fullpb,&TmpGstr);
 
-	if( fullpb[0] )
+	if( fullpb[0] && count_names(fullpb) <= most_names )
 		Xstrncpy(work,fullpb,MAXWORDSIZE);
 	else
 		Xstrncpy(work,prevb,MAXWORDSIZE);
@@ -517,10 +531,21 @@ void rstprevb(char *word, char *prevb, gk_string *gstr)
 	Xstrncpy(word,work,MAXWORDSIZE);
 }
 
+/* The preverbs of a list parted by commas. */
+static int count_names(const char *list)
+{
+	int names = 1;
+
+	for (; *list; list++)
+		if (*list == ',') names++;
+	return(names);
+}
+
 static
 void comp_preverb(char *pb, int unasp, MorphFlags *oddpb)
 {
 	char *s;
+	int together = 0;
 	gk_string  Gstr;
 	int added_aug = 0;
 
@@ -553,7 +578,7 @@ void comp_preverb(char *pb, int unasp, MorphFlags *oddpb)
 /*
 			rstprevb(s,pb,morphflags_of(&Gstr));
 */
-			rstprevb(s,pb,&Gstr);
+			restore_preverb(s,pb,&Gstr,++together);
 			Xstrncpy(pb,s,MAXWORDSIZE);
 
 			s = pb;

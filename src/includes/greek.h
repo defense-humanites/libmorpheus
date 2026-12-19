@@ -491,8 +491,9 @@ typedef struct {
 /*	LEXICAL MACROS			*/
 /*======================================*/
 
-#define lastn(word,n)	(word + Xstrlen(word) - n)
-		/* returns pointer to last n chars of word */
+#define lastn(word,n)	((word) + (Xstrlen(word) > (size_t)(n) ? \
+				   Xstrlen(word) - (size_t)(n) : 0))
+		/* returns pointer to last n chars of word, all of it if shorter */
 
 #define elided(word)	(*lastn(word,1) == '\'')
 #define	aphaeresis(word)	(*(word) == '\'')
