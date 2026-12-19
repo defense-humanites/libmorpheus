@@ -258,22 +258,26 @@ plural *praesida*, but no neuter nominative singular.
 
 The second correction of the Latin data of Perseids follows the first.
 
-**The error.** 54 records name a class that the data do not know, either because
-the name is misspelled (`eLr_eLis` for `eLr_eLris`, `iregg_decl3`, `o_enis` for
-`o_eLnis`, `c_cis` for `x_cis`), or because no table has it while a declared class
+**The error.** 53 records name a class that the data do not know, either because
+the name is misspelled (`eLr_eLis` for `eLr_eLris`, `iregg_decl3`, `c_cis`
+for `x_cis`), or because no table has it while a declared class
 has the paradigm that the lemma needs:
 
 | In the record | Meant | Records | Examples |
 | --- | --- | ---: | --- |
 | `eLr_eLis` | `eLr_eLris` | 23 | *crater*, *-eris*; *character*, *stater*, *Soter* |
 | `0_e` | `0_adj3` | 15 | *albicolor*, *-oris*, declined as *par*, *vigil*, *uber* |
-| `er_i` | `er_ri` | 5 | *onager*, *onagri*; *Leander*, *Menander* |
+| `er_i` | `er_ri` | 5 | *onager*, *onagri*; *Leander* |
 | `irreg_decl3`, `iregg_decl3` | `irreg_nom3` | 5 | *paterfamilias*, *Abel* |
-| `as_a`, `e_ae` | `as_ae`, `e_es` | 4 | *Hieremias*, *Arsinoe* |
-| `o_enis`, `c_cis` | `o_eLnis`, `x_cis` | 2 | *Anio*, *Thraex* |
+| `as_a`, `e_ae` | `as_ae`, `e_es` | 4 | *Hieremias* |
+| `c_cis` | `x_cis` | 1 | *Thraex* |
 
 The indexer kept the entries of these records in `steminds/nomind` and dropped
-their class, as in Greek, so that no ending joins them.
+their class, as in Greek, so that no ending joins them. 48 of the records are the
+only ones of their word, which had no analysis. Four others (*Menander*,
+*Arsinoe*, *Ezechias*, *Thraex*) repeat a record that has the right class, and
+change nothing; *Hieremias* was read under its own name, and is now also read
+under `Jeremiah`.
 
 **The correction** gives each entry its class back, after the lemma. It finds
 the records by file, line and the digest of the line, and changes only
@@ -281,13 +285,15 @@ the records by file, line and the digest of the line, and changes only
 
 These are the type substitutions that the
 [production graph](stemlib-production-manifest.md) makes in staging
-(`tools/stemlib-lexical-corrections.tsv`), with six exceptions. Four of them
+(`tools/stemlib-lexical-corrections.tsv`), with seven exceptions. Four of them
 would give forms that do not exist: *progenri* for *progeneri*, *Liberttatis*,
 *Thelyphrontis*, *Mosei*. The other two would give a paradigm that the lemma
-does not have: *Androgeos*, *Nympho*. Two more change no entry and are left
-out.
+does not have: *Androgeos*, *Nympho*. The last one, *Anio*, would replace a right
+record that marks the river as a geographic name by one that does not. Two more
+change no entry and are left out. *Moses*, whose class would give *Mosei*, and
+*progener* therefore still have no analysis under their names.
 
-**Evidence.** Each of the 54 lines of `nomind` that the correction changes is,
+**Evidence.** Each of the 53 lines of `nomind` that the correction changes is,
 byte for byte, the line that the production graph writes from the corrected
 sources.
 
@@ -316,7 +322,9 @@ too, as its impersonal passive (*sic itur ad astra*), and the data give it
 
 **The correction** takes the mark off these four entries of `steminds/vbind`,
 and computes `vbind.lindex` again (same keys and offsets as the published one
-when nothing changes, as for `nomind.lindex`).
+when nothing changes, as for `nomind.lindex`). The compounds that share these
+forms, such as *aditur* and *praeteritur*, lose the flag `compound-only`, and
+nothing else.
 
 ## `latin-empty-stem`
 
