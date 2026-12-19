@@ -115,8 +115,10 @@ capitals, against 177 and 185. The sandbox varies more than the versions do.
   preparation, `41de2586`
   ([run 50531099002](https://github.com/defense-humanites/libmorpheus/actions/runs/50531099002):
   macOS arm64, Linux x86-64 and aarch64, Alpine on both)
-- Tagged Linux CI: pending
-- Tagged platform run and release publication: pending
+- Tagged Linux CI: [passed on `bf76e2fa`](https://github.com/defense-humanites/libmorpheus/actions/runs/50543039618)
+- Tagged platform run and release publication: [passed on `bf76e2fa`](https://github.com/defense-humanites/libmorpheus/actions/runs/50543039647)
+- Release: [`v0.8.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.8.0),
+  created on 2026-12-19 on `bf76e2fa193591975d6e0d9d61b000078168a0e4`
 
 ## Benchmark evidence
 
@@ -165,12 +167,39 @@ The words of the benchmark are Greek, and it uses the data as published.
 This report replaces `benchmark-0.7.0.json` as the baseline of the next native
 release.
 
-## Remaining authorization
+## Publication record
 
-Before publication, a maintainer must:
+The tag was created by the maintainer on 2026-12-19 on `bf76e2fa`, the merge of
+the accepted benchmark evidence. That commit descends from the measured
+revision `41de2586` and differs from it only by that evidence, its
+documentation, and the checks that read it. Linux CI,
+[WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/50543039711)
+and the platform run passed at their first attempt, and the last one created the
+release.
 
-1. confirm the final tagged Linux CI and platform runs and record their links
-   above;
-2. explicitly authorize creation of `v0.8.0`, then of `wasm-v0.5.0` on the
-   same commit or a descendant with an unchanged runtime, and of
-   `data-v0.4.0`.
+The release carries the three native archives and their digests, plus the
+accepted benchmark report and its sidecar:
+
+| Asset | SHA-256 |
+|---|---|
+| `libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz` | `2ff40340128965c05f8a4f687591f3081f66442161fda8226d4228832b5bc1ef` |
+| `libmorpheus-0.8.0-Linux-aarch64-glibc.tar.gz` | `e6726df237dfd5c6a3d88391d45013916cf59dcee14ea2baad2020d5260f4e6d` |
+| `libmorpheus-0.8.0-macOS-arm64.tar.gz` | `59ea612c5fd00f2b66c56e961412715527b95d130673dd3549e1132b22833995` |
+| `benchmark-0.8.0.json` | `2ff4b67904bb7ceb50fd7f7379b39b05c0113d4b29505380383a4499956b3e7c` |
+
+After publication, the four files were downloaded and checked against their
+sidecars. The library of the Linux x86-64 archive was exercised through the
+Python binding of the tree:
+
+- `lo/gos?` and `nostra?` have their analyses, and so has `"*)axilleu/s`;
+- χρυσέῃ is epic, and poetic in Ionic;
+- EVACVATVR gives *evacuo*, NOSSETQVE *nosco*, and TENVISQVE *tenuis*;
+- λίθου gives only λίθος with `QUICK`;
+- δίδωμι generates 3,317 records, and καταβάλλω 5,825, over the index
+  `8ba328ca…`, as with 0.7.0.
+
+The archive's `cruncher` runs from the directory where it is unpacked.
+
+WebAssembly binding 0.5.0 and data package 0.4.0 were tagged afterwards on the
+same commit; see [`release-wasm-0.5.0.md`](release-wasm-0.5.0.md) and
+[`release-data-0.4.0.md`](release-data-0.4.0.md).

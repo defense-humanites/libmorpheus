@@ -54,4 +54,33 @@ an unchanged runtime.
 
 ## Publication record
 
-Pending.
+- Tag: `wasm-v0.5.0`, created by the maintainer on 2026-12-19 on
+  `bf76e2fa193591975d6e0d9d61b000078168a0e4`, the commit of
+  [`v0.8.0`](release-0.8.0.md), once it was published.
+- Tagged qualification: [Linux CI](https://github.com/defense-humanites/libmorpheus/actions/runs/50544158200)
+  and [WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/50544158143),
+  both passed at their first attempt.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50544158275).
+  - The rebuilt module reproduced the qualified artifact byte for byte.
+  - npm accepted the version: `latest` is now `0.5.0`, with tarball
+    integrity
+    `sha512-mfi7d8OpIQfexpExOLDPBlbedZlf9WboHVwgP7twduHMqPvnPM4KpJYvQr1Bsko3DHlO7VMgxiai2GFA2KeYOw==`.
+  - JSR accepted the version.
+  - The [`wasm-v0.5.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/wasm-v0.5.0)
+    carries the module files.
+- Module digests (`SHA256SUMS`):
+  `f8b3fa3f59b02f56326cbe7a63c83f1a8a6172381392162635c14de5aeed286e`
+  (`morpheus.mjs`),
+  `802ac0e3229030c212207107341e6d149bf5664484fbfbaabacbb2a7bfc5dd75`
+  (`morpheus.wasm`). The npm package holds the same two files.
+- npm check: `@libmorpheus/wasm@0.5.0` installed from npm reports
+  WebAssembly 0.5.0 and native 0.8.0. Over the corrected data of both languages:
+  - `lo/gos?`, `nostra?` and `"*)axilleu/s` have their analyses;
+  - Ἀπόλλων, *obsidis*, *itur* and *entis* are read, and ἐξέδειρε is `e)kde/rw`;
+  - EVACVATVR gives *evacuo*, and NOSSETQVE *nosco*;
+  - λίθου gives only λίθος with `quick`.
+
+  Over the index `8ba328ca…`, δίδωμι generates 3,317 records, and καταβάλλω
+  5,825, as native 0.8.0 does.
+- JSR end-to-end check: to be done by the maintainer, from
+  `@libmorpheus/wasm@0.5.0` as JSR serves it, and recorded here.
