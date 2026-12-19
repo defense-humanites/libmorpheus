@@ -235,17 +235,14 @@ static int keep_uncovered(gk_analysis *anal, gk_analysis *other)
 /*
  * Add an analysis to those of the same form, of which there is one at least.
  * There is one analysis for each set of marks, with the dialects that only
- * it gives the form: the result does not depend on the order in which the
- * records are read. added is the first free place, where the analysis is.
- *
- * Returns 1 when there is one analysis more for the new one, 0 when it was
- * merged into another, or says nothing more than the others.
+ * it gives the form: the marks and dialects do not depend on the order in
+ * which the records are read. The stem and the other flags are still those of
+ * the first record. added is the first free place, where the analysis is.
  */
-static int join_equiv_anals(gk_word *Gkword, int added)
+static void join_equiv_anals(gk_word *Gkword, int added)
 {
 	gk_analysis *anals = analysis_of(Gkword);
 	int place = added;
-	int appended = 0;
 	int i;
 
 	for(i=0;i<added;i++)
@@ -269,14 +266,13 @@ static int join_equiv_anals(gk_word *Gkword, int added)
 	} else {
 		totanal_of(Gkword)++;
 		morpheus_runtime_context_current()->analysis_total_analyses++;
-		appended = 1;
 	}
 
 	for(i=0;i<totanal_of(Gkword);i++) {
 		if( i == place || ! equiv_anal(anals+place,anals+i) ||
 		    keep_uncovered(anals+place,anals+i) ) continue;
 		drop_anal(Gkword,place);
-		return(0);
+		return;
 	}
 	for(i=totanal_of(Gkword)-1;i>=0;i--)
 		if( i != place && equiv_anal(anals+place,anals+i) &&
@@ -284,7 +280,6 @@ static int join_equiv_anals(gk_word *Gkword, int added)
 			drop_anal(Gkword,i);
 			if( i < place ) place--;
 		}
-	return(appended);
 }
 
 int AddAnalysis(gk_word *Gkword, gk_word *gkform)
@@ -450,11 +445,14 @@ printf("\n");
 	/*
 	 * if this is just a duplicate of some other analysis, do not
 	 * increment totanal_of(Gkword) -- thus leaving this redundant
-	 * analysis out.
+	 * analysis out. Nor is another reading of a form that has one counted as
+	 * found: checkstring2() goes on to search for other verbs (kera/sate).
 	 */
 	for(i=0;i<totanal_of(Gkword);i++) {
-		if( equiv_anal(curanal,analysis_of(Gkword)+i) )
-			return(join_equiv_anals(Gkword,totanal_of(Gkword)));
+		if( equiv_anal(curanal,analysis_of(Gkword)+i) ) {
+			join_equiv_anals(Gkword,totanal_of(Gkword));
+			return(0);
+		}
 		if( !strcmp(lemma_of(curanal),lemma_of(analysis_of(Gkword)+i))) {
 			newlem = 0;
 		}

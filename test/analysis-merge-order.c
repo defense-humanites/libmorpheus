@@ -26,7 +26,7 @@ enum { MARK_SETS = 4, DIALECT_SETS = 4, KINDS = MARK_SETS*DIALECT_SETS,
 
 static const Dialect dialects[DIALECT_SETS] = { 0, IONIC, EPIC, IONIC|EPIC };
 
-static void add_record(gk_word *word, int kind)
+static int add_record(gk_word *word, int kind)
 {
 	gk_word record = { 0 };
 	MorphFlags *flags = morphflags_of(stem_gstr_of(&record));
@@ -37,7 +37,7 @@ static void add_record(gk_word *word, int kind)
 	if ((kind/DIALECT_SETS) & 1) add_morphflag(flags,LATE);
 	if ((kind/DIALECT_SETS) & 2) add_morphflag(flags,POETIC);
 	set_dialect(stem_gstr_of(&record),dialects[kind%DIALECT_SETS]);
-	AddAnalysis(word,&record);
+	return AddAnalysis(word,&record);
 }
 
 /*
@@ -52,7 +52,9 @@ static unsigned readings(const int *kinds, int count)
 	int i;
 
 	set_rawword(&word,"alpha");
-	for (i = 0; i < count; i++) add_record(&word,kinds[i]);
+	/* Only the first one is a form that was not found yet. */
+	for (i = 0; i < count; i++)
+		assert(add_record(&word,kinds[i]) == !i);
 	for (i = 0; i < totanal_of(&word); i++) {
 		gk_analysis *anal = analysis_of(&word)+i;
 		const int marks = !!has_morphflag(morphflags_of(anal),LATE) +

@@ -38,5 +38,10 @@
     "input": "e(spo/menos",
     "opts": [],
     "expected": "e(spo/menos\n<NL>P e(/pomai  aor part mid masc nom sg\t\t\taor2</NL>\n"
+  },
+  {
+    "input": "kera/santo",
+    "opts": [],
+    "expected": "kera/santo\n<NL>V kera/nnumi  aor ind mid 3rd pl\thomeric ionic\tunaugmented\taor1,a_stem</NL><NL>V kera_/santo,kera/w2  aor ind mid 3rd pl\tattic\tr_e_i_alpha unaugmented poetic\taor1,aw_denom</NL><NL>V kera_/santo,kera/w2  aor ind mid 3rd pl\tdoric aeolic\tunaugmented poetic\taor1,aw_denom</NL>\n"
   }
 ]
