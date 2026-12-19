@@ -495,6 +495,12 @@ int exp_preverb(char *rawpb, char *fullpb, gk_string *gstr)
 #define MAX_PREVERB_NAMES (MAXWORDSIZE/2)
 
 /*
+ * And the most preverbs in a word. A damaged table can have preverbs of one
+ * letter: without a limit, a word that repeats it took minutes.
+ */
+#define MAX_PREVERBS 8
+
+/*
  * this does the real work of exp_preverb()
  *
  * it performs a depth first search of the possible parses of any
@@ -509,6 +515,8 @@ static
 int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
 {
   int i;
+  int names = fullpb[0] != 0;
+  const char *comma;
   char startpb[MAXWORDSIZE];
   char startfpb[MAXWORDSIZE];
   char preverb[MAXWORDSIZE]; /* actual preverb, e.g. "a)f" or "par" */
@@ -527,6 +535,8 @@ int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
   if( ! *str ) {
     return(1);
   }
+  for(comma = fullpb; (comma = strchr(comma,',')) != NULL; comma++) names++;
+  if( names >= MAX_PREVERBS ) return(0);
   
   for(i = 0;;i++) {
     int rval;

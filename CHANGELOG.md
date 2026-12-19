@@ -54,7 +54,10 @@ the corpus.
   decides which reading is kept.
 - Nor does a damaged Greek one, whose preverbs of a letter or two can be put
   together into a longer one, stop the process: the engine took them apart and
-  put them together again without end (#181).
+  put them together again without end (#181). With one-letter preverbs, it also
+  read a byte before a buffer, and took minutes for a word that repeats them:
+  a word is no longer parted into more than eight preverbs. The longest in the
+  Greek corpora have three.
 - The preverbs read in a long word are no longer written past their buffer:
   some made-up words of 28 to 59 bytes, such as a preverb repeated many
   times, gave an internal error or took several seconds.

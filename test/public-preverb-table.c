@@ -50,11 +50,15 @@ static void count_analyses(const char *root, size_t *counts)
   morpheus_close(context);
 }
 
-/* Compounds whose preverb the table reads as two others. */
+/*
+ * Compounds whose preverb the table reads as two others, one shorter than the
+ * endings a preverb is compared with, and one that took minutes.
+ */
 static void analyze_greek(const char *root)
 {
   static const char *const compounds[]={
-    "paradi/dwmi", "para/gw", "sumparadi/dwmi", "a)naba/llw", "kataba/llw"
+    "paradi/dwmi", "para/gw", "sumparadi/dwmi", "a)naba/llw", "kataba/llw",
+    "aa)/gw", "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnle/gw"
   };
   morpheus_config config={
     MORPHEUS_ABI_VERSION,sizeof config,root,MORPHEUS_LANGUAGE_GREEK
