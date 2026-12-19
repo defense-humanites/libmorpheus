@@ -221,10 +221,22 @@ for (const [key, chains] of pages) {
   });
 }
 const counts = {};
-let next = 0;
+// Two at a time, but never two of one page: its Python and JavaScript examples
+// can write the same file.
+const waiting = [...jobs];
+const busy = new Set();
+const pageOf = ({ place }) => place.split(/[:,]/)[0];
 await Promise.all(Array.from({ length: 2 }, async () => {
-  while (next < jobs.length) {
-    const { place, variant, code, name, options, wanted: whole } = jobs[next++];
+  while (waiting.length > 0) {
+    const at = waiting.findIndex((job) => !busy.has(pageOf(job)));
+    if (at < 0) {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      continue;
+    }
+    const [job] = waiting.splice(at, 1);
+    const page = pageOf(job);
+    busy.add(page);
+    const { place, variant, code, name, options, wanted: whole } = job;
     const wanted = (whole ?? expected(code).join("\n")).trimEnd();
     const { ok, stdout, stderr } = await execute(variant, code, name, options);
     if (options === undefined) counts[variant] = (counts[variant] ?? 0) + 1;
@@ -232,6 +244,7 @@ await Promise.all(Array.from({ length: 2 }, async () => {
     else if (stdout.trimEnd() !== wanted) {
       failures.push(`${place} (${variant}) prints:\n${stdout}\ninstead of:\n${wanted}`);
     }
+    busy.delete(page);
   }
 }));
 
