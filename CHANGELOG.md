@@ -57,7 +57,8 @@ the corpus.
   put them together again without end (#181). With one-letter preverbs, it also
   read a byte before a buffer, and took minutes for a word that repeats them:
   a word is no longer parted into more than eight preverbs. The longest in the
-  Greek corpora have three.
+  Greek corpora have three. Made-up words can still take seconds with such a
+  table.
 - The preverbs read in a long word are no longer written past their buffer:
   some made-up words of 28 to 59 bytes, such as a preverb repeated many
   times, gave an internal error or took several seconds.

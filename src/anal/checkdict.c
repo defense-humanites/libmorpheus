@@ -105,7 +105,8 @@ fprintf(stderr,"checkdict: stem [%s] endstring [%s] keyp [%s]\n", stem_of(Gkword
 	 *
 	 * just make sure that the last preverbs match.
 	 */
-			if(Xstrncmp(tmppb,lastn(prevb,Xstrlen(tmppb)),Xstrlen(prevb)))
+			if(Xstrlen(prevb) < Xstrlen(tmppb) ||
+			   Xstrncmp(tmppb,lastn(prevb,Xstrlen(tmppb)),Xstrlen(prevb)))
 				goto finish;
 			if (!morpheus_runtime_string_append(
 			    keyp,":pb:",sizeof keyp) ||
