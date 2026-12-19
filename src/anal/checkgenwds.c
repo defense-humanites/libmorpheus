@@ -237,7 +237,8 @@ static int keep_uncovered(gk_analysis *anal, gk_analysis *other)
  * There is one analysis for each set of marks, with the dialects that only
  * it gives the form: the marks and dialects do not depend on the order in
  * which the records are read. The stem and the other flags are still those of
- * the first record. added is the first free place, where the analysis is.
+ * the first record, or of one without a dialect. added is the first free
+ * place, where the analysis is.
  */
 static void join_equiv_anals(gk_word *Gkword, int added)
 {
