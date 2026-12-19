@@ -50,7 +50,17 @@ names it once case, numbering, hyphens, u and v, i and j and the
 assimilation of a prefix are set aside. Lemmatization conventions differ
 between the corpora and Morpheus (participles, adverbs, pronouns), so the
 level of a column means little; the difference between the baseline and
-the candidate on the same words is the measure. The *either* column counts
+the candidate on the same words is the measure.
+
+The Latin Dependency Treebank was annotated with the help of Morpheus (see
+[coverage](corpus-coverage.md)): its gold lemmas follow Morpheus wherever
+the annotators accepted the analysis it offered. The baseline's level on
+LDT is therefore flattered, and a difference between the baseline and the
+candidate on it can lean towards the baseline. This page does not
+establish how the five other corpora were annotated; on LDT the figures
+are read with this precaution.
+
+The *either* column counts
 a lemma found by one analyzer or the other: an approximation of a stem
 library that would keep the baseline and add the candidate.
 
