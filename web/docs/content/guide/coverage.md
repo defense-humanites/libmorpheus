@@ -38,7 +38,7 @@ Every occurrence counts: a word without analysis that comes ten times is ten wor
 
 ## What is missing
 
-**Names, first of all.** They are half of the Greek words without analysis, Genesis aside. Genesis has a thousand more, mostly Hebrew names that its edition prints without accents or breathings: Αδαμ has no analysis, and Ἀδάμ has one. Ἀπόλλων is missing too: Ἀπόλλωνος has no analysis, and Ἀπόλλων is only read as a form of a verb ἀπολάω. Alpheios has corrected this in August 2026, after the revision that the packages distribute.
+**Names, first of all.** They are half of the Greek words without analysis, Genesis aside. Genesis has a thousand more, mostly Hebrew names that its edition prints without accents or breathings: Αδαμ has no analysis, and Ἀδάμ has one. Ἀπόλλων is missing too: Ἀπόλλωνος has no analysis, and Ἀπόλλων is only read as a form of a verb ἀπολάω. Alpheios corrected this in August 2026, after the revision that the packages distribute.
 
 **Common Latin words.** The vocabulary of Latin is smaller than that of Greek, and lacks words that a reader meets early: *nux*, *sal*, *acetum*, *praeses*, *macer*, *salto*. Petronius and Palladius, who write about food and farming, show it. The months must have their capital: *Februario* is found, and *februario* is not.
 
