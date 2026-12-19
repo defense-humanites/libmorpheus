@@ -49,49 +49,51 @@ WORKS = [
         ('Aristophanes, Thesmophoriazusae', PEDALION + 'thesmo.xml'),
         ('Menander, Dyskolos', PEDALION + 'menander_dyskolos.xml')]),
     ('greek', 'Classical prose', [
-        ('Herodotus', PROIEL + 'hdt.xml'), ('Thucydides, 1 and 3', AGDT + 'tlg0003.*', GORMAN + 'thuc-3-*'),
+        ('Herodotus, 1 and 4-8', PROIEL + 'hdt.xml'), ('Thucydides, 1 and 3.1-40', AGDT + 'tlg0003.*', GORMAN + 'thuc-3-*'),
         ('Antiphon', GORMAN + 'antiphon-*'), ('Lysias', GORMAN + 'lysias-*', PEDALION + 'lysias_or24.xml'),
         ('Aeschines, 1', GORMAN + 'aeschines-*'), ('Demosthenes', GORMAN + 'demosthenes-*', GORMAN + 'dem-59-*'),
-        ('Isocrates, To Philip', PEDALION + 'iso.xml'),
-        ('Plato', AGDT + 'tlg0059.*', GORMAN + 'plato-apology.xml', PEDALION + 'crit.xml',
+        ('Isocrates, Letter 3', PEDALION + 'iso.xml'),
+        ('Plato, with the Clitophon', AGDT + 'tlg0059.*', GORMAN + 'plato-apology.xml', PEDALION + 'crit.xml',
          PEDALION + 'pseudoplato_cleitophon.xml'),
-        ('Xenophon', GORMAN + 'xen-*', GORMAN + 'ps-xen-*', PEDALION + 'xenmem.xml'),
+        ('Xenophon, with the Constitution of the Athenians', GORMAN + 'xen-*', GORMAN + 'ps-xen-*', PEDALION + 'xenmem.xml'),
         ('Aristotle, Politics 1-2', GORMAN + 'aristotle-*'), ('Aeneas Tacticus', PEDALION + 'aeneas.xml'),
         ('Theophrastus, Characters', PEDALION + 'theophr.xml')]),
     ('greek', 'Hellenistic and imperial prose', [
         ('Epicurus, To Menoeceus', PEDALION + 'epicurus1.xml'),
-        ('Polybius', AGDT + 'tlg0543.*', GORMAN + 'polybius-*'), ('Diodorus, 11', AGDT + 'tlg0060.*'),
+        ('Polybius, 1, 2, 6, 9, 10, and 21', AGDT + 'tlg0543.*', GORMAN + 'polybius-*'), ('Diodorus, 11', AGDT + 'tlg0060.*'),
         ('Dionysius of Halicarnassus, 1', GORMAN + 'dion-hal-*'), ('Josephus, Jewish War 1', GORMAN + 'josephus-*'),
         ('Plutarch', AGDT + 'tlg0007.*', GORMAN + 'plut-fortuna-*', GORMAN + 'plutarch-alex-*'),
         ('Appian, Civil Wars 1', GORMAN + 'appian-*'), ('Epictetus', PEDALION + 'epictetus.xml'),
         ('Phlegon', PEDALION + 'phlegon.xml'), ('Heron, Automata', PEDALION + 'heron.xml'),
-        ('Lucian', PEDALION + 'lucian_*.xml', PEDALION + 'pseudo-lucian_themule.xml'),
-        ('Athenaeus, 12-13', AGDT + 'tlg0008.*'), ('Sextus Empiricus', PEDALION + 'sextus.xml'),
-        ('Chariton', PEDALION + 'charb1.xml'), ('Chion, Letters', PEDALION + 'chion.xml'),
+        ('Lucian, with the Ass', PEDALION + 'lucian_*.xml', PEDALION + 'pseudo-lucian_themule.xml'),
+        ('Athenaeus, 12-13', AGDT + 'tlg0008.*'), ('Sextus Empiricus, Against the Professors 1', PEDALION + 'sextus.xml'),
+        ('Chariton, 1', PEDALION + 'charb1.xml'), ('Chion, Letters', PEDALION + 'chion.xml'),
         ('Longus', PEDALION + 'longus.xml'), ('Aesop', AGDT + 'tlg0096.*', PEDALION + 'aesop1.xml'),
-        ('Apollodorus', AGDT + 'tlg0548.*')]),
+        ('Apollodorus, 1', AGDT + 'tlg0548.*')]),
     ('greek', 'Greek Bible', [
         ('Septuagint, Genesis', PEDALION + 'genesis*.xml'), ('New Testament', PROIEL + 'greek-nt.xml')]),
     ('greek', 'Late antique and Byzantine prose', [
         ('Julian', PEDALION + 'julian.xml'), ('Paeanius', PEDALION + 'paean.xml'),
-        ('Procopius', PEDALION + 'procopius.xml'), ('Sphrantzes, Chronicle', PROIEL + 'chron.xml')]),
-    ('greek', 'Lyric, elegy, and bucolic', [
-        ('Sappho', PEDALION + 'sappho.xml'), ('Semonides', PEDALION + 'semonides.xml'),
+        ('Procopius, Wars 1', PEDALION + 'procopius.xml'), ('Sphrantzes, Chronicle', PROIEL + 'chron.xml')]),
+    ('greek', 'Sappho', [('Sappho, fragments', PEDALION + 'sappho.xml')]),
+    ('greek', 'Elegy, iambus, and bucolic', [
+        ('Semonides', PEDALION + 'semonides.xml'),
         ('Mimnermus', PEDALION + 'mimn.xml'), ('Theocritus', PEDALION + 'theoc.xml')]),
     ('latin', 'Classical prose', [
-        ('Caesar, Gallic War', PROIEL + 'caes-gal.xml'), ('Cicero, Against Catiline', LDT + 'phi0474.*'),
-        ('Cicero, On Duties', PROIEL + 'cic-off.xml'), ('Cicero, Letters to Atticus', PROIEL + 'cic-att.xml'),
+        ('Caesar, Gallic War 1-6', PROIEL + 'caes-gal.xml'), ('Cicero, Against Catiline 1-2', LDT + 'phi0474.*'),
+        ('Cicero, On Duties 1', PROIEL + 'cic-off.xml'), ('Cicero, Letters to Atticus 1-7', PROIEL + 'cic-att.xml'),
         ('Sallust, Catiline', LDT + 'phi0631.*'), ('Augustus, Res gestae', LDT + 'phi1221.*'),
-        ('Petronius', LDT + 'phi0972.*'), ('Tacitus, Annals', LDT + 'phi1351.*'),
+        ('Petronius, 26-78', LDT + 'phi0972.*'), ('Tacitus, Histories 1', LDT + 'phi1351.*'),
         ('Suetonius, Augustus', LDT + 'phi1348.*')]),
     ('latin', 'Verse', [
-        ('Virgil, Aeneid 6', LDT + 'phi0690.*'), ('Propertius, 1', LDT + 'phi0620.*'),
-        ('Ovid, Metamorphoses', LDT + 'phi0959.*'), ('Phaedrus', LDT + 'phi0975.*')]),
+        ('Virgil, Aeneid 6.1-295', LDT + 'phi0690.*'), ('Propertius, 1', LDT + 'phi0620.*'),
+        ('Ovid, Metamorphoses 1', LDT + 'phi0959.*'), ('Phaedrus, 1-3', LDT + 'phi0975.*')]),
     ('latin', 'Vulgate', [('New Testament', PROIEL + 'latin-nt.xml')]),
-    ('latin', 'Late prose', [('Palladius', PROIEL + 'pal-agr.xml'), ('Egeria', PROIEL + 'per-aeth.xml')]),
+    ('latin', 'Late prose', [('Palladius, 1-3', PROIEL + 'pal-agr.xml'), ('Egeria', PROIEL + 'per-aeth.xml')]),
 ]
 
-ENCLITICS = {'que', 've', 'ne', 'c', 'n', 'met', 'cum', 'nam'}
+ENCLITICS = {'que', 've', 'ue', 'u', 'ne', 'n', 'c', 'met', 'cum', 'nam', 'modi', 'iurandum', 'iurando', 'περ', 'γε'}
+NEGATIONS = {'μη': ('δέ',), 'οὐ': ('δέ',), 'οὔ': ('τε',), 'εἴ': ('τε',), 'μή': ('τε',)}  # AGDT cuts μηδέ, οὐδέ, οὔτε, εἴτε, μήτε
 PRONOUNS = {'me', 'te', 'se', 'nobis', 'vobis', 'quo', 'qua', 'qui', 'quibus'}  # those that -cum follows
 CONJUNCTION_FIRST = ('phi0631.', 'phi0959.', 'phi0972.')  # LDT files that put -que before its word
 ABBREVIATIONS = {'kal', 'kalend', 'ian', 'ianuar', 'febr', 'februar', 'mart', 'apr', 'april', 'mai', 'iun', 'iul',
@@ -107,11 +109,12 @@ def sentences(path):
     if root.find('.//token') is None:
         for sentence in root.iter('sentence'):
             # An artificial node is a word that the annotators supplied.
-            printed = [(word.get('form', '').strip(), word.get('postag', ''), word.get('lemma')) for word in sentence.iter('word')
+            printed = [(word.get('form', '').strip(), word.get('postag', ''), word.get('relation') == 'XSEG')
+                       for word in sentence.iter('word')
                        if word.get('artificial') is None and word.get('insertion_id') is None]
-            # The beginning of a word cut at the end of a verse has no lemma, and a hyphen after it.
-            yield [(form + '-' if not lemma and re.search(r'\w$', form) and after[0] == '-' else form, tag, False)
-                   for (form, tag, lemma), after in zip(printed, printed[1:] + [('', '', '')]) if form]
+            # XSEG is the relation of the beginning of a word that the edition cuts, with a hyphen after it.
+            yield [(form + '-' if cut and re.search(r'\w$', form) and after[0] == '-' else form, tag, False)
+                   for (form, tag, cut), after in zip(printed, printed[1:] + [('', '', False)]) if form]
         return
     for sentence in root.iter('sentence'):
         tokens, open_ = [], False
@@ -134,18 +137,18 @@ def words(tokens, name):
             # The elision of the beginning of the next word, ἢ ’πί, unless it is a quotation mark: "̓ ὦ ξεῖν’".
             start = '’' if form == SMOOTH and index and re.search(r'\w', tokens[index - 1][0]) else ''
             continue
-        latin = form.lower()
-        if name.startswith('phi') and latin in ('que', 've', 'c'):
+        if name.startswith('phi') and form in ('que', 've', 'c'):
             if first:
                 start = '+' + form
                 continue
             joined = True
         elif joined:
-            joined = latin in ENCLITICS and (latin != 'cum' or bool(result) and result[-1][0].lower() in PRONOUNS)
-        elif name.startswith('tlg') and form.startswith('δ') and result:
-            joined = result[-1][0] in ('μη', 'Μη')
+            joined = form in ENCLITICS and (form != 'cum' or bool(result) and result[-1][0].lower() in PRONOUNS)
+        elif name.startswith('tlg') and result:
+            plain = with_apostrophes(form).replace('ὲ', 'έ')
+            joined = any(plain in (end, end[0] + '’') for end in NEGATIONS.get(result[-1][0].lower(), ()))
         for part in form.split():
-            if joined or part.startswith('-') and len(part) > 1:
+            if not start and (joined or part.startswith('-') and len(part) > 1):
                 if result:
                     result[-1][0] += part.lstrip('-')
                     joined = False
@@ -153,7 +156,8 @@ def words(tokens, name):
             if part.endswith('-') and len(part) > 1:
                 start = part[:-1]
                 continue
-            word = part.lstrip('-') + start[1:] if start.startswith('+') else start + part
+            part = part.lstrip('-')
+            word = part + start[1:] if start.startswith('+') else start + part
             result.append([re.sub(r'ς(?=\w)', 'σ', word) if start else word, tag, bool(start)])
             start = ''
     return result

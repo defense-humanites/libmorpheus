@@ -22,12 +22,14 @@ def joined(tokens, name='x.xml'):
 class Words(unittest.TestCase):
     def test_agdt_parts_go_back_to_their_word(self):
         self.assertEqual(joined(['οὔ', '-τε', ',', 'κ-', 'ἂν', 'καὶ ὁ']), ['οὔτε', 'κἂν', 'καὶ', 'ὁ'])
-        self.assertEqual(joined(['μη', 'δὲ', 'οὐ', 'δὲ'], 'tlg0012.xml'), ['μηδὲ', 'οὐ', 'δὲ'])
+        self.assertEqual(joined(['μη', 'δὲ', 'οὐ', 'δ' + SMOOTH, 'οὔ', 'τε', 'οὐ', 'δεῖ', 'οὔ', 'τις', 'ὁ', 'δέ'], 'tlg0012.xml'),
+                         ['μηδὲ', 'οὐδ' + SMOOTH, 'οὔτε', 'οὐ', 'δεῖ', 'οὔ', 'τις', 'ὁ', 'δέ'])
+        self.assertEqual(joined(['οὔ-', '-τε', 'ἂν']), ['οὔτε', 'ἂν'])
 
     def test_words_cut_at_the_end_of_a_verse(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory, 'x.xml')
-            path.write_text('<treebank><sentence><word form="γυναι" lemma=""/><word form="-" lemma="-" postag="u"/>'
+            path.write_text('<treebank><sentence><word form="γυναι" lemma="γυνή" relation="XSEG"/><word form="-" lemma="-" postag="u"/>'
                             '<word form="κῶν" lemma="γυνή"/><word form="ἢ" lemma="ἤ"/><word form="\u0313" lemma="\u0313" postag="u"/>'
                             '<word form="πὶ" lemma="ἐπί"/><word form="-" lemma="-" postag="u"/><word form="οὐ" lemma="οὐ"/>'
                             '</sentence></treebank>', encoding='utf-8')
@@ -39,16 +41,17 @@ class Words(unittest.TestCase):
         self.assertEqual(joined(['arma', 'virum', '-que'], 'phi0690.xml'), ['arma', 'virumque'])
         self.assertEqual(joined(['sono', 'que', 'c', 'ne'], 'phi0975.xml'), ['sonoquec', 'ne'])
         self.assertEqual(joined(['rudis', 'que', 'indigesta', 'c', 'Ne'], 'phi0959.xml'), ['rudis', 'indigestaque', 'Nec'])
+        self.assertEqual(joined(['consulto', 'C', 'voltus-', '-', 'que'], 'phi0474.xml'), ['consulto', 'C', 'voltusque'])
 
     def test_proiel_enclitics_follow_the_spaces(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory, 'x.xml')
             path.write_text('<proiel><sentence><token form="ne" part-of-speech="C-"/><token form="que" presentation-after=" "/>'
                             '<token form="vobis"/><token form="cum" presentation-after=", "/>'
-                            '<token form="venit"/><token form="cum" presentation-after=" "/><token empty-token-sort="V"/>'
+                            '<token form="eius"/><token form="modi" presentation-after=" "/><token form="venit"/><token form="cum" presentation-after=" "/><token empty-token-sort="V"/>'
                             '<token form="Kal." lemma="calendar expression"/></sentence></proiel>', encoding='utf-8')
             tokens, = m.sentences(path)
-        self.assertEqual([word for word, _, _ in m.words(tokens, 'x.xml')], ['neque', 'vobiscum', 'venit', 'cum', 'Kal.'])
+        self.assertEqual([word for word, _, _ in m.words(tokens, 'x.xml')], ['neque', 'vobiscum', 'eiusmodi', 'venit', 'cum', 'Kal.'])
         self.assertEqual(tokens[-1][1], 'number')
 
     def test_words_supplied_by_the_annotators_are_not_read(self):

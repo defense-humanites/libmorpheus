@@ -31,10 +31,14 @@ and CC BY-NC-SA for PROIEL) are not its own. The report holds counts only.
 ## Texts
 
 The list of works is in the tool. A text that several corpora have is read in
-one of them, PROIEL for Herodotus, Caesar, and the New Testament, and AGDT
-before the Gorman trees; no two files share more than quotations. Papyri and
-sentences gathered as examples are left out. The Latin Apocalypse of the Perseus treebank is
-that of PROIEL.
+one of them: PROIEL for Herodotus, Caesar, and the New Testament, the Gorman
+trees for Lysias, and AGDT for the others; no two files share more than
+quotations. Papyri and sentences gathered as examples are left out. The Latin
+Apocalypse of the Perseus treebank is that of PROIEL. The header of
+`phi1351.phi005` calls it *Annales*: its text is the first book of the
+*Histories*. Works of doubtful authorship stay under the name that they bear:
+the *Clitophon*, the *Constitution of the Athenians* of Xenophon, the *Ass* of
+Lucian.
 
 ## Words
 
@@ -44,14 +48,17 @@ default options. The treebanks divide some of them, which are put back:
 | Corpus | Written | Read |
 | --- | --- | --- |
 | All | `οὔ` `-τε`, `κ-` `ἂν` | οὔτε, κἂν |
-| Perseus, Greek | `μη` `δὲ` | μηδὲ |
-| Perseus, Greek, at the end of a verse | `γυναι` `-` `κῶν` | γυναικῶν |
-| Perseus, Latin | `virum` `-que`; in Ovid, Petronius, and Sallust, `que` `indigesta` | virumque, indigestaque |
-| PROIEL, Latin | `ne` `que`, `vobis` `cum`, without a space between | neque, vobiscum |
+| Perseus, Greek | `μη` `δὲ`, `οὐ` `δ̓`, `οὔ` `τε`, `εἴ` `τε` | μηδὲ, οὐδ’, οὔτε, εἴτε |
+| Perseus, Greek, cut by a hyphen (relation `XSEG`) | `γυναι` `-` `κῶν` | γυναικῶν |
+| Perseus, Latin | `virum` `-que`, and in Phaedrus `sono` `que` | virumque, sonoque |
+| Ovid, Petronius, and Sallust | `que` `indigesta`, `c` `ne` | indigestaque, nec |
+| PROIEL, without a space between | `ne` `que`, `vobis` `cum`, `eius` `modi`, `ὅ` `περ` | neque, vobiscum, eiusmodi, ὅπερ |
 
 The Perseus files write most elisions as a smooth breathing (`ἀλλ̓`, `μὴ`
 `̓ξω`): it is read as an apostrophe, unless it is the breathing of a crasis
-(κοὐ, χὠ). Greek is converted to Beta Code by `greek-conversion`.
+(κοὐ, χὠ). Greek is converted to Beta Code by `greek-conversion`. Latin is read
+without its accents and diaereses, and with its ligatures undone: *poëta* is
+read *poeta*, since the analyzer does not find it otherwise.
 
 The following words are left out, and counted in the report:
 
@@ -72,7 +79,8 @@ Words that the annotators supplied, for an ellipsis, are not read.
 - `unanalyzed`: those that have no analysis;
 - `unanalyzed_capitalized`: among these, those that begin with a capital;
 - `unanalyzed_whatever_the_accents`: among these, those that still have none
-  with `MORPHEUS_OPTION_IGNORE_ACCENTS`, tried for Greek only.
+  with `MORPHEUS_OPTION_IGNORE_ACCENTS`, tried for Greek only. The option also
+  tries the other breathing.
 
 The annotations play no part: the measure does not say whether an analysis is
 the right one. These treebanks could not serve to measure that without
