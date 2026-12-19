@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Generation"
 description: "From a lemma to its forms: the index it needs, its filters, its limit, and what its forms are and are not. Experimental, for Ancient Greek."
+keywords: "inflection, inflect, declension, decline, conjugation, conjugate, paradigm, inflected forms"
 ---
 
 # Generation

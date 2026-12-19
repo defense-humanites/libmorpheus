@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "How it works"
 description: "The library, its contexts, and the stem library: what each is, what analysis and generation do with them, and how the calls compare in Python, JavaScript, and C."
+keywords: "coverage, accuracy, precision, recall, reliability, limits, architecture"
 ---
 
 # How it works
@@ -49,7 +50,7 @@ Two differences matter when you go from one to another:
 
 ## What to expect of it
 
-**It proposes, and does not choose.** The analyzer gives every reading that its rules and its vocabulary allow, and an analysis is not an attestation: it says that the form is possible, not that a text has it. ἄνδρα has three lemmas, ἀνήρ and two compound verbs that no reader would think of. A count of lemmas made from the raw output is therefore wrong: choose among the analyses first, as [Lemmatize a text](/guide/recipes/lemmatize-a-text#several-lemmas-for-a-word) shows.
+**It proposes, and does not choose.** The analyzer gives every reading that its rules and its vocabulary allow, and an analysis is not an attestation: it says that the form is possible, not that a text has it. ἄνδρα has three lemmas, ἀνήρ and two compound verbs that no reader would think of. A count of lemmas made from the raw output is therefore wrong: choose among the analyses first, as [Annotate a text](/guide/recipes/annotate-a-text#choose-a-lemma) shows.
 
 **Its vocabulary is that of its sources.** The files of the stem libraries name them: the lexicon of Liddell, Scott, and Jones for Greek, that of Lewis and Short for Latin, and Smith's dictionaries for the proper names, with additions made for the texts of Perseus. A word that they lack has no analysis.
 

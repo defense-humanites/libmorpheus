@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Getting started"
 description: "Install libmorpheus, acquire a stem library, and analyze a first Greek form, in Python, JavaScript, or C."
+keywords: "installation, quickstart, quick start, pip, npm, download"
 ---
 
 # Getting started
@@ -285,5 +286,5 @@ The program closes its context at the end, with `morpheus_close()`, after it has
 - [Reading an analysis](/guide/reading-an-analysis) goes through the fields of a result.
 - [Greek text and Beta Code](/guide/greek-text) converts Greek script to Beta Code, which the analyzer reads, and back.
 - [Generation](/guide/generation) goes the other way, from a lemma to its forms.
-- [Lemmatize a text](/guide/recipes/lemmatize-a-text) puts these together.
+- [Lemmatize a text](/guide/recipes/lemmatize-a-text) puts these together, and [Annotate a text](/guide/recipes/annotate-a-text) makes a table of its words, with their grammar.
 - The [Glossary](/guide/glossary) explains the words that this documentation uses.

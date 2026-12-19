@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Functions and classes"
 description: "The interface of each package: opening the library and a context, analyzing, generating, and closing, with the signatures in the language you choose."
+keywords: "API reference, TypeScript, typings, type hints, methods"
 ---
 
 # Functions and classes

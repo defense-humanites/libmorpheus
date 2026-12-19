@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Lemmatize a text"
 description: "From a text in Greek script to the lemmas of each word, with a second try without accents, and what the analyzer leaves you to decide."
+keywords: "lemmatization, lemmatisation, lemmatizer, lemmatiser, lemmatise, stemming, tokenize, tokenization"
 ---
 
 # Lemmatize a text
@@ -171,7 +172,7 @@ morpheus_result_free(result);
 
 Keep the forms without augment for Homer, where they are common. [Compound verbs](/guide/compound-verbs#the-name-of-a-compound) says where the hyphens come from. Between the lemmas that remain, only the sentence can tell:
 
-- **count the lemmas** that are sure in the same text, and prefer the most frequent;
+- **let the rest of the text decide**: prefer the lemma that its other words support, as [Annotate a text](/guide/recipes/annotate-a-text#choose-a-lemma) does;
 - **use a tagger**, trained on annotated sentences, and keep the analysis that agrees with the part of speech and the case that it predicts.
 
 Keep a list of the words without analysis: they are mostly proper nouns and rare words, which the stem library lacks.

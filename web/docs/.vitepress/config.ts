@@ -222,7 +222,11 @@ export default async () =>
           _render: (source, env, md) => {
             const inC = env.relativePath.startsWith("c/");
             const html = md.render(inC ? source : withoutC(source), env);
-            return env.frontmatter?.search === false ? "" : html;
+            if (env.frontmatter?.search === false) return "";
+            // The words of readers that the page does not use, for the search
+            // alone: "lemmatization" finds "Lemmatize a text".
+            const { keywords } = env.frontmatter ?? {};
+            return keywords ? html.replace("</h1>", `</h1><p>${keywords}</p>`) : html;
           },
           miniSearch: {
             // λογος finds λόγος: the marks of Greek and Latin are left out of

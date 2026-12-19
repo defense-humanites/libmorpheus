@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Search a text by lemma"
 description: "Find a word in a text under all its forms: index the text by lemma, then analyze the query; or generate the forms of the lemma, for a search engine."
+keywords: "full-text search, search engine, concordance, lemma index, query"
 ---
 
 # Search a text by lemma
@@ -29,25 +30,28 @@ def lemmas(word):
 
 
 # Once for the text: each lemma, with the places of its forms
-text = unicodedata.normalize(
-    "NFC", "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει. Φέρουσί τινες, καὶ ἔλεγον."
-)
-places = {}
-for match in WORD.finditer(text):
-    for lemma in lemmas(match[0]):
-        places.setdefault(lemma, set()).add((match.start(), match[0]))
+def index(text, lemmas):
+    places = {}
+    for match in WORD.finditer(text):
+        for lemma in lemmas(match[0]):
+            places.setdefault(lemma, set()).add((match.start(), match[0]))
+    return places
 
 
 # For each search: the analysis of the query gives its lemmas
-def search(query):
+def search(places, query, lemmas):
     found = set()
     for lemma in lemmas(query):
         found |= places.get(lemma, set())
-    return sorted(found)
+    return " ".join(f"{word}:{start}" for start, word in sorted(found))
 
 
+text = unicodedata.normalize(
+    "NFC", "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει. Φέρουσί τινες, καὶ ἔλεγον."
+)
+places = index(text, lemmas)
 for query in "φέρω", "λέγω", "φερω":
-    print(query, *(f"{word}:{start}" for start, word in search(query)))
+    print(query, search(places, query, lemmas))
 # → φέρω ἤνεγκαν:6 οἴσει:25 Φέρουσί:32
 # → λέγω ἔλεγον:51
 # → φερω ἤνεγκαν:6 οἴσει:25 Φέρουσί:32
@@ -69,25 +73,29 @@ async function lemmas(word) {
 }
 
 // Once for the text: each lemma, with the places of its forms
-const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει. Φέρουσί τινες, καὶ ἔλεγον.";
-const places = new Map();
-for (const { 0: word, index } of text.matchAll(WORD)) {
-  for (const lemma of await lemmas(word)) {
-    if (!places.has(lemma)) places.set(lemma, new Map());
-    places.get(lemma).set(index, word);
+async function index(text, lemmas) {
+  const places = new Map();
+  for (const { 0: word, index } of text.matchAll(WORD)) {
+    for (const lemma of await lemmas(word)) {
+      if (!places.has(lemma)) places.set(lemma, new Map());
+      places.get(lemma).set(index, word);
+    }
   }
+  return places;
 }
 
 // For each search: the analysis of the query gives its lemmas
-async function search(query) {
-  const found = [...await lemmas(query)]
-    .flatMap((lemma) => [...places.get(lemma) ?? []]);
-  return [...new Map(found)].sort(([a], [b]) => a - b);
+async function search(places, query, lemmas) {
+  const found = new Map([...await lemmas(query)]
+    .flatMap((lemma) => [...places.get(lemma) ?? []]));
+  return [...found].sort(([a], [b]) => a - b)
+    .map(([index, word]) => `${word}:${index}`).join(" ");
 }
 
+const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει. Φέρουσί τινες, καὶ ἔλεγον.";
+const places = await index(text, lemmas);
 for (const query of ["φέρω", "λέγω", "φερω"]) {
-  const found = await search(query);
-  console.log(query, ...found.map(([index, word]) => `${word}:${index}`));
+  console.log(query, await search(places, query, lemmas));
 }
 // → φέρω ἤνεγκαν:6 οἴσει:25 Φέρουσί:32
 // → λέγω ἔλεγον:51
@@ -109,25 +117,29 @@ function lemmas(word) {
 }
 
 // Once for the text: each lemma, with the places of its forms
-const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει. Φέρουσί τινες, καὶ ἔλεγον.";
-const places = new Map();
-for (const { 0: word, index } of text.matchAll(WORD)) {
-  for (const lemma of lemmas(word)) {
-    if (!places.has(lemma)) places.set(lemma, new Map());
-    places.get(lemma).set(index, word);
+function index(text, lemmas) {
+  const places = new Map();
+  for (const { 0: word, index } of text.matchAll(WORD)) {
+    for (const lemma of lemmas(word)) {
+      if (!places.has(lemma)) places.set(lemma, new Map());
+      places.get(lemma).set(index, word);
+    }
   }
+  return places;
 }
 
 // For each search: the analysis of the query gives its lemmas
-function search(query) {
-  const found = [...lemmas(query)]
-    .flatMap((lemma) => [...places.get(lemma) ?? []]);
-  return [...new Map(found)].sort(([a], [b]) => a - b);
+function search(places, query, lemmas) {
+  const found = new Map([...lemmas(query)]
+    .flatMap((lemma) => [...places.get(lemma) ?? []]));
+  return [...found].sort(([a], [b]) => a - b)
+    .map(([index, word]) => `${word}:${index}`).join(" ");
 }
 
+const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει. Φέρουσί τινες, καὶ ἔλεγον.";
+const places = index(text, lemmas);
 for (const query of ["φέρω", "λέγω", "φερω"]) {
-  const found = search(query);
-  console.log(query, ...found.map(([index, word]) => `${word}:${index}`));
+  console.log(query, search(places, query, lemmas));
 }
 // → φέρω ἤνεγκαν:6 οἴσει:25 Φέρουσί:32
 // → λέγω ἔλεγον:51
@@ -137,6 +149,75 @@ for (const query of ["φέρω", "λέγω", "φερω"]) {
 The query goes through the same steps as the text, so that a search typed without accents finds the word too, and the capital of Φέρουσί or its second accent makes no difference.
 
 **A match is a candidate.** A word may have several lemmas, and so may a query: ἔλεγον is also a form of ἔλεγος, and λέγω gives two lemmas, `le/gw2`, the verb, and `le/gos`. Show the reader which lemmas a query has, when there are several, and let them choose. The index can be kept for as long as the text does not change: it is a table from lemma to places, which a file or a database can hold.
+
+## In Latin
+
+Only `lemmas()` changes: Latin needs no conversion. `latin` is the context that the page on [Latin](/guide/latin#acquire-the-latin-data) opens.
+
+```python goes-on
+from libmorpheus import Language
+
+latin = library.context("latin-data", Language.LATIN)
+
+
+def latin_lemmas(word):
+    word = word.replace("æ", "ae").replace("œ", "oe")
+    return {a.lemma for a in latin.analyze(word)}
+
+
+text = "Arma virumque cano, Troiæ qui primus ab oris. Multa tulit."
+places = index(text, latin_lemmas)
+for query in "vir", "fero", "Troia":
+    print(query, search(places, query, latin_lemmas))
+# → vir virumque:5
+# → fero tulit:52
+# → Troia Troiæ:20
+```
+
+```js [node] goes-on
+import { MorpheusLanguage } from "@libmorpheus/node";
+
+const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
+
+async function latinLemmas(word) {
+  const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
+  return new Set((await latin.analyze(form)).map((a) => a.lemma));
+}
+
+const latinText =
+  "Arma virumque cano, Troiæ qui primus ab oris. Multa tulit.";
+const latinPlaces = await index(latinText, latinLemmas);
+for (const query of ["vir", "fero", "Troia"]) {
+  console.log(query, await search(latinPlaces, query, latinLemmas));
+}
+// → vir virumque:5
+// → fero tulit:52
+// → Troia Troiæ:20
+```
+
+```js [wasm] goes-on
+import { MorpheusLanguage } from "@libmorpheus/wasm";
+
+const latin = morpheus.open({
+  stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
+  language: MorpheusLanguage.Latin,
+});
+
+function latinLemmas(word) {
+  const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
+  return new Set(latin.analyze(form).map((a) => a.lemma));
+}
+
+const latinText =
+  "Arma virumque cano, Troiæ qui primus ab oris. Multa tulit.";
+const latinPlaces = index(latinText, latinLemmas);
+for (const query of ["vir", "fero", "Troia"]) {
+  console.log(query, search(latinPlaces, query, latinLemmas));
+}
+// → vir virumque:5
+// → fero tulit:52
+// → Troia Troiæ:20
+```
 
 ## With the forms of the lemma
 

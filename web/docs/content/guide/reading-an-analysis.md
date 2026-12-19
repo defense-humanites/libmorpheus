@@ -8,6 +8,75 @@ description: "The fields of an analysis: the lemma, the parts of the form, its m
 
 An analysis has the lemma of the form, the parts into which it was cut, its morphology, the dialects to which it belongs, and flags. This page goes through them; [Fields](/reference/fields) lists them all.
 
+## A whole analysis
+
+Here is all that the analysis of ἀπέδωκε, “he gave back”, says.:in[python node]{ The other fields are empty:}:in[wasm c]{ The other fields are empty, or 0, but for [the flags](#flags), and the numbers are codes:}
+
+```python
+from dataclasses import asdict
+
+for name, value in asdict(greek.analyze("a)pe/dwke")[0]).items():
+    if value:
+        print(name, value)
+# → part_of_speech verb
+# → person third
+# → grammatical_number singular
+# → tense aorist
+# → mood indicative
+# → voices ('active',)
+# → raw a)pe/dwke
+# → workword a)pe/dwke
+# → lemma a)podi/dwmi
+# → preverb a)po/
+# → augment e)
+# → stem dwk
+# → ending e
+# → morph_flags ('has-augment', 'has-preverb')
+```
+
+```js [node]
+const [whole] = await greek.analyze("a)pe/dwke");
+for (const [name, value] of Object.entries(whole)) {
+  if (value?.length > 0) console.log(name, value);
+}
+// → partOfSpeech verb
+// → person third
+// → grammaticalNumber singular
+// → tense aorist
+// → mood indicative
+// → voices [ 'active' ]
+// → raw a)pe/dwke
+// → workword a)pe/dwke
+// → lemma a)podi/dwmi
+// → preverb a)po/
+// → augment e)
+// → stem dwk
+// → ending e
+// → morphFlags [ 'has-preverb', 'has-augment' ]
+```
+
+```js [wasm]
+const [whole] = greek.analyze("a)pe/dwke");
+for (const [name, value] of Object.entries(whole)) {
+  if (value && name !== "structSize" && name !== "morphFlags") {
+    console.log(name, value);
+  }
+}
+// → partOfSpeech 2
+// → person 3
+// → number 1
+// → tense 4
+// → mood 4
+// → voice 1
+// → raw a)pe/dwke
+// → workword a)pe/dwke
+// → lemma a)podi/dwmi
+// → preverb a)po/
+// → augment e)
+// → stem dwk
+// → ending e
+```
+
 ## The parts of the form
 
 ἀπέδωκε comes from ἀποδίδωμι: the preverb, the augment, the stem, and the ending have a field each. The augment is `e)`, or, when it lengthens the first vowel, that vowel before and after: `a)>h)` in ἤκουσα.
@@ -121,6 +190,8 @@ morpheus_result_free(result);
 ## Dialects
 
 The dialects are those to which the stem library restricts the form. **No dialect means no restriction**: λόγου is found in every dialect, and λόγοιο is `epic`. They do not say where a form is attested. A reading without a dialect may still be restricted by its flags, to late or poetic Greek: γινώσκει is read both as `ionic` and as `late`.
+
+Read them with two reservations. They come from the marks that the stem library puts on its stems and its endings, and **a mark may be missing**: ἀβᾷ, for ἡβᾷ, has no dialect, though its ᾱ is not Attic. An empty field says that the data restrict nothing, not that the form is ordinary Attic. And a form that is **late or poetic** has a flag for it, `late` or `poetic`, and often no dialect. Of all the fields, the dialects are those that a correction of the data or of the engine changes most: see [Upgrading](/guide/upgrading#compare-your-results).
 
 ## Flags
 

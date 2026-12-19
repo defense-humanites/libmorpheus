@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Analysis options"
 description: "Capitals, accents, crasis, verbs only, dialects: what each option of an analysis does, and which to use for running text."
+keywords: "uppercase, lowercase, case-insensitive, diacritics, unaccented"
 ---
 
 # Analysis options

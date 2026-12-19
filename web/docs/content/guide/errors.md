@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Errors"
 description: "What fails and how: the status of an error, the message it carries, what each status means, and what to do about it."
+keywords: "exception, troubleshooting, debugging, crash, failure"
 ---
 
 # Errors

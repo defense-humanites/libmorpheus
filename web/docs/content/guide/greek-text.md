@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Greek text and Beta Code"
 description: "Beta Code, the form in which Greek goes in and comes out: its signs, how to convert a text in Greek script to it and back, and what the analyzer does with grave accents, elisions, and punctuation."
+keywords: "Unicode, polytonic, transliteration, betacode, convert"
 ---
 
 # Greek text and Beta Code
@@ -109,6 +110,8 @@ A word taken from a text needs no other preparation. The analyzer reads:
 - the **second accent** that an enclitic puts on the word before it: τοῦτό;
 - an **elision** marked by an apostrophe: `a)p'` is ἀπό, and `a)/lge'` ἄλγεα;
 - a **crasis**: κἀγώ, τοὔνομα;
-- a **punctuation mark** at the end of the word, such as a comma or a full stop. Parentheses are breathings in Beta Code: remove them.
+- a **punctuation mark** at the end of the word, such as a comma or a full stop.
+
+Remove the other marks around the word. Parentheses are breathings in Beta Code; a question mark, a dash, or a quotation mark at the end leaves it without analysis, and so does a quotation mark or a bracket before a capital.
 
 It reads one word at a time: divide the text first. The apostrophe belongs to the word before it.
