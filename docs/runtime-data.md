@@ -116,11 +116,13 @@ the [compound-only stems](gener-derivations.md#compound-only-records) apart,
 is:
 
 ```text
-8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2
+25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05
 ```
 
-Native releases from 0.6.0 and `@libmorpheus/data` from 0.3.0 prepare this
-index. Native 0.5.0
+Native releases 0.6.0 and 0.7.0, and `@libmorpheus/data` from 0.3.0 to 0.3.2,
+prepare `8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2`,
+without the five
+[corrected records](gener-data-patches.md#current-patches). Native 0.5.0
 and `@libmorpheus/data` 0.2.0 prepare
 `a2f9767708a488fb6e5e6672a8bf4d1701ca259bab1fb733a12299e2bd2aa331`, which
 drops the compound-only stems. Native releases up to 0.4.6 and

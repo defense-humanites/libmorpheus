@@ -1,7 +1,12 @@
 # SPDX-License-Identifier: MPL-2.0
 # Reviewed corrections of generation-corpus source lines; see docs/gener-data-patches.md.
 # path relative to Greek stemlib root	line	SHA-256 of trimmed source line	replacement
+stemsrc/lsj.nom	152675	7133e3904fd4002b06c7beb94e24197340da2d53a34eef98cf86e216fc1b2004	:le:kauxo/s
+stemsrc/nom.irreg	606	86cf531f81f14d0285a9d1703698acee7d0d24707e23fca73cfa35404eac0af7	:wd:new=n irreg_decl3 attic gen pl
+stemsrc/nom.irreg	1394	b57cec3cb6550fa5e79963cc7b130c6564f04dbdd7b261e6ebf7a84f03d84ec5	:wd:a)/ssa indef_pron neut nom acc pl epic
+stemsrc/nom.irreg	1395	8c8a3b4594a57de600af3b1710e7ff1232b4ba1c2a0638bddfeb87690edc0ccc	:wd:a)/tta indef_pron neut nom acc pl attic
 stemsrc/nom.proper	7941	501496a92c6fe8e8b8de771d89fa808c94d485ffa5b4e2af1ab87c60879f5591	:no:*)ammat as_a masc stem_acc
+stemsrc/vbs.irreg	18	09164f6ad3a3929cabacdaa36d47788ca8340f7789020da8ae9a938fd56c34d2	:vb:e)/a_si irreg_mi pres ind act pl 3rd epic
 stemsrc/vbs.simp.ml	3928	51b4a0147fbb8d487cd0473eadcccd54a56abcd188ad6b290822aada2ab404f3	:de:bol e_stem epic
 stemsrc/vbs.simp.ml	6272	dd06d2b7540f3cebad1b36c26516778830e18a99d448c748cb2aca4fb77dc916	:de:dein ew_denom late
 stemsrc/vbs.simp.ml	9214	2a3f754093eeef2412977d66f134f8591dbf890945e3aaf3fc3faab023038110	:de:e)x reg_conj syll_aug

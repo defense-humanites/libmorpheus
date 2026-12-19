@@ -9,12 +9,13 @@ not declared, a misspelled key, a file out of order. New vocabulary does not.
 
 [Generation data patches](gener-data-patches.md) are another list, for the sources
 from which the generation index is prepared. These corrections work on the
-compiled files that analysis reads, and do not change that index.
+compiled files that analysis reads. A record that is wrong in both is corrected
+in both lists, so that the forms generated are still those that analysis reads.
 
 ## Mechanism
 
-The packages hold rules and digests, and no linguistic data
-([redistribution gate](stemlib-redistribution.md)). The rules read the files of the
+The packages hold rules, digests, and the few entries that they correct, and no
+file of linguistic data ([redistribution gate](stemlib-redistribution.md)). The rules read the files of the
 archive that the command has just downloaded and verified. This archive is the
 whole Alpheios repository, so that it also holds sources that `dist/` leaves out.
 
@@ -33,7 +34,7 @@ and the number and the digest of the files that they change or add. `files` is
 still the tree as published, and `subset` is what was written. With `--manifest`,
 `stemlib-manifest.json` names them too. To cite corrected data, give their names
 with the revision: "Alpheios, revision `4632415`, with the corrections
-`undeclared-classes` of libmorpheus".
+`undeclared-classes`, `compound-verbs`, and `mislabeled-records` of libmorpheus".
 
 The command writes the data as published, and the receipt has `null`, with
 `--no-corrections`, in JavaScript `corrections: false`, and in Python
@@ -96,8 +97,88 @@ nor the records:
 - The stem of Λυσανδρίδας is `*lusandr`. Generation gives it Λυσάνδρας, and
   Λυσάνδρα is also read as a form of it. Λυσανδρίδας itself has no analysis.
 
-`analysis_data_corrections`, in CTest, analyzes and generates a noun of each class
-with the corrected data, and checks that the published data do not.
+## `compound-verbs`
+
+**The error.** Analysis finds ἐξέδειρε as ἐκ and δέρω, and looks up `e)k-de/rw` in
+`stemsrc/vbs.cmp.ml`, which names the compound: `e)kde/rw`. When the list does not
+give the name, the lemma stays `e)k-de/rw`. The engine searches the list by
+halves, so it must be in order, and 28 of its 19,642 lines are not. The search
+missed 38 verbs, among them παρεμβάλλω, ἐκδέω, ἐκδέρω, and ἀποκαίω.
+
+Two other faults of the same list also hide a name:
+
+- 20 lines misspell the simple verb, which therefore never matches: `e)k-a)gi/zw`,
+  with a smooth breathing, for ἁγίζω, or `su/n-geloiaz/w`;
+- 11 keys are there twice, with two names, and the search returns one or the
+  other by chance.
+
+**The correction** writes the list in order, each line once, with the 20 keys
+spelled as the index of verbs spells the simple verb. Of two names for a key, it
+keeps the one that the search used to return, but for two, which named another
+verb: `e)n-ce/w` is ἐγξέω, not ἐγξύω, and `su/n,e)k-boa/w` is συνεκβοάω, not
+συνεκβοηθέω.
+
+**Evidence.** Replayed on the new list, the search finds every key. Of the keys
+corrected, each one differs from a verb of `steminds/vbind` by its diacritics or
+its number alone, and the corrected key was not in the list. Lines whose corrected
+key was already there are left alone, and so are the 143 that name a verb unknown
+to the index.
+
+**Status**: confirmed. The list is in order in the Alpheios revision of August
+2026, which also corrects 11 of the keys.
+
+**Effect**: in the coverage corpora, 60 words have the name of their compound in
+place of a lemma with a hyphen, and 30 of them gain the lemma that the annotators
+chose, παρεμβάλλω for most. Generation, which uses the same list, gives a paradigm
+to verbs that it refused, such as ἀποκαίω and παρεμβάλλω.
+
+## `mislabeled-records`
+
+| Record, at the pinned revision | Correction | Evidence |
+| --- | --- | --- |
+| `stemsrc/nom.irreg:606`: νεών, the Attic genitive plural of ναῦς | νεῶν | The Ionic, Doric and poetic records have the circumflex. The treebanks have νεῶν as a form of ναῦς, and νεών as one of νεώς, the temple. |
+| `stemsrc/lsj.nom:152675`: the stem `kaux` under χαλκός | under καυχός | The Perseids sources have the same record under καυχός. The stem of χαλκός is in `nom06`. |
+| `stemsrc/nom.irreg:1394`: ἄσσα, enclitic | not enclitic | Smyth, *Greek Grammar*, § 181 b and § 334. |
+| `stemsrc/nom.irreg:1395`: ἄττα, enclitic and epic | not enclitic, Attic | The same. ἄσσα is the Ionic and epic form. |
+| `stemsrc/vbs.irreg:18`: ἔασι, enclitic | not enclitic, with its accent | Only the forms of εἰμί with two syllables are enclitic (§ 181 c). |
+| `endtables/source/aor2_pass.end:10`: the subjunctives in -έω of the second aorist passive, without dialect | Ionic and epic | The Attic forms are contracted: φανῶσι, and not φανέωσι. The two lines before it are epic, and the first aorist gives λυθέω to the dialects only. |
+
+**Evidence.** Corrected in the sources and built with the program of Alpheios, they
+give the same `nomind`, `vbind` and `aor2_pass.out`, byte for byte. `vbind.lindex`
+is computed again, as `nomind.lindex` is.
+
+**Effect**, over the coverage corpora: νεῶν has its Attic reading, 201 times, and
+νεών, 17 times, is no longer a form of ναῦς. φανέωσι and μιγέωσιν are no longer
+ordinary Greek. No word loses an annotated lemma. The generation patches correct
+the first five records too: ναῦς no longer gives νεών, nor εἰμί ἐασι without an
+accent. The table of endings serves analysis and generation alike.
+
+**Left out**, for want of certainty or because the result is not better:
+
+- φῄς and ἔμμι are marked enclitic as well. Without the mark, their compounds take
+  the accent of the simple verb, and σύμφης and πάρεμμι are lost;
+- ἔμεν is also enclitic: ἐμέν, in the *Electra* of Sophocles (21), is only read so;
+- φάθι without the mark would lose φαθί, which is also found;
+- ἀβάω, under ἡβάω, has no dialect, and the LSJ only says "Aeol.(?)";
+- `vbs.cmp.ml` makes ἐσχατίζω a compound of εἰς. Without that line, ἐσχατιῇ is also
+  read as a verb εἰσ-χατίζω.
+
+## All together
+
+Over the 1,228,287 words, against the data as published:
+
+| | Words |
+| --- | ---: |
+| gain their first analysis | 348 |
+| gain the lemma that the annotators chose | 585 |
+| lose that lemma | 0 |
+| lose every analysis | 0 |
+| lose another lemma | 77 |
+
+The 77 are the 60 compounds that change names, and the 17 νεών.
+
+`analysis_data_corrections`, in CTest, checks an example of each correction with
+the engine, in the data as published and as corrected.
 
 ## Adding a correction
 
@@ -105,7 +186,9 @@ with the corrected data, and checks that the published data do not.
    the effect with `tools/compare-stemlib-revisions.py`. No word should lose the
    lemma that the annotators chose.
 2. Write the rule in both languages. Pin the digests of the sources that it reads
-   beside the dataset, and of all the files that the corrections write.
+   beside the dataset, and of all the files that the corrections write. If
+   generation reads the same record, add a
+   [patch](gener-data-patches.md#adding-a-patch) too.
 3. Give it a name, which the receipts will carry, and describe it here: the error,
    the correction, the evidence, and the effect.
 4. Extend `test/analysis-data-corrections.py` with words that it corrects.

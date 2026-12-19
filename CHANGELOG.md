@@ -20,7 +20,20 @@ the corpus.
   βασιλέας gain late ones. The receipt, `MORPHEUS-DATA.json`, and the manifest
   name the corrections, and `--no-corrections`
   (`corrections: false`, `corrections=False`) writes the data as published. The
-  revision of the data and the generation index are unchanged.
+  revision of the data is unchanged.
+- The same commands also correct:
+  - **the list of compound verbs**, which was not in order, so that 38 verbs were
+    never found under their name: ἐξέδειρε is now `e)kde/rw` and no longer
+    `e)k-de/rw`, and παρεμβάλλω, ἐκδέω and ἀποκαίω are named too. 20 others, such
+    as ἐξαγίζω, had a misspelled key. Generation refused most of them, and gives
+    their paradigm;
+  - **six records**: νεῶν is the Attic genitive plural of ναῦς, and νεών no longer
+    is; καυχός is no longer χαλκός; ἄττα is Attic, and neither it nor ἄσσα and
+    ἔασι is enclitic; subjunctives such as φανέωσι are Ionic and epic, and no
+    longer ordinary Greek.
+- The generation index has the same corrections, and a new digest
+  (`25ec6c82…` instead of `8ba328ca…`): prepare it again with `--with-gener`.
+  The Python command refuses the former one.
 
 ### Changed
 
