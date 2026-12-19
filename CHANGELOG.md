@@ -40,6 +40,12 @@ the corpus.
 - A question mark is left out of a word, as a full stop is (#161): `nostra?`
   had no analysis. In Beta Code, `?` is the dot below an uncertain letter,
   and is left out too (`lo/?gos`).
+- A Greek form that one entry gives to a dialect, and another marks late or
+  poetic without a dialect, has a reading for each: γινώσκει is Ionic, and
+  late; χρυσέοις is epic, and poetic. 0.7.0 kept only the late or poetic one,
+  and the releases before it only the one found first. Nor is an ordinary form
+  marked late or poetic any more because such a reading was found before it,
+  as ἕλκει was.
 - Node.js binding: `generate()` refuses a filter that is not one of the
   numeric values; it took `NaN` for no filter (#148).
 - A `raw_preverbs.table` that gives a preverb twice, or a short one before a

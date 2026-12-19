@@ -23,5 +23,20 @@
     "input": "*a)/nqrwpos",
     "opts": ["-S"],
     "expected": "*a)/nqrwpos\n<NL>N a)/nqrwpos,a)/nqrwpos  masc nom sg\t\t\tos_ou</NL>\n"
+  },
+  {
+    "input": "sfw=n",
+    "opts": [],
+    "expected": "sfw=n\n<NL>N sfei=s  masc/fem gen pl\t\tenclitic indeclform late\tpron3</NL><NL>N sfei=s  masc/fem gen pl\tattic\tindeclform\tpron3</NL><NL>N sfo/s  fem gen pl\t\tpoetic\tos_h_on</NL><NL>N sfo/s  masc/neut gen pl\t\tpoetic\tos_h_on</NL>\n"
+  },
+  {
+    "input": "e(/lkei",
+    "opts": [],
+    "expected": "e(/lkei\n<NL>N e(/lkos  neut nom/voc/acc dual\tattic epic\tcontr\ths_eos</NL><NL>N e(/lkei+,e(/lkos  neut dat sg\tepic ionic\t\ths_eos</NL><NL>N e(/lkos  neut dat sg\t\tcontr\ths_eos</NL><NL>V e(/lkw  pres ind mp 2nd sg\t\t\tw_stem,reg_conj</NL><NL>V e(/lkw  pres ind act 3rd sg\t\t\tw_stem,reg_conj</NL><NL>V e(lke/w  pres imperat act 2nd sg\tattic epic\tcontr\tew_pr,ew_denom</NL><NL>V e(lke/w  imperf ind act 3rd sg\tattic epic\tsyll_augment contr unaugmented\tew_pr,ew_denom</NL>\n"
+  },
+  {
+    "input": "e(spo/menos",
+    "opts": [],
+    "expected": "e(spo/menos\n<NL>P e(/pomai  aor part mid masc nom sg\t\t\taor2</NL>\n"
   }
 ]

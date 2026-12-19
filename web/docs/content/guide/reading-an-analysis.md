@@ -120,7 +120,7 @@ morpheus_result_free(result);
 
 ## Dialects
 
-The dialects are those to which the stem library restricts the form. **No dialect means no restriction**: λόγου is found in every dialect, and λόγοιο is `epic`. They do not say where a form is attested.
+The dialects are those to which the stem library restricts the form. **No dialect means no restriction**: λόγου is found in every dialect, and λόγοιο is `epic`. They do not say where a form is attested. A reading without a dialect may still be restricted by its flags, to late or poetic Greek: γινώσκει is read both as `ionic` and as `late`.
 
 ## Flags
 
@@ -186,6 +186,6 @@ morpheus_result_free(result);
 
 ## Several analyses, or none
 
-The analyses are sorted by lemma, not by likelihood, and two may differ only by a quantity or a flag. To keep the lemmas of a form, remove the duplicates, as [Lemmatize a text](/guide/recipes/lemmatize-a-text) does.
+The analyses are sorted by lemma, not by likelihood, and two may differ only by a quantity, a dialect, or a flag. To keep the lemmas of a form, remove the duplicates, as [Lemmatize a text](/guide/recipes/lemmatize-a-text) does.
 
 A form without analysis may be a word that the stem library lacks, a misspelling, a form in Greek script rather than in Beta Code, or a form whose accent or capital the analyzer does not accept, which [the options](/guide/analysis-options) can relax.
