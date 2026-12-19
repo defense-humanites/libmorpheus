@@ -131,6 +131,7 @@ Each receipt is named after its workflow and the short hash of the commit it qua
 | [`latin-residual-loss-attribution-3f4e8ca.json`](qualification/latin-residual-loss-attribution-3f4e8ca.json) | `3f4e8ca` | [latin-runtime-requalification](latin-runtime-requalification.md) |
 | [`latin-residual-loss-attribution-d807584.json`](qualification/latin-residual-loss-attribution-d807584.json) | `d807584` | [latin-open-decision-measures](latin-open-decision-measures.md) |
 | [`latin-residual-loss-attribution-8ecda11.json`](qualification/latin-residual-loss-attribution-8ecda11.json) | `8ecda11` | [latin-open-decisions](latin-open-decisions.md) |
+| [`latin-residual-loss-attribution-21b91d0.json`](qualification/latin-residual-loss-attribution-21b91d0.json) | `21b91d0` | [latin-beyond-baseline](latin-beyond-baseline.md) |
 | [`latin-residual-loss-attribution-347a058.json`](qualification/latin-residual-loss-attribution-347a058.json) | `347a058` | [latin-residual-loss-attribution](latin-residual-loss-attribution.md), [pr-18-journal](pr-18-journal.md) |
 | [`latin-residual-loss-attribution-e9df2e1.json`](qualification/latin-residual-loss-attribution-e9df2e1.json) | `e9df2e1` | [latin-residual-loss-attribution](latin-residual-loss-attribution.md), [pr-18-journal](pr-18-journal.md) |
 | [`latin-sigmatic-suffix-6fc097a.json`](qualification/latin-sigmatic-suffix-6fc097a.json) | `6fc097a` | [latin-sigmatic-suffix](latin-sigmatic-suffix.md), [pr-18-journal](pr-18-journal.md) |
