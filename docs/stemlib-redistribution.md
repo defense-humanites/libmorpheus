@@ -88,8 +88,9 @@ The following remain allowed:
 - publication of receipts and checksums that contain no linguistic payload;
 - acquisition by users directly from a pinned upstream repository, with the
   [corrections](analysis-data-corrections.md) that the command makes on their
-  computer: the packages hold its rules and digests and the few entries that
-  it corrects, and no file of data.
+  computer: the packages hold its rules and digests, the few entries that
+  it corrects, and the short source of a missing table of endings, and no file
+  of data.
 
 The following remain blocked:
 

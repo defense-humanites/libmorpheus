@@ -67,8 +67,12 @@ _COMPOUND_SPELLINGS = {
 
 #: Lines of the same list that give a second name to a key. The search never
 #: returned them, but for ἐγξύω and συνεκβοηθέω: it gave these two in place of
-#: ἐγξέω and συνεκβοάω, which the key means.
+#: ἐγξέω and συνεκβοάω, which the key means. And two lines that it did not find,
+#: each of which would give its name a second, wrong paradigm: one has κατα-
+#: twice, and the other is a verb in -όω.
 _COMPOUNDS_LEFT_OUT = frozenset({
+    "e)k-kuno/w e)kkune/w",
+    "su/n,para/,kata/-ka/qhmai sumparaka/qhmai",
     "e)k-ei)/lw e)ceile/w",
     "e)k-qeio/w e)kqeio/w",
     "e)n-ce/w e)ncu/w",
