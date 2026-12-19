@@ -351,20 +351,154 @@ function declareMissingClasses(files, sources) {
   ];
 }
 
-/**
- * The Greek files that the corrections change or add. `files` holds the
- * dataset, `sources` the ending sources of the same archive, both by path
- * relative to the Greek stemlib.
- */
-export function correctGreekData(files, sources) {
-  const corrected = new Map(declareMissingClasses(files, sources));
+/** The list of the compound verbs, in order and with its keys corrected. */
+function correctCompoundVerbs(files) {
+  const path = "stemsrc/vbs.cmp.ml";
+  return new Map([[path, encode(correctCompounds(read(files, path)))]]);
+}
+
+/** The stem indexes and the ending table with the mislabeled records corrected. */
+function correctLabels(files) {
+  const corrected = new Map();
   for (const name of ["nomind", "vbind"]) {
     const path = `steminds/${name}`;
-    const index = correctEntries(name, decode(corrected.get(path) ?? files.get(path)));
+    const index = correctEntries(name, read(files, path));
     corrected.set(path, encode(index));
     corrected.set(`${path}.lindex`, indexLines(index));
   }
-  corrected.set("stemsrc/vbs.cmp.ml", encode(correctCompounds(read(files, "stemsrc/vbs.cmp.ml"))));
-  corrected.set("endtables/out/aor2_pass.out", labelSubjunctives(files.get("endtables/out/aor2_pass.out")));
+  const table = "endtables/out/aor2_pass.out";
+  corrected.set(table, labelSubjunctives(files.get(table)));
   return corrected;
 }
+
+// Latin ----------------------------------------------------------------------
+
+/**
+ * The Latin classes that `stemtypes.table` declares and that have no table of
+ * endings in the Perseids data, with their number, their declension and the
+ * source of their table. `as_anis` shared the number of `aLs_aris`, which its
+ * indexer gave to the records of `as_anis`; it takes the next free one. Each
+ * source has the third-declension form of the class's name, and the endings of
+ * `endtables/basics/decl3.end` or `decl3_i.end`.
+ */
+const LATIN_CLASSES = {
+  es_idis: ["072", "noun3", "es\tmasc fem nom/voc sg\nid@decl3\n"],
+  s_dis_adj: ["022", "adj3", "s\tmasc fem neut nom/voc sg\ns\tneut acc sg\nd@decl3_i masc fem neut\ndi_\tmasc fem neut abl sg\n"],
+  aLs_aris: ["073", "noun3", "a_s\tnom/voc sg\nar@decl3\n"],
+  as_anis: ["074", "noun3", "as\tnom/voc sg\nan@decl3\n"],
+};
+const LATIN_RENUMBERED = ["as_anis 073 noun3", "as_anis 074 noun3"];
+/**
+ * Entries of the stem index that the tables would bring to life, with a word
+ * that does not exist: `expors` is a misreading of `exsors, sortis`, and the
+ * genitive of `merces` is `mercedis`, which another entry has.
+ */
+const LATIN_LEFT_OUT = ["\nexpor :expors:s_dis_adj\n", " :merces1:es_idis:fem"];
+const LATIN_DECLENSIONS = { noun3: 0o10400, adj3: 0o4400 };
+const LATIN_CASES = { ...CASES, abl: 32 };
+
+/**
+ * The records of a Latin ending table, as `buildend -L` writes them: the keys
+ * of a line restrict those of the basic endings that it takes, and a basic
+ * ending none of whose keys of a kind it allows is left out.
+ */
+function latinEndingRecords(name, files) {
+  const records = [];
+  for (const [head, ...line] of sourceLines(LATIN_CLASSES[name][2])) {
+    const keys = line.filter((key) => key !== name);
+    const at = head.indexOf("@");
+    const endings = at === -1
+      ? [[head, []]]
+      : sourceLines(read(files, `endtables/basics/${head.slice(at + 1)}.end`))
+        .map(([ending, ...basicKeys]) => [head.slice(0, at) + ending, basicKeys]);
+    for (const [ending, basicKeys] of endings) {
+      const fields = [NUMBERS, LATIN_CASES, GENDERS].map((table) => {
+        const basic = matchesOf(basicKeys, table);
+        const own = matchesOf(keys, table);
+        return basic && own ? { value: basic & own, excluded: (basic & own) === 0 } : { value: basic | own, excluded: false };
+      });
+      if (fields.some(({ excluded }) => excluded)) continue;
+      const [number, kase, gender] = fields.map(({ value }) => value);
+      records.push({ ending, form: ((number << 14) | (kase << 17) | (gender << 25)) >>> 0, dialect: 0, flags: 0 });
+    }
+  }
+  return records.sort((left, right) => compare(left.ending, right.ending));
+}
+
+function compileLatinTable(name, records) {
+  const [number, declension] = LATIN_CLASSES[name];
+  const width = Math.max(...records.map(({ ending }) => ending.length + 1));
+  const header = Buffer.alloc(8);
+  header.writeUInt32LE(TABLE_MAGIC, 0);
+  header.writeUInt32LE(width, 4);
+  return Buffer.concat([header, ...records.map(({ ending, form }) => {
+    const record = Buffer.alloc(width + 18 + 12 + 21);
+    record.write(ending, 0, "latin1");
+    record.writeUInt32LE(form, width);
+    record.writeUInt32LE(LATIN_DECLENSIONS[declension] | Number.parseInt(number, 8), width + 10);
+    return record;
+  })]);
+}
+
+/**
+ * Gives the entries of the stem index whose lemma has an `as_anis` record the
+ * class that the indexer replaced with `aLs_aris`.
+ */
+function giveBackRenumbered(text, stemSources) {
+  const lemmas = new Set();
+  for (const source of stemSources) {
+    let lemma;
+    for (const line of source.split("\n")) {
+      if (line.startsWith(":le:")) lemma = line.slice(4).trim();
+      else if (lemma !== undefined && /^:no:\S+\s+as_anis(?:\s|$)/.test(line)) lemmas.add(lemma);
+    }
+  }
+  return text.split("\n").map((line) =>
+    line.replace(/(?<=:)([^\s:]+):aLs_aris(?=[:\s]|$)/g, (entry, lemma) => (lemmas.has(lemma) ? `${lemma}:as_anis` : entry))
+  ).join("\n");
+}
+
+function leaveOut(text) {
+  return LATIN_LEFT_OUT.reduce((kept, entry) => {
+    const parts = kept.split(entry);
+    if (parts.length !== 2) throw new Error(`nomind does not have the entry ${entry.trim()} as expected`);
+    return parts.join(entry.endsWith("\n") ? "\n" : "");
+  }, text);
+}
+
+/**
+ * The Latin files that the tables of the four classes change or add. `files`
+ * holds the dataset, by path relative to the Latin stemlib; the rule reads
+ * nothing beside it, and `sources` is empty.
+ */
+function completeLatinClasses(files) {
+  const stemTypes = read(files, "rule_files/stemtypes.table");
+  if (stemTypes.split(LATIN_RENUMBERED[0]).length !== 2) {
+    throw new Error("stemtypes.table does not number as_anis as expected");
+  }
+  const tables = Object.keys(LATIN_CLASSES).map((name) => [name, latinEndingRecords(name, files)]);
+  const stemSources = [...files.keys()]
+    .filter((path) => /^stemsrc\/(?:nom[^/]*|ls\.nom)$/.test(path))
+    .map((path) => read(files, path));
+  const stems = leaveOut(giveBackRenumbered(read(files, "steminds/nomind"), stemSources));
+  return new Map([
+    ["rule_files/stemtypes.table", encode(stemTypes.replace(...LATIN_RENUMBERED))],
+    ["endtables/indices/nendind", encode(indexEndings(read(files, "endtables/indices/nendind"), tables))],
+    ["steminds/nomind", encode(stems)],
+    ["steminds/nomind.lindex", indexLines(stems)],
+    ...tables.map(([name, records]) => [`endtables/out/${name}.out`, compileLatinTable(name, records)]),
+  ]);
+}
+
+/**
+ * The rules by the name that the receipts give them. A dataset applies those
+ * that it names, in order; each one reads the files as the others left them, by
+ * path relative to the stemlib of the language, and gives those that it changes
+ * or adds.
+ */
+export const RULES = {
+  "undeclared-classes": declareMissingClasses,
+  "compound-verbs": correctCompoundVerbs,
+  "mislabeled-records": correctLabels,
+  "latin-classes-without-endings": completeLatinClasses,
+};

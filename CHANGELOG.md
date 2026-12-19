@@ -32,7 +32,13 @@ the corpus.
     is; καυχός is no longer χαλκός; ἄττα is Attic, and neither it nor ἄσσα and
     ἔασι is enclitic; subjunctives such as φανέωσι are Ionic and epic, and no
     longer ordinary Greek.
-- The generation index has the same corrections, and a new digest
+- The same commands correct the Latin data of Perseids
+  (`latin-classes-without-endings`). Four inflection classes that the data
+  declare had no table of endings, so that **obses**, **praeses**, *discors*,
+  *concors*, *socors*, *vecors*, *Melas* and *semimas* had no analysis. Over the Latin words
+  of the coverage corpora, 33 gain their first analysis and none loses one; over
+  six annotated corpora, 103 more words have the lemma the annotators chose.
+- The generation index has the same Greek corrections, and a new digest
   (`25ec6c82…` instead of `8ba328ca…`): prepare it again with `--with-gener`.
   The Python command refuses the former one.
 

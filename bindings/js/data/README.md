@@ -57,7 +57,7 @@ jsr:@libmorpheus/data`.
 | `--languages <grc,lat>` | Keeps only these languages. |
 | `--subset <full\|runtime>` | `full`, the default, writes every file of the languages kept; `runtime`, only those that the library reads. |
 | `--with-gener` | Prepares the index for generation, with `alpheios`. |
-| `--no-corrections` | Writes the data exactly as their publisher has them. By default, [a few errors](https://github.com/defense-humanites/libmorpheus/blob/main/docs/analysis-data-corrections.md) of `alpheios` are corrected. |
+| `--no-corrections` | Writes the data exactly as their publisher has them. By default, [a few errors](https://github.com/defense-humanites/libmorpheus/blob/main/docs/analysis-data-corrections.md) of `alpheios`, and of the Latin of `perseids`, are corrected. |
 | `--manifest` | Also writes `stemlib-manifest.json`, the list of the files, with their sizes and digests. |
 
 From a program:
