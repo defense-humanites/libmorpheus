@@ -16,15 +16,17 @@ the corpus.
   `docs/analysis-data-corrections.md`). The first correction declares six
   inflection classes that the data use and do not declare. The analyzer and
   generation skipped their records, in 98 nouns, and so knew nothing of
-  **Ἀπόλλων**, Βαραββᾶς, or Περπέννας. No word loses a reading. The receipt,
-  `MORPHEUS-DATA.json`, names the corrections, and `--no-corrections`
+  **Ἀπόλλων**, Βαραββᾶς, or Περπέννας. No word loses a reading; βασιλέα and
+  βασιλέας gain late ones. The receipt, `MORPHEUS-DATA.json`, and the manifest
+  name the corrections, and `--no-corrections`
   (`corrections: false`, `corrections=False`) writes the data as published. The
   revision of the data is unchanged.
 - The same commands also correct:
   - **the list of compound verbs**, which was not in order, so that 38 verbs were
     never found under their name: ἐξέδειρε is now `e)kde/rw` and no longer
-    `e)k-de/rw`, and παρεμβάλλω, ἐκδέω and ἀποκαίω are named too. 20 others, such
-    as ἐξαγίζω, had a misspelled key. Generation refused most of them, and gives
+    `e)k-de/rw`, and παρεμβάλλω, ἐκδέω and ἀποκαίω are named too; two lines that
+    gave a wrong paradigm are left out. 20 lines, such
+    as that of ἐξαγίζω, had a misspelled key. Generation refused most of them, and gives
     their paradigm;
   - **six records**: νεῶν is the Attic genitive plural of ναῦς, and νεών no longer
     is; καυχός is no longer χαλκός; ἄττα is Attic, and neither it nor ἄσσα and

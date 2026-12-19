@@ -97,11 +97,14 @@ and nothing is lost:
 | `wCs_w` | `076 noun3` | 3 | Ἀπολλῶς |
 | `i_iou` | `06 noun2` | 6 | παλάτιον |
 
+Three records of χείρ, for whole forms, bring the total to 109.
+
 The data were rebuilt with the program and the tools of Alpheios. Unchanged, the
 sources of the pin give back its published files byte for byte. With the six
 lines, the index of nouns, the index of endings, and six new tables are taken;
 two verb tables, `evw_pr` and `perfp_un`, also come out different, for a reason
 not established, and cost 35 words (δέοιτο, πλέομεν): they are left as published.
+So is `hs_ou`, whose columns alone change.
 
 ## Conclusion
 

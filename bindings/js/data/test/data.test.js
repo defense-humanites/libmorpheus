@@ -174,6 +174,7 @@ test("the runtime subset keeps only what the runtime reads, for the selected lan
     assert.equal(manifest.schema, 1);
     assert.equal(manifest.dataset, "perseids");
     assert.equal(manifest.revision, "fixture-revision");
+    assert.equal(manifest.corrections, null);
     assert.equal(manifest.subset, "runtime");
     assert.deepEqual(manifest.languages, ["grc"]);
     assert.deepEqual(manifest.files.map((entry) => entry.path), expected);
@@ -253,7 +254,7 @@ test("the corrections change the pinned files and no other", onAlpheios, async (
   const archive = await alpheiosArchive();
   const dependencies = { datasets: MORPHEUS_DATASETS, fetch: async () => new Response(archive) };
   await withOutput("corrected", async (output) => {
-    const receipt = await acquireMorpheusDataWithDependencies({ dataset: "alpheios", output }, dependencies);
+    const receipt = await acquireMorpheusDataWithDependencies({ dataset: "alpheios", output, manifest: true }, dependencies);
     const pins = Object.entries(definition.corrections.files);
     assert.deepEqual(receipt.files, { count: definition.fileCount, treeSha256: definition.treeSha256 });
     assert.deepEqual(receipt.corrections.names, ["undeclared-classes", "compound-verbs", "mislabeled-records"]);
@@ -272,6 +273,8 @@ test("the corrections change the pinned files and no other", onAlpheios, async (
       assert.equal(sha256(await readFile(join(output, path))), expected, path);
     }
     for (const [path, pin] of pins) assert.equal(sha256(await readFile(join(output, "Greek", path))), pin, path);
+    const manifest = JSON.parse(await readFile(join(output, MANIFEST_FILE), "utf8"));
+    assert.deepEqual(manifest.corrections, receipt.corrections.names);
   });
   await withOutput("published", async (output) => {
     const receipt = await acquireMorpheusDataWithDependencies(

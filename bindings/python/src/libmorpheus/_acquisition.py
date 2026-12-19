@@ -414,7 +414,10 @@ def _verify_pins(files: Mapping[str, bytes], pins: Mapping[str, str], descriptio
     for path in sorted({*pins, *files}):
         actual = sha256(files[path]) if path in files else "missing"
         if actual != pins.get(path):
-            raise AcquisitionError(f"{description} digest mismatch for {path}: {actual}")
+            raise AcquisitionError(
+                f"{description} digest mismatch for {path}: {actual} "
+                "(--no-corrections writes the data as published)"
+            )
 
 
 def _correct_dataset(
@@ -458,6 +461,7 @@ def _manifest_of(files: Mapping[str, bytes], receipt: Mapping[str, Any]) -> dict
         "schema": MORPHEUS_MANIFEST_SCHEMA_VERSION,
         "dataset": receipt["dataset"],
         "revision": receipt["source"]["revision"],
+        "corrections": receipt["corrections"] and receipt["corrections"]["names"],
         "subset": receipt["subset"]["name"],
         "languages": receipt["languages"],
         "files": [

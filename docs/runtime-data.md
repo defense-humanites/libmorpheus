@@ -41,7 +41,8 @@ npx @libmorpheus/data --dataset perseids --subset runtime --manifest --output ./
 ```
 
 `--subset runtime` writes only the files the runtime reads and `--manifest` adds a
-`stemlib-manifest.json` with every file's path, size and SHA-256, for
+`stemlib-manifest.json` with every file's path, size and SHA-256, and the names
+of the corrections applied, for
 `fetchStemlib()`, bundlers and `writeStemlib()` callers. The command is the
 Node.js binding's `libmorpheus-data`, published on its own with those two
 additions; `bindings/js/data/README.md` documents it. The Python package

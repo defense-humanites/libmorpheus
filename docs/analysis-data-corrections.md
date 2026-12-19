@@ -10,7 +10,8 @@ not declared, a misspelled key, a file out of order. New vocabulary does not.
 [Generation data patches](gener-data-patches.md) are another list, for the sources
 from which the generation index is prepared. These corrections work on the
 compiled files that analysis reads. A record that is wrong in both is corrected
-in both lists, so that the forms generated are still those that analysis reads.
+in both lists, so that the forms generated are still those that analysis reads: take the
+corrected data with the index.
 
 ## Mechanism
 
@@ -31,12 +32,18 @@ write the same bytes; `python_package_metadata` checks that the pins are the sam
 
 The receipt, `MORPHEUS-DATA.json`, records them under `corrections`: their names,
 and the number and the digest of the files that they change or add. `files` is
-still the tree as published, and `subset` is what was written.
+still the tree as published, and `subset` is what was written. With `--manifest`,
+`stemlib-manifest.json` names them too. To cite corrected data, give their names
+with the revision: "Alpheios, revision `4632415`, with the corrections
+`undeclared-classes`, `compound-verbs`, and `mislabeled-records` of libmorpheus".
 
 The command writes the data as published, and the receipt has `null`, with
 `--no-corrections`, in JavaScript `corrections: false`, and in Python
 `corrections=False`. The data are also as published where they come from the
-submodule: from `tools/prepare-runtime-data.sh`, and in the container image.
+submodule: from `tools/prepare-runtime-data.sh`, and in the container image. The
+generation index always has its patches. With data as published, generation
+therefore gives a few forms that analysis reads otherwise: καυχός, whose forms are
+still read under χαλκός, the Attic νεῶν, ἔασι, ἄττα, and ἄσσα.
 
 ## `undeclared-classes`
 
@@ -62,6 +69,10 @@ Alpheios builds from its own sources once the six lines are added, but for
 `nomind.lindex`. That one has the same keys and offsets; the original also keeps a
 few leftover bytes after the short keys, where this one has zeros.
 
+That build also gives three other tables back changed: `evw_pr.out` and
+`perfp_un.out`, whose accents differ and which would cost 35 words, and
+`hs_ou.out`, with the same records in wider columns. They are left as published.
+
 **Status**: confirmed. Alpheios declared the same classes in August 2026, at a
 revision that this project does not use
 ([comparison](alpheios-revision-comparison.md)).
@@ -71,9 +82,24 @@ revision that this project does not use
 
 - 348 words gain their first analysis, and 555 the lemma that the annotators chose;
 - no word loses an analysis, a lemma, or a reading;
+- some gain a reading that the sentence does not want. βασιλεύς has a late record
+  in `as_a`, which makes βασιλέα a genitive and a vocative too, and βασιλέας a
+  nominative singular, all three marked `late`. Of the 304 words that change in the
+  two Greek treebanks of Universal Dependencies, 112 are these two, always
+  accusative there;
 - generation, with its index unchanged, reads 108 of the 109 records, all of which it
   skipped: 70 nouns had no form, Ἀπόλλων among them. Every form that it adds
   analyzes back to its lemma.
+
+**Errors of the source that now show.** The correction gives these records the
+endings that Alpheios wrote for their classes. It does not correct those endings,
+nor the records:
+
+- `as_a.end` has a short vocative in -α, where these nouns have a long one. The
+  accent of 25 vocatives is therefore misplaced: generation gives Σένεκα, and
+  Σενέκα is only read as a genitive.
+- The stem of Λυσανδρίδας is `*lusandr`. Generation gives it Λυσάνδρας, and
+  Λυσάνδρα is also read as a form of it. Λυσανδρίδας itself has no analysis.
 
 ## `compound-verbs`
 
@@ -94,7 +120,9 @@ Two other faults of the same list also hide a name:
 spelled as the index of verbs spells the simple verb. Of two names for a key, it
 keeps the one that the search used to return, but for two, which named another
 verb: `e)n-ce/w` is ἐγξέω, not ἐγξύω, and `su/n,e)k-boa/w` is συνεκβοάω, not
-συνεκβοηθέω.
+συνεκβοηθέω. Two lines that the search did not find are left out, for they would
+give their name a second paradigm, which is wrong: `su/n,para/,kata/-ka/qhmai`, with
+κατα- twice in συμπαρακάθημαι, and `e)k-kuno/w`, with forms in -όω for ἐκκυνέω.
 
 **Evidence.** Replayed on the new list, the search finds every key. Of the keys
 corrected, each one differs from a verb of `steminds/vbind` by its diacritics or
@@ -117,7 +145,7 @@ to verbs that it refused, such as ἀποκαίω and παρεμβάλλω.
 | `stemsrc/nom.irreg:606`: νεών, the Attic genitive plural of ναῦς | νεῶν | The Ionic, Doric and poetic records have the circumflex. The treebanks have νεῶν as a form of ναῦς, and νεών as one of νεώς, the temple. |
 | `stemsrc/lsj.nom:152675`: the stem `kaux` under χαλκός | under καυχός | The Perseids sources have the same record under καυχός. The stem of χαλκός is in `nom06`. |
 | `stemsrc/nom.irreg:1394`: ἄσσα, enclitic | not enclitic | Smyth, *Greek Grammar*, § 181 b and § 334. |
-| `stemsrc/nom.irreg:1395`: ἄττα, enclitic and epic | not enclitic, Attic | The same. ἄσσα is the Ionic and epic form. |
+| `stemsrc/nom.irreg:1395`: ἄττα, enclitic and epic | not enclitic, Attic | The same. ἄσσα is the Ionic and epic form (the record stays epic only). |
 | `stemsrc/vbs.irreg:18`: ἔασι, enclitic | not enclitic, with its accent | Only the forms of εἰμί with two syllables are enclitic (§ 181 c). |
 | `endtables/source/aor2_pass.end:10`: the subjunctives in -έω of the second aorist passive, without dialect | Ionic and epic | The Attic forms are contracted: φανῶσι, and not φανέωσι. The two lines before it are epic, and the first aorist gives λυθέω to the dialects only. |
 
