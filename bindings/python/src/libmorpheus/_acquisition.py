@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
+from ._corrections import declare_missing_classes
 from ._manifest import (
     DATA_LICENSE_FILE,
     DATA_MANIFEST_FILE,
@@ -41,6 +42,7 @@ from ._manifest import (
     MORPHEUS_NATIVE_SCHEMA_VERSION,
     MORPHEUS_NATIVE_VERSION,
     NATIVE_RECEIPT_FILE,
+    Corrections,
     Dataset,
     NativeTarget,
     is_language_file,
@@ -361,17 +363,26 @@ def acquire_native(
 # Stem data -----------------------------------------------------------------
 
 
-def _extract_dataset(archive: bytes, definition: Dataset) -> tuple[dict[str, bytes], bytes]:
+def _extract_dataset(archive: bytes, definition: Dataset) -> tuple[dict[str, bytes], dict[str, bytes], bytes]:
+    """The verified files of the dataset, the files of the archive that its
+    corrections read beside them, and the license."""
     data_root = f"{definition.archive_root}{definition.data_prefix}"
     license_path = f"{definition.archive_root}{definition.license_path}"
     files: dict[str, bytes] = {}
     digest_lines: list[str] = []
     license_text: bytes | None = None
+    corrections = definition.corrections
+    sources: dict[str, bytes] = {}
     for entry in _iter_tar(archive, f"{definition.name} dataset archive"):
         if entry.path == license_path:
             if entry.kind != "file":
                 raise AcquisitionError("upstream license is not a file")
             license_text = entry.content
+            continue
+        if corrections and entry.path.startswith(f"{definition.archive_root}{corrections.source_prefix}"):
+            path = entry.path[len(definition.archive_root) + len(corrections.source_prefix):]
+            if path in corrections.sources:
+                sources[path] = entry.content
             continue
         if not entry.path.startswith(data_root):
             continue
@@ -396,7 +407,33 @@ def _extract_dataset(archive: bytes, definition: Dataset) -> tuple[dict[str, byt
         raise AcquisitionError(f"{definition.name} dataset digest mismatch: {actual_tree}")
     if license_text is None or sha256(license_text) != definition.license_sha256:
         raise AcquisitionError(f"{definition.name} upstream license digest mismatch")
-    return files, license_text
+    return files, sources, license_text
+
+
+def _verify_pins(files: Mapping[str, bytes], pins: Mapping[str, str], description: str) -> None:
+    for path in sorted({*pins, *files}):
+        actual = sha256(files[path]) if path in files else "missing"
+        if actual != pins.get(path):
+            raise AcquisitionError(f"{description} digest mismatch for {path}: {actual}")
+
+
+def _correct_dataset(
+    files: Mapping[str, bytes], sources: Mapping[str, bytes], name: str, corrections: Corrections
+) -> tuple[dict[str, bytes], dict[str, Any]]:
+    """The verified ``files`` with the corrections of the dataset, and what the
+    receipt says of them. Both what the corrections read and what they write
+    must have the pinned digests."""
+    _verify_pins(sources, corrections.sources, f"{name} correction source")
+    prefix = corrections.target_prefix
+    relative = {path[len(prefix):]: content for path, content in files.items() if path.startswith(prefix)}
+    corrected = declare_missing_classes(relative, sources)
+    _verify_pins(corrected, corrections.files, f"{name} corrected file")
+    written = {f"{prefix}{path}": content for path, content in corrected.items()}
+    return {**files, **written}, {
+        "names": list(corrections.names),
+        "count": len(written),
+        "treeSha256": _tree_digest([f"{sha256(content)}  {path}" for path, content in written.items()]),
+    }
 
 
 def _download_dataset(definition: Dataset, fetch: Fetcher) -> bytes:
@@ -450,6 +487,7 @@ def acquire_data(
     languages: list[str] | tuple[str, ...] | None = None,
     manifest: bool = False,
     gener_index: str | os.PathLike[str] | None = None,
+    corrections: bool = True,
     fetch: Fetcher | None = None,
     datasets: Mapping[str, Dataset] = DATASETS,
 ) -> dict[str, Any]:
@@ -462,6 +500,9 @@ def acquire_data(
     writes ``stemlib-manifest.json``. ``gener_index`` installs a prepared
     experimental Greek generation index after verifying its digest against
     the pinned one; the Python package does not prepare the index itself.
+    A few errors of the Alpheios data are corrected, and the receipt names the
+    corrections; ``corrections=False`` writes the data exactly as their
+    publisher has them.
     """
     fetch = fetch or default_fetch
     definition = datasets.get(dataset)
@@ -481,7 +522,10 @@ def acquire_data(
     _ensure_absent(destination)
     destination.mkdir()
     try:
-        files, license_text = _extract_dataset(_download_dataset(definition, fetch), definition)
+        files, sources, license_text = _extract_dataset(_download_dataset(definition, fetch), definition)
+        correction = None
+        if corrections and definition.corrections is not None:
+            files, correction = _correct_dataset(files, sources, definition.name, definition.corrections)
         written = select_files(files, subset, selected_languages)
         support_source = None
         if index is not None:
@@ -512,6 +556,7 @@ def acquire_data(
                 "archiveUrl": definition.archive_url,
             },
             "files": {"count": definition.file_count, "treeSha256": definition.tree_sha256},
+            "corrections": correction,
             "subset": {"name": subset, "count": len(written), "treeSha256": _tree_digest(subset_lines)},
             "generation": {
                 "experimental": True,
@@ -547,6 +592,7 @@ def setup_morpheus(
     native_output: str | os.PathLike[str] = "./morpheus-native",
     data_output: str | os.PathLike[str] = "./morpheus-data",
     gener_index: str | os.PathLike[str] | None = None,
+    corrections: bool = True,
     fetch: Fetcher | None = None,
     host: tuple[str, str, str | None] | None = None,
 ) -> dict[str, Any]:
@@ -564,7 +610,7 @@ def setup_morpheus(
         _ensure_absent(path)
     native = acquire_native(native_path, fetch=fetch, host=host)
     try:
-        data = acquire_data(dataset, data_path, gener_index=gener_index, fetch=fetch)
+        data = acquire_data(dataset, data_path, gener_index=gener_index, corrections=corrections, fetch=fetch)
     except BaseException as error:
         _rollback(native_path, error)
         raise

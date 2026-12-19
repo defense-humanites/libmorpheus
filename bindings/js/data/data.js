@@ -30,6 +30,7 @@ export function parseMorpheusDataArgs(args) {
   let subset;
   let languages;
   let withGener = false;
+  let corrections = true;
   let manifest = false;
   let help = false;
   const options = {
@@ -44,6 +45,7 @@ export function parseMorpheusDataArgs(args) {
     const name = equals === -1 ? argument : argument.slice(0, equals);
     if (argument === "--help" || argument === "-h") help = true;
     else if (argument === "--with-gener") withGener = true;
+    else if (argument === "--no-corrections") corrections = false;
     else if (argument === "--manifest") manifest = true;
     else if (name in options) {
       if (equals === -1) {
@@ -59,6 +61,7 @@ export function parseMorpheusDataArgs(args) {
       subset: subset ?? "full",
       languages,
       withGener,
+      corrections,
       manifest,
       help,
     };
@@ -81,23 +84,25 @@ export function parseMorpheusDataArgs(args) {
   if (withGener && dataset !== "alpheios") {
     throw new TypeError("--with-gener is supported only for alpheios");
   }
-  return { dataset, output, subset, languages, withGener, manifest, help };
+  return { dataset, output, subset, languages, withGener, corrections, manifest, help };
 }
 
 function usage() {
   return [
     "Usage: libmorpheus-data --dataset <alpheios|perseids> --output <directory>",
     "                        [--subset <full|runtime>] [--languages <grc,lat>]",
-    "                        [--with-gener] [--manifest]",
+    "                        [--with-gener] [--no-corrections] [--manifest]",
     "",
     "Downloads a pinned upstream Morpheus stem dataset, verifies its tree and",
     "license, and writes it into a new directory with a provenance receipt",
     `(${RECEIPT_FILE}). Alpheios provides Greek analysis and experimental`,
-    "generation; Perseids provides Greek and Latin analysis.",
+    "generation; Perseids provides Greek and Latin analysis. A few errors of the",
+    "Alpheios data are corrected; the receipt names the corrections.",
     "",
     "  --subset runtime   write only the files the libmorpheus runtime reads",
     "  --languages        keep only these ISO 639-3 languages (default: all)",
     "  --with-gener       build the experimental Greek generation index",
+    "  --no-corrections   write the data exactly as their publisher has them",
     `  --manifest         also write ${MANIFEST_FILE} (paths, sizes, SHA-256)`,
   ].join("\n");
 }
@@ -114,7 +119,7 @@ if (import.meta.main ?? isMainModule(import.meta.url)) {
       console.log(
         `Prepared ${receipt.dataset} data in ${options.output} ` +
           `(${receipt.subset.count} files, ${receipt.subset.name} subset, ${receipt.languages.join(", ")}` +
-          `${receipt.generation.available ? ", gener.index" : ""}${receipt.manifest ? `, ${receipt.manifest}` : ""}).`,
+          `${receipt.corrections ? ", corrected" : ""}${receipt.generation.available ? ", gener.index" : ""}${receipt.manifest ? `, ${receipt.manifest}` : ""}).`,
       );
     }
   } catch (error) {

@@ -56,6 +56,7 @@ set(agpl_files
     bindings/js/data/README.md
     bindings/js/data/data.d.ts
     bindings/js/data/data.js
+    bindings/js/data/internal/analysis-corrections.js
     bindings/js/data/internal/archive.js
     bindings/js/data/internal/data-internal.js
     bindings/js/data/internal/data-manifest.js
@@ -90,6 +91,7 @@ set(agpl_files
     bindings/python/pyproject.toml
     bindings/python/src/libmorpheus/__init__.py
     bindings/python/src/libmorpheus/_abi.py
+    bindings/python/src/libmorpheus/_corrections.py
     bindings/python/src/libmorpheus/_library.py
     bindings/python/src/libmorpheus/_types.py
     bindings/python/src/libmorpheus/_version.py

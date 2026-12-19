@@ -6,6 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { gunzip } from "node:zlib";
 
+import { declareMissingClasses } from "./analysis-corrections.js";
 import { parseTarArchive } from "./archive.js";
 import { MORPHEUS_DATA_SCHEMA_VERSION, MORPHEUS_DATASETS } from "./data-manifest.js";
 import { prepareGenerIndex } from "./gener-runtime.js";
@@ -50,6 +51,8 @@ function treeDigest(lines) {
 function extractArchiveDataset(archive, definition) {
   const dataRoot = `${definition.archiveRoot}${definition.dataPrefix}`;
   const licensePath = `${definition.archiveRoot}${definition.licensePath}`;
+  const sourceRoot = `${definition.archiveRoot}${definition.corrections?.sourcePrefix}`;
+  const sources = new Map();
   const paths = new Set();
   const files = new Map();
   const digestLines = [];
@@ -58,6 +61,11 @@ function extractArchiveDataset(archive, definition) {
     if (entry.path === licensePath) {
       if (entry.type !== "0") throw new Error("upstream license is not a file");
       license = entry.content;
+      continue;
+    }
+    if (definition.corrections !== undefined && entry.path.startsWith(sourceRoot)) {
+      const path = entry.path.slice(sourceRoot.length);
+      if (Object.hasOwn(definition.corrections.sources, path)) sources.set(path, entry.content);
       continue;
     }
     if (!entry.path.startsWith(dataRoot)) continue;
@@ -81,7 +89,38 @@ function extractArchiveDataset(archive, definition) {
   if (license === undefined || sha256(license) !== definition.licenseSha256) {
     throw new Error(`${definition.name} upstream license digest mismatch`);
   }
-  return { files, license };
+  return { files, sources, license };
+}
+
+function verifyPins(files, pins, description) {
+  for (const path of new Set([...Object.keys(pins), ...files.keys()])) {
+    const actual = files.has(path) ? sha256(files.get(path)) : "missing";
+    if (actual !== pins[path]) throw new Error(`${description} digest mismatch for ${path}: ${actual}`);
+  }
+}
+
+/**
+ * The verified `files` with the corrections of the dataset, and what the
+ * receipt says of them. Both what the corrections read and what they write
+ * must have the pinned digests.
+ */
+function correctDataset({ files, sources }, { name, corrections }) {
+  verifyPins(sources, corrections.sources, `${name} correction source`);
+  const prefix = corrections.targetPrefix;
+  const relative = new Map(
+    [...files].filter(([path]) => path.startsWith(prefix)).map(([path, content]) => [path.slice(prefix.length), content]),
+  );
+  const corrected = declareMissingClasses(relative, sources);
+  verifyPins(corrected, corrections.files, `${name} corrected file`);
+  const written = [...corrected].map(([path, content]) => [`${prefix}${path}`, content]);
+  return {
+    files: new Map([...files, ...written]),
+    receipt: {
+      names: corrections.names,
+      count: written.length,
+      treeSha256: treeDigest(written.map(([path, content]) => `${sha256(content)}  ${path}`)),
+    },
+  };
 }
 
 async function readLimited(response, limit, description) {
@@ -168,7 +207,10 @@ export async function acquireMorpheusDataWithDependencies(options, dependencies)
   await mkdir(output);
   try {
     const dataset = extractArchiveDataset(await downloadArchive(definition, dependencies.fetch), definition);
-    const written = selectFiles(dataset.files, subset, languages);
+    const correction = definition.corrections === undefined || options.corrections === false
+      ? { files: dataset.files, receipt: null }
+      : correctDataset(dataset, definition);
+    const written = selectFiles(correction.files, subset, languages);
     let indexSha256 = null;
     let supportSource = null;
     if (options.withGener) {
@@ -203,6 +245,7 @@ export async function acquireMorpheusDataWithDependencies(options, dependencies)
         archiveUrl: definition.archiveUrl,
       },
       files: { count: definition.fileCount, treeSha256: definition.treeSha256 },
+      corrections: correction.receipt,
       subset: { name: subset, count: written.size, treeSha256: treeDigest(subsetLines) },
       generation: {
         experimental: true,

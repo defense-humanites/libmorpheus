@@ -54,7 +54,8 @@ def data_main(argv: Sequence[str] | None = None) -> int:
         description="Download a pinned upstream Morpheus stem dataset, verify its tree "
         "and license, and write it into a new directory with a provenance receipt "
         "(MORPHEUS-DATA.json). Alpheios provides Greek analysis and experimental "
-        "generation; Perseids provides Greek and Latin analysis.",
+        "generation; Perseids provides Greek and Latin analysis. A few errors of the Alpheios "
+        "data are corrected; the receipt names the corrections.",
     )
     parser.add_argument("--dataset", required=True, choices=sorted(DATASETS))
     parser.add_argument("--output", required=True, help="directory to create")
@@ -65,6 +66,10 @@ def data_main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--languages", type=_languages, default=None, metavar="grc,lat",
         help="keep only these ISO 639-3 languages (default: all)",
+    )
+    parser.add_argument(
+        "--no-corrections", dest="corrections", action="store_false",
+        help="write the data exactly as their publisher has them",
     )
     parser.add_argument("--manifest", action="store_true", help="also write stemlib-manifest.json (paths, sizes, SHA-256)")
     parser.add_argument(
@@ -81,9 +86,11 @@ def data_main(argv: Sequence[str] | None = None) -> int:
             languages=arguments.languages,
             manifest=arguments.manifest,
             gener_index=arguments.gener_index,
+            corrections=arguments.corrections,
         )
         files = receipt["subset"]["count"]
-        return f"Installed {receipt['dataset']} dataset ({files} files, {arguments.subset}) in {arguments.output}."
+        corrected = ", corrected" if receipt["corrections"] else ""
+        return f"Installed {receipt['dataset']} dataset ({files} files, {arguments.subset}{corrected}) in {arguments.output}."
 
     return _run(parser, action, argv)
 
@@ -97,6 +104,10 @@ def setup_main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--native-output", default="./morpheus-native", help="directory to create (default: ./morpheus-native)")
     parser.add_argument("--data-output", default="./morpheus-data", help="directory to create (default: ./morpheus-data)")
     parser.add_argument("--gener-index", metavar="PATH", default=None, help="install this prepared generation index (Alpheios only)")
+    parser.add_argument(
+        "--no-corrections", dest="corrections", action="store_false",
+        help="write the data exactly as their publisher has them",
+    )
 
     def action(arguments: argparse.Namespace) -> str:
         result = setup_morpheus(
@@ -104,6 +115,7 @@ def setup_main(argv: Sequence[str] | None = None) -> int:
             native_output=arguments.native_output,
             data_output=arguments.data_output,
             gener_index=arguments.gener_index,
+            corrections=arguments.corrections,
         )
         return (
             f"Installed native runtime in {result['nativeOutput']} "

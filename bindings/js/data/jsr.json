@@ -15,6 +15,7 @@
       "README.md",
       "data.d.ts",
       "data.js",
+      "internal/analysis-corrections.js",
       "internal/archive.js",
       "internal/data-internal.js",
       "internal/data-manifest.js",

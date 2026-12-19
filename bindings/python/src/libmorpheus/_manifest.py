@@ -78,6 +78,19 @@ def select_native_target(system: str, machine: str, libc: str | None) -> NativeT
 
 
 @dataclass(frozen=True)
+class Corrections:
+    """The corrections of a dataset (``docs/analysis-data-corrections.md``):
+    the SHA-256 of the files of the archive that they read beside the dataset,
+    and of the files that they change or add."""
+
+    names: tuple[str, ...]
+    source_prefix: str
+    target_prefix: str
+    sources: MappingProxyType[str, str]
+    files: MappingProxyType[str, str]
+
+
+@dataclass(frozen=True)
 class Dataset:
     """One audited upstream stem dataset, pinned to a revision."""
 
@@ -93,6 +106,7 @@ class Dataset:
     license_sha256: str
     languages: tuple[str, ...]
     generation: bool
+    corrections: Corrections | None = None
 
 
 _ALPHEIOS_REVISION = "4632415fe93c85e9fdca47a0c5a13f31385f0023"
@@ -112,6 +126,32 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
         license_sha256="f27c9386a3a6dcad6e733e951aadb7dd548fcdde7518de82f60ac6ed5da67951",
         languages=("grc",),
         generation=True,
+        corrections=Corrections(
+            names=("undeclared-classes",),
+            source_prefix="stemlib/Greek/",
+            target_prefix="Greek/",
+            sources=MappingProxyType({
+                "endtables/source/as_a.end": "d27837c2d052dfa2c37f5a30d5fff41f599af880bcaeb62cf6ca177e8d8ca136",
+                "endtables/source/hs_h.end": "1407983b4a625e055a10d70ca09f63cacb9da1a04385aff2a726833ddde39baf",
+                "endtables/source/aCs_a.end": "6041eeafaf4ee846976675513ae4535390d19a4bfb8b0e79e5b5e814e3655c83",
+                "endtables/source/i_iou.end": "95faf8ea4c9e6aac5c0479dbff209e7bf82aeebbd99cad7b582507d2a318337f",
+                "endtables/source/wCs_w.end": "96837ec52ccf3de58eb8f7c89daf3ec39bf74feef7cb925117e25b6d38204659",
+                "endtables/source/wn_nos_irr.end": "c4f9d673bcc2b155649e20a603ccc11bd961e6c38a549735c4b7c84a169a9719",
+                "endtables/basics/decl3.end": "5e40c41a3d8ff21d6fab931ff04e4acc00e8f1299e2a0623a302e851f15356f9",
+            }),
+            files=MappingProxyType({
+                "rule_files/stemtypes.table": "7f1263895e296a2edaa29e8a0ba9df113075fbfcbd7e057e3d51406abdc9b179",
+                "endtables/indices/nendind": "9b1f9c317b050538d32636f2bb7ca4d0be1cd014d540903f501d01a95b02920d",
+                "steminds/nomind": "a7e20894d576d2a6da9ca8c8a15c957194659b1bb9dc7bc649161f46d504e669",
+                "steminds/nomind.lindex": "a2d7bfdd091241be9a42c7ccdb7f8f9e3986902c85b7121388408e32e069c0f6",
+                "endtables/out/as_a.out": "d8ec5205ba712ebe5057785c8329711494bb9aee72bd88dd78e5241ccf2843b2",
+                "endtables/out/hs_h.out": "833f1ccb3ecc1662fc2b6d16a8fcb310f9ee3a31b5cef39d68c2de39fcaa0d79",
+                "endtables/out/aCs_a.out": "35f4167f4f73d833d1b4d61c986c274613b8d6a9fe61674eb816a6cc1f94fc52",
+                "endtables/out/i_iou.out": "f4eb4ee39da0c28fdaf379aff59825cc6c677ccfb56a10462de4343d5bf1f07a",
+                "endtables/out/wCs_w.out": "e3579f5b77253ebfb772ebcbbe93b99ee033c322c83628cf33d5c1efab017558",
+                "endtables/out/wn_nos_irr.out": "21c0d11576b88d17ce2f70dd66075f1d731313300c78e1f166beb26febd9a780",
+            }),
+        ),
     ),
     "perseids": Dataset(
         name="perseids",
@@ -185,6 +225,7 @@ def select_languages(requested: list[str] | tuple[str, ...] | None, available: t
 
 
 __all__ = [
+    "Corrections",
     "DATASETS",
     "DATA_LICENSE_FILE",
     "DATA_MANIFEST_FILE",

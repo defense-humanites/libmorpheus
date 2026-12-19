@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 import {
@@ -111,6 +113,7 @@ test("the full subset writes the verified tree, its license and a receipt", asyn
     assert.deepEqual(receipt.languages, ["grc", "lat"]);
     assert.deepEqual(receipt.subset, { name: "full", count: entries.length, treeSha256: definition.treeSha256 });
     assert.equal(receipt.manifest, null);
+    assert.equal(receipt.corrections, null);
     assert.equal(receipt.generation.available, false);
     assert.equal(await readFile(join(output, "Greek/steminds/nomind"), "utf8"), "greek nomind\n");
     assert.equal(await readFile(join(output, "UPSTREAM-LICENSE"), "utf8"), "fixture license\n");
@@ -228,18 +231,101 @@ test("a failed acquisition leaves no output behind", async () => {
   });
 });
 
+const upstream = fileURLToPath(new URL("../../../../vendor/alpheios-morpheus/", import.meta.url));
+
+/** The pinned Alpheios archive, made from the submodule, with `changes` to its files. */
+async function alpheiosArchive(changes = {}) {
+  const { archiveRoot, dataPrefix, corrections } = MORPHEUS_DATASETS.alpheios;
+  const paths = [
+    "LICENSE",
+    ...(await listFiles(join(upstream, dataPrefix))).map((path) => `${dataPrefix}${path}`),
+    ...Object.keys(corrections.sources).map((path) => `${corrections.sourcePrefix}${path}`),
+  ];
+  const entries = await Promise.all(paths.map(async (path) =>
+    tarEntry(`${archiveRoot}${path}`, changes[path] ?? await readFile(join(upstream, ...path.split("/"))))));
+  return gzipSync(Buffer.concat([...entries, Buffer.alloc(1024)]), { level: 1 });
+}
+
+const onAlpheios = { skip: existsSync(join(upstream, "LICENSE")) ? false : "the Alpheios submodule is not initialized" };
+
+test("the corrections change the pinned files and no other", onAlpheios, async () => {
+  const definition = MORPHEUS_DATASETS.alpheios;
+  const archive = await alpheiosArchive();
+  const dependencies = { datasets: MORPHEUS_DATASETS, fetch: async () => new Response(archive) };
+  await withOutput("corrected", async (output) => {
+    const receipt = await acquireMorpheusDataWithDependencies({ dataset: "alpheios", output }, dependencies);
+    const pins = Object.entries(definition.corrections.files);
+    assert.deepEqual(receipt.files, { count: definition.fileCount, treeSha256: definition.treeSha256 });
+    assert.deepEqual(receipt.corrections.names, ["undeclared-classes"]);
+    assert.equal(receipt.corrections.count, pins.length);
+    assert.notEqual(receipt.subset.treeSha256, definition.treeSha256);
+    const published = await listFiles(join(upstream, definition.dataPrefix));
+    const added = pins.map(([path]) => `Greek/${path}`).filter((path) => !published.includes(path));
+    assert.equal(receipt.subset.count, published.length + added.length);
+    assert.deepEqual(
+      (await listFiles(output)).filter((path) => path.includes("/")),
+      [...published, ...added].sort(),
+    );
+    for (const path of published) {
+      const pin = definition.corrections.files[path.slice("Greek/".length)];
+      const expected = pin ?? sha256(await readFile(join(upstream, definition.dataPrefix, path)));
+      assert.equal(sha256(await readFile(join(output, path))), expected, path);
+    }
+    for (const [path, pin] of pins) assert.equal(sha256(await readFile(join(output, "Greek", path))), pin, path);
+  });
+  await withOutput("published", async (output) => {
+    const receipt = await acquireMorpheusDataWithDependencies(
+      { dataset: "alpheios", output, corrections: false },
+      dependencies,
+    );
+    assert.equal(receipt.corrections, null);
+    assert.deepEqual(receipt.subset, { name: "full", count: definition.fileCount, treeSha256: definition.treeSha256 });
+  });
+});
+
+test("a correction fails when its source or its result is not the expected one", onAlpheios, async () => {
+  const source = "stemlib/Greek/endtables/source/as_a.end";
+  const changed = await alpheiosArchive({ [source]: Buffer.from("as masc nom sg\n") });
+  const { alpheios } = MORPHEUS_DATASETS;
+  const files = { ...alpheios.corrections.files, "endtables/out/as_a.out": "0".repeat(64) };
+  const cases = [
+    [changed, alpheios, /correction source digest mismatch for endtables\/source\/as_a\.end/],
+    [
+      await alpheiosArchive(),
+      { ...alpheios, corrections: { ...alpheios.corrections, files } },
+      /corrected file digest mismatch for endtables\/out\/as_a\.out/,
+    ],
+  ];
+  for (const [archive, definition, error] of cases) {
+    await withOutput("correction-failure", async (output) => {
+      await assert.rejects(
+        acquireMorpheusDataWithDependencies(
+          { dataset: "alpheios", output },
+          { datasets: { alpheios: definition }, fetch: async () => new Response(archive) },
+        ),
+        error,
+      );
+      await assert.rejects(readdir(output), { code: "ENOENT" });
+    });
+  }
+});
+
 test("data CLI selects only pinned supported datasets and valid subsets", () => {
   assert.deepEqual(
     parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out"]),
-    { dataset: "perseids", output: "out", subset: "full", languages: undefined, withGener: false, manifest: false, help: false },
+    { dataset: "perseids", output: "out", subset: "full", languages: undefined, withGener: false, corrections: true, manifest: false, help: false },
   );
   assert.deepEqual(
     parseMorpheusDataArgs(["--dataset=alpheios", "--output=out", "--subset=runtime", "--with-gener", "--manifest"]),
-    { dataset: "alpheios", output: "out", subset: "runtime", languages: undefined, withGener: true, manifest: true, help: false },
+    { dataset: "alpheios", output: "out", subset: "runtime", languages: undefined, withGener: true, corrections: true, manifest: true, help: false },
   );
   assert.deepEqual(
     parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out", "--languages", "lat"]).languages,
     ["lat"],
+  );
+  assert.equal(
+    parseMorpheusDataArgs(["--dataset", "alpheios", "--output", "out", "--no-corrections"]).corrections,
+    false,
   );
   assert.equal(parseMorpheusDataArgs(["--help"]).help, true);
   assert.throws(() => parseMorpheusDataArgs(["--output", "out"]), /--dataset is required/);

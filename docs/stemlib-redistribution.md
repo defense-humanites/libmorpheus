@@ -86,7 +86,9 @@ The following remain allowed:
 - local reconstruction and qualification;
 - creation and extraction of internal runtime archives;
 - publication of receipts and checksums that contain no linguistic payload;
-- acquisition by users directly from a pinned upstream repository.
+- acquisition by users directly from a pinned upstream repository, with the
+  [corrections](analysis-data-corrections.md) that the command makes on their
+  computer: the packages hold its rules and digests, and no corrected file.
 
 The following remain blocked:
 

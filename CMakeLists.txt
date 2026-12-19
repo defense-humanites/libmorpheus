@@ -1207,6 +1207,32 @@ if(BUILD_TESTING)
     gener_corpus
     PROPERTIES ENVIRONMENT "MORPHLIB=${PROJECT_SOURCE_DIR}/stemlib"
   )
+  # The engine, through the Python binding, on the data as the packages correct
+  # them. A sanitized library cannot be loaded into an ordinary interpreter.
+  if(NOT MORPHEUS_ENABLE_SANITIZERS AND
+     NOT MORPHEUS_ENABLE_THREAD_SANITIZER AND
+     NOT CMAKE_CROSSCOMPILING AND
+     EXISTS "${MORPHEUS_STEMLIB_DIR}/Greek/steminds/nomind")
+    find_package(Python3 3.11 COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+      add_test(
+        NAME analysis_data_corrections
+        COMMAND
+          "${Python3_EXECUTABLE}"
+          "${PROJECT_SOURCE_DIR}/test/analysis-data-corrections.py"
+          "$<TARGET_FILE:morpheus>"
+          "${PROJECT_SOURCE_DIR}"
+          "${CMAKE_CURRENT_BINARY_DIR}/test-gener-corpus/first.mgi"
+          "${CMAKE_CURRENT_BINARY_DIR}/test-analysis-data-corrections"
+      )
+      set_tests_properties(
+        gener_corpus PROPERTIES FIXTURES_SETUP generation_index
+      )
+      set_tests_properties(
+        analysis_data_corrections PROPERTIES FIXTURES_REQUIRED generation_index
+      )
+    endif()
+  endif()
   add_test(
     NAME gener_derivation_manifest
     COMMAND

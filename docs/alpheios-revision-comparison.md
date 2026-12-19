@@ -108,7 +108,7 @@ not established, and cost 35 words (δέοιτο, πλέομεν): they are left
 - Keep the pin at `4632415`.
 - Take the six classes first, in a layer of corrections applied to the analysis
   data at acquisition, as [the generation index](gener-data-patches.md) already
-  has one.
+  has one. This is done: [analysis-data-corrections.md](analysis-data-corrections.md).
 - Compare again when Alpheios publishes a new state, and adopt it when it no
   longer loses the annotated lemma of common words.
 

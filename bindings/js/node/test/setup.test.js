@@ -17,6 +17,7 @@ test("combined setup returns resolved runtime paths", async () => {
     {
       dataset: "alpheios",
       withGener: true,
+      corrections: false,
       nativeOutput: "fixture-native",
       dataOutput: "fixture-data",
     },
@@ -38,6 +39,7 @@ test("combined setup returns resolved runtime paths", async () => {
     dataset: "alpheios",
     output: resolve("fixture-data"),
     withGener: true,
+    corrections: false,
   });
 });
 
@@ -73,6 +75,7 @@ test("setup CLI keeps explicit acquisition choices", () => {
     parseMorpheusSetupArgs([
       "--dataset=alpheios",
       "--with-gener",
+      "--no-corrections",
       "--native-output", "native",
       "--data-output=data",
     ]),
@@ -81,7 +84,9 @@ test("setup CLI keeps explicit acquisition choices", () => {
       nativeOutput: "native",
       dataOutput: "data",
       withGener: true,
+      corrections: false,
       help: false,
     },
   );
+  assert.equal(parseMorpheusSetupArgs(["--dataset", "perseids"]).corrections, true);
 });

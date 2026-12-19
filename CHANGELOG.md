@@ -9,6 +9,18 @@ the corpus.
 
 ## [Unreleased]
 
+### Added
+
+- `@libmorpheus/data`, and the Python and Node.js commands that acquire the data,
+  correct the Alpheios data before they write them (#197,
+  `docs/analysis-data-corrections.md`). The first correction declares six
+  inflection classes that the data use and do not declare. The analyzer and
+  generation skipped their records, in 98 nouns, and so knew nothing of
+  **Ἀπόλλων**, Βαραββᾶς, or Περπέννας. No word loses a reading. The receipt,
+  `MORPHEUS-DATA.json`, names the corrections, and `--no-corrections`
+  (`corrections: false`, `corrections=False`) writes the data as published. The
+  revision of the data and the generation index are unchanged.
+
 ### Changed
 
 - Node.js binding 0.5.0 (`docs/release-node-0.5.0.md`) and Python binding

@@ -17,6 +17,18 @@ export interface MorpheusDatasetDefinition {
   readonly licenseSha256: string;
   readonly languages: readonly MorpheusLanguageCode[];
   readonly generation: boolean;
+  /** What libmorpheus corrects in this dataset, if anything. */
+  readonly corrections?: MorpheusCorrectionDefinition;
+}
+
+export interface MorpheusCorrectionDefinition {
+  readonly names: readonly string[];
+  readonly sourcePrefix: string;
+  readonly targetPrefix: string;
+  /** SHA-256 of the files of the archive that the corrections read beside the dataset. */
+  readonly sources: Readonly<Record<string, string>>;
+  /** SHA-256 of the files that they change or add. */
+  readonly files: Readonly<Record<string, string>>;
 }
 
 export interface AcquireMorpheusDataOptions {
@@ -28,6 +40,11 @@ export interface AcquireMorpheusDataOptions {
   readonly languages?: readonly MorpheusLanguageCode[];
   /** Build the experimental Greek generation index (Alpheios only). */
   readonly withGener?: boolean;
+  /**
+   * Apply the corrections of libmorpheus to the dataset (default: `true`);
+   * `false` writes the data exactly as their publisher has them.
+   */
+  readonly corrections?: boolean;
   /** Also write `stemlib-manifest.json` listing every written file. */
   readonly manifest?: boolean;
 }
@@ -46,6 +63,15 @@ export interface MorpheusDataReceipt {
   readonly source: MorpheusDataSource;
   /** The verified upstream tree. */
   readonly files: { readonly count: number; readonly treeSha256: string };
+  /**
+   * The corrections applied to that tree, with the number and the digest of
+   * the files that they changed or added, or `null`.
+   */
+  readonly corrections: {
+    readonly names: readonly string[];
+    readonly count: number;
+    readonly treeSha256: string;
+  } | null;
   /** What was written, `gener.index` included when built. */
   readonly subset: { readonly name: MorpheusDataSubset; readonly count: number; readonly treeSha256: string };
   readonly generation: {
