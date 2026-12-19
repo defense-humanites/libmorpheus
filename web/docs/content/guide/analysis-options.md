@@ -112,7 +112,7 @@ morpheus_result_free(result);
 // → lo/gos
 ```
 
-**The breathing still counts.** When the form has none and is not found, the analyzer tries the smooth breathing, then the rough one, and keeps the first that answers: `odos` gives οὐδός, and not ὁδός. A word in ῥ-, such as `rhtwr`, and a proper noun that begins with a vowel, such as `*aqhnai`, are not found without their breathing. If your text has no breathings, analyze `o)dos` and `o(dos` both, and keep all the lemmas.
+**The breathing still counts.** When the form is not found as it is written, the analyzer tries the smooth breathing, then the rough one, and keeps the first that answers: `odos` gives οὐδός, and not ὁδός, but `o)tan` gives ὅταν. A word in ῥ-, such as `rhtwr`, and a proper noun that begins with a vowel, such as `*aqhnai`, are not found without their breathing. If your text has no breathings, analyze `o)dos` and `o(dos` both, and keep all the lemmas.
 
 ## Dialects
 
