@@ -89,4 +89,28 @@ As for 0.3.1, `data-release.yml` does the following:
 
 ## Publication record
 
-Pending.
+- Tag: `data-v0.4.0`, created by the maintainer on 2026-12-19 on
+  `bf76e2fa193591975d6e0d9d61b000078168a0e4`, the commit of
+  [`v0.8.0`](release-0.8.0.md) and [`wasm-v0.5.0`](release-wasm-0.5.0.md).
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50544158394).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50544158364).
+  - The package checks passed, and the command installed from the tarball
+    acquired the Perseids Latin runtime subset.
+  - npm accepted the version: `latest` is now `0.4.0`, with tarball
+    integrity
+    `sha512-oew3P0zJ1g2HtY9K5VSQElw2fQsTuuPY+DhDHwuyKN2R+v/rqVtROxtqk2jIudEw9PDYOAJUb7QbcyM/m2S3hw==`.
+    npm warned that it removed an invalid `bin` script name. It only writes
+    `data.js` for `./data.js`: the command is installed, and runs.
+  - JSR accepted the version.
+  - The [`data-v0.4.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/data-v0.4.0)
+    carries `libmorpheus-data-0.4.0.tgz` and `SHA256SUMS`. The tarball's
+    SHA-256 is
+    `3261a7c085a986fe8562b62ba92d8875b4689e7ae2881928ece9681c7c6aed65`, and
+    npm serves the same file.
+- npm check: the preparer of `@libmorpheus/data@0.4.0` installed from npm, run
+  on the pinned sources already present on the machine, gives the index
+  `25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05`. npm
+  served the version a few minutes after the publication step.
+- End-to-end check with downloads (`npx @libmorpheus/data@0.4.0 --dataset
+  alpheios --with-gener`, then from JSR with Deno): to be done by the
+  maintainer, and recorded here.
