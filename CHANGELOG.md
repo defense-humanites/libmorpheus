@@ -66,6 +66,10 @@ the corpus.
   words with a capital I had no analysis (*In*, *Inter*, and most words in
   capitals), or in a few cases lacked the right one: *Ibi* gave only *Ibes*,
   and *Ipsi* lost *ipse*.
+- `MORPHEUS_OPTION_QUICK` leaves out every verb once it has found a noun or
+  another word with the same spelling (#157). It still gave the verbs without
+  augment: λίθου was λίθος, and an imperfect of λιθόω. A capitalized word is
+  still looked up in lowercase too, where it can be a verb.
 - Python package: a download that is not an archive raises `AcquisitionError`
   instead of `zlib.error` (#150).
 

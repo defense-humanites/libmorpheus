@@ -5,6 +5,7 @@
 #include "latin_spelling_internal.h"
 static int check_spellings(gk_word *, int, int, int);
 static int checkstring4(gk_word *);
+static int has_verbal_analysis(gk_word *);
 static void add_apostrvowel(char *, char *, char *);
 static int set_prefixed_workword(gk_word *, const char *, const char *);
 /*
@@ -199,6 +200,15 @@ static int check_crasis_in_any_case(gk_word *Gkword)
 	return(rval);
 }
 
+static int has_verbal_analysis(gk_word *Gkword)
+{
+	int i;
+
+	for(i=0;i<totanal_of(Gkword);i++)
+		if( stemtype_of(analysis_of(Gkword)+i) & PPARTMASK ) return(1);
+	return(0);
+}
+
 int checkstring2(gk_word *Gkword)
 {
 	int rval;
@@ -217,6 +227,13 @@ printf("rval %d raw [%s] work [%s]\n", rval , rawword_of(Gkword) , workword_of(G
 */
 
 	if( cur_lang() == LATIN )  return(totanal_of(Gkword));
+
+	/*
+	 * What follows looks for verbs without augment. A quick search leaves
+	 * the verbs out once it has found the form elsewhere, see checkword().
+	 */
+	if( get_quickflag() && totanal_of(Gkword) && ! has_verbal_analysis(Gkword) )
+		return(totanal_of(Gkword));
 
 	if( (d=AndDialect(dialect_of(Gkword),(Dialect)(HOMERIC|IONIC))) >= 0 ||
 		! (dialect_of(Gkword) & PROSE) ) {

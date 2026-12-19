@@ -409,7 +409,7 @@ returning on success or failure.
 | `MORPHEUS_OPTION_IGNORE_ACCENTS` | Enables accent-insensitive fallback. |
 | `MORPHEUS_OPTION_VERBS_ONLY` | Restricts results to verbal forms. |
 | `MORPHEUS_OPTION_NO_CRASIS` | Disables crasis expansion. |
-| `MORPHEUS_OPTION_QUICK` | Stops after the first successful dictionary class. |
+| `MORPHEUS_OPTION_QUICK` | Stops after the first successful dictionary class: indeclinables, nominals, then verbs. Each spelling tried (lowercase, crasis) has its own search. |
 | `MORPHEUS_OPTION_HQ_DICTIONARY` | Uses the optional HQ dictionary backend. |
 | `MORPHEUS_OPTION_DIALECT_*` | Combines one or more public Greek dialect masks. |
 
