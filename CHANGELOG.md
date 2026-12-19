@@ -69,7 +69,8 @@ the corpus.
 - `MORPHEUS_OPTION_QUICK` leaves out every verb once it has found a noun or
   another word with the same spelling (#157). It still gave the verbs without
   augment: λίθου was λίθος, and an imperfect of λιθόω. A capitalized word is
-  still looked up in lowercase too, where it can be a verb.
+  still looked up in lowercase too, where it can be a verb: Λῦσε is a name,
+  Λῦσος, and λύω.
 - Python package: a download that is not an archive raises `AcquisitionError`
   instead of `zlib.error` (#150).
 

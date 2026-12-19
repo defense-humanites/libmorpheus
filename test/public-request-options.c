@@ -14,12 +14,14 @@
 /*
  * A quick search finds the noun, and leaves out every verb, the one without
  * augment too (issue #157). It still gives the verbs of a form that is
- * nothing else.
+ * nothing else. A name (*lu=sos) does not hide the verb that a capitalized
+ * word is in lowercase, but a lowercase noun does, capitalized or not.
  */
 static void check_quick(morpheus_context *context)
 {
   static const struct { const char *word; size_t verbs; size_t others; }
-  cases[]={{"li/qou",0,1},{"filw=n",0,1},{"lu/omen",2,0}};
+  cases[]={{"li/qou",0,1},{"filw=n",0,1},{"lu/omen",2,0},
+           {"*lu=se",1,1},{"*li/qou",0,1}};
   morpheus_result *result=NULL;
   size_t i;
   size_t j;
