@@ -24,7 +24,8 @@ the corpus.
 - The same commands also correct:
   - **the list of compound verbs**, which was not in order, so that 38 verbs were
     never found under their name: ἐξέδειρε is now `e)kde/rw` and no longer
-    `e)k-de/rw`, and παρεμβάλλω, ἐκδέω and ἀποκαίω are named too. 20 lines, such
+    `e)k-de/rw`, and παρεμβάλλω, ἐκδέω and ἀποκαίω are named too; two lines that
+    gave a wrong paradigm are left out. 20 lines, such
     as that of ἐξαγίζω, had a misspelled key. Generation refused most of them, and gives
     their paradigm;
   - **six records**: νεῶν is the Attic genitive plural of ναῦς, and νεών no longer

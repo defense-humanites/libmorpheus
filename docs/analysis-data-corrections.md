@@ -43,7 +43,7 @@ The command writes the data as published, and the receipt has `null`, with
 submodule: from `tools/prepare-runtime-data.sh`, and in the container image. The
 generation index always has its patches. With data as published, generation
 therefore gives a few forms that analysis reads otherwise: καυχός, whose forms are
-still read under χαλκός, ἔασι, ἄττα, and ἄσσα.
+still read under χαλκός, the Attic νεῶν, ἔασι, ἄττα, and ἄσσα.
 
 ## `undeclared-classes`
 
