@@ -254,6 +254,58 @@ analysis or that lemma. A few nouns are also read as a form of these words:
 where the rivers of this name are masculine. *praeses* is also neuter, with a
 plural *praesida*, but no neuter nominative singular.
 
+## `latin-unknown-classes`
+
+The second correction of the Latin data of Perseids follows the first.
+
+**The error.** 54 records name a class that the data do not know, either because
+the name is misspelled (`eLr_eLis` for `eLr_eLris`, `iregg_decl3`, `o_enis` for
+`o_eLnis`, `c_cis` for `x_cis`), or because no table has it while a declared class
+has the paradigm that the lemma needs:
+
+| In the record | Meant | Records | Examples |
+| --- | --- | ---: | --- |
+| `eLr_eLis` | `eLr_eLris` | 23 | *crater*, *-eris*; *character*, *stater*, *Soter* |
+| `0_e` | `0_adj3` | 15 | *albicolor*, *-oris*, declined as *par*, *vigil*, *uber* |
+| `er_i` | `er_ri` | 5 | *onager*, *onagri*; *Leander*, *Menander* |
+| `irreg_decl3`, `iregg_decl3` | `irreg_nom3` | 5 | *paterfamilias*, *Abel* |
+| `as_a`, `e_ae` | `as_ae`, `e_es` | 4 | *Hieremias*, *Arsinoe* |
+| `o_enis`, `c_cis` | `o_eLnis`, `x_cis` | 2 | *Anio*, *Thraex* |
+
+The indexer kept the entries of these records in `steminds/nomind` and dropped
+their class, as in Greek, so that no ending joins them.
+
+**The correction** gives each entry its class back, after the lemma. It finds
+the records by file, line and the digest of the line, and changes only
+`steminds/nomind`, and `nomind.lindex`, which is computed again.
+
+These are the type substitutions that the
+[production graph](stemlib-production-manifest.md) makes in staging
+(`tools/stemlib-lexical-corrections.tsv`), with six exceptions. Four of them
+would give forms that do not exist: *progenri* for *progeneri*, *Liberttatis*,
+*Thelyphrontis*, *Mosei*. The other two would give a paradigm that the lemma
+does not have: *Androgeos*, *Nympho*. Two more change no entry and are left
+out.
+
+**Evidence.** Each of the 54 lines of `nomind` that the correction changes is,
+byte for byte, the line that the production graph writes from the corrected
+sources.
+
+**Status**: confirmed by the engine (`latin_analysis_data_corrections`, in CTest).
+Perseids has not been told.
+
+**Effect**, after `latin-classes-without-endings`:
+
+- Over the coverage corpora, 10 words gain their first analysis (*crateres*,
+  *staterem*, *onagri*, *Spintheri*, *Abel*…), and none loses one. The stem
+  library rebuilt by the production graph reads two more, both forms of
+  *dissilio*, which another of its corrections repairs.
+- Over the six annotated corpora, 26 words gain their first analysis, 21 of
+  them with the lemma that the annotators chose. The other five are read as the
+  lemma of these records, where the annotators chose another name for it
+  (*paterfamilias* for *familia*, *onagrus* for *onager*, *Spintherus* for
+  *Spinther*). No word loses an analysis or its lemma.
+
 ## Adding a correction
 
 1. Establish the error and its correction from the sources themselves, and measure
