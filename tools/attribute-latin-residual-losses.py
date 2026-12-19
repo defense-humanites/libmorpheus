@@ -264,6 +264,14 @@ def prepare(args):
                 lambda lemma: lemma_category(lemma, 2, categories, candidate_blocks, composed),
                 candidate_blocks, screen.blocks(args.witness.read_bytes()), measures.compound_names(args.compounds.read_bytes()),
                 rows, entries, screen.first.review.projection.normalize, voice_only)
+        if args.beyond_baseline:
+            beyond = sibling('measure-latin-beyond-baseline')
+            entries, _, _ = screen.first.review.load_entries(args.tei)
+            report['beyond_baseline'] = beyond.measure(
+                target / 'baseline-combined.jsonl', beyond.reader_readings(readers['after']),
+                screen.blocks(args.witness.read_bytes()), rows, entries, screen.first.review.projection.normalize)
+            if report['beyond_baseline']['forms_recognized_beyond_the_baseline'] != comparison['counts']['absent_curated__recognized_rebuilt']:
+                raise ValueError('forms beyond the baseline differ from the baseline comparison')
     finally:
         for reader in readers.values():
             reader.close()
@@ -293,6 +301,8 @@ def main():
                         help='attribute the extended candidate (the combination followed by its extensions) in place of the combination')
     parser.add_argument('--open-decisions', action='store_true',
                         help='add the measures of the policy decisions 1 and 2 over the completely lost forms')
+    parser.add_argument('--beyond-baseline', action='store_true',
+                        help='add the classes of the forms the candidate recognizes and the baseline does not')
     args = parser.parse_args()
     previous = os.umask(0o077)
     try:
