@@ -406,10 +406,9 @@ static void drop_repeated_spellings(gk_word *Gkword, int first, int before)
 /*
  * The spellings where each v is a consonant or a vowel whatever the others
  * are: SVAVIS is suavis, EVACVATVR evacuatur. morpheus_latin_spell_v() has
- * one rule for them all. Returns whether one has an analysis, as it stands
- * or, if anything is set, by any means: then the first such one is enough.
+ * one rule for them all. Returns whether one has an analysis as it stands.
  */
-static int check_latin_mixed_v(gk_word *Gkword, const char *written, int anything)
+static int check_latin_mixed_v(gk_word *Gkword, const char *written)
 {
   char spelling[MAXWORDSIZE];
   const int first = totanal_of(Gkword);
@@ -425,26 +424,44 @@ static int check_latin_mixed_v(gk_word *Gkword, const char *written, int anythin
 
     morpheus_latin_mix_v(spelling,written,sizeof spelling,vowels,&possible);
     if( !possible ) continue;
-    if( anything ) {
-      if( check_latin_spelling(Gkword,spelling,1) ) return(1);
-      continue;
-    }
     check_latin_word_or_name(Gkword,spelling,written);
     drop_repeated_spellings(Gkword,first,before);
   }
   return(totanal_of(Gkword) > first);
 }
 
+static int check_latin_capital_v(gk_word *, const char *);
+
+/*
+ * A word in capitals with an enclitic: what the word has without it, in all
+ * its spellings. VOLVITQVE is volvit and voluit, as VOLVIT is.
+ */
+static int check_latin_before_enclitic(gk_word *Gkword, const char *written)
+{
+  static const char *const enclitics[] = { "QVE", "QUE", "NE", "VE" };
+  char bare[MAXWORDSIZE];
+  size_t i;
+
+  for( i = 0; i < sizeof enclitics/sizeof enclitics[0]; i++ ) {
+    if( !cmpend(written,enclitics[i],bare) ) continue;
+    if( !morpheus_latin_all_capitals(bare) ) continue;
+    if( check_latin_capital_v(Gkword,bare) > 0 ) return(1);
+  }
+  return(0);
+}
+
 /*
  * The last attempt on a capitalized Latin word: the spellings that mix v and
- * u, then its lowercase spellings with every means, up to the first that has
- * an analysis (Conuersio, VIRTUSQUE), and the mixed ones too (EVANVITQVE).
+ * u, the word without an enclitic, then its lowercase spellings with every
+ * means, up to the first that has an analysis (Conuersio, VIRTUSQUE).
  */
 static int check_latin_last_resort(gk_word *Gkword, const char *written)
 {
   char spelling[MAXWORDSIZE];
   char previous[MAXWORDSIZE] = "";
-  int n, found = check_latin_mixed_v(Gkword,written,0);
+  int n, found = check_latin_mixed_v(Gkword,written);
+
+  if( !found ) found = check_latin_before_enclitic(Gkword,written);
 
   for( n = 0; n < MORPHEUS_LATIN_V_SPELLINGS && !found; n++ ) {
     morpheus_latin_spell_v(spelling,written,sizeof spelling,n);
@@ -452,7 +469,6 @@ static int check_latin_last_resort(gk_word *Gkword, const char *written)
     Xstrncpy(previous,spelling,MAXWORDSIZE);
     found = check_latin_spelling(Gkword,spelling,1);
   }
-  if( !found ) found = check_latin_mixed_v(Gkword,written,1);
   set_workword(Gkword,written);
   return(found);
 }
@@ -486,8 +502,14 @@ static int check_latin_capital_v(gk_word *Gkword, const char *written)
   for( n = 0; n < tried; n++ ) {
     char *spelling = spellings[n];
 
-    /* the vowel alone is no new reading: leave it to the caller */
-    if( n == MORPHEUS_LATIN_V_VOWEL && totanal_of(Gkword) == first ) break;
+    /*
+     * Nothing so far: each V on its own then, for VIDVA to be vidua. The
+     * vowel alone is no new reading: leave it to the caller.
+     */
+    if( n == MORPHEUS_LATIN_V_VOWEL && totanal_of(Gkword) == first ) {
+      check_latin_mixed_v(Gkword,written);
+      break;
+    }
 
     morpheus_latin_spell_v(spelling,written,MAXWORDSIZE,n);
     /* a spelling already read would only find its own analyses again */

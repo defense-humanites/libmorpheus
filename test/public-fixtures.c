@@ -359,6 +359,9 @@ main(void)
       { "EVACVATVR", "evacuo" }, { "EVANVIT", "evanesco" },
       { "EVANVITQVE", "evanesco" }, { "VOMVIT", "vomo" },
       { "SVAVIS", "suavis" }, { "INDIVIDVA", "individuus" },
+      { "VIDVA", "vidua" }, { "INVALVIT", "invalesco" },
+      { "VOLVITQVE", "volvo" }, { "VOLVITQVE", "volo#1" },
+      { "TENVISQVE", "tenuis" }, { "TENVISNE", "tenuis" },
       /* In capitals, the proper noun does not hide the common word. */
       { "IAM", "jam" }, { "IAM", "Ia" }, { "IUS", "jus" },
       { "IVS", "jus" }, { "IUS", "Ius" }, { "CAUA", "cavus" },
