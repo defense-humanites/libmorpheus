@@ -148,7 +148,7 @@ def pedecerto_verses(data):
     for line in ET.fromstring(data).iter('line'):
         metre = METRES.get(line.get('metre') or '')
         pattern = line.get('pattern') or ''
-        if not metre or not re.fullmatch({'hexameter': '[DS]{4}', 'pentameter': r'[DS]{2}-\|DD-'}[metre], pattern):
+        if not metre or not re.fullmatch({'hexameter': '[DS]{4}S?', 'pentameter': r'[DS]{2}-\|DD-'}[metre], pattern):
             continue
         words = []
         for word in line.iter('word'):

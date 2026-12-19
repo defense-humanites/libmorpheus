@@ -18,6 +18,9 @@ typedef struct {
   int voiced_liquid_heavy;     /* a(-gno/s or a(g-no/s */
   int voiced_liquid_light;
   int next_stop_liquid_heavy;  /* the same, at the beginning of the next word */
+  int next_stop_liquid_light;
+  int next_voiced_liquid_heavy;
+  int next_voiced_liquid_light;
   int next_cluster_light;      /* a short vowel before two consonants there */
   int glide_light;             /* the j of major held for one */
   int lengthen_inner;          /* a short vowel in a heavy open syllable */
@@ -37,49 +40,50 @@ typedef struct {
   int elision;                 /* Latin: the vowel is lost */
   int elision_monosyllable;
   int elision_interjection;
-  int join;                    /* mh/ ou) in one syllable */
+  int join;                    /* mh/ a)- in one syllable */
+  int join_ou;                 /* mh/ ou), h)\ ei)- */
 } habits;
 
 static const habits all_habits[2][PROSODY_STYLE_COUNT]={
   [PROSODY_GREEK]={
     [PROSODY_PLAIN]={
-      60,60, 20,300, 250,600, 300,
+      60,60, 20,200, 60,60, 20,200, 600, 300,
       500,500,400,250,500,
       600,250,400,600,
       60,100,100,60,60,
-      PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER},
+      PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER},
     [PROSODY_DACTYLIC]={
-      15,200, 5,500, 120,500, 300,
+      15,200, 5,500, 15,170, 5,400, 500, 300,
       350,450,250,200,350,
       600,250,600,600,
       100,250,120,10,50,
-      PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER,900},
+      PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER,900,130},
     [PROSODY_IAMBIC]={
-      200,15, 20,200, 400,600, 300,
+      200,15, 20,200, 400,5, 100,50, 600, 300,
       700,800,700,150,700,
       700,300,400,700,
       350,350,350,350,350,
-      PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER,200}
+      PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER,200,100}
   },
   [PROSODY_LATIN]={
     [PROSODY_PLAIN]={
-      120,40, 5,500, 500,150, 350,
+      120,40, 5,500, 500,5, 500,5, 150, 350,
       600,700,700,700,500,
       600,400,500,500,
       550,550,550,700,700,
-      5,40,300,PROSODY_NEVER},
+      5,40,300,PROSODY_NEVER,PROSODY_NEVER},
     [PROSODY_DACTYLIC]={
-      120,40, 5,500, 500,150, 350,
+      120,40, 5,500, 500,5, 500,5, 150, 350,
       600,700,700,700,450,
       600,400,500,500,
       600,500,500,700,650,
-      5,40,300,PROSODY_NEVER},
+      5,40,300,PROSODY_NEVER,PROSODY_NEVER},
     [PROSODY_IAMBIC]={
-      200,20, 5,500, 500,150, 350,
+      200,20, 5,500, 500,5, 500,5, 150, 350,
       600,700,700,700,500,
       600,400,500,500,
       600,500,500,700,700,
-      5,40,300,PROSODY_NEVER}
+      5,40,300,PROSODY_NEVER,PROSODY_NEVER}
   }
 };
 
@@ -231,7 +235,8 @@ static int aspirates(char written, char dictionary)
          (written == 'x' && dictionary == 'k'));
 }
 
-static size_t spell(const char *form, char *letters, uint8_t *marks)
+static size_t spell(const char *form, char *letters, uint8_t *marks,
+                    uint8_t *apart)
 {
   size_t count=0;
   for(;*form;form++) {
@@ -241,7 +246,10 @@ static size_t spell(const char *form, char *letters, uint8_t *marks)
       letters[count]=letter;
       marks[count]=letter == 'j' || letter == 'v' ?
           PROSODY_CONSONANT : PROSODY_UNMARKED;
+      apart[count]=0;
       count++;
+    } else if(count && *form == '+') {
+      apart[count-1]=1;
     } else if(count && *form == '_') {
       marks[count-1]=PROSODY_MARKED_LONG;
     } else if(count && *form == '^' && marks[count-1] != PROSODY_MARKED_LONG) {
@@ -267,13 +275,31 @@ static size_t closing_preverb(const prosody_word *word, const char *preverb)
   return(count);
 }
 
+/* The data may have serua_ta, from a text without v, under servo: the lemma
+ * tells that the u is one. */
+static void read_lemma(const prosody_word *word, const char *lemma,
+                       size_t common, prosody_reading *reading)
+{
+  size_t i=0;
+  for(;lemma && *lemma;lemma++) {
+    const char letter=lowered(*lemma);
+    if(!is_letter(letter)) continue;
+    if(i == common || common_letter(PROSODY_LATIN,letter) !=
+                      common_letter(PROSODY_LATIN,word->letters[i])) return;
+    if(letter == 'v' && reading->marks[i] == PROSODY_UNMARKED)
+      reading->marks[i]=PROSODY_CONSONANT;
+    i++;
+  }
+}
+
 int prosody_align(prosody_language language, const prosody_word *word,
-                  const char *workword, const char *preverb, int crasis,
-                  prosody_reading *reading)
+                  const char *workword, const char *lemma,
+                  const char *preverb, int crasis, prosody_reading *reading)
 {
   char letters[PROSODY_WORD_LETTERS];
   uint8_t marks[PROSODY_WORD_LETTERS];
-  const size_t given=spell(workword,letters,marks);
+  uint8_t apart[PROSODY_WORD_LETTERS];
+  const size_t given=spell(workword,letters,marks,apart);
   size_t common=0;
   size_t i;
 
@@ -294,8 +320,10 @@ int prosody_align(prosody_language language, const prosody_word *word,
     while(tail < given && tail < word->count &&
           letters[given-1-tail] == word->letters[word->count-1-tail]) tail++;
     if(!tail) return(0);
-    for(i=0;i<tail;i++)
+    for(i=0;i<tail;i++) {
       reading->marks[word->count-1-i]=marks[given-1-i];
+      reading->apart[word->count-1-i]=apart[given-1-i];
+    }
     for(i=0;i<word->count;i++) {
       if(is_vowel(language,word->letters[i])) {
         reading->marks[i]=PROSODY_CONTRACTED;
@@ -308,17 +336,36 @@ int prosody_align(prosody_language language, const prosody_word *word,
   }
   /* Otherwise the rest of the word is an enclitic, or a movable n. */
   memcpy(reading->marks,marks,common);
+  memcpy(reading->apart,apart,common);
+  if(language == PROSODY_LATIN) read_lemma(word,lemma,common,reading);
   reading->closed_prefix=closing_preverb(word,preverb);
   return(1);
 }
 
 static int starts_any(const prosody_word *word, size_t at,
                       const char *const *list);
+static int sounds_consonant(prosody_language language,
+                            const prosody_word *word,
+                            const prosody_reading *reading, size_t i);
+
+/* Whether an i between two vowels may be a consonant: maior, cuius and huius,
+ * but not tenuia. */
+static int may_glide(const prosody_word *word, size_t i)
+{
+  return(i && word->letters[i] == 'i' && i+1 < word->count &&
+         is_vowel(PROSODY_LATIN,word->letters[i-1]) &&
+         is_vowel(PROSODY_LATIN,word->letters[i+1]) &&
+         (word->letters[i-1] != 'u' ||
+          (i > 1 && is_one_of(word->letters[i-2],"ch"))));
+}
 
 /* Readings that the letters allow and the data do not write. */
 static size_t add_glides(const prosody_word *word, prosody_reading *readings,
                          size_t count, size_t room)
 {
+  static const char *const hardened[]={
+    "abiet","ariet","pariet","genua","tenuia","tenuio",NULL
+  };
   const size_t given=count;
   size_t i;
   size_t j;
@@ -336,18 +383,24 @@ static size_t add_glides(const prosody_word *word, prosody_reading *readings,
       return(2);
     }
   }
+  /* abiete, ariete, genua, tenuia: -bj-, -rj-, -nv- make three syllables of a
+   * word that would not enter the verse. */
+  if(starts_any(word,0,hardened) && count < room) {
+    letter=word->letters[0] == 'p' ? 4 : 3;
+    readings[count]=readings[0];
+    readings[count].marks[letter-(word->letters[0] == 'a')]=
+        PROSODY_CONSONANT;
+    readings[count].cost+=300;
+    count++;
+  }
   /* Gra_ia and Gra_ja are the same word, and the data often have only one. */
   for(i=0;i<given && count<room;i++) {
     prosody_reading other=readings[i];
     int changed=0;
     for(letter=1;letter+1<word->count;letter++) {
-      if(word->letters[letter] != 'i' ||
+      if(!may_glide(word,letter) ||
          other.marks[letter] != PROSODY_UNMARKED ||
-         other.marks[letter-1] == PROSODY_CONSONANT ||
-         !is_vowel(PROSODY_LATIN,word->letters[letter-1]) ||
-         !is_vowel(PROSODY_LATIN,word->letters[letter+1]) ||
-         (letter > 1 && word->letters[letter-1] == 'u' &&
-          is_one_of(word->letters[letter-2],"qg"))) continue;
+         other.marks[letter-1] == PROSODY_CONSONANT) continue;
       other.marks[letter]=PROSODY_CONSONANT;
       changed=1;
     }
@@ -362,7 +415,7 @@ static size_t add_glides(const prosody_word *word, prosody_reading *readings,
 size_t prosody_compare(prosody_language language, const prosody_word *word,
                        prosody_reading *readings, size_t count, size_t room)
 {
-  static const char *const endings[]={"uit","uis","uer","uim","uerunt",NULL};
+  static const char *const endings[]={"uit","uiss","uist","uer","uimus",NULL};
   size_t i;
   size_t j;
   size_t letter;
@@ -390,7 +443,8 @@ size_t prosody_compare(prosody_language language, const prosody_word *word,
         readings[i].cost+=40;
         break;
       }
-      if(readings[i].marks[letter] != PROSODY_UNMARKED || perfect) continue;
+      if(readings[i].marks[letter] != PROSODY_UNMARKED || perfect ||
+         sounds_consonant(language,word,readings+i,letter)) continue;
       for(j=0;j<count;j++)
         if(readings[j].marks[letter] == PROSODY_CONSONANT) break;
       if(j == count) continue;
@@ -458,6 +512,12 @@ static int sounds_consonant(prosody_language language,
   if(!i && (starts(word,0,"iupp") || starts(word,0,"iou"))) return(1);
   if(letter == 'u' && is_vowel(language,next)) {
     if(last == 'q') return(1);
+    /* Whatever the reading: uenit, nouus; but u-ua, the grape. */
+    if(!i) return(next != 'u' || i+2 >= word->count ||
+                  !is_vowel(language,word->letters[i+2]));
+    if(is_one_of(last,"aeioy") && mark != PROSODY_MARKED_LONG &&
+       !sounds_consonant(language,word,reading,i-1)) return(1);
+    if(last == 'u' && i == 1) return(1);
     if(mark != PROSODY_MARKED_LONG && last == 'g' && i > 1 &&
        word->letters[i-2] == 'n') return(1);
     if(last == 's' && starts_any(word,i-1,su)) return(1);
@@ -466,10 +526,8 @@ static int sounds_consonant(prosody_language language,
   if(!is_one_of(letter,"iu") || !is_vowel(language,next)) return(0);
   /* An enclitic -ve, or a word that the analyzer does not know. */
   if(reading->known) return(letter == 'u' && i+2 == word->count);
-  if(!i) return(letter == 'u' || next != 'i');
-  if(is_vowel(language,last) && !(i > 1 && word->letters[i-2] == 'q'))
-    return(1);
-  return(0);
+  if(!i) return(next != 'i');
+  return(may_glide(word,i) && !sounds_consonant(language,word,reading,i-1));
 }
 
 /* Consonants as the ear counts them: Latin h is silent, x z and their Greek
@@ -492,11 +550,20 @@ static void add_sound(prosody_language language, cluster *sounds, char letter)
 static int is_stop_and_liquid(prosody_language language, const cluster *sounds)
 {
   if(sounds->count != 2) return(0);
+  /* gm, gn, dm and dn always close the syllable (Smyth 145). */
   if(language == PROSODY_GREEK)
     return(is_one_of(sounds->sounds[0],"ptkbdgfqx") &&
-           is_one_of(sounds->sounds[1],"lrmn"));
+           is_one_of(sounds->sounds[1],
+                     is_one_of(sounds->sounds[0],"gd") ? "lr" : "lrmn"));
   return(is_one_of(sounds->sounds[0],"pbtdcgkf") &&
          is_one_of(sounds->sounds[1],"lr"));
+}
+
+static int is_voiced_and_liquid(prosody_language language,
+                                const cluster *sounds)
+{
+  return(language == PROSODY_GREEK && is_one_of(sounds->sounds[0],"bgd") &&
+         sounds->sounds[1] != 'r');
 }
 
 static prosody_closure closure_of(prosody_language language,
@@ -506,11 +573,9 @@ static prosody_closure closure_of(prosody_language language,
   if(language == PROSODY_LATIN && sounds->count == 1 &&
      is_one_of(sounds->sounds[0],"ij")) return(PROSODY_GLIDE);
   if(sounds->units == 1) return(PROSODY_ONE_CONSONANT);
-  if(!prefix_ends && is_stop_and_liquid(language,sounds)) {
-    if(language == PROSODY_GREEK && is_one_of(sounds->sounds[0],"bgd") &&
-       sounds->sounds[1] != 'r') return(PROSODY_VOICED_AND_LIQUID);
-    return(PROSODY_STOP_AND_LIQUID);
-  }
+  if(!prefix_ends && is_stop_and_liquid(language,sounds))
+    return(is_voiced_and_liquid(language,sounds) ? PROSODY_VOICED_AND_LIQUID :
+                                                   PROSODY_STOP_AND_LIQUID);
   return(PROSODY_CLOSED);
 }
 
@@ -523,7 +588,8 @@ static prosody_onset onset_of(prosody_language language, const cluster *sounds)
     return(PROSODY_BEFORE_CONSONANT);
   }
   if(is_stop_and_liquid(language,sounds))
-    return(PROSODY_BEFORE_STOP_AND_LIQUID);
+    return(is_voiced_and_liquid(language,sounds) ?
+           PROSODY_BEFORE_VOICED_AND_LIQUID : PROSODY_BEFORE_STOP_AND_LIQUID);
   if(sounds->sounds[0] == 's') return(PROSODY_BEFORE_S_CLUSTER);
   return(PROSODY_BEFORE_CLUSTER);
 }
@@ -536,13 +602,20 @@ static void judge(prosody_nucleus *nucleus, prosody_reason reason,
   nucleus->short_cost=short_cost;
 }
 
-static int greek_diphthong(const prosody_word *word, size_t i)
+static int greek_diphthong(const prosody_word *word,
+                           const prosody_reading *reading, size_t i)
 {
   static const char *const pairs[]={
-    "ai","ei","oi","ui","au","eu","ou","hu","wu",NULL
+    "ai","ei","oi","ui","au","eu","ou","hu","wu","hi","wi",NULL
   };
   if(i+1 >= word->count || !starts_any(word,i,pairs)) return(0);
+  if(reading->apart[i+1]) return(0);
+  /* The iota of *(/aidhs stands beside the capital that would bear it. */
+  if(!i && word->capital && word->letters[1] == 'i' &&
+     is_one_of(word->letters[0],"ahw") && (word->signs[0] & ACCENTS) &&
+     !(word->signs[1] & (ACCENTS|PROSODY_DIAERESIS))) return(1);
   /* pepthui=a: the last two letters of the three. */
+  if(starts(word,i,"hi") || starts(word,i,"wi")) return(0);
   if(starts(word,i,"hui") && !(word->signs[i+1] & ACCENTS) &&
      !(word->signs[i+2] & PROSODY_DIAERESIS)) return(0);
   return(!(word->signs[i+1] & PROSODY_DIAERESIS) &&
@@ -562,10 +635,11 @@ static int latin_diphthong(const prosody_word *word,
   static const char *const coe[]={
     "coea","coeg","coerc","coem","coeu","coeo","coer",NULL
   };
+  static const char *const coeus[]={"coeus","coei","coeo","coeum",NULL};
   static const char *const poe[]={"poet","poes","poem",NULL};
-  static const char *const aer[]={"aeriu","aeria","aerii","aerio",NULL};
+  static const char *const aer[]={"aeriu","aeria","aerii","aerio","aerem",NULL};
   static const char *const dei[]={"dein","proin",NULL};
-  static const char *const dee[]={"deer","dees","deer",NULL};
+  static const char *const dee[]={"deer","dees",NULL};
   const char first=word->letters[i];
   const char second=i+1 < word->count ? word->letters[i+1] : 0;
   const uint8_t mark=reading->marks[i];
@@ -585,6 +659,11 @@ static int latin_diphthong(const prosody_word *word,
     const int second_marked=next_mark == PROSODY_MARKED_LONG ||
                             next_mark == PROSODY_MARKED_SHORT;
     if(mark == PROSODY_MARKED_LONG || mark == PROSODY_MARKED_SHORT) return(0);
+    if(is_word(word,"euhoe") || (reading->capital && is_any_word(word,coeus)))
+      return(1);
+    if((reading->capital && i && i+3 == word->count &&
+        is_one_of(word->letters[i+2],"ns")) || starts(word,0,"phaeth") ||
+       starts(word,0,"introe")) return(0);
     if(starts_any(word,0,first == 'o' ? poe : aer) ||
        ((second_marked || first == 'o') && i && i+2 == word->count) ||
        is_word(word,"aer") ||
@@ -610,7 +689,8 @@ static int latin_diphthong(const prosody_word *word,
     if(starts(word,i,"eunt") || starts(word,i,"eund")) return(0);
     if(rest == 0) return(plain || i > 0);
     if(rest == 1 && is_one_of(word->letters[i+2],"sm")) {
-      if(word->letters[i+2] == 'm' || !reading->capital || !i) return(0);
+      if(word->letters[i+2] == 'm' || !reading->capital || !i ||
+         is_word(word,"deus")) return(0);
       *together=30;
       *apart=130;
       return(1);
@@ -646,6 +726,7 @@ static void read_accent(const prosody_word *word, prosody_variant *variant)
 {
   static const char *const enclitic[]={
     "te","de","per","ge","tis","ti","tina","tines","tinas","tini","toi","qe",
+    "nun","xi",
     NULL
   };
   const char *const *each;
@@ -717,8 +798,7 @@ static void weigh_latin_vowel(const prosody_word *word,
                               prosody_nucleus *nucleus)
 {
   static const char *const anceps_i[]={
-    "mihi","tibi","sibi","ibi","ubi","mihique","tibique","sibique","ubique",
-    "ibique","nisi","quasi",NULL
+    "mihi","tibi","sibi","ibi","ubi","mihique","tibique","sibique",NULL
   };
   static const char *const ius[]={
     "illi","uni","ipsi","alteri","isti","toti","nulli","ulli","soli","utri",
@@ -782,9 +862,30 @@ static int greek_merge(prosody_style style, const prosody_word *word,
 
 static int latin_merge(const prosody_word *word, const prosody_nucleus *first)
 {
+  static const char *const dii[]={
+    "dii","diis","ii","iis","iidem","iisdem","diique","diisque",NULL
+  };
   const char letter=word->letters[first->last];
+  if(is_any_word(word,dii)) return(20);
   if(first->diphthong) return(900);
   return(is_one_of(letter,"iue") ? 500 : 800);
+}
+
+/* Where the i of obicit, reicit and the like stands, which the ear hears as ji,
+ * so that the prefix is heavy; 0 for other words. */
+static size_t thrown(const prosody_word *word)
+{
+  static const char *const prefixes[]={
+    "ab","ad","circum","con","de","dis","e","in","inter","ob","pro","re","sub",
+    "super","tra",NULL
+  };
+  const char *const *prefix;
+  for(prefix=prefixes;*prefix;prefix++) {
+    const size_t at=strlen(*prefix);
+    if(starts(word,0,*prefix) &&
+       (starts(word,at,"ici") || starts(word,at,"ice"))) return(at);
+  }
+  return(0);
 }
 
 void prosody_syllabify(prosody_language language, prosody_style style,
@@ -794,7 +895,11 @@ void prosody_syllabify(prosody_language language, prosody_style style,
 {
   static const char *const joined[]={"mh","h","w","dh","epei","egw","w",NULL};
   static const char *const cries[]={
-    "o","a","heu","eheu","io","en","ei","proh","pro",NULL
+    "o","a","ah","heu","eheu","io","en","ei","proh","vae","uae",NULL
+  };
+  /* Prefixes that the data do not always name: ab-luo, ob-liuio, sub-limis. */
+  static const char *const firm[]={
+    "abl","abr","obl","obr","subl","subr","adl","adr",NULL
   };
   cluster sounds;
   size_t prefix=0;
@@ -821,9 +926,17 @@ void prosody_syllabify(prosody_language language, prosody_style style,
       continue;
     }
     if(variant->count) {
-      variant->nuclei[variant->count-1].closure=(uint8_t)
-          closure_of(language,&sounds,
-                     prefix && prefix > variant->nuclei[variant->count-1].last);
+      prosody_nucleus *before=&variant->nuclei[variant->count-1];
+      before->closure=(uint8_t)closure_of(language,&sounds,
+          (prefix && prefix > before->last) ||
+          (language == PROSODY_LATIN && variant->count == 1 &&
+           starts_any(word,0,firm)));
+      if(language == PROSODY_LATIN && variant->count == 1 &&
+         i == thrown(word)) before->closure=PROSODY_CLOSED;
+      if(before->closure == PROSODY_GLIDE &&
+         (starts(word,0,"biiu") || starts(word,0,"quadriiu") ||
+          starts(word,0,"biju") || starts(word,0,"quadriju")))
+        before->closure=PROSODY_ONE_CONSONANT;
     } else variant->onset=(uint8_t)onset_of(language,&sounds);
     memset(&sounds,0,sizeof sounds);
     prefix=0;
@@ -832,7 +945,7 @@ void prosody_syllabify(prosody_language language, prosody_style style,
     nucleus->last=(uint8_t)i;
     nucleus->merge_cost=PROSODY_NEVER;
     if(language == PROSODY_GREEK) {
-      if(greek_diphthong(word,i)) {
+      if(greek_diphthong(word,reading,i)) {
         nucleus->last=(uint8_t)(i+1);
         nucleus->diphthong=1;
       }
@@ -856,6 +969,13 @@ void prosody_syllabify(prosody_language language, prosody_style style,
   }
   variant->coda=(uint8_t)(sounds.units+(int)tail > 2 ?
                           2 : sounds.units+(int)tail);
+  variant->elided=(uint8_t)word->elided;
+  variant->coda_closure=(uint8_t)closure_of(language,&sounds,0);
+  if(tail) variant->coda_closure=PROSODY_CLOSED;
+  if(language == PROSODY_GREEK && variant->onset == PROSODY_BEFORE_VOWEL &&
+     variant->nuclei[0].diphthong &&
+     (starts(word,0,"ou") || starts(word,0,"ei")))
+    variant->onset=PROSODY_BEFORE_OU;
   for(i=0;i<variant->count;i++) {
     prosody_nucleus *nucleus=&variant->nuclei[i];
     if(language == PROSODY_GREEK) weigh_greek_vowel(word,reading,nucleus);
@@ -935,9 +1055,15 @@ prosody_costs prosody_inner_costs(prosody_language language,
   }
 }
 
+int prosody_before_vowel(prosody_onset next)
+{
+  return(next == PROSODY_BEFORE_VOWEL || next == PROSODY_BEFORE_OU);
+}
+
 static prosody_costs before_vowel_costs(const habits *use,
                                         const prosody_variant *variant,
-                                        const prosody_nucleus *nucleus)
+                                        const prosody_nucleus *nucleus,
+                                        prosody_onset next)
 {
   prosody_costs costs;
   const int keep=nucleus->diphthong ? use->hiatus_long_diphthong :
@@ -950,7 +1076,8 @@ static prosody_costs before_vowel_costs(const habits *use,
                     nucleus->long_cost+correption);
   costs.dropped=variant->interjection ? use->elision_interjection :
       variant->count == 1 ? use->elision_monosyllable : use->elision;
-  if(variant->joins) costs.dropped=use->join;
+  if(variant->joins)
+    costs.dropped=next == PROSODY_BEFORE_OU ? use->join_ou : use->join;
   if(variant->interjection) {
     costs.heavy=nucleus->long_cost+60;
     costs.light=nucleus->long_cost+200;
@@ -965,11 +1092,23 @@ prosody_costs prosody_final_costs(prosody_language language,
 {
   const habits *use=&all_habits[language][style];
   const prosody_nucleus *nucleus=&variant->nuclei[variant->count-1];
-  const int open_before_vowel=next == PROSODY_BEFORE_VOWEL ||
+  const int open_before_vowel=prosody_before_vowel(next) ||
                               next == PROSODY_BEFORE_EST;
 
   if(next == PROSODY_BEFORE_EST && (!variant->coda || variant->final_m))
     return(closed_costs(400));
+  /* te/kn' e)/xwn divides as te/knon does. */
+  if(variant->elided && open_before_vowel) {
+    if(variant->coda_closure == PROSODY_STOP_AND_LIQUID)
+      return(loose_costs(nucleus,use->stop_liquid_heavy,
+                         use->stop_liquid_light,use->shorten_inner));
+    if(variant->coda_closure == PROSODY_VOICED_AND_LIQUID)
+      return(loose_costs(nucleus,use->voiced_liquid_heavy,
+                         use->voiced_liquid_light,use->shorten_inner));
+    /* The vowel lost after this one stood between it and the next word. */
+    if(!variant->coda)
+      return(open_costs(nucleus,use->lengthen_inner,use->shorten_inner));
+  }
   if(variant->coda >= 2) return(closed_costs(1200));
   if(next == PROSODY_BEFORE_NOTHING)
     return(variant->coda ? open_costs(nucleus,use->lengthen_closed,
@@ -977,7 +1116,7 @@ prosody_costs prosody_final_costs(prosody_language language,
                            open_costs(nucleus,use->lengthen_final,
                                       use->shorten_final));
   if(open_before_vowel && (!variant->coda || variant->final_m))
-    return(before_vowel_costs(use,variant,nucleus));
+    return(before_vowel_costs(use,variant,nucleus,next));
   if(variant->coda) {
     if(!open_before_vowel) return(closed_costs(1200));
     if(variant->final_double) return(loose_costs(nucleus,20,150,0));
@@ -989,8 +1128,11 @@ prosody_costs prosody_final_costs(prosody_language language,
   case PROSODY_BEFORE_SONANT:
     return(open_costs(nucleus,use->lengthen_sonant,use->shorten_final));
   case PROSODY_BEFORE_STOP_AND_LIQUID:
-    return(open_costs(nucleus,use->next_stop_liquid_heavy,
-                      use->shorten_final));
+    return(loose_costs(nucleus,use->next_stop_liquid_heavy,
+                       use->next_stop_liquid_light,use->shorten_final));
+  case PROSODY_BEFORE_VOICED_AND_LIQUID:
+    return(loose_costs(nucleus,use->next_voiced_liquid_heavy,
+                       use->next_voiced_liquid_light,use->shorten_final));
   case PROSODY_BEFORE_CLUSTER:
   case PROSODY_BEFORE_S_CLUSTER:
     return(loose_costs(nucleus,language == PROSODY_LATIN ? 100 : 0,
