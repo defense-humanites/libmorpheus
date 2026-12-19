@@ -65,7 +65,8 @@ export interface MorpheusDataReceipt {
   readonly files: { readonly count: number; readonly treeSha256: string };
   /**
    * The corrections applied to that tree, with the number and the digest of
-   * the files that they changed or added, or `null`.
+   * the files that they changed or added, or `null`. The receipts written
+   * before 0.4.0 have no such field, and their data no correction.
    */
   readonly corrections: {
     readonly names: readonly string[];
@@ -95,6 +96,8 @@ export interface MorpheusStemlibManifest {
   readonly schema: number;
   readonly dataset: MorpheusDatasetName;
   readonly revision: string;
+  /** The names of the corrections applied to that revision, or `null`. */
+  readonly corrections: readonly string[] | null;
   readonly subset: MorpheusDataSubset;
   readonly languages: readonly MorpheusLanguageCode[];
   readonly files: readonly MorpheusManifestEntry[];

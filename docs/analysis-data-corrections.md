@@ -30,7 +30,10 @@ write the same bytes; `python_package_metadata` checks that the pins are the sam
 
 The receipt, `MORPHEUS-DATA.json`, records them under `corrections`: their names,
 and the number and the digest of the files that they change or add. `files` is
-still the tree as published, and `subset` is what was written.
+still the tree as published, and `subset` is what was written. With `--manifest`,
+`stemlib-manifest.json` names them too. To cite corrected data, give their names
+with the revision: "Alpheios, revision `4632415`, with the corrections
+`undeclared-classes` of libmorpheus".
 
 The command writes the data as published, and the receipt has `null`, with
 `--no-corrections`, in JavaScript `corrections: false`, and in Python
@@ -61,6 +64,10 @@ Alpheios builds from its own sources once the six lines are added, but for
 `nomind.lindex`. That one has the same keys and offsets; the original also keeps a
 few leftover bytes after the short keys, where this one has zeros.
 
+That build also gives three other tables back changed: `evw_pr.out` and
+`perfp_un.out`, whose accents differ and which would cost 35 words, and
+`hs_ou.out`, with the same records in wider columns. They are left as published.
+
 **Status**: confirmed. Alpheios declared the same classes in August 2026, at a
 revision that this project does not use
 ([comparison](alpheios-revision-comparison.md)).
@@ -70,9 +77,24 @@ revision that this project does not use
 
 - 348 words gain their first analysis, and 555 the lemma that the annotators chose;
 - no word loses an analysis, a lemma, or a reading;
+- some gain a reading that the sentence does not want. βασιλεύς has a late record
+  in `as_a`, which makes βασιλέα a genitive and a vocative too, and βασιλέας a
+  nominative singular, all three marked `late`. Of the 304 words that change in the
+  two Greek treebanks of Universal Dependencies, 112 are these two, always
+  accusative there;
 - generation, with its index unchanged, reads 108 of the 109 records, all of which it
   skipped: 70 nouns had no form, Ἀπόλλων among them. Every form that it adds
   analyzes back to its lemma.
+
+**Errors of the source that now show.** The correction gives these records the
+endings that Alpheios wrote for their classes. It does not correct those endings,
+nor the records:
+
+- `as_a.end` has a short vocative in -α, where these nouns have a long one. The
+  accent of 25 vocatives is therefore misplaced: generation gives Σένεκα, and
+  Σενέκα is only read as a genitive.
+- The stem of Λυσανδρίδας is `*lusandr`. Generation gives it Λυσάνδρας, and
+  Λυσάνδρα is also read as a form of it. Λυσανδρίδας itself has no analysis.
 
 `analysis_data_corrections`, in CTest, analyzes and generates a noun of each class
 with the corrected data, and checks that the published data do not.

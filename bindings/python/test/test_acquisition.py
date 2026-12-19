@@ -261,6 +261,7 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertEqual(receipt["subset"]["count"], 2)
         manifest = json.loads((output / "stemlib-manifest.json").read_text())
         self.assertEqual(manifest["schema"], 1)
+        self.assertIsNone(manifest["corrections"])
         self.assertEqual([entry["path"] for entry in manifest["files"]], ["Latin/rule_files/ending", "Latin/stemsrc/vbs.cmp.ml"])
         self.assertEqual(manifest["files"][1]["sha256"], sha256(b"compounds"))
 
@@ -352,7 +353,7 @@ class CorrectionsTest(TemporaryDirectoryTest):
     def test_the_corrections_change_the_pinned_files_and_no_other(self) -> None:
         definition = self.definition
         output = self.parent / "corrected"
-        receipt = acquire_data("alpheios", output, fetch=self.fetch())
+        receipt = acquire_data("alpheios", output, manifest=True, fetch=self.fetch())
         pins = {f"Greek/{path}": digest for path, digest in definition.corrections.files.items()}
         self.assertEqual(receipt["files"], {"count": definition.file_count, "treeSha256": definition.tree_sha256})
         self.assertEqual(receipt["corrections"]["names"], ["undeclared-classes"])
@@ -365,6 +366,8 @@ class CorrectionsTest(TemporaryDirectoryTest):
         }
         self.assertEqual(written, {**published, **pins})
         self.assertEqual(receipt["subset"]["count"], len(written))
+        manifest = json.loads((output / "stemlib-manifest.json").read_text())
+        self.assertEqual(manifest["corrections"], receipt["corrections"]["names"])
 
     def test_the_data_can_be_kept_as_published(self) -> None:
         receipt = acquire_data("alpheios", self.parent / "published", corrections=False, fetch=self.fetch())

@@ -95,7 +95,9 @@ function extractArchiveDataset(archive, definition) {
 function verifyPins(files, pins, description) {
   for (const path of new Set([...Object.keys(pins), ...files.keys()])) {
     const actual = files.has(path) ? sha256(files.get(path)) : "missing";
-    if (actual !== pins[path]) throw new Error(`${description} digest mismatch for ${path}: ${actual}`);
+    if (actual !== pins[path]) {
+      throw new Error(`${description} digest mismatch for ${path}: ${actual} (--no-corrections writes the data as published)`);
+    }
   }
 }
 
@@ -184,6 +186,7 @@ function manifestOf(files, receipt) {
     schema: MORPHEUS_MANIFEST_SCHEMA_VERSION,
     dataset: receipt.dataset,
     revision: receipt.source.revision,
+    corrections: receipt.corrections?.names ?? null,
     subset: receipt.subset.name,
     languages: receipt.languages,
     files: entries,

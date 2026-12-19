@@ -16,8 +16,9 @@ the corpus.
   `docs/analysis-data-corrections.md`). The first correction declares six
   inflection classes that the data use and do not declare. The analyzer and
   generation skipped their records, in 98 nouns, and so knew nothing of
-  **Ἀπόλλων**, Βαραββᾶς, or Περπέννας. No word loses a reading. The receipt,
-  `MORPHEUS-DATA.json`, names the corrections, and `--no-corrections`
+  **Ἀπόλλων**, Βαραββᾶς, or Περπέννας. No word loses a reading; βασιλέα and
+  βασιλέας gain late ones. The receipt, `MORPHEUS-DATA.json`, and the manifest
+  name the corrections, and `--no-corrections`
   (`corrections: false`, `corrections=False`) writes the data as published. The
   revision of the data and the generation index are unchanged.
 
