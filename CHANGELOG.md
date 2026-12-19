@@ -46,6 +46,10 @@ the corpus.
   and the releases before it only the one found first. Nor is an ordinary form
   marked late or poetic any more because such a reading was found before it,
   as ἕλκει was.
+- Nor does a late or poetic mark spread from one dialect to another (#187).
+  χρυσέῃ, Ionic and epic, was poetic in both: it is now epic without a mark,
+  and poetic in Ionic. ἕλκον, the Homeric imperfect, is no longer late. The
+  readings of a form no longer depend on the order of the entries.
 - Node.js binding: `generate()` refuses a filter that is not one of the
   numeric values; it took `NaN` for no filter (#148).
 - A `raw_preverbs.table` that gives a preverb twice, or a short one before a

@@ -240,6 +240,12 @@ main(void)
   /* Found last, the ordinary form replaces both. */
   assert(usage_count(context,"o)sta=","o)ste/on",0,0) == 1);
   assert(analysis_count(context,"o)sta=",0) == 1);
+  /* Nor does a mark spread from one dialect to another (issue #187). */
+  assert(usage_count(context,"xruse/h|","xru/seos",
+                     MORPHEUS_DIALECT_EPIC,0) == 1);
+  assert(usage_count(context,"xruse/h|","xru/seos",
+                     MORPHEUS_DIALECT_IONIC,1) == 1);
+  assert(analysis_count(context,"xruse/h|",0) == 2);
   /* With the same mark on both, the dialect does not restrict the form. */
   assert(usage_count(context,"u(lh/enti","u(lh/eis",0,1) == 1);
   assert(analysis_count(context,"u(lh/enti",0) == 1);
