@@ -510,7 +510,7 @@ typedef uint32_t morpheus_syllable_flags;
 #define MORPHEUS_SYLLABLE_STOP_AND_LIQUID (UINT32_C(1) << 6)
 /** Heavy for the meter, though its vowel is short and nothing closes it. */
 #define MORPHEUS_SYLLABLE_LENGTHENED (UINT32_C(1) << 7)
-/** Light for the meter, though its vowel is long. */
+/** Light for the meter, though its vowel is long or consonants close it. */
 #define MORPHEUS_SYLLABLE_SHORTENED (UINT32_C(1) << 8)
 /** The last syllable of a verse, whose weight is free. */
 #define MORPHEUS_SYLLABLE_VERSE_END (UINT32_C(1) << 9)
@@ -541,7 +541,10 @@ typedef struct {
   uint32_t quantity;
   uint32_t evidence;
   uint32_t weight;
-  /** The foot, or the metron of a trimeter, from 1; zero without a meter. */
+  /**
+   * The foot, or the metron of a trimeter, from 1; zero without a meter, and for
+   * a syllable that is not heard.
+   */
   uint32_t foot;
   morpheus_syllable_flags flags;
 } morpheus_syllable;
@@ -647,8 +650,10 @@ MORPHEUS_API morpheus_status morpheus_generate(
  * Without a meter the result has one scansion, where a syllable of which the
  * weight depends on more than the words is MORPHEUS_WEIGHT_EITHER. With one, the
  * text is one verse, and the result has at most result_limit scansions, the
- * most likely first; it has none when the words do not fit the meter. A text
- * without a vowel has no scansion. On success, the caller owns *result.
+ * most likely first, no two with the same weights; it has none when the words do
+ * not fit the meter. A text without a vowel has no scansion. A word of 60
+ * letters or more fails with MORPHEUS_INPUT_TOO_LONG, as in analysis. On
+ * success, the caller owns *result.
  */
 MORPHEUS_API morpheus_status morpheus_scan(
     morpheus_context *context, const uint8_t *text, size_t length,

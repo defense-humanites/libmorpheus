@@ -41,17 +41,28 @@ class References(unittest.TestCase):
     def test_beta_code(self):
         self.assertEqual(m.beta('ᾠδῇ'), 'w)|dh=|')
         self.assertEqual(m.beta('Ἄϊδος,'), '*)/ai+dos')
+        self.assertEqual(m.beta('ἀΐω'), 'a)i+/w')
         self.assertEqual(m.beta('ἀλλ᾽'), "a)ll'")
         self.assertEqual(m.beta('ἀλλ’'), "a)ll'")
 
     def test_hypotactic_keeps_whole_verses_of_known_metres(self):
-        self.assertEqual(list(m.hypotactic_verses(HTML.encode())),
-                         [('hexameter', [('*za=mo', '-u'), ("q'a(/s", '-')]), ('trimeter', [('w)|', 'u')])])
+        dropped = m.Counter()
+        self.assertEqual(list(m.hypotactic_verses(HTML.encode(), dropped)),
+                         [('hexameter', [('*za=mo', '-u', True), ("q'a(/s", '-', False)]), ('trimeter', [('w)|', 'u', True)])])
+        self.assertEqual(sum(dropped.values()), 1)
+
+    def test_joined_words_are_parted(self):
+        self.assertEqual(m.unjoined('mh\\ou)'), 'mh\\ ou)')
+        self.assertEqual(m.unjoined("dh\\au)=t'"), "dh\\ au)=t'")
+        for word in 'ka)gw/', "q'a(/s", 'a)/ndra', 'mhde/':
+            self.assertEqual(m.unjoined(word), word)
 
     def test_pedecerto_keeps_words_that_lost_their_vowel(self):
-        self.assertEqual(list(m.pedecerto_verses(XML)),
-                         [('hexameter', [('Zama', '-u'), ('zoque', 'u-'), ('est', '')]),
-                          ('pentameter', [('Zamaque', '-uu'), ('za', '-')])])
+        dropped = m.Counter()
+        self.assertEqual(list(m.pedecerto_verses(XML, dropped)),
+                         [('hexameter', [('Zama', '-u', True), ('zoque', 'u-', False), ('est', '', False)]),
+                          ('pentameter', [('Zamaque', '-uu', True), ('za', '-', True)])])
+        self.assertEqual(dropped, {'no regular pattern': 1})
 
     def test_every_text_has_a_reference_and_a_role(self):
         for language, reference, role, files in m.TEXTS.values():
@@ -71,7 +82,7 @@ class Measure(unittest.TestCase):
         right = [FakeSyllable(1, 2), FakeSyllable(4, 3)]
         wrong = [FakeSyllable(1, 1), FakeSyllable(4, 3)]
         lost = [FakeSyllable(1, 2), FakeSyllable(4, 0, m.ELIDED)]
-        verse = ('hexameter', [('za', '-'), ('zo', '-')])
+        verse = ('hexameter', [('za', '-', True), ('zo', '-', True)])
         engine = FakeEngine({('za zo', 'none'): [(0, right)], ('za zo', 'hexameter'): [(10, right), (400, wrong)]})
         self.assertEqual(m.measure_library(engine, [verse]),
                          {'syllables': 1, 'syllables_right': 1, 'verses': 1, 'verses_right': 1, 'verses_sure': 1,

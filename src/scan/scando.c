@@ -17,16 +17,15 @@
 
 #include <morpheus/morpheus.h>
 
-#define LINE_CAPACITY (MORPHEUS_SCAN_TEXT_CAPACITY+2)
-
 static const char usage[]=
-  "usage: scando [-L] [-m METER] [-n COUNT] [-s] [-v] < TEXT\n"
+  "usage: scando [-L] [-m METER] [-n COUNT] [-s] [-v] [-h] < TEXT\n"
   "  -L        the text is Latin, and not Greek in Beta Code\n"
   "  -m METER  hexameter, pentameter, elegiac or trimeter; without it, the\n"
   "            words alone are judged\n"
   "  -n COUNT  give up to COUNT scansions of a verse, the likeliest first (1)\n"
   "  -s        judge by spelling alone, without the stem library\n"
   "  -v        list the syllables, with what each quantity rests on\n"
+  "  -h        print this help\n"
   "MORPHLIB names the stem library, the directory that holds Greek and Latin.\n";
 
 typedef struct {
@@ -136,7 +135,9 @@ int main(int argc, char **argv)
   morpheus_status status;
   const meter_name *meter=NULL;
   const char *stemlib;
-  char line[LINE_CAPACITY];
+  char *line=NULL;
+  size_t capacity=0;
+  ssize_t read;
   int language=MORPHEUS_LANGUAGE_GREEK;
   int verbose=0;
   int failed=0;
@@ -148,7 +149,7 @@ int main(int argc, char **argv)
   options.version=MORPHEUS_SCAN_OPTIONS_VERSION;
   options.struct_size=sizeof options;
   options.result_limit=1;
-  while((option=getopt(argc,argv,"Lm:n:sv")) != -1) {
+  while((option=getopt(argc,argv,"Lm:n:svh")) != -1) {
     switch(option) {
     case 'L': language=MORPHEUS_LANGUAGE_LATIN; break;
     case 'm': {
@@ -173,6 +174,9 @@ int main(int argc, char **argv)
     }
     case 's': options.flags|=MORPHEUS_SCAN_SPELLING_ONLY; break;
     case 'v': verbose=1; break;
+    case 'h':
+      fputs(usage,stdout);
+      return(0);
     default:
       fputs(usage,stderr);
       return(1);
@@ -197,22 +201,15 @@ int main(int argc, char **argv)
     fprintf(stderr,"%s\n",morpheus_status_message(status));
     return(1);
   }
-  while(fgets(line,sizeof line,stdin)) {
+  while((read=getline(&line,&capacity,stdin)) != -1) {
     morpheus_scan_result *result=NULL;
-    size_t length=strlen(line);
+    size_t length=(size_t)read;
     size_t count;
     size_t i;
 
     number++;
-    if(length+1 == sizeof line && line[length-1] != '\n') {
-      int c;
-      while((c=getchar()) != EOF && c != '\n');
-      fprintf(stderr,"line %lu: %s\n",number,
-              morpheus_status_message(MORPHEUS_INPUT_TOO_LONG));
-      failed=1;
-      continue;
-    }
-    while(length && strchr(" \t\r\n",line[length-1])) line[--length]=0;
+    while(length && line[length-1] && strchr(" \t\r\n",line[length-1]))
+      line[--length]=0;
     if(!length) continue;
     printf("%s\n",line);
     if(line[0] == '#') continue;
@@ -232,6 +229,7 @@ int main(int argc, char **argv)
       if(!print_scansion(result,i,line,meter != NULL,verbose)) failed=1;
     morpheus_scan_result_free(result);
   }
+  free(line);
   morpheus_close(context);
   if(fflush(stdout) || ferror(stdout) || ferror(stdin)) failed=1;
   return(failed);

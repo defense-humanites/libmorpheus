@@ -36,13 +36,14 @@ consonants. Readings that tell the same are one.
 4. the Greek accent (Smyth 163-170): the last vowel is short after a circumflex
    on the syllable before it, or an acute two syllables before it; an acute before
    a last short vowel stands on a short one, and after a long vowel with an acute
-   the last is long;
+   the last is long. Words written with an enclitic, οὔτε, ὅστις, τοίνυν, are
+   not judged so;
 5. the lack of a mark in a word that the stem library has: probably short.
 
 **Syllables.** A syllable is heavy when its vowel is long or when two consonants
 follow, over the end of the word too. ζ, ξ, ψ, and Latin *x*, *z* and the *j* of
 *maior*, count for two; Latin *h* for none. Before a stop and a liquid or nasal it
-may be either. A preverb that keeps its consonant closes it (ἐκ-λείπω, *ab-rumpo*).
+may be either. A prefix that keeps its consonant closes it (ἐκ-λείπω, *ab-rumpo*).
 
 **Between words.** Greek writes its elisions. A long final vowel before a vowel
 may be shortened. A Latin vowel, or vowel and *m*, is lost before a vowel or *h*;
@@ -52,15 +53,17 @@ may be shortened. A Latin vowel, or vowel and *m*, is lost before a vowel or *h*
 each answer. A cost is the negative logarithm of a probability, in hundredths:
 300 for one case in twenty, 5 for what nearly always holds. A meter is a small
 automaton with costs of its own: a missing caesura, a spondee in the fifth foot, a
-word end at Hermann's bridge, a resolution. The scansions returned are those with
-the smallest sums. Nothing is weighed by the sense: where two readings fit, both
-are returned.
+word end at Hermann's bridge (between the two light syllables of a fourth
+dactyl), a resolution. The scansions returned are those with the smallest sums.
+No two have the same weights: where two readings of a word scan alike, they make
+one scansion, and the sense of the verse is never weighed.
 
 The costs are in `src/scan/prosody.c` and `src/scan/meter.c`. They were set by hand
 from grammars and from the working texts below, then a few of those for Greek were
 adjusted by a search over the same texts. They are round on purpose.
 
-A verse whose best scansion costs more than 1,500 is refused.
+A verse whose best scansion costs more than 1,500 is refused. A scansion is
+called *sure* when it costs 900 at most and the next one 300 more at least.
 
 ## Quality
 

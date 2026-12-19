@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Verses of Homer, Hesiod, the elegists, Apollonius, Aeschylus, Virgil, Ovid and
+# Lucan. The weights are those of the published scansions, apart from the last
+# syllable (x) and lost vowels (.). The penalty is what the engine gives: it pins
+# the costs, so that none changes unseen. Change it with a cost, not to hide a
+# difference.
+# language, meter, penalty, weights, text
+greek	hexameter	280	-uu-uu-uu-uu-uu-x	a(/ssa/ te mhtio/wsi meta\ sfi/sin h)\ mema/asin
+greek	hexameter	620	-uu-uu-uu-uu-uu-x	ou)d' a)/loxos polu/dwros a)/neuqe de/ se me/ga nw=i+n
+greek	hexameter	230	-uu---uu-uu-uu-x	a)/kron e)pi\ r(hgmi=nos a(lo\s polioi=o qe/eskon
+greek	hexameter	395	-uu-uu-uu-uu-uu-x	o(/s oi( u(p' a)nqerew=nos o)xeu\s te/tato trufalei/hs
+greek	hexameter	310	-uu-uu-uu-uu-uu-x	kai/ min u(po/dra i)dw\n e)/pea ptero/enta proshu/da
+greek	hexameter	710	-uu---uu---uu-x	e)/lqoi e)eikostw=| e)/tei e)s patri/da gai=an
+greek	hexameter	445	-uu---uu---uu-x	*nei/kea/ te yeude/as te *lo/gous *)amfillogi/as te
+greek	hexameter	65	-----uu-uu-uu-x	ou(/tw mh\ qau/maze *simwni/dh ou(/neka ka)gw\
+greek	hexameter	1120	---uu-uu-uu-uu-x	*pellh/nhs a)fi/kanon *)axaii/dos h(/n pote *pe/llhs
+greek	hexameter	45	-uu-uu-uu-uu-uu-x	o(/ntina tou=ton a)/iston a)ei/rao patro\s a)/neuqen
+greek	hexameter	435	-uu---uu---uu-x	h)u/te krhnai=ai a)ma/rai plh/qonto r(oh=|sin
+greek	hexameter	300	-uu-uu-uu-uu---x	i(sti/a lusa/menoi perimh/kea/ te kli/nantes
+greek	pentameter	300	-uu----uu-uux	ou)de\ qeou\s ou)dei\s a(/zetai a)qana/tous
+greek	trimeter	100	u.-u---u---ux	to\ mh\ ou) gegwnei=n pa=n o(/son prosxrh/|zete
+greek	trimeter	425	u-u---u-u-ux	a(lw/simon paia=n' e)peciakxa/sas
+greek	trimeter	450	u-u-uuuu-u-ux	bo/a xe/on pikro/teron oi)zu/os no/mon
+greek	trimeter	220	--u-u-u-u-ux	w)= nukto\s o)/yis e)mfanh\s e)nupni/wn
+greek	trimeter	610	uuuu-u-u-u-ux	po/tera do/moisi ph=ma proskurei= ne/on
+greek	trimeter	15	u-u---u---ux	a(\ pri\n molei=n deu=r' e)kmemo/xqhken fra/sw
+greek	trimeter	310	uu-u-u-u---ux	*)agame/mnono/s se/ fhm' e)po/yesqai mo/ron
+greek	trimeter	310	--u---u---ux	h)= kai\ toiau/tas tw=|d' e)pirroizei=s fuga/s
+greek	trimeter	435	--u-u-u-u-ux	w(/s moi ta\ me\n palaia\ sugkekrame/na
+latin	hexameter	95	-----uu-uu-uu-x	Et uos o coetum Tyrii celebrate fauentes
+latin	hexameter	75	-uu-----uu-uu-x	Quam medius Rhoeteus intercipit optime Teuthra
+latin	hexameter	45	--.-uu---uu-uu-x	Ter centum adiciunt mens omnibus una sequendi
+latin	hexameter	115	-uu-uu-uu.---uu-x	Vtque procul medio iuuenum in clamore furentum
+latin	hexameter	35	-----.----uu-x	Exercet portusue aut propugnacula bello
+latin	hexameter	80	----.-uu---uu-x	Infelix cui te exitio Fortuna reseruat
+latin	hexameter	45	---u.u-----uu-x	Aeneas neque enim membris dat cura quietem
+latin	hexameter	65	-uu-uu.-----uu-x	Strymoniamque gruem aut album deiecit olorem
+latin	hexameter	45	---uu----.-uu-x	Impressoque genu nitens terrae applicat ipsum
+latin	hexameter	70	-uu-uu-uu---uu-x	Vel Danaum Phrygios iaculatus puppibus ignis
+latin	hexameter	125	--.---uu-uu-uu-x	Seruati ex undis ubi figere dona solebant
+latin	hexameter	640	---uu---uu---x	Pallantis proaui de nomine Pallanteum
+latin	hexameter	150	-----uu-uu-uu-x	Intraro gentique meae data moenia cernam
+latin	hexameter	125	-uu----.-uu-uu-x	Sola sibi semper longam incomitata uidetur
+latin	hexameter	60	-uu---uu-uu-uu-x	Quod superest oro liceat dare tuta per undas
+latin	hexameter	60	-uu---uu-uu-uu-x	Vina bonus quae deinde cadis onerarat Acestes
+latin	hexameter	45	-uu.---uu---uu-x	Perque nouem errauit redeuntis cornua lunae
+latin	hexameter	495	-uu-uu-uu---uu-x	Naides Ausoniae gelido rorantia fonte
+latin	hexameter	175	-uu-----uu-uu-x	Byblida iam mauult quam se uocet ille sororem
+latin	hexameter	445	-uu-----uu-uu-x	Phoebe pater si das usum mihi nominis huius
+latin	hexameter	1055	-uu---uu---uu-x	Fonte Medusaeo et Hyantea Aganippe
+latin	hexameter	275	-uu-----uu-uu-x	Sparsaque Phlegraeis uictricia fulmina campis
+latin	hexameter	525	-.uu.---uu-uu-uu-x	Ergo opera illius mea sunt ego Telephon hasta
+latin	hexameter	370	---uu-uu---uu-x.	Venturi timor ipse mali fortissimus ille est
+latin	hexameter	40	-uu-------uu-x	Tartarei reges nam quamuis Thessala uates
+latin	hexameter	520	-uu-----uu-uu-x	Quis cruor emissis perruperit aera uenis
+latin	hexameter	40	-uu-uu-----uu-x	Inseruitque manus terrae nec pondere solo

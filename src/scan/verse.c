@@ -28,7 +28,7 @@ typedef struct {
   prosody_style style;
   const verse_word *words;
   size_t word_count;
-  size_t limit;
+  int budget;
   board *next;
   /* The word being read. */
   const prosody_variant *variant;
@@ -39,7 +39,8 @@ typedef struct {
 
 static int same(const verse_scansion *a, const verse_scansion *b)
 {
-  return(a->count == b->count && !memcmp(a->fates,b->fates,a->count));
+  return(a->weight_count == b->weight_count &&
+         !memcmp(a->weights,b->weights,a->weight_count));
 }
 
 static int before(const verse_scansion *a, const verse_scansion *b)
@@ -49,7 +50,7 @@ static int before(const verse_scansion *a, const verse_scansion *b)
   return(memcmp(a->fates,b->fates,a->count) < 0);
 }
 
-/* Insert into a row of the best, without two that only differ by readings. */
+/* Insert into a row of the best, where no two have the same weights. */
 static void keep(verse_scansion *row, size_t *kept, size_t width,
                  const verse_scansion *candidate)
 {
@@ -135,7 +136,7 @@ static int closes_verse(const reader *reading)
   if(after == reading->word_count) return(1);
   return(after+1 == reading->word_count &&
          reading->following == PROSODY_BEFORE_EST &&
-         prosody_loses_first(reading->words[after].variants,reading->variant));
+         (!reading->variant->coda || reading->variant->final_m));
 }
 
 /* The syllable that ends with the vowel `index`, and begins `merged` before. */
@@ -166,6 +167,12 @@ static void take(reader *reading, const verse_scansion *path, size_t index,
     for(i=0;i<count;i++) {
       next=*path;
       next.cost+=moves[i].cost+cost;
+      /* Costs only grow: without this, a run of vowels would be divided in
+       * every way. */
+      if(next.cost > reading->budget) continue;
+      next.weights[next.weight_count++]=
+          (uint8_t)(last_of_verse ? VERSE_FREE :
+                    heavy ? VERSE_HEAVY : VERSE_LIGHT);
       if(merged) set_fate(&next,path->count,VERSE_MERGED,moves[i].foot);
       set_fate(&next,at,last_of_verse ? VERSE_FREE :
                    heavy ? VERSE_HEAVY : VERSE_LIGHT,moves[i].foot);
@@ -178,6 +185,7 @@ static void take(reader *reading, const verse_scansion *path, size_t index,
   if(last_of_word && !last_of_verse && costs.dropped < PROSODY_NEVER) {
     next=*path;
     next.cost+=costs.dropped;
+    if(next.cost > reading->budget) return;
     if(merged) set_fate(&next,path->count,VERSE_MERGED,0);
     set_fate(&next,at,VERSE_DROPPED,0);
     next.count=at+1;
@@ -265,6 +273,7 @@ static void read_word(reader *reading, const board *now)
             reading->words[reading->word-1].variants+
                 path->variants[reading->word-1] : NULL;
         start.cost+=variant->cost;
+        if(start.cost > reading->budget) continue;
         start.variants[reading->word]=(uint8_t)i;
         reading->variant=variant;
         reading->lost=prosody_loses_first(variant,previous);
@@ -280,7 +289,7 @@ static void read_word(reader *reading, const board *now)
 }
 
 verse_status verse_fit(prosody_language language, meter_kind meter,
-                       const verse_word *words, size_t word_count,
+                       const verse_word *words, size_t word_count, int budget,
                        size_t limit, verse_scansion *scansions, size_t *found)
 {
   reader reading;
@@ -306,7 +315,7 @@ verse_status verse_fit(prosody_language language, meter_kind meter,
   reading.style=meter_style(meter);
   reading.words=words;
   reading.word_count=word_count;
-  reading.limit=limit;
+  reading.budget=budget;
   memset(&start,0,sizeof start);
   for(i=0;i<words[0].count;i++) {
     place=(size_t)meter_start(meter)*PROSODY_ONSET_COUNT+

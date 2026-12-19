@@ -180,20 +180,20 @@ int prosody_next_word(prosody_language language, const char *text,
       word->signs[word->count-1]|=sign;
       word->ends[word->count-1]=at+1;
       keep=1;
-    } else if(byte == '\'') {
+    } else if(byte == '\'' && language == PROSODY_GREEK) {
       if(word->count) {
         word->elided=1;
         if(form+1 < sizeof word->form) word->form[form++]='\'';
         at++;
-        word->end=at;
         break;
       }
       word->aphaeresis=1;
     } else if(byte == '-' && word->count &&
               !(at+1 < length && text[at+1] == '-')) {
       /* A hyphen inside a word. */
-    } else if(byte >= '0' && byte <= '9') {
+    } else if(byte >= '0' && byte <= '9' && word->count) {
       /* The variants of a letter in Beta Code: s1, s2. */
+      word->ends[word->count-1]=at+1;
     } else if(word->count) {
       break;
     } else {
@@ -209,11 +209,10 @@ int prosody_next_word(prosody_language language, const char *text,
       word->form[form++]=language == PROSODY_GREEK ? letter : byte;
     }
     at++;
-    if(word->count) word->end=at;
   }
   *position=at;
   if(!word->count) return(0);
-  word->end=word->ends[word->count-1]+(word->elided ? 1u : 0u);
+  word->end=word->elided ? at : word->ends[word->count-1];
   word->form[form]=0;
   return(1);
 }
@@ -292,6 +291,10 @@ static void read_lemma(const prosody_word *word, const char *lemma,
   }
 }
 
+static int starts(const prosody_word *word, size_t at, const char *text);
+static int starts_any(const prosody_word *word, size_t at,
+                      const char *const *list);
+
 int prosody_align(prosody_language language, const prosody_word *word,
                   const char *workword, const char *lemma,
                   const char *preverb, int crasis, prosody_reading *reading)
@@ -338,12 +341,14 @@ int prosody_align(prosody_language language, const prosody_word *word,
   memcpy(reading->marks,marks,common);
   memcpy(reading->apart,apart,common);
   if(language == PROSODY_LATIN) read_lemma(word,lemma,common,reading);
+  /* Ioue is the god, and not Io with -ue. */
+  if(language == PROSODY_LATIN &&
+     (starts(word,0,"iou") || starts(word,0,"iov")))
+    reading->marks[1]=PROSODY_MARKED_SHORT;
   reading->closed_prefix=closing_preverb(word,preverb);
   return(1);
 }
 
-static int starts_any(const prosody_word *word, size_t at,
-                      const char *const *list);
 static int sounds_consonant(prosody_language language,
                             const prosody_word *word,
                             const prosody_reading *reading, size_t i);
@@ -509,7 +514,8 @@ static int sounds_consonant(prosody_language language,
   if(!is_vowel(language,letter)) return(1);
   if(language == PROSODY_GREEK) return(0);
   if(mark == PROSODY_CONSONANT) return(is_vowel(language,next));
-  if(!i && (starts(word,0,"iupp") || starts(word,0,"iou"))) return(1);
+  if(!i && (starts(word,0,"iupp") || starts(word,0,"iou") ||
+             starts(word,0,"iov"))) return(1);
   if(letter == 'u' && is_vowel(language,next)) {
     if(last == 'q') return(1);
     /* Whatever the reading: uenit, nouus; but u-ua, the grape. */
@@ -893,7 +899,7 @@ void prosody_syllabify(prosody_language language, prosody_style style,
                        const prosody_reading *reading, const char *lead,
                        size_t tail, prosody_variant *variant)
 {
-  static const char *const joined[]={"mh","h","w","dh","epei","egw","w",NULL};
+  static const char *const joined[]={"mh","h","w","dh","epei","egw",NULL};
   static const char *const cries[]={
     "o","a","ah","heu","eheu","io","en","ei","proh","vae","uae",NULL
   };

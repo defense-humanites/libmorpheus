@@ -29,6 +29,8 @@ typedef enum {
 
 typedef struct {
   int cost;
+  size_t weight_count;
+  uint8_t weights[VERSE_NUCLEI]; /* of the syllables that are heard */
   size_t count;                  /* vowels */
   uint8_t fates[VERSE_NUCLEI];
   uint8_t feet[VERSE_NUCLEI];
@@ -41,11 +43,18 @@ typedef enum {
 } verse_status;
 
 /*
- * The cheapest scansions of a verse in a meter, the best first, all different.
- * *found is 0 when the words do not fit. Every word has a vowel.
+ * The cheapest scansions of a verse in a meter, the best first. No two have the
+ * same weights: of those that do, the cheapest is kept. *found is 0 when the
+ * words do not fit for `budget` at most.
+ *
+ * Every word has a vowel, and its variants all end with the same consonants:
+ * what follows depends on them, and the search forgets which variant it read.
+ * prosody_syllabify() takes them from the letters, never from the reading. A
+ * word that begins as PROSODY_BEFORE_EST has no other vowel, and ends with a
+ * consonant that is not m.
  */
 verse_status verse_fit(prosody_language language, meter_kind meter,
-                       const verse_word *words, size_t word_count,
+                       const verse_word *words, size_t word_count, int budget,
                        size_t limit, verse_scansion *scansions, size_t *found);
 
 /* Costs of two vowels of one word that make one syllable. */
