@@ -19,13 +19,26 @@ the corpus.
   **Ἀπόλλων**, Βαραββᾶς, or Περπέννας. No word loses a reading. The receipt,
   `MORPHEUS-DATA.json`, names the corrections, and `--no-corrections`
   (`corrections: false`, `corrections=False`) writes the data as published. The
-  revision of the data and the generation index are unchanged.
+  revision of the data is unchanged.
+- The same commands also correct:
+  - **the list of compound verbs**, which was not in order, so that 38 verbs were
+    never found under their name: ἐξέδειρε is now `e)kde/rw` and no longer
+    `e)k-de/rw`, and παρεμβάλλω, ἐκδέω and ἀποκαίω are named too. 20 others, such
+    as ἐξαγίζω, had a misspelled key. Generation refused most of them, and gives
+    their paradigm;
+  - **six records**: νεῶν is the Attic genitive plural of ναῦς, and νεών no longer
+    is; καυχός is no longer χαλκός; ἄττα is Attic, and neither it nor ἄσσα and
+    ἔασι is enclitic; subjunctives such as φανέωσι are Ionic and epic, and no
+    longer ordinary Greek.
 - The same commands correct the Latin data of Perseids
   (`latin-classes-without-endings`). Four inflection classes that the data
   declare had no table of endings, so that **obses**, **praeses**, *discors*,
   *concors*, *socors*, *Melas* and *semimas* had no analysis. Over the Latin words
   of the coverage corpora, 33 gain their first analysis and none loses one; over
   six annotated corpora, 107 more words have the lemma the annotators chose.
+- The generation index has the same Greek corrections, and a new digest
+  (`25ec6c82…` instead of `8ba328ca…`): prepare it again with `--with-gener`.
+  The Python command refuses the former one.
 
 ### Changed
 

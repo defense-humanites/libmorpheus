@@ -2,9 +2,9 @@
 """The corrections applied to the analysis data of a dataset when it is
 acquired (``docs/analysis-data-corrections.md``).
 
-They are rules: the files that they need are read from the verified archive,
-and the digests of the files that they write are pinned in ``_manifest.py``.
-The ``@libmorpheus/data`` package applies the same rules
+They are rules and a few entries: the files that they need are read from the
+verified archive, and the digests of the files that they write are pinned in
+``_manifest.py``. The ``@libmorpheus/data`` package applies the same rules
 (``internal/analysis-corrections.js``), checked against the same digests.
 """
 
@@ -27,8 +27,65 @@ _CLASSES = {
     "wn_nos_irr": ("077", "noun3"),
 }
 
+#: Entries of the stem indices with an error: the index, the key of the line,
+#: the entry, and what it should be.
+_ENTRIES = (
+    # The Attic genitive plural of ναῦς has a circumflex.
+    ("nomind", "2newn", "new/n:nau=s:irreg_decl3:gen:pl:attic", "new=n:nau=s:irreg_decl3:gen:pl:attic"),
+    # The stem of καυχός is filed under χαλκός.
+    ("nomind", "kaux", ":xalko/s:os_ou:masc:suff_acc", ":kauxo/s:os_ou:masc:suff_acc"),
+    # Forms that are not enclitic. ἄττα is the Attic one, and ἄσσα that of the epic.
+    ("nomind", "2a)ssa", "a)/ssa:tis:indef:neut:nom/acc:pl:epic:enclitic", "a)/ssa:tis:indef:neut:nom/acc:pl:epic"),
+    ("nomind", "2a)tta", "a)/tta:tis:indef:neut:nom/acc:pl:epic:enclitic", "a)/tta:tis:indef:neut:nom/acc:pl:attic"),
+    ("vbind", "1e)asi", "e)a_si:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic:enclitic", "e)/a_si:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic"),
+    ("vbind", "1e)asin", "e)a_sin:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic:enclitic:nu_movable", "e)/a_sin:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic:nu_movable"),
+)
+
+#: Lines of the list of compound verbs whose key misspells the simple verb.
+_COMPOUND_SPELLINGS = {
+    "a)mfi/,peri/-ai)wrew a)mfiperiaiwre/w": "a)mfi/,peri/-ai)wre/w a)mfiperiaiwre/w",
+    "a)na/-zwo/|w a)nazwo/w": "a)na/-zw|o/w a)nazwo/w",
+    "a)nti/,para/-o(deuw a)ntiparodeuw": "a)nti/,para/-o(deu/w a)ntiparodeu/w",
+    "a)po/-suri/ggow a)posuri/ggow": "a)po/-suriggo/w a)posuriggo/w",
+    "dia/,e)k-re/w diekre/w": "dia/,e)k-r(e/w diekre/w",
+    "e)k,a)na/-eli/ssw e)caneli/ssw": "e)k,a)na/-e(li/ssw e)caneli/ssw",
+    "e)k-a)gi/zw e)cagi/zw": "e)k-a(gi/zw e)cagi/zw",
+    "e)k-o)fe/llw e)cofe/llw": "e)k-o)fe/llw2 e)cofe/llw",
+    "e)n-kterei/zw e)gkterei/zw": "e)n-kterei/+zw e)gkterei/zw",
+    "e)pi/,kata/-oru/ssw e)pikatoru/ssomai": "e)pi/,kata/-o)ru/ssw e)pikatoru/ssomai",
+    "e)pi/-kterei/zw e)pikterei/zw": "e)pi/-kterei/+zw e)pikterei/zw",
+    "meta/,kata/-opli/zw metakaqopli/zw": "meta/,kata/-o(pli/zw metakaqopli/zw",
+    "para/,ei)s-x(e/w pareisxe/w": "para/,ei)s-xe/w pareisxe/w",
+    "para/-eukhle/w pareukhle/w": "para/-eu)khle/w pareukhle/w",
+    "pro/,dia/-u(liz/w prodiuli/zw": "pro/,dia/-u(li/zw prodiuli/zw",
+    "pro/-plh/mmele/w proplhmmele/w": "pro/-plhmmele/w proplhmmele/w",
+    "pro/s-a)stei/zomai prosastei/zomai": "pro/s-a)stei/+zomai prosastei/zomai",
+    "su/n-e)ni/zw suneni/zw": "su/n-e(ni/zw suneni/zw",
+    "su/n-geloiaz/w suggeloia/zw": "su/n-geloia/zw suggeloia/zw",
+    "su/n-lhi/zomai sullhi/zomai": "su/n-lhi/+zomai sullhi/zomai",
+}
+
+#: Lines of the same list that give a second name to a key. The search never
+#: returned them, but for ἐγξύω and συνεκβοηθέω: it gave these two in place of
+#: ἐγξέω and συνεκβοάω, which the key means.
+_COMPOUNDS_LEFT_OUT = frozenset({
+    "e)k-ei)/lw e)ceile/w",
+    "e)k-qeio/w e)kqeio/w",
+    "e)n-ce/w e)ncu/w",
+    "e)n-ei)/lw e)nei/llw",
+    "kata/-a)ndri/zw katandri/zomai",
+    "pro/-kuli/ndw prokulinde/omai",
+    "pro/-ne/w prone/w2",
+    "pro/s-de/w2 prosde/w2",
+    "pro/s-sta/zw potista/zw",
+    "su/n,e)k-boa/w sunekbohqe/w",
+    "su/n-e)nqousia/zw sunenqousia/w",
+})
+
 # Fields of a compiled ending record.
 _TABLE_MAGIC = 44440001
+# After the ending: its form, its stem type, its flags, and its domains.
+_RECORD_SIZE = 18 + 12 + 21
 _DECLENSIONS = {"noun1": 0o10100, "noun2": 0o10200, "noun3": 0o10400}
 _NUMBERS = {"sg": 1, "dual": 2, "pl": 4}
 _CASES = {"nom": 1, "gen": 2, "dat": 4, "acc": 8, "voc": 16}
@@ -38,6 +95,9 @@ _DIALECTS = {"attic": 0o2, "ionic": 0o10, "aeolic": 0o20, "epic": 0o2100}
 _R_E_I_ALPHA = 1 << 17
 _NU_MOVABLE = 1 << 27
 _POETIC = 1 << 30
+
+# -έω, -έῃς, -έῃ, -έητον, -έωμεν, -έητε, -έωσι(ν).
+_UNCONTRACTED_SUBJUNCTIVE = re.compile(r"e/(?:w|h\|s?|hton|wmen|hte|wsin?)")
 
 
 class _Ending(NamedTuple):
@@ -218,24 +278,80 @@ def _index_lines(text: str) -> bytes:
     return b"".join(entries)
 
 
-def declare_missing_classes(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
-    """The Greek files that declaring the six classes changes or adds.
+def _correct_entries(name: str, text: str) -> str:
+    """The entries of ``_ENTRIES`` for one index, in the order of its tool."""
+    corrections = {key: (error, correct) for index, key, error, correct in _ENTRIES if index == name}
+    lines = text.split("\n")
+    for number, line in enumerate(lines):
+        key, *entries = line.split(" ")
+        if key in corrections:
+            error, correct = corrections[key]
+            lines[number] = " ".join([key, *sorted(correct if entry == error else entry for entry in entries)])
+    return "\n".join(lines)
 
-    ``files`` holds the dataset, ``sources`` the ending sources of the same
-    archive, both by path relative to the Greek stemlib.
-    """
+
+def _correct_compounds(text: str) -> str:
+    """The list of compound verbs, where each line has a key, ``preverbs-verb``,
+    and the name of the compound: in order, as the binary search of the engine
+    needs it, and with one line for each key."""
+    lines = {_COMPOUND_SPELLINGS.get(line, line) for line in text.split("\n") if line and line not in _COMPOUNDS_LEFT_OUT}
+    return "".join(f"{line}\n" for line in sorted(lines))
+
+
+def _label_subjunctives(table: bytes) -> bytes:
+    """The endings of the second aorist passive, where the uncontracted
+    subjunctives in -έω have no dialect: they are Ionic and epic. The Doric
+    -έωμες and -έωντι, which another line of the source gives, are there twice."""
+    width = struct.unpack_from("<I", table, 4)[0]
+    size = width + _RECORD_SIZE
+    records = [table[:8]]
+    doric: set[str] = set()
+    for at in range(8, len(table), size):
+        record = bytearray(table[at:at + size])
+        ending = record[:record.index(0)].decode("latin-1")
+        if _UNCONTRACTED_SUBJUNCTIVE.fullmatch(ending) and struct.unpack_from("<H", record, width + 4)[0] == 0:
+            struct.pack_into("<H", record, width + 4, _DIALECTS["ionic"] | _DIALECTS["epic"])
+        if ending in ("e/wmes", "e/wnti"):
+            if ending in doric:
+                continue
+            doric.add(ending)
+        records.append(bytes(record))
+    return b"".join(records)
+
+
+def _declare_missing_classes(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Greek files that declaring the six classes changes or adds."""
     tables = {name: _ending_records(name, sources) for name in _CLASSES}
     stem_types = _read(files, "rule_files/stemtypes.table")
     declared = {line.split()[0] for line in stem_types.split("\n") if line.strip()}
     stem_sources = [_read(files, path) for path in files if re.fullmatch(r"stemsrc/(?:nom[^/]*|lsj\.nom)", path)]
-    stems = _restore_classes(_read(files, "steminds/nomind"), stem_sources, declared)
     return {
         "rule_files/stemtypes.table": _declare_classes(stem_types).encode("latin-1"),
         "endtables/indices/nendind": _index_endings(_read(files, "endtables/indices/nendind"), tables).encode("latin-1"),
-        "steminds/nomind": stems.encode("latin-1"),
-        "steminds/nomind.lindex": _index_lines(stems),
+        "steminds/nomind": _restore_classes(_read(files, "steminds/nomind"), stem_sources, declared).encode("latin-1"),
         **{f"endtables/out/{name}.out": _compile_table(name, records) for name, records in tables.items()},
     }
+
+
+def _correct_compound_verbs(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The list of the compound verbs, in order and with its keys corrected."""
+    del sources
+    path = "stemsrc/vbs.cmp.ml"
+    return {path: _correct_compounds(_read(files, path)).encode("latin-1")}
+
+
+def _correct_labels(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The stem indexes and the ending table with the mislabeled records corrected."""
+    del sources
+    corrected: dict[str, bytes] = {}
+    for name in ("nomind", "vbind"):
+        path = f"steminds/{name}"
+        index = _correct_entries(name, _read(files, path))
+        corrected[path] = index.encode("latin-1")
+        corrected[f"{path}.lindex"] = _index_lines(index)
+    table = "endtables/out/aor2_pass.out"
+    corrected[table] = _label_subjunctives(files[table])
+    return corrected
 
 
 # Latin ---------------------------------------------------------------------
@@ -314,7 +430,7 @@ def _give_back_renumbered(text: str, stem_sources: Iterable[str]) -> str:
     return "\n".join(lines)
 
 
-def complete_latin_classes(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+def _complete_latin_classes(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
     """The Latin files that the tables of the four classes change or add.
 
     ``files`` holds the dataset, by path relative to the Latin stemlib; the
@@ -336,10 +452,15 @@ def complete_latin_classes(files: Mapping[str, bytes], sources: Mapping[str, byt
     }
 
 
-#: The rules by the name that the receipts give them.
+#: The rules by the name that the receipts give them. A dataset applies those
+#: that it names, in order; each one reads the files as the others left them, by
+#: path relative to the stemlib of the language, and gives those that it changes
+#: or adds.
 RULES = {
-    "undeclared-classes": declare_missing_classes,
-    "latin-classes-without-endings": complete_latin_classes,
+    "undeclared-classes": _declare_missing_classes,
+    "compound-verbs": _correct_compound_verbs,
+    "mislabeled-records": _correct_labels,
+    "latin-classes-without-endings": _complete_latin_classes,
 }
 
-__all__ = ["RULES", "complete_latin_classes", "declare_missing_classes"]
+__all__ = ["RULES"]

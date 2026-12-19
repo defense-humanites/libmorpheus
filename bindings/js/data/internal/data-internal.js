@@ -10,7 +10,7 @@ import { RULES } from "./analysis-corrections.js";
 import { parseTarArchive } from "./archive.js";
 import { MORPHEUS_DATA_SCHEMA_VERSION, MORPHEUS_DATASETS } from "./data-manifest.js";
 import { prepareGenerIndex } from "./gener-runtime.js";
-import { isLanguageFile, isRuntimeFile, selectLanguages } from "./runtime-subset.js";
+import { isLanguageFile, isRuntimeFile, LANGUAGE_DIRECTORIES, selectLanguages } from "./runtime-subset.js";
 import { MORPHEUS_DATA_VERSION } from "./version.js";
 
 const gunzipAsync = promisify(gunzip);
@@ -209,9 +209,10 @@ export async function acquireMorpheusDataWithDependencies(options, dependencies)
   await mkdir(output);
   try {
     const dataset = extractArchiveDataset(await downloadArchive(definition, dependencies.fetch), definition);
-    const correction = definition.corrections === undefined || options.corrections === false
-      ? { files: dataset.files, receipt: null }
-      : correctDataset(dataset, definition);
+    // A correction of a language that is left out would have no file to change.
+    const corrected = options.corrections !== false
+      && languages.some((language) => `${LANGUAGE_DIRECTORIES[language]}/` === definition.corrections?.targetPrefix);
+    const correction = corrected ? correctDataset(dataset, definition) : { files: dataset.files, receipt: null };
     const written = selectFiles(correction.files, subset, languages);
     let indexSha256 = null;
     let supportSource = null;

@@ -146,7 +146,7 @@ jobs:
           test -d build/runtime-data-test/Greek
           test -f build/runtime-data-test/MORPHEUS-DATA.txt
           cmake -E sha256sum build/runtime-data-test/gener.index | \
-            grep -F '8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2'
+            grep -F '25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05'
 
   release:
     if: >-
@@ -423,7 +423,7 @@ jobs:
             --output ../../../build/node-data-gener-acquired
           cmake -E sha256sum \
             ../../../build/node-data-gener-acquired/gener.index | \
-            grep -F '8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2'
+            grep -F '25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05'
 
       - name: Test the data acquisition package
         working-directory: bindings/js/data
@@ -455,7 +455,7 @@ jobs:
             --output ../../../build/data-runtime-gener-acquired
           cmake -E sha256sum \
             ../../../build/data-runtime-gener-acquired/gener.index | \
-            grep -F '8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2'
+            grep -F '25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05'
           node --input-type=module -e '
             import { MorpheusLanguage, MorpheusLibrary } from "../node/index.js";
             const library = new MorpheusLibrary(process.env.MORPHEUS_LIBRARY);

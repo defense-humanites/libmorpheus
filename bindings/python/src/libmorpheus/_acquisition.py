@@ -35,6 +35,7 @@ from ._manifest import (
     DATA_RECEIPT_FILE,
     DATASETS,
     GENER_INDEX_SHA256,
+    LANGUAGE_DIRECTORIES,
     MORPHEUS_DATA_SCHEMA_VERSION,
     MORPHEUS_MANIFEST_SCHEMA_VERSION,
     MORPHEUS_NATIVE_ABI_VERSION,
@@ -525,7 +526,9 @@ def acquire_data(
     try:
         files, sources, license_text = _extract_dataset(_download_dataset(definition, fetch), definition)
         correction = None
-        if corrections and definition.corrections is not None:
+        # A correction of a language that is left out would have no file to change.
+        directories = {f"{LANGUAGE_DIRECTORIES[language]}/" for language in selected_languages}
+        if corrections and definition.corrections is not None and definition.corrections.target_prefix in directories:
             files, correction = _correct_dataset(files, sources, definition.name, definition.corrections)
         written = select_files(files, subset, selected_languages)
         support_source = None

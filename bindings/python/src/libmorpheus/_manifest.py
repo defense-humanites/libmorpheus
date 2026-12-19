@@ -28,7 +28,7 @@ DATA_MANIFEST_FILE = "stemlib-manifest.json"
 #: SHA-256 of the experimental Greek generation index prepared from the
 #: pinned Alpheios and Perseids revisions (``gener.index``). The Python package
 #: does not prepare the index itself; it verifies and installs one.
-GENER_INDEX_SHA256 = "8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2"
+GENER_INDEX_SHA256 = "25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05"
 
 
 @dataclass(frozen=True)
@@ -127,7 +127,7 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
         languages=("grc",),
         generation=True,
         corrections=Corrections(
-            names=("undeclared-classes",),
+            names=("undeclared-classes", "compound-verbs", "mislabeled-records"),
             source_prefix="stemlib/Greek/",
             target_prefix="Greek/",
             sources=MappingProxyType({
@@ -142,14 +142,18 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
             files=MappingProxyType({
                 "rule_files/stemtypes.table": "7f1263895e296a2edaa29e8a0ba9df113075fbfcbd7e057e3d51406abdc9b179",
                 "endtables/indices/nendind": "9b1f9c317b050538d32636f2bb7ca4d0be1cd014d540903f501d01a95b02920d",
-                "steminds/nomind": "a7e20894d576d2a6da9ca8c8a15c957194659b1bb9dc7bc649161f46d504e669",
-                "steminds/nomind.lindex": "a2d7bfdd091241be9a42c7ccdb7f8f9e3986902c85b7121388408e32e069c0f6",
+                "steminds/nomind": "d38e58d434933cf34e64d2ee7b530916a817fd7b00f379d91a45f98f7e99a3b4",
                 "endtables/out/as_a.out": "d8ec5205ba712ebe5057785c8329711494bb9aee72bd88dd78e5241ccf2843b2",
                 "endtables/out/hs_h.out": "833f1ccb3ecc1662fc2b6d16a8fcb310f9ee3a31b5cef39d68c2de39fcaa0d79",
                 "endtables/out/aCs_a.out": "35f4167f4f73d833d1b4d61c986c274613b8d6a9fe61674eb816a6cc1f94fc52",
                 "endtables/out/i_iou.out": "f4eb4ee39da0c28fdaf379aff59825cc6c677ccfb56a10462de4343d5bf1f07a",
                 "endtables/out/wCs_w.out": "e3579f5b77253ebfb772ebcbbe93b99ee033c322c83628cf33d5c1efab017558",
                 "endtables/out/wn_nos_irr.out": "21c0d11576b88d17ce2f70dd66075f1d731313300c78e1f166beb26febd9a780",
+                "steminds/nomind.lindex": "9e623f3a5a2e3efeb4d54625308308b70c24bea47efcf52b57637cbbc5d8755d",
+                "steminds/vbind": "c71c6771d740f0ad3bf1b2756ac7d6cd4e4cf46da79034cff98552af246d5003",
+                "steminds/vbind.lindex": "d96a332a188975b8764991a99737ad417769b0f80c0fea5a8840d7d388ecfeee",
+                "stemsrc/vbs.cmp.ml": "7fa7ba15225cd3fc99ee0277f358efce079c6f845070f555d02a3d9684270df5",
+                "endtables/out/aor2_pass.out": "900bdc61a65d60d891aa956a641df7e4ba43b13f76aae5c26c1f991d2882491d",
             }),
         ),
     ),

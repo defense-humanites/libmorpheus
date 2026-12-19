@@ -246,6 +246,14 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertFalse((output / "README.md").exists())
         self.assertEqual(json.loads((output / "MORPHEUS-DATA.json").read_text()), receipt)
 
+    def test_the_corrections_of_a_language_left_out_are_not_applied(self) -> None:
+        definition = dataclasses.replace(self.definition, corrections=DATASETS["perseids"].corrections)
+        receipt = acquire_data(
+            "synthetic", self.parent / "greek", languages=["grc"],
+            fetch=self.fetch, datasets={"synthetic": definition},
+        )
+        self.assertIsNone(receipt["corrections"])
+
     def test_runtime_subset_languages_and_manifest(self) -> None:
         output = self.parent / "runtime"
         receipt = acquire_data(
@@ -355,7 +363,7 @@ class CorrectionsTest(TemporaryDirectoryTest):
         receipt = acquire_data("alpheios", output, fetch=self.fetch())
         pins = {f"Greek/{path}": digest for path, digest in definition.corrections.files.items()}
         self.assertEqual(receipt["files"], {"count": definition.file_count, "treeSha256": definition.tree_sha256})
-        self.assertEqual(receipt["corrections"]["names"], ["undeclared-classes"])
+        self.assertEqual(receipt["corrections"]["names"], ["undeclared-classes", "compound-verbs", "mislabeled-records"])
         self.assertEqual(receipt["corrections"]["count"], len(pins))
         root = UPSTREAM / definition.data_prefix
         published = {path.relative_to(root).as_posix(): sha256(path.read_bytes()) for path in root.rglob("*") if path.is_file()}

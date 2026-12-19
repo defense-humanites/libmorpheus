@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The corrections applied to the analysis data of a dataset when it is
-// acquired (docs/analysis-data-corrections.md). They are rules: the files that
-// they need are read from the verified archive, and the digests of the files
-// that they write are pinned in data-manifest.js. The Python package applies
-// the same rules (_corrections.py), checked against the same digests.
+// acquired (docs/analysis-data-corrections.md). They are rules and a few
+// entries: the files that they need are read from the verified archive, and the
+// digests of the files that they write are pinned in data-manifest.js. The
+// Python package applies the same rules (_corrections.py), checked against the
+// same digests.
 
 /**
  * The inflection classes that Greek records use and that `stemtypes.table`
@@ -21,8 +22,69 @@ const CLASSES = {
 };
 const NAMES = Object.keys(CLASSES);
 
+/**
+ * Entries of the stem indices with an error: the index, the key of the line,
+ * the entry, and what it should be.
+ */
+const ENTRIES = [
+  // The Attic genitive plural of ναῦς has a circumflex.
+  ["nomind", "2newn", "new/n:nau=s:irreg_decl3:gen:pl:attic", "new=n:nau=s:irreg_decl3:gen:pl:attic"],
+  // The stem of καυχός is filed under χαλκός.
+  ["nomind", "kaux", ":xalko/s:os_ou:masc:suff_acc", ":kauxo/s:os_ou:masc:suff_acc"],
+  // Forms that are not enclitic. ἄττα is the Attic one, and ἄσσα that of the epic.
+  ["nomind", "2a)ssa", "a)/ssa:tis:indef:neut:nom/acc:pl:epic:enclitic", "a)/ssa:tis:indef:neut:nom/acc:pl:epic"],
+  ["nomind", "2a)tta", "a)/tta:tis:indef:neut:nom/acc:pl:epic:enclitic", "a)/tta:tis:indef:neut:nom/acc:pl:attic"],
+  ["vbind", "1e)asi", "e)a_si:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic:enclitic", "e)/a_si:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic"],
+  ["vbind", "1e)asin", "e)a_sin:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic:enclitic:nu_movable", "e)/a_sin:ei)mi/:irreg_mi:pres:ind:act:3rd:pl:epic:nu_movable"],
+];
+
+/** Lines of the list of compound verbs whose key misspells the simple verb. */
+const COMPOUND_SPELLINGS = {
+  "a)mfi/,peri/-ai)wrew a)mfiperiaiwre/w": "a)mfi/,peri/-ai)wre/w a)mfiperiaiwre/w",
+  "a)na/-zwo/|w a)nazwo/w": "a)na/-zw|o/w a)nazwo/w",
+  "a)nti/,para/-o(deuw a)ntiparodeuw": "a)nti/,para/-o(deu/w a)ntiparodeu/w",
+  "a)po/-suri/ggow a)posuri/ggow": "a)po/-suriggo/w a)posuriggo/w",
+  "dia/,e)k-re/w diekre/w": "dia/,e)k-r(e/w diekre/w",
+  "e)k,a)na/-eli/ssw e)caneli/ssw": "e)k,a)na/-e(li/ssw e)caneli/ssw",
+  "e)k-a)gi/zw e)cagi/zw": "e)k-a(gi/zw e)cagi/zw",
+  "e)k-o)fe/llw e)cofe/llw": "e)k-o)fe/llw2 e)cofe/llw",
+  "e)n-kterei/zw e)gkterei/zw": "e)n-kterei/+zw e)gkterei/zw",
+  "e)pi/,kata/-oru/ssw e)pikatoru/ssomai": "e)pi/,kata/-o)ru/ssw e)pikatoru/ssomai",
+  "e)pi/-kterei/zw e)pikterei/zw": "e)pi/-kterei/+zw e)pikterei/zw",
+  "meta/,kata/-opli/zw metakaqopli/zw": "meta/,kata/-o(pli/zw metakaqopli/zw",
+  "para/,ei)s-x(e/w pareisxe/w": "para/,ei)s-xe/w pareisxe/w",
+  "para/-eukhle/w pareukhle/w": "para/-eu)khle/w pareukhle/w",
+  "pro/,dia/-u(liz/w prodiuli/zw": "pro/,dia/-u(li/zw prodiuli/zw",
+  "pro/-plh/mmele/w proplhmmele/w": "pro/-plhmmele/w proplhmmele/w",
+  "pro/s-a)stei/zomai prosastei/zomai": "pro/s-a)stei/+zomai prosastei/zomai",
+  "su/n-e)ni/zw suneni/zw": "su/n-e(ni/zw suneni/zw",
+  "su/n-geloiaz/w suggeloia/zw": "su/n-geloia/zw suggeloia/zw",
+  "su/n-lhi/zomai sullhi/zomai": "su/n-lhi/+zomai sullhi/zomai",
+};
+
+/**
+ * Lines of the same list that give a second name to a key. The search never
+ * returned them, but for ἐγξύω and συνεκβοηθέω: it gave these two in place of
+ * ἐγξέω and συνεκβοάω, which the key means.
+ */
+const COMPOUNDS_LEFT_OUT = new Set([
+  "e)k-ei)/lw e)ceile/w",
+  "e)k-qeio/w e)kqeio/w",
+  "e)n-ce/w e)ncu/w",
+  "e)n-ei)/lw e)nei/llw",
+  "kata/-a)ndri/zw katandri/zomai",
+  "pro/-kuli/ndw prokulinde/omai",
+  "pro/-ne/w prone/w2",
+  "pro/s-de/w2 prosde/w2",
+  "pro/s-sta/zw potista/zw",
+  "su/n,e)k-boa/w sunekbohqe/w",
+  "su/n-e)nqousia/zw sunenqousia/w",
+]);
+
 // Fields of a compiled ending record.
 const TABLE_MAGIC = 44440001;
+// After the ending: its form, its stem type, its flags, and its domains.
+const RECORD_SIZE = 18 + 12 + 21;
 const DECLENSIONS = { noun1: 0o10100, noun2: 0o10200, noun3: 0o10400 };
 const NUMBERS = { sg: 1, dual: 2, pl: 4 };
 const CASES = { nom: 1, gen: 2, dat: 4, acc: 8, voc: 16 };
@@ -32,6 +94,9 @@ const DIALECTS = { attic: 0o2, ionic: 0o10, aeolic: 0o20, epic: 0o2100 };
 const R_E_I_ALPHA = 1 << 17;
 const NU_MOVABLE = 1 << 27;
 const POETIC = 1 << 30;
+
+// -έω, -έῃς, -έῃ, -έητον, -έωμεν, -έητε, -έωσι(ν).
+const UNCONTRACTED_SUBJUNCTIVE = /^e\/(?:w|h\|s?|hton|wmen|hte|wsin?)$/;
 
 const decode = (bytes) => Buffer.from(bytes).toString("latin1");
 const encode = (text) => Buffer.from(text, "latin1");
@@ -113,7 +178,7 @@ function compileTable(name, records) {
   header.writeUInt32LE(TABLE_MAGIC, 0);
   header.writeUInt32LE(width, 4);
   return Buffer.concat([header, ...records.map(({ ending, form, dialect, flags }) => {
-    const record = Buffer.alloc(width + 18 + 12 + 21);
+    const record = Buffer.alloc(width + RECORD_SIZE);
     record.write(ending, 0, "latin1");
     record.writeUInt32LE(form, width);
     record.writeUInt16LE(dialect, width + 4);
@@ -220,26 +285,86 @@ function indexLines(text) {
   return Buffer.concat(entries);
 }
 
+/** The entries of `ENTRIES` for one index, in the order of its tool. */
+function correctEntries(name, text) {
+  const corrections = new Map(ENTRIES.filter(([index]) => index === name).map(([, key, ...change]) => [key, change]));
+  return text.split("\n").map((line) => {
+    const [key, ...entries] = line.split(" ");
+    if (!corrections.has(key)) return line;
+    const [error, correct] = corrections.get(key);
+    return [key, ...entries.map((entry) => (entry === error ? correct : entry)).sort(compare)].join(" ");
+  }).join("\n");
+}
+
 /**
- * The Greek files that declaring the six classes changes or adds. `files`
- * holds the dataset, `sources` the ending sources of the same archive, both
- * by path relative to the Greek stemlib.
+ * The list of compound verbs, where each line has a key, `preverbs-verb`, and
+ * the name of the compound: in order, as the binary search of the engine
+ * needs it, and with one line for each key.
  */
-export function declareMissingClasses(files, sources) {
+function correctCompounds(text) {
+  const lines = text.split("\n").filter((line) => line !== "" && !COMPOUNDS_LEFT_OUT.has(line));
+  return `${[...new Set(lines.map((line) => COMPOUND_SPELLINGS[line] ?? line))].sort(compare).join("\n")}\n`;
+}
+
+/**
+ * The endings of the second aorist passive, where the uncontracted
+ * subjunctives in -έω have no dialect: they are Ionic and epic. The Doric
+ * -έωμες and -έωντι, which another line of the source gives, are there twice.
+ */
+function labelSubjunctives(table) {
+  const width = table.readUInt32LE(4);
+  const size = width + RECORD_SIZE;
+  const records = [];
+  const doric = new Set();
+  for (let at = 8; at < table.length; at += size) {
+    const record = Buffer.from(table.subarray(at, at + size));
+    const ending = record.toString("latin1", 0, record.indexOf(0));
+    if (UNCONTRACTED_SUBJUNCTIVE.test(ending) && record.readUInt16LE(width + 4) === 0) {
+      record.writeUInt16LE(DIALECTS.ionic | DIALECTS.epic, width + 4);
+    }
+    if (ending === "e/wmes" || ending === "e/wnti") {
+      if (doric.has(ending)) continue;
+      doric.add(ending);
+    }
+    records.push(record);
+  }
+  return Buffer.concat([table.subarray(0, 8), ...records]);
+}
+
+/** The Greek files that declaring the six classes changes or adds. */
+function declareMissingClasses(files, sources) {
   const tables = NAMES.map((name) => [name, endingRecords(name, sources)]);
   const stemTypes = read(files, "rule_files/stemtypes.table");
   const declared = new Set(stemTypes.split("\n").map((line) => words(line)[0]).filter(Boolean));
   const stemSources = [...files.keys()]
     .filter((path) => /^stemsrc\/(?:nom[^/]*|lsj\.nom)$/.test(path))
     .map((path) => read(files, path));
-  const stems = restoreClasses(read(files, "steminds/nomind"), stemSources, declared);
-  return new Map([
+  return [
     ["rule_files/stemtypes.table", encode(declareClasses(stemTypes))],
     ["endtables/indices/nendind", encode(indexEndings(read(files, "endtables/indices/nendind"), tables))],
-    ["steminds/nomind", encode(stems)],
-    ["steminds/nomind.lindex", indexLines(stems)],
+    ["steminds/nomind", encode(restoreClasses(read(files, "steminds/nomind"), stemSources, declared))],
     ...tables.map(([name, records]) => [`endtables/out/${name}.out`, compileTable(name, records)]),
-  ]);
+  ];
+}
+
+/** The list of the compound verbs, in order and with its keys corrected. */
+function correctCompoundVerbs(files) {
+  const path = "stemsrc/vbs.cmp.ml";
+  return new Map([[path, encode(correctCompounds(read(files, path)))]]);
+}
+
+/** The stem indexes and the ending table with the mislabeled records corrected. */
+function correctLabels(files) {
+  const corrected = new Map();
+  for (const name of ["nomind", "vbind"]) {
+    const path = `steminds/${name}`;
+    const index = correctEntries(name, read(files, path));
+    corrected.set(path, encode(index));
+    corrected.set(`${path}.lindex`, indexLines(index));
+  }
+  const table = "endtables/out/aor2_pass.out";
+  corrected.set(table, labelSubjunctives(files.get(table)));
+  return corrected;
 }
 
 // Latin ----------------------------------------------------------------------
@@ -328,7 +453,7 @@ function giveBackRenumbered(text, stemSources) {
  * holds the dataset, by path relative to the Latin stemlib; the rule reads
  * nothing beside it, and `sources` is empty.
  */
-export function completeLatinClasses(files) {
+function completeLatinClasses(files) {
   const stemTypes = read(files, "rule_files/stemtypes.table");
   if (stemTypes.split(LATIN_RENUMBERED[0]).length !== 2) {
     throw new Error("stemtypes.table does not number as_anis as expected");
@@ -347,8 +472,15 @@ export function completeLatinClasses(files) {
   ]);
 }
 
-/** The rules by the name that the receipts give them. */
+/**
+ * The rules by the name that the receipts give them. A dataset applies those
+ * that it names, in order; each one reads the files as the others left them, by
+ * path relative to the stemlib of the language, and gives those that it changes
+ * or adds.
+ */
 export const RULES = {
   "undeclared-classes": declareMissingClasses,
+  "compound-verbs": correctCompoundVerbs,
+  "mislabeled-records": correctLabels,
   "latin-classes-without-endings": completeLatinClasses,
 };

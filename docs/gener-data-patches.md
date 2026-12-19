@@ -49,8 +49,21 @@ historical index (`5aa76d8c…`).
 
 ## Current patches
 
-All seven correct the `invalid_derivation` exceptions of the corpus
-([gener-derivations.md](gener-derivations.md#invalid-source-records)). The
+There are twelve patches. Five correct a record that analysis also reads wrongly,
+and give it the correction that the
+[analysis data](analysis-data-corrections.md#mislabeled-records) have, with its
+evidence:
+
+| Source | Original | Patched |
+| --- | --- | --- |
+| `stemsrc/lsj.nom:152675` (καυχός) | `:le:xalko/s` | `:le:kauxo/s` |
+| `stemsrc/nom.irreg:606` (ναῦς) | `:wd:new/n irreg_decl3 attic gen pl` | `:wd:new=n irreg_decl3 attic gen pl` |
+| `stemsrc/nom.irreg:1394` (τις) | `:wd:a)/ssa indef_pron enclitic neut nom acc pl epic` | `:wd:a)/ssa indef_pron neut nom acc pl epic` |
+| `stemsrc/nom.irreg:1395` (τις) | `:wd:a)/tta indef_pron enclitic neut nom acc pl epic` | `:wd:a)/tta indef_pron neut nom acc pl attic` |
+| `stemsrc/vbs.irreg:18` (εἰμί) | `:vb:e)a_si irreg_mi pres ind act pl enclitic 3rd epic` | `:vb:e)/a_si irreg_mi pres ind act pl 3rd epic` |
+
+The other seven correct the `invalid_derivation` exceptions of the corpus
+([gener-derivations.md](gener-derivations.md#invalid-source-records)). Their
 evidence is first the reading that the Alpheios analysis index
 (`steminds/vbind`) gives the same stem: the historical analysis build parsed
 some of these lines more leniently than the generation preparer does. A patch
@@ -92,7 +105,8 @@ as better evidence turns up.
 
 ## Effect
 
-Over the whole Alpheios index, the patches add 16 records, one lemma
+The five records above add one lemma, καυχός, whose forms were under χαλκός, and
+no record. Over the whole Alpheios index, the other seven add 16 records, one lemma
 (βεβόλημαι) and 3,365 generated forms. They change nothing else and add no
 skipped record. The Ἀμμάτας block becomes identical to its correct twin and is
 merged with it. Its stem class has no ending table in the data as published, so
@@ -144,6 +158,9 @@ welcome but not required. The text below is ready for that, as an issue on
 > (`tools/gener-corpus-patches.tsv`, documented in
 > `docs/gener-data-patches.md`) and will drop each one once the upstream
 > source carries it.
+
+The five records of the analysis data are to be reported with the others of
+[analysis-data-corrections.md](analysis-data-corrections.md).
 
 Upstream status: available in this repository; not reported to Alpheios or
 Perseus.
