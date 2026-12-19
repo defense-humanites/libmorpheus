@@ -26,7 +26,10 @@ corpora and are not measured again. The UD releases are those of
 November 2026.
 
 The licences allow this use: a non-commercial measurement that publishes
-aggregate counts, with attribution. None of them allows the corpora to be
+aggregate counts, with attribution. The maintainer confirmed on 19 December
+2026 that libmorpheus and this research are non-commercial. UD
+Latin-UDante names two licences, CC BY-NC-SA 3.0 in its README and CC BY-SA
+4.0 in its `LICENSE.txt`; the stricter one is retained. None of them allows the corpora to be
 copied into this repository under its licence, so the workflow fetches the
 pinned files at each run and keeps nothing; the tool refuses a file whose
 sha256 differs from its pin. PROIEL: Dag T. T. Haug and Marius L. Jøhndal,
