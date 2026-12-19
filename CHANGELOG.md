@@ -65,6 +65,13 @@ the corpus.
   analyses. Before a capital, the word was read without it, and most proper
   names had no analysis (`"*)axilleu/s`). With
   `MORPHEUS_OPTION_IGNORE_ACCENTS`, a word beginning with a vowel had none.
+- A Latin word in capitals whose V's are some consonants and some vowels has
+  its analyses (#156): EQVITATV, QVAMDIV, EVACVATVR, EVANVIT, VOMVIT and
+  INDIVIDVA had none, and VIDVA was not *vidua*. The V after a Q is always a
+  *u*, and each of the other ones is tried as both letters when no simpler
+  spelling is found, for words with no more than four such V's. With *-que*,
+  *-ne* or *-ve*, a word in capitals is first read without it: TENVISNE is
+  *tenuis*, no longer *tu*, and ROMAQVE, which had no analysis, is *Roma*.
 - The analyses no longer depend on the locale of the process (#159). Under a
   Turkish or Azerbaijani one, which Python applies when the user has it, Latin
   words with a capital I had no analysis (*In*, *Inter*, and most words in

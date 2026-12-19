@@ -63,7 +63,10 @@ morpheus_latin_v_to_u(char *word)
     if (*word == 'v') *word = 'u';
 }
 
-/* The spellings of a capital V, in the order they are tried. */
+/*
+ * The spellings of a capital V, in the order they are tried. After a q it is
+ * u in all of them: quamvis.
+ */
 enum {
   /* v before a vowel, u elsewhere; VV that no vowel follows is vu: servus */
   MORPHEUS_LATIN_V_SERVUS,
@@ -88,7 +91,9 @@ morpheus_latin_spell_v(char *out, const char *word, size_t capacity, int way)
     const char next = out[i+1];
 
     if (out[i] != 'v') continue;
-    if (way == MORPHEUS_LATIN_V_VOWEL) {
+    if (i && out[i-1] == 'q') {
+      out[i] = 'u';
+    } else if (way == MORPHEUS_LATIN_V_VOWEL) {
       if (next) out[i] = 'u';
     } else if (way == MORPHEUS_LATIN_V_SERVUS && next == 'v' &&
                (!out[i+2] || !strchr("aeiou",out[i+2]))) {
@@ -97,6 +102,46 @@ morpheus_latin_spell_v(char *out, const char *word, size_t capacity, int way)
       out[i] = 'u';
     }
   }
+}
+
+/*
+ * The most v of a word that are each tried as v and as u: no more than 16
+ * spellings. The words of the stem library that need it have two or three.
+ */
+#define MORPHEUS_LATIN_FREE_V_LIMIT 4
+
+/*
+ * Lowercase a word, each v that can be a consonant spelled as its bit of
+ * vowels has it, u if it is set: suavis and evacuatur have one of each. Such
+ * a v comes before a vowel, or before another v that is one, and not after a
+ * q. The other ones are u.
+ *
+ * Returns how many v have a bit. Sets *possible to 0 when the spelling has a
+ * consonant v that no vowel follows.
+ */
+static inline size_t
+morpheus_latin_mix_v(char *out, const char *word, size_t capacity,
+                     unsigned vowels, int *possible)
+{
+  size_t i;
+  size_t free_v = 0;
+
+  for (i = 0; word[i] && i+1 < capacity; i++)
+    out[i] = (char)tolower((unsigned char)word[i]);
+  out[i] = '\0';
+
+  for (i = 0; out[i]; i++) {
+    if (out[i] != 'v') continue;
+    if ((i && out[i-1] == 'q') || !out[i+1] || !strchr("aeiouv",out[i+1])) {
+      out[i] = 'u';
+    } else {
+      if (free_v < MORPHEUS_LATIN_FREE_V_LIMIT && (vowels >> free_v & 1))
+        out[i] = 'u';
+      free_v++;
+    }
+  }
+  *possible = !strstr(out,"vv");
+  return free_v;
 }
 
 #endif

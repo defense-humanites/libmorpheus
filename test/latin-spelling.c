@@ -58,7 +58,9 @@ int main(void)
     static const struct { const char *word, *spellings[3]; } words[] = {
       { "VIRTVS", { "virtus", "virtus", "uirtus" } },
       { "Vbi", { "ubi", "ubi", "ubi" } },
-      { "ABEQVITO", { "abeqvito", "abeqvito", "abequito" } },
+      { "ABEQVITO", { "abequito", "abequito", "abequito" } },
+      { "EQVVS", { "equus", "equus", "equus" } },
+      { "QV", { "qu", "qu", "qu" } },
       { "SERVVS", { "servus", "seruus", "seruus" } },
       { "VERSVVM", { "versvum", "versuum", "uersuum" } },
       { "VVA", { "uva", "uva", "uua" } },
@@ -78,6 +80,41 @@ int main(void)
       }
     morpheus_latin_spell_v(tiny,"VIRTVS",sizeof tiny,MORPHEUS_LATIN_V_SERVUS);
     assert(!strcmp(tiny,"vir"));
+  }
+  {
+    /* Every spelling of a word, in order: - is one that cannot be. */
+    static const struct { const char *word, *spellings[9]; } words[] = {
+      { "SVAVIS", { "svavis", "suavis", "svauis", "suauis" } },
+      { "QVAMVIS", { "quamvis", "quamuis" } },
+      { "SERVVM", { "servum", "seruum" } },
+      { "VVA", { "-", "uva", "vua", "uua" } },
+      { "VESVVIVS", { "-", "-", "vesuvius", "uesuvius",
+                      "vesvuius", "uesvuius", "vesuuius", "uesuuius" } },
+      { "CORNV", { "cornu" } },
+      { "", { "" } }
+    };
+    char out[16];
+    char tiny[4];
+    int possible;
+
+    for (i = 0; i < sizeof words/sizeof words[0]; ++i) {
+      const size_t free_v =
+          morpheus_latin_mix_v(out,words[i].word,sizeof out,0,&possible);
+      unsigned vowels;
+
+      for (vowels = 0; vowels < 1u << free_v; ++vowels) {
+        assert(morpheus_latin_mix_v(out,words[i].word,sizeof out,vowels,
+                                    &possible) == free_v);
+        assert(words[i].spellings[vowels]);
+        assert(!strcmp(possible ? out : "-",words[i].spellings[vowels]));
+      }
+      assert(!words[i].spellings[vowels]);
+    }
+    /* No bit is read for the fifth v. */
+    assert(morpheus_latin_mix_v(out,"VAVAVAVAVA",sizeof out,~0u,&possible) == 5);
+    assert(!strcmp(out,"uauauauava"));
+    assert(!morpheus_latin_mix_v(tiny,"CIRCVS",sizeof tiny,0,&possible));
+    assert(!strcmp(tiny,"cir"));
   }
   return 0;
 }
