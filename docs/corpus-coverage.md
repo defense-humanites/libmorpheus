@@ -3,7 +3,7 @@
 # Coverage of annotated corpora
 
 `tools/measure-corpus-coverage.py` counts the words of four public treebanks
-that the analyzer leaves without analysis. The [report](qualification/corpus-coverage-0.7.0.json)
+that the analyzer leaves without analysis. The [report](qualification/corpus-coverage-0.8.0.json)
 gives the counts for each work, with the digests of the library and of the
 data, and the [Coverage](https://libmorpheus.humanites.fr/guide/coverage) page
 of the site presents them. This document gives the rules of the measure.

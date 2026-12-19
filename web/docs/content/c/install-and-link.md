@@ -14,16 +14,16 @@ Each native release has an archive for three platforms, with its SHA-256 digest 
 
 | Platform | Archive |
 | --- | --- |
-| Linux x86-64, glibc | `libmorpheus-0.7.0-Linux-x86_64-glibc.tar.gz` |
-| Linux aarch64, glibc | `libmorpheus-0.7.0-Linux-aarch64-glibc.tar.gz` |
-| macOS arm64, from 11.0 | `libmorpheus-0.7.0-macOS-arm64.tar.gz` |
+| Linux x86-64, glibc | `libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz` |
+| Linux aarch64, glibc | `libmorpheus-0.8.0-Linux-aarch64-glibc.tar.gz` |
+| macOS arm64, from 11.0 | `libmorpheus-0.8.0-macOS-arm64.tar.gz` |
 
-Take them from the [releases](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.7.0), and extract one into `morpheus-native`, the directory that the examples use:
+Take them from the [releases](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.8.0), and extract one into `morpheus-native`, the directory that the examples use:
 
 ```sh
 release=https://github.com/defense-humanites/libmorpheus/releases/download
-archive=libmorpheus-0.7.0-Linux-x86_64-glibc.tar.gz
-curl -LO "$release/v0.7.0/$archive" -LO "$release/v0.7.0/$archive.sha256"
+archive=libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz
+curl -LO "$release/v0.8.0/$archive" -LO "$release/v0.8.0/$archive.sha256"
 sha256sum --check "$archive.sha256"
 mkdir morpheus-native
 tar -xzf "$archive" --strip-components=1 -C morpheus-native

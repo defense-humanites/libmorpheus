@@ -24,7 +24,7 @@ Their analyses differ. Perseids also finds ἔλυσα under a verb ἐλύω, w
 
 ## The command
 
-:n[libmorpheus-data / npx libmorpheus-data / npx @libmorpheus/data / npx @libmorpheus/data] downloads the dataset from its publisher, at the revision that the package pins, checks every file and the license against known digests, and writes the result in a new directory. It never writes over an existing one.
+:n[libmorpheus-data / npx libmorpheus-data / npx @libmorpheus/data / npx @libmorpheus/data] downloads the dataset from its publisher, at the revision that the package pins, checks every file and the license against known digests, [corrects some errors](#corrections), and writes the result in a new directory. It never writes over an existing one.
 
 | Option | Effect |
 | --- | --- |
@@ -33,16 +33,33 @@ Their analyses differ. Perseids also finds ἔλυσα under a verb ἐλύω, w
 | `--subset runtime` | Writes only the files that the library reads, without the sources from which they were made. |
 | `--languages <grc,lat>` | Keeps only these languages. |
 | `--manifest` | Also writes `stemlib-manifest.json`, the list of the files with their sizes and digests, for [WebAssembly](/wasm/module-and-data). |
+| `--no-corrections` | Writes the data exactly as their publisher has them. |
 | `--with-gener` | Prepares the generation index, with `alpheios`. Not in the Python command. |
 | `--gener-index <path>` | Installs an index already prepared, once its digest is verified. Only in the Python command. |
 
-Beside the data, it writes the license of the publisher, `UPSTREAM-LICENSE`, and a receipt, `MORPHEUS-DATA.json`, with the origin, the revision, and the digests: keep them with the data.
+Beside the data, it writes the license of the publisher, `UPSTREAM-LICENSE`, and a receipt, `MORPHEUS-DATA.json`, with the origin, the revision, the corrections, and the digests: keep them with the data.
 
 :in[python node]{The package also has `libmorpheus-setup`, which acquires the native library and a dataset together, and `libmorpheus-native`, for the library alone. }Nothing is acquired but by these commands: installing a package runs no script, and the library downloads nothing when it runs.
 
+## Corrections
+
+The commands correct a few errors of the stem libraries that can be proved from their own sources, so that these words have their analyses:
+
+| Language | Correction | What it brings |
+| --- | --- | --- |
+| Greek, of Alpheios | `undeclared-classes` | Ἀπόλλων, Βαραββᾶς, and the other nouns of six classes |
+| | `compound-verbs` | The right name of about fifty compound verbs: ἐξέδειρε is `e)kde/rw` |
+| | `mislabeled-records` | νεῶν, ships, in Attic; ἔασι, and four other records |
+| Latin | `latin-classes-without-endings` | *obses*, *praeses*, *concors*, *discors*, and the like |
+| | `latin-unknown-classes` | *crater*, *onager*, *character*, *paterfamilias* |
+| | `latin-mislabeled-records` | *itur*, *eatur*, *ibitur*, *iretur* |
+| | `latin-empty-stem` | *ens*, *entis* |
+
+They add words and repair names; the rest of the data is as its publisher has it. The Greek data of Perseids are not corrected. [The rules and their evidence](https://github.com/defense-humanites/libmorpheus/blob/main/docs/analysis-data-corrections.md) are in the repository, with the errors of the sources that they let show. The receipt and the manifest name the corrections, and you [cite them](/reference/versions#cite-and-report) with the revision.
+
 ## The generation index
 
-`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the Alpheios dataset, and is published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. Use the index that the same version of the packages prepared: the Python command refuses another.
+`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the Alpheios dataset, and is published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. It always has its corrections, even with `--no-corrections`. Use the index that the same version of the packages prepared: the Python command refuses another.
 
 ## Open a directory
 

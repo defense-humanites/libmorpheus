@@ -115,7 +115,7 @@ class Measure(unittest.TestCase):
 
     def test_the_page_of_the_site_gives_the_figures_of_the_report(self):
         root = SCRIPT.parents[1]
-        works = json.loads((root / 'docs/qualification/corpus-coverage-0.7.0.json').read_text(encoding='utf-8'))['works']
+        works = json.loads((root / 'docs/qualification/corpus-coverage-0.8.0.json').read_text(encoding='utf-8'))['works']
         self.assertEqual([(row['language'], row['group'], row['work']) for row in works],
                          [(language, group, work) for language, group, rows in m.WORKS for work, *_ in rows])
         page = (root / 'web/docs/content/guide/coverage.md').read_text(encoding='utf-8')

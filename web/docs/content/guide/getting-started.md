@@ -31,19 +31,19 @@ deno add jsr:@libmorpheus/wasm     # Deno
 ```sh [c]
 # Linux x86-64; the releases page has the other archives
 release=https://github.com/defense-humanites/libmorpheus/releases/download
-archive=libmorpheus-0.7.0-Linux-x86_64-glibc.tar.gz
-curl -LO "$release/v0.7.0/$archive" -LO "$release/v0.7.0/$archive.sha256"
+archive=libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz
+curl -LO "$release/v0.8.0/$archive" -LO "$release/v0.8.0/$archive.sha256"
 sha256sum --check "$archive.sha256"
 mkdir morpheus-native
 tar -xzf "$archive" --strip-components=1 -C morpheus-native
 ```
 
 ::: for python
-The package requires Python 3.11 or later, has no dependencies, and is typed. It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. There is none for Windows or for Intel Macs, where the [WebAssembly package](/wasm/module-and-data) runs, from JavaScript.
+The package requires Python 3.11 or later, has no dependencies, and is typed. It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. There is none for Windows, where the one for Linux [works in WSL 2](/reference/platforms#windows), nor for Intel Macs. The [WebAssembly package](/wasm/module-and-data) runs on both, from JavaScript.
 :::
 
 ::: for node
-The package requires Node.js 20 or later, is ESM-only, and ships its type declarations. It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. On Windows or on an Intel Mac, use the [WebAssembly package](/wasm/module-and-data).
+The package requires Node.js 20 or later, is ESM-only, and ships its type declarations. It calls a native library, which is published for Linux with glibc and for macOS on Apple Silicon. On Windows, use it [in WSL 2](/reference/platforms#windows), or take the [WebAssembly package](/wasm/module-and-data), which also runs on an Intel Mac.
 :::
 
 ::: for wasm
@@ -53,12 +53,6 @@ The package is ESM-only, and runs on every system. It ships its type declaration
 ::: for c
 There are archives for Linux with glibc and for macOS on Apple Silicon, and none for Windows or Intel Macs: [Install and link](/c/install-and-link) lists them, and covers CMake and `pkg-config`.
 :::
-
-:::: for python node
-::: tip Do you have Windows?
-The Linux library should work there in the Windows Subsystem for Linux (WSL), but no one has told us so yet. If you can spare ten minutes, [try it, and say how it went](https://github.com/defense-humanites/libmorpheus/issues/131).
-:::
-::::
 
 The packages are under the AGPL-3.0-or-later, a license that also covers use over a network. If you do not publish the sources of your application, read [Licensing](/reference/licensing) before you build on them.
 
