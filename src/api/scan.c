@@ -145,6 +145,16 @@ static morpheus_status read_word(morpheus_context *context,
   return(MORPHEUS_OK);
 }
 
+static size_t count_sounding(prosody_language language,
+                             const reading_of_text *text)
+{
+  size_t count=0;
+  size_t i;
+  for(i=0;i<text->word_count;i++)
+    count+=(size_t)has_vowel(language,text->words+i);
+  return(count);
+}
+
 static morpheus_status read_words(morpheus_context *context,
                                   prosody_language language,
                                   prosody_style style, int spelling_only,
@@ -370,16 +380,22 @@ static int readings_differ(const verse_word *word,
 /* Two vowels in one syllable: a diphthong that the spelling leaves in doubt, or
  * a synizesis, for which there is no evidence but the meter. */
 static void join_vowels(morpheus_syllable *syllable,
-                        const prosody_nucleus *first, uint8_t fate)
+                        const prosody_nucleus *first, prosody_closure closure)
 {
+  const int light=syllable->weight == MORPHEUS_WEIGHT_LIGHT;
+
   syllable->quantity=MORPHEUS_QUANTITY_LONG;
-  if(first->split_cost) {
-    syllable->evidence=MORPHEUS_EVIDENCE_SPELLING;
-    return;
+  if(first->split_cost) syllable->evidence=MORPHEUS_EVIDENCE_SPELLING;
+  else {
+    syllable->flags|=MORPHEUS_SYLLABLE_SYNIZESIS;
+    syllable->evidence=MORPHEUS_EVIDENCE_METER;
+    if(light) syllable->quantity=MORPHEUS_QUANTITY_UNKNOWN;
   }
-  syllable->flags|=MORPHEUS_SYLLABLE_SYNIZESIS;
-  syllable->evidence=MORPHEUS_EVIDENCE_METER;
-  if(fate == VERSE_LIGHT) syllable->quantity=MORPHEUS_QUANTITY_UNKNOWN;
+  if(closure == PROSODY_CLOSED && !light)
+    syllable->flags|=MORPHEUS_SYLLABLE_CLOSED;
+  if(light && (first->split_cost || closure == PROSODY_NO_CONSONANT))
+    syllable->flags|=closure == PROSODY_NO_CONSONANT ?
+        MORPHEUS_SYLLABLE_CORREPTION : MORPHEUS_SYLLABLE_SHORTENED;
 }
 
 static morpheus_status fill_verse(scansion *destination, uint32_t meter,
@@ -414,7 +430,11 @@ static morpheus_status fill_verse(scansion *destination, uint32_t meter,
       closure=closure_after(variant,j,next);
       judge_vowel(syllable,nucleus,closure);
       syllable->foot=source->feet[vowel];
-      if(merged) join_vowels(syllable,first,source->fates[vowel]);
+      if(source->fates[vowel] == VERSE_HEAVY)
+        syllable->weight=MORPHEUS_WEIGHT_HEAVY;
+      else if(source->fates[vowel] == VERSE_LIGHT)
+        syllable->weight=MORPHEUS_WEIGHT_LIGHT;
+      if(merged) join_vowels(syllable,first,closure);
       else if(readings_differ(text->sounding+i,variant,j) &&
               (closure == PROSODY_CLOSED ||
                source->fates[vowel] >= VERSE_DROPPED)) {
@@ -438,15 +458,11 @@ static morpheus_status fill_verse(scansion *destination, uint32_t meter,
         syllable->flags|=MORPHEUS_SYLLABLE_VERSE_END;
         break;
       default:
-        syllable->weight=source->fates[vowel] == VERSE_HEAVY ?
-            MORPHEUS_WEIGHT_HEAVY : MORPHEUS_WEIGHT_LIGHT;
         if(!merged)
           explain_weight(syllable,nucleus,closure,j+1 == variant->count,next);
         else if(closure == PROSODY_NO_CONSONANT && j+1 == variant->count &&
                 prosody_before_vowel(next))
-          syllable->flags|=syllable->weight == MORPHEUS_WEIGHT_LIGHT ?
-              MORPHEUS_SYLLABLE_HIATUS|MORPHEUS_SYLLABLE_CORREPTION :
-              MORPHEUS_SYLLABLE_HIATUS;
+          syllable->flags|=MORPHEUS_SYLLABLE_HIATUS;
         break;
       }
       vowel++;
@@ -470,8 +486,8 @@ static morpheus_status scan_verse(prosody_language language, uint32_t meter,
   size_t i;
 
   if(verse_fit(language,(meter_kind)meter,text->sounding,text->sounding_count,
-               limit,found,&count) != VERSE_OK) return(MORPHEUS_NO_MEMORY);
-  while(count && found[count-1].cost > GREATEST_PENALTY) count--;
+               GREATEST_PENALTY,limit,found,&count) != VERSE_OK)
+    return(MORPHEUS_NO_MEMORY);
   owned=create_result(count);
   if(!owned) return(MORPHEUS_NO_MEMORY);
   for(i=0;i<count;i++) {
@@ -553,7 +569,7 @@ static void scan_plain_word(prosody_language language,
       costs.dropped=least(costs.dropped,each.dropped);
     }
     if(merged) {
-      join_vowels(syllable,first,VERSE_HEAVY);
+      join_vowels(syllable,first,closure);
       i=at;
     } else if(readings_differ(word,chosen,at)) {
       syllable->quantity=MORPHEUS_QUANTITY_UNKNOWN;
@@ -653,6 +669,13 @@ morpheus_status morpheus_scan(
   if(length > MORPHEUS_SCAN_TEXT_CAPACITY) return(MORPHEUS_INPUT_TOO_LONG);
   memset(&words,0,sizeof words);
   status=split_text(language,(const char *)text,length,&words);
+  if(status == MORPHEUS_OK && meter &&
+     count_sounding(language,&words) > VERSE_WORDS) {
+    /* No verse has so many words: do not analyze them. */
+    free_text(&words);
+    *result=create_result(0);
+    return(*result ? MORPHEUS_OK : MORPHEUS_NO_MEMORY);
+  }
   if(status == MORPHEUS_OK)
     status=read_words(context,language,
                       meter ? meter_style((meter_kind)meter) : PROSODY_PLAIN,

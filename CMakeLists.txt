@@ -2040,12 +2040,25 @@ if(BUILD_TESTING)
   add_executable(morpheus_public_scan_test test/public-scan.c)
   target_compile_definitions(
     morpheus_public_scan_test
-    PRIVATE MORPHEUS_TEST_STEMLIB="${PROJECT_SOURCE_DIR}/stemlib"
+    PRIVATE
+      MORPHEUS_TEST_STEMLIB="${PROJECT_SOURCE_DIR}/stemlib"
+      MORPHEUS_TEST_VERSES="${PROJECT_SOURCE_DIR}/test/scan-verses.tsv"
   )
   target_link_libraries(
     morpheus_public_scan_test PRIVATE morpheus morpheus_build_options
   )
   add_test(NAME public_scan COMMAND morpheus_public_scan_test)
+  add_executable(
+    morpheus_scan_search_test
+    test/scan-search.c
+    src/scan/meter.c
+    src/scan/prosody.c
+    src/scan/verse.c
+  )
+  target_link_libraries(
+    morpheus_scan_search_test PRIVATE morpheus_build_options
+  )
+  add_test(NAME scan_search COMMAND morpheus_scan_search_test)
   add_executable(
     morpheus_public_generation_test
     test/public-generation.c

@@ -393,19 +393,25 @@ whose weight the words leave open is `MORPHEUS_WEIGHT_EITHER`. Latin vowels are
 elided as in verse.
 
 **With a meter**, the text is one verse. The result has the scansions that fit,
-the likeliest first, and none when the words do not fit. `penalty` adds up what
-is unusual in a scansion, in hundredths of a natural logarithm: an event seen
-once in twenty costs about 300. Two uses of it:
+the likeliest first, and none when the words do not fit. No two have the same
+weights. `penalty` adds up what is unusual in a scansion, in hundredths of a
+natural logarithm: an event seen once in twenty costs about 300. The first
+scansion is *sure*, in the sense in which [its quality](scansion.md#quality) is
+measured, when both hold:
 
-- a scansion is sure when the next one costs at least 300 more;
-- a best scansion that costs more than 900 is worth a look: the verse is
-  irregular, its text is damaged, or it is of another meter.
+- it costs 900 at most: above that, the verse is irregular, its text is damaged,
+  or it is of another meter;
+- the next one, if there is one, costs at least 300 more.
+
+Ask for two scansions at least to tell.
 
 Each `morpheus_syllable` gives its place in the text (`offset` and `length` for
 the vowel, `word_offset` and `word_length` for the word), the `quantity` of the
-vowel and the `evidence` for it, the `weight` of the syllable, its `foot`, and
-`flags` that name what happens to it. Offsets are bytes of the text that was
-given.
+vowel and the `evidence` for it, the `weight` of the syllable, its `foot` (in a
+trimeter, its metron), and `flags` that name what happens to it. `foot` is zero
+for a syllable that is not heard. Offsets are bytes of the text that was given.
+A word of 60 letters or more fails with `MORPHEUS_INPUT_TOO_LONG`, as it does in
+analysis.
 
 | `evidence` | The quantity rests on |
 | --- | --- |
@@ -431,7 +437,7 @@ syllable, because the stem library often leaves out the mark there.
 | `MORPHEUS_SYLLABLE_CLOSED` | heavy by position |
 | `MORPHEUS_SYLLABLE_STOP_AND_LIQUID` | followed by consonants that may close it or not |
 | `MORPHEUS_SYLLABLE_LENGTHENED` | heavy for the meter only |
-| `MORPHEUS_SYLLABLE_SHORTENED` | light for the meter only |
+| `MORPHEUS_SYLLABLE_SHORTENED` | light for the meter only, though its vowel is long or consonants close it |
 | `MORPHEUS_SYLLABLE_VERSE_END` | the last of a verse, whose weight is free |
 
 The program `scando`, installed beside `cruncher`, prints the same judgements for

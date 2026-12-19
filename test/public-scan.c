@@ -10,6 +10,9 @@
 #ifndef MORPHEUS_TEST_STEMLIB
 #error MORPHEUS_TEST_STEMLIB is required
 #endif
+#ifndef MORPHEUS_TEST_VERSES
+#error MORPHEUS_TEST_VERSES is required
+#endif
 
 static morpheus_context *open_context(uint32_t language)
 {
@@ -116,6 +119,142 @@ static void check_inherited_defects(morpheus_context *greek,
   check(greek,MORPHEUS_METER_NONE,
         "e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)e)",
         "uuuuuuuuuuuuuuuuuuuuuuuuuuuu");
+}
+
+/* One word or two for each rule, as docs/scansion.md states them. */
+static void check_rules(morpheus_context *greek, morpheus_context *latin)
+{
+  static const char *const in_greek[][2]={
+    {"e)klei/pw","---"},          /* a preverb keeps its consonant, */
+    {"e)kli/nh","?u-"},           /* an augment does not */
+    {"e)/gnwn","--"},{"a)gno/s","-u"},{"bi/blos","-u"},
+    {"e)/a","u?"},{"i/+w","?-"},
+    {"*(/aidhs","--"},            /* iota beside a capital */
+    {"*)/ai+dos","uuu"},
+    {"pepthui=a","---u"},{"hi)/wn","-?-"},
+    {"toi/nun","-u"},             /* no accent of its own */
+    {"gai=a","-u"},{"xw/ra","--"},
+    {"a)f' ou(=","u-"},{"a)/f' ou(=","u-"},
+    {"gai=' e)/xei","-u-"},       /* no hiatus after an elision */
+    {"te/kn' e)/xei","?u-"},
+    {"ka)gw/","--"},{"ta)ndro/s","-u"},
+    {"te *za/kunqos","-u-u"},{"te r(e/ei","uu-"},{"me/ga bre/fos","u?uu"},
+    {"te seu=","u-"},{"te/ se","uu"},
+    {"polu\\ 'sti","u-?"},       /* 'n and 'sti close what is before them */
+    {"lu/ousi","?-u"},            /* two readings, lu^ and lu_ */
+    {"mh\\ ou)","?-"}
+  };
+  static const char *const in_latin[][2]={
+    {"maior","-u"},{"cuius","-u"},{"tenuia","uuuu"},{"bijugis","uu?"},
+    {"uua","?u"},{"uulnus","-u"},{"seruata","--?"},{"siluae","--"},
+    {"uoluit","uuu"},{"iam","u"},{"Iulus","u-u"},{"Iuppiter","-uu"},
+    {"Iovis","u?"},{"Ioue","uu"},
+    {"obicit","-?u"},{"abluo","-u-"},{"oblitus","--u"},{"abrumpo","---"},
+    {"aer","u-"},{"aera","uu?"},{"aere","-u"},{"Aeneas","---"},
+    {"aeneus","u-uu"},{"poeta","u-?"},{"coegit","u-u"},{"Phoebe","-?"},
+    {"Phaethon","uuu"},{"Danae","u-"},{"euhoe","--"},{"Orpheus","--"},
+    {"Teucri","--"},{"deus","uu"},{"neuter","-u"},{"introeunt","-uu-"},
+    {"cui","-"},{"huic","-"},{"deinde","-u"},{"deest","-"},
+    {"mihi","u?"},{"illius","-?u"},
+    {"hic amat","-uu"},{"hoc opus","-uu"},
+    {"multum ille","-.-u"},{"multum hic","-.-"},{"bona est","u-."},
+    {"bonum est","u-."},{"bonus est","uu-"},
+    {"suadet","-u"},{"suis","??"},{"anguis","-?"},{"aqua","u?"},
+    {"rhetor","-u"},{"Achilles","u--"},{"axis","-?"},{"gaza","-?"},
+    {"ante Troiam","-u-u"},{"ille scribit","-?-u"},{"ab litore","--uu"},
+    {"'cano'","?-"},{"virumque","?-u"}
+  };
+  size_t i;
+  for(i=0;i<sizeof in_greek/sizeof in_greek[0];i++)
+    check(greek,MORPHEUS_METER_NONE,in_greek[i][0],in_greek[i][1]);
+  for(i=0;i<sizeof in_latin/sizeof in_latin[0];i++)
+    check(latin,MORPHEUS_METER_NONE,in_latin[i][0],in_latin[i][1]);
+}
+
+/* A verse, its scansion, and what it costs: the sum of all the judgements. */
+static void check_verse(morpheus_context *context, uint32_t meter,
+                        const char *text, const char *expected,
+                        uint32_t penalty)
+{
+  const morpheus_scan_options options=options_for(meter);
+  morpheus_scan_result *result=scan(context,text,&options);
+  morpheus_scansion scansion;
+  check(context,meter,text,expected);
+  if(morpheus_scan_result_count(result)) {
+    assert(morpheus_scan_result_get(result,0,&scansion) == MORPHEUS_OK);
+    if(scansion.penalty != penalty) {
+      fprintf(stderr,"%s\n  expected %u\n  found    %u\n",text,
+              (unsigned)penalty,(unsigned)scansion.penalty);
+      abort();
+    }
+  }
+  morpheus_scan_result_free(result);
+}
+
+static void check_verses(morpheus_context *greek, morpheus_context *latin)
+{
+  const uint32_t hexameter=MORPHEUS_METER_HEXAMETER;
+  const uint32_t pentameter=MORPHEUS_METER_PENTAMETER;
+  const uint32_t trimeter=MORPHEUS_METER_IAMBIC_TRIMETER;
+
+  check_verse(greek,hexameter,"mh=nin a)/eide qea\\ *phlhi+a/dew *)axilh=os",
+              "-uu-uu---uu-uu-x",310);
+  check_verse(greek,hexameter,
+              "ou)lome/nhn, h(\\ muri/' *)axaioi=s a)/lge' e)/qhke",
+              "-uu---uu---uu-x",15);
+  check_verse(greek,hexameter,
+              "a)/ndra moi e)/nnepe, mou=sa, polu/tropon, o(\\s ma/la polla\\",
+              "-uu-uu-uu-uu-uu-x",50);
+  check_verse(latin,hexameter,"Arma virumque cano, Troiae qui primus ab oris",
+              "-uu-uu-----uu-x",60);
+  /* Lavinia- has three syllables here, the second i being heard as j. */
+  check_verse(latin,hexameter,"Italiam fato profugus Laviniaque venit",
+              "-uu---uu---uu-x",565);
+  check_verse(latin,hexameter,
+              "litora, multum ille et terris iactatus et alto",
+              "-uu-.-.-----uu-x",45);
+  check_verse(latin,hexameter,"cornua velatarum obvertimus antemnarum",
+              "-uu---.--uu---x",650);
+  check_verse(latin,hexameter,
+              "Arma gravi numero violentaque bella parabam",
+              "-uu-uu-uu-uu-uu-x",75);
+  check_verse(latin,pentameter,"edere, materia conveniente modis",
+              "-uu-uu--uu-uux",60);
+  check_verse(greek,trimeter,
+              "qeou\\s me\\n ai)tw= tw=nd' a)pallagh\\n po/nwn",
+              "u-u---u---ux",10);
+  /* Phalaecians are no hexameters, and an asclepiad is no pentameter. */
+  check_verse(latin,hexameter,"Cui dono lepidum novum libellum","none",0);
+  check_verse(latin,pentameter,"Maecenas atavis edite regibus","none",0);
+}
+
+static void check_published_verses(morpheus_context *greek,
+                                   morpheus_context *latin)
+{
+  FILE *file=fopen(MORPHEUS_TEST_VERSES,"r");
+  char line[512];
+  size_t count=0;
+  assert(file);
+  while(fgets(line,(int)sizeof line,file)) {
+    char *field[5];
+    uint32_t meter=MORPHEUS_METER_HEXAMETER;
+    size_t i;
+    if(*line == '#') continue;
+    line[strcspn(line,"\r\n")]=0;
+    field[0]=line;
+    for(i=1;i<5;i++) {
+      field[i]=strchr(field[i-1],'\t');
+      assert(field[i]);
+      *field[i]++=0;
+    }
+    if(!strcmp(field[1],"pentameter")) meter=MORPHEUS_METER_PENTAMETER;
+    if(!strcmp(field[1],"trimeter")) meter=MORPHEUS_METER_IAMBIC_TRIMETER;
+    check_verse(strcmp(field[0],"greek") ? latin : greek,meter,field[4],
+                field[3],(uint32_t)strtoul(field[2],NULL,10));
+    count++;
+  }
+  assert(!fclose(file));
+  assert(count > 40);
 }
 
 static void check_greek(morpheus_context *greek)
@@ -294,6 +433,85 @@ static void check_meters(morpheus_context *latin)
   assert(fitting > 8);
 }
 
+static void check_flag(morpheus_context *context, uint32_t meter,
+                       const char *text, size_t index, uint32_t quantity,
+                       uint32_t evidence, uint32_t weight,
+                       morpheus_syllable_flags flags)
+{
+  const morpheus_syllable syllable=syllable_of(context,meter,text,index);
+  if(syllable.quantity != quantity || syllable.evidence != evidence ||
+     syllable.weight != weight || syllable.flags != flags) {
+    fprintf(stderr,"%s: syllable %zu has quantity %u, evidence %u, weight %u, "
+            "flags %x\n",text,index,(unsigned)syllable.quantity,
+            (unsigned)syllable.evidence,(unsigned)syllable.weight,
+            (unsigned)syllable.flags);
+    abort();
+  }
+}
+
+static void check_flags(morpheus_context *greek, morpheus_context *latin)
+{
+  const uint32_t none=MORPHEUS_METER_NONE;
+  const uint32_t hexameter=MORPHEUS_METER_HEXAMETER;
+  const char *aeneid="litora, multum ille et terris iactatus et alto";
+
+  check_flag(greek,none,"gai=a",1,MORPHEUS_QUANTITY_SHORT,
+             MORPHEUS_EVIDENCE_ACCENT,MORPHEUS_WEIGHT_LIGHT,0);
+  check_flag(greek,none,"te/knon",0,MORPHEUS_QUANTITY_SHORT,
+             MORPHEUS_EVIDENCE_SPELLING,MORPHEUS_WEIGHT_EITHER,
+             MORPHEUS_SYLLABLE_STOP_AND_LIQUID);
+  check_flag(greek,none,"lu/ousi",0,MORPHEUS_QUANTITY_UNKNOWN,
+             MORPHEUS_EVIDENCE_READINGS,MORPHEUS_WEIGHT_EITHER,0);
+  check_flag(latin,none,"xyz",0,MORPHEUS_QUANTITY_UNKNOWN,
+             MORPHEUS_EVIDENCE_NONE,MORPHEUS_WEIGHT_HEAVY,
+             MORPHEUS_SYLLABLE_CLOSED);
+  check_flag(latin,none,"poeta",1,MORPHEUS_QUANTITY_LONG,
+             MORPHEUS_EVIDENCE_MARKED,MORPHEUS_WEIGHT_HEAVY,0);
+  check_flag(latin,none,"anguis",0,MORPHEUS_QUANTITY_UNKNOWN,
+             MORPHEUS_EVIDENCE_UNMARKED,MORPHEUS_WEIGHT_HEAVY,
+             MORPHEUS_SYLLABLE_CLOSED);
+  /* What closes a last syllable is in the next word. */
+  check_flag(greek,none,"kalo\\s lo/gos",1,MORPHEUS_QUANTITY_SHORT,
+             MORPHEUS_EVIDENCE_SPELLING,MORPHEUS_WEIGHT_HEAVY,
+             MORPHEUS_SYLLABLE_CLOSED);
+  check_flag(greek,none,"kalo\\s lo/gos",3,MORPHEUS_QUANTITY_SHORT,
+             MORPHEUS_EVIDENCE_SPELLING,MORPHEUS_WEIGHT_LIGHT,0);
+  check_flag(greek,none,"te kli/nei",0,MORPHEUS_QUANTITY_SHORT,
+             MORPHEUS_EVIDENCE_SPELLING,MORPHEUS_WEIGHT_EITHER,
+             MORPHEUS_SYLLABLE_STOP_AND_LIQUID);
+  check_flag(greek,none,"ta)ndro/s",0,MORPHEUS_QUANTITY_LONG,
+             MORPHEUS_EVIDENCE_MARKED,MORPHEUS_WEIGHT_HEAVY,
+             MORPHEUS_SYLLABLE_CLOSED);
+  check_flag(latin,none,"ille scribit",1,MORPHEUS_QUANTITY_UNKNOWN,
+             MORPHEUS_EVIDENCE_UNMARKED,MORPHEUS_WEIGHT_EITHER,0);
+  check_flag(latin,hexameter,
+             "credimus an qui amant ipsi sibi somnia fingunt",4,
+             MORPHEUS_QUANTITY_LONG,MORPHEUS_EVIDENCE_MARKED,
+             MORPHEUS_WEIGHT_NONE,MORPHEUS_SYLLABLE_ELIDED);
+  /* multum: two readings, and a verse that does not choose. */
+  check_flag(latin,hexameter,aeneid,4,MORPHEUS_QUANTITY_UNKNOWN,
+             MORPHEUS_EVIDENCE_READINGS,MORPHEUS_WEIGHT_NONE,
+             MORPHEUS_SYLLABLE_ELIDED);
+  /* Lavinia-: ia in one syllable. */
+  check_flag(latin,hexameter,"Italiam fato profugus Laviniaque venit",11,
+             MORPHEUS_QUANTITY_UNKNOWN,MORPHEUS_EVIDENCE_METER,
+             MORPHEUS_WEIGHT_LIGHT,MORPHEUS_SYLLABLE_SYNIZESIS);
+  /* What the text marks, against the meter: ta^ heavy, ta_ light. */
+  check_flag(latin,hexameter,
+             "ta_ta^ta^ ta^ ta_ ta_ ta_ ta_ ta_ ta_ta^ta^ ta_ta_",3,
+             MORPHEUS_QUANTITY_SHORT,MORPHEUS_EVIDENCE_TEXT,
+             MORPHEUS_WEIGHT_HEAVY,MORPHEUS_SYLLABLE_LENGTHENED);
+  check_flag(latin,hexameter,
+             "ta_ta_ta^ ta_ ta_ ta_ ta_ ta_ ta_ ta_ta^ta^ ta_ta_",1,
+             MORPHEUS_QUANTITY_LONG,MORPHEUS_EVIDENCE_TEXT,
+             MORPHEUS_WEIGHT_LIGHT,MORPHEUS_SYLLABLE_SHORTENED);
+  /* An unknown word, whose vowel the meter tells. */
+  check_flag(latin,hexameter,
+             "ta_ta^ta^ tabada ta_ ta_ ta_ ta_ ta_ta^ta^ ta_ta_",3,
+             MORPHEUS_QUANTITY_LONG,MORPHEUS_EVIDENCE_METER,
+             MORPHEUS_WEIGHT_HEAVY,0);
+}
+
 static void check_results(morpheus_context *latin)
 {
   morpheus_scan_options options=options_for(MORPHEUS_METER_HEXAMETER);
@@ -345,6 +563,40 @@ static void check_results(morpheus_context *latin)
   result=scan(latin," . st! ",&options);
   assert(morpheus_scan_result_count(result) == 0);
   morpheus_scan_result_free(result);
+}
+
+/* Scansions all differ in their weights, and a word that can be divided in a
+ * million ways does not hold the caller. */
+static void check_search(morpheus_context *greek, morpheus_context *latin)
+{
+  static const char *const texts[]={
+    "Arma virumque cano, Troiae qui primus ab oris",
+    "gentem cui dissoluit Aeneas cano",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  };
+  uint32_t meter;
+  size_t text;
+  for(meter=1;meter<=3;meter++) for(text=0;text<3;text++) {
+    morpheus_scan_options options=options_for(meter);
+    morpheus_scan_result *result;
+    char signs[MORPHEUS_SCAN_MAX_LIMIT][64];
+    size_t count;
+    size_t i;
+    options.result_limit=MORPHEUS_SCAN_MAX_LIMIT;
+    result=scan(text == 2 ? greek : latin,texts[text],&options);
+    count=morpheus_scan_result_count(result);
+    for(i=0;i<count;i++) {
+      size_t from;
+      size_t to=0;
+      size_t j;
+      weights(result,i,signs[i],sizeof signs[i]);
+      for(from=0;signs[i][from];from++)
+        if(signs[i][from] != '.') signs[i][to++]=signs[i][from];
+      signs[i][to]=0;
+      for(j=0;j<i;j++) assert(strcmp(signs[i],signs[j]));
+    }
+    morpheus_scan_result_free(result);
+  }
 }
 
 static void refuse(morpheus_context *context, const char *text, size_t length,
@@ -411,10 +663,15 @@ int main(void)
   morpheus_context *latin=open_context(MORPHEUS_LANGUAGE_LATIN);
 
   check_inherited_defects(greek,latin);
+  check_rules(greek,latin);
+  check_verses(greek,latin);
+  check_published_verses(greek,latin);
   check_greek(greek);
   check_latin(latin);
+  check_flags(greek,latin);
   check_meters(latin);
   check_results(latin);
+  check_search(greek,latin);
   check_refusals(latin);
   morpheus_close(latin);
   morpheus_close(greek);

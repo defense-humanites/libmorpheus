@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Verses of Homer, Hesiod, the elegists, Apollonius, Aeschylus, Virgil, Ovid and
+# Lucan. The weights are those of the published scansions, apart from the last
+# syllable (x) and lost vowels (.). The penalty is what the engine gives: it pins
+# the costs, so that none changes unseen. Change it with a cost, not to hide a
+# difference.
+# language, meter, penalty, weights, text
+greek	hexameter	280	-uu-uu-uu-uu-uu-x	a(/ssa/ te mhtio/wsi meta\ sfi/sin h)\ mema/asin
+greek	hexameter	620	-uu-uu-uu-uu-uu-x	ou)d' a)/loxos polu/dwros a)/neuqe de/ se me/ga nw=i+n
+greek	hexameter	230	-uu---uu-uu-uu-x	a)/kron e)pi\ r(hgmi=nos a(lo\s polioi=o qe/eskon
+greek	hexameter	395	-uu-uu-uu-uu-uu-x	o(/s oi( u(p' a)nqerew=nos o)xeu\s te/tato trufalei/hs
+greek	hexameter	310	-uu-uu-uu-uu-uu-x	kai/ min u(po/dra i)dw\n e)/pea ptero/enta proshu/da
+greek	hexameter	710	-uu---uu---uu-x	e)/lqoi e)eikostw=| e)/tei e)s patri/da gai=an
+greek	hexameter	445	-uu---uu---uu-x	*nei/kea/ te yeude/as te *lo/gous *)amfillogi/as te
+greek	hexameter	65	-----uu-uu-uu-x	ou(/tw mh\ qau/maze *simwni/dh ou(/neka ka)gw\
+greek	hexameter	1120	---uu-uu-uu-uu-x	*pellh/nhs a)fi/kanon *)axaii/dos h(/n pote *pe/llhs
+greek	hexameter	45	-uu-uu-uu-uu-uu-x	o(/ntina tou=ton a)/iston a)ei/rao patro\s a)/neuqen
+greek	hexameter	435	-uu---uu---uu-x	h)u/te krhnai=ai a)ma/rai plh/qonto r(oh=|sin
+greek	hexameter	300	-uu-uu-uu-uu---x	i(sti/a lusa/menoi perimh/kea/ te kli/nantes
+greek	pentameter	300	-uu----uu-uux	ou)de\ qeou\s ou)dei\s a(/zetai a)qana/tous
+greek	trimeter	100	u.-u---u---ux	to\ mh\ ou) gegwnei=n pa=n o(/son prosxrh/|zete
+greek	trimeter	425	u-u---u-u-ux	a(lw/simon paia=n' e)peciakxa/sas
+greek	trimeter	450	u-u-uuuu-u-ux	bo/a xe/on pikro/teron oi)zu/os no/mon
+greek	trimeter	220	--u-u-u-u-ux	w)= nukto\s o)/yis e)mfanh\s e)nupni/wn
+greek	trimeter	610	uuuu-u-u-u-ux	po/tera do/moisi ph=ma proskurei= ne/on
+greek	trimeter	15	u-u---u---ux	a(\ pri\n molei=n deu=r' e)kmemo/xqhken fra/sw
+greek	trimeter	310	uu-u-u-u---ux	*)agame/mnono/s se/ fhm' e)po/yesqai mo/ron
+greek	trimeter	310	--u---u---ux	h)= kai\ toiau/tas tw=|d' e)pirroizei=s fuga/s
+greek	trimeter	435	--u-u-u-u-ux	w(/s moi ta\ me\n palaia\ sugkekrame/na

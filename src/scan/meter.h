@@ -18,7 +18,7 @@ typedef enum {
 } meter_kind;
 
 /* One more than the largest state of any meter. */
-#define METER_STATE_COUNT 80
+#define METER_STATE_COUNT 64
 #define METER_NO_STATE -1
 
 typedef struct {

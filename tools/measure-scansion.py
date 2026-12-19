@@ -57,7 +57,8 @@ def _books(name, last, first=1):
 
 # name: language, reference, role, files.
 TEXTS = {
-    'homer': ('greek', 'hypotactic', 'work', _books('iliad', 24) + _books('odyssey', 24)),
+    'iliad': ('greek', 'hypotactic', 'work', _books('iliad', 24)),
+    'odyssey': ('greek', 'hypotactic', 'work', _books('odyssey', 24)),
     'hesiod': ('greek', 'hypotactic', 'work', ['theogony.html', 'worksanddays.html', 'scutum.html']),
     'apollonius': ('greek', 'hypotactic', 'work', _books('apollonius', 4)),
     'aeschylus': ('greek', 'hypotactic', 'work',
@@ -98,7 +99,7 @@ def beta(word):
     def flush():
         nonlocal letter, marks
         if letter is not None:
-            signs = ''.join(sorted(marks, key=')(/\\=+|'.index))
+            signs = ''.join(sorted(marks, key=')(+/\\=|'.index))
             if letter[1]:
                 out.append('*' + signs.replace('|', '') + letter[0] + ('|' if '|' in signs else ''))
             else:
@@ -119,8 +120,17 @@ def beta(word):
     return ''.join(out)
 
 
-def hypotactic_verses(data):
-    """(metre, words), a word being (Beta Code, weights); editorial additions and deletions leave a verse out."""
+def unjoined(word):
+    """Put back the space of mh\\ou), which the reference leaves out where two words make one syllable."""
+    joined = re.match(r"([^']*[/\\=][^']*?)((?:[ae]i|[aeo]u|oi|[aehiouw])[)(].*)", word)
+    return f'{joined.group(1)} {joined.group(2)}' if joined else word
+
+
+# Each reader gives (metre, words, whole), a word being (letters, weights, whole): not whole when the verse takes one of
+# its syllables away. A verse that is left out is counted in `dropped`, under the reason.
+
+def hypotactic_verses(data, dropped):
+    """Verses with syllables that an editor adds or deletes, or that have no weight, are left out."""
     text = data.decode('utf-8')
     for block in re.split(r'(?=<div\s+class="line\b)', text)[1:]:
         block = block.split('</div>')[0]
@@ -139,23 +149,32 @@ def hypotactic_verses(data):
                 weights += '-' if 'long' in classes else 'u'
             words.append((letters, weights))
         words = [(beta(letters), weights) for letters, weights in words]
-        if usable and words and all(word and weights for word, weights in words):
-            yield metre, words
+        if not usable:
+            dropped['a syllable added, deleted or without a weight'] += 1
+        elif not words or not all(word and weights for word, weights in words):
+            dropped['no words, or one without letters or syllables'] += 1
+        else:
+            yield metre, [(unjoined(word), weights, "'" not in word) for word, weights in words]
 
 
-def pedecerto_verses(data):
-    """The same for Pedecerto, whose syllables are numbered by foot; a verse without a scansion is left out."""
+def pedecerto_verses(data, dropped):
+    """Syllables are numbered by foot; a verse without a regular pattern is left out."""
     for line in ET.fromstring(data).iter('line'):
         metre = METRES.get(line.get('metre') or '')
         pattern = line.get('pattern') or ''
-        if not metre or not re.fullmatch({'hexameter': '[DS]{4}S?', 'pentameter': r'[DS]{2}-\|DD-'}[metre], pattern):
+        if not metre:
+            dropped['another metre'] += 1
+            continue
+        if not re.fullmatch({'hexameter': '[DS]{4}S?', 'pentameter': r'[DS]{2}-\|DD-'}[metre], pattern):
+            dropped['no regular pattern'] += 1
             continue
         words = []
         for word in line.iter('word'):
             letters = re.sub('[^A-Za-z]', '', word.text or '')
             syllables = re.findall(r'\d([ATXbc])', word.get('sy') or '')
             if letters:
-                words.append((letters, ''.join('u' if place in 'bc' else '-' for place in syllables)))
+                words.append((letters, ''.join('u' if place in 'bc' else '-' for place in syllables),
+                              word.get('mf') is None))
         if words:
             yield metre, words
 
@@ -175,11 +194,12 @@ def reference_root(references, key):
     return root / REFERENCES[key]['directory']
 
 
-def verses(references, name):
+def verses(references, name, dropped=None):
+    dropped = Counter() if dropped is None else dropped
     _, key, _, files = TEXTS[name]
     root = reference_root(references, key)
     for file in files:
-        yield from READERS[key]((root / file).read_bytes())
+        yield from READERS[key]((root / file).read_bytes(), dropped)
 
 
 # --- The library ----------------------------------------------------------
@@ -269,12 +289,13 @@ SURE_MARGIN, SURE_PENALTY = 300, 900
 def measure_library(engine, selected, spelling_only=False):
     count = Counter()
     for metre, words in selected:
-        text = ' '.join(word for word, _ in words)
-        gold = ''.join(weight for _, weight in words)
+        text = ' '.join(word for word, _, _ in words)
+        gold = ''.join(weight for _, weight, _ in words)
         count['verses'] += 1
         prosody = engine.scan(text, 'none', spelling_only)[0][1]
         end = -1
-        for index, (word, expected) in enumerate(words):
+        last = max(index for index, (_, expected, _) in enumerate(words) if expected)
+        for index, (word, expected, _) in enumerate(words):
             # The references join elided words to the next one, the library does not.
             start, end = end + 1, end + 1 + len(word)
             got = weights(prosody, (start, end))
@@ -284,7 +305,7 @@ def measure_library(engine, selected, spelling_only=False):
                 count['syllables_unaligned'] += len(expected)
                 continue
             for place, (mine, theirs) in enumerate(zip(got, expected)):
-                if index == len(words) - 1 and place == len(expected) - 1:
+                if index == last and place == len(expected) - 1:
                     continue
                 count['syllables'] += 1
                 if mine == '?':
@@ -314,7 +335,7 @@ def measure_shuffled(engine, selected):
     count = Counter()
     order = random.Random(2)
     for metre, words in selected:
-        shuffled = [word for word, _ in words]
+        shuffled = [word for word, _, _ in words]
         order.shuffle(shuffled)
         found = engine.scan(' '.join(shuffled), metre)
         count['verses'] += 1
@@ -327,9 +348,9 @@ def measure_historical(scando, stemlib, language, selected):
     """The first scanner read one word at a time, so words are compared, without their last syllable."""
     pairs = []
     for _, words in selected:
-        for word, expected in words:
-            # A word that elides its end, or whose end is elided, is not in the reach of a scanner of words.
-            if len(expected) > 1 and "'" not in word:
+        for word, expected, whole in words:
+            # A word that the verse shortens is not in the reach of a scanner of words.
+            if len(expected) > 1 and whole and ' ' not in word:
                 pairs.append((word.lower() if language == 'latin' else word, expected))
     forms = sorted({word for word, _ in pairs})
     run = subprocess.run([str(scando)] + (['-L'] if language == 'latin' else []), input='\n'.join(forms) + '\n',
@@ -352,8 +373,8 @@ def measure_historical(scando, stemlib, language, selected):
     return dict(sorted(count.items()))
 
 
-def chosen(references, name, sample):
-    every = list(verses(references, name))
+def chosen(references, name, sample, dropped):
+    every = list(verses(references, name, dropped))
     if sample and len(every) > sample:
         every = random.Random(1).sample(every, sample)
     return every
@@ -390,8 +411,10 @@ def main(arguments=None):
     for name in names:
         language, reference, role, _ = TEXTS[name]
         stemlib = options.greek if language == 'greek' else options.latin
-        selected = chosen(options.references, name, options.sample)
-        entry = {'language': language, 'reference': reference, 'role': role, 'metres': {}}
+        dropped = Counter()
+        selected = chosen(options.references, name, options.sample, dropped)
+        entry = {'language': language, 'reference': reference, 'role': role, 'left_out': dict(sorted(dropped.items())),
+                 'metres': {}}
         for metre in sorted({metre for metre, _ in selected}):
             lines = [verse for verse in selected if verse[0] == metre]
             if options.system == 'check':
