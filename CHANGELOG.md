@@ -9,6 +9,15 @@ the corpus.
 
 ## [Unreleased]
 
+### Changed
+
+- Node.js binding 0.6.0 (`docs/release-node-0.6.0.md`) and Python binding
+  0.6.0 (`docs/release-python-0.6.0.md`) declare native release 0.8.0
+  instead of 0.7.0, which finds words that a question mark, a quotation mark or
+  inscription capitals hid (see 0.8.0 below). The data that their commands
+  acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
+  The generation index changes (`25ec6c82…`); C ABI 2 does not.
+
 ## [0.8.0] - 2026-12-19
 
 Target project version: **0.8.0**. C ABI: **2**. Shared-library SONAME: **1**.
