@@ -1,0 +1,651 @@
+{
+ "system": "library",
+ "sample": 0,
+ "sure": {
+  "margin": 300,
+  "penalty": 900
+ },
+ "references": {
+  "hypotactic": {
+   "title": "Hypotactic, Greek verse scanned by David Chamberlain",
+   "repository": "https://github.com/Urdatorn/hypotactic",
+   "commit": "64a900b60c4ce7feec9434ffc8e6d6bb9d1a529e",
+   "license": "CC BY 4.0"
+  },
+  "pedecerto": {
+   "title": "Pedecerto, Latin dactylic verse (Musisque Deoque)",
+   "repository": "https://github.com/bnagy/mqdq-parser",
+   "commit": "84d053b68891deb158ddafe54f6e1f0e50655211",
+   "license": "CC BY-NC-ND 4.0"
+  }
+ },
+ "texts": {
+  "lycophron": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "trimeter": {
+     "with_stem_library": {
+      "syllables": 16207,
+      "syllables_right": 14955,
+      "syllables_unaligned": 28,
+      "syllables_undetermined": 1061,
+      "syllables_wrong": 191,
+      "verses": 1474,
+      "verses_refused": 1,
+      "verses_right": 1349,
+      "verses_right_second": 106,
+      "verses_sure": 1163,
+      "verses_sure_right": 1157,
+      "verses_wrong": 124,
+      "words": 7301,
+      "words_syllable_count_wrong": 10
+     },
+     "spelling_only": {
+      "syllables": 16230,
+      "syllables_right": 12854,
+      "syllables_unaligned": 5,
+      "syllables_undetermined": 3354,
+      "syllables_wrong": 22,
+      "verses": 1474,
+      "verses_refused": 2,
+      "verses_right": 1417,
+      "verses_right_second": 42,
+      "verses_sure": 731,
+      "verses_sure_right": 730,
+      "verses_wrong": 55,
+      "words": 7301,
+      "words_syllable_count_wrong": 2
+     },
+     "shuffled": {
+      "verses": 1474,
+      "verses_refused": 1195,
+      "verses_sure": 104
+     }
+    }
+   }
+  },
+  "nonnus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 2
+   },
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 326010,
+      "syllables_right": 303053,
+      "syllables_unaligned": 140,
+      "syllables_undetermined": 20314,
+      "syllables_wrong": 2643,
+      "verses": 21378,
+      "verses_right": 21340,
+      "verses_right_second": 26,
+      "verses_sure": 21212,
+      "verses_sure_right": 21195,
+      "verses_wrong": 38,
+      "words": 126327,
+      "words_syllable_count_wrong": 62
+     },
+     "spelling_only": {
+      "syllables": 326056,
+      "syllables_right": 245592,
+      "syllables_unaligned": 73,
+      "syllables_undetermined": 80419,
+      "syllables_wrong": 45,
+      "verses": 21378,
+      "verses_refused": 1,
+      "verses_right": 21339,
+      "verses_right_second": 17,
+      "verses_sure": 21021,
+      "verses_sure_right": 20997,
+      "verses_wrong": 38,
+      "words": 126327,
+      "words_syllable_count_wrong": 25
+     },
+     "shuffled": {
+      "verses": 21378,
+      "verses_refused": 18851,
+      "verses_sure": 651
+     }
+    }
+   }
+  },
+  "quintus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 21
+   },
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 132831,
+      "syllables_right": 121898,
+      "syllables_unaligned": 623,
+      "syllables_undetermined": 9785,
+      "syllables_wrong": 1148,
+      "verses": 8804,
+      "verses_refused": 10,
+      "verses_right": 8702,
+      "verses_right_second": 62,
+      "verses_sure": 8574,
+      "verses_sure_right": 8545,
+      "verses_wrong": 92,
+      "words": 57361,
+      "words_syllable_count_wrong": 212
+     },
+     "spelling_only": {
+      "syllables": 132883,
+      "syllables_right": 97454,
+      "syllables_unaligned": 550,
+      "syllables_undetermined": 35348,
+      "syllables_wrong": 81,
+      "verses": 8804,
+      "verses_refused": 10,
+      "verses_right": 8667,
+      "verses_right_second": 47,
+      "verses_sure": 8528,
+      "verses_sure_right": 8448,
+      "verses_wrong": 127,
+      "words": 57361,
+      "words_syllable_count_wrong": 165
+     },
+     "shuffled": {
+      "verses": 8804,
+      "verses_refused": 7699,
+      "verses_sure": 253
+     }
+    }
+   }
+  },
+  "theocritus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 2
+   },
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 37696,
+      "syllables_right": 33785,
+      "syllables_unaligned": 251,
+      "syllables_undetermined": 3334,
+      "syllables_wrong": 577,
+      "verses": 2581,
+      "verses_refused": 1,
+      "verses_right": 2445,
+      "verses_right_second": 40,
+      "verses_sure": 2482,
+      "verses_sure_right": 2359,
+      "verses_wrong": 135,
+      "words": 18156,
+      "words_syllable_count_wrong": 126
+     },
+     "spelling_only": {
+      "syllables": 37739,
+      "syllables_right": 26851,
+      "syllables_unaligned": 205,
+      "syllables_undetermined": 10730,
+      "syllables_wrong": 158,
+      "verses": 2581,
+      "verses_right": 2442,
+      "verses_right_second": 53,
+      "verses_sure": 2483,
+      "verses_sure_right": 2369,
+      "verses_wrong": 139,
+      "words": 18156,
+      "words_syllable_count_wrong": 100
+     },
+     "shuffled": {
+      "verses": 2581,
+      "verses_refused": 2275,
+      "verses_sure": 66
+     }
+    },
+    "pentameter": {
+     "with_stem_library": {
+      "syllables": 165,
+      "syllables_right": 151,
+      "syllables_undetermined": 14,
+      "verses": 14,
+      "verses_right": 14,
+      "verses_sure": 13,
+      "verses_sure_right": 13,
+      "words": 84
+     },
+     "spelling_only": {
+      "syllables": 165,
+      "syllables_right": 128,
+      "syllables_undetermined": 37,
+      "verses": 14,
+      "verses_right": 14,
+      "verses_sure": 13,
+      "verses_sure_right": 13,
+      "words": 84
+     },
+     "shuffled": {
+      "verses": 14,
+      "verses_refused": 13,
+      "verses_sure": 1
+     }
+    }
+   }
+  },
+  "aratus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 16902,
+      "syllables_right": 15285,
+      "syllables_unaligned": 38,
+      "syllables_undetermined": 1431,
+      "syllables_wrong": 186,
+      "verses": 1155,
+      "verses_right": 1145,
+      "verses_right_second": 5,
+      "verses_sure": 1145,
+      "verses_sure_right": 1137,
+      "verses_wrong": 10,
+      "words": 7485,
+      "words_syllable_count_wrong": 15
+     },
+     "spelling_only": {
+      "syllables": 16918,
+      "syllables_right": 12724,
+      "syllables_unaligned": 16,
+      "syllables_undetermined": 4171,
+      "syllables_wrong": 23,
+      "verses": 1155,
+      "verses_right": 1144,
+      "verses_right_second": 7,
+      "verses_sure": 1132,
+      "verses_sure_right": 1128,
+      "verses_wrong": 11,
+      "words": 7485,
+      "words_syllable_count_wrong": 9
+     },
+     "shuffled": {
+      "verses": 1155,
+      "verses_refused": 931,
+      "verses_sure": 60
+     }
+    }
+   }
+  },
+  "callimachus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 3
+   },
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 17070,
+      "syllables_right": 15436,
+      "syllables_unaligned": 75,
+      "syllables_undetermined": 1408,
+      "syllables_wrong": 226,
+      "verses": 1149,
+      "verses_right": 1122,
+      "verses_right_second": 10,
+      "verses_sure": 1122,
+      "verses_sure_right": 1101,
+      "verses_wrong": 27,
+      "words": 7799,
+      "words_syllable_count_wrong": 35
+     },
+     "spelling_only": {
+      "syllables": 17087,
+      "syllables_right": 12436,
+      "syllables_unaligned": 56,
+      "syllables_undetermined": 4606,
+      "syllables_wrong": 45,
+      "verses": 1149,
+      "verses_right": 1125,
+      "verses_right_second": 9,
+      "verses_sure": 1122,
+      "verses_sure_right": 1106,
+      "verses_wrong": 24,
+      "words": 7799,
+      "words_syllable_count_wrong": 25
+     },
+     "shuffled": {
+      "verses": 1149,
+      "verses_refused": 1011,
+      "verses_sure": 35
+     }
+    },
+    "pentameter": {
+     "with_stem_library": {
+      "syllables": 2495,
+      "syllables_right": 2309,
+      "syllables_unaligned": 29,
+      "syllables_undetermined": 147,
+      "syllables_wrong": 39,
+      "verses": 211,
+      "verses_refused": 1,
+      "verses_right": 206,
+      "verses_sure": 205,
+      "verses_sure_right": 201,
+      "verses_wrong": 4,
+      "words": 1205,
+      "words_syllable_count_wrong": 12
+     },
+     "spelling_only": {
+      "syllables": 2498,
+      "syllables_right": 1832,
+      "syllables_unaligned": 26,
+      "syllables_undetermined": 658,
+      "syllables_wrong": 8,
+      "verses": 211,
+      "verses_right": 207,
+      "verses_sure": 203,
+      "verses_sure_right": 200,
+      "verses_wrong": 4,
+      "words": 1205,
+      "words_syllable_count_wrong": 9
+     },
+     "shuffled": {
+      "verses": 211,
+      "verses_refused": 188,
+      "verses_sure": 13
+     }
+    }
+   }
+  },
+  "silius": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {
+    "no regular pattern": 4
+   },
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 165276,
+      "syllables_right": 146829,
+      "syllables_unaligned": 535,
+      "syllables_undetermined": 16367,
+      "syllables_wrong": 2080,
+      "verses": 12200,
+      "verses_refused": 2,
+      "verses_right": 12135,
+      "verses_right_second": 45,
+      "verses_sure": 11630,
+      "verses_sure_right": 11608,
+      "verses_wrong": 63,
+      "words": 76296,
+      "words_syllable_count_wrong": 162
+     },
+     "spelling_only": {
+      "syllables": 161148,
+      "syllables_right": 92144,
+      "syllables_unaligned": 4888,
+      "syllables_undetermined": 66561,
+      "syllables_wrong": 2443,
+      "verses": 12200,
+      "verses_refused": 7,
+      "verses_right": 11404,
+      "verses_right_second": 565,
+      "verses_sure": 10019,
+      "verses_sure_right": 9697,
+      "verses_wrong": 789,
+      "words": 76296,
+      "words_syllable_count_wrong": 1713
+     },
+     "shuffled": {
+      "verses": 12200,
+      "verses_refused": 7783,
+      "verses_sure": 1109
+     }
+    }
+   }
+  },
+  "statius": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {
+    "no regular pattern": 8
+   },
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 135888,
+      "syllables_right": 119298,
+      "syllables_unaligned": 665,
+      "syllables_undetermined": 14478,
+      "syllables_wrong": 2112,
+      "verses": 9746,
+      "verses_refused": 6,
+      "verses_right": 9653,
+      "verses_right_second": 71,
+      "verses_sure": 9246,
+      "verses_sure_right": 9221,
+      "verses_wrong": 87,
+      "words": 62606,
+      "words_syllable_count_wrong": 211
+     },
+     "spelling_only": {
+      "syllables": 132753,
+      "syllables_right": 74587,
+      "syllables_unaligned": 4017,
+      "syllables_undetermined": 55965,
+      "syllables_wrong": 2201,
+      "verses": 9746,
+      "verses_refused": 35,
+      "verses_right": 9035,
+      "verses_right_second": 445,
+      "verses_sure": 7872,
+      "verses_sure_right": 7638,
+      "verses_wrong": 676,
+      "words": 62606,
+      "words_syllable_count_wrong": 1370
+     },
+     "shuffled": {
+      "verses": 9746,
+      "verses_refused": 6917,
+      "verses_sure": 687
+     }
+    }
+   }
+  },
+  "juvenal": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {
+    "another metre": 3,
+    "no regular pattern": 2
+   },
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 52963,
+      "syllables_right": 47005,
+      "syllables_unaligned": 212,
+      "syllables_undetermined": 4915,
+      "syllables_wrong": 1043,
+      "verses": 3866,
+      "verses_right": 3832,
+      "verses_right_second": 30,
+      "verses_sure": 3633,
+      "verses_sure_right": 3627,
+      "verses_wrong": 34,
+      "words": 24977,
+      "words_syllable_count_wrong": 70
+     },
+     "spelling_only": {
+      "syllables": 51961,
+      "syllables_right": 28505,
+      "syllables_unaligned": 1279,
+      "syllables_undetermined": 22501,
+      "syllables_wrong": 955,
+      "verses": 3866,
+      "verses_refused": 3,
+      "verses_right": 3621,
+      "verses_right_second": 195,
+      "verses_sure": 3084,
+      "verses_sure_right": 3020,
+      "verses_wrong": 242,
+      "words": 24977,
+      "words_syllable_count_wrong": 450
+     },
+     "shuffled": {
+      "verses": 3866,
+      "verses_refused": 2538,
+      "verses_sure": 287
+     }
+    }
+   }
+  },
+  "ovid-fasti": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 35079,
+      "syllables_right": 30574,
+      "syllables_unaligned": 128,
+      "syllables_undetermined": 4010,
+      "syllables_wrong": 495,
+      "verses": 2486,
+      "verses_right": 2463,
+      "verses_right_second": 21,
+      "verses_sure": 2380,
+      "verses_sure_right": 2376,
+      "verses_wrong": 23,
+      "words": 16453,
+      "words_syllable_count_wrong": 35
+     },
+     "spelling_only": {
+      "syllables": 34472,
+      "syllables_right": 18875,
+      "syllables_unaligned": 783,
+      "syllables_undetermined": 14918,
+      "syllables_wrong": 679,
+      "verses": 2486,
+      "verses_refused": 3,
+      "verses_right": 2289,
+      "verses_right_second": 140,
+      "verses_sure": 1953,
+      "verses_sure_right": 1897,
+      "verses_wrong": 194,
+      "words": 16453,
+      "words_syllable_count_wrong": 269
+     },
+     "shuffled": {
+      "verses": 2486,
+      "verses_refused": 1711,
+      "verses_sure": 198
+     }
+    },
+    "pentameter": {
+     "with_stem_library": {
+      "syllables": 30108,
+      "syllables_right": 25153,
+      "syllables_unaligned": 85,
+      "syllables_undetermined": 4571,
+      "syllables_wrong": 384,
+      "verses": 2486,
+      "verses_refused": 2,
+      "verses_right": 2474,
+      "verses_right_second": 10,
+      "verses_sure": 2438,
+      "verses_sure_right": 2437,
+      "verses_wrong": 10,
+      "words": 14777,
+      "words_syllable_count_wrong": 27
+     },
+     "spelling_only": {
+      "syllables": 29561,
+      "syllables_right": 16523,
+      "syllables_unaligned": 636,
+      "syllables_undetermined": 12517,
+      "syllables_wrong": 521,
+      "verses": 2486,
+      "verses_refused": 5,
+      "verses_right": 2422,
+      "verses_right_second": 50,
+      "verses_sure": 2276,
+      "verses_sure_right": 2253,
+      "verses_wrong": 59,
+      "words": 14777,
+      "words_syllable_count_wrong": 225
+     },
+     "shuffled": {
+      "verses": 2486,
+      "verses_refused": 2281,
+      "verses_sure": 86
+     }
+    }
+   }
+  },
+  "virgil-georgics": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "hexameter": {
+     "with_stem_library": {
+      "syllables": 29930,
+      "syllables_right": 26583,
+      "syllables_unaligned": 187,
+      "syllables_undetermined": 2992,
+      "syllables_wrong": 355,
+      "verses": 2188,
+      "verses_refused": 6,
+      "verses_right": 2157,
+      "verses_right_second": 17,
+      "verses_sure": 2079,
+      "verses_sure_right": 2073,
+      "verses_wrong": 25,
+      "words": 14169,
+      "words_syllable_count_wrong": 60
+     },
+     "spelling_only": {
+      "syllables": 29107,
+      "syllables_right": 16441,
+      "syllables_unaligned": 1081,
+      "syllables_undetermined": 12167,
+      "syllables_wrong": 499,
+      "verses": 2188,
+      "verses_refused": 7,
+      "verses_right": 2047,
+      "verses_right_second": 90,
+      "verses_sure": 1741,
+      "verses_sure_right": 1692,
+      "verses_wrong": 134,
+      "words": 14169,
+      "words_syllable_count_wrong": 389
+     },
+     "shuffled": {
+      "verses": 2188,
+      "verses_refused": 1464,
+      "verses_sure": 184
+     }
+    }
+   }
+  }
+ },
+ "library_sha256": "e95e9125661dfe9cc59a339f88b474f9c4126b2d31a609d51e809ebcea7f7f13"
+}

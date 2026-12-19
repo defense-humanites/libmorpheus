@@ -1,0 +1,224 @@
+{
+ "system": "historical",
+ "sample": 2000,
+ "sure": {
+  "margin": 300,
+  "penalty": 900
+ },
+ "references": {
+  "hypotactic": {
+   "title": "Hypotactic, Greek verse scanned by David Chamberlain",
+   "repository": "https://github.com/Urdatorn/hypotactic",
+   "commit": "64a900b60c4ce7feec9434ffc8e6d6bb9d1a529e",
+   "license": "CC BY 4.0"
+  },
+  "pedecerto": {
+   "title": "Pedecerto, Latin dactylic verse (Musisque Deoque)",
+   "repository": "https://github.com/bnagy/mqdq-parser",
+   "commit": "84d053b68891deb158ddafe54f6e1f0e50655211",
+   "license": "CC BY-NC-ND 4.0"
+  }
+ },
+ "texts": {
+  "lycophron": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "trimeter": {
+     "syllables": 10063,
+     "syllables_right": 7743,
+     "words": 5649,
+     "words_right": 3781,
+     "words_syllable_count_wrong": 26
+    }
+   }
+  },
+  "nonnus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 2
+   },
+   "metres": {
+    "hexameter": {
+     "syllables": 20178,
+     "syllables_right": 17866,
+     "words": 9855,
+     "words_right": 7941,
+     "words_syllable_count_wrong": 73
+    }
+   }
+  },
+  "quintus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 21
+   },
+   "metres": {
+    "hexameter": {
+     "syllables": 17678,
+     "syllables_right": 15372,
+     "words": 9273,
+     "words_right": 7383,
+     "words_syllable_count_wrong": 98
+    }
+   }
+  },
+  "theocritus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 2
+   },
+   "metres": {
+    "hexameter": {
+     "syllables": 16192,
+     "syllables_right": 13542,
+     "words": 9420,
+     "words_right": 7165,
+     "words_syllable_count_wrong": 81
+    },
+    "pentameter": {
+     "syllables": 73,
+     "syllables_right": 65,
+     "words": 46,
+     "words_right": 38
+    }
+   }
+  },
+  "aratus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "hexameter": {
+     "syllables": 10038,
+     "syllables_right": 8163,
+     "words": 5171,
+     "words_right": 3733,
+     "words_syllable_count_wrong": 17
+    }
+   }
+  },
+  "callimachus": {
+   "language": "greek",
+   "reference": "hypotactic",
+   "role": "test",
+   "left_out": {
+    "no words, or one without letters or syllables": 3
+   },
+   "metres": {
+    "hexameter": {
+     "syllables": 9902,
+     "syllables_right": 8495,
+     "words": 5393,
+     "words_right": 4218,
+     "words_syllable_count_wrong": 39
+    },
+    "pentameter": {
+     "syllables": 1443,
+     "syllables_right": 1237,
+     "words": 836,
+     "words_right": 638,
+     "words_syllable_count_wrong": 13
+    }
+   }
+  },
+  "silius": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {
+    "no regular pattern": 4
+   },
+   "metres": {
+    "hexameter": {
+     "syllables": 12827,
+     "syllables_right": 11419,
+     "words": 9521,
+     "words_right": 6561,
+     "words_syllable_count_wrong": 1695
+    }
+   }
+  },
+  "statius": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {
+    "no regular pattern": 8
+   },
+   "metres": {
+    "hexameter": {
+     "syllables": 12845,
+     "syllables_right": 11327,
+     "words": 9946,
+     "words_right": 6643,
+     "words_syllable_count_wrong": 1967
+    }
+   }
+  },
+  "juvenal": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {
+    "another metre": 3,
+    "no regular pattern": 2
+   },
+   "metres": {
+    "hexameter": {
+     "syllables": 13151,
+     "syllables_right": 11678,
+     "words": 9472,
+     "words_right": 6443,
+     "words_syllable_count_wrong": 1679
+    }
+   }
+  },
+  "ovid-fasti": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "hexameter": {
+     "syllables": 6954,
+     "syllables_right": 6087,
+     "words": 5286,
+     "words_right": 3566,
+     "words_syllable_count_wrong": 930
+    },
+    "pentameter": {
+     "syllables": 5687,
+     "syllables_right": 4827,
+     "words": 4838,
+     "words_right": 3156,
+     "words_syllable_count_wrong": 892
+    }
+   }
+  },
+  "virgil-georgics": {
+   "language": "latin",
+   "reference": "pedecerto",
+   "role": "test",
+   "left_out": {},
+   "metres": {
+    "hexameter": {
+     "syllables": 12613,
+     "syllables_right": 11092,
+     "words": 9587,
+     "words_right": 6391,
+     "words_syllable_count_wrong": 1829
+    }
+   }
+  }
+ }
+}
