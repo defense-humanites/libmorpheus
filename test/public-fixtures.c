@@ -353,6 +353,12 @@ main(void)
       { "CONUERSIO", "conversio" }, { "Aduersus", "adversus" },
       { "Inuenitur", "invenio" }, { "SERUUS", "servus#1" },
       { "VIRTUSQUE", "virtus" }, { "QVAMVIS", "quamvis" },
+      /* Issue #156: one V is a consonant and another a vowel. */
+      { "QVAMDIV", "quamdiu" }, { "EQVITATV", "equitatus#1" },
+      { "QVERCV", "quercus" }, { "CIRCVITV", "circuitus#2" },
+      { "EVACVATVR", "evacuo" }, { "EVANVIT", "evanesco" },
+      { "EVANVITQVE", "evanesco" }, { "VOMVIT", "vomo" },
+      { "SVAVIS", "suavis" }, { "INDIVIDVA", "individuus" },
       /* In capitals, the proper noun does not hide the common word. */
       { "IAM", "jam" }, { "IAM", "Ia" }, { "IUS", "jus" },
       { "IVS", "jus" }, { "IUS", "Ius" }, { "CAUA", "cavus" },
