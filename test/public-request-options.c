@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #include <assert.h>
+#include <string.h>
+
 #include <morpheus/morpheus.h>
 
 #include "../src/morphlib/runtime_context_internal.h"
@@ -8,6 +10,40 @@
 #ifndef MORPHEUS_TEST_STEMLIB
 #error MORPHEUS_TEST_STEMLIB is required
 #endif
+
+/*
+ * A quick search finds the noun, and leaves out every verb, the one without
+ * augment too (issue #157). It still gives the verbs of a form that is
+ * nothing else. A name (*lu=sos) does not hide the verb that a capitalized
+ * word is in lowercase, but a lowercase noun does, capitalized or not.
+ */
+static void check_quick(morpheus_context *context)
+{
+  static const struct { const char *word; size_t verbs; size_t others; }
+  cases[]={{"li/qou",0,1},{"filw=n",0,1},{"lu/omen",2,0},
+           {"*lu=se",1,1},{"*li/qou",0,1}};
+  morpheus_result *result=NULL;
+  size_t i;
+  size_t j;
+
+  for(i=0;i!=sizeof cases/sizeof cases[0];i++) {
+    size_t verbs=0;
+    size_t count;
+    assert(morpheus_analyze(context,(const uint8_t *)cases[i].word,
+                            strlen(cases[i].word),MORPHEUS_OPTION_QUICK,
+                            &result)==MORPHEUS_OK);
+    count=morpheus_result_count(result);
+    for(j=0;j!=count;j++) {
+      morpheus_analysis analysis={.struct_size=sizeof analysis};
+      assert(morpheus_result_get(result,j,&analysis)==MORPHEUS_OK);
+      verbs+=analysis.part_of_speech==MORPHEUS_PART_OF_SPEECH_VERB;
+    }
+    assert(cases[i].verbs ? verbs>=cases[i].verbs : !verbs);
+    assert(cases[i].others ? count-verbs>=cases[i].others : count==verbs);
+    morpheus_result_free(result);
+    result=NULL;
+  }
+}
 
 int main(void)
 {
@@ -51,6 +87,8 @@ int main(void)
   assert(morpheus_result_count(result)>0);
   morpheus_result_free(result);
   result=NULL;
+
+  check_quick(context);
 
   assert(morpheus_analyze(context,word,sizeof word-1,UINT64_C(1)<<63,
                           &result)==MORPHEUS_INVALID_ARGUMENT);

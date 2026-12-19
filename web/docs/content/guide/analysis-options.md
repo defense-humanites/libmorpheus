@@ -126,7 +126,7 @@ The option does not act on the loss of the augment, which the analyzer admits fo
 | --- | --- |
 | :n[Option.VERBS_ONLY / MorpheusOption.VerbsOnly / verbsOnly / MORPHEUS_OPTION_VERBS_ONLY] | Returns only the analyses of verbs. |
 | :n[Option.NO_CRASIS / MorpheusOption.NoCrasis / noCrasis / MORPHEUS_OPTION_NO_CRASIS] | Does not undo crasis: κἀγώ has no analysis. |
-| :n[Option.QUICK / MorpheusOption.Quick / quick / MORPHEUS_OPTION_QUICK] | Stops at the first part of the dictionary that has the form: φιλῶν is then a noun, and the verbs that it may come from are left out. |
+| :n[Option.QUICK / MorpheusOption.Quick / quick / MORPHEUS_OPTION_QUICK] | Stops at the first part of the dictionary that has the form: φιλῶν is then a noun, and the verbs that it may come from are left out. The other spellings that the analyzer tries, such as the lowercase one of a capitalized word, each have their own search: *Ξάνθου* is the name Ξάνθος, and still the verb ξανθόω. |
 | :n[Option.HQ_DICTIONARY / MorpheusOption.HqDictionary / hqDictionary / MORPHEUS_OPTION_HQ_DICTIONARY] | Reads another dictionary, whose files neither dataset holds: the call fails without them. |
 
 ## For running text

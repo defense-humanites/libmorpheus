@@ -5,6 +5,7 @@
 #include "latin_spelling_internal.h"
 static int check_spellings(gk_word *, int, int, int);
 static int checkstring4(gk_word *);
+static int quick_search_is_over(gk_word *);
 static void add_apostrvowel(char *, char *, char *);
 static int set_prefixed_workword(gk_word *, const char *, const char *);
 /*
@@ -199,6 +200,29 @@ static int check_crasis_in_any_case(gk_word *Gkword)
 	return(rval);
 }
 
+/*
+ * Whether a quick search has its answer, a noun or another word that is no
+ * verb, and leaves out the verbs of the same spelling. A capitalized word is
+ * also a lowercase one: a name, *lu=sos, does not hide the verb, lu=se.
+ */
+static int quick_search_is_over(gk_word *Gkword)
+{
+	const int both_cases = rawword_of(Gkword)[0] == BETA_UCASE_MARKER &&
+		! (prntflags_of(Gkword) & STRICT_CASE);
+	int over = 0;
+	int i;
+
+	if( ! get_quickflag() ) return(0);
+	for(i=0;i<totanal_of(Gkword);i++) {
+		gk_analysis *found = analysis_of(Gkword)+i;
+
+		if( stemtype_of(found) & PPARTMASK ) return(0);
+		if( ! both_cases || workword_of(found)[0] != BETA_UCASE_MARKER )
+			over = 1;
+	}
+	return(over);
+}
+
 int checkstring2(gk_word *Gkword)
 {
 	int rval;
@@ -217,6 +241,13 @@ printf("rval %d raw [%s] work [%s]\n", rval , rawword_of(Gkword) , workword_of(G
 */
 
 	if( cur_lang() == LATIN )  return(totanal_of(Gkword));
+
+	/*
+	 * What follows looks for verbs without augment. A quick search leaves
+	 * the verbs out once it has found another word, see checkword().
+	 */
+	if( quick_search_is_over(Gkword) )
+		return(totanal_of(Gkword));
 
 	if( (d=AndDialect(dialect_of(Gkword),(Dialect)(HOMERIC|IONIC))) >= 0 ||
 		! (dialect_of(Gkword) & PROSE) ) {
