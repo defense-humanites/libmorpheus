@@ -46,6 +46,12 @@ the corpus.
   of the production graph's staging corrections, but for six that would give
   wrong forms. Over the coverage corpora, 10 more words have an analysis; none
   loses one.
+- Two more Latin corrections: the impersonal passive of *eo* (*itur*, *eatur*,
+  *ibitur*, *iretur*) was marked for compounds only (`latin-mislabeled-records`),
+  and the record of *ens*, *entis* had an empty stem, which the indexer left out
+  (`latin-empty-stem`). Over the coverage corpora, 21 more words have an
+  analysis; over six annotated corpora, 494, most of them *ens* in Thomas
+  Aquinas. None loses one.
 - The generation index has the same Greek corrections, and a new digest
   (`25ec6c82…` instead of `8ba328ca…`): prepare it again with `--with-gener`.
   The Python command refuses the former one.

@@ -306,6 +306,39 @@ Perseids has not been told.
   (*paterfamilias* for *familia*, *onagrus* for *onager*, *Spintherus* for
   *Spinther*). No word loses an analysis or its lemma.
 
+## `latin-mislabeled-records`
+
+**The error.** `stemsrc/vbs.irreg` marks four forms of *eo* `comp_only`, for its
+compounds only: *itur*, *eatur*, *ibitur*, *iretur*. The simple verb has them
+too, as its impersonal passive (*sic itur ad astra*), and the data give it
+*ibatur* without the mark. The analyzer read *aditur* and *reditur*, but not
+*itur*.
+
+**The correction** takes the mark off these four entries of `steminds/vbind`,
+and computes `vbind.lindex` again (same keys and offsets as the published one
+when nothing changes, as for `nomind.lindex`).
+
+## `latin-empty-stem`
+
+**The error.** The record of *ens*, *entis* in `stemsrc/ls.nom` has an empty
+stem (`:no:` followed by its class, `ens_entis`), so that the indexer gave it no
+entry, and no form of the word has an analysis.
+
+**The correction** gives `steminds/nomind` its forms as whole words, as the
+index has for *paterfamilias* or *Argos*: the endings of
+`endtables/source/ens_entis.end` and of `basics/decl3_i.end` that a neuter takes
+(*ens*, *entis*, *enti*, *ente*, *entia*, *entium*, *entum*, *entibus*). The rule
+checks the record by its line and digest.
+
+**Effect of both**, after the two corrections above:
+
+- Over the coverage corpora, 21 more words have an analysis, all of them forms
+  of *eo* (*itur*, *eatur*, *iretur*, one of them in Caesar); none loses one.
+- Over the six annotated corpora, 494 words gain their first analysis, 480 of
+  them with the lemma that the annotators chose: 455 forms of *ens*, nearly all
+  in Thomas Aquinas, and 25 of *eo*. The other 14 are forms of *ens* that the
+  annotators gave to *sum*. No word loses an analysis or its lemma.
+
 ## Adding a correction
 
 1. Establish the error and its correction from the sources themselves, and measure
