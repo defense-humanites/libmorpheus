@@ -6,8 +6,8 @@ Usage: latin-analysis-data-corrections.py LIBRARY SOURCE_DIR WORK_DIR
 
 The Python package corrects the Perseids Latin data in this repository as it
 does at acquisition, and the engine reads them: each class that had no table of
-endings must give the analyses that it lacked, and the words of the other
-classes must keep theirs. The files the rule reads are those of the pinned
+endings, and each record whose class the data do not know, must give the
+analyses that it lacked, and the words of the other classes must keep theirs. The files the rule reads are those of the pinned
 archive; four other Latin source files of this repository differ from it, and
 the rule reads none of them.
 """
@@ -30,9 +30,18 @@ WORDS = {
     's_dis_adj, vecors': ('vecors', ('vecors', 'vecordem')),
     'aLs_aris': ('semimas', ('semimas', 'semimaris')),
     'as_anis': ('Melas', ('Melas', 'Melanis', 'Melanem')),
+    # Records whose class the data do not know, given back their class.
+    'eLr_eLis, crater': ('crater', ('crateres', 'craterem')),
+    'eLr_eLis, stater': ('stater', ('staterem', 'stateres')),
+    'er_i, onager': ('onager', ('onagri', 'onagrum')),
+    '0_e, albicolor': ('albicolor', ('albicoloris', 'albicolorem')),
+    'irreg_decl3, paterfamilias': ('familia', ('paterfamilias', 'matresfamilias')),
+    'iregg_decl3, Abel': ('Abel', ('Abel',)),
 }
 # What two wrong entries of the index would give, and must not.
-LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi')
+LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi',
+            # and what the staging corrections left out would give.
+            'progenri', 'Liberttatis', 'Thelyphrontis')
 # Words of other classes, whose analyses must not change.
 UNCHANGED = ('miles', 'militibus', 'Mela', 'concordia', 'socordia', 'merces', 'mercedis', 'mercem', 'rex', 'amicus', 'arbor')
 
@@ -42,7 +51,7 @@ files = {path.relative_to(published).as_posix(): path.read_bytes()
          for path in sorted(published.rglob('*')) if path.is_file()}
 corrected, receipt = _correct_dataset(files, {}, definition.name, definition.corrections)
 assert receipt['count'] == len(definition.corrections.files), receipt
-assert receipt['names'] == ['latin-classes-without-endings'], receipt
+assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-classes'], receipt
 
 shutil.rmtree(work, ignore_errors=True)
 for name, tree in (('published', files), ('corrected', corrected)):

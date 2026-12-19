@@ -345,7 +345,7 @@ test("the Latin corrections change the pinned files and no other", async () => {
   const dependencies = { datasets: { perseids: definition }, fetch: async () => new Response(archive) };
   await withOutput("latin-corrected", async (output) => {
     const receipt = await acquireMorpheusDataWithDependencies({ dataset: "perseids", output, languages: ["lat"] }, dependencies);
-    assert.deepEqual(receipt.corrections.names, ["latin-classes-without-endings"]);
+    assert.deepEqual(receipt.corrections.names, ["latin-classes-without-endings", "latin-unknown-classes"]);
     const pins = Object.entries(definition.corrections.files);
     assert.equal(receipt.corrections.count, pins.length);
     for (const [path, pin] of pins) assert.equal(sha256(await readFile(join(output, "Latin", path))), pin, path);
