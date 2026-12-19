@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Tries the published Python and Node.js packages on Windows, in WSL 2, as the
+# call for testers of issue 131 describes. It installs nothing from the
+# repository, and no release depends on it.
+
+name: Published packages in WSL
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 3 * *'
+  pull_request:
+    paths:
+      - .github/workflows/windows-wsl.yml
+      - test/wsl-smoke.sh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wsl:
+    name: WSL 2, Ubuntu 24.04
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DISTRIBUTION: Ubuntu-24.04
+      # wsl.exe writes UTF-16 otherwise.
+      WSL_UTF8: 1
+    steps:
+      - name: Keep the line endings of the test script
+        run: git config --global core.autocrlf false
+
+      - name: Check out the test script
+        uses: actions/checkout@v5
+
+      - name: Describe the host
+        run: |
+          wsl --version
+          wsl --status
+          (Get-CimInstance Win32_OperatingSystem).Caption
+
+      - name: Install the distribution
+        run: |
+          wsl --install $env:DISTRIBUTION --no-launch
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          wsl --list --verbose
+
+      - name: Install what Ubuntu lacks
+        run: |
+          wsl -d $env:DISTRIBUTION -u root -- bash -c 'apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -yq python3-venv curl xz-utils'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Try the packages in the file system of Linux
+        run: |
+          wsl -d $env:DISTRIBUTION -u root -- bash test/wsl-smoke.sh /root/morpheus-test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Try the packages in the file system of Windows
+        run: |
+          wsl -d $env:DISTRIBUTION -u root -- bash test/wsl-smoke.sh /mnt/c/morpheus-test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
