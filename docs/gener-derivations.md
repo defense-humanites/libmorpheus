@@ -158,7 +158,7 @@ returns nothing, as analysis attributes nothing to them.
 ### Measures
 
 Over the 49 corpus sources, the default preparation gives 177,672 records in
-106,080 lemmas, against 129,097 records in 106,422 lemmas for the historical
+106,081 lemmas, against 129,097 records in 106,422 lemmas for the historical
 one, and keeps 2,849 compound-only records under 509 reserved keys: 349 of
 these lemmas have no other record, 160 keep their others.
 

@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { gunzip } from "node:zlib";
 
-import { declareMissingClasses } from "./analysis-corrections.js";
+import { correctGreekData } from "./analysis-corrections.js";
 import { parseTarArchive } from "./archive.js";
 import { MORPHEUS_DATA_SCHEMA_VERSION, MORPHEUS_DATASETS } from "./data-manifest.js";
 import { prepareGenerIndex } from "./gener-runtime.js";
@@ -110,7 +110,7 @@ function correctDataset({ files, sources }, { name, corrections }) {
   const relative = new Map(
     [...files].filter(([path]) => path.startsWith(prefix)).map(([path, content]) => [path.slice(prefix.length), content]),
   );
-  const corrected = declareMissingClasses(relative, sources);
+  const corrected = correctGreekData(relative, sources);
   verifyPins(corrected, corrections.files, `${name} corrected file`);
   const written = [...corrected].map(([path, content]) => [`${prefix}${path}`, content]);
   return {

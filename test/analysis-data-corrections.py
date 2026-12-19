@@ -6,7 +6,8 @@ Usage: analysis-data-corrections.py LIBRARY SOURCE_DIR GENER_INDEX WORK_DIR
 
 The Python package corrects the pinned Alpheios data as it does at
 acquisition, and the engine reads them: each corrected class must give the
-analyses that it lacked, and the paradigm that generation skipped.
+analyses that it lacked, and the paradigm that generation skipped, and each
+corrected record and compound verb its new reading.
 """
 from pathlib import Path
 import shutil
@@ -28,6 +29,24 @@ WORDS = {
     'wCs_w': ('o)rfw/s', ('o)rfw=|',)),
     'wn_nos_irr': ('*)apo/llwn', ('*)apo/llwnos', '*)apo/llwni', '*)apo/llwna', '*)/apollon')),
 }
+# Compound verbs that the search missed, or whose key was misspelled: a form,
+# the lemma with the data as published, and the corrected one.
+COMPOUNDS = (
+    ('e)ce/deire', 'e)k-de/rw', 'e)kde/rw'),
+    ('paremba/llein', 'para/-e)mba/llw', 'paremba/llw'),
+    ('e)cagi/zei', 'e)k-a(gi/zw', 'e)cagi/zw'),
+    ('e)gce/ei', 'e)ncu/w', 'e)gce/w'),
+)
+# Corrected records: a form, its lemma, and the reading, as its dialects and
+# whether it is enclitic, that it had and that it has now.
+RECORDS = (
+    ('new/n', 'nau=s', (('attic',), False), None),
+    ('new=n', 'nau=s', None, (('attic',), False)),
+    ('kauxo/s', 'xalko/s', ((), False), None),
+    ('kauxo/s', 'kauxo/s', None, ((), False)),
+    ('a)/tta', 'tis', (('epic',), True), (('attic',), False)),
+    ('e)/asi', 'ei)mi/', (('epic',), True), (('epic',), False)),
+)
 UNCHANGED = ('*kai=sar', '*kai/saros')
 
 definition = DATASETS['alpheios']
@@ -67,10 +86,23 @@ with m.Library(library_path) as library:
             check(new.skipped_records < old.skipped_records, f'{name}: {lemma} still skips {new.skipped_records} records')
             for form in sorted(gained):
                 check(lemma in lemmas(after, form), f'{name}: generated {form} does not analyze back to {lemma}')
+        for form, error, lemma in COMPOUNDS:
+            check(lemmas(before, form) >= {error} and lemma not in lemmas(before, form), f'{form} gave {sorted(lemmas(before, form))}')
+            check(lemma in lemmas(after, form) and error not in lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}')
+            check(form in {generation.surface.replace('^', '').replace('_', '') for generation in after.generate(lemma)}, f'{lemma} does not generate {form}')
+        for form, lemma, old, new in RECORDS:
+            readings = [{(reading.dialects, 'enclitic' in map(str, reading.morph_flags))
+                         for reading in context.analyze(form) if reading.lemma == lemma} for context in (before, after)]
+            check(old is None or old in readings[0] - readings[1], f'{form} of {lemma}: {readings} should lose {old}')
+            check(new is None or new in readings[1] - readings[0], f'{form} of {lemma}: {readings} should gain {new}')
+        # An uncontracted subjunctive is a form of the dialects.
+        for context, ordinary in ((before, True), (after, False)):
+            readings = [reading for reading in context.analyze('fane/wsi') if reading.lemma == 'fai/nw']
+            check(readings and any(not reading.dialects for reading in readings) == ordinary, f'fane/wsi: {readings}')
         lemma, form = UNCHANGED
         check(lemmas(after, form) == lemmas(before, form) and lemma in lemmas(after, form), f'{form} changes')
         check(after.generate(lemma) == before.generate(lemma), f'the paradigm of {lemma} changes')
 
 if failures:
     sys.exit('\n'.join(failures))
-print(f'{len(WORDS)} classes analyzed and generated')
+print(f'{len(WORDS)} classes, {len(COMPOUNDS)} compound verbs, and {len(RECORDS)} records read as corrected')
