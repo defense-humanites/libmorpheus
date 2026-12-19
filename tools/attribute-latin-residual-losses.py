@@ -272,6 +272,10 @@ def prepare(args):
                 screen.blocks(args.witness.read_bytes()), rows, entries, screen.first.review.projection.normalize)
             if report['beyond_baseline']['forms_recognized_beyond_the_baseline'] != comparison['counts']['absent_curated__recognized_rebuilt']:
                 raise ValueError('forms beyond the baseline differ from the baseline comparison')
+        if getattr(args, 'annotated_corpora', None) is not None:
+            corpora = sibling('measure-latin-annotated-corpora')
+            report['annotated_corpora'] = corpora.measure(
+                args.annotated_corpora, corpora.reader_lemmas(readers['baseline']), corpora.reader_lemmas(readers['after']))
     finally:
         for reader in readers.values():
             reader.close()
@@ -303,6 +307,8 @@ def main():
                         help='add the measures of the policy decisions 1 and 2 over the completely lost forms')
     parser.add_argument('--beyond-baseline', action='store_true',
                         help='add the classes of the forms the candidate recognizes and the baseline does not')
+    parser.add_argument('--annotated-corpora', type=Path,
+                        help='directory of the pinned annotated corpora, one folder per corpus: add the measure of recognition and lemma on them')
     args = parser.parse_args()
     previous = os.umask(0o077)
     try:

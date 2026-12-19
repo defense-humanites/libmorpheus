@@ -5,10 +5,11 @@ name: Latin residual loss attribution
 # each qualified candidate by hash) and changes nothing. By default it reads
 # the extended candidate, the combination followed by its extensions, and adds
 # the measures of the policy decisions 1 and 2; the other choice reads the
-# combination alone, as the earlier receipts did. It runs on manual dispatch
-# only (it has run once, so GitHub lists it for dispatch); editing this file
-# does not launch a run, and the concurrency group cancels a run superseded
-# by a newer dispatch.
+# combination alone, as the earlier receipts did. The extended candidate is
+# also measured on pinned annotated corpora, fetched here and never kept. It
+# runs on manual dispatch only (it has run once, so GitHub lists it for
+# dispatch); editing this file does not launch a run, and the concurrency
+# group cancels a run superseded by a newer dispatch.
 on:
   workflow_dispatch:
     inputs:
@@ -160,6 +161,23 @@ jobs:
           PY
           python3 tools/prepare-latin-listall.py \
             --archive "$RUNNER_TEMP/combined-listall.zip" --output "$RUNNER_TEMP/combined-listall"
+      - name: Fetch the pinned annotated corpora
+        if: inputs.candidate == 'extended'
+        run: |
+          set -euo pipefail
+          exec 2> >(tee -a "$RUNNER_TEMP/steps.err" >&2)
+          python3 - <<'PY'
+          import importlib.util, os, subprocess
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('corpora', 'tools/measure-latin-annotated-corpora.py')
+          corpora = importlib.util.module_from_spec(spec); spec.loader.exec_module(corpora)
+          root = Path(os.environ['RUNNER_TEMP']) / 'annotated-corpora'
+          for name, corpus in corpora.CORPORA.items():
+              target = str(root / name)
+              subprocess.run(['git', 'clone', '--quiet', '--filter=blob:none', '--no-checkout', corpus['repository'], target], check=True)
+              subprocess.run(['git', '-C', target, 'sparse-checkout', 'set', '--no-cone', *('/' + f for f in corpus['files'])], check=True)
+              subprocess.run(['git', '-C', target, 'checkout', '--quiet', corpus['commit']], check=True)
+          PY
       - name: Attribute the residual losses of the candidate privately
         env:
           CANDIDATE: ${{ inputs.candidate }}
@@ -168,7 +186,8 @@ jobs:
           exec 2> >(tee -a "$RUNNER_TEMP/steps.err" >&2)
           umask 077
           case "$CANDIDATE" in
-            extended) options=(--extended --open-decisions --beyond-baseline) ;;
+            extended) options=(--extended --open-decisions --beyond-baseline
+                               --annotated-corpora "$RUNNER_TEMP/annotated-corpora") ;;
             combination) options=() ;;
             *) echo "unknown candidate: $CANDIDATE" >&2; exit 2 ;;
           esac
@@ -181,6 +200,7 @@ jobs:
           "$RUNNER_TEMP/lexical-python/bin/python" test/extend-latin-cited-witness-records.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/measure-latin-open-decisions.py
           "$RUNNER_TEMP/lexical-python/bin/python" test/measure-latin-beyond-baseline.py
+          "$RUNNER_TEMP/lexical-python/bin/python" test/measure-latin-annotated-corpora.py
           "$RUNNER_TEMP/lexical-python/bin/python" tools/attribute-latin-residual-losses.py \
             --candidate "$RUNNER_TEMP/qualified-candidate/candidate.stems" \
             --headers "$RUNNER_TEMP/compounds/Latin.headers.jsonl" \
