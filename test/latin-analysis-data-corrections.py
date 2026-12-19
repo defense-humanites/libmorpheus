@@ -85,6 +85,8 @@ with m.Library(library_path) as library:
                 check(lemma in lemmas(after, form), f'{name}: {form} gives {sorted(lemmas(after, form))}, not {lemma}')
         for form in LEFT_OUT:
             check(not lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}')
+        # A second record of Anio, without its mark, would replace the right one.
+        check(after.analyze('Anienem') == before.analyze('Anienem') != (), 'Anienem changes')
         for form in UNCHANGED:
             gained = lemmas(after, form) - lemmas(before, form)
             check(lemmas(before, form) <= lemmas(after, form), f'{form} loses a lemma')

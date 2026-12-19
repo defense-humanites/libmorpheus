@@ -495,7 +495,7 @@ function completeLatinClasses(files) {
 /**
  * Latin records whose class the data do not know, by file, line and digest of
  * the line, with the class that they mean: a misspelling of a declared class
- * (`eLr_eLis`, `iregg_decl3`, `o_enis`) or a name that no table has for a
+ * (`eLr_eLis`, `iregg_decl3`, `c_cis`) or a name that no table has for a
  * declared class of the same paradigm (`0_e` for the adjectives in -color, like
  * par, vigil; `er_i` for onager, onagri; `e_ae` for Greek names in -e, -es).
  * The indexer kept their entries and dropped the class, so that no ending joins
@@ -551,7 +551,6 @@ const LATIN_RECORDS = [
   ["stemsrc/ls.nom", 221016, "e97cfa5617e13a8aec32aa9a341c70f8fef72960b7bc9e1a432d0fcec66a74f7", "eLr_eLris"],
   ["stemsrc/nom.04", 162, "b0b004339d7bab7b045e94de667db5a4d953229501a5bf2e4af5361ef7b13277", "as_ae"],
   ["stemsrc/nom.04", 217, "793bd27ece3ac9ed04e11e89615f5d1fe36b3c67ed86cc5d569984c351ee098f", "as_ae"],
-  ["stemsrc/nom.cic.pname", 832, "e5ad946b386145bad29af57aab78bf4cc373fdd3fec1fd528820270afb9db22c", "o_eLnis"],
   ["stemsrc/nom.cic.pname", 949, "971bf74d81d21110d729242494653d213018a534b4c8c0e44ac31105b7122e30", "e_es"],
   ["stemsrc/nom.latin.bas", 669, "0b20720d627460028327c61edded99b409632510f199daac41aeb71df4e75398", "irreg_nom3"],
   ["stemsrc/nom.latin.bas", 670, "5a8caf0747556f4cc8186d342cc3874026e340a15ab60c9f31dd45447dfd2e24", "irreg_nom3"],

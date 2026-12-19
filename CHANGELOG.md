@@ -38,13 +38,13 @@ the corpus.
   *concors*, *socors*, *vecors*, *Melas* and *semimas* had no analysis. Over the Latin words
   of the coverage corpora, 33 gain their first analysis and none loses one; over
   six annotated corpora, 103 more words have the lemma the annotators chose.
-- A second Latin correction (`latin-unknown-classes`) gives 54 records the
+- A second Latin correction (`latin-unknown-classes`) gives 53 records the
   class that they mean: a misspelled class name, or a name that no table has for
   a declared class of the same paradigm. The 2018 indexer had dropped their
   class, so that *crater*, *stater*, *onager*, *character*, the adjectives in
   *-color* and *paterfamilias* had no analysis. These are the type substitutions
-  of the production graph's staging corrections, but for six that would give
-  wrong forms. Over the coverage corpora, 10 more words have an analysis; none
+  of the production graph's staging corrections, but for seven that would
+  give wrong forms or lose a mark. Over the coverage corpora, 10 more words have an analysis; none
   loses one.
 - Two more Latin corrections: the impersonal passive of *eo* (*itur*, *eatur*,
   *ibitur*, *iretur*) was marked for compounds only (`latin-mislabeled-records`),
