@@ -1606,6 +1606,25 @@ if(BUILD_TESTING)
     COMMAND morpheus_analysis_stats_context_test
   )
   add_executable(
+    morpheus_analysis_merge_order_test
+    test/analysis-merge-order.c
+  )
+  target_link_libraries(
+    morpheus_analysis_merge_order_test
+    PRIVATE
+      morpheus_anal
+      morpheus_gener
+      morpheus_gkends
+      morpheus_gkdict
+      morpheus_morphlib
+      morpheus_greeklib
+      morpheus_build_options
+  )
+  add_test(
+    NAME analysis_merge_order
+    COMMAND morpheus_analysis_merge_order_test
+  )
+  add_executable(
     morpheus_ending_workspace_context_test
     test/ending-workspace-context.c
   )
@@ -1644,6 +1663,7 @@ if(BUILD_TESTING)
     analysis_output_context stem_buffer_context irregular_buffer_context
     crasis_option_context quick_option_context ending_match_context suffix_stream_context
     ending_store_context end_index_context analysis_stats_context
+    analysis_merge_order
     ending_workspace_context dialect_option_context
     PROPERTIES ENVIRONMENT "MORPHLIB=${PROJECT_SOURCE_DIR}/stemlib"
   )
