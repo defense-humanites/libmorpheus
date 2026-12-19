@@ -60,7 +60,8 @@ static meter_move end_word_hexameter(prosody_language language, int state)
   const int place=state-seen;
   int cost=0;
 
-  /* Hermann's bridge: no word ends inside the dactyl of the fourth foot. */
+  /* Hermann's bridge: no word ends between the two light syllables of the fourth
+   * foot. */
   if(language == PROSODY_GREEK && place == 3*3+2) cost=350;
   if(place == 2*3+1 || place == 2*3+2 || place == 3*3+1)
     return(to(place+CAESURA,cost,0));
@@ -109,7 +110,9 @@ static size_t read_trimeter(int state, int heavy, meter_move moves[2])
     moves[0]=to(next,0,metron);
     moves[1]=to(seen+RESOLVED+element,element ? 600 : 300,metron);
     return(2);
-  default: return(one(to(seen+RESOLVED+element,300,metron),moves));
+  default:
+    return(one(to(seen+RESOLVED+element,element == 5 ? 300 : 450,metron),
+               moves));
   }
 }
 
@@ -145,12 +148,12 @@ meter_move meter_finish(meter_kind meter, prosody_language language, int state)
   switch(meter) {
   case METER_HEXAMETER:
     if(state-(seen ? CAESURA : 0) != 5*3+1) return(refused);
-    return(to(state,seen ? 0 : 350,6));
+    return(to(state,seen ? 0 : 450,6));
   case METER_PENTAMETER:
     return(state == 5*3 ? to(state,0,6) : refused);
   case METER_IAMBIC_TRIMETER:
     if(state-(seen ? CAESURA : 0) != 11) return(refused);
-    return(to(state,seen ? 0 : 250,3));
+    return(to(state,seen ? 0 : 400,3));
   default: return(refused);
   }
 }

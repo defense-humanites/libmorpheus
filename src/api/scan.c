@@ -123,11 +123,13 @@ static morpheus_status read_word(morpheus_context *context,
       const morpheus_analysis *analysis=result->analyses+i;
       prosody_reading reading;
       size_t j;
-      if(!prosody_align(language,word,analysis->workword,analysis->preverb,
+      if(!prosody_align(language,word,analysis->workword,analysis->lemma,
+                        analysis->preverb,
                         analysis->crasis[0] != 0,&reading)) continue;
       reading.cost=foreign_cost(language,style,analysis->dialect);
       for(j=0;j<*count;j++)
         if(!memcmp(readings[j].marks,reading.marks,sizeof reading.marks) &&
+           !memcmp(readings[j].apart,reading.apart,sizeof reading.apart) &&
            readings[j].closed_prefix == reading.closed_prefix &&
            readings[j].capital == reading.capital) break;
       if(j == *count) readings[(*count)++]=reading;
@@ -251,10 +253,12 @@ static prosody_closure closure_after(const prosody_variant *variant,
 {
   if(index+1 < variant->count)
     return((prosody_closure)variant->nuclei[index].closure);
+  if(variant->elided && prosody_before_vowel(next))
+    return((prosody_closure)variant->coda_closure);
   if(variant->coda >= 2) return(PROSODY_CLOSED);
   if(next == PROSODY_BEFORE_EST && (!variant->coda || variant->final_m))
     return(PROSODY_CLOSED);
-  if(next == PROSODY_BEFORE_VOWEL || next == PROSODY_BEFORE_EST)
+  if(prosody_before_vowel(next) || next == PROSODY_BEFORE_EST)
     return(variant->coda && !variant->final_m ? PROSODY_ONE_CONSONANT :
                                                 PROSODY_NO_CONSONANT);
   if(next == PROSODY_BEFORE_NOTHING)
@@ -262,6 +266,7 @@ static prosody_closure closure_after(const prosody_variant *variant,
   if(variant->coda) return(PROSODY_CLOSED);
   switch(next) {
   case PROSODY_BEFORE_STOP_AND_LIQUID: return(PROSODY_STOP_AND_LIQUID);
+  case PROSODY_BEFORE_VOICED_AND_LIQUID: return(PROSODY_VOICED_AND_LIQUID);
   case PROSODY_BEFORE_CLUSTER:
   case PROSODY_BEFORE_S_CLUSTER: return(PROSODY_CLOSED);
   default: return(PROSODY_ONE_CONSONANT);
@@ -285,6 +290,11 @@ static void judge_vowel(morpheus_syllable *syllable,
     syllable->quantity=MORPHEUS_QUANTITY_UNKNOWN;
 }
 
+static int is_long(const prosody_nucleus *nucleus)
+{
+  return(nucleus->long_cost < nucleus->short_cost);
+}
+
 /* What the weight that the meter wants adds to it. */
 static void explain_weight(morpheus_syllable *syllable,
                            const prosody_nucleus *nucleus,
@@ -294,20 +304,19 @@ static void explain_weight(morpheus_syllable *syllable,
   const int heavy=syllable->weight == MORPHEUS_WEIGHT_HEAVY;
   const int weak=nucleus->reason >= PROSODY_BY_SILENCE ||
                  nucleus->long_cost == nucleus->short_cost;
-  const int is_long=nucleus->long_cost < nucleus->short_cost;
+  const int long_vowel=is_long(nucleus);
 
   if(closure == PROSODY_STOP_AND_LIQUID ||
      closure == PROSODY_VOICED_AND_LIQUID)
     syllable->flags|=MORPHEUS_SYLLABLE_STOP_AND_LIQUID;
   if(closure == PROSODY_CLOSED && heavy)
     syllable->flags|=MORPHEUS_SYLLABLE_CLOSED;
-  if(closure == PROSODY_NO_CONSONANT && final &&
-     next == PROSODY_BEFORE_VOWEL)
+  if(closure == PROSODY_NO_CONSONANT && final && prosody_before_vowel(next))
     syllable->flags|=MORPHEUS_SYLLABLE_HIATUS;
   if(heavy) {
-    if(closure == PROSODY_CLOSED || (is_long && !weak)) return;
+    if(closure == PROSODY_CLOSED || (long_vowel && !weak)) return;
     if(closure >= PROSODY_STOP_AND_LIQUID) {
-      if(!is_long) syllable->flags|=MORPHEUS_SYLLABLE_CLOSED;
+      if(!long_vowel) syllable->flags|=MORPHEUS_SYLLABLE_CLOSED;
       return;
     }
     if(weak) {
@@ -317,20 +326,60 @@ static void explain_weight(morpheus_syllable *syllable,
     return;
   }
   if(closure == PROSODY_CLOSED) {
+    /* Before *za/kunqos and *ska/mandros. */
     syllable->flags|=MORPHEUS_SYLLABLE_SHORTENED;
     return;
   }
   if(weak) {
-    if(is_long || nucleus->long_cost == nucleus->short_cost ||
+    if(long_vowel || nucleus->long_cost == nucleus->short_cost ||
        nucleus->reason == PROSODY_BY_NOTHING) {
       syllable->quantity=MORPHEUS_QUANTITY_SHORT;
       syllable->evidence=MORPHEUS_EVIDENCE_METER;
     }
     return;
   }
-  if(is_long)
+  if(long_vowel)
     syllable->flags|=closure == PROSODY_NO_CONSONANT ?
         MORPHEUS_SYLLABLE_CORREPTION : MORPHEUS_SYLLABLE_SHORTENED;
+}
+
+static int same_vowels(const prosody_variant *a, const prosody_variant *b)
+{
+  size_t i;
+  if(a->count != b->count || a->onset != b->onset) return(0);
+  for(i=0;i<a->count;i++)
+    if(a->nuclei[i].first != b->nuclei[i].first ||
+       a->nuclei[i].last != b->nuclei[i].last ||
+       (a->nuclei[i].merge_cost < a->nuclei[i].split_cost) !=
+           (b->nuclei[i].merge_cost < b->nuclei[i].split_cost)) return(0);
+  return(1);
+}
+
+/* Whether readings that divide the word alike give a vowel two quantities. */
+static int readings_differ(const verse_word *word,
+                           const prosody_variant *chosen, size_t index)
+{
+  size_t i;
+  for(i=0;i<word->count;i++)
+    if(same_vowels(chosen,word->variants+i) &&
+       is_long(&word->variants[i].nuclei[index]) !=
+           is_long(&chosen->nuclei[index])) return(1);
+  return(0);
+}
+
+/* Two vowels in one syllable: a diphthong that the spelling leaves in doubt, or
+ * a synizesis, for which there is no evidence but the meter. */
+static void join_vowels(morpheus_syllable *syllable,
+                        const prosody_nucleus *first, uint8_t fate)
+{
+  syllable->quantity=MORPHEUS_QUANTITY_LONG;
+  if(first->split_cost) {
+    syllable->evidence=MORPHEUS_EVIDENCE_SPELLING;
+    return;
+  }
+  syllable->flags|=MORPHEUS_SYLLABLE_SYNIZESIS;
+  syllable->evidence=MORPHEUS_EVIDENCE_METER;
+  if(fate == VERSE_LIGHT) syllable->quantity=MORPHEUS_QUANTITY_UNKNOWN;
 }
 
 static morpheus_status fill_verse(scansion *destination, uint32_t meter,
@@ -365,10 +414,13 @@ static morpheus_status fill_verse(scansion *destination, uint32_t meter,
       closure=closure_after(variant,j,next);
       judge_vowel(syllable,nucleus,closure);
       syllable->foot=source->feet[vowel];
-      if(merged) {
-        syllable->quantity=MORPHEUS_QUANTITY_LONG;
-        syllable->evidence=MORPHEUS_EVIDENCE_SPELLING;
-        if(!first->split_cost) syllable->flags|=MORPHEUS_SYLLABLE_SYNIZESIS;
+      if(merged) join_vowels(syllable,first,source->fates[vowel]);
+      else if(readings_differ(text->sounding+i,variant,j) &&
+              (closure == PROSODY_CLOSED ||
+               source->fates[vowel] >= VERSE_DROPPED)) {
+        /* The verse chose a reading, but not for this vowel. */
+        syllable->quantity=MORPHEUS_QUANTITY_UNKNOWN;
+        syllable->evidence=MORPHEUS_EVIDENCE_READINGS;
       }
       switch(source->fates[vowel]) {
       case VERSE_DROPPED:
@@ -388,8 +440,13 @@ static morpheus_status fill_verse(scansion *destination, uint32_t meter,
       default:
         syllable->weight=source->fates[vowel] == VERSE_HEAVY ?
             MORPHEUS_WEIGHT_HEAVY : MORPHEUS_WEIGHT_LIGHT;
-        if(!merged) explain_weight(syllable,nucleus,closure,
-                                   j+1 == variant->count,next);
+        if(!merged)
+          explain_weight(syllable,nucleus,closure,j+1 == variant->count,next);
+        else if(closure == PROSODY_NO_CONSONANT && j+1 == variant->count &&
+                prosody_before_vowel(next))
+          syllable->flags|=syllable->weight == MORPHEUS_WEIGHT_LIGHT ?
+              MORPHEUS_SYLLABLE_HIATUS|MORPHEUS_SYLLABLE_CORREPTION :
+              MORPHEUS_SYLLABLE_HIATUS;
         break;
       }
       vowel++;
@@ -427,18 +484,6 @@ static morpheus_status scan_verse(prosody_language language, uint32_t meter,
   }
   *result=owned;
   return(MORPHEUS_OK);
-}
-
-static int same_vowels(const prosody_variant *a, const prosody_variant *b)
-{
-  size_t i;
-  if(a->count != b->count || a->onset != b->onset) return(0);
-  for(i=0;i<a->count;i++)
-    if(a->nuclei[i].first != b->nuclei[i].first ||
-       a->nuclei[i].last != b->nuclei[i].last ||
-       (a->nuclei[i].merge_cost < a->nuclei[i].split_cost) !=
-           (b->nuclei[i].merge_cost < b->nuclei[i].split_cost)) return(0);
-  return(1);
 }
 
 /* The reading whose division into syllables is the likeliest, and the most
@@ -491,7 +536,6 @@ static void scan_plain_word(prosody_language language,
     const prosody_closure closure=closure_after(chosen,at,next);
     morpheus_syllable *syllable=syllables+(*count)++;
     prosody_costs costs={PROSODY_NEVER,PROSODY_NEVER,PROSODY_NEVER};
-    int differ=0;
     size_t j;
 
     place_syllable(syllable,written,text->places[index],first,nucleus);
@@ -507,14 +551,11 @@ static void scan_plain_word(prosody_language language,
       costs.heavy=least(costs.heavy,each.heavy);
       costs.light=least(costs.light,each.light);
       costs.dropped=least(costs.dropped,each.dropped);
-      if((variant->nuclei[at].long_cost < variant->nuclei[at].short_cost) !=
-         (nucleus->long_cost < nucleus->short_cost)) differ=1;
     }
     if(merged) {
-      syllable->quantity=MORPHEUS_QUANTITY_LONG;
-      syllable->evidence=MORPHEUS_EVIDENCE_SPELLING;
+      join_vowels(syllable,first,VERSE_HEAVY);
       i=at;
-    } else if(differ) {
+    } else if(readings_differ(word,chosen,at)) {
       syllable->quantity=MORPHEUS_QUANTITY_UNKNOWN;
       syllable->evidence=MORPHEUS_EVIDENCE_READINGS;
     }
@@ -530,7 +571,7 @@ static void scan_plain_word(prosody_language language,
        closure == PROSODY_VOICED_AND_LIQUID)
       syllable->flags|=MORPHEUS_SYLLABLE_STOP_AND_LIQUID;
     if(closure == PROSODY_NO_CONSONANT && at+1 == chosen->count &&
-       next == PROSODY_BEFORE_VOWEL)
+       prosody_before_vowel(next))
       syllable->flags|=MORPHEUS_SYLLABLE_HIATUS;
     if(costs.light-costs.heavy >= PLAIN_MARGIN) {
       syllable->weight=MORPHEUS_WEIGHT_HEAVY;

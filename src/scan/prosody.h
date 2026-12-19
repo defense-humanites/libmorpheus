@@ -75,12 +75,15 @@ typedef struct {
   int known;                           /* the analyzer gave this reading */
   int capital;
   size_t closed_prefix;                /* letters of a preverb that keeps its consonant */
+  /* Vowels that the reading keeps apart from the one before, as in *)atrei/+dhs,
+   * whether the text does or not. */
+  uint8_t apart[PROSODY_WORD_LETTERS];
   /* Letters that this reading marks long and another one leaves unmarked. */
   uint8_t disputed[PROSODY_WORD_LETTERS];
   int cost;
 } prosody_reading;
 
-/* Why a vowel is held to be long or short, the strongest reason first. */
+/* Why a vowel is held to be long or short. */
 typedef enum {
   PROSODY_BY_TEXT,
   PROSODY_BY_SPELLING,
@@ -95,7 +98,7 @@ typedef enum {
   PROSODY_NO_CONSONANT,
   PROSODY_ONE_CONSONANT,
   PROSODY_STOP_AND_LIQUID,       /* may begin the next syllable: pa-tris */
-  PROSODY_VOICED_AND_LIQUID,     /* seldom does: bl, gl, gm, gn, dm, dn */
+  PROSODY_VOICED_AND_LIQUID,     /* seldom does: bl, gl */
   PROSODY_GLIDE,                 /* the j of major, held for two */
   PROSODY_CLOSED
 } prosody_closure;
@@ -116,10 +119,12 @@ typedef struct {
 typedef enum {
   PROSODY_BEFORE_NOTHING,        /* the verse ends */
   PROSODY_BEFORE_VOWEL,
+  PROSODY_BEFORE_OU,             /* Greek ou or ei, which mh/ and h)\ join */
   PROSODY_BEFORE_CONSONANT,
   PROSODY_BEFORE_RHO,
   PROSODY_BEFORE_SONANT,         /* l m n s, and w */
   PROSODY_BEFORE_STOP_AND_LIQUID,
+  PROSODY_BEFORE_VOICED_AND_LIQUID,
   PROSODY_BEFORE_CLUSTER,
   PROSODY_BEFORE_S_CLUSTER,
   PROSODY_BEFORE_EST,            /* Latin est and es, which lose their vowel */
@@ -131,6 +136,8 @@ typedef struct {
   prosody_nucleus nuclei[PROSODY_WORD_LETTERS];
   uint8_t onset;                 /* prosody_onset of the word itself */
   uint8_t coda;                  /* consonants after the last vowel, at most 2 */
+  uint8_t coda_closure;          /* prosody_closure of them before a vowel */
+  uint8_t elided;                /* the text has elided the vowel after them */
   uint8_t final_m;
   uint8_t final_double;          /* hic, hoc: one letter, perhaps two sounds */
   uint8_t joins;                 /* a final vowel that joins the next: mh/ ou) */
@@ -149,8 +156,8 @@ int prosody_next_word(prosody_language language, const char *text,
 /* Compare a form of the analyzer, with its signs, with the word. Returns 0
  * when it tells nothing of these letters. */
 int prosody_align(prosody_language language, const prosody_word *word,
-                  const char *workword, const char *preverb, int crasis,
-                  prosody_reading *reading);
+                  const char *workword, const char *lemma,
+                  const char *preverb, int crasis, prosody_reading *reading);
 
 /*
  * Compare the readings of one word with each other, and add those that the data
@@ -172,6 +179,9 @@ void prosody_syllabify(prosody_language language, prosody_style style,
                        const prosody_word *word,
                        const prosody_reading *reading, const char *lead,
                        size_t tail, prosody_variant *variant);
+
+/* Whether the next word begins with a vowel, est apart. */
+int prosody_before_vowel(prosody_onset next);
 
 /* What can become of a syllable, and at what cost. */
 typedef struct {
