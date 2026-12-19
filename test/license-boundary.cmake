@@ -107,6 +107,14 @@ set(agpl_files
     src/api/context.c
     src/api/generation.c
     src/api/result.c
+    src/api/scan.c
+    src/scan/meter.c
+    src/scan/meter.h
+    src/scan/prosody.c
+    src/scan/prosody.h
+    src/scan/verse.c
+    src/scan/verse.h
+    tools/measure-scansion.py
     tools/prepare-runtime-data.sh
     tools/assemble-stemlib-qualification.py
     tools/build-stemlib-distribution.cmake
@@ -195,6 +203,7 @@ foreach(mpl_file IN ITEMS
         src/morphlib/runtime_context.h
         src/morphlib/runtime_context_internal.h
         src/morphlib/setlang.proto.h
+        src/scan/scando.c
         test/gener-fixture.tsv
         test/gener-derivation-source.txt
         test/gener-derivation-defaults.txt

@@ -95,6 +95,15 @@ if(MORPHEUS_PACKAGE_CRUNCHER)
   morpheus_check_cruncher_runs("${cruncher}" "${extract_root}")
 endif()
 
+if(MORPHEUS_PACKAGE_SCANDO)
+  set(scando
+      "${prefix}/${MORPHEUS_PACKAGE_BINDIR}/${MORPHEUS_PACKAGE_SCANDO_FILE}")
+  if(NOT EXISTS "${scando}")
+    message(FATAL_ERROR "packaged scando is missing: ${scando}")
+  endif()
+  morpheus_check_scando_runs("${scando}" "${extract_root}")
+endif()
+
 file(
   GLOB_RECURSE packaged_headers
   LIST_DIRECTORIES false

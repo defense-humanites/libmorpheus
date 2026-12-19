@@ -30,6 +30,8 @@ requires another ABI review.
   zero; release it with `morpheus_result_free()`.
 - `morpheus_generate()` returns an owned generation result, including when its
   count is zero; release it with `morpheus_generation_result_free()`.
+- `morpheus_scan()` returns an owned scansion result, including when its count
+  is zero; release it with `morpheus_scan_result_free()`.
 - `morpheus_compat_analyze()` returns an owned compatibility output; release it
   with `morpheus_compat_output_free()`.
 - Distinct contexts may be used concurrently. Calls on one context, including
@@ -87,6 +89,15 @@ standard error, as `cruncher` always printed them.
 | `morpheus_generation_result_truncated_fields()` | Reports truncated generated text fields. |
 | `morpheus_generation_result_skipped_records()` | Returns the number of source records skipped because they could not be generated. |
 | `morpheus_generation_result_free()` | Destroys a generation result. |
+| `morpheus_scan()` | Judges the syllables of a text, or scans a verse. |
+| `morpheus_scan_result_count()` | Returns the number of scansions, or zero for `NULL`. |
+| `morpheus_scan_result_copy()` | Copies the description of a scansion into caller storage. |
+| `morpheus_scan_result_get()` | Copies it into `morpheus_scansion`. |
+| `morpheus_scan_result_copy_syllable()` | Copies one syllable into caller storage. |
+| `morpheus_scan_result_syllable()` | Copies one syllable into `morpheus_syllable`. |
+| `morpheus_scan_result_free()` | Destroys a scansion result. |
+| `morpheus_scansion_size()` | Returns the native scansion-record size. |
+| `morpheus_syllable_size()` | Returns the native syllable-record size. |
 | `morpheus_compat_analyze()` | Produces historical `cruncher` text and counts. |
 | `morpheus_compat_output_data()` | Returns borrowed formatted bytes. |
 | `morpheus_compat_output_length()` | Returns the formatted byte count. |
@@ -354,6 +365,77 @@ warm lookups. The index is derived stem data and is not part of the installed
 C ABI package. Its absence does not affect analysis calls; generation reports
 `MORPHEUS_STEMLIB_ERROR` until a valid index is deployed, and also when
 `Greek/stemsrc/vbs.cmp.ml`, the list of compound verbs, is missing or empty.
+
+## Scansion
+
+> [!CAUTION]
+> `morpheus_scan()` and its result functions are experimental: their judgements
+> may change from one version to the next. [How it works and how far it can be
+> trusted](scansion.md) is measured.
+
+`morpheus_scan()` takes a text in the language of the context, Greek in Beta
+Code or Latin in ASCII, and returns syllables. Italian contexts are refused, as
+is a byte outside ASCII: a text in Greek script fails with
+`MORPHEUS_INVALID_ARGUMENT`.
+
+`morpheus_scan_options` has a version, `MORPHEUS_SCAN_OPTIONS_VERSION`, and its
+own size, as the generation options do. `NULL` stands for the defaults.
+
+| Field | Meaning |
+| --- | --- |
+| `meter` | `MORPHEUS_METER_NONE`, `_HEXAMETER`, `_PENTAMETER` or `_IAMBIC_TRIMETER`. |
+| `flags` | `MORPHEUS_SCAN_SPELLING_ONLY` judges without analyzing the words. |
+| `result_limit` | The most scansions wanted: zero for `MORPHEUS_SCAN_DEFAULT_LIMIT` (4), at most `MORPHEUS_SCAN_MAX_LIMIT` (16). |
+
+**Without a meter**, the text may be verse or prose, up to
+`MORPHEUS_SCAN_TEXT_CAPACITY` bytes, and the result has one scansion. A syllable
+whose weight the words leave open is `MORPHEUS_WEIGHT_EITHER`. Latin vowels are
+elided as in verse.
+
+**With a meter**, the text is one verse. The result has the scansions that fit,
+the likeliest first, and none when the words do not fit. `penalty` adds up what
+is unusual in a scansion, in hundredths of a natural logarithm: an event seen
+once in twenty costs about 300. Two uses of it:
+
+- a scansion is sure when the next one costs at least 300 more;
+- a best scansion that costs more than 900 is worth a look: the verse is
+  irregular, its text is damaged, or it is of another meter.
+
+Each `morpheus_syllable` gives its place in the text (`offset` and `length` for
+the vowel, `word_offset` and `word_length` for the word), the `quantity` of the
+vowel and the `evidence` for it, the `weight` of the syllable, its `foot`, and
+`flags` that name what happens to it. Offsets are bytes of the text that was
+given.
+
+| `evidence` | The quantity rests on |
+| --- | --- |
+| `MORPHEUS_EVIDENCE_TEXT` | a mark of the text itself, `_` or `^` |
+| `MORPHEUS_EVIDENCE_SPELLING` | the letter, a diphthong, a circumflex, an iota subscript |
+| `MORPHEUS_EVIDENCE_ACCENT` | the place of the Greek accent |
+| `MORPHEUS_EVIDENCE_MARKED` | a mark of the stem library |
+| `MORPHEUS_EVIDENCE_UNMARKED` | the lack of one in a word that it has: most often a short vowel |
+| `MORPHEUS_EVIDENCE_READINGS` | nothing: the readings of the word disagree |
+| `MORPHEUS_EVIDENCE_METER` | the meter alone |
+| `MORPHEUS_EVIDENCE_NONE` | nothing: the word is unknown |
+
+`MORPHEUS_QUANTITY_UNKNOWN` is also the answer for an unmarked vowel in a closed
+syllable, because the stem library often leaves out the mark there.
+
+| `flags` | Meaning |
+| --- | --- |
+| `MORPHEUS_SYLLABLE_ELIDED` | not heard; the weight is `MORPHEUS_WEIGHT_NONE` |
+| `MORPHEUS_SYLLABLE_PRODELISION` | the *e* of Latin *est* or *es*, lost (with `_ELIDED`) |
+| `MORPHEUS_SYLLABLE_SYNIZESIS` | two vowels that make one syllable |
+| `MORPHEUS_SYLLABLE_CORREPTION` | a long vowel shortened before a vowel |
+| `MORPHEUS_SYLLABLE_HIATUS` | a final vowel kept before that of the next word |
+| `MORPHEUS_SYLLABLE_CLOSED` | heavy by position |
+| `MORPHEUS_SYLLABLE_STOP_AND_LIQUID` | followed by consonants that may close it or not |
+| `MORPHEUS_SYLLABLE_LENGTHENED` | heavy for the meter only |
+| `MORPHEUS_SYLLABLE_SHORTENED` | light for the meter only |
+| `MORPHEUS_SYLLABLE_VERSE_END` | the last of a verse, whose weight is free |
+
+The program `scando`, installed beside `cruncher`, prints the same judgements for
+each line of its input; `scando -h` lists its options.
 
 ## Normalized analysis values
 

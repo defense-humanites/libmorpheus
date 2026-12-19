@@ -38,6 +38,7 @@ extern "C" {
 typedef struct morpheus_runtime_context morpheus_context;
 typedef struct morpheus_result morpheus_result;
 typedef struct morpheus_generation_result morpheus_generation_result;
+typedef struct morpheus_scan_result morpheus_scan_result;
 
 /** Status returned by fallible public operations. */
 typedef enum {
@@ -427,6 +428,124 @@ typedef struct {
   morpheus_degree degree;
 } morpheus_generation_options;
 
+/** Meters that morpheus_scan() can use. Since 0.9.0. */
+typedef enum {
+  MORPHEUS_METER_NONE=0,
+  MORPHEUS_METER_HEXAMETER=1,
+  MORPHEUS_METER_PENTAMETER=2,
+  MORPHEUS_METER_IAMBIC_TRIMETER=3
+} morpheus_meter;
+
+/** Current version of morpheus_scan_options. */
+#define MORPHEUS_SCAN_OPTIONS_VERSION 1u
+/** The default result_limit, and the largest one. */
+#define MORPHEUS_SCAN_DEFAULT_LIMIT UINT64_C(4)
+#define MORPHEUS_SCAN_MAX_LIMIT UINT64_C(16)
+/** The longest text of one request, in bytes. */
+#define MORPHEUS_SCAN_TEXT_CAPACITY 4096u
+
+typedef uint32_t morpheus_scan_flags;
+/** Judge by spelling, accent, and position alone, without analyzing words. */
+#define MORPHEUS_SCAN_SPELLING_ONLY (UINT32_C(1) << 0)
+
+/** Per-request options for morpheus_scan(). */
+typedef struct {
+  uint32_t version;
+  uint32_t struct_size;
+  uint32_t meter;
+  morpheus_scan_flags flags;
+  uint64_t result_limit;
+} morpheus_scan_options;
+
+/** Quantity of a vowel. */
+typedef enum {
+  MORPHEUS_QUANTITY_UNKNOWN=0,
+  MORPHEUS_QUANTITY_SHORT=1,
+  MORPHEUS_QUANTITY_LONG=2
+} morpheus_quantity;
+
+/** What a quantity rests on. */
+typedef enum {
+  MORPHEUS_EVIDENCE_NONE=0,
+  /** The text itself marks the vowel, with _ or ^. */
+  MORPHEUS_EVIDENCE_TEXT=1,
+  /** The letter, a diphthong, a circumflex, or an iota subscript. */
+  MORPHEUS_EVIDENCE_SPELLING=2,
+  /** The place of the Greek accent. */
+  MORPHEUS_EVIDENCE_ACCENT=3,
+  /** The stem library marks the vowel. */
+  MORPHEUS_EVIDENCE_MARKED=4,
+  /** The stem library has the word, and no mark: most often a short vowel. */
+  MORPHEUS_EVIDENCE_UNMARKED=5,
+  /** The readings of the word disagree. */
+  MORPHEUS_EVIDENCE_READINGS=6,
+  /** The meter alone. */
+  MORPHEUS_EVIDENCE_METER=7
+} morpheus_evidence;
+
+/** Weight of a syllable. */
+typedef enum {
+  /** The syllable is not heard: see MORPHEUS_SYLLABLE_ELIDED. */
+  MORPHEUS_WEIGHT_NONE=0,
+  MORPHEUS_WEIGHT_LIGHT=1,
+  MORPHEUS_WEIGHT_HEAVY=2,
+  /** Either, or not known. With a meter, the last syllable of the verse. */
+  MORPHEUS_WEIGHT_EITHER=3
+} morpheus_weight;
+
+typedef uint32_t morpheus_syllable_flags;
+/** Lost before the vowel of the next word. */
+#define MORPHEUS_SYLLABLE_ELIDED (UINT32_C(1) << 0)
+/** The e of Latin est or es, lost after the vowel of the previous word. */
+#define MORPHEUS_SYLLABLE_PRODELISION (UINT32_C(1) << 1)
+/** Two vowels of two syllables that make one here. */
+#define MORPHEUS_SYLLABLE_SYNIZESIS (UINT32_C(1) << 2)
+/** A long vowel or a diphthong shortened before a vowel. */
+#define MORPHEUS_SYLLABLE_CORREPTION (UINT32_C(1) << 3)
+/** A final vowel that meets that of the next word and is not lost. */
+#define MORPHEUS_SYLLABLE_HIATUS (UINT32_C(1) << 4)
+/** Closed by the consonants that follow: heavy by position. */
+#define MORPHEUS_SYLLABLE_CLOSED (UINT32_C(1) << 5)
+/** A stop and a liquid or nasal follow, which may close the syllable or not. */
+#define MORPHEUS_SYLLABLE_STOP_AND_LIQUID (UINT32_C(1) << 6)
+/** Heavy for the meter, though its vowel is short and nothing closes it. */
+#define MORPHEUS_SYLLABLE_LENGTHENED (UINT32_C(1) << 7)
+/** Light for the meter, though its vowel is long. */
+#define MORPHEUS_SYLLABLE_SHORTENED (UINT32_C(1) << 8)
+/** The last syllable of a verse, whose weight is free. */
+#define MORPHEUS_SYLLABLE_VERSE_END (UINT32_C(1) << 9)
+
+/** One way to scan a text. */
+typedef struct {
+  uint32_t struct_size;
+  uint32_t meter;
+  /**
+   * How far the scansion is from what is expected, in hundredths of a natural
+   * logarithm: of two scansions, one that costs 300 more is some twenty times
+   * less likely. Zero without a meter.
+   */
+  uint32_t penalty;
+  uint32_t syllable_count;
+  uint32_t word_count;
+} morpheus_scansion;
+
+/** One syllable of a scansion. Offsets and lengths are bytes of the text. */
+typedef struct {
+  uint32_t struct_size;
+  uint32_t word;
+  uint32_t word_offset;
+  uint32_t word_length;
+  /** The vowel or vowels of the syllable, with their marks. */
+  uint32_t offset;
+  uint32_t length;
+  uint32_t quantity;
+  uint32_t evidence;
+  uint32_t weight;
+  /** The foot, or the metron of a trimeter, from 1; zero without a meter. */
+  uint32_t foot;
+  morpheus_syllable_flags flags;
+} morpheus_syllable;
+
 /** Return the ABI version implemented by the loaded library. */
 MORPHEUS_API uint32_t morpheus_abi_version(void);
 
@@ -435,6 +554,12 @@ MORPHEUS_API size_t morpheus_analysis_size(void);
 
 /** Return the native size of morpheus_generation for FFI callers. */
 MORPHEUS_API size_t morpheus_generation_size(void);
+
+/** Return the native size of morpheus_scansion for FFI callers. */
+MORPHEUS_API size_t morpheus_scansion_size(void);
+
+/** Return the native size of morpheus_syllable for FFI callers. */
+MORPHEUS_API size_t morpheus_syllable_size(void);
 
 /** Return a static, NUL-terminated description of @p status. */
 MORPHEUS_API const char *morpheus_status_message(morpheus_status status);
@@ -506,6 +631,55 @@ MORPHEUS_API morpheus_status morpheus_generate(
     morpheus_context *context, const uint8_t *lemma, size_t length,
     const morpheus_generation_options *options,
     morpheus_generation_result **result);
+
+/**
+ * Scan a verse, or the words of any text, in the language of the context.
+ *
+ * @warning This scansion surface is experimental: its judgements may change
+ * from one version to the next as they improve.
+ *
+ * The text is Beta Code for Greek and ASCII for Latin: words separated by
+ * spaces, of which punctuation is ignored. It need not be NUL-terminated. A byte
+ * outside ASCII, or a control character that is not a blank, fails with
+ * MORPHEUS_INVALID_ARGUMENT. Quantities that the text marks with _ and ^ are
+ * followed. options may be NULL for defaults, which are no meter.
+ *
+ * Without a meter the result has one scansion, where a syllable of which the
+ * weight depends on more than the words is MORPHEUS_WEIGHT_EITHER. With one, the
+ * text is one verse, and the result has at most result_limit scansions, the
+ * most likely first; it has none when the words do not fit the meter. A text
+ * without a vowel has no scansion. On success, the caller owns *result.
+ */
+MORPHEUS_API morpheus_status morpheus_scan(
+    morpheus_context *context, const uint8_t *text, size_t length,
+    const morpheus_scan_options *options, morpheus_scan_result **result);
+
+/** Return the number of scansions, or zero for NULL. */
+MORPHEUS_API size_t morpheus_scan_result_count(
+    const morpheus_scan_result *result);
+
+/** Copy the description of one scansion into caller-owned storage. */
+MORPHEUS_API morpheus_status morpheus_scan_result_copy(
+    const morpheus_scan_result *result, size_t index, void *buffer,
+    size_t buffer_size);
+
+/** Copy the description of one scansion into a native structure. */
+MORPHEUS_API morpheus_status morpheus_scan_result_get(
+    const morpheus_scan_result *result, size_t index,
+    morpheus_scansion *scansion);
+
+/** Copy one syllable of one scansion into caller-owned storage. */
+MORPHEUS_API morpheus_status morpheus_scan_result_copy_syllable(
+    const morpheus_scan_result *result, size_t index, size_t syllable_index,
+    void *buffer, size_t buffer_size);
+
+/** Copy one syllable of one scansion into a native structure. */
+MORPHEUS_API morpheus_status morpheus_scan_result_syllable(
+    const morpheus_scan_result *result, size_t index, size_t syllable_index,
+    morpheus_syllable *syllable);
+
+/** Destroy an owned scansion result. Passing NULL is allowed. */
+MORPHEUS_API void morpheus_scan_result_free(morpheus_scan_result *result);
 
 /** Return the number of analyses in a result, or zero for NULL. */
 MORPHEUS_API size_t morpheus_result_count(const morpheus_result *result);

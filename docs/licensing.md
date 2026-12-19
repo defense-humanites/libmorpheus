@@ -13,6 +13,7 @@ work are licensed under AGPL-3.0-or-later:
 
 - `include/morpheus/morpheus.h`;
 - `src/api/`;
+- the scansion engine in `src/scan/`, except `src/scan/scando.c`;
 - the AGPL-marked JavaScript binding files under `bindings/js/`;
 - the marked CMake, benchmark, release-workflow, and test sources;
 - the marked project documentation and changelog.
@@ -32,7 +33,8 @@ representations remain under MPL-2.0, including:
 - internal headers extracted from or coupled to that implementation;
 - `src/bridge/legacy_values.c` and `src/bridge/legacy_values.h`;
 - `include/morpheus/compat.h` and `src/compat/compat.c`;
-- the historical `cruncher` behavior.
+- the historical `cruncher` behavior;
+- `src/scan/scando.c`, which takes the place of an inherited program.
 
 The bridge is intentionally the only structured-API component that knows both
 the public values and the historical numeric encodings. This placement does not

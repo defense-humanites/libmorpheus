@@ -12,6 +12,9 @@ The following groups were introduced after the imported Perseids baseline and
 have no counterpart at the same path in either audited upstream tree:
 
 - the normalized public ABI in `include/morpheus/morpheus.h` and `src/api/`;
+- the scansion engine in `src/scan/` (`prosody`, `meter` and `verse`), written
+  anew against the public API; `src/scan/scando.c`, at the path of an inherited
+  program, is MPL-2.0;
 - the independently written JavaScript bindings and their local documentation
   under `bindings/js/`, except the explicitly MPL-marked generation preparer
   components;

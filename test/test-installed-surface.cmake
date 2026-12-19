@@ -6,7 +6,9 @@ if(NOT DEFINED MORPHEUS_BUILD_DIR OR
    NOT DEFINED MORPHEUS_INSTALL_LIBDIR OR
    NOT DEFINED MORPHEUS_LIBRARY_FILE_NAME OR
    NOT DEFINED MORPHEUS_CRUNCHER_FILE_NAME OR
-   NOT DEFINED MORPHEUS_EXPECT_CRUNCHER)
+   NOT DEFINED MORPHEUS_EXPECT_CRUNCHER OR
+   NOT DEFINED MORPHEUS_SCANDO_FILE_NAME OR
+   NOT DEFINED MORPHEUS_EXPECT_SCANDO)
   message(FATAL_ERROR "installed-surface test arguments are incomplete")
 endif()
 
@@ -63,6 +65,20 @@ if(MORPHEUS_EXPECT_CRUNCHER)
       "${test_root}/moved/${MORPHEUS_INSTALL_BINDIR}/${MORPHEUS_CRUNCHER_FILE_NAME}")
   if(NOT IS_ABSOLUTE "${MORPHEUS_INSTALL_LIBDIR}")
     morpheus_check_cruncher_runs("${moved_cruncher}" "${test_root}")
+  endif()
+  file(RENAME "${test_root}/moved" "${prefix}")
+endif()
+
+if(MORPHEUS_EXPECT_SCANDO)
+  set(scando "${prefix}/${MORPHEUS_INSTALL_BINDIR}/${MORPHEUS_SCANDO_FILE_NAME}")
+  if(NOT EXISTS "${scando}")
+    message(FATAL_ERROR "installed scando is missing: ${scando}")
+  endif()
+  file(RENAME "${prefix}" "${test_root}/moved")
+  if(NOT IS_ABSOLUTE "${MORPHEUS_INSTALL_LIBDIR}")
+    morpheus_check_scando_runs(
+      "${test_root}/moved/${MORPHEUS_INSTALL_BINDIR}/${MORPHEUS_SCANDO_FILE_NAME}"
+      "${test_root}")
   endif()
   file(RENAME "${test_root}/moved" "${prefix}")
 endif()

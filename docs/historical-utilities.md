@@ -2,12 +2,13 @@
 
 # Historical utility policy
 
-The published project installs one standalone program: `cruncher`, implemented
-by `src/anal/stdiomorph.c`. The shared library and this compatibility client
-form the supported runtime. They are the only installed executable surfaces
-covered by the C17, sanitizer, portability, and public-error contracts.
+The published project installs two standalone programs: `cruncher`, implemented
+by `src/anal/stdiomorph.c`, and `scando`, implemented by `src/scan/scando.c`.
+The shared library and these clients of it form the supported runtime. They are
+the only installed executable surfaces covered by the C17, sanitizer,
+portability, and public-error contracts.
 
-The repository also preserves 50 quarantined historical programs. They are not CMake
+The repository also preserves 49 quarantined historical programs. They are not CMake
 targets, are not installed, and are not part of release qualification. The
 authoritative inventory is `cmake/HistoricalUtilities.cmake`; CTest scans every
 C source below `src` and fails if a `main()` is neither the supported client nor
@@ -71,6 +72,14 @@ declared missing `vbs.mpi` contributed no bytes to its historical assembly
 baseline; verified staging corrections also qualify the Latin nominal corpus
 without modifying its historical sources. See
 [`stemlib-production-manifest.md`](stemlib-production-manifest.md).
+
+## Scansion restoration
+
+The inherited `src/scan` was a first experiment: `scando` read one word at a time
+and `fullquantity()` weighed its syllables from its first analysis. `scando` is now
+a client of `morpheus_scan()`, and `fullquantity.c` is gone. What it did wrong, and
+what replaces it, is in [`scansion.md`](scansion.md); the last revision with the
+inherited sources is `1dd66c1`.
 
 ## Generation integration
 
