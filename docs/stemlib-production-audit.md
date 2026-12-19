@@ -96,7 +96,8 @@ changes in 32 stem-source files, 55 ending-table files, two derivation files and
 three rule files. Updating the submodule is therefore a corpus upgrade, not a
 routine dependency refresh. It requires a new production build, tree diff,
 analysis regression tests, generation-corpus qualification and benchmark
-evidence.
+evidence. The [comparison of 2026-12-19](alpheios-revision-comparison.md) found
+that this revision loses as well as gains, and kept the pin.
 
 ## Perseids and Latin baseline
 

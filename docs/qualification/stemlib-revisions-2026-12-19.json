@@ -1,0 +1,149 @@
+{
+ "corpora": {
+  "PerseusDL/treebank_data": "bf4334f0af5e13d16b04c1cccd6237e683ac6f5f",
+  "perseids-publications/gorman-trees": "83d93a554a46ff6e9a34a15a9e0be2dff270a612",
+  "perseids-publications/pedalion-trees": "5f941b4d2f327fa535445ed742ed625f6dd20625",
+  "proiel/proiel-treebank": "8e388967a1335ed12335ddc655fe46993ee7d57a"
+ },
+ "library_sha256": "197a882282427d0daa42b5448c8962a763d6263707595937e8c4295e8ede1971",
+ "words": 1228287,
+ "forms": 147070,
+ "baseline": {
+  "files_sha256": "df536f18b965875c8f0f7034f06cb36afa97b9efb179d30f4043375b2f57c243",
+  "annotated": 1230482,
+  "lemma_held": 1199981,
+  "lemma_held_attic": 1142253,
+  "readings": 2025354,
+  "readings_attic": 1741487,
+  "annotated_morphology": 990416,
+  "morphology_held": 968232
+ },
+ "candidates": {
+  "2026-02": {
+   "files_sha256": "9764ad2b07899a5d042735beac8789237359d8de26bdacb72f6aa45102860ea9",
+   "annotated": 1230482,
+   "lemma_held": 1199816,
+   "lemma_held_attic": 1142126,
+   "readings": 2025337,
+   "readings_attic": 1741565,
+   "annotated_morphology": 990416,
+   "morphology_held": 967999,
+   "annotated_lemma_gained": 127,
+   "annotated_lemma_lost": 292,
+   "changes": {
+    "lose_every_analysis": {
+     "words": 17,
+     "forms": 8
+    },
+    "gain_a_first_analysis": {
+     "words": 93,
+     "forms": 50
+    },
+    "lose_a_lemma": {
+     "words": 3581,
+     "forms": 983
+    },
+    "gain_a_lemma": {
+     "words": 3443,
+     "forms": 871
+    },
+    "lose_a_reading": {
+     "words": 273,
+     "forms": 77
+    },
+    "gain_a_reading": {
+     "words": 474,
+     "forms": 195
+    },
+    "change_dialects": {
+     "words": 354,
+     "forms": 104
+    }
+   }
+  },
+  "2026-08": {
+   "files_sha256": "473730957f6e20f937e603c9c726e9228b02417858ee8fbfdb7b09c1c615a191",
+   "annotated": 1230482,
+   "lemma_held": 1200538,
+   "lemma_held_attic": 1142354,
+   "readings": 2103458,
+   "readings_attic": 1753125,
+   "annotated_morphology": 990416,
+   "morphology_held": 968530,
+   "annotated_lemma_gained": 1647,
+   "annotated_lemma_lost": 1090,
+   "changes": {
+    "lose_every_analysis": {
+     "words": 59,
+     "forms": 12
+    },
+    "gain_a_first_analysis": {
+     "words": 1143,
+     "forms": 652
+    },
+    "lose_a_lemma": {
+     "words": 15243,
+     "forms": 2565
+    },
+    "gain_a_lemma": {
+     "words": 35172,
+     "forms": 4304
+    },
+    "lose_a_reading": {
+     "words": 38785,
+     "forms": 1461
+    },
+    "gain_a_reading": {
+     "words": 73575,
+     "forms": 6484
+    },
+    "change_dialects": {
+     "words": 13776,
+     "forms": 3525
+    }
+   }
+  },
+  "six-classes": {
+   "files_sha256": "b6b65f7e34e4291c803464fe7bbe864ed91d0e20148748ab2f72c6714a1821a9",
+   "annotated": 1230482,
+   "lemma_held": 1200536,
+   "lemma_held_attic": 1142838,
+   "readings": 2026644,
+   "readings_attic": 1742814,
+   "annotated_morphology": 990416,
+   "morphology_held": 968598,
+   "annotated_lemma_gained": 555,
+   "annotated_lemma_lost": 0,
+   "changes": {
+    "lose_every_analysis": {
+     "words": 0,
+     "forms": 0
+    },
+    "gain_a_first_analysis": {
+     "words": 348,
+     "forms": 61
+    },
+    "lose_a_lemma": {
+     "words": 0,
+     "forms": 0
+    },
+    "gain_a_lemma": {
+     "words": 242,
+     "forms": 28
+    },
+    "lose_a_reading": {
+     "words": 0,
+     "forms": 0
+    },
+    "gain_a_reading": {
+     "words": 324,
+     "forms": 8
+    },
+    "change_dialects": {
+     "words": 39,
+     "forms": 9
+    }
+   }
+  }
+ }
+}
