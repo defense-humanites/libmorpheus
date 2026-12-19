@@ -256,7 +256,7 @@ test("the corrections change the pinned files and no other", onAlpheios, async (
     const receipt = await acquireMorpheusDataWithDependencies({ dataset: "alpheios", output }, dependencies);
     const pins = Object.entries(definition.corrections.files);
     assert.deepEqual(receipt.files, { count: definition.fileCount, treeSha256: definition.treeSha256 });
-    assert.deepEqual(receipt.corrections.names, ["undeclared-classes"]);
+    assert.deepEqual(receipt.corrections.names, ["undeclared-classes", "compound-verbs", "mislabeled-records"]);
     assert.equal(receipt.corrections.count, pins.length);
     assert.notEqual(receipt.subset.treeSha256, definition.treeSha256);
     const published = await listFiles(join(upstream, definition.dataPrefix));

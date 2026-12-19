@@ -218,7 +218,7 @@ foreach(line IN LISTS patch_lines)
   set(previous_patch_line "${source_line}")
 endforeach()
 list(LENGTH patch_locations patch_count)
-if(NOT patch_count EQUAL 7)
+if(NOT patch_count EQUAL 12)
   message(FATAL_ERROR "unexpected generation-corpus patches: ${patch_count}")
 endif()
 
