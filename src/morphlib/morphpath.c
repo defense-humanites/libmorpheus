@@ -1,8 +1,25 @@
 #include "morphlib_internal.h"
 #include <errno.h>
 #include <gkstring.h>
+#include <libfiles.h>
 
 #include "morphpath.proto.h"
+
+/*
+ * Data may lack a file, but not this one: without it the whole directory is
+ * gone, moved, or no longer where its path leads.
+ */
+static int data_are_gone(void)
+{
+	char path[BUFSIZ];
+	FILE *f;
+
+	MorphPathName(STEMTYPES,path);
+	if (!path[0]) return(1);
+	if( !(f=fopen(path,"r")) ) return(1);
+	fclose(f);
+	return(0);
+}
 
 FILE *
  MorphFopen(char *fname, char *mode)
@@ -19,7 +36,8 @@ FILE *
 	if (!tmpname[0]) return(NULL);
 
 	if( !(f=fopen(tmpname,mode)) ) {
-		if( *mode == 'r' && errno != ENOENT && errno != ENOTDIR )
+		if( *mode == 'r' &&
+		    ((errno != ENOENT && errno != ENOTDIR) || data_are_gone()) )
 			morpheus_runtime_context_current()->data_file_unreadable = 1;
 		morpheus_runtime_diagnostic("MorphFopen: could not open [%s]\n", tmpname );
 /* just die here -- should go up higher but will live with this for now. */
@@ -110,7 +128,11 @@ void MorphPathName(char *shorts, char *full)
 			s++;
 		}
 	} else if (DIRCHAR == '/' ) {
-		s=full;
+		/*
+		 * Only the name of the data file: a directory of the stemlib
+		 * path may have a colon in its name.
+		 */
+		s=full+strlen(s);
 		while(*s) {
 			if( *s == ':' ) *s = DIRCHAR;
 			s++;

@@ -145,6 +145,62 @@ static void write_file(const char *path, const char *buffer, size_t size)
   assert(!fclose(file));
 }
 
+/* A relative path still serves after a change of directory (issue #160). */
+static void check_relative_path(const char *root)
+{
+#ifdef HAVE_DESCRIPTOR_LIMIT
+  morpheus_context *reference=open_context(root);
+  const size_t expected=generated_count(reference,"a)polu/w");
+  morpheus_context *context;
+  char previous[4096];
+
+  morpheus_close(reference);
+  assert(getcwd(previous,sizeof previous));
+  assert(!chdir(root));
+  context=open_context(".");
+  assert(!chdir("/"));
+  assert(generated_count(context,"a)polu/w")==expected);
+  morpheus_close(context);
+  assert(!chdir(previous));
+#else
+  (void)root;
+#endif
+}
+
+/* The data moved while a context is open: the request fails. */
+static void check_moved_data(const char *root)
+{
+  char path[1024];
+  char moved[1024];
+  morpheus_context *context=open_context(root);
+  morpheus_generation_result *result=NULL;
+  size_t expected;
+
+  assert(morpheus_generate(context,(const uint8_t *)"lo/gos",6,NULL,
+                           &result)==MORPHEUS_OK);
+  morpheus_generation_result_free(result);
+  result=NULL;
+  assert(snprintf(path,sizeof path,"%s/Greek",root) < (int)sizeof path);
+  assert(snprintf(moved,sizeof moved,"%s/Moved",root) < (int)sizeof moved);
+  assert(!rename(path,moved));
+  assert(morpheus_generate(context,(const uint8_t *)"lu/w",4,NULL,
+                           &result)==MORPHEUS_STEMLIB_ERROR);
+  assert(!result);
+  assert(!rename(moved,path));
+  assert(morpheus_generate(context,(const uint8_t *)"lu/w",4,NULL,
+                           &result)==MORPHEUS_OK);
+  expected=morpheus_generation_result_count(result);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
+
+  context=open_context(root);
+  assert(morpheus_generate(context,(const uint8_t *)"lu/w",4,NULL,
+                           &result)==MORPHEUS_OK);
+  assert(morpheus_generation_result_count(result)==expected);
+  morpheus_generation_result_free(result);
+  morpheus_close(context);
+}
+
 /*
  * Cuts a data file once the context is open, when only keep bytes are left,
  * then restores it: the request fails, and the next one is complete. root is
@@ -1039,12 +1095,14 @@ int main(int argc, char **argv)
            MORPHEUS_INVALID_ARGUMENT);
     morpheus_close(context);
   }
+  check_relative_path(argv[1]);
   check_unreadable_files(argv[1],"a)polu/w",NULL,0);
   check_unreadable_files(argv[1],"a)polu/w",NULL,1);
   check_unreadable_files(argv[1],"a)polu/w","lo/gos",0);
   check_unreadable_files(argv[1],"lo/gos","lu/w",0);
 
   /* An ending table that is there and cannot be read is not a missing one. */
+  check_moved_data(argv[4]);
   check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",0);
   check_cut_file(argv[4],"endtables/out/os_ou.out","lo/gos",100);
   /* Tables of text, cut inside the first field of their first line. */

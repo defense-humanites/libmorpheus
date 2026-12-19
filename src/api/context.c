@@ -1,11 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Antoine Boquet
 
+#if !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include <morpheus/morpheus.h>
 #include "api_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef _WIN32
+#include <unistd.h>
+#endif
 #include <endfiles.h>
 #include <gkdict.h>
 #include <libfiles.h>
@@ -103,11 +110,46 @@ static morpheus_status validate_stemlib(const char *root, int language)
   return(MORPHEUS_OK);
 }
 
+/* More than any path under the root, "/Greek/" included. */
+#define LONGEST_DATA_FILE 64
+
+/*
+ * A copy of path, made absolute when it is relative: the files are opened
+ * when a word first needs them, and the process may have changed directory.
+ * The path stays as given when the current directory cannot be read, when the
+ * whole would be too long for the files under it, or when it does not lead to
+ * them (a parent directory closed to the user). NULL: no memory.
+ */
+static char *copy_stemlib_path(const char *path, int language)
+{
+  char directory[MAXPATHNAME];
+  size_t directory_length=0;
+  size_t path_length=strlen(path);
+  char *copy;
+
+#ifndef _WIN32
+  if(path[0] != '/' && getcwd(directory,sizeof directory) &&
+     directory[0] == '/') {
+    directory_length=strlen(directory);
+    if(directory[directory_length-1] != '/')
+      directory[directory_length++]='/';
+    if(directory_length+path_length+LONGEST_DATA_FILE >= MAXPATHNAME)
+      directory_length=0;
+  }
+#endif
+  copy=malloc(directory_length+path_length+1);
+  if(!copy) return(NULL);
+  memcpy(copy,directory,directory_length);
+  memcpy(copy+directory_length,path,path_length+1);
+  if(directory_length && validate_stemlib(copy,language) != MORPHEUS_OK)
+    memcpy(copy,path,path_length+1);
+  return(copy);
+}
+
 morpheus_status morpheus_open(const morpheus_config *config, morpheus_context **context)
 {
   morpheus_runtime_context *runtime;
   morpheus_status stemlib_status;
-  size_t path_length;
   int language;
   if(!config || !context) return(MORPHEUS_INVALID_ARGUMENT);
   *context=NULL;
@@ -115,15 +157,14 @@ morpheus_status morpheus_open(const morpheus_config *config, morpheus_context **
   if(!config->stemlib_path || !config->stemlib_path[0]) return(MORPHEUS_INVALID_ARGUMENT);
   language=runtime_language(config->language);
   if(language < 0) return(MORPHEUS_INVALID_ARGUMENT);
-  path_length=strlen(config->stemlib_path);
-  if(path_length >= MAXPATHNAME) return(MORPHEUS_INPUT_TOO_LONG);
+  if(strlen(config->stemlib_path) >= MAXPATHNAME)
+    return(MORPHEUS_INPUT_TOO_LONG);
   stemlib_status=validate_stemlib(config->stemlib_path,language);
   if(stemlib_status != MORPHEUS_OK) return(stemlib_status);
   runtime=morpheus_runtime_context_create();
   if(!runtime) return(MORPHEUS_NO_MEMORY);
-  runtime->stemlib_path=malloc(path_length+1);
+  runtime->stemlib_path=copy_stemlib_path(config->stemlib_path,language);
   if(!runtime->stemlib_path) { morpheus_runtime_context_destroy(runtime); return(MORPHEUS_NO_MEMORY); }
-  memcpy(runtime->stemlib_path,config->stemlib_path,path_length+1);
   morpheus_runtime_context_set_language(runtime,language);
   /* Public contexts report failures by status, never on standard error. */
   morpheus_runtime_context_set_diagnostics(runtime,0);

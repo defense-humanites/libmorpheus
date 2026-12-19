@@ -29,6 +29,14 @@ the corpus.
   `stemsrc/vbs.cmp.ml`, is missing or empty.
 - Python package: `libmorpheus-data --languages` keeps only the languages
   named in the `full` subset too, as `@libmorpheus/data` 0.3.1 does (#124).
+- A context opened on a relative path keeps working when the process changes
+  directory (#160). The words that needed a file not read yet gave an internal
+  error, and **a generated paradigm could lack forms without an error**.
+- Generation fails with `MORPHEUS_STEMLIB_ERROR` when the stem library is no
+  longer where it was, instead of skipping the forms it cannot read.
+- A stem library under a directory with a colon in its name can be read. The
+  context opened, then every word gave an internal error, and every generation
+  no form.
 - A question mark is left out of a word, as a full stop is (#161): `nostra?`
   had no analysis. In Beta Code, `?` is the dot below an uncertain letter,
   and is left out too (`lo/?gos`).
