@@ -71,7 +71,7 @@ downloads a pinned archive directly from the original GitHub repository, checks
 the complete selected tree and license, and refuses an existing output
 directory. Pass the resulting absolute `morpheus-data` path to the context.
 
-A few errors of the Alpheios data are corrected before they are written, and the
+A few errors of the data are corrected before they are written, and the
 receipt names the [corrections](analysis-data-corrections.md). `--no-corrections`
 writes the data exactly as published, as they are in the submodule.
 

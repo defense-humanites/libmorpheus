@@ -60,6 +60,25 @@ export const MORPHEUS_DATASETS = {
     licenseSha256: "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
     languages: ["grc", "lat"],
     generation: false,
+    // The corrections of the Latin data: they read nothing beside the
+    // dataset, and the digests are those of the files they write, relative to
+    // the Latin stemlib.
+    corrections: {
+      names: ["latin-classes-without-endings"],
+      sourcePrefix: "stemlib/Latin/",
+      targetPrefix: "Latin/",
+      sources: {},
+      files: {
+        "rule_files/stemtypes.table": "18fce70165760d6dc565c833cb545ce546cde8e452f8c17dae311a528433253e",
+        "endtables/indices/nendind": "f1a7d414029078bc0b65b692f53fcfccb3e1eda88ace1f97fce7296ebcfd718c",
+        "steminds/nomind": "d151b7a0a0c0a40eb9ca0ba8da2f7b83915c31333cd2a292c2c047c60d9a7cc8",
+        "steminds/nomind.lindex": "0bcca12401e4ec8bc297091a8fcde9f901c0d86255abacffef629d6d5ae278df",
+        "endtables/out/es_idis.out": "49a5968bfebbd287402b311a3c2ec2af58b9cd711384b41d6fb1fc29eb63e531",
+        "endtables/out/s_dis_adj.out": "b503d113f8956a660559031e68e822300a8e8552ba8cd47a41aee72d028fd525",
+        "endtables/out/aLs_aris.out": "0678ae69595f0c00f76e39ed40037798dfc3892cedf8625c988b3ba6cf401b98",
+        "endtables/out/as_anis.out": "8e4868657ed21df611dab61d3198b422444503c830df4c600445388d6e355ff9",
+      },
+    },
   },
 };
 

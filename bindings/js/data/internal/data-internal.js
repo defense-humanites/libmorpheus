@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { gunzip } from "node:zlib";
 
-import { declareMissingClasses } from "./analysis-corrections.js";
+import { RULES } from "./analysis-corrections.js";
 import { parseTarArchive } from "./archive.js";
 import { MORPHEUS_DATA_SCHEMA_VERSION, MORPHEUS_DATASETS } from "./data-manifest.js";
 import { prepareGenerIndex } from "./gener-runtime.js";
@@ -66,7 +66,6 @@ function extractArchiveDataset(archive, definition) {
     if (definition.corrections !== undefined && entry.path.startsWith(sourceRoot)) {
       const path = entry.path.slice(sourceRoot.length);
       if (Object.hasOwn(definition.corrections.sources, path)) sources.set(path, entry.content);
-      continue;
     }
     if (!entry.path.startsWith(dataRoot)) continue;
     const relative = entry.path.slice(dataRoot.length).replace(/\/$/, "");
@@ -110,7 +109,10 @@ function correctDataset({ files, sources }, { name, corrections }) {
   const relative = new Map(
     [...files].filter(([path]) => path.startsWith(prefix)).map(([path, content]) => [path.slice(prefix.length), content]),
   );
-  const corrected = declareMissingClasses(relative, sources);
+  const corrected = new Map();
+  for (const rule of corrections.names) {
+    for (const [path, content] of RULES[rule](new Map([...relative, ...corrected]), sources)) corrected.set(path, content);
+  }
   verifyPins(corrected, corrections.files, `${name} corrected file`);
   const written = [...corrected].map(([path, content]) => [`${prefix}${path}`, content]);
   return {

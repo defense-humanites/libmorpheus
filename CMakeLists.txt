@@ -1233,6 +1233,24 @@ if(BUILD_TESTING)
       )
     endif()
   endif()
+  # The same for the Latin data of Perseids, which this repository holds.
+  if(NOT MORPHEUS_ENABLE_SANITIZERS AND
+     NOT MORPHEUS_ENABLE_THREAD_SANITIZER AND
+     NOT CMAKE_CROSSCOMPILING AND
+     EXISTS "${PROJECT_SOURCE_DIR}/stemlib/Latin/steminds/nomind")
+    find_package(Python3 3.11 COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+      add_test(
+        NAME latin_analysis_data_corrections
+        COMMAND
+          "${Python3_EXECUTABLE}"
+          "${PROJECT_SOURCE_DIR}/test/latin-analysis-data-corrections.py"
+          "$<TARGET_FILE:morpheus>"
+          "${PROJECT_SOURCE_DIR}"
+          "${CMAKE_CURRENT_BINARY_DIR}/test-latin-analysis-data-corrections"
+      )
+    endif()
+  endif()
   add_test(
     NAME gener_derivation_manifest
     COMMAND

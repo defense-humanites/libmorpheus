@@ -55,7 +55,7 @@ def data_main(argv: Sequence[str] | None = None) -> int:
         "and license, and write it into a new directory with a provenance receipt "
         "(MORPHEUS-DATA.json). Alpheios provides Greek analysis and experimental "
         "generation; Perseids provides Greek and Latin analysis. A few errors of the Alpheios "
-        "data are corrected; the receipt names the corrections.",
+        "data and of the Perseids Latin data are corrected; the receipt names the corrections.",
     )
     parser.add_argument("--dataset", required=True, choices=sorted(DATASETS))
     parser.add_argument("--output", required=True, help="directory to create")

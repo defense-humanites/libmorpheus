@@ -2,9 +2,10 @@
 
 # Analysis data corrections
 
-`@libmorpheus/data` and the Python package download the Greek data of Alpheios at
-a pinned revision. A few errors in them have a certain correction, which the
-packages apply before they write the files. Only such errors belong here: a class
+`@libmorpheus/data` and the Python package download the Greek data of Alpheios and
+the Greek and Latin data of Perseids, each at a pinned revision. A few errors in
+them have a certain correction, which the packages apply before they write the
+files. Only such errors belong here: a class
 not declared, a misspelled key, a file out of order. New vocabulary does not.
 
 [Generation data patches](gener-data-patches.md) are another list, for the sources
@@ -77,6 +78,59 @@ revision that this project does not use
 `analysis_data_corrections`, in CTest, analyzes and generates a noun of each class
 with the corrected data, and checks that the published data do not.
 
+## `latin-classes-without-endings`
+
+This correction is that of the Latin data of Perseids.
+
+**The error.** Four inflection classes that `rule_files/stemtypes.table` declares
+have no table of endings: `es_idis`, `s_dis_adj`, `as_anis` and `aLs_aris`. The
+stem index keeps their records, but no ending can join them, and their lemmas
+have no analysis: *obses*, *praeses*, *discors*, *concors*, *socors*, *Melas*,
+*semimas*. `as_anis` and `aLs_aris` also share the number 073, and the indexer
+gave the record of *Melas* the class `aLs_aris`.
+
+**The correction** writes the four tables and gives `as_anis` the next free
+number:
+
+| File, under `Latin/` | Change |
+| --- | --- |
+| `rule_files/stemtypes.table` | `as_anis` takes the number 074 |
+| `endtables/out/` | the four tables |
+| `endtables/indices/nendind` | the classes, beside each of their endings |
+| `steminds/nomind` | the entry of *Melas* takes `as_anis` back, as `stemsrc/nom.livy` gives it |
+| `steminds/nomind.lindex` | computed again: it holds offsets into `nomind` |
+
+The archive has no source for these tables, unlike those of the Greek correction.
+The rule holds them, each with the third-declension form that the class's name
+spells (*obs-es*, *obs-idis*) and the endings of `endtables/basics/decl3.end`, or of
+`decl3_i.end` for the adjective, whose ablative singular ends in *-i*. The
+adjective has its positive degree only.
+
+**Evidence.** The rule compiles a table as `buildend -L` does today. Of the 52
+Latin tables of the same kind (third declension, from these basic tables, with
+case, number and gender keys only), it writes 51 byte for byte as `buildend` does;
+the other one spells a key `voc/nom`, which `buildend` does not read. `nendind`
+written again from the published file, with no class added, is the same byte for
+byte, and `nomind.lindex` has the same keys and offsets as the published one,
+with zeros where the published one keeps leftover bytes, as in Greek. The stem
+library that the [production graph](stemlib-production-manifest.md) rebuilds
+from the sources does not read these lemmas either, so the correction is not in
+its staging corrections.
+
+**Status**: confirmed by the engine (`latin_analysis_data_corrections`, in CTest).
+Perseids has not been told.
+
+**Effect**, over the 272,029 Latin words of the [coverage corpora](corpus-coverage.md):
+
+- 33 words gain their first analysis, 19 of them forms of *obses* in Caesar, and
+  the others forms of *obses*, *praeses* and *discors*;
+- no word loses an analysis.
+
+Over the 958,229 words of the six [annotated corpora](latin-annotated-corpora.md),
+107 more words have the lemma that the annotators chose: 45 that had no analysis,
+all of them with that lemma, and 62 whose analyses lacked it. No word loses an
+analysis or that lemma.
+
 ## Adding a correction
 
 1. Establish the error and its correction from the sources themselves, and measure
@@ -87,7 +141,7 @@ with the corrected data, and checks that the published data do not.
 3. Give it a name, which the receipts will carry, and describe it here: the error,
    the correction, the evidence, and the effect.
 4. Extend `test/analysis-data-corrections.py` with words that it corrects.
-5. Add it to what is to be reported to Alpheios.
+5. Add it to what is to be reported to the publisher of the data.
 
 When the pin moves, the digests no longer match, and each correction has to be
-reviewed. Drop it if Alpheios has made it.
+reviewed. Drop it if the publisher has made it.

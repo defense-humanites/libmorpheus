@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from ._corrections import declare_missing_classes
+from ._corrections import RULES
 from ._manifest import (
     DATA_LICENSE_FILE,
     DATA_MANIFEST_FILE,
@@ -383,7 +383,6 @@ def _extract_dataset(archive: bytes, definition: Dataset) -> tuple[dict[str, byt
             path = entry.path[len(definition.archive_root) + len(corrections.source_prefix):]
             if path in corrections.sources:
                 sources[path] = entry.content
-            continue
         if not entry.path.startswith(data_root):
             continue
         relative = entry.path[len(data_root):].rstrip("/")
@@ -426,7 +425,9 @@ def _correct_dataset(
     _verify_pins(sources, corrections.sources, f"{name} correction source")
     prefix = corrections.target_prefix
     relative = {path[len(prefix):]: content for path, content in files.items() if path.startswith(prefix)}
-    corrected = declare_missing_classes(relative, sources)
+    corrected: dict[str, bytes] = {}
+    for rule in corrections.names:
+        corrected.update(RULES[rule]({**relative, **corrected}, sources))
     _verify_pins(corrected, corrections.files, f"{name} corrected file")
     written = {f"{prefix}{path}": content for path, content in corrected.items()}
     return {**files, **written}, {

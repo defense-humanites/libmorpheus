@@ -310,6 +310,57 @@ test("a correction fails when its source or its result is not the expected one",
   }
 });
 
+const repository = fileURLToPath(new URL("../../../../", import.meta.url));
+
+/**
+ * An archive of the Perseids data that this repository holds. Four of its
+ * Latin source files differ from the pinned archive, and the corrections read
+ * none of them: the tree digest is that of this copy, the pins of what the
+ * corrections write are the pinned ones.
+ */
+async function perseidsArchive() {
+  const { archiveRoot, dataPrefix } = MORPHEUS_DATASETS.perseids;
+  const paths = (await listFiles(join(repository, dataPrefix))).map((path) => `${dataPrefix}${path}`);
+  const entries = await Promise.all([
+    tarEntry(`${archiveRoot}LICENSE`, await readFile(join(repository, "LICENSE"))),
+    ...paths.map(async (path) => tarEntry(`${archiveRoot}${path}`, await readFile(join(repository, ...path.split("/"))))),
+  ]);
+  const lines = await Promise.all(paths.map(async (path) =>
+    `${sha256(await readFile(join(repository, ...path.split("/"))))}  ${path.slice(dataPrefix.length)}`));
+  lines.sort((left, right) => (left.slice(66) < right.slice(66) ? -1 : 1));
+  return {
+    archive: gzipSync(Buffer.concat([...entries, Buffer.alloc(1024)]), { level: 1 }),
+    treeSha256: sha256(new TextEncoder().encode(`${lines.join("\n")}\n`)),
+  };
+}
+
+test("the Latin corrections change the pinned files and no other", async () => {
+  const { archive, treeSha256 } = await perseidsArchive();
+  const definition = { ...MORPHEUS_DATASETS.perseids, treeSha256 };
+  const dependencies = { datasets: { perseids: definition }, fetch: async () => new Response(archive) };
+  await withOutput("latin-corrected", async (output) => {
+    const receipt = await acquireMorpheusDataWithDependencies({ dataset: "perseids", output, languages: ["lat"] }, dependencies);
+    assert.deepEqual(receipt.corrections.names, ["latin-classes-without-endings"]);
+    const pins = Object.entries(definition.corrections.files);
+    assert.equal(receipt.corrections.count, pins.length);
+    for (const [path, pin] of pins) assert.equal(sha256(await readFile(join(output, "Latin", path))), pin, path);
+    const unchanged = "Latin/endtables/out/es_itis.out";
+    assert.equal(sha256(await readFile(join(output, unchanged))), sha256(await readFile(join(repository, "stemlib", unchanged))));
+  });
+  await withOutput("latin-published", async (output) => {
+    const receipt = await acquireMorpheusDataWithDependencies(
+      { dataset: "perseids", output, languages: ["lat"], corrections: false },
+      dependencies,
+    );
+    assert.equal(receipt.corrections, null);
+    assert.equal(existsSync(join(output, "Latin/endtables/out/es_idis.out")), false);
+  });
+  await withOutput("greek-only", async (output) => {
+    await acquireMorpheusDataWithDependencies({ dataset: "perseids", output, languages: ["grc"] }, dependencies);
+    assert.equal(existsSync(join(output, "Latin")), false);
+  });
+});
+
 test("data CLI selects only pinned supported datasets and valid subsets", () => {
   assert.deepEqual(
     parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out"]),

@@ -20,6 +20,12 @@ the corpus.
   `MORPHEUS-DATA.json`, names the corrections, and `--no-corrections`
   (`corrections: false`, `corrections=False`) writes the data as published. The
   revision of the data and the generation index are unchanged.
+- The same commands correct the Latin data of Perseids
+  (`latin-classes-without-endings`). Four inflection classes that the data
+  declare had no table of endings, so that **obses**, **praeses**, *discors*,
+  *concors*, *socors*, *Melas* and *semimas* had no analysis. Over the Latin words
+  of the coverage corpora, 33 gain their first analysis and none loses one; over
+  six annotated corpora, 107 more words have the lemma the annotators chose.
 
 ### Changed
 
