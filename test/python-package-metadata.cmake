@@ -47,6 +47,7 @@ foreach(required IN ITEMS
     LICENSE NOTICE README.md pyproject.toml
     src/libmorpheus/__init__.py src/libmorpheus/_abi.py
     src/libmorpheus/_acquisition.py src/libmorpheus/_cli.py
+    src/libmorpheus/_corrections.py
     src/libmorpheus/_library.py src/libmorpheus/_manifest.py
     src/libmorpheus/_types.py src/libmorpheus/_version.py
     src/libmorpheus/data.py src/libmorpheus/native.py

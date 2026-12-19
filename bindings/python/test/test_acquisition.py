@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import gzip
 import hashlib
 import io
@@ -239,6 +240,7 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertEqual(receipt["languages"], ["grc", "lat"])
         self.assertFalse(receipt["generation"]["available"])
         self.assertIsNone(receipt["manifest"])
+        self.assertIsNone(receipt["corrections"])
         self.assertEqual((output / "Latin/stemsrc/ls.nom").read_bytes(), b"lexicon")
         self.assertEqual((output / "UPSTREAM-LICENSE").read_bytes(), b"MIT-like license\n")
         self.assertFalse((output / "README.md").exists())
@@ -325,6 +327,60 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertEqual(DATASETS["perseids"].revision, "ab6898ffed335fc6169fa02c9940657a9b5a78e0")
         self.assertTrue(DATASETS["alpheios"].generation)
         self.assertEqual(DATASETS["perseids"].languages, ("grc", "lat"))
+
+
+UPSTREAM = Path(__file__).resolve().parents[3] / "vendor/alpheios-morpheus"
+
+
+@unittest.skipUnless((UPSTREAM / "LICENSE").exists(), "the Alpheios submodule is not initialized")
+class CorrectionsTest(TemporaryDirectoryTest):
+    """The corrections on the pinned Alpheios archive, made from the submodule."""
+
+    definition = DATASETS["alpheios"]
+
+    def fetch(self, changes: dict[str, bytes] | None = None) -> Fetcher:
+        definition, corrections = self.definition, self.definition.corrections
+        published = sorted(path for path in (UPSTREAM / definition.data_prefix).rglob("*") if path.is_file())
+        paths = ["LICENSE", *(path.relative_to(UPSTREAM).as_posix() for path in published),
+                 *(f"{corrections.source_prefix}{path}" for path in corrections.sources)]
+        archive = tar_bytes([
+            (f"{definition.archive_root}{path}", (changes or {}).get(path) or (UPSTREAM / path).read_bytes(), None)
+            for path in paths
+        ])
+        return Fetcher({definition.archive_url: Response(200, gzip.compress(archive, 1))})
+
+    def test_the_corrections_change_the_pinned_files_and_no_other(self) -> None:
+        definition = self.definition
+        output = self.parent / "corrected"
+        receipt = acquire_data("alpheios", output, fetch=self.fetch())
+        pins = {f"Greek/{path}": digest for path, digest in definition.corrections.files.items()}
+        self.assertEqual(receipt["files"], {"count": definition.file_count, "treeSha256": definition.tree_sha256})
+        self.assertEqual(receipt["corrections"]["names"], ["undeclared-classes"])
+        self.assertEqual(receipt["corrections"]["count"], len(pins))
+        root = UPSTREAM / definition.data_prefix
+        published = {path.relative_to(root).as_posix(): sha256(path.read_bytes()) for path in root.rglob("*") if path.is_file()}
+        written = {
+            path.relative_to(output).as_posix(): sha256(path.read_bytes())
+            for path in output.rglob("*") if path.is_file() and path.parent != output
+        }
+        self.assertEqual(written, {**published, **pins})
+        self.assertEqual(receipt["subset"]["count"], len(written))
+
+    def test_the_data_can_be_kept_as_published(self) -> None:
+        receipt = acquire_data("alpheios", self.parent / "published", corrections=False, fetch=self.fetch())
+        self.assertIsNone(receipt["corrections"])
+        self.assertEqual(receipt["subset"]["treeSha256"], self.definition.tree_sha256)
+
+    def test_an_unexpected_source_or_result_fails(self) -> None:
+        source = "stemlib/Greek/endtables/source/as_a.end"
+        with self.assertRaisesRegex(AcquisitionError, "correction source digest mismatch for endtables/source/as_a.end"):
+            acquire_data("alpheios", self.parent / "a", fetch=self.fetch({source: b"as masc nom sg\n"}))
+        corrections = self.definition.corrections
+        files = {**corrections.files, "endtables/out/as_a.out": "0" * 64}
+        definition = dataclasses.replace(self.definition, corrections=dataclasses.replace(corrections, files=files))
+        with self.assertRaisesRegex(AcquisitionError, "corrected file digest mismatch for endtables/out/as_a.out"):
+            acquire_data("alpheios", self.parent / "b", fetch=self.fetch(), datasets={"alpheios": definition})
+        self.assertFalse((self.parent / "a").exists() or (self.parent / "b").exists())
 
 
 class SetupTest(TemporaryDirectoryTest):

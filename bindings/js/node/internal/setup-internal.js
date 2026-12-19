@@ -34,6 +34,7 @@ export async function setupMorpheusWithDependencies(options, dependencies) {
       dataset: options.dataset,
       output: dataOutput,
       withGener: options.withGener,
+      corrections: options.corrections,
     });
   } catch (error) {
     try {

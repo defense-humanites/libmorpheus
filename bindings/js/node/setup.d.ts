@@ -6,6 +6,8 @@ import type { MorpheusNativeReceipt } from "./native.js";
 export interface MorpheusSetupOptions {
   readonly dataset: MorpheusDatasetName;
   readonly withGener?: boolean;
+  /** `false` keeps the data exactly as their publisher has them (default: `true`). */
+  readonly corrections?: boolean;
   readonly nativeOutput?: string;
   readonly dataOutput?: string;
 }

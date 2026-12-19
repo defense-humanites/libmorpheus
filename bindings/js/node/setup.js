@@ -43,11 +43,13 @@ export function parseMorpheusSetupArgs(args) {
   let nativeOutput = "./morpheus-native";
   let dataOutput = "./morpheus-data";
   let withGener = false;
+  let corrections = true;
   let help = false;
   for (let index = 0; index < args.length; index++) {
     const argument = args[index];
     if (argument === "--help" || argument === "-h") help = true;
     else if (argument === "--with-gener") withGener = true;
+    else if (argument === "--no-corrections") corrections = false;
     else if (argument === "--dataset") {
       dataset = takeValue(args, index, "--dataset");
       index++;
@@ -62,16 +64,16 @@ export function parseMorpheusSetupArgs(args) {
     } else if (argument.startsWith("--data-output=")) dataOutput = argument.slice("--data-output=".length);
     else throw new TypeError(`unknown argument: ${argument}`);
   }
-  if (help) return { dataset: dataset ?? "alpheios", nativeOutput, dataOutput, withGener, help };
+  if (help) return { dataset: dataset ?? "alpheios", nativeOutput, dataOutput, withGener, corrections, help };
   if (dataset !== "alpheios" && dataset !== "perseids") {
     throw new TypeError(dataset === undefined ? "--dataset is required" : `unsupported dataset: ${dataset}`);
   }
   if (withGener && dataset !== "alpheios") throw new TypeError("--with-gener is supported only with alpheios");
-  return { dataset, nativeOutput, dataOutput, withGener, help };
+  return { dataset, nativeOutput, dataOutput, withGener, corrections, help };
 }
 
 function usage() {
-  return `Usage: libmorpheus-setup --dataset <alpheios|perseids> [--with-gener] [--native-output <directory>] [--data-output <directory>]`;
+  return `Usage: libmorpheus-setup --dataset <alpheios|perseids> [--with-gener] [--no-corrections] [--native-output <directory>] [--data-output <directory>]`;
 }
 
 if (isMainModule(import.meta.url)) {

@@ -71,6 +71,10 @@ downloads a pinned archive directly from the original GitHub repository, checks
 the complete selected tree and license, and refuses an existing output
 directory. Pass the resulting absolute `morpheus-data` path to the context.
 
+A few errors of the Alpheios data are corrected before they are written, and the
+receipt names the [corrections](analysis-data-corrections.md). `--no-corrections`
+writes the data exactly as published, as they are in the submodule.
+
 A recursive checkout of the matching release remains useful for native
 development and for the current generation-index preparation workflow:
 
@@ -102,7 +106,8 @@ with CMake, Ninja, and a C compiler:
 sh libmorpheus-data/tools/prepare-runtime-data.sh "$PWD/morpheus-greek-data"
 ```
 
-Use the resulting absolute `morpheus-greek-data` path for both analysis and
+This route copies the data of the submodule, without the corrections. Use the
+resulting absolute `morpheus-greek-data` path for both analysis and
 experimental generation. The expected SHA-256 of its `gener.index` from this
 source tree, which adds the default principal parts of
 [gener-derivations.md](gener-derivations.md#default-principal-parts) and keeps

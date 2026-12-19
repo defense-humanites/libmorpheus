@@ -37,7 +37,7 @@ combine it with `--patches`.
 Patches change what the generation index contains, and only that:
 
 - the analysis indices that Alpheios publishes (`steminds/`) are not
-  rebuilt;
+  rebuilt (another list [corrects them](analysis-data-corrections.md));
 - the stem sources are not modified on disk;
 - nothing from the sources is redistributed beyond the corrected lines that
   the manifest itself holds.
@@ -95,8 +95,9 @@ as better evidence turns up.
 Over the whole Alpheios index, the patches add 16 records, one lemma
 (βεβόλημαι) and 3,365 generated forms. They change nothing else and add no
 skipped record. The Ἀμμάτας block becomes identical to its correct twin and is
-merged with it; its stem class still has no ending table, so its single record
-stays a skipped record.
+merged with it. Its stem class has no ending table in the data as published, so
+its single record is skipped there; the
+[corrections of the analysis data](analysis-data-corrections.md) add the table.
 
 | Lemma | Forms before | After | Restored |
 | --- | ---: | ---: | --- |
