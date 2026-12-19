@@ -477,7 +477,7 @@ typedef enum {
   MORPHEUS_EVIDENCE_MARKED=4,
   /** The stem library has the word, and no mark: most often a short vowel. */
   MORPHEUS_EVIDENCE_UNMARKED=5,
-  /** The readings of the word disagree. */
+  /** The readings of the word disagree, or the poets do: mihi, illius. */
   MORPHEUS_EVIDENCE_READINGS=6,
   /** The meter alone. */
   MORPHEUS_EVIDENCE_METER=7
@@ -498,7 +498,8 @@ typedef uint32_t morpheus_syllable_flags;
 #define MORPHEUS_SYLLABLE_ELIDED (UINT32_C(1) << 0)
 /** The e of Latin est or es, lost after the vowel of the previous word. */
 #define MORPHEUS_SYLLABLE_PRODELISION (UINT32_C(1) << 1)
-/** Two vowels of two syllables that make one here. */
+/** Two vowels of two syllables that make one here. With _ELIDED, the last vowel
+ * of a word makes one with the first of the next, which has the weight. */
 #define MORPHEUS_SYLLABLE_SYNIZESIS (UINT32_C(1) << 2)
 /** A long vowel or a diphthong shortened before a vowel. */
 #define MORPHEUS_SYLLABLE_CORREPTION (UINT32_C(1) << 3)
@@ -532,6 +533,7 @@ typedef struct {
 /** One syllable of a scansion. Offsets and lengths are bytes of the text. */
 typedef struct {
   uint32_t struct_size;
+  /** The word, from 0. Words without a vowel are counted too. */
   uint32_t word;
   uint32_t word_offset;
   uint32_t word_length;
@@ -543,7 +545,8 @@ typedef struct {
   uint32_t weight;
   /**
    * The foot, or the metron of a trimeter, from 1; zero without a meter, and for
-   * a syllable that is not heard.
+   * a syllable that is not heard. The third and the sixth foot of a pentameter
+   * are half feet.
    */
   uint32_t foot;
   morpheus_syllable_flags flags;
@@ -641,18 +644,23 @@ MORPHEUS_API morpheus_status morpheus_generate(
  * @warning This scansion surface is experimental: its judgements may change
  * from one version to the next as they improve.
  *
- * The text is Beta Code for Greek and ASCII for Latin: words separated by
- * spaces, of which punctuation is ignored. It need not be NUL-terminated. A byte
- * outside ASCII, or a control character that is not a blank, fails with
- * MORPHEUS_INVALID_ARGUMENT. Quantities that the text marks with _ and ^ are
- * followed. options may be NULL for defaults, which are no meter.
+ * The text is Beta Code for Greek and ASCII for Latin. A blank or a sign of
+ * punctuation ends a word, so that the brackets of an editor must be taken out of
+ * it first; a hyphen inside a word is skipped, and a Greek apostrophe tells an
+ * elision. The text need not be NUL-terminated. A byte outside ASCII, or a
+ * control character that is not a blank, fails with MORPHEUS_INVALID_ARGUMENT. A
+ * quantity that the text marks with _ or ^ is taken before any other evidence,
+ * but a meter may still go against it. options may be NULL for defaults, which
+ * are no meter.
  *
  * Without a meter the result has one scansion, where a syllable of which the
  * weight depends on more than the words is MORPHEUS_WEIGHT_EITHER. With one, the
  * text is one verse, and the result has at most result_limit scansions, the
  * most likely first, no two with the same weights; it has none when the words do
  * not fit the meter. A text without a vowel has no scansion. A word of 60
- * letters or more fails with MORPHEUS_INPUT_TOO_LONG, as in analysis. On
+ * signs or more, the accents included but not _ and ^, fails with
+ * MORPHEUS_INPUT_TOO_LONG, as in analysis. The time is that of the analysis of
+ * the words, where a long run of vowels that is no word can take a second. On
  * success, the caller owns *result.
  */
 MORPHEUS_API morpheus_status morpheus_scan(

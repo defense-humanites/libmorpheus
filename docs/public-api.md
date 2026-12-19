@@ -376,7 +376,9 @@ C ABI package. Its absence does not affect analysis calls; generation reports
 `morpheus_scan()` takes a text in the language of the context, Greek in Beta
 Code or Latin in ASCII, and returns syllables. Italian contexts are refused, as
 is a byte outside ASCII: a text in Greek script fails with
-`MORPHEUS_INVALID_ARGUMENT`.
+`MORPHEUS_INVALID_ARGUMENT`. Punctuation ends a word: take the brackets of an
+editor out of the text first. Write names with their capital, for the stem library
+knows `Troia` and not `troia`.
 
 `morpheus_scan_options` has a version, `MORPHEUS_SCAN_OPTIONS_VERSION`, and its
 own size, as the generation options do. `NULL` stands for the defaults.
@@ -389,7 +391,8 @@ own size, as the generation options do. `NULL` stands for the defaults.
 
 **Without a meter**, the text may be verse or prose, up to
 `MORPHEUS_SCAN_TEXT_CAPACITY` bytes, and the result has one scansion. A syllable
-whose weight the words leave open is `MORPHEUS_WEIGHT_EITHER`. Latin vowels are
+whose weight the words leave open is `MORPHEUS_WEIGHT_EITHER`. An unknown word is
+judged by habit, with `MORPHEUS_EVIDENCE_NONE`. Latin vowels are
 elided as in verse.
 
 **With a meter**, the text is one verse. The result has the scansions that fit,
@@ -408,9 +411,9 @@ Ask for two scansions at least to tell.
 Each `morpheus_syllable` gives its place in the text (`offset` and `length` for
 the vowel, `word_offset` and `word_length` for the word), the `quantity` of the
 vowel and the `evidence` for it, the `weight` of the syllable, its `foot` (in a
-trimeter, its metron), and `flags` that name what happens to it. `foot` is zero
+trimeter, its metron; in a pentameter, the third and the sixth are half feet), and `flags` that name what happens to it. `foot` is zero
 for a syllable that is not heard. Offsets are bytes of the text that was given.
-A word of 60 letters or more fails with `MORPHEUS_INPUT_TOO_LONG`, as it does in
+A word of 60 signs or more, the accents included but not `_` and `^`, fails with `MORPHEUS_INPUT_TOO_LONG`, as it does in
 analysis.
 
 | `evidence` | The quantity rests on |
@@ -420,7 +423,7 @@ analysis.
 | `MORPHEUS_EVIDENCE_ACCENT` | the place of the Greek accent |
 | `MORPHEUS_EVIDENCE_MARKED` | a mark of the stem library |
 | `MORPHEUS_EVIDENCE_UNMARKED` | the lack of one in a word that it has: most often a short vowel |
-| `MORPHEUS_EVIDENCE_READINGS` | nothing: the readings of the word disagree |
+| `MORPHEUS_EVIDENCE_READINGS` | nothing: the readings of the word disagree, or the poets do (*mihi*, *illius*) |
 | `MORPHEUS_EVIDENCE_METER` | the meter alone |
 | `MORPHEUS_EVIDENCE_NONE` | nothing: the word is unknown |
 
@@ -431,11 +434,11 @@ syllable, because the stem library often leaves out the mark there.
 | --- | --- |
 | `MORPHEUS_SYLLABLE_ELIDED` | not heard; the weight is `MORPHEUS_WEIGHT_NONE` |
 | `MORPHEUS_SYLLABLE_PRODELISION` | the *e* of Latin *est* or *es*, lost (with `_ELIDED`) |
-| `MORPHEUS_SYLLABLE_SYNIZESIS` | two vowels that make one syllable |
+| `MORPHEUS_SYLLABLE_SYNIZESIS` | two vowels that make one syllable; with `_ELIDED`, the last of a word and the first of the next, as in ἢ οὐχ |
 | `MORPHEUS_SYLLABLE_CORREPTION` | a long vowel shortened before a vowel |
 | `MORPHEUS_SYLLABLE_HIATUS` | a final vowel kept before that of the next word |
 | `MORPHEUS_SYLLABLE_CLOSED` | heavy by position |
-| `MORPHEUS_SYLLABLE_STOP_AND_LIQUID` | followed by consonants that may close it or not |
+| `MORPHEUS_SYLLABLE_STOP_AND_LIQUID` | followed by consonants that may close it or not; `_CLOSED` is set too if they do |
 | `MORPHEUS_SYLLABLE_LENGTHENED` | heavy for the meter only |
 | `MORPHEUS_SYLLABLE_SHORTENED` | light for the meter only, though its vowel is long or consonants close it |
 | `MORPHEUS_SYLLABLE_VERSE_END` | the last of a verse, whose weight is free |

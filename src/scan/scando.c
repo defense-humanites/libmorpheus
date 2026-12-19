@@ -22,10 +22,15 @@ static const char usage[]=
   "  -L        the text is Latin, and not Greek in Beta Code\n"
   "  -m METER  hexameter, pentameter, elegiac or trimeter; without it, the\n"
   "            words alone are judged\n"
-  "  -n COUNT  give up to COUNT scansions of a verse, the likeliest first (1)\n"
-  "  -s        judge by spelling alone, without the stem library\n"
+  "  -n COUNT  give up to COUNT scansions of a verse, 16 at most, the likeliest\n"
+  "            first (1)\n"
+  "  -s        judge by spelling alone, without analyzing the words\n"
   "  -v        list the syllables, with what each quantity rests on\n"
   "  -h        print this help\n"
+  "In a scansion, - is heavy, u light, ? either, x the last syllable of a verse,\n"
+  "and | ends a foot. The number is the penalty: a scansion is sure when it has\n"
+  "900 at most, and the next one, with -n 2, has 300 more at least.\n"
+  "Lines that begin with # are copied, and empty ones are left out.\n"
   "MORPHLIB names the stem library, the directory that holds Greek and Latin.\n";
 
 typedef struct {
@@ -154,6 +159,7 @@ int main(int argc, char **argv)
     case 'L': language=MORPHEUS_LANGUAGE_LATIN; break;
     case 'm': {
       size_t i;
+      meter=NULL;
       for(i=0;i<sizeof meters/sizeof meters[0];i++)
         if(!strcmp(optarg,meters[i].name)) meter=meters+i;
       if(!meter) {

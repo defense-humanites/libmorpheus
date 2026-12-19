@@ -77,6 +77,12 @@ class References(unittest.TestCase):
 
 
 class Measure(unittest.TestCase):
+    def test_possible_verses(self):
+        for metre, weights, possible in (('hexameter', '-uu-uu-----uu--', True), ('hexameter', '-uu-uu--uu-uu--', False),
+                                         ('hexameter', '-uu-uu-----uu-', False), ('pentameter', '-uu----uu-uuu', True),
+                                         ('trimeter', 'u-u---u---u-', True), ('trimeter', 'u-u---u---', False)):
+            self.assertEqual(bool(m.POSSIBLE[metre].fullmatch(weights)), possible, weights)
+
     def test_counts(self):
         # "za zo": heavy, then the free end of the verse.
         right = [FakeSyllable(1, 2), FakeSyllable(4, 3)]
@@ -86,6 +92,7 @@ class Measure(unittest.TestCase):
         engine = FakeEngine({('za zo', 'none'): [(0, right)], ('za zo', 'hexameter'): [(10, right), (400, wrong)]})
         self.assertEqual(m.measure_library(engine, [verse]),
                          {'syllables': 1, 'syllables_right': 1, 'verses': 1, 'verses_right': 1, 'verses_sure': 1,
+                          'verses_reference_impossible': 1, 'verses_sure_reference_impossible': 1,
                           'verses_sure_right': 1, 'words': 2})
         engine = FakeEngine({('za zo', 'none'): [(0, lost)], ('za zo', 'hexameter'): [(10, wrong), (300, right)]})
         counts = m.measure_library(engine, [verse])

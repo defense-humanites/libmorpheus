@@ -30,7 +30,8 @@ consonants. Readings that tell the same are one.
 
 **Vowels.** The first of these that applies:
 
-1. a mark in the text, `_` or `^`;
+1. a mark in the text, `_` or `^` (but a diphthong stays long, and a meter may go
+   against a mark, at a high cost);
 2. the spelling: η, ω, ε, ο, a diphthong, a circumflex, an iota subscript;
 3. a mark of the stem library;
 4. the Greek accent (Smyth 163-170): the last vowel is short after a circumflex
@@ -40,14 +41,20 @@ consonants. Readings that tell the same are one.
    not judged so;
 5. the lack of a mark in a word that the stem library has: probably short.
 
+A vowel of an unknown word is judged by what is most frequent for its letter and
+place. A few dozen Latin and Greek words that the letters or the stem library
+leave in doubt (*mihi*, *illius*, *cui*, *deinde*, *aere*, *Ioue*, *abiete*, ἔα) have
+rules of their own in `src/scan/prosody.c`.
+
 **Syllables.** A syllable is heavy when its vowel is long or when two consonants
 follow, over the end of the word too. ζ, ξ, ψ, and Latin *x*, *z* and the *j* of
-*maior*, count for two; Latin *h* for none. Before a stop and a liquid or nasal it
-may be either. A prefix that keeps its consonant closes it (ἐκ-λείπω, *ab-rumpo*).
+*maior*, count for two; Latin *h* for none. Before a stop and a liquid it may be either,
+and in Greek before a voiceless or aspirated stop and a nasal too. Greek βλ and γλ
+nearly always close it; γν, γμ, δν, δμ and Latin *gn* always do. A prefix that keeps its consonant closes it (ἐκ-λείπω, *ab-rumpo*).
 
 **Between words.** Greek writes its elisions. A long final vowel before a vowel
 may be shortened. A Latin vowel, or vowel and *m*, is lost before a vowel or *h*;
-*est* loses its own.
+*est* loses its own. Interjections (*o*, *heu*) are kept.
 
 **Costs.** None of this is certain, so each judgement is a pair of costs, one for
 each answer. A cost is the negative logarithm of a probability, in hundredths:
@@ -68,7 +75,8 @@ called *sure* when it costs 900 at most and the next one 300 more at least.
 ## Quality
 
 `tools/measure-scansion.py` compares the library with verse that others have
-scanned. The texts are read from pinned clones and never copied here.
+scanned. The texts are read from pinned clones and not
+copied here, but for 22 Greek verses of Hypotactic in `test/scan-verses.tsv`.
 
 | Reference | Content | Licence |
 | --- | --- | --- |
@@ -77,7 +85,8 @@ scanned. The texts are read from pinned clones and never copied here.
 
 The texts have two roles. The rules and their costs were written while looking at
 the *working* texts. The *test* texts were opened once, after the rules were
-frozen, and no rule was changed since (revision `91730d7`). Trust the second table.
+frozen (revision `91730d7`). Later changes concern what is said of a syllable, not
+its weight: measured again, the library gives the same counts. Trust the test texts.
 
 *Same scansion* is the share of verses where every syllable but the last, which is
 free, has the weight that the reference gives. *Spelling alone* is the same, by
@@ -101,26 +110,35 @@ the same engine, without the stem library (`MORPHEUS_SCAN_SPELLING_ONLY`).
 | Ovid, *Fasti* | pentameter | 2,486 | 99.5 | 97.4 | 98.1 | 100.0 |
 | Virgil, *Georgics* | hexameter | 2,188 | 98.6 | 93.6 | 95.0 | 99.7 |
 
-Over all of them:
+Over all of them, with 14 pentameters of Theocritus that the table leaves out:
 
-| | Announced | Found |
+| | Target | Found |
 | --- | ---: | ---: |
 | Latin hexameters, same scansion | 95 % | 99.2 % |
 | Greek hexameters | 98.5 % | 99.1 % |
 | Greek trimeters (Lycophron) | 92 % | **91.5 %** |
-| Sure verses, same scansion | 99 % | 99.4 to 100 %; **98.2 %** of 218 Greek pentameters |
+| Sure verses, same scansion, by language and meter | 99 % | 99.4 to 100 %; **98.2 %** of 218 Greek pentameters |
 | Latin words with the right number of syllables | 99 % | 99.7 % |
 | Latin syllables judged without a meter | 88 % | 89.5 % |
 | of these, right | 98.5 % | **98.4 %** |
 
-Three targets, in bold, are missed. They are left as they came out.
+The targets were set before the code was written, in the plan of the work, which is
+not in this repository. Three, in bold, are missed, and are left as they came out.
+By text, the sure verses are right from 95.0 % (Theocritus) to 100 %.
+
+Some references are not a possible verse of their meter, for want of a syllable: 41
+verses of Theocritus, 11 of Callimachus, 26 of the other texts. They count as
+errors above. Without them, Theocritus goes from 94.7 to 96.3 %, the pentameters of
+Callimachus from 97.6 to 99.5 %, and all the sure Greek pentameters are right.
 
 ### Who is right when they differ
 
 The references are not faultless. Pedecerto is itself a program. Hypotactic's
 digital texts lost the diaeresis of many words, in the *Odyssey* above all, where
-601 lines have lost one. So 200 of the 662 verses of the test texts where this
-library and the reference differ were drawn, and judged by an independent reader
+hundreds of lines have lost one. So 200 verses were drawn from the 662 that the library
+scans otherwise than the reference in ten of the eleven test texts (the 10 of
+Aratus, and the 29 verses that the library refuses, were not drawn), by lots of a
+fixed size for each text. They were judged by an independent reader
 (a language model, working from memory, without a dictionary) who saw two
 unnamed scansions in random order:
 
@@ -131,15 +149,23 @@ unnamed scansions in random order:
 | Quintus, Nonnus | 30 | 7 | 11 | 12 |
 | Latin texts | 75 | 6 | 64 | 5 |
 
-In one of the Latin verses neither was right; it is counted with the reference. So:
+The verdicts are in
+[`scansion-arbitration.tsv`](qualification/scansion-arbitration.tsv). In one of the
+Latin verses neither was right; it is counted with the reference. So:
 
 - the figures for Lycophron and Theocritus are those of the reference more than of
   the library. Hypotactic often writes light what the dictionary has long, where
   the meter takes either (ψυχρός, κρατήρ). This is also why the stem library seems
   to do harm in Lycophron: it knows these vowels;
-- the figures for Latin are fair: nearly every difference is an error here;
+- the figures for Latin are fair: most differences are errors here;
 - the eleven verses of Quintus all have Πηλείδης or Πηλείων, where the text has no
-  diaeresis and the reference scans one.
+  diaeresis and the reference scans one. The other frequent cause in Quintus and
+  Nonnus, δήϊος with its first vowels joined, may stand both ways for this reader;
+  another one held the reference to be right.
+
+This is an indication, not a proof: the lots are small, the reader can be wrong, and
+verses where the library and the reference agree were not judged, so that an error
+they share is not seen.
 
 ### Working texts
 
@@ -161,23 +187,24 @@ In one of the Latin verses neither was right; it is counted with the reference. 
 In Latin, a great deal: without it, six hexameters in a hundred are lost, and
 only 58 % of the syllables can be judged without a meter, against 89 %. In the
 Greek trimeter, where the meter leaves places open, 79 % of the verses of
-Aeschylus are sure, against 46 %. In the Greek hexameter, next to nothing: the
+Aeschylus are sure, against 47 %. In the Greek hexameter, next to nothing: the
 spelling and the meter are enough.
 
 ### Verse that is not verse
 
 The words of each verse were also shuffled, and scanned again. A shuffled verse can
-be a verse by chance, so that some acceptance is right. Refused: 88 % of the Greek
-hexameters, 81 % of the trimeters, 67 % of the Latin hexameters, 89 to 92 % of the
-pentameters. Between 3 % (Greek hexameters) and 8 % (Latin ones) are accepted as
+be a verse by chance, so that some acceptance is right. Refused, in the test texts: 88 % of the
+Greek hexameters, 81 % of the trimeters, 67 % of the Latin hexameters, 89 to 92 % of
+the pentameters (in the working texts, 84 % of the Greek hexameters). Between 3 % (Greek hexameters) and 8 % (Latin ones) are accepted as
 sure. Do not use it to find verse in prose.
 
 ### The former `scando`
 
 The first program could only be compared word by word, over a draw of 2,000 verses
 of each test text, and leaving out words that the verse shortens. Of the Latin
-words, 67 % had the right weights, and 18 % the wrong number of syllables (0.3 %
-now). Of the Greek words, 76 % had the right weights.
+words, 67 % had the right weights, and 18 % the wrong number of syllables. It is
+0.3 % now, of all the words, with the monosyllables and shortened words that the
+first figure leaves out. Of the Greek words, 76 % had the right weights.
 
 ### Measuring again
 
@@ -187,7 +214,9 @@ python3 tools/measure-scansion.py --references DIR library \
   --greek vendor/alpheios-morpheus/dist/stemlib --latin stemlib --texts iliad
 ```
 
-The counts are in [`qualification/scansion-test-texts.json`](qualification/scansion-test-texts.json),
+`DIR` holds clones of the two references, named `hypotactic` and `pedecerto`, at
+the revisions above. `--texts` names the texts, `--sample` draws some of their
+verses, and the test texts need `--open-test-texts`. The counts are in [`qualification/scansion-test-texts.json`](qualification/scansion-test-texts.json),
 [`scansion-working-texts.json`](qualification/scansion-working-texts.json) and
 [`scansion-first-scando.json`](qualification/scansion-first-scando.json).
 
@@ -196,18 +225,24 @@ The counts are in [`qualification/scansion-test-texts.json`](qualification/scans
 - **Meters.** The hexameter, the pentameter and the iambic trimeter. No lyric, no
   trochees or anapaests, no Roman comedy. The trimeter is that of Greek tragedy:
   comedy is freer, and Latin trimeters such as those of Horace are scanned but were
-  not measured.
+  not measured. Porson's bridge is not looked at.
 - **Hypermetric verses**, whose last vowel is lost before the next verse (*Aeneid*
   1.332), have a syllable too many and are refused.
 - **Sure is not certain.** Two in a hundred of the sure trimeters of Aeschylus are
   scanned otherwise by the reference.
 - **The sense is not weighed.** *uoluit* is from *uolo* or *uoluo*, and *aere* is
   bronze or air: the meter chooses, and it can be wrong.
-- **Names** are the first cause of error in Latin: *Simoentis*, *Iuleus*, *Tereus*,
-  *Tauromenitanus*.
+- **Names** are the first cause of error in Latin: an *I* that is a vowel (*Iasonis*,
+  *Iuleus*), *-eia* and *-oia* (*Rhoeteia*), *-eus* (*Nereus*), and *Simoentis*. A
+  name without its capital is known less often.
+- **Latin hiatus.** A long vowel kept and shortened before the next word (*uale,
+  uale, inquit*, *qui amant*) is often scanned wrongly.
+- **Trimeters.** The anapaest of a proper name in the second or fourth foot is not
+  read, and is scanned wrongly or refused; it is frequent in Euripides. A choliamb
+  can be taken for a trimeter, and called sure.
 - **The stem library has errors.** It leaves unmarked long vowels such as those of
   *si*, *uocis*, *huc* and *donec*, or κῆρυξ and γίνεται, and marks as long short ones,
-  as in *dabat*. `MORPHEUS_EVIDENCE_UNMARKED` is the weakest evidence for that reason.
+  as in *dabat*. *rura* and *nemo* have no mark at all. `MORPHEUS_EVIDENCE_UNMARKED` is the weakest evidence for that reason.
 - **Vowels in closed syllables** are unknown unless the stem library marks them: the
   weight does not depend on them.
 - A text in Greek script has to be converted to Beta Code first.

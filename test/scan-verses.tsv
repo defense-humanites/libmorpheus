@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Verses of Homer, Hesiod, the elegists, Apollonius, Aeschylus, Virgil, Ovid and
-# Lucan. The weights are those of the published scansions, apart from the last
-# syllable (x) and lost vowels (.). The penalty is what the engine gives: it pins
-# the costs, so that none changes unseen. Change it with a cost, not to hide a
+# Verses whose scansion is known, to pin the rules and the costs.
+# Greek: weights of Hypotactic, by David Chamberlain, CC BY 4.0
+# (https://hypotactic.com/), as collected in Urdatorn/hypotactic 64a900b; changed:
+# the text is in Beta Code, the last syllable is x, a lost vowel is a point.
+# Latin: well-known verses, typed and scanned by hand for this test.
+# The penalty is what the engine gives. Change it with a cost, not to hide a
 # difference.
 # language, meter, penalty, weights, text
 greek	hexameter	280	-uu-uu-uu-uu-uu-x	a(/ssa/ te mhtio/wsi meta\ sfi/sin h)\ mema/asin
@@ -27,3 +29,38 @@ greek	trimeter	15	u-u---u---ux	a(\ pri\n molei=n deu=r' e)kmemo/xqhken fra/sw
 greek	trimeter	310	uu-u-u-u---ux	*)agame/mnono/s se/ fhm' e)po/yesqai mo/ron
 greek	trimeter	310	--u---u---ux	h)= kai\ toiau/tas tw=|d' e)pirroizei=s fuga/s
 greek	trimeter	435	--u-u-u-u-ux	w(/s moi ta\ me\n palaia\ sugkekrame/na
+latin	hexameter	55	-uu-uu-uu---uu-x	Tityre, tu patulae recubans sub tegmine fagi
+latin	hexameter	150	---uu---uu-uu-x	silvestrem tenui musam meditaris avena
+latin	hexameter	480	-uu-----uu-uu-x	nos patriae finis et dulcia linquimus arva
+latin	hexameter	50	-uu-uu-----uu-x	In nova fert animus mutatas dicere formas
+latin	hexameter	30	-uu-------uu-x	corpora; di, coeptis (nam vos mutastis et illas)
+latin	hexameter	40	-uu---.uu---uu-x	impulerit. Tantaene animis caelestibus irae?
+latin	hexameter	480	-uu-uu-uu---uu-x	Aeneadum genetrix, hominum divomque voluptas
+latin	hexameter	385	---uu-uu---uu-x	Tantum religio potuit suadere malorum
+latin	hexameter	25	-------uu-uu-x	Multas per gentes et multa per aequora vectus
+latin	pentameter	55	-uu.-uu--uu-uux	advenio has miseras, frater, ad inferias
+latin	hexameter	460	-.uu--.-uu---uu-x	Odi et amo. quare id faciam, fortasse requiris
+latin	pentameter	300	-uu-uu--u.u-uux	nescio, sed fieri sentio et excrucior
+latin	hexameter	345	-uu-uu-uu-uu-uu-x	Quadrupedante putrem sonitu quatit ungula campum
+latin	hexameter	35	-.--.--.----uu-x	monstrum horrendum, informe, ingens, cui lumen ademptum
+latin	hexameter	60	-uu-uu-uu---uu-x	quidquid id est, timeo Danaos et dona ferentis
+latin	hexameter	55	-uu-uu---uu-uu-x	mittite: forsan et haec olim meminisse iuvabit
+latin	hexameter	380	-uu-----uu-uu-x	Donec eris felix, multos numerabis amicos
+latin	pentameter	385	-uu-uu--uu-uux	tempora si fuerint nubila, solus eris
+latin	hexameter	60	-uu-uu---uu-uu-x	Gutta cavat lapidem, consumitur anulus usu
+latin	hexameter	40	-----uu---uu-x	ignavum fucos pecus a praesepibus arcent
+latin	hexameter	130	---uu---uu-uu-x	Excudent alii spirantia mollius aera
+latin	hexameter	120	-uu.-uu-uu---uu-x	tu regere imperio populos, Romane, memento
+latin	hexameter	40	-uu-------uu-x	parcere subiectis et debellare superbos
+latin	hexameter	45	-uu-uu-----uu-x	Graecia capta ferum victorem cepit et artis
+latin	hexameter	35	---uu-----uu-x	caelum, non animum mutant, qui trans mare currunt
+latin	hexameter	45	--.-----uu-uu-x	naturam expelles furca, tamen usque recurret
+latin	hexameter	55	-.uu-----uu-uu-x	rara avis in terris nigroque simillima cycno
+latin	hexameter	30	---.----.--uu-x	orandum est ut sit mens sana in corpore sano
+latin	hexameter	40	---------uu-x	Ibant obscuri sola sub nocte per umbram
+latin	hexameter	640	-uu-uu---uu---x	cara deum suboles, magnum Iovis incrementum
+latin	hexameter	135	-uu-uu-uu-uu-uu-x	O Tite, tute, Tati, tibi tanta, tyranne, tulisti
+latin	hexameter	65	---uu-uu-uu-uu-x	VRBS ANTIQVA FVIT, TYRII TENVERE COLONI
+latin	hexameter	40	-uu-----.--uu-x	nox ruit et fuscis tellurem amplectitur alis
+latin	hexameter	40	-.--uu-----uu-x	vixi et quem dederat cursum fortuna peregi
+latin	hexameter	205	---uu-uu-uu-uu-x	formosam resonare doces Amaryllida silvas

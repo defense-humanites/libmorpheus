@@ -285,6 +285,14 @@ def weights(syllables, span=None):
 # and the best one is at most this much worse than a verse without licence.
 SURE_MARGIN, SURE_PENALTY = 300, 900
 
+# What the weights of a verse can be. A reference that lost a diaeresis, say, is
+# no verse: it is counted, and still held against the library.
+POSSIBLE = {
+    'hexameter': re.compile('(-(-|uu)){5}-.'),
+    'pentameter': re.compile('(-(-|uu)){2}-(-uu){2}.'),
+    'trimeter': re.compile('((-|u|uu)(-|uu)(u|uu)(-|uu)){2}(-|u|uu)(-|uu)u.'),
+}
+
 
 def measure_library(engine, selected, spelling_only=False):
     count = Counter()
@@ -313,6 +321,8 @@ def measure_library(engine, selected, spelling_only=False):
                 else:
                     count['syllables_right' if mine == theirs else 'syllables_wrong'] += 1
         found = engine.scan(text, metre, spelling_only)
+        possible = POSSIBLE[metre].fullmatch(gold)
+        count['verses_reference_impossible'] += not possible
         if not found:
             count['verses_refused'] += 1
             continue
@@ -323,6 +333,7 @@ def measure_library(engine, selected, spelling_only=False):
         if sure(found):
             count['verses_sure'] += 1
             count['verses_sure_right'] += right
+            count['verses_sure_reference_impossible'] += not possible
     return dict(sorted(count.items()))
 
 

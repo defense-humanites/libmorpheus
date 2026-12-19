@@ -193,7 +193,7 @@ int prosody_next_word(prosody_language language, const char *text,
       /* A hyphen inside a word. */
     } else if(byte >= '0' && byte <= '9' && word->count) {
       /* The variants of a letter in Beta Code: s1, s2. */
-      word->ends[word->count-1]=at+1;
+      if(!pending) word->ends[word->count-1]=at+1;
     } else if(word->count) {
       break;
     } else {

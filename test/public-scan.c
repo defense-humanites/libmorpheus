@@ -223,6 +223,17 @@ static void check_verses(morpheus_context *greek, morpheus_context *latin)
   check_verse(greek,trimeter,
               "qeou\\s me\\n ai)tw= tw=nd' a)pallagh\\n po/nwn",
               "u-u---u---ux",10);
+  /* No caesura; then one and two lengthened syllables, and three, too many. */
+  check_verse(latin,hexameter,"ta_ta_ ta_ta_ ta_ta_ ta_ta_ ta_ta^ta^ ta_ta_",
+              "---------uu-x",450);
+  check_verse(latin,hexameter,
+              "ta^ta_ ta_ ta_ta_ ta_ta_ ta_ ta_ta^ta^ ta_ta_",
+              "---------uu-x",600);
+  check_verse(latin,hexameter,
+              "ta^ta^ ta_ ta_ta_ ta_ta_ ta_ ta_ta^ta^ ta_ta_",
+              "---------uu-x",1300);
+  check_verse(latin,hexameter,
+              "ta^ta^ ta^ ta_ta_ ta_ta_ ta_ ta_ta^ta^ ta_ta_","none",0);
   /* Phalaecians are no hexameters, and an asclepiad is no pentameter. */
   check_verse(latin,hexameter,"Cui dono lepidum novum libellum","none",0);
   check_verse(latin,pentameter,"Maecenas atavis edite regibus","none",0);
@@ -488,6 +499,24 @@ static void check_flags(morpheus_context *greek, morpheus_context *latin)
              "credimus an qui amant ipsi sibi somnia fingunt",4,
              MORPHEUS_QUANTITY_LONG,MORPHEUS_EVIDENCE_MARKED,
              MORPHEUS_WEIGHT_NONE,MORPHEUS_SYLLABLE_ELIDED);
+  /* The j of maior, and the double c of hoc. */
+  check_flag(latin,none,"maior",0,MORPHEUS_QUANTITY_SHORT,
+             MORPHEUS_EVIDENCE_UNMARKED,MORPHEUS_WEIGHT_HEAVY,
+             MORPHEUS_SYLLABLE_CLOSED);
+  check_flag(latin,none,"hoc erat",0,MORPHEUS_QUANTITY_UNKNOWN,
+             MORPHEUS_EVIDENCE_READINGS,MORPHEUS_WEIGHT_HEAVY,
+             MORPHEUS_SYLLABLE_CLOSED);
+  check_flag(latin,none,"mihi",1,MORPHEUS_QUANTITY_UNKNOWN,
+             MORPHEUS_EVIDENCE_READINGS,MORPHEUS_WEIGHT_EITHER,0);
+  /* What the elision leaves is not in hiatus. */
+  check_flag(greek,none,"muri/' *)axaioi=s",1,MORPHEUS_QUANTITY_SHORT,
+             MORPHEUS_EVIDENCE_UNMARKED,MORPHEUS_WEIGHT_LIGHT,0);
+  /* mh\\ ou): the first vowel makes one with the second, which has the weight. */
+  check_flag(greek,MORPHEUS_METER_IAMBIC_TRIMETER,
+             "to\\ mh\\ ou) gegwnei=n pa=n o(/son prosxrh/|zete",1,
+             MORPHEUS_QUANTITY_LONG,MORPHEUS_EVIDENCE_SPELLING,
+             MORPHEUS_WEIGHT_NONE,
+             MORPHEUS_SYLLABLE_SYNIZESIS|MORPHEUS_SYLLABLE_ELIDED);
   /* multum: two readings, and a verse that does not choose. */
   check_flag(latin,hexameter,aeneid,4,MORPHEUS_QUANTITY_UNKNOWN,
              MORPHEUS_EVIDENCE_READINGS,MORPHEUS_WEIGHT_NONE,
@@ -574,8 +603,27 @@ static void check_search(morpheus_context *greek, morpheus_context *latin)
     "gentem cui dissoluit Aeneas cano",
     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   };
+  /* A second in the analyzer, for each of these words. */
+  static const char slow[]=
+      "aaeiiiiiiiiiiiiiiiiiiiiiniiiieiiniiiiiiuiiiiioiiiiiiiiaiiii ";
+  char long_text[40*(sizeof slow-1)+1];
   uint32_t meter;
   size_t text;
+  *long_text=0;
+  for(text=0;text<40;text++)
+    memcpy(long_text+text*(sizeof slow-1),slow,sizeof slow);
+  check(latin,MORPHEUS_METER_HEXAMETER,long_text,"none");
+  {
+    morpheus_scan_options options=options_for(MORPHEUS_METER_IAMBIC_TRIMETER);
+    const char *open="tata tata tata tata tata tata tata";
+    morpheus_scan_result *result=scan(latin,open,&options);
+    assert(morpheus_scan_result_count(result) == MORPHEUS_SCAN_DEFAULT_LIMIT);
+    morpheus_scan_result_free(result);
+    options.result_limit=MORPHEUS_SCAN_DEFAULT_LIMIT+1;
+    result=scan(latin,open,&options);
+    assert(morpheus_scan_result_count(result) > MORPHEUS_SCAN_DEFAULT_LIMIT);
+    morpheus_scan_result_free(result);
+  }
   for(meter=1;meter<=3;meter++) for(text=0;text<3;text++) {
     morpheus_scan_options options=options_for(meter);
     morpheus_scan_result *result;
