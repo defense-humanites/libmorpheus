@@ -82,5 +82,14 @@ for replacing the witness by the candidate; a narrower addition of its
 records for the lemmas it recognizes beyond the baseline would bring at
 most the *either* column.
 
-The dispatched run of `latin-residual-loss-attribution.yml` adds the
-measure to its receipt; its figures are added below once it has run.
+## Dispatched measurement — `8e7245f`
+
+The [dispatched run](https://github.com/defense-humanites/libmorpheus/actions/runs/50485515778)
+of `latin-residual-loss-attribution.yml` fetched the six pinned corpora,
+reproduced the pinned LISTALL comparison of the three-extension candidate
+(26,475 removed readings, 2,645 lost forms, 21,358 forms beyond the
+baseline) on the runtime of release 0.7.0, and measured the corpora in
+twelve minutes
+([receipt](qualification/latin-residual-loss-attribution-8e7245f.json)).
+Every count of every corpus, for all words and for verbs, is the one of
+the local measurement above.
