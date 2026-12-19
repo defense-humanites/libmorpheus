@@ -7,7 +7,7 @@ keywords: "speed, benchmark, fast, throughput, latency"
 
 # Performance
 
-One context analyzes about 4,600 Greek words a second, and four contexts about 12,000, on a recent computer. The Python and Node.js packages analyze at the speed of the C library. This page gives the measurements, and what to do with them.
+One context analyzes about 4,500 Greek words a second, and four contexts about 12,000, on a recent computer. The Python and Node.js packages analyze at the speed of the C library. This page gives the measurements, and what to do with them.
 
 ## Analysis
 
@@ -15,7 +15,7 @@ Words a second, warm, on the same computer with an Apple Silicon processor of 12
 
 | | 1 context | 2 contexts | 4 contexts |
 | --- | ---: | ---: | ---: |
-| Node.js, native library 0.7.0 | 4,596 | 7,980 | 12,079 |
+| Node.js, native library 0.8.0 | 4,545 | 7,730 | 11,953 |
 | Python, native library 0.4.6 | 4,675 | 7,606 | 10,988 |
 | WebAssembly, module of 0.4.6 | 3,798 | 6,693 | 10,949 |
 
@@ -23,12 +23,12 @@ The measurements come from different runs, and the differences of a few percent 
 
 ## Generation
 
-The whole paradigm of two lemmas, with the native library 0.7.0 through Node.js, on the same computer:
+The whole paradigm of two lemmas, with the native library 0.8.0 through Node.js, on the same computer:
 
 | | Forms | 1 context | 4 contexts |
 | --- | ---: | ---: | ---: |
-| λόγος | 18 | 0.04 ms | 0.01 ms |
-| ἵημι, the largest of the corpus | about 2,900 | 6.1 ms | 1.7 ms |
+| λόγος | 18 | 0.05 ms | 0.01 ms |
+| ἵημι, the largest of the corpus | about 2,900 | 6.2 ms | 1.7 ms |
 
 The time of four contexts is the mean time for each request. Python takes longer for a large paradigm, since it makes an object for each form. Filters reduce the number of forms returned, and so the time taken to make them.
 

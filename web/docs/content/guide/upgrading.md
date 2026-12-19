@@ -14,28 +14,41 @@ A new version may correct an analysis, and so change your results without an err
 Ask for an exact version, so that your results change only when you decide it.:in[python node]{ Then acquire the native library that this version declares:}:in[c]{ Extract its archive in a new directory:}
 
 ```sh [python]
-pip install libmorpheus==0.5.0
-libmorpheus-native --output morpheus-native-0.7.0
+pip install libmorpheus==0.6.0
+libmorpheus-native --output morpheus-native-0.8.0
 ```
 
 ```sh [node]
-npm install --save-exact @libmorpheus/node@0.5.0
-npx libmorpheus-native --output morpheus-native-0.7.0
+npm install --save-exact @libmorpheus/node@0.6.0
+npx libmorpheus-native --output morpheus-native-0.8.0
 ```
 
 ```sh [wasm]
-npm install --save-exact @libmorpheus/wasm@0.4.0
+npm install --save-exact @libmorpheus/wasm@0.5.0
 ```
 
 ```sh [c]
 # As in Getting started, with the archive of the new release
-mkdir morpheus-native-0.7.0
-tar -xzf libmorpheus-0.7.0-Linux-x86_64-glibc.tar.gz \
-  --strip-components=1 -C morpheus-native-0.7.0
+mkdir morpheus-native-0.8.0
+tar -xzf libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz \
+  --strip-components=1 -C morpheus-native-0.8.0
 ```
 
 - **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library takes the new one without being compiled again, as long as the ABI is the same.}
-- **The data.** Keep them when their revision has not changed, as from 0.6.0 to 0.7.0. `MORPHEUS-DATA.json`, beside them, gives the revision that you have, and the notes of each [release](https://github.com/defense-humanites/libmorpheus/releases) say when a package moves it.
+- **The data.** Those that you have still work, but **acquire them again** to have their [corrections](/guide/stem-data#corrections), which are new in this version, in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
+
+## From 0.7.0 to 0.8.0
+
+Native 0.8.0 comes with Python 0.6.0, Node.js 0.6.0, and WebAssembly 0.5.0. The library changes these analyses:
+
+- **Punctuation** hides fewer words. Every word followed by a question mark had no analysis, and most Greek words with a capital had none after a straight quotation mark or a bracket. If you left these marks in the words, run the analysis again.
+- **Greek flags**: `late` and `poetic` are given dialect by dialect. χρυσέῃ is epic, and poetic in Ionic, in two readings; ἕλκει is no longer late.
+- **Latin capitals**: *EQVITATV*, *QVAMDIV*, *EVACVATVR*, and some others are read.
+- **The `quick` [option](/guide/analysis-options)** leaves out the verbs without augment too, once the form is found as another word: λίθου is only λίθος.
+
+**Generation** returns the same forms, over the same data. It now fails when a file of the data cannot be read: it could return a part of the paradigm, without an error.
+
+**The data are corrected** when you acquire them again: Ἀπόλλων, *obses*, or *itur* are read. Some compound verbs change their name, as ἐκδέρω, `e)kde/rw`, which was `e)k-de/rw`: if you store lemmas, [compare them](#compare-your-results). The generation index changes too, and the Python command takes only the new one.
 
 ## From 0.6.0 to 0.7.0
 

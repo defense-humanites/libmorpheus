@@ -278,9 +278,9 @@ A package may load another native release of the same ABI, but an option that a 
 
 ## Cite and report
 
-In a publication, give what another reader needs to obtain the same analyses: the version of the native library, the dataset and its revision, and the options. The commands write the first in \`MORPHEUS-NATIVE.json\`, beside the library, and the others in \`MORPHEUS-DATA.json\`, beside the data. For example:
+In a publication, give what another reader needs to obtain the same analyses: the version of the native library, the dataset, its revision and its [corrections](/guide/stem-data#corrections), and the options. The commands write the first in \`MORPHEUS-NATIVE.json\`, beside the library, and the others in \`MORPHEUS-DATA.json\`, beside the data. For example:
 
-> libmorpheus ${VERSIONS.native}, with the Alpheios stem library at revision 4632415; accents ignored when a form had no analysis.
+> libmorpheus ${VERSIONS.native}, with the Alpheios stem library at revision 4632415, with the corrections undeclared-classes, compound-verbs, and mislabeled-records of libmorpheus; accents ignored when a form had no analysis.
 
 For Morpheus itself, cite Gregory Crane, “Generating and Parsing Classical Greek”, *Literary and Linguistic Computing* 6.4 (1991), pp. 243–245.
 
@@ -289,7 +289,7 @@ For Morpheus itself, cite Gregory Crane, “Generating and Parsing Classical Gre
 - **The C ABI.** Within ABI ${VERSIONS.abi}, functions and constants may be added; none is removed or given another meaning, and the records keep their layout. Any other change makes a new ABI.
 - **Before 1.0.0.** A minor version may change results or the interface of a package. A patch version keeps the interface, and changes a result only to correct it. The [changelog](https://github.com/defense-humanites/libmorpheus/blob/main/CHANGELOG.md) lists the changes of the native library, and the [releases](https://github.com/defense-humanites/libmorpheus/releases) those of each package. [Upgrading](/guide/upgrading) says what the last one changes, and how to compare your results.
 - **Generation** is experimental: what it returns for a lemma may still change from one minor version to the next.
-- **The stem libraries** are pinned to a revision, which a new version of a package may move: the analyses then change with the data, not with the code. The receipt that each acquisition writes gives the revision.
+- **The stem libraries** are pinned to a revision, which a new version of a package may move, and corrected as they are acquired: the analyses then change with the data, not with the code. The receipt that each acquisition writes gives the revision and the corrections.
 `,
   );
 

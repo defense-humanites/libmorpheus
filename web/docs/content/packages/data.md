@@ -50,6 +50,6 @@ console.log(isRuntimeFile("Latin/stemsrc/ls.nom", ["lat"]));
 
 ## What it checks
 
-The archive comes from GitHub, at a revision that the package pins. The tool compares the number of the files, the digest of the whole tree, and that of the license with those that the package knows, before it writes anything. With `--with-gener`, it also compares the index that it prepares with the one of the release.
+The archive comes from GitHub, at a revision that the package pins. The tool compares the number of the files, the digest of the whole tree, and that of the license with those that the package knows, before it writes anything. It then [corrects some errors](/guide/stem-data#corrections); `corrections: false` leaves the data as they are. With `--with-gener`, it also compares the index that it prepares with the one of the release.
 
 The receipt, `MORPHEUS-DATA.json`, records all this. The manifest, `stemlib-manifest.json`, lists every file with its size and its digest.

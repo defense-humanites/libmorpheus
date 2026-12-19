@@ -15,7 +15,7 @@ The native library is published for three platforms, on which the Python and Nod
 | macOS on Apple Silicon, from 11.0 | yes | yes | yes | yes |
 | macOS on Intel | – | – | – | yes |
 | Alpine and other musl systems | from source | with a library built from source | – | yes |
-| Windows | – | [to be tried](#windows), in WSL | [to be tried](#windows), in WSL | yes |
+| Windows | [in WSL 2](#windows) | [in WSL 2](#windows) | [in WSL 2](#windows) | yes |
 | Browsers, edge runtimes | – | – | – | yes |
 
 A dash means that nothing is published or tested.
@@ -33,7 +33,14 @@ The files compiled for Linux x86-64 need the GNU C library (glibc): 2.14 or late
 
 ## Windows
 
-There is no native library for Windows. The one for Linux should work in the [Windows Subsystem for Linux](https://learn.microsoft.com/windows/wsl/) (WSL 2), with a recent distribution such as Ubuntu 22.04 or later, and the Python and Node.js packages with it. **No one has reported trying it yet.** If you have Windows, [this call](https://github.com/defense-humanites/libmorpheus/issues/131) gives a test of ten minutes, and a report that it fails is as useful as one that it works. Until then, the WebAssembly package is the one that is known to run on Windows, in Node.js and in browsers.
+There is no native library for Windows. The one for Linux works in the [Windows Subsystem for Linux](https://learn.microsoft.com/windows/wsl/) (WSL 2), and the Python and Node.js packages with it. Follow [Getting started](/guide/getting-started) in a Linux terminal, with two precautions:
+
+- **Take Ubuntu 24.04** or later. Ubuntu 22.04 has Python 3.10, and the Python package requires 3.11.
+- **Keep the data on the side of Linux**, in your home directory. Under `/mnt/c`, where WSL shows the files of Windows, the same steps took five times longer.
+
+The packages are tested there on Windows Server 2025, x86-64. [Say how it went](https://github.com/defense-humanites/libmorpheus/issues/131) if you use Windows 11 or an ARM computer.
+
+Without WSL, the WebAssembly package runs on Windows, in Node.js and in browsers.
 
 ## The processor
 
