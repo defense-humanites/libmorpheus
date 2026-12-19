@@ -26,11 +26,15 @@ from libmorpheus._manifest import DATASETS  # noqa: E402
 WORDS = {
     'es_idis': ('obses', ('obses', 'obsidis', 'obsidibus', 'obsidum')),
     's_dis_adj': ('dis-cors', ('discors', 'discordi', 'discordium')),
+    # Another lemma of the same class.
+    's_dis_adj, vecors': ('vecors', ('vecors', 'vecordem')),
     'aLs_aris': ('semimas', ('semimas', 'semimaris')),
     'as_anis': ('Melas', ('Melas', 'Melanis', 'Melanem')),
 }
+# What two wrong entries of the index would give, and must not.
+LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi')
 # Words of other classes, whose analyses must not change.
-UNCHANGED = ('miles', 'militibus', 'Mela', 'concordia', 'socordia', 'rex', 'amicus', 'arbor')
+UNCHANGED = ('miles', 'militibus', 'Mela', 'concordia', 'socordia', 'merces', 'mercedis', 'mercem', 'rex', 'amicus', 'arbor')
 
 definition = DATASETS['perseids']
 published = source / definition.data_prefix
@@ -65,6 +69,8 @@ with m.Library(library_path) as library:
             for form in forms:
                 check(lemma not in lemmas(before, form), f'{name}: {form} already had the lemma {lemma}')
                 check(lemma in lemmas(after, form), f'{name}: {form} gives {sorted(lemmas(after, form))}, not {lemma}')
+        for form in LEFT_OUT:
+            check(not lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}')
         for form in UNCHANGED:
             gained = lemmas(after, form) - lemmas(before, form)
             check(lemmas(before, form) <= lemmas(after, form), f'{form} loses a lemma')
@@ -72,4 +78,4 @@ with m.Library(library_path) as library:
 
 if failures:
     sys.exit('\n'.join(failures))
-print(f'{len(WORDS)} Latin classes analyzed')
+print(f'{len(WORDS)} Latin words analyzed')

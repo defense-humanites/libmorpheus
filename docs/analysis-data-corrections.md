@@ -166,8 +166,8 @@ This correction is that of the Latin data of Perseids.
 **The error.** Four inflection classes that `rule_files/stemtypes.table` declares
 have no table of endings: `es_idis`, `s_dis_adj`, `as_anis` and `aLs_aris`. The
 stem index keeps their records, but no ending can join them, and their lemmas
-have no analysis: *obses*, *praeses*, *discors*, *concors*, *socors*, *Melas*,
-*semimas*. `as_anis` and `aLs_aris` also share the number 073, and the indexer
+have no analysis: *obses*, *praeses*, *discors*, *concors*, *socors*, *vecors*,
+*Melas*, *semimas*. `as_anis` and `aLs_aris` also share the number 073, and the indexer
 gave the record of *Melas* the class `aLs_aris`.
 
 **The correction** writes the four tables and gives `as_anis` the next free
@@ -178,7 +178,7 @@ number:
 | `rule_files/stemtypes.table` | `as_anis` takes the number 074 |
 | `endtables/out/` | the four tables |
 | `endtables/indices/nendind` | the classes, beside each of their endings |
-| `steminds/nomind` | the entry of *Melas* takes `as_anis` back, as `stemsrc/nom.livy` gives it |
+| `steminds/nomind` | the entry of *Melas* takes `as_anis` back, as `stemsrc/nom.livy` gives it; two wrong entries of the four classes are left out |
 | `steminds/nomind.lindex` | computed again: it holds offsets into `nomind` |
 
 The archive has no source for these tables, unlike those of the Greek correction.
@@ -186,6 +186,14 @@ The rule holds them, each with the third-declension form that the class's name
 spells (*obs-es*, *obs-idis*) and the endings of `endtables/basics/decl3.end`, or of
 `decl3_i.end` for the adjective, whose ablative singular ends in *-i*. The
 adjective has its positive degree only.
+
+The two entries left out had no ending, and the tables would have given them forms
+that do not exist:
+
+- `expors`, with *expordis*. The article of Lewis and Short is *exsors* or *exors*,
+  *exsortis*, which still has no analysis;
+- `merces1` in `es_idis`, with *mercidis*. The genitive of *merces* is *mercēdis*,
+  which another entry gives.
 
 **Evidence.** The rule compiles a table as `buildend -L` does today. Of the 52
 Latin tables of the same kind (third declension, from these basic tables, with
@@ -208,9 +216,15 @@ Perseids has not been told.
 - no word loses an analysis.
 
 Over the 958,229 words of the six [annotated corpora](latin-annotated-corpora.md),
-107 more words have the lemma that the annotators chose: 45 that had no analysis,
+103 more words have the lemma that the annotators chose: 41 that had no analysis,
 all of them with that lemma, and 62 whose analyses lacked it. No word loses an
-analysis or that lemma.
+analysis or that lemma. A few nouns are also read as a form of these words:
+*concordia* as the neuter plural of *concors*, *praesidi* as the dative of
+*praeses*.
+
+**Errors of the source that now show.** `stemsrc/nom.livy` has *Melas* feminine,
+where the rivers of this name are masculine. *praeses* is also neuter, with a
+plural *praesida*, but no neuter nominative singular.
 
 ## Adding a correction
 

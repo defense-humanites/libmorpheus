@@ -369,6 +369,10 @@ _LATIN_CLASSES = {
     "as_anis": ("074", "noun3", "as\tnom/voc sg\nan@decl3\n"),
 }
 _LATIN_RENUMBERED = ("as_anis 073 noun3", "as_anis 074 noun3")
+#: Entries of the stem index that the tables would bring to life, with a word
+#: that does not exist: ``expors`` is a misreading of ``exsors, sortis``, and the
+#: genitive of ``merces`` is ``mercedis``, which another entry has.
+_LATIN_LEFT_OUT = ("\nexpor :expors:s_dis_adj\n", " :merces1:es_idis:fem")
 _LATIN_DECLENSIONS = {"noun3": 0o10400, "adj3": 0o4400}
 _LATIN_CASES = {**_CASES, "abl": 32}
 
@@ -430,6 +434,14 @@ def _give_back_renumbered(text: str, stem_sources: Iterable[str]) -> str:
     return "\n".join(lines)
 
 
+def _leave_out(text: str) -> str:
+    for entry in _LATIN_LEFT_OUT:
+        if text.count(entry) != 1:
+            raise ValueError(f"nomind does not have the entry {entry.strip()} as expected")
+        text = text.replace(entry, "\n" if entry.endswith("\n") else "")
+    return text
+
+
 def _complete_latin_classes(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
     """The Latin files that the tables of the four classes change or add.
 
@@ -442,7 +454,7 @@ def _complete_latin_classes(files: Mapping[str, bytes], sources: Mapping[str, by
         raise ValueError("stemtypes.table does not number as_anis as expected")
     tables = {name: _latin_ending_records(name, files) for name in _LATIN_CLASSES}
     stem_sources = [_read(files, path) for path in files if re.fullmatch(r"stemsrc/(?:nom[^/]*|ls\.nom)", path)]
-    stems = _give_back_renumbered(_read(files, "steminds/nomind"), stem_sources)
+    stems = _leave_out(_give_back_renumbered(_read(files, "steminds/nomind"), stem_sources))
     return {
         "rule_files/stemtypes.table": stem_types.replace(*_LATIN_RENUMBERED).encode("latin-1"),
         "endtables/indices/nendind": _index_endings(_read(files, "endtables/indices/nendind"), tables).encode("latin-1"),

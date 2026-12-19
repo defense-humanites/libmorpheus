@@ -384,6 +384,12 @@ const LATIN_CLASSES = {
   as_anis: ["074", "noun3", "as\tnom/voc sg\nan@decl3\n"],
 };
 const LATIN_RENUMBERED = ["as_anis 073 noun3", "as_anis 074 noun3"];
+/**
+ * Entries of the stem index that the tables would bring to life, with a word
+ * that does not exist: `expors` is a misreading of `exsors, sortis`, and the
+ * genitive of `merces` is `mercedis`, which another entry has.
+ */
+const LATIN_LEFT_OUT = ["\nexpor :expors:s_dis_adj\n", " :merces1:es_idis:fem"];
 const LATIN_DECLENSIONS = { noun3: 0o10400, adj3: 0o4400 };
 const LATIN_CASES = { ...CASES, abl: 32 };
 
@@ -448,6 +454,14 @@ function giveBackRenumbered(text, stemSources) {
   ).join("\n");
 }
 
+function leaveOut(text) {
+  return LATIN_LEFT_OUT.reduce((kept, entry) => {
+    const parts = kept.split(entry);
+    if (parts.length !== 2) throw new Error(`nomind does not have the entry ${entry.trim()} as expected`);
+    return parts.join(entry.endsWith("\n") ? "\n" : "");
+  }, text);
+}
+
 /**
  * The Latin files that the tables of the four classes change or add. `files`
  * holds the dataset, by path relative to the Latin stemlib; the rule reads
@@ -462,7 +476,7 @@ function completeLatinClasses(files) {
   const stemSources = [...files.keys()]
     .filter((path) => /^stemsrc\/(?:nom[^/]*|ls\.nom)$/.test(path))
     .map((path) => read(files, path));
-  const stems = giveBackRenumbered(read(files, "steminds/nomind"), stemSources);
+  const stems = leaveOut(giveBackRenumbered(read(files, "steminds/nomind"), stemSources));
   return new Map([
     ["rule_files/stemtypes.table", encode(stemTypes.replace(...LATIN_RENUMBERED))],
     ["endtables/indices/nendind", encode(indexEndings(read(files, "endtables/indices/nendind"), tables))],
