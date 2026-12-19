@@ -6,8 +6,8 @@ Usage: latin-analysis-data-corrections.py LIBRARY SOURCE_DIR WORK_DIR
 
 The Python package corrects the Perseids Latin data in this repository as it
 does at acquisition, and the engine reads them: each class that had no table of
-endings must give the analyses that it lacked, and the words of the other
-classes must keep theirs. The files the rule reads are those of the pinned
+endings, and each record whose class the data do not know, must give the
+analyses that it lacked, and the words of the other classes must keep theirs. The files the rule reads are those of the pinned
 archive; four other Latin source files of this repository differ from it, and
 the rule reads none of them.
 """
@@ -30,11 +30,24 @@ WORDS = {
     's_dis_adj, vecors': ('vecors', ('vecors', 'vecordem')),
     'aLs_aris': ('semimas', ('semimas', 'semimaris')),
     'as_anis': ('Melas', ('Melas', 'Melanis', 'Melanem')),
+    # Records whose class the data do not know, given back their class.
+    'eLr_eLis, crater': ('crater', ('crateres', 'craterem')),
+    'eLr_eLis, stater': ('stater', ('staterem', 'stateres')),
+    'er_i, onager': ('onager', ('onagri', 'onagrum')),
+    '0_e, albicolor': ('albicolor', ('albicoloris', 'albicolorem')),
+    'irreg_decl3, paterfamilias': ('familia', ('paterfamilias', 'matresfamilias')),
+    'iregg_decl3, Abel': ('Abel', ('Abel',)),
+    # The impersonal passive of the simple verb, marked for compounds only.
+    'comp_only, eo': ('eo#1', ('itur', 'eatur', 'ibitur', 'iretur')),
+    # A record with an empty stem, as whole words.
+    'empty stem, ens': ('ens', ('ens', 'entis', 'enti', 'entia', 'entium', 'entibus')),
 }
 # What two wrong entries of the index would give, and must not.
-LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi')
+LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi',
+            # and what the staging corrections left out would give.
+            'progenri', 'Liberttatis', 'Thelyphrontis')
 # Words of other classes, whose analyses must not change.
-UNCHANGED = ('miles', 'militibus', 'Mela', 'concordia', 'socordia', 'merces', 'mercedis', 'mercem', 'rex', 'amicus', 'arbor')
+UNCHANGED = ('miles', 'militibus', 'Mela', 'aditur', 'ibatur', 'eunt', 'praesens', 'absentis', 'concordia', 'socordia', 'merces', 'mercedis', 'mercem', 'rex', 'amicus', 'arbor')
 
 definition = DATASETS['perseids']
 published = source / definition.data_prefix
@@ -42,7 +55,8 @@ files = {path.relative_to(published).as_posix(): path.read_bytes()
          for path in sorted(published.rglob('*')) if path.is_file()}
 corrected, receipt = _correct_dataset(files, {}, definition.name, definition.corrections)
 assert receipt['count'] == len(definition.corrections.files), receipt
-assert receipt['names'] == ['latin-classes-without-endings'], receipt
+assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-classes',
+                            'latin-mislabeled-records', 'latin-empty-stem'], receipt
 
 shutil.rmtree(work, ignore_errors=True)
 for name, tree in (('published', files), ('corrected', corrected)):
@@ -71,6 +85,8 @@ with m.Library(library_path) as library:
                 check(lemma in lemmas(after, form), f'{name}: {form} gives {sorted(lemmas(after, form))}, not {lemma}')
         for form in LEFT_OUT:
             check(not lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}')
+        # A second record of Anio, without its mark, would replace the right one.
+        check(after.analyze('Anienem') == before.analyze('Anienem') != (), 'Anienem changes')
         for form in UNCHANGED:
             gained = lemmas(after, form) - lemmas(before, form)
             check(lemmas(before, form) <= lemmas(after, form), f'{form} loses a lemma')
