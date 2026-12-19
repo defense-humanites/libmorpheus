@@ -56,4 +56,33 @@ The steps are those of 0.5.0:
 
 ## Publication record
 
-Pending.
+- Tag: `node-v0.6.0`, created by the maintainer on 2026-12-19 on
+  `b4e03f4c32444909bf30a30a3f4145740966e1e1`, the merge of this decision,
+  together with `python-v0.6.0`.
+- Tagged qualification: [Linux CI](https://github.com/defense-humanites/libmorpheus/actions/runs/50545622422)
+  and [platform](https://github.com/defense-humanites/libmorpheus/actions/runs/50545622354)
+  (Linux x86_64 and aarch64 glibc, macOS arm64, Alpine x86_64 and aarch64),
+  both passed at the first attempt.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50545622365).
+- Tarball integrities on npm:
+
+  | Package | Integrity |
+  | --- | --- |
+  | `@libmorpheus/node` | `sha512-bjCNU9bHRPVLiHgdtHmjXohUBE0AHyIpDsc9vJBPxsZ0yFQXqctj8QYo7gQlUAoH9jcKS9Ma6CWGvbgS3lm56Q==` |
+  | `node-darwin-arm64` | `sha512-2+zpviTdYCST9Rnfz6URZhLq9eDc4Rb0y5auP3T6hpvJueiRunj/nVt/RwRKYTCnufWXbD3YhdlCT2VRU9GCGg==` |
+  | `node-linux-arm64-gnu` | `sha512-bC4X2jjXaIV1Y5yI8eA8BGUTXD7UTpBwqdQW/Xe6LmmuyPGB1LU68W3O2hAcgRMSe/QTlhBa3PA/ESt2APE2Rw==` |
+  | `node-linux-x64-gnu` | `sha512-N6w9X8RZQgkuSYHeK+/D5xIn80cvYc1pB3zPR3BUQAY6YXLxo2rjsqq3TavwvHudF1E1gz6qOAQl/YJu8A+8xw==` |
+- GitHub release: [`node-v0.6.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/node-v0.6.0),
+  published at 22:18 UTC with the four tarballs npm serves and `SHA256SUMS`.
+  The repository's latest release stays `v0.8.0`.
+- Published npm smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/50546965279).
+- Check from npm, under Node.js 22: `@libmorpheus/node@0.6.0` installs
+  `@libmorpheus/data` 0.4.0 and the Linux x86-64 addon, and
+  `libmorpheus-native` acquires the `v0.8.0` archive. Over the corrected data,
+  prepared from local archives of the pinned revisions:
+  - `lo/gos?`, *nostra?* and `"*)axilleu/s` have their analyses, EVACVATVR
+    gives *evacuo*, and λίθου gives λίθος alone with the quick option;
+  - Ἀπόλλων, *obsidis*, *itur* and *entis* are read, and ἐξέδειρε is
+    `e)kde/rw`;
+  - with the index `25ec6c82…`, δίδωμι generates 3,317 records with
+    `skippedRecords` 1, καταβάλλω 5,825, and Ἀπόλλων 20.

@@ -61,4 +61,28 @@ As for 0.5.0:
 
 ## Publication record
 
-Pending.
+- Tag: `python-v0.6.0`, created by the maintainer on 2026-12-19 on
+  `b4e03f4c32444909bf30a30a3f4145740966e1e1`, the merge of this decision,
+  together with `node-v0.6.0`.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50545622380),
+  with Python 3.11, 3.14 and 3.15.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50545622363).
+  `libmorpheus` 0.6.0 is on PyPI.
+
+  | File | SHA-256 |
+  | --- | --- |
+  | `libmorpheus-0.6.0-py3-none-any.whl` | `a0c0d84f559e202bcc4c6d5e0291a2c6b664afd59a70fc6bb4d6a62085746cbd` |
+  | `libmorpheus-0.6.0.tar.gz` | `5c1a717b11fa12e254f3d6227c570a331f40212ee847621b9a12cd68585355d6` |
+- GitHub release: [`python-v0.6.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/python-v0.6.0),
+  published at 22:15 UTC with the two distributions PyPI serves and
+  `SHA256SUMS`.
+- Published PyPI smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/50546667307).
+- Check from PyPI under CPython 3.13: the wheel installed in an empty
+  environment reports binding 0.6.0 and native 0.8.0, and
+  `libmorpheus-native` acquires the `v0.8.0` archive. Over the corrected data,
+  prepared from local archives of the pinned revisions:
+  - `lo/gos?`, *nostra?* and `"*)axilleu/s` have their analyses, EVACVATVR
+    gives *evacuo*, and λίθου gives λίθος alone with `Option.QUICK`;
+  - Ἀπόλλων, *obsidis*, *itur* and *entis* are read, and ἐξέδειρε is
+    `e)kde/rw`;
+  - `libmorpheus-data` accepts the index `25ec6c82…`.
