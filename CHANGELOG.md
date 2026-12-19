@@ -52,6 +52,9 @@ the corpus.
   longer one that begins with it, no longer makes the analysis loop forever
   (#162). The data as distributed have neither. The order of the table still
   decides which reading is kept.
+- Nor does a damaged Greek one, whose preverbs of a letter or two can be put
+  together into a longer one, stop the process: the engine took them apart and
+  put them together again without end (#181).
 - The preverbs read in a long word are no longer written past their buffer:
   some made-up words of 28 to 59 bytes, such as a preverb repeated many
   times, gave an internal error or took several seconds.

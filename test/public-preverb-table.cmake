@@ -32,9 +32,18 @@ foreach(name IN ITEMS repeated reversed)
   list(APPEND roots "${root}")
 endforeach()
 
+# In the Greek table, two preverbs of one letter before para/: it is then read
+# as par and a, which give para/ again.
+set(table "Greek/rule_files/raw_preverbs.table")
+file(READ "${MORPHEUS_STEMLIB}/${table}" content)
+set(greek "${MORPHEUS_PUBLIC_PREVERB_TABLE_WORK_DIR}/greek")
+file(MAKE_DIRECTORY "${greek}")
+file(COPY "${MORPHEUS_STEMLIB}/Greek" DESTINATION "${greek}")
+file(WRITE "${greek}/${table}" "par para/\na a)na/\n${content}")
+
 execute_process(
   COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_PUBLIC_PREVERB_TABLE_TEST}"
-          "${MORPHEUS_STEMLIB}" ${roots}
+          "${MORPHEUS_STEMLIB}" "${greek}" ${roots}
   TIMEOUT 60
   RESULT_VARIABLE test_result
   OUTPUT_VARIABLE test_output

@@ -3,7 +3,8 @@
 /*
  * Analyzes Latin compounds with the preverb table as distributed, then with
  * its lines in another order or given twice, which made the analysis loop
- * forever (issue #162).
+ * forever (issue #162). Then Greek ones with a table whose preverbs were taken
+ * apart and put together again without end (issue #181).
  */
 
 #include <assert.h>
@@ -49,6 +50,33 @@ static void count_analyses(const char *root, size_t *counts)
   morpheus_close(context);
 }
 
+/* Compounds whose preverb the table reads as two others. */
+static void analyze_greek(const char *root)
+{
+  static const char *const compounds[]={
+    "paradi/dwmi", "para/gw", "sumparadi/dwmi", "a)naba/llw", "kataba/llw"
+  };
+  morpheus_config config={
+    MORPHEUS_ABI_VERSION,sizeof config,root,MORPHEUS_LANGUAGE_GREEK
+  };
+  morpheus_context *context=NULL;
+  morpheus_result *result=NULL;
+  size_t i;
+
+  assert(morpheus_open(&config,&context)==MORPHEUS_OK);
+  for(i=0;i!=sizeof compounds/sizeof compounds[0];i++) {
+    assert(morpheus_analyze(context,(const uint8_t *)compounds[i],
+                            strlen(compounds[i]),0,&result)==MORPHEUS_OK);
+    morpheus_result_free(result);
+  }
+  /* The simple verbs do not need the table. */
+  assert(morpheus_analyze(context,(const uint8_t *)"di/dwmi",7,0,&result)==
+         MORPHEUS_OK);
+  assert(morpheus_result_count(result)==1);
+  morpheus_result_free(result);
+  morpheus_close(context);
+}
+
 int main(int argc, char **argv)
 {
   size_t expected[WORDS];
@@ -56,10 +84,11 @@ int main(int argc, char **argv)
   size_t i;
   int root;
 
-  assert(argc>2);
+  assert(argc>3);
   count_analyses(argv[1],expected);
   for(i=0;i!=WORDS;i++) assert(expected[i]);
-  for(root=2;root!=argc;root++) {
+  analyze_greek(argv[2]);
+  for(root=3;root!=argc;root++) {
     count_analyses(argv[root],counts);
     for(i=0;i!=WORDS;i++) assert(counts[i]==expected[i]);
   }
