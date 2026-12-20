@@ -395,9 +395,12 @@ typedef struct {
 
 /** Current version of morpheus_generation_options. */
 #define MORPHEUS_GENERATION_OPTIONS_VERSION 1u
-/** The default result_limit; 4096 before 0.6.0, below many compound verbs. */
-#define MORPHEUS_GENERATION_DEFAULT_LIMIT UINT64_C(65536)
-#define MORPHEUS_GENERATION_MAX_LIMIT UINT64_C(65536)
+/**
+ * The default result_limit, which no listed compound verb reaches: 4096 before
+ * 0.6.0, and 65536 up to 0.8.0.
+ */
+#define MORPHEUS_GENERATION_DEFAULT_LIMIT UINT64_C(131072)
+#define MORPHEUS_GENERATION_MAX_LIMIT UINT64_C(131072)
 
 typedef uint32_t morpheus_generation_flags;
 #define MORPHEUS_GENERATION_EXCLUDE_DUALS (UINT32_C(1) << 0)

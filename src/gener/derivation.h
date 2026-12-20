@@ -14,11 +14,17 @@
  * and the suffix. Without it, the expansion matches the historical `do_conj`.
  */
 #define MORPHEUS_GENER_EXPAND_CORRECTED 1u
+/*
+ * Expand every rule that matches the request, and not the first alone: the
+ * Doric and Aeolic future in -a_s- beside that in -hs-, the epic aorist in
+ * -ss-. Analysis reads them all. Latin always does so.
+ */
+#define MORPHEUS_GENER_EXPAND_EVERY_RULE 2u
 
 /*
  * Expand one historical principal-part request into one explicit generation
- * record, or, in Latin, into one for each rule that matches. The rule tables are resolved through the active MORPHLIB context.
- * flags is 0 or MORPHEUS_GENER_EXPAND_CORRECTED.
+ * record, or into one for each rule that matches. The rule tables are resolved
+ * through the active MORPHLIB context. flags is 0 or MORPHEUS_GENER_EXPAND_*.
  *
  * Returns the number of records produced, 0 when no rule matched, and -1 on
  * malformed input, I/O failure, or allocation failure.

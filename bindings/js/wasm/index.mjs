@@ -259,9 +259,9 @@ function encodeGenerationOptions(options) {
   const resultLimit = options.resultLimit ?? 0;
   if (
     !Number.isSafeInteger(resultLimit) || resultLimit < 0 ||
-    resultLimit > 65_536
+    resultLimit > 131_072
   ) {
-    throw new RangeError("resultLimit must be an integer from 0 to 65536");
+    throw new RangeError("resultLimit must be an integer from 0 to 131072");
   }
   const bytes = new Uint8Array(GENERATION_OPTIONS_SIZE);
   const view = new DataView(bytes.buffer);

@@ -1308,6 +1308,16 @@ if(BUILD_TESTING)
       )
     endif()
   endif()
+  find_package(Python3 3.10 COMPONENTS Interpreter)
+  if(Python3_Interpreter_FOUND)
+    add_test(
+      NAME gener_derivation_rules
+      COMMAND
+        "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/test/gener-derivation-rules.py"
+        "${PROJECT_SOURCE_DIR}"
+    )
+  endif()
   add_test(
     NAME gener_derivation_manifest
     COMMAND

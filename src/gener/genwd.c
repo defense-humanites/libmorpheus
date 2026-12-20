@@ -691,8 +691,12 @@ BuildAVerb(gk_word *Gkword, gk_string *CurEnding, gk_word *CurForms)
 				MonoSyllVb(CurForms,forminfo_of(CurEnding),preverb);
 					stripstemsep(workword_of(CurForms));
 		} else {
-				if( has_morphflag(morphflags_of(prvb_gstr_of(CurForms)),PREVB_AUGMENT) )
-					add_morphflag(morphflags_of(stem_gstr_of(CurForms)),PREVB_AUGMENT);
+				/*
+				 * The flags of the preverb (apocope, sig_to_ci...)
+				 * say how it is spelled here as for a stem with an
+				 * ending: ka/tqesan, cu/nqesan.
+				 */
+				add_morphflags(stem_gstr_of(CurForms),morphflags_of(prvb_gstr_of(CurForms)));
 				rstprevb(workword_of(CurForms),preverb,stem_gstr_of(CurForms));
 				zap_morphflag(morphflags_of(stem_gstr_of(CurForms)),PREVB_AUGMENT);
 /*

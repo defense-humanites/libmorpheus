@@ -10,7 +10,7 @@
 
 #include "../gener/generation_service.h"
 
-#define MORPHEUS_GENERATION_RESULT_HARD_LIMIT ((size_t)65536)
+#define MORPHEUS_GENERATION_RESULT_HARD_LIMIT ((size_t)131072)
 
 typedef enum {
 	MORPHEUS_GENERATION_NORMALIZE_OK = 0,
@@ -27,6 +27,8 @@ typedef struct {
 	char lemma[MORPHEUS_TEXT_CAPACITY];
 	uint32_t part_of_speech;
 	morpheus_dialect dialect;
+	/* Whether its parts name dialects with nothing in common. */
+	int mixed_dialects;
 	morpheus_geographic_region geographic_region;
 	morpheus_person person;
 	morpheus_number number;

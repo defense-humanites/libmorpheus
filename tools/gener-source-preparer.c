@@ -648,7 +648,8 @@ finish_lemma(prepare_state *state, const char *path)
 			}
 			expanded = morpheus_gener_expand_derivation(
 			    stream,current->stem,current->type,current->keys,
-			    principal_parts[part],expansion_flags(state));
+			    principal_parts[part],
+			    expansion_flags(state)|MORPHEUS_GENER_EXPAND_EVERY_RULE);
 			if (fclose(stream)) {
 				free(record);
 				report_errno("cannot finalize derivation",path);

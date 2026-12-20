@@ -355,6 +355,36 @@ write_rule(FILE *output, derivation_request *request,
 	return 1;
 }
 
+/*
+ * The index of derivations that analysis reads (derivs/indices/derivind of the
+ * Alpheios data) differs by six rules from the tables distributed here: it has
+ * no contracted future of every verb in -a/zw, no second aorist in -b- of those
+ * in -ptw or in -ell- of those in -ellw, no iota adscript in the Doric -ic-,
+ * and the passive in -g- of those in -ssw is a second aorist. Returns 0 for a
+ * rule that it does not have. test/gener-derivation-rules.py compares the two.
+ */
+static int
+rule_of_analysis(const char *derivation, const char *suffix, gk_string *rule)
+{
+	static const struct {
+		const char *derivation;
+		const char *suffix;
+	} absent[] = {
+		{ "azw", "*" }, { "ptw", "b" }, { "ellw", "ell" }, { "izw", "|c" }
+	};
+	size_t item;
+
+	for (item = 0; item != sizeof absent / sizeof absent[0]; item++)
+		if (!strcmp(derivation,absent[item].derivation) &&
+		    !strcmp(suffix,absent[item].suffix) &&
+		    (stemtype_of(rule) & PPARTMASK) != PP_PR)
+			return 0;
+	if (!strcmp(derivation,"ss") && !strcmp(suffix,"g") &&
+	    (stemtype_of(rule) & PPARTMASK) == PP_AP)
+		set_stemtype(rule,GetStemNum("aor2_pass"));
+	return 1;
+}
+
 static int
 rule_matches(const derivation_request *request, const gk_string *rule)
 {
@@ -469,6 +499,7 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		char suffix[MAXWORDSIZE];
 		gk_string rule = blank;
 		gk_word *word;
+		int matches;
 		int result;
 
 		if (is_blank(line) || Is_comment(line))
@@ -501,7 +532,20 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		    cur_lang() != LATIN &&
 		    (voice_of(forminfo_of(&request.constraints)) & MEDIO_PASS))
 			continue;
-		if (!WantGkEnd(&request.constraints,&rule,NO,NO))
+		if (flags & MORPHEUS_GENER_EXPAND_EVERY_RULE) {
+			if (!rule_of_analysis(derivation,suffix,&rule))
+				continue;
+			/* The Attic long alpha after e, i or r: e)qh/ra_sa. */
+			if (has_morphflag(morphflags_of(&rule),R_E_I_ALPHA)) {
+				if (!strchr("eir",*lastn((char *)stem,1)))
+					continue;
+				add_morphflag(morphflags_of(&request.constraints),
+				              R_E_I_ALPHA);
+			}
+		}
+		matches = WantGkEnd(&request.constraints,&rule,NO,NO);
+		zap_morphflag(morphflags_of(&request.constraints),R_E_I_ALPHA);
+		if (!matches)
 			continue;
 		result = write_rule(output,&request,&rule,stem);
 		/*
@@ -509,7 +553,9 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		 * Latin table may have two stems for one part, and analysis
 		 * reads both: munivit and muniit, by ire_vb.
 		 */
-		if (cur_lang() != LATIN || result <= 0) {
+		if (result < 0 ||
+		    (cur_lang() != LATIN &&
+		     !(flags & MORPHEUS_GENER_EXPAND_EVERY_RULE))) {
 			fclose(table);
 			return result;
 		}

@@ -271,9 +271,31 @@ static size_t generate_compound(morpheus_context *context, const char *lemma,
 }
 
 /*
- * Whether lemma generates records with flag, and whether all of them begin
- * with prefix.
+ * The dialects of the first record of lemma that has surface, when dialect
+ * allows it (0 for any), in *label; returns how many records have it.
  */
+static size_t dialect_records(morpheus_context *context, const char *lemma,
+                              const char *surface, morpheus_dialect dialect,
+                              morpheus_dialect *label)
+{
+  morpheus_generation_options options=default_options();
+  morpheus_generation_result *result=NULL;
+  morpheus_generation item;
+  size_t found=0;
+  size_t i;
+
+  options.dialect=dialect;
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),
+                           &options,&result)==MORPHEUS_OK);
+  for(i=0;i!=morpheus_generation_result_count(result);i++) {
+    assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
+    if(strcmp(item.surface,surface)) continue;
+    if(!found++ && label) *label=item.dialect;
+  }
+  morpheus_generation_result_free(result);
+  return(found);
+}
+
 /*
  * Counts the records of lemma that carry flag and tells whether they all
  * begin with prefix and all have the dialect *dialect (when not NULL, *dialect
@@ -515,12 +537,16 @@ int main(int argc, char **argv)
   /*
    * A form has the dialects that its preverb, augment, stem and ending all
    * allow. After r, an ending in -h is Ionic and epic, not Attic (xw/rhn,
-   * as analysis reads it), and a form whose parts share no dialect is left
-   * out: the Doric stem a(_duter takes -a_n (Doric) but not -hn.
+   * as analysis reads it). A form whose parts share no dialect has all those
+   * that they name, as in analysis: the Doric stem a(_duter with the Ionic
+   * and epic -hn. It belongs to none of them, and a request for one leaves
+   * it out.
    */
   {
     size_t eta=0;
-    int doric=0;
+    morpheus_dialect label=0;
+    const morpheus_dialect mixed=MORPHEUS_DIALECT_DORIC|
+                                 MORPHEUS_DIALECT_IONIC|MORPHEUS_DIALECT_EPIC;
 
     assert(morpheus_generate(context,(const uint8_t *)"xw/ra",5,NULL,
                              &result)==MORPHEUS_OK);
@@ -534,19 +560,13 @@ int main(int argc, char **argv)
     assert(eta==3);
     morpheus_generation_result_free(result);
     result=NULL;
-    assert(morpheus_generate(context,(const uint8_t *)"h(du/s",6,NULL,
-                             &result)==MORPHEUS_OK);
-    for(i=0;i!=morpheus_generation_result_count(result);i++) {
-      assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
-      assert(strcmp(item.surface,"a(_dute/rhn"));
-      if(!strcmp(item.surface,"a(_dute/ra_n")) {
-        assert(item.dialect==MORPHEUS_DIALECT_DORIC);
-        doric=1;
-      }
-    }
-    assert(doric);
-    morpheus_generation_result_free(result);
-    result=NULL;
+    assert(dialect_records(context,"h(du/s","a(_dute/rhn",0,&label));
+    assert(label==mixed);
+    assert(!dialect_records(context,"h(du/s","a(_dute/rhn",
+                            MORPHEUS_DIALECT_IONIC,NULL));
+    assert(dialect_records(context,"h(du/s","a(_dute/ra_n",
+                           MORPHEUS_DIALECT_DORIC,&label)==1);
+    assert(label==MORPHEUS_DIALECT_DORIC);
     /*
      * A record that forces its ending states the form's dialects: the
      * Aeolic stem takes the ending the table calls epic.
@@ -565,9 +585,10 @@ int main(int argc, char **argv)
    * Analysis reads an indicative without its augment as Homeric or Ionic,
    * and generation returns these forms too: lu/on is an imperfect as well
    * as a participle, a)po/luon an imperfect of the compound. Their readings
-   * are indicative and their dialects Ionic or epic, so that an Attic
-   * filter leaves them out. When no part names a dialect, the form is
-   * Homeric and Ionic, as analysis labels it.
+   * are indicative and their dialects Ionic or epic. Those whose parts name
+   * others only have their labels, as in analysis, but a request for Attic
+   * leaves them all out. When no part names a dialect, the form is Homeric
+   * and Ionic.
    */
   {
     const unsigned flag=MORPHEUS_MORPH_FLAG_UNAUGMENTED;
@@ -583,8 +604,7 @@ int main(int argc, char **argv)
       if(item.morph_flags[flag/8u] & (1u<<(flag%8u))) {
         unaugmented++;
         assert(item.mood==MORPHEUS_MOOD_INDICATIVE);
-        assert(item.dialect &&
-               !(item.dialect & ~(MORPHEUS_DIALECT_IONIC|MORPHEUS_DIALECT_EPIC)));
+        assert(item.dialect);
       }
       if(strcmp(item.surface,"lu/on")) continue;
       if(item.mood==MORPHEUS_MOOD_PARTICIPLE) participle=1;
@@ -636,27 +656,25 @@ int main(int argc, char **argv)
       int prefixed;
 
       /* The preverb comes first, without an augment (not a)pe/luon). */
-      flagged_surfaces(context,"a)polu/w",flag,"a)po",&flagged,&prefixed);
+      (void)flagged_records(context,"a)polu/w",
+                            MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS,flag,
+                            "a)po",&flagged,&prefixed,NULL);
       assert(flagged && prefixed);
     }
     /*
-     * lelhk ... plup ind act attic end:h forces its ending, but its Attic
-     * stem does not allow the Ionic and epic of an unaugmented form: the
-     * record gives its augmented e)lelh/kh and no unaugmented form.
+     * lelhk ... plup ind act attic end:h is Attic, and an unaugmented form
+     * Ionic or epic: analysis reads lelh/kh all the same, as Attic, and a
+     * request for Attic has the augmented e)lelh/kh alone.
      */
     {
-      int augmented=0;
+      morpheus_dialect label=0;
 
-      assert(morpheus_generate(context,(const uint8_t *)"lanqa/nw",8,NULL,
-                               &result)==MORPHEUS_OK);
-      for(i=0;i!=morpheus_generation_result_count(result);i++) {
-        assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
-        assert(!(item.morph_flags[flag/8u] & (1u<<(flag%8u))));
-        if(!strcmp(item.surface,"e)lelh/kh")) augmented=1;
-      }
-      assert(augmented);
-      morpheus_generation_result_free(result);
-      result=NULL;
+      assert(dialect_records(context,"lanqa/nw","e)lelh/kh",
+                             MORPHEUS_DIALECT_ATTIC,NULL));
+      assert(dialect_records(context,"lanqa/nw","lelh/kh",0,&label));
+      assert(label==MORPHEUS_DIALECT_ATTIC);
+      assert(!dialect_records(context,"lanqa/nw","lelh/kh",
+                              MORPHEUS_DIALECT_ATTIC,NULL));
     }
     /*
      * The unaugmented forms of a preverb variant come last (ka/lluon,
@@ -769,8 +787,22 @@ int main(int argc, char **argv)
     flagged_surfaces(context,"kaqi/zw",MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB,
                      "ka",&flagged,&prefixed);
     assert(flagged && prefixed);
-    /* The plain compound carries none of them. */
-    flagged_surfaces(context,"a)polu/w",MORPHEUS_MORPH_FLAG_APOCOPE,"",
+    /*
+     * Analysis finds others by the sounds that meet: a preverb in -a or -o
+     * cut before any consonant (a)p-lu/w), and an epic consonant doubled
+     * after it (a)pol-lu/w). An -i is never cut.
+     */
+    flagged_surfaces(context,"a)polu/w",MORPHEUS_MORPH_FLAG_APOCOPE,"a)",
+                     &flagged,&prefixed);
+    assert(flagged && prefixed);
+    flagged_surfaces(context,"a)polu/w",MORPHEUS_MORPH_FLAG_DOUBLED_CONSONANT,
+                     "a)po",&flagged,&prefixed);
+    assert(flagged && prefixed);
+    /* Of several preverbs, the first has its variant too: cundialu/w. */
+    flagged_surfaces(context,"sundialu/w",MORPHEUS_MORPH_FLAG_SIGMA_TO_CI,
+                     "cu",&flagged,&prefixed);
+    assert(flagged && prefixed);
+    flagged_surfaces(context,"e)pidhme/w",MORPHEUS_MORPH_FLAG_APOCOPE,"",
                      &flagged,&prefixed);
     assert(!flagged);
   }
@@ -796,19 +828,22 @@ int main(int argc, char **argv)
     homograph_readings(context,"sullu/w","cune/luon",&first_singular,
                        &third_plural);
     assert(first_singular && third_plural);
+    assert(dialect_records(context,"kaqi/zw","kati/zw",0,&dialect));
+    assert(dialect==MORPHEUS_DIALECT_IONIC);
     flagged_records(context,"kaqi/zw",0,
                     MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB,"ka",&flagged,
-                    &prefixed,&dialect);
-    assert(flagged && prefixed && dialect==MORPHEUS_DIALECT_IONIC);
+                    &prefixed,NULL);
+    assert(flagged && prefixed);
     /*
      * e(ry reg_fut doric end:w= forces its ending, so its forms keep the
-     * union of their parts' dialects; the unaspirated preverb still allows
-     * Ionic only, and a Doric future without Ionic is left out.
+     * union of their parts' dialects. With an unaspirated preverb, which is
+     * Ionic, the Doric future has every dialect, as in analysis, and a
+     * request for one leaves it out.
      */
-    flagged_records(context,"a)fe/rpw",0,
-                    MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB,"a)",&flagged,
-                    &prefixed,&dialect);
-    assert(flagged && prefixed && dialect==MORPHEUS_DIALECT_IONIC);
+    assert(dialect_records(context,"a)fe/rpw","a)peryw=",0,&dialect));
+    assert(dialect==MORPHEUS_DIALECT_KNOWN_MASK);
+    assert(!dialect_records(context,"a)fe/rpw","a)peryw=",
+                            MORPHEUS_DIALECT_DORIC,NULL));
     all=flagged_records(context,"katalu/w",0,MORPHEUS_MORPH_FLAG_APOCOPE,
                         "ka",&flagged,&prefixed,NULL);
     assert(flagged);
@@ -922,17 +957,13 @@ int main(int argc, char **argv)
   }
 
   /*
-   * Analysis reads a clitic with an accent as it reads it without, and
-   * generation returns the accented forms too: a proclitic accented as the
-   * analysis index accents it (o(/, oi(/), an enclitic with an acute on its
-   * ultima (tino/s, tisi/, tisi/n with its movable nu), and e)sti(n) also
-   * as e)/sti(n). The accented form keeps the reading and the clitic's
-   * flag. An enclitic whose record writes an accent takes that one (a)/tta,
-   * not a)tta/), and the acute goes before a diaeresis (tinoii/+n). A verb
-   * takes it only in an indicative of one or two syllables: the infinitive
-   * e)men and the trisyllabic e)a_si, marked enclitic, stay unaccented. An
-   * elided form (sf') and a compound (a)/peimi) take no accent of this
-   * pass.
+   * Analysis reads a clitic with any accent as it reads it without, and
+   * generation returns the accented forms too, with the reading and the
+   * clitic's flag: those that an enclitic takes in a text (tino/s, e)sti/,
+   * e)/sti), and those that texts give to another word, the interrogative
+   * ti/nos. It leaves out the accents that no syllable can
+   * carry: a circumflex on a short vowel or before the penult. An elided form
+   * (sf') and a compound (a)/peimi) take no accent of this pass.
    */
   {
     static const struct {
@@ -956,16 +987,20 @@ int main(int argc, char **argv)
       { "tis", "tinoii/+n", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "ei)mi/2", "e)a_si", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "ei)mi/2", "e)men", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)mi/2", "e)/men", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)mi/2", "e)/a_si", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "tis", "ti/nos", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "o(", "oi(=", MORPHEUS_MORPH_FLAG_PROCLITIC },
       { "ei)mi/", "ei)mi/", MORPHEUS_MORPH_FLAG_ENCLITIC }
     };
     static const struct {
       const char *lemma;
       const char *surface;
     } absent[] = {
-      { "tis", "a)tta/" },
-      { "ei)mi/2", "e)a_si/" },
-      { "ei)mi/2", "e)a_si/n" },
-      { "ei)mi/2", "e)me/n" }
+      { "tis", "tino=s" },
+      { "ei)mi/2", "e)=sti" },
+      { "ei)mi/2", "e)=a_si" },
+      { "ei)mi/2", "e)me=n" }
     };
     static const char *const unchanged[] = { "sfei=s", "a)/peimi1" };
     size_t entry;
@@ -1008,9 +1043,13 @@ int main(int argc, char **argv)
       assert(morpheus_generate(context,(const uint8_t *)unchanged[entry],
                                strlen(unchanged[entry]),NULL,&result)==
              MORPHEUS_OK);
-      assert(morpheus_generation_result_count(result)==1);
-      assert(morpheus_generation_result_get(result,0,&item)==MORPHEUS_OK);
-      assert(!strcmp(item.surface,entry ? "a)/peimi" : "sf'"));
+      /* The compound also has a)po/eimi, its preverb kept whole. */
+      assert(morpheus_generation_result_count(result)==entry+1);
+      for(i=0;i!=morpheus_generation_result_count(result);i++) {
+        assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
+        assert(!strcmp(item.surface,entry ? i ? "a)po/eimi" : "a)/peimi"
+                                          : "sf'"));
+      }
       morpheus_generation_result_free(result);
       result=NULL;
     }

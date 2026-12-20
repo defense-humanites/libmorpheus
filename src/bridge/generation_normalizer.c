@@ -21,16 +21,6 @@ typedef struct {
 	int no_memory;
 } collector;
 
-static uint32_t
-effective_dialect(const gk_word *form)
-{
-	unsigned dialect = 0;
-
-	/* The service has left out the forms whose parts share no dialect. */
-	(void)morpheus_generation_form_dialect(form,&dialect);
-	return (uint32_t)dialect;
-}
-
 static int
 copy_text(char *destination, size_t capacity, const char *source)
 {
@@ -55,25 +45,34 @@ is_accent_mark(char mark)
 }
 
 /*
- * The length of the preverb that ends at end when it is one of those the
- * engine joins to a vowel without elision (pro, peri, proti), marking the
- * hiatus with '+' (pro+e/hke, peri/+exe); zero otherwise. An accent may
- * follow the preverb (pro/+exe).
+ * Whether one of the preverbs that the engine joins to a vowel without elision
+ * ends at end (pro, peri, proti, and any kept whole: e)pi+h/ndane), so that
+ * the '+' there marks the hiatus (pro+e/hke, peri/+exe). An accent may follow
+ * the preverb (pro/+exe).
  */
-static size_t
+static int
 hiatus_preverb(const char *start, const char *end)
 {
-	static const char *const preverbs[] = { "proti", "peri", "pro" };
+	static const char *const preverbs[] = {
+		"proti", "peri", "pro", "amfi", "ana", "anti", "apo", "dia", "eni",
+		"epi", "kata", "meta", "para", "parai", "peda", "poti", "upai", "upo"
+	};
 	size_t index;
 
-	if (end > start && is_accent_mark(end[-1]))
-		end--;
 	for (index = 0; index != sizeof preverbs / sizeof *preverbs; index++) {
-		size_t length = strlen(preverbs[index]);
+		size_t left = strlen(preverbs[index]);
+		const char *cursor = end;
 
-		if ((size_t)(end - start) >= length &&
-		    !memcmp(end - length,preverbs[index],length))
-			return length;
+		/* Past the breathing of the first letter, and an accent. */
+		while (left && cursor != start) {
+			cursor--;
+			if (*cursor < 'a' || *cursor > 'z')
+				continue;
+			if (*cursor != preverbs[index][--left])
+				break;
+			if (!left)
+				return 1;
+		}
 	}
 	return 0;
 }
@@ -97,7 +96,7 @@ append_surface(char *destination, size_t capacity, size_t *copied,
  * with '+' after the preverb (pro+e/hke). Written Greek marks a diaeresis
  * only on the iota or upsilon that would otherwise form a diphthong with
  * the preceding vowel: proi+/hmi (proΐημι), prou+pa/rxw, but proe/hke,
- * perie/xw. The mark moves to that letter, after its own marks, as the
+ * perie/xw, katai+. The mark moves to that letter, after its own marks, as the
  * engine writes stem diaereses (a)glai/+zw), or is dropped.
  */
 static int
@@ -110,14 +109,12 @@ copy_surface(char *destination, size_t capacity, const char *source)
 		if (*source == '-')
 			continue;
 		if (*source == '+' && is_vowel_letter(source[1])) {
-			size_t preverb = hiatus_preverb(start,source);
-
-			if (preverb) {
+			if (hiatus_preverb(start,source)) {
 				const char *letter = source + 1;
 				const char *marks = letter + 1;
-				int diphthong = (source[-1] == 'o' ||
-				                 (is_accent_mark(source[-1]) &&
-				                  source[-2] == 'o')) &&
+				char last = is_accent_mark(source[-1]) ? source[-2]
+				                                       : source[-1];
+				int diphthong = (last == 'o' || last == 'a') &&
 				                (*letter == 'i' || *letter == 'u');
 
 				if (!diphthong)
@@ -199,6 +196,7 @@ collect_form(const gk_word *form, void *state)
 	morpheus_normalized_generation *record;
 	word_form info = forminfo_of(form);
 	MorphFlags flags[MORPHFLAG_STORAGE_BYTES];
+	unsigned dialect = 0;
 
 	if (collect->result->count == collect->limit) {
 		collect->limit_exceeded = 1;
@@ -218,7 +216,8 @@ collect_form(const gk_word *form, void *state)
 		record->truncated_fields |= MORPHEUS_TRUNCATED_LEMMA;
 	record->part_of_speech =
 	    morpheus_public_part_of_speech((uint32_t)stemtype_of(form));
-	record->dialect = morpheus_public_dialect(effective_dialect(form));
+	record->mixed_dialects = !morpheus_generation_form_dialect(form,&dialect);
+	record->dialect = morpheus_public_dialect((uint32_t)dialect);
 	record->geographic_region =
 	    morpheus_public_region((uint32_t)geogregion_of(form));
 	record->person = morpheus_public_person((uint32_t)person_of(info));

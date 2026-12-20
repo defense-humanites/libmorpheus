@@ -123,12 +123,12 @@ and repeated records within one block are preserved.
 
 The qualified corpus contains 108,785 non-empty blocks before this rule and
 108,349 afterward, so 436 redundant blocks are removed. The resulting index
-contains 106,590 canonical keys and 180,521 records: 106,081 lemmas with
-177,672 records, and 509 reserved keys with the 2,849 records whose stems
+contains 106,590 canonical keys and 217,766 records: 106,081 lemmas with
+212,810 records, and 509 reserved keys with the 4,956 records whose stems
 occur only in compounds. CI prepares and indexes the 49 sources twice,
 requires byte-for-byte reproducibility, and freezes the SHA-256 of both the
-290,741-line prepared corpus (`5de028ce…`) and the final index
-(`ddd173ed…`).
+328,462-line prepared corpus (`56dbcedb…`) and the final index
+(`bb784661…`).
 
 These figures include the default principal parts described in
 [Greek generation derivations](gener-derivations.md#default-principal-parts),

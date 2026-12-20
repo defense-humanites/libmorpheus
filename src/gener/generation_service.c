@@ -17,7 +17,9 @@
 #include "../morphlib/preverb2.proto.h"
 #include "../morphlib/preverb3.proto.h"
 #include "../greeklib/addaccent.proto.h"
+#include "../greeklib/getbreath.proto.h"
 #include "../greeklib/getsyll.proto.h"
+#include "../greeklib/isdiphth.proto.h"
 #include "../greeklib/nsylls.proto.h"
 #include "../greeklib/stripacc.proto.h"
 #include "../morphlib/runtime_context_internal.h"
@@ -231,6 +233,8 @@ typedef struct {
 	const char *preverbs;
 	/* A preverb variant, or NULL. */
 	const morpheus_preverb_variant *variant;
+	/* Whether the compound has several preverbs. */
+	int several_preverbs;
 	/* Forms returned so far, when variants are to follow. */
 	surface_set *seen;
 	/*
@@ -243,8 +247,9 @@ typedef struct {
 	int unaugmented;
 	/* The pass of irregular forms with a movable nu. */
 	int nu_movable;
-	/* The pass of accented clitics, and the accent it gives (CLITIC_*). */
+	/* The pass of accented clitics: the accent it gives, and the syllable. */
 	int clitic_accent;
+	int clitic_syllable;
 	/* Whether the preverb variants are generated. */
 	int preverb_variants;
 	/* Whether a form already returned, with its reading, is left out. */
@@ -274,19 +279,40 @@ typedef struct {
 } generation_pass;
 
 /*
- * Analysis reads an unaspirated preverb before a rough breathing (a)pi/keto)
- * as Ionic (checkgenwds.c) and labels the reading Ionic alone, so such a
- * form must allow Ionic; morpheus_generation_form_dialect() then leaves out
- * the forms whose preverb, augment, stem or ending exclude it. Analysis keeps
- * those with every dialect, as AndDialect() returns -1 there.
+ * The dialects that a pass allows its forms: Ionic for an unaspirated preverb
+ * before a rough breathing (a)pi/keto), Ionic and epic for a form without its
+ * augment. A form that names others only has parts with no dialect in common,
+ * and morpheus_generation_form_dialect() labels it as analysis does.
  */
-static int
-ionic_form(gk_word *form)
+static void
+allow_dialects(gk_word *form, Dialect allowed)
 {
 	Dialect requested = dialect_of(form);
 
-	set_dialect(form,requested ? (Dialect)(requested & IONIC) : IONIC);
-	return dialect_of(form) != 0;
+	if (requested & allowed)
+		allowed = (Dialect)(requested & allowed);
+	set_dialect(form,allowed);
+}
+
+/*
+ * The dialects of a form whose parts name some with nothing in common: all
+ * those they name, as analysis labels it (checkgenwds.c). An unaspirated
+ * preverb keeps Ionic alone, or, when the parts exclude it, has every dialect:
+ * AndDialect() returns -1 there.
+ */
+static unsigned
+mixed_dialects(gk_word *form)
+{
+	unsigned named =
+	    (unsigned short)(dialect_of(prvb_gstr_of(form)) |
+	                     dialect_of(aug1_gstr_of(form)) |
+	                     dialect_of(stem_gstr_of(form)) |
+	                     dialect_of(ends_gstr_of(form)));
+
+	if (has_morphflag(morphflags_of(prvb_gstr_of(form)),UNASP_PREVERB) &&
+	    getbreath(stem_of(form)) == ROUGHBR)
+		return named & IONIC ? IONIC : (unsigned short)-1;
+	return named;
 }
 
 int
@@ -309,9 +335,14 @@ morpheus_generation_form_dialect(const gk_word *form, unsigned *dialect)
 		result = constrained ? result & named[part] : named[part];
 		constrained = 1;
 	}
+	if (constrained && !result) {
+		if (dialect)
+			*dialect = mixed_dialects((gk_word *)form);
+		return 0;
+	}
 	if (dialect)
 		*dialect = result;
-	return !constrained || result != 0;
+	return 1;
 }
 
 /*
@@ -381,9 +412,8 @@ unaugmented_form(gk_word *form)
 		set_dialect(form,(Dialect)(HOMERIC|IONIC));
 		return 1;
 	}
-	set_dialect(form,requested ? (Dialect)(requested & UNAUGMENTED_DIALECTS) :
-	                             UNAUGMENTED_DIALECTS);
-	return dialect_of(form) != 0;
+	allow_dialects(form,UNAUGMENTED_DIALECTS);
+	return 1;
 }
 
 /*
@@ -417,108 +447,50 @@ nu_movable_form(gk_word *form)
 }
 
 /*
- * Analysis reads a clitic with an accent as it reads it without: the indexer
- * stores a proclitic with an acute on its penult, or on its ultima when it
- * has one syllable (indexstems.c, dumpaccstem), and the accent of an
- * enclitic does not decide its reading. Generation returns the accented
- * forms after the others:
- * - CLITIC_LAST: a proclitic as the indexer accents it (o(/, oi(/, ei)/s,
- *   ou)/k); an enclitic with the accent that its record writes and the
- *   engine strips (a)/ssa, a)/tta under tis), or else with the acute that
- *   it takes on its ultima from a following enclitic (e)sti/, tino/s,
- *   fhsi/, moi/; Smyth 185);
- * - CLITIC_ESTI: e)sti(n) also accented on its penult, at the head of a
- *   sentence or meaning "exists" (e)/sti; Smyth 187).
- * A verb takes that acute only in an indicative of two syllables or fewer:
- * Smyth (181) counts as enclitic the dissyllabic forms of the present
- * indicative of ei)mi/ and fhmi/, and the data add fhs. They also mark as
- * enclitic the infinitive e)men, the epic e)a_si and the imperative fa^qi,
- * which stay unaccented.
+ * Analysis reads a clitic with any accent as it reads it without: the indexer
+ * stores a proclitic with an acute (indexstems.c, dumpaccstem), and the accent
+ * of an enclitic does not decide its reading. So ti/na and tou= are read under
+ * the indefinite tis, and w(/s under w(s. A pass after the others gives each
+ * unaccented form of a clitic each accent that its syllables can carry: an
+ * acute on any of the last three, a circumflex on either of the last two when
+ * its vowel is long or may be.
  */
-#define CLITIC_LAST 1
-#define CLITIC_ESTI 2
+#define CLITIC_SYLLABLES 3
 
 static const morpheus_preverb_variant clitic_variant = { "", NULL };
 
-/* Whether text carries an accent. */
 static int
-has_accent(const char *text)
-{
-	for (; *text; text++)
-		if (Is_accent(*text))
-			return 1;
-	return 0;
-}
-
-/*
- * Gives an enclitic form the accent that its record's stem writes, when the
- * form is that stem without its accent, or that stem with a movable nu.
- * Returns 0 when the form is neither.
- */
-static int
-written_clitic_accent(char *word, const char *stem)
-{
-	char bare[MAXWORDSIZE];
-	size_t length = strlen(stem);
-	size_t bare_length;
-
-	if (length >= sizeof bare)
-		return 0;
-	memcpy(bare,stem,length + 1);
-	stripacc(bare);
-	bare_length = strlen(bare);
-	if (strncmp(word,bare,bare_length))
-		return 0;
-	if (!word[bare_length]) {
-		memcpy(word,stem,length + 1);
-		return 1;
-	}
-	if (!strcmp(word + bare_length,"n") && length + 2 <= MAXWORDSIZE) {
-		memcpy(word,stem,length);
-		word[length] = 'n';
-		word[length + 1] = 0;
-		return 1;
-	}
-	return 0;
-}
-
-static int
-clitic_accent_form(gk_word *form, int accent, const char *stem)
+clitic_accent_form(gk_word *form, int accent, int syllable_number)
 {
 	char *word = workword_of(form);
-	int enclitic = Is_enclitic(morphflags_of(form)) ||
-	               Is_enclitic(morphflags_of(stem_gstr_of(form)));
-	int proclitic = Is_proclitic(morphflags_of(form)) ||
-	                Is_proclitic(morphflags_of(stem_gstr_of(form)));
-	int mood = mood_of(forminfo_of(form));
 	char *syllable;
 	const char *cursor;
 
-	if (!enclitic && !proclitic)
+	if (!Is_enclitic(morphflags_of(form)) &&
+	    !Is_enclitic(morphflags_of(stem_gstr_of(form))) &&
+	    !Is_proclitic(morphflags_of(form)) &&
+	    !Is_proclitic(morphflags_of(stem_gstr_of(form))))
 		return 0;
 	if (strlen(word) + 2 > MAXWORDSIZE)
 		return 0;
 	for (cursor = word; *cursor; cursor++)
 		if (Is_accent(*cursor) || *cursor == '\'')
 			return 0;
-	if (enclitic && has_accent(stem))
-		return accent == CLITIC_LAST && written_clitic_accent(word,stem);
-	if (enclitic && mood && (mood != INDICATIVE || nsylls(word) > 2))
-		return 0;
-	if (accent == CLITIC_ESTI) {
-		if (!enclitic || (strcmp(word,"e)sti") && strcmp(word,"e)stin")))
-			return 0;
-		syllable = getsyll(word,PENULT);
-	} else if (proclitic) {
-		syllable = getsyll(word,PENULT);
-		if (syllable == P_ERR)
-			syllable = getsyll(word,ULTIMA);
-	} else {
-		syllable = getsyll(word,ULTIMA);
-	}
+	syllable = getsyll(word,syllable_number);
 	if (syllable == P_ERR)
 		return 0;
-	addaccent(word,ACUTE,syllable);
+	if (accent == CIRCUMFLEX) {
+		if (syllable_number == ANTEPENULT)
+			return 0;
+		if (!is_diphth(syllable,word)) {
+			cursor = syllable + 1;
+			while (Is_breath(*cursor))
+				cursor++;
+			if (*syllable == 'e' || *syllable == 'o' || *cursor == HARDSHORT)
+				return 0;
+		}
+	}
+	addaccent(word,accent,syllable);
 	return 1;
 }
 
@@ -541,53 +513,133 @@ variant_dialects(const morpheus_preverb_variant *variant)
 }
 
 /*
+ * Whether a form doubles the consonant that begins its stem, as analysis reads
+ * it after a preverb (doubled_cons() in prvb.c): one consonant, not an r, and
+ * no augment before it.
+ */
+static int
+doubled_form(gk_word *form)
+{
+	const char *stem = stem_of(form);
+	const char *next = stem + 1;
+
+	if (gkstring_of(aug1_gstr_of(form))[0] || *stem == 'r' || !Is_cons(*stem))
+		return 0;
+	/* The stem may keep the hyphen of its source (g-ra^f). */
+	if (*next == '-')
+		next++;
+	if (Is_cons(*next))
+		return 0;
+	allow_dialects(form,EPIC);
+	return 1;
+}
+
+/*
+ * Whether a form has one of the table's spellings of a variant, its letters
+ * compared without breathings, accents or quantities: at its beginning, or
+ * further on when the compound has other preverbs.
+ */
+static int
+spelled_as_variant(const char *prefixes, const char *surface, int anywhere)
+{
+	char letters[MAXWORDSIZE];
+	const char *prefix;
+	size_t length = 0;
+
+	for (; *surface && length + 1 < sizeof letters; surface++)
+		if (*surface >= 'a' && *surface <= 'z')
+			letters[length++] = *surface;
+	letters[length] = 0;
+	for (prefix = prefixes; *prefix; prefix += strlen(prefix) + 1)
+		if (anywhere ? strstr(letters,prefix) != NULL
+		             : !strncmp(letters,prefix,strlen(prefix)))
+			return 1;
+	return 0;
+}
+
+/*
+ * Whether analysis reads the cut preverb of a form (CombPbStemG() in
+ * preverb2.c): not kaf- before a consonant (kaffronw=, for katafronw=), nor
+ * an- or ap- after a preverb in -s (prosaplu/w, for prosapolu/w).
+ */
+static int
+read_when_cut(gk_word *form, const char *preverbs)
+{
+	static const char *const unread[] = { "s,a)na/", "s,a)po/" };
+	size_t length = strlen(preverbs);
+	size_t item;
+
+	for (item = 0; item != sizeof unread / sizeof *unread; item++) {
+		size_t ending = strlen(unread[item]);
+
+		if (length >= ending &&
+		    !strcmp(preverbs + length - ending,unread[item]))
+			return 0;
+	}
+	return !spelled_as_variant("kaff\0",workword_of(form),
+	                           strchr(preverbs,',') != NULL);
+}
+
+/*
+ * Whether a raw_preverb form is one that analysis reads: a vowel, or an r,
+ * after a vowel, or a consonant that would change the n of e)n or su/n.
+ */
+static int
+joined_whole(gk_word *form, const char *preverbs)
+{
+	const char *stem = *gkstring_of(aug1_gstr_of(form))
+	                       ? gkstring_of(aug1_gstr_of(form))
+	                       : stem_of(form);
+	size_t length = strlen(preverbs);
+
+	while (length && Is_accent(preverbs[length - 1]))
+		length--;
+	if (!length || !*stem)
+		return 0;
+	return preverbs[length - 1] == 'n' ? strchr("kgxcpbfylrm",*stem) != NULL
+	                                   : Is_vowel(*stem) || *stem == 'r';
+}
+
+/*
  * Whether a form of a preverb variant is one analysis accepts. The form must
  * begin as one of the table's spellings of the variant does (the augment
  * before a)po/ is h)f-, before a rough breathing: not h)pw/llun), letters
  * compared without breathings, accents or quantities. Analysis accepts an
- * unaspirated preverb in Ionic only (ionic_form), and an augment before the
- * preverb (prevb_augment) only where the verb takes one: the indicative
- * imperfect, aorist and pluperfect, unless the form is unaugmented or
- * iterative (genwd.c checks this for regular stems, not for irregular
- * forms).
+ * augment before the preverb (prevb_augment) only where the verb takes one:
+ * the indicative imperfect, aorist and pluperfect, unless the form is
+ * unaugmented or iterative (genwd.c checks this for regular stems, not for
+ * irregular forms).
  */
 static int
-variant_form(const morpheus_preverb_variant *variant, gk_word *form)
+variant_form(const morpheus_preverb_variant *variant, const char *preverbs,
+             gk_word *form)
 {
+	int several_preverbs = preverbs && strchr(preverbs,',');
 	word_form info = forminfo_of(form);
 	gk_string *parts[3];
 	size_t part;
 
-	if (variant->prefixes) {
-		const char *prefix = variant->prefixes;
-		const char *surface = workword_of(form);
-		int matched = 0;
-
-		for (; *prefix && !matched; prefix += strlen(prefix) + 1) {
-			const char *letter = prefix;
-			const char *cursor = surface;
-
-			while (*letter && *cursor) {
-				if (*cursor < 'a' || *cursor > 'z') {
-					cursor++;
-					continue;
-				}
-				if (*cursor != *letter)
-					break;
-				cursor++;
-				letter++;
-			}
-			matched = !*letter;
-		}
-		if (!matched)
-			return 0;
-	}
+	if (variant->prefixes &&
+	    !spelled_as_variant(variant->prefixes,workword_of(form),
+	                        several_preverbs))
+		return 0;
 	if (strstr(variant->keys,NU_MOVABLE_KEYS))
 		return nu_movable_form(form);
+	if (strstr(variant->keys,"apocope") && !read_when_cut(form,preverbs))
+		return 0;
+	if (strstr(variant->keys,"doubled_cons") && !doubled_form(form))
+		return 0;
+	if (!variant->prefixes && strstr(variant->keys,"raw_preverb") &&
+	    !joined_whole(form,preverbs))
+		return 0;
 	if (strstr(variant->keys,UNAUGMENTED_KEYS) && !unaugmented_form(form))
 		return 0;
-	if (strstr(variant->keys,"unasp_preverb"))
-		return ionic_form(form);
+	if (strstr(variant->keys,"unasp_preverb")) {
+		if (several_preverbs && getbreath(stem_of(form)) != ROUGHBR)
+			return 0;
+		allow_dialects(form,IONIC);
+		return 1;
+	}
 	if (strstr(variant->keys,UNAUGMENTED_KEYS))
 		return 1;
 	if (!strstr(variant->keys,"prevb_augment"))
@@ -614,17 +666,21 @@ variant_form(const morpheus_preverb_variant *variant, gk_word *form)
  * unaugmented form that the flags leave unchanged repeats an earlier form
  * and its reading, while one that only shares its surface is another
  * reading (unaugmented lu=on, an imperfect, beside the participle lu=on).
+ * A word without mood or case has its kind instead: w(/s is an adverb of its
+ * own and the conjunction w(s with an accent.
  */
 static void
 form_reading(const gk_word *form, char *reading, size_t size)
 {
 	word_form info = forminfo_of(form);
 
-	snprintf(reading,size,"%s|%x|%x|%x|%x|%x|%x|%x|%x",workword_of(form),
+	snprintf(reading,size,"%s|%x|%x|%x|%x|%x|%x|%x|%x|%lx",workword_of(form),
 	         (unsigned)tense_of(info),(unsigned)mood_of(info),
 	         (unsigned)voice_of(info),(unsigned)person_of(info),
 	         (unsigned)number_of(info),(unsigned)case_of(info),
-	         (unsigned)gender_of(info),(unsigned)degree_of(info));
+	         (unsigned)gender_of(info),(unsigned)degree_of(info),
+	         mood_of(info) || case_of(info) ? 0ul
+	                                        : (unsigned long)stemtype_of(form));
 }
 
 /*
@@ -859,17 +915,15 @@ generate_record(const generation_pass *pass,
 		if (preverbs && !(stemtype_of(forms + form) & PPARTMASK))
 			continue;
 		own = dialect_of(forms + form);
-		if (pass->variant && !variant_form(pass->variant,forms + form))
+		if (pass->variant && !variant_form(pass->variant,preverbs,forms + form))
 			continue;
 		if (pass->clitic_accent &&
 		    !clitic_accent_form(forms + form,pass->clitic_accent,
-		                       record->stem))
+		                        pass->clitic_syllable))
 			continue;
-		if (!morpheus_generation_form_dialect(forms + form,NULL) &&
-		    (!stated ||
-		     !join_dialects(forms + form,own,
-		                    variant_dialects(pass->variant))))
-			continue;
+		if (stated && !morpheus_generation_form_dialect(forms + form,NULL))
+			join_dialects(forms + form,own,
+			              variant_dialects(pass->variant));
 		if (!latin_spelled_as_asked(pass,forms + form,spellings,
 		                            spelling_count))
 			continue;
@@ -1302,50 +1356,8 @@ composes(const morpheus_compound_decomposition *decomposition,
 }
 
 /*
- * The variants of a single preverb that analysis accepts (apocope, ἐς for
- * εἰς, the augment before the preverb, psilosis...) are generated after the
- * plain forms, from the same records with the variant's flags; a variant
- * returns only the forms its flags change. A compound of several preverbs
- * has none: the engine applies the flags at either end of the chain, while
- * analysis may find a variant at any preverb.
- */
-static morpheus_generation_status
-generate_variants(generation_pass *pass,
-                  const morpheus_compound_decomposition *decomposition)
-{
-	const morpheus_preverb_variant *variants = NULL;
-	morpheus_generation_status result = MORPHEUS_GENERATION_OK;
-	morpheus_compound_status status;
-	size_t count = 0;
-	size_t variant;
-
-	if (strchr(decomposition->preverbs,','))
-		return MORPHEUS_GENERATION_OK;
-	status = morpheus_compound_preverb_variants(&pass->service->compounds,
-	                                            decomposition->preverbs,
-	                                            &variants,&count);
-	if (status != MORPHEUS_COMPOUND_OK)
-		return compound_failure(status);
-	for (variant = 0; variant != count && result == MORPHEUS_GENERATION_OK;
-	     variant++) {
-		surface_set added = { 0 };
-
-		pass->variant = variants + variant;
-		pass->added = &added;
-		result = generate_decomposition(pass,decomposition);
-		if (result == MORPHEUS_GENERATION_OK &&
-		    !surface_set_merge(pass->seen,&added))
-			result = MORPHEUS_GENERATION_NO_MEMORY;
-		surface_set_free(&added);
-	}
-	pass->variant = NULL;
-	pass->added = NULL;
-	return result;
-}
-
-/*
- * Ends a pass of the unaugmented forms: its forms join those returned before
- * the next pass compares with them.
+ * Ends a pass: its forms join those returned before the next pass compares
+ * with them.
  */
 static morpheus_generation_status
 end_pass(generation_pass *pass, morpheus_generation_status result)
@@ -1354,6 +1366,91 @@ end_pass(generation_pass *pass, morpheus_generation_status result)
 	    !surface_set_merge(pass->seen,pass->added))
 		result = MORPHEUS_GENERATION_NO_MEMORY;
 	surface_set_free(pass->added);
+	return result;
+}
+
+/* The variants of every preverb of a compound, each once. */
+#define MAX_COMPOUND_VARIANTS 64
+
+/*
+ * The variants of a compound's preverbs that analysis accepts (apocope, ἐς for
+ * εἰς, the augment before the preverb, psilosis...). In a compound of several
+ * preverbs, the engine spells ἐς, ξυν-, ποτι-... wherever the preverb stands,
+ * but applies the variants that depend on what follows to the last preverb
+ * alone, so the others have only the former.
+ */
+static morpheus_generation_status
+compound_variants(generation_pass *pass, const char *preverbs,
+                  morpheus_preverb_variant *found, size_t *count)
+{
+	const char *cursor = preverbs;
+
+	*count = 0;
+	pass->several_preverbs = strchr(preverbs,',') != NULL;
+	while (*cursor) {
+		const morpheus_preverb_variant *variants = NULL;
+		char preverb[MAXWORDSIZE];
+		size_t length = strcspn(cursor,",");
+		int last = !cursor[length];
+		size_t variant_count = 0;
+		size_t variant;
+		morpheus_compound_status status;
+
+		if (length >= sizeof preverb)
+			return MORPHEUS_GENERATION_OK;
+		memcpy(preverb,cursor,length);
+		preverb[length] = 0;
+		status = morpheus_compound_preverb_variants(
+		    &pass->service->compounds,preverb,&variants,&variant_count);
+		if (status != MORPHEUS_COMPOUND_OK)
+			return compound_failure(status);
+		for (variant = 0; variant != variant_count; variant++) {
+			const char *keys = variants[variant].keys;
+			size_t known;
+
+			if (!last &&
+			    (strstr(keys,"apocope") || strstr(keys,"doubled_cons") ||
+			     strstr(keys,"prevb_augment") ||
+			     strstr(keys,"unasp_preverb")))
+				continue;
+			if (pass->several_preverbs && strstr(keys,"raw_preverb"))
+				continue;
+			for (known = 0; known != *count; known++)
+				if (!strcmp(found[known].keys,keys))
+					break;
+			if (known == *count && known != MAX_COMPOUND_VARIANTS)
+				found[(*count)++] = variants[variant];
+		}
+		cursor += length + (last ? 0 : 1);
+	}
+	return MORPHEUS_GENERATION_OK;
+}
+
+/*
+ * The variants are generated after the plain forms, from the same records with
+ * the variant's flags; a variant returns only the forms its flags change.
+ */
+static morpheus_generation_status
+generate_variants(generation_pass *pass,
+                  const morpheus_compound_decomposition *decomposition)
+{
+	morpheus_preverb_variant variants[MAX_COMPOUND_VARIANTS];
+	size_t count;
+	size_t variant;
+	morpheus_generation_status result =
+	    compound_variants(pass,decomposition->preverbs,variants,&count);
+
+	for (variant = 0; variant != count && result == MORPHEUS_GENERATION_OK;
+	     variant++) {
+		surface_set added = { 0 };
+
+		pass->variant = variants + variant;
+		pass->added = &added;
+		result = end_pass(pass,generate_decomposition(pass,decomposition));
+		surface_set_free(&added);
+	}
+	pass->variant = NULL;
+	pass->added = NULL;
 	return result;
 }
 
@@ -1384,21 +1481,14 @@ generate_unaugmented(generation_pass *pass,
 	result = end_pass(pass,result);
 	for (item = 0; pass->preverb_variants && item != count &&
 	               result == MORPHEUS_GENERATION_OK; item++) {
-		const morpheus_preverb_variant *variants = NULL;
-		morpheus_compound_status status;
-		size_t variant_count = 0;
+		morpheus_preverb_variant variants[MAX_COMPOUND_VARIANTS];
+		size_t variant_count;
 		size_t variant;
 
-		if (!composes(decompositions + item,pass->lemma) ||
-		    strchr(decompositions[item].preverbs,','))
+		if (!composes(decompositions + item,pass->lemma))
 			continue;
-		status = morpheus_compound_preverb_variants(
-		    &pass->service->compounds,decompositions[item].preverbs,&variants,
-		    &variant_count);
-		if (status != MORPHEUS_COMPOUND_OK) {
-			result = compound_failure(status);
-			break;
-		}
+		result = compound_variants(pass,decompositions[item].preverbs,variants,
+		                           &variant_count);
 		for (variant = 0; variant != variant_count &&
 		                  result == MORPHEUS_GENERATION_OK; variant++) {
 			char keys[256];
@@ -1458,25 +1548,16 @@ generate_nu_movable(generation_pass *pass,
 }
 
 /*
- * The accented clitics of the lemma come last (see clitic_accent_form):
- * with their acute, then with their acute and a movable nu (ei)si/n), then
- * e)/sti(n). Clitics are the lemma's own irregular forms: a compound accents
- * its preverb.
+ * The accented clitics of the lemma come last (see clitic_accent_form), without
+ * and with a movable nu (ei)si/, ei)si/n). Clitics are the lemma's own irregular
+ * forms: a compound accents its preverb.
  */
 static morpheus_generation_status
 generate_clitic_accents(generation_pass *pass)
 {
-	static const struct {
-		const morpheus_preverb_variant *variant;
-		int accent;
-	} steps[] = {
-		{ &clitic_variant, CLITIC_LAST },
-		{ &nu_movable_variant, CLITIC_LAST },
-		{ &clitic_variant, CLITIC_ESTI }
-	};
 	morpheus_generation_status result = MORPHEUS_GENERATION_OK;
 	morpheus_gener_lemma_view entry;
-	size_t step;
+	int step;
 	int verbs;
 	int clitics;
 
@@ -1494,13 +1575,14 @@ generate_clitic_accents(generation_pass *pass)
 	if (result != MORPHEUS_GENERATION_OK || !clitics)
 		return result;
 	pass->preverbs = NULL;
-	for (step = 0; step != sizeof steps / sizeof steps[0] &&
+	for (step = 0; step != 4 * CLITIC_SYLLABLES &&
 	               result == MORPHEUS_GENERATION_OK; step++) {
 		surface_set added = { 0 };
 
-		pass->variant = steps[step].variant;
-		pass->clitic_accent = steps[step].accent;
-		pass->nu_movable = steps[step].variant == &nu_movable_variant;
+		pass->nu_movable = step >= 2 * CLITIC_SYLLABLES;
+		pass->variant = pass->nu_movable ? &nu_movable_variant : &clitic_variant;
+		pass->clitic_accent = step & 1 ? CIRCUMFLEX : ACUTE;
+		pass->clitic_syllable = step / 2 % CLITIC_SYLLABLES;
 		pass->added = &added;
 		result = end_pass(pass,generate_key(pass,pass->lemma));
 		surface_set_free(&added);
@@ -1786,8 +1868,7 @@ morpheus_generation_service_generate_flags(
 	if (compounds != MORPHEUS_COMPOUND_OK)
 		result = compound_failure(compounds);
 	for (item = 0; item != count; item++)
-		if (composes(decompositions + item,canonical_lemma) &&
-		    !strchr(decompositions[item].preverbs,','))
+		if (composes(decompositions + item,canonical_lemma))
 			variants = 1;
 	if (flags & MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS)
 		variants = 0;

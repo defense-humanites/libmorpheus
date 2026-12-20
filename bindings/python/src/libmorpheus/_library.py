@@ -252,8 +252,8 @@ def _raw_generation(
 def _generation_options(options: GenerationOptions) -> NativeGenerationOptions:
     if not isinstance(options.result_limit, int) or isinstance(
         options.result_limit, bool
-    ) or not 0 <= options.result_limit <= 65_536:
-        raise ValueError("result_limit must be an integer from 0 to 65536")
+    ) or not 0 <= options.result_limit <= 131_072:
+        raise ValueError("result_limit must be an integer from 0 to 131072")
     return NativeGenerationOptions(
         version=GENERATION_OPTIONS_VERSION,
         struct_size=ctypes.sizeof(NativeGenerationOptions),

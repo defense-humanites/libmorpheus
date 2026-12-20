@@ -85,7 +85,8 @@ passive, ἀγγέλλω no regular future, and 3,423 of the 5,335 valid groups 
 By default, the preparer completes regular derivations as analysis reads
 them. At the end of each lemma block, each of its regular `:de:` groups
 receives the record that a bare `;pr`, `;fu`, `;ao`, `;pf`, `;pp`, `;ap` or
-`;fp mp` request would produce:
+`;fp mp` request would produce, for [every rule](#every-rule-of-a-part) that
+matches it:
 
 - Only regular derivations receive defaults: the `reg_deriv` class of
   `rule_files/derivtypes.table` (`ew_denom`, `ow_denom`, `aw_denom`, `izw`,
@@ -133,6 +134,36 @@ generation together (#84).
 ἔχω's present came from one of the seven invalid derivations above; the data
 patches restore it.
 
+### Every rule of a part
+
+The tables often have several rules for one part: the future of `ew_denom` has
+-ησ- in Attic, Ionic and epic, -ᾱσ- in Doric and Aeolic. The historical
+expansion takes the first that matches a request, and stops. Analysis looks a
+stem up by its suffix and finds them all. The default principal parts
+therefore receive one record for each rule that matches, each with the
+dialects of its rule: τιμάω has τιμήσω and τιμάσω, κομίζω κομίσω and κομίξω.
+Explicit requests, which name the form that the source wants, keep the first rule.
+
+The long alpha that Attic keeps after ε, ι and ρ (ἐθήρᾱσα) has a flag of its own
+in the tables. The expansion applies it to a stem that ends in one of these
+letters, and gives the record the dialect of the rule.
+
+Analysis does not read the tables that this repository holds, but an index
+compiled from later ones, `derivs/indices/derivind` of the Alpheios data. The two
+have 199 rules of the regular verb classes in common, and differ by six, which
+`rule_of_analysis()` in `src/gener/derivation.c` settles in favour of the index:
+
+| Class | Rule of the tables | In the index |
+| --- | --- | --- |
+| `azw` | a contracted future, `*` | absent |
+| `ptw` | a second aorist passive in -β- | absent |
+| `ellw` | a second aorist in -ελλ- | absent |
+| `izw` | a Doric future and aorist in `\|c` | without the iota: -ιξ- |
+| `ss` | an aorist passive in -γ- | a second aorist passive |
+
+The test `gener_derivation_rules` compares the two and fails when they differ
+otherwise.
+
 ### Compound-only records
 
 The default preparation moves the records whose keys include `comp_only` to
@@ -145,8 +176,8 @@ are canonicalised without hyphens. The runtime reads it only to compose a
 [compound verb](public-api.md#compound-verbs): ἀποδημέω and ἐπιδημέω from
 `-dhme/w`.
 
-2,883 records move, in 509 lemmas (2,849 in the index, where identical
-blocks merge). A type token may join the key with a comma
+5,008 records move, in 509 lemmas (4,956 in the index, where identical
+blocks merge; 2,883 and 2,849 with one rule for each part). A type token may join the key with a comma
 (`:vs:di^k aor2,comp_only` under δικεῖν), which the preparation of data
 0.2.0 missed. Among them are compound stems listed under a simple lemma:
 `:aj:a)ndr os_on comp_only` under ἀνήρ, for -ανδρος, or
@@ -161,6 +192,9 @@ other lines over it. Its compounds, such as ἀφίημι, therefore lacked the 
 of its compound-only stems. No other key was concerned.
 
 ### Measures
+
+The paragraphs below follow the versions of the index in their order; the
+present figures are at [their end](#as-the-inverse-of-analysis).
 
 Over the 49 corpus sources, the default preparation gives 177,672 records in
 106,081 lemmas, against 129,097 records in 106,422 lemmas for the historical
@@ -247,6 +281,25 @@ the 22,118 they add to the 300 compounds of the round trip above. The pass
 generates each verb stem again: measured in one session, the 99th percentile
 of an index lemma goes from 9.5 to 19 ms, and a compound takes 39 ms at the
 median and 218 ms at the 99th percentile, against 23 ms and 124 ms before.
+
+#### As the inverse of analysis
+
+Generation then left out four kinds of forms that analysis accepts, and now
+returns them: those whose parts share no dialect, those of the other rules of
+a part, the clitics with every accent, and the preverb variants that analysis
+finds by the sounds that meet
+([public-api.md](public-api.md#greek-lemma-generation)). The index has 217,766
+records instead of 180,521, under the same 106,590 keys.
+
+The lemmas of the index now return 37.3 million forms, and the 18,962 other names
+of the list of compounds 151.0 million, against 23.1 and 56.4 million above; no
+request fails. προσαποκρέμαμαι returns the most, 79,627, and is the only one
+above 65,536, hence the limit of 131,072 records. In one session, a lemma takes
+0.06 ms at the median and 38 ms at the 99th percentile, and a compound 58 ms
+and 372 ms; on the same 120 compounds, the mean goes from 21 to 70 ms.
+
+A label that analysis does not give the form concerns 0.37 % of the records on
+1,500 lemmas, and 1.3 % on 120 compounds (seed 78).
 
 `tools/gener-default-parts-report.py` measures the effect of the defaults
 on two indices built from the same sources: lemmas, forms, skipped records

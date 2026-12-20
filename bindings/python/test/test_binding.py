@@ -259,7 +259,7 @@ class BindingTest(unittest.TestCase):
                     context.analyze("bi/ou", Option(1 << 64))
                 with self.assertRaisesRegex(ValueError, "NUL byte"):
                     context.generate("lo\0gos")
-                for value in (-1, True, 65_537):
+                for value in (-1, True, 131_073):
                     with self.subTest(result_limit=value):
                         with self.assertRaisesRegex(ValueError, "result_limit"):
                             context.generate(

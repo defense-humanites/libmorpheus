@@ -17,6 +17,25 @@ the corpus.
   inscription capitals hid (see 0.8.0 below). The data that their commands
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
+- **Greek generation returns every form that analysis accepts**
+  (`docs/public-api.md`), attested or not, like Latin generation. On the Perseus
+  treebank, 98.88 % of the tokens that analysis reads have all their readings
+  generated, against 95.17 %. It left out:
+  - the forms whose parts share no dialect, such as the lyric ἁλίοιο, a Doric
+    stem with an epic ending. They have the label that analysis gives them, the
+    dialects of every part, and **a request that names a dialect leaves them out**;
+  - the other rules of a principal part: τιμάσω beside τιμήσω, κομίξω beside κομίσω;
+  - the clitics with an accent that belongs to another word: τίνα under τις;
+  - preverb variants that analysis finds by the sounds that meet: κάτθεσαν,
+    παρθέμενοι, ἐπιήνδανε, ἀπολλήγω; and those of compounds of several preverbs
+    (ξυνεπέθετο). `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out.
+
+  Results are larger: a lemma has half as many forms again, and a compound verb
+  two to three times as many, for as much more time. Code that shows a
+  paradigm to a reader should name a dialect and exclude the preverb variants.
+- `MORPHEUS_GENERATION_DEFAULT_LIMIT` and `MORPHEUS_GENERATION_MAX_LIMIT` are
+  131,072 instead of 65,536, which προσαποκρέμαμαι now exceeds. The Node.js,
+  WebAssembly and Python bindings accept as much.
 
 ### Added
 
@@ -41,6 +60,9 @@ the corpus.
 
 ### Fixed
 
+- Greek generation applies the variants of a preverb to the irregular forms of a
+  compound verb: ξύνθεσαν, ἔσθεσαν, κάτθεσαν. It took those with a personal
+  ending for unchanged, and left them out.
 - **Errors of the Latin data** (`docs/analysis-data-corrections.md`). The commands
   that acquire the Perseids data make three more corrections, which the paradigms
   of Latin generation brought to light. With them, the generator gives
@@ -64,8 +86,8 @@ the corpus.
   their forms from generation. The tool that prepares the generation index wrote
   the stems of ἵημι that occur only in compounds under a damaged name, where
   generation never found them. 70 lemmas gain 4,894 forms; no form is lost, and
-  no other lemma changes. The generation index changes (`ddd173ed…` instead of
-  `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
+  no other lemma changes. The generation index changes (`bb784661…`, with the
+  rules above, instead of `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
   indexes prepared before; the Python command installs only the new one.
 
 ## [0.8.0] - 2026-12-19

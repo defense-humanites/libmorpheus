@@ -65,11 +65,11 @@ endforeach()
 file(SHA256 "${first_source}" source_sha256)
 file(SHA256 "${first_index}" index_sha256)
 if(NOT source_sha256 STREQUAL
-   "5de028ce9755562b5aaf416188b5740885fc9e136ccecb328ca15c937864941e")
+   "56dbcedbb5b7446fd047ecf376c06fcfee8da3c9829899920623d5d5c074402b")
   message(FATAL_ERROR "complete prepared corpus changed: ${source_sha256}")
 endif()
 if(NOT index_sha256 STREQUAL
-   "ddd173ed643060acb93cb21396944f602b8669cd8994786f797990e2e7bbe9c3")
+   "bb7846614e95eada6b222dbe84b21f4978baf16a23b1b021e9fdb83eca229c7d")
   message(FATAL_ERROR "complete generation index changed: ${index_sha256}")
 endif()
 
@@ -122,7 +122,7 @@ endif()
 
 execute_process(
   COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_GENER_INDEX_READER_TEST}"
-          "${first_index}" 106590 108349 180521
+          "${first_index}" 106590 108349 217766
   RESULT_VARIABLE reader_result
   OUTPUT_VARIABLE reader_output
   ERROR_VARIABLE reader_error
@@ -209,7 +209,13 @@ set(regular_0
     ":vs:pepoh  perfp_vow ew_denom poetic"
     ":vs:pohq  aor_pass ew_denom poetic"
     ":vs:pepohs  fut_perf ew_denom mp poetic"
+    ":vs:poia_s  reg_fut ew_denom attic"
+    ":vs:poia_s  aor1 ew_denom attic"
     ":vs:poihs  aor1 ew_denom"
+    ":vs:pepoia_k  perf_act ew_denom attic"
+    ":vs:pepoia_  perfp_vow ew_denom attic"
+    ":vs:poia_q  aor_pass ew_denom attic"
+    ":vs:pepoia_s  fut_perf ew_denom mp attic"
     ":vs:pepoihs  fut_perf ew_denom mp")
 set(regular_1
     ":vs:dhlws  aor1 ow_denom"
@@ -219,18 +225,28 @@ set(regular_1
     ":vs:dedhlws  fut_perf ow_denom mp")
 set(regular_2
     ":vs:a)ggel  ew_fut ellw"
+    ":vs:a)ggels  reg_fut ellw epic"
     ":vs:a)ggeil  aor1 ellw"
+    ":vs:a)ggels  aor1 ellw epic"
     ":vs:h)ggelk  perf_act ellw"
     ":vs:h)gge  perfp_l ellw"
     ":vs:a)ggelq  aor_pass ellw")
 set(regular_3
     ":vs:a)gap  aw_pr aw_denom"
+    ":vs:a)gap  ew_pr aw_denom epic ionic"
+    ":vs:a)gaph  ath_primary aw_denom"
     ":vs:a)gaphs  reg_fut aw_denom attic ionic"
+    ":vs:a)gapa_s  reg_fut aw_denom doric aeolic"
     ":vs:a)gaphs  aor1 aw_denom attic ionic"
+    ":vs:a)gapa_s  aor1 aw_denom doric aeolic"
     ":vs:h)gaphk  perf_act aw_denom attic ionic"
+    ":vs:h)gapa_k  perf_act aw_denom doric aeolic"
     ":vs:h)gaph  perfp_vow aw_denom attic ionic"
+    ":vs:h)gapa_  perfp_vow aw_denom doric aeolic"
     ":vs:a)gaphq  aor_pass aw_denom attic ionic"
-    ":vs:h)gaphs  fut_perf aw_denom mp attic ionic")
+    ":vs:a)gapa_q  aor_pass aw_denom doric aeolic"
+    ":vs:h)gaphs  fut_perf aw_denom mp attic ionic"
+    ":vs:h)gapa_s  fut_perf aw_denom mp doric aeolic")
 set(regular_4
     ":vs:e)x  w_stem reg_conj syll_augment"
     ":vs:e)x  w_stem reg_conj imperf syll_augment"
@@ -238,12 +254,20 @@ set(regular_4
     ":vs:e)x  w_stem reg_conj imperf ind act ionic syll_augment iterative unaugmented")
 set(regular_5
     ":vs:i(st  aw_pr aw_denom"
+    ":vs:i(st  ew_pr aw_denom epic ionic"
+    ":vs:i(sth  ath_primary aw_denom"
     ":vs:i(sths  reg_fut aw_denom attic ionic"
+    ":vs:i(sta_s  reg_fut aw_denom doric aeolic"
     ":vs:i(sths  aor1 aw_denom attic ionic"
+    ":vs:i(sta_s  aor1 aw_denom doric aeolic"
     ":vs:i_(sthk  perf_act aw_denom attic ionic"
+    ":vs:i_(sta_k  perf_act aw_denom doric aeolic"
     ":vs:i_(sth  perfp_vow aw_denom attic ionic"
+    ":vs:i_(sta_  perfp_vow aw_denom doric aeolic"
     ":vs:i(sthq  aor_pass aw_denom attic ionic"
-    ":vs:i_(sths  fut_perf aw_denom mp attic ionic")
+    ":vs:i(sta_q  aor_pass aw_denom doric aeolic"
+    ":vs:i_(sths  fut_perf aw_denom mp attic ionic"
+    ":vs:i_(sta_s  fut_perf aw_denom mp doric aeolic")
 foreach(position RANGE 5)
   list(GET regular_verbs ${position} verb)
   collect_lemma_blocks("${prepared}" "${verb}" current)

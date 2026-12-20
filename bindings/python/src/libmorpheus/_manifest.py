@@ -28,7 +28,7 @@ DATA_MANIFEST_FILE = "stemlib-manifest.json"
 #: SHA-256 of the experimental Greek generation index prepared from the
 #: pinned Alpheios and Perseids revisions (``gener.index``). The Python package
 #: does not prepare the index itself; it verifies and installs one.
-GENER_INDEX_SHA256 = "ddd173ed643060acb93cb21396944f602b8669cd8994786f797990e2e7bbe9c3"
+GENER_INDEX_SHA256 = "bb7846614e95eada6b222dbe84b21f4978baf16a23b1b021e9fdb83eca229c7d"
 #: The same for the Latin index, prepared from the pinned Perseids revision
 #: (``Latin/gener.index``).
 LATIN_GENER_INDEX_SHA256 = "a90c1f6f88a50a4711a831b888c10178073328b0fcb422a67ede411f16c8aba1"

@@ -108,8 +108,10 @@ static int generation_matches(
   if(options->tense && options->tense != generation->tense) return(0);
   if(options->mood && options->mood != generation->mood) return(0);
   if(options->degree && options->degree != generation->degree) return(0);
+  /* A form of mixed dialects has the labels of each, and belongs to none. */
   if(options->dialect && generation->dialect &&
-     !(options->dialect & generation->dialect)) return(0);
+     (generation->mixed_dialects ||
+      !(options->dialect & generation->dialect))) return(0);
   if(!mask_matches(options->geographic_region,
                    generation->geographic_region) ||
      !mask_matches(options->gender,generation->gender) ||
