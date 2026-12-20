@@ -287,7 +287,7 @@ become accidental generation promises.
    historical stem or derivation code. Its comparator is a total order over
    normalized grammar, surface text, flags, and original sequence; its
    per-request limit is enforced during collection under a hard ceiling of
-   131,072 records, with no partial result returned when exceeded.
+   65,536 records, with no partial result returned when exceeded.
 5. **Publish the additive C API.** Add installed-consumer, symbol-surface,
    ownership, invalid-input, and package tests. Implemented as an ABI 2
    additive surface with a versioned options structure, explicit-length Greek

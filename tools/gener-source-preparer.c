@@ -547,15 +547,27 @@ remember_group(prepare_state *state, const char *keys, const char *path,
 	return 1;
 }
 
-/* Whether the current lemma's records already contain this record line. */
+/*
+ * Whether the current lemma's records already contain this record line, with or
+ * without the key of another rule.
+ */
 static int
 lemma_has_record(const prepare_state *state, const char *record, size_t size)
 {
+	static const char other[] = " " MORPHEUS_GENER_OTHER_RULE "\n";
+	const size_t mark = sizeof other - 1;
 	const char *cursor = state->output->data + state->lemma_start;
 	const char *end = state->output->data + state->output->size;
+	size_t plain = size > mark && !memcmp(record + size - mark,other,mark)
+	                   ? size - mark : 0;
 
-	while ((size_t)(end - cursor) >= size) {
-		if (!memcmp(cursor,record,size))
+	while (cursor != end) {
+		size_t left = (size_t)(end - cursor);
+
+		if (left >= size && !memcmp(cursor,record,size))
+			return 1;
+		if (plain && left > plain && !memcmp(cursor,record,plain) &&
+		    cursor[plain] == '\n')
 			return 1;
 		cursor = memchr(cursor,'\n',(size_t)(end - cursor));
 		if (!cursor)

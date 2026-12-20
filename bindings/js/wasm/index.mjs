@@ -259,9 +259,9 @@ function encodeGenerationOptions(options) {
   const resultLimit = options.resultLimit ?? 0;
   if (
     !Number.isSafeInteger(resultLimit) || resultLimit < 0 ||
-    resultLimit > 131_072
+    resultLimit > 65_536
   ) {
-    throw new RangeError("resultLimit must be an integer from 0 to 131072");
+    throw new RangeError("resultLimit must be an integer from 0 to 65536");
   }
   const bytes = new Uint8Array(GENERATION_OPTIONS_SIZE);
   const view = new DataView(bytes.buffer);
@@ -270,7 +270,8 @@ function encodeGenerationOptions(options) {
   view.setBigUint64(8, BigInt(resultLimit), true);
   view.setUint32(
     16,
-    (options.excludeDuals ? 1 : 0) | (options.excludePreverbVariants ? 2 : 0),
+    (options.excludeDuals ? 1 : 0) | (options.excludePreverbVariants ? 2 : 0) |
+      (options.exhaustive ? 4 : 0),
     true,
   );
   view.setUint32(20, filterValue(options, "partOfSpeech"), true);

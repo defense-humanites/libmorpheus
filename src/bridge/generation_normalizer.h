@@ -10,7 +10,7 @@
 
 #include "../gener/generation_service.h"
 
-#define MORPHEUS_GENERATION_RESULT_HARD_LIMIT ((size_t)131072)
+#define MORPHEUS_GENERATION_RESULT_HARD_LIMIT ((size_t)65536)
 
 typedef enum {
 	MORPHEUS_GENERATION_NORMALIZE_OK = 0,

@@ -116,7 +116,7 @@ the [compound-only stems](gener-derivations.md#compound-only-records) apart,
 is:
 
 ```text
-bb7846614e95eada6b222dbe84b21f4978baf16a23b1b021e9fdb83eca229c7d
+b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23
 ```
 
 Native releases 0.6.0 and 0.7.0, and `@libmorpheus/data` 0.3.0 and 0.3.1,

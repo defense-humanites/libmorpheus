@@ -157,6 +157,11 @@ export interface MorpheusGenerationOptions {
   excludeDuals?: boolean;
   /** Leaves out a compound verb's preverb variants (apocope, psilosis...). */
   excludePreverbVariants?: boolean;
+  /**
+   * Returns all that analysis recognizes of a Greek lemma, many forms that no
+   * Greek wrote among them: to invert analysis, not to show a paradigm.
+   */
+  exhaustive?: boolean;
   partOfSpeech?: number;
   dialect?: number;
   geographicRegion?: number;

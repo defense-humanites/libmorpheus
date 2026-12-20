@@ -599,13 +599,14 @@ function filterValue(options, name) {
 function nativeGenerationOptions(options) {
   const resultLimit = options.resultLimit ?? 0;
   if (!Number.isSafeInteger(resultLimit) || resultLimit < 0 ||
-      resultLimit > 131_072) {
-    throw new RangeError("resultLimit must be an integer from 0 to 131072");
+      resultLimit > 65_536) {
+    throw new RangeError("resultLimit must be an integer from 0 to 65536");
   }
   return {
     resultLimit,
     excludeDuals: options.excludeDuals ? 1 : 0,
     excludePreverbVariants: options.excludePreverbVariants ? 1 : 0,
+    exhaustive: options.exhaustive ? 1 : 0,
     partOfSpeech: filterValue(options, "partOfSpeech"),
     dialect: filterValue(options, "dialect"),
     geographicRegion: filterValue(options, "geographicRegion"),

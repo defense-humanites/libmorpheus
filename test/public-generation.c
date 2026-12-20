@@ -270,15 +270,16 @@ static size_t generate_compound(morpheus_context *context, const char *lemma,
   return(count);
 }
 
-/*
- * The dialects of the first record of lemma that has surface, when dialect
- * allows it (0 for any), in *label; returns how many records have it.
- */
 static int has_flag(const morpheus_generation *item, unsigned flag)
 {
   return(item->morph_flags[flag/8u]>>(flag%8u)&1);
 }
 
+/*
+ * The dialects of the first record of lemma that has surface, when dialect
+ * allows it (0 for any), in *label; returns how many records have it. The
+ * request is exhaustive: default_records() makes the ordinary one.
+ */
 static size_t dialect_records(morpheus_context *context, const char *lemma,
                               const char *surface, morpheus_dialect dialect,
                               morpheus_dialect *label, int *mixed)
@@ -290,6 +291,7 @@ static size_t dialect_records(morpheus_context *context, const char *lemma,
   size_t i;
 
   options.dialect=dialect;
+  options.flags=MORPHEUS_GENERATION_EXHAUSTIVE;
   assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),
                            &options,&result)==MORPHEUS_OK);
   for(i=0;i!=morpheus_generation_result_count(result);i++) {
@@ -298,6 +300,29 @@ static size_t dialect_records(morpheus_context *context, const char *lemma,
     if(strcmp(item.surface,surface)) continue;
     if(!found++ && label) *label=item.dialect;
     if(mixed) *mixed=has_flag(&item,MORPHEUS_MORPH_FLAG_MIXED_DIALECTS);
+  }
+  morpheus_generation_result_free(result);
+  return(found);
+}
+
+/*
+ * How many records of lemma have surface without options. None has mixed
+ * dialects, which only an exhaustive request returns.
+ */
+static size_t default_records(morpheus_context *context, const char *lemma,
+                              const char *surface)
+{
+  morpheus_generation_result *result=NULL;
+  morpheus_generation item;
+  size_t found=0;
+  size_t i;
+
+  assert(morpheus_generate(context,(const uint8_t *)lemma,strlen(lemma),NULL,
+                           &result)==MORPHEUS_OK);
+  for(i=0;i!=morpheus_generation_result_count(result);i++) {
+    assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
+    assert(!has_flag(&item,MORPHEUS_MORPH_FLAG_MIXED_DIALECTS));
+    found+=!strcmp(item.surface,surface);
   }
   morpheus_generation_result_free(result);
   return(found);
@@ -571,6 +596,8 @@ int main(int argc, char **argv)
     assert(dialect_records(context,"h(du/s","a(_dute/rhn",0,&label,
                            &is_mixed));
     assert(label==mixed && is_mixed);
+    assert(!default_records(context,"h(du/s","a(_dute/rhn"));
+    assert(default_records(context,"h(du/s","a(_dute/ra_n")==1);
     assert(!dialect_records(context,"h(du/s","a(_dute/rhn",
                             MORPHEUS_DIALECT_IONIC,NULL,NULL));
     assert(dialect_records(context,"h(du/s","a(_dute/ra_n",
@@ -682,6 +709,7 @@ int main(int argc, char **argv)
                              MORPHEUS_DIALECT_ATTIC,NULL,NULL));
       assert(dialect_records(context,"lanqa/nw","lelh/kh",0,&label,NULL));
       assert(label==MORPHEUS_DIALECT_ATTIC);
+      assert(!default_records(context,"lanqa/nw","lelh/kh"));
       assert(!dialect_records(context,"lanqa/nw","lelh/kh",
                               MORPHEUS_DIALECT_ATTIC,NULL,NULL));
     }
@@ -797,16 +825,30 @@ int main(int argc, char **argv)
                      "ka",&flagged,&prefixed);
     assert(flagged && prefixed);
     /*
-     * Analysis finds others by the sounds that meet: a preverb in -a or -o
-     * cut before any consonant (a)p-lu/w), and an epic consonant doubled
-     * after it (a)pol-lu/w). An -i is never cut.
+     * Analysis finds others by the sounds that meet, whatever the verb: a)po/
+     * cut before any consonant (a)p-lu/w), and a consonant doubled after the
+     * preverb (a)pol-lu/w). Only an exhaustive request returns them. An -i is
+     * never cut.
      */
     flagged_surfaces(context,"a)polu/w",MORPHEUS_MORPH_FLAG_APOCOPE,"a)",
                      &flagged,&prefixed);
-    assert(flagged && prefixed);
+    assert(!flagged);
     flagged_surfaces(context,"a)polu/w",MORPHEUS_MORPH_FLAG_DOUBLED_CONSONANT,
                      "a)po",&flagged,&prefixed);
+    assert(!flagged);
+    flagged_records(context,"a)polu/w",MORPHEUS_GENERATION_EXHAUSTIVE,
+                    MORPHEUS_MORPH_FLAG_APOCOPE,"a)",&flagged,&prefixed,NULL);
     assert(flagged && prefixed);
+    flagged_records(context,"a)polu/w",MORPHEUS_GENERATION_EXHAUSTIVE,
+                    MORPHEUS_MORPH_FLAG_DOUBLED_CONSONANT,"a)po",&flagged,
+                    &prefixed,NULL);
+    assert(flagged && prefixed);
+    flagged_records(context,"a)polu/w",
+                    MORPHEUS_GENERATION_EXHAUSTIVE|
+                        MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS,
+                    MORPHEUS_MORPH_FLAG_DOUBLED_CONSONANT,"a)po",&flagged,
+                    &prefixed,NULL);
+    assert(!flagged);
     /* Of several preverbs, the first has its variant too: cundialu/w. */
     flagged_surfaces(context,"sundialu/w",MORPHEUS_MORPH_FLAG_SIGMA_TO_CI,
                      "cu",&flagged,&prefixed);
@@ -814,6 +856,34 @@ int main(int argc, char **argv)
     flagged_surfaces(context,"e)pidhme/w",MORPHEUS_MORPH_FLAG_APOCOPE,"",
                      &flagged,&prefixed);
     assert(!flagged);
+  }
+
+  /*
+   * Two more spellings come with the variants: Attic prou)- for proe-, and
+   * cu- in the nominals of su/n as in its verbs. Not cu- in a word that has no
+   * su/n (su=kon). The rule of derivation that the table gives for other verbs
+   * (nomi/cw, after the velars of sthri/zw) is left to an exhaustive request.
+   */
+  {
+    size_t flagged;
+    int prefixed;
+
+    assert(default_records(context,"pro/-lu/w","prou)/luon")==2);
+    assert(default_records(context,"pro/-lu/w","proe/luon")==2);
+    assert(default_records(context,"su/mmaxos","cu/mmaxos"));
+    flagged_surfaces(context,"su/mmaxos",MORPHEUS_MORPH_FLAG_SIGMA_TO_CI,"cu",
+                     &flagged,&prefixed);
+    assert(flagged && prefixed);
+    flagged_records(context,"su/mmaxos",
+                    MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS,
+                    MORPHEUS_MORPH_FLAG_SIGMA_TO_CI,"cu",&flagged,&prefixed,
+                    NULL);
+    assert(!flagged);
+    assert(default_records(context,"su=kon","su=kon"));
+    assert(!default_records(context,"su=kon","cu=kon"));
+    assert(default_records(context,"nomi/zw","nomi/sw"));
+    assert(!default_records(context,"nomi/zw","nomi/cw"));
+    assert(dialect_records(context,"nomi/zw","nomi/cw",0,NULL,NULL));
   }
 
   /*
@@ -1061,13 +1131,9 @@ int main(int argc, char **argv)
       assert(morpheus_generate(context,(const uint8_t *)unchanged[entry],
                                strlen(unchanged[entry]),NULL,&result)==
              MORPHEUS_OK);
-      /* The compound also has a)po/eimi, its preverb kept whole. */
-      assert(morpheus_generation_result_count(result)==entry+1);
-      for(i=0;i!=morpheus_generation_result_count(result);i++) {
-        assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
-        assert(!strcmp(item.surface,entry ? i ? "a)po/eimi" : "a)/peimi"
-                                          : "sf'"));
-      }
+      assert(morpheus_generation_result_count(result)==1);
+      assert(morpheus_generation_result_get(result,0,&item)==MORPHEUS_OK);
+      assert(!strcmp(item.surface,entry ? "a)/peimi" : "sf'"));
       morpheus_generation_result_free(result);
       result=NULL;
     }
@@ -1117,7 +1183,7 @@ int main(int argc, char **argv)
   assert(morpheus_generate(context,(const uint8_t *)"lo/gos",6,&options,
                            &result)==MORPHEUS_INVALID_ARGUMENT);
   options=default_options();
-  options.flags=MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS<<1;
+  options.flags=MORPHEUS_GENERATION_EXHAUSTIVE<<1;
   assert(morpheus_generate(context,(const uint8_t *)"lo/gos",6,&options,
                            &result)==MORPHEUS_INVALID_ARGUMENT);
   /* Every paradigm fits the default limit. */

@@ -293,6 +293,8 @@ class GenerationOptions:
     degree: Degree = Degree.NONE
     # Needs libmorpheus 0.6.0 or later, which rejects nothing else.
     exclude_preverb_variants: bool = False
+    # All that analysis recognizes, and not a paradigm (0.9.0 or later).
+    exhaustive: bool = False
 
 
 @dataclass(frozen=True, slots=True)

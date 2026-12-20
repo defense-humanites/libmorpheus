@@ -252,14 +252,15 @@ def _raw_generation(
 def _generation_options(options: GenerationOptions) -> NativeGenerationOptions:
     if not isinstance(options.result_limit, int) or isinstance(
         options.result_limit, bool
-    ) or not 0 <= options.result_limit <= 131_072:
-        raise ValueError("result_limit must be an integer from 0 to 131072")
+    ) or not 0 <= options.result_limit <= 65_536:
+        raise ValueError("result_limit must be an integer from 0 to 65536")
     return NativeGenerationOptions(
         version=GENERATION_OPTIONS_VERSION,
         struct_size=ctypes.sizeof(NativeGenerationOptions),
         result_limit=options.result_limit,
         flags=(1 if options.exclude_duals else 0)
-        | (2 if options.exclude_preverb_variants else 0),
+        | (2 if options.exclude_preverb_variants else 0)
+        | (4 if options.exhaustive else 0),
         part_of_speech=int(options.part_of_speech),
         dialect=int(options.dialect),
         geographic_region=int(options.geographic_region),

@@ -103,3 +103,13 @@
 
 :le:au)re/w
 :vs:au)r aor2,pb:e)pi/ poetic syll_augment
+
+:le:su/mmaxos
+:aj:sum-max os_on
+
+:le:su=kon
+:no:su_k os_ou neut
+
+:le:nomi/zw
+:vs:nomis aor1
+:vs:nomic aor1 other_rule

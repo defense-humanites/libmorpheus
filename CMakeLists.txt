@@ -1286,7 +1286,22 @@ if(BUILD_TESTING)
         gener_corpus PROPERTIES FIXTURES_SETUP generation_index
       )
       set_tests_properties(
-        analysis_data_corrections PROPERTIES FIXTURES_REQUIRED generation_index
+        analysis_data_corrections PROPERTIES
+        FIXTURES_REQUIRED generation_index
+        FIXTURES_SETUP corrected_greek_data
+      )
+      add_test(
+        NAME greek_generation_round_trip
+        COMMAND
+          "${Python3_EXECUTABLE}"
+          "${PROJECT_SOURCE_DIR}/test/greek-generation-round-trip.py"
+          "$<TARGET_FILE:morpheus>"
+          "${PROJECT_SOURCE_DIR}"
+          "${CMAKE_CURRENT_BINARY_DIR}/test-analysis-data-corrections/corrected"
+      )
+      set_tests_properties(
+        greek_generation_round_trip PROPERTIES
+        FIXTURES_REQUIRED corrected_greek_data
       )
     endif()
   endif()

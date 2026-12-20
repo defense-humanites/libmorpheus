@@ -140,6 +140,12 @@ export interface MorpheusGenerationOptions {
   readonly excludeDuals?: boolean;
   /** Leaves out a compound verb's preverb variants (libmorpheus 0.6.0+). */
   readonly excludePreverbVariants?: boolean;
+  /**
+   * Returns all that analysis recognizes of a Greek lemma, many forms that no
+   * Greek wrote among them: to invert analysis, not to show a paradigm
+   * (libmorpheus 0.9.0+).
+   */
+  readonly exhaustive?: boolean;
   readonly partOfSpeech?: MorpheusPartOfSpeech;
   readonly dialect?: MorpheusDialect;
   readonly geographicRegion?: MorpheusGeographicRegion;

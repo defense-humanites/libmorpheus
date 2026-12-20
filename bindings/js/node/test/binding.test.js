@@ -72,6 +72,9 @@ test("leaves out a compound's preverb variants on request", async () => {
     assert.ok(all.some(apocope));
     assert.ok(!plain.some(apocope));
     assert.ok(plain.length > 0 && plain.length < all.length);
+    const doubled = (form) => form.morphFlags.includes("doubled-consonant");
+    const everything = await context.generate("katalu/w", { exhaustive: true });
+    assert.ok(everything.some(doubled) && !all.some(doubled));
   } finally {
     await context.close();
     library.close();

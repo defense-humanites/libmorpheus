@@ -17,30 +17,28 @@ the corpus.
   inscription capitals hid (see 0.8.0 below). The data that their commands
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
-- **Greek generation returns every form that analysis recognizes by its preverb,
-  stem and ending** (`docs/public-api.md`), attested or not, like Latin
-  generation. It does not return the spellings that analysis only tolerates, such
-  as a crasis or the accent of another word. On the Perseus treebank, 97.87 % of the tokens that analysis reads have all their readings
-  generated, against 95.17 %. It left out:
-  - the forms whose parts share no dialect, such as the lyric ἁλίοιο, a Doric
-    stem with an epic ending. They have the label that analysis gives them, the
-    dialects of every part, and the new flag `mixed-dialects`. **A request that
-    names a dialect leaves them out**;
-  - the other rules of a principal part: τιμάσω beside τιμήσω, κομίξω beside κομίσω;
-  - a few accents of the clitics: τινῶν, τινοῖν, σφίσι, ἕο, and ὥς as a conjunction;
-  - preverb variants that analysis finds by the sounds that meet: κάτθεσαν,
-    παρθέμενοι, ἐπιήνδανε, ἀπολλήγω; and those of compounds of several preverbs
-    (ξυνεπέθετο). `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out.
-
-  Results are larger: a lemma has half as many forms again, and a compound verb
-  two to three times as many, for as much more time. Code that shows a
-  paradigm to a reader should name a dialect and exclude the preverb variants.
-- `MORPHEUS_GENERATION_DEFAULT_LIMIT` and `MORPHEUS_GENERATION_MAX_LIMIT` are
-  131,072 instead of 65,536, which προσαποκρέμαμαι now exceeds. The Node.js,
-  WebAssembly and Python bindings accept as much.
+- **Greek generation gives more of the forms that texts have**
+  (`docs/public-api.md`). Of the words of the Perseus treebank, 98.54 % are among the
+  forms of the lemma that its annotators gave them, against 98.27 %, for a fifth
+  more forms. It now has:
+  - every rule of a principal part that the tables give the verb, and not the first
+    alone: πράττω beside πράσσω, τιμάσω beside τιμήσω, ἐθήρᾱσα;
+  - Attic προὔ- (προὔβαλλον, προὔχω), and ξυ- in the nominals of σύν (ξύμμαχος) as in
+    its verbs;
+  - the apocopes that the table of preverbs does not spell (ἀνστάντες, παρθέμενοι),
+    and the variants of the compounds of several preverbs (ξυνεπέθετο).
+    `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out, with προὔ- and
+    ξυ-;
+  - a few accents of the clitics: τινῶν, τινοῖν, σφίσι, ἕο, and ὥς as a conjunction.
 
 ### Added
 
+- `MORPHEUS_GENERATION_EXHAUSTIVE`, `exhaustive` in the bindings: all that analysis
+  recognizes of a Greek lemma by a preverb, a stem and an ending. It adds the forms
+  of mixed dialects, those of a rule that may be another verb's (νομίξω), and the
+  preverb variants that the tables do not name (ἀπδίδωμι, but also ἐπιήνδανε). It
+  serves to invert analysis, not to show a paradigm: most are forms that no Greek
+  wrote. Nothing changes in Latin.
 - `MORPHEUS_MORPH_FLAG_MIXED_DIALECTS` (84), `mixed-dialects` in the Node.js and
   Python bindings: a generated form whose parts name dialects with nothing in
   common, and which belongs to none of those that its record names. The layout
@@ -92,7 +90,7 @@ the corpus.
   their forms from generation. The tool that prepares the generation index wrote
   the stems of ἵημι that occur only in compounds under a damaged name, where
   generation never found them. 70 lemmas gain 4,894 forms; no form is lost, and
-  no other lemma changes. The generation index changes (`bb784661…`, with the
+  no other lemma changes. The generation index changes (`b3e0f813…`, with the
   rules above, instead of `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
   indexes prepared before; the Python command installs only the new one.
 

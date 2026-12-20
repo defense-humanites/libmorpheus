@@ -404,12 +404,9 @@ typedef struct {
 
 /** Current version of morpheus_generation_options. */
 #define MORPHEUS_GENERATION_OPTIONS_VERSION 1u
-/**
- * The default result_limit, which no listed compound verb reaches: 4096 before
- * 0.6.0, and 65536 up to 0.8.0.
- */
-#define MORPHEUS_GENERATION_DEFAULT_LIMIT UINT64_C(131072)
-#define MORPHEUS_GENERATION_MAX_LIMIT UINT64_C(131072)
+/** The default result_limit; 4096 before 0.6.0, below many compound verbs. */
+#define MORPHEUS_GENERATION_DEFAULT_LIMIT UINT64_C(65536)
+#define MORPHEUS_GENERATION_MAX_LIMIT UINT64_C(65536)
 
 typedef uint32_t morpheus_generation_flags;
 #define MORPHEUS_GENERATION_EXCLUDE_DUALS (UINT32_C(1) << 0)
@@ -419,6 +416,16 @@ typedef uint32_t morpheus_generation_flags;
  * earlier versions reject the flag.
  */
 #define MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS (UINT32_C(1) << 1)
+/**
+ * Return all that analysis recognizes of a Greek lemma, and not only the forms
+ * that the tables give it: also those of mixed dialects
+ * (MORPHEUS_MORPH_FLAG_MIXED_DIALECTS), those made by a rule that may be
+ * another verb's (nomi/cw beside nomi/sw), and preverb variants that the table
+ * of preverbs does not name (a)pdi/dwmi). Many are forms that no Greek
+ * wrote: the option serves to invert analysis, not to show a paradigm. It
+ * changes nothing in Latin. Versions before 0.9.0 reject it.
+ */
+#define MORPHEUS_GENERATION_EXHAUSTIVE (UINT32_C(1) << 2)
 
 /** Per-request filters for morpheus_generate(). Zero traits match all. */
 typedef struct {

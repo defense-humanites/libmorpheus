@@ -17,8 +17,11 @@
 /*
  * Expand every rule that matches the request, and not the first alone: the
  * Doric and Aeolic future in -a_s- beside that in -hs-, the epic aorist in
- * -ss-. Analysis reads them all. Latin always does so.
+ * -ss-. Analysis reads them all. Latin always does so. A Greek record has the
+ * key MORPHEUS_GENER_OTHER_RULE when nothing in the table says which verbs or
+ * which dialect take its rule (see other_rule() in derivation.c).
  */
+#define MORPHEUS_GENER_OTHER_RULE "other_rule"
 #define MORPHEUS_GENER_EXPAND_EVERY_RULE 2u
 
 /*

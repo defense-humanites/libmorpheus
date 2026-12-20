@@ -106,39 +106,65 @@ it is in [Latin lemma generation](#latin-lemma-generation) below.
 > The generation implementation and its public generation functions are
 > experimental. Their interfaces are tested (differential, isolation,
 > failure, portability, and sanitizer coverage); the qualification will be
-> lifted once generation meets both properties below and both are measured.
+> lifted once generation meets the three points below and each is measured.
 
-Generation is the inverse of analysis. It returns the forms that the
-analyzer accepts for a lemma, built from the same stems and ending tables,
-and aims at two properties:
+Generation is the inverse of analysis: it builds the forms of a lemma from the
+same stems and ending tables. Analysis sets its outer bound, and not its
+default. It aims at three points ([Measures](#measures) tells how far it is):
 
-- every generated form analyzes back to its lemma, with the same tense and
-  mood;
-- every form that analysis recognizes by its preverb, stem and ending,
-  attested or not, can be generated.
+- **no form that analysis rejects**: every generated form analyzes back to its
+  lemma, with the same tense and mood;
+- **by default, the forms that the tables give the lemma**, attested or not:
+  those whose parts agree in dialect, with the variants of a preverb that the
+  tables name;
+- **with `MORPHEUS_GENERATION_EXHAUSTIVE`, everything that analysis recognizes**
+  by a preverb, a stem and an ending.
 
-The second stops there. Analysis does something else too: it tolerates
-spellings that differ from the form, such as a crasis, an iota adscript, or an
-accent that belongs to another word. Generation does not return these
-([Measures](#measures) lists them).
+Analysis can be permissive, since the text in front of it has chosen the form.
+Generation has no text, and would return every form that analysis is ready to
+read: the exhaustive request gives ἀπδίδωμι and συμββάλλω, which no Greek wrote.
+It serves to invert analysis, as for a form-to-lemma table, and to test it.
+The default leaves out, and the exhaustive request returns:
 
-These forms include dialectal, poetic and late variants, endings that a
-source forces, and regular principal parts that no text may attest. They
-carry the dialect and usage flags of the stem data, not attestations. A
-form's dialects are those that its preverb, augment, stem and ending all
-allow, the parts that name no dialect aside; a form whose parts name none is
-dialect-neutral.
+- the forms of [mixed dialects](#mixed-dialects);
+- those made by a rule of derivation that may be another verb's: νομίξω beside
+  νομίσω, after the velars of στηρίζω, and ποιάσω beside ποιήσω
+  ([gener-derivations.md](gener-derivations.md#every-rule-of-a-part));
+- the preverb variants that analysis finds by the sounds that meet, and that the
+  tables do not name ([Compound verbs](#compound-verbs)).
+
+This leaves out some forms that texts have, for want of a rule to tell them from
+the others: ἀπολλήξεις and ἐπιήνδανε of Homer, ἁλίοιο of the lyric poets. The
+[measures](#measures) count them.
+
+Analysis does something else too: it tolerates spellings that differ from the
+form, such as a crasis, an iota adscript, or an accent that belongs to another
+word. No request returns these.
+
+The forms include dialectal, poetic and late variants, endings that a source
+forces, and regular principal parts that no text may attest. They carry the
+dialect and usage flags of the stem data, not attestations. A form's dialects
+are those that its preverb, augment, stem and ending all allow, the parts that
+name no dialect aside; a form whose parts name none is dialect-neutral.
+
+A filter of dialect keeps the neutral forms. It is only as good as the labels of
+the data, where a form without a label is not always a common one: for Attic,
+it still lets through the Aeolic τίμημι, which the data do not label, and the
+apocopes, which they call `poetic` and no more (κάββαλε).
+
+#### Mixed dialects
 
 The parts of a form may name dialects with nothing in common: the lyric
 ἁλίοιο has a Doric stem and an epic ending, and τιμήσωντι an Attic-Ionic
 stem and a Doric ending. Analysis reads such mixed forms, with the
-dialects of every part, and generation returns them with the same label. They
-belong to none of these dialects: τιμήσωντι is labelled Attic, Ionic and Doric,
-and is neither Attic nor Doric. The flag `mixed-dialects`
-(`MORPHEUS_MORPH_FLAG_MIXED_DIALECTS`) marks them, and **a request that names a
-dialect leaves them out**. Without a filter, the paradigm is what analysis
-accepts; with one, it is that of the dialect. Code that filters the records itself
-by their dialects has to look at the flag.
+dialects of every part, and an exhaustive request returns them with the same
+label. They belong to none of these dialects: τιμήσωντι is labelled Attic, Ionic
+and Doric, and is neither Attic nor Doric. The flag `mixed-dialects`
+(`MORPHEUS_MORPH_FLAG_MIXED_DIALECTS`) marks them, and a request that also names a
+dialect leaves them out. Code that filters the records of an exhaustive request by
+their dialects has to look at the flag.
+
+#### The records of a lemma
 
 A verb's own records may list its verbal adjective in -τός (`:aj:fert os_on
 reg_conj` under φέρω). Analysis reads φερτός as a lemma of its own, never
@@ -153,9 +179,9 @@ forms after the others, flagged `unaugmented`, with every reading of each
 (ἄγον, ἀγορήσατο, ἀπόλυον): λῦον is an imperfect as well as a participle.
 As analysis does, it labels them with the dialects their parts name, within
 Ionic and epic, or Homeric and Ionic when their parts name none. When their
-parts name only other dialects, the form is a mixed one, as above. An Attic
-or common dialect filter therefore leaves out the forms of this pass. Other
-forms carry the flag from the stem data or the ending tables (the epic
+parts name only other dialects, the form is a mixed one, as above, and only an
+exhaustive request returns it. An Attic or common dialect filter therefore
+leaves out the forms of this pass. Other forms carry the flag from the stem data or the ending tables (the epic
 λύτο, the iteratives λύεσκε) and keep the dialects these give them.
 
 Beside an irregular form that can take a movable ν, the analysis index holds
@@ -196,7 +222,7 @@ indicative of εἰμί and φημί, and the data add φής. They also mark as
 enclitic the infinitive ἐμεν, the epic ἐασι and the imperative φαθι, which
 generation leaves without an accent; texts write ἔμεν and ἔασι.
 
-Generation thus returns what analysis accepts, not what texts attest. It
+Generation thus returns what the tables give, not what texts attest. It
 serves to find the forms of a lemma in a text, to precompute a form-to-lemma
 table, and to check the stem data; it does not give a reference paradigm,
 which an application must select with other sources. A generated form may
@@ -215,31 +241,52 @@ needs a table of its own.
 
 #### Measures
 
-**From the form to the lemma.** On 1,500 lemmas of the Alpheios data, 99.70 %
-of the 477,702 generated forms analyze back to their lemma with the same tense
-and mood; on 120 listed compounds, 97.36 % of their 991,042 forms, one in three
-read; on 60 compounds of several preverbs, 98.74 % of 563,162, one in five read
-(seed 78). Before the mixed forms and the variants below were generated, the
-first two figures were 99.93 % of 320,154 forms and 97.44 % of 370,868. The
-failures gather in a few verbs: three quarters of those of the 120 compounds are
-forms of συναΐσσω and καταΐσσω.
+Both measures read the Alpheios data, in their default and exhaustive forms, and
+are compared with the generation of 0.8.0.
 
-**From the text to the lemma.** Of the 419,145 tokens of the Perseus treebank
-(AGDT 2.1) that analysis reads as nouns, adjectives, pronouns, verbs or
-indeclinables, 97.87 % have every one of their readings generated (95.17 %
-before), capitals, the acute that an enclitic adds and the diaeresis aside. The
-readings that are still missing come nearly all from the spellings that analysis
-tolerates. Four in ten are τοῦ and τῷ, read under τις beside the article:
+**From the text to the lemma.** The annotators of the Perseus treebank (AGDT 2.1)
+gave a lemma to each word. Of the 289,744 nouns, adjectives, pronouns, articles and
+verbs without elision whose lemma generation knows, this many are among the forms
+of that lemma:
+
+| | 0.8.0 | Default | Exhaustive |
+| --- | ---: | ---: | ---: |
+| Words whose form is generated | 98.27 % | 98.54 % | 98.64 % |
+| Distinct forms of these 16,508 lemmas | 11.4 million | 13.7 million | 22.0 million |
+
+The last line is the cost of the last 298 words (πελεμίχθη, ἐπιήνδανε, ἀπολλήξεις,
+ὀπάσσας). What is still missing is mostly another word for the data, a crasis
+(κἀγώ, τοὔργον), or a homograph that the data number (ὁδόν, under ὁδός 1 and 2).
+
+The same texts can be compared with the readings of analysis, right or wrong: of
+the 419,145 words that it reads, 96.65 % have every one of them generated by
+default, and 97.93 % by an exhaustive request. The rest is nearly all what analysis
+tolerates:
 
 | Reading | Example |
 | --- | --- |
-| crasis, also of a preverb | κἀγώ, τοὔργον; προὔχοντι |
-| an iota adscript, or a subscript read as one | νωΐ as νόῳ; πάλαι as πάλᾳ |
-| ξυ- for συ- in nouns, ττ for σσ, tried when nothing else is found | ξυμμάχων |
-| a suffix | ἅπερ, οἴκονδε |
 | the accent of another word, on a clitic | τοῦ, τίνα under τις; πῶς under πως |
+| crasis | κἀγώ, τοὔργον |
+| an iota adscript, or a subscript read as one | νωΐ as νόῳ; πάλαι as πάλᾳ |
+| ττ for σσ, tried when nothing else is found | κόττυφος |
+| a suffix | ἅπερ, οἴκονδε |
 | an accent that analysis overlooks on a word that is no clitic | παῖσον under παίζω |
 | the preverb of a stem taken from a `:de:` line ([below](#compound-verbs)) | κούρη as κουρέω |
+
+**From the form to the lemma.** Forms that analyze back to their lemma with the
+same tense and mood, on samples (seed 78):
+
+| | 0.8.0 | Default | Exhaustive |
+| --- | ---: | ---: | ---: |
+| 1,500 lemmas | 99.93 % of 320,154 | 99.87 % of 363,961 | 99.80 % of 478,770 |
+| 120 listed compounds | 97.44 % of 370,868 | 97.57 % of 558,042 | 97.49 % of 992,355 |
+| 60 compounds of several preverbs | not measured | 99.10 % of 381,630 | not measured |
+
+One form in three of the two last was read in the third line, and in the second
+for the exhaustive request. The failures gather in a few verbs: four fifths of
+those of the 120 compounds are forms of συναΐσσω and καταΐσσω. The test
+`greek_generation_round_trip` reads the forms of 400 lemmas and of twenty reviewed
+words at each change.
 
 `morpheus_generate()` accepts an explicit-length Greek Beta Code lemma. It
 applies the generation-index canonicalisation rules (initial `!`, hyphens,
@@ -248,18 +295,19 @@ morphological interpretations and dual forms by default, and returns records
 in a deterministic total order. Results own all text and remain valid after
 their context is closed.
 
-Pass `NULL` options for defaults, including a 131,072-record limit (4,096 before
-0.6.0 and 65,536 up to 0.8.0, which some compound verbs exceed). A non-NULL
+Pass `NULL` options for defaults, including a 65,536-record limit (4,096 before
+0.6.0, which many compound verbs exceed). A non-NULL
 `morpheus_generation_options` must set
 `MORPHEUS_GENERATION_OPTIONS_VERSION`, its complete `struct_size`, and may set
-a limit up to `MORPHEUS_GENERATION_MAX_LIMIT` (131,072). Zero trait fields mean
+a limit up to `MORPHEUS_GENERATION_MAX_LIMIT` (65,536). Zero trait fields mean
 no filter. Equality-valued traits select one value; dialect, region, gender,
 case, and voice fields accept their documented masks. Dialect-neutral forms
 match any requested dialect, and forms of mixed dialects none. `MORPHEUS_GENERATION_EXCLUDE_DUALS` removes dual
 records and conflicts with an explicit dual-number filter.
 `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` returns a compound verb's
 plain forms without its [preverb variants](#compound-verbs); versions before
-0.6.0 reject it.
+0.6.0 reject it. `MORPHEUS_GENERATION_EXHAUSTIVE` adds all that analysis
+recognizes; versions before 0.9.0 reject it, and it changes nothing in Latin.
 
 A lemma has one or more source records in the index. A record that the
 engine cannot generate — for example, one whose stem class has no ending table
@@ -304,34 +352,42 @@ are not composed, since analysis attributes ἀπόδοτος to a lemma of its 
 and neither are records that carry another preverb of their own. Records
 carry the requested lemma, canonicalised.
 
-A compound also returns the variants of its preverbs that analysis accepts,
-each with its flags. `rule_files/raw_preverbs.table` lists most of them:
-apocope (ἄμβαλε, κάββαλε, ὕββαλε: `apocope`, `poetic`), ἐς for
-εἰς (`short-eis`), ξυν- for συν- (`sigma-to-ci`), ἐνι- for ἐν-, ποτι- and
-προτι- for προσ-, πεδα- for μετα-, παραι-, ὑπαι-, ὑπειρ-, and the augment
-before the preverb in the augmented indicative (ἠνάβληντο, ἠφίει:
-`preverb-augment`). Analysis finds four more by the sounds that meet, and so
-does generation:
+A compound also returns the variants of its preverbs, each with its flags.
+`rule_files/raw_preverbs.table` names most of them: apocope (ἄμβαλε, κάββαλε,
+ὕββαλε: `apocope`, `poetic`), ἐς for εἰς (`short-eis`), ξυν- for συν-
+(`sigma-to-ci`), ἐνι- for ἐν-, ποτι- and προτι- for προσ-, πεδα- for μετα-,
+παραι-, ὑπαι-, ὑπειρ-, and the augment before the preverb in the augmented
+indicative (ἠνάβληντο, ἠφίει: `preverb-augment`). Three more come with them:
 
-- any preverb in -α or -ο cut before a consonant (`preverb2.c`): ἀν-, ἀπ-,
-  κατ-, παρ- (ἀνστάντες, κάτθεσαν, παρθέμενοι: `apocope`, `poetic`). ἀν- and
-  ἀπ- are not read after a preverb in -ς, nor καφ- before a φ;
-- the preverb kept whole before a vowel, an ρ, or a consonant that would change
-  its ν (ἐπιήνδανε, ἐνπίμπλημι: `raw-preverb`, `poetic`);
-- the consonant of the stem doubled after the preverb (ἀπολλήγω:
-  `doubled-consonant`), which is epic;
+- the apocope of ἀνά, κατά and παρά before the consonants where the table has
+  no spelling for it (`preverb2.c`; Smyth 75 D): ἀνστάντες, κάτθεσαν, παρθέμενοι;
 - the unaspirated preverb before a rough breathing (ἀπίκετο, κατίστη:
-  `unaspirated-preverb`), which is Ionic. When the parts of the form name only
-  other dialects, analysis labels it with every dialect, and so does generation;
-  like the other mixed forms, a request that names a dialect leaves it out.
+  `unaspirated-preverb`), which is Ionic;
+- Attic προὔ- for προε- (προὔβαλλον, προὔχω), which analysis takes for a crasis
+  (`checkcrasis.c`). It has no flag of its own. Not before a diphthong
+  (προεῖπον).
+
+In the same way, the nominals of σύν, which are no compounds for the data, have
+the forms in ξυ- that the verbs have (ξύμμαχος, beside ξυμβάλλω), with the flag
+`sigma-to-ci`, although analysis does not set it there. Analysis tries ξυ- in a
+nominal only when it finds nothing else: it reads συγγνώσει under συγγιγνώσκω
+alone, hence not ξυγγνώσει under σύγγνωσις.
+
+An exhaustive request adds those that analysis reads whatever the verb:
+
+- ἀπ- cut before any consonant (ἀπδίδωμι), and κατ- before others than τ and θ;
+- the preverb kept whole before a vowel, an ρ, or a consonant that would change
+  its ν (ἐπιήνδανε, but also συνβάλλω: `raw-preverb`, `poetic`);
+- the consonant of the stem doubled after the preverb, called epic
+  (ἀπολλήγω, but also συμββάλλω: `doubled-consonant`).
 
 A variant returns only the forms its flags change, with every reading of each
 (ξυνέβαλλον, first singular and third plural), and only those that the
 table spells so. In a compound of several preverbs, ἐς, ξυν-, ποτι- and the
 like may stand anywhere (ξυνεπέθετο), while the variants that depend on what
 follows are those of the last preverb, and no preverb is kept whole.
-`MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`
-leaves all the variants out. A paradigm for a reader wants it: most of the cuts
+`MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves all the variants out, even
+from an exhaustive request. A paradigm for a reader wants it: some of the cuts
 meet no text but to be misread (ἀνδρῶν as ἀναδράω).
 
 A name that analysis never reports returns no record: `a)po/-di/dwmi`,

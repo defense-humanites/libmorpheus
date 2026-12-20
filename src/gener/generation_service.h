@@ -63,6 +63,14 @@ int morpheus_generation_form_dialect(const gk_word *form, unsigned *dialect);
 #define MORPHEUS_GENERATION_SERVICE_NO_NU_MOVABLE 4u
 /* Leaves out the accented forms of clitics (o(/, e)sti/). */
 #define MORPHEUS_GENERATION_SERVICE_NO_CLITIC_ACCENTS 8u
+/*
+ * Returns all that analysis recognizes of a Greek lemma, and not only what the
+ * tables give as a form of it: the forms whose parts have no dialect in common,
+ * the rules of derivation that may be another verb's
+ * (MORPHEUS_GENER_OTHER_RULE), and the preverb variants that the table does not
+ * name.
+ */
+#define MORPHEUS_GENERATION_SERVICE_EXHAUSTIVE 16u
 
 /* As above, with MORPHEUS_GENERATION_SERVICE_* flags. */
 morpheus_generation_status morpheus_generation_service_generate_flags(
