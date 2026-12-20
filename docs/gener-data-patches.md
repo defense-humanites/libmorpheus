@@ -16,10 +16,10 @@ with the evidence for each and how firm it is. Those of the Latin corpus are in
 
 Each patch has four tab-separated fields:
 
-- the source path, relative to the Greek stemlib root;
+- the source path, relative to the stemlib root of the language;
 - the one-based line number;
 - the SHA-256 of the trimmed source line;
-- the line that replaces it.
+- the line that replaces it, or the lines, separated by ` || `.
 
 The preparer (`--patches MANIFEST`) applies a patch only after it has checked
 the path, the line number and the fingerprint. It fails on a fingerprint

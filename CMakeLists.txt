@@ -2096,24 +2096,40 @@ if(BUILD_TESTING)
   target_link_libraries(
     morpheus_latin_generation_test PRIVATE morpheus morpheus_build_options
   )
-  add_test(
-    NAME latin_generation
-    COMMAND
-      "${CMAKE_COMMAND}"
-      -DMORPHEUS_LATIN_GENERATION_TEST=$<TARGET_FILE:morpheus_latin_generation_test>
-      -DMORPHEUS_GENER_INDEX_BUILDER=$<TARGET_FILE:morpheus_gener_index_builder>
-      -DMORPHEUS_GENERATION_SOURCE=${PROJECT_SOURCE_DIR}/test/generation-service-source.txt
-      -DMORPHEUS_GENER_LATIN_INDEX=${PROJECT_BINARY_DIR}/test-gener-latin-corpus/first.mgi
-      -DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib
-      -DMORPHEUS_LATIN_PARADIGMS=${PROJECT_SOURCE_DIR}/test/latin-generation-paradigms.tsv
-      -DMORPHEUS_LATIN_GAPS=${PROJECT_SOURCE_DIR}/test/latin-generation-gaps.tsv
-      -DMORPHEUS_LATIN_GENERATION_WORK_DIR=${PROJECT_BINARY_DIR}/test-latin-generation
-      "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
-      -P "${PROJECT_SOURCE_DIR}/test/latin-generation.cmake"
-  )
-  set_tests_properties(
-    latin_generation PROPERTIES FIXTURES_REQUIRED latin_generation_index
-  )
+  # The analysis data as the packages correct them, by the Python package.
+  find_package(Python3 3.11 COMPONENTS Interpreter)
+  if(Python3_Interpreter_FOUND)
+    add_test(
+      NAME latin_corrected_data
+      COMMAND
+        "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/test/correct-latin-data.py"
+        "${PROJECT_SOURCE_DIR}"
+        "${PROJECT_BINARY_DIR}/test-latin-corrected-data"
+    )
+    set_tests_properties(
+      latin_corrected_data PROPERTIES FIXTURES_SETUP latin_corrected_data
+    )
+    add_test(
+      NAME latin_generation
+      COMMAND
+        "${CMAKE_COMMAND}"
+        -DMORPHEUS_LATIN_GENERATION_TEST=$<TARGET_FILE:morpheus_latin_generation_test>
+        -DMORPHEUS_GENER_INDEX_BUILDER=$<TARGET_FILE:morpheus_gener_index_builder>
+        -DMORPHEUS_GENERATION_SOURCE=${PROJECT_SOURCE_DIR}/test/generation-service-source.txt
+        -DMORPHEUS_GENER_LATIN_INDEX=${PROJECT_BINARY_DIR}/test-gener-latin-corpus/first.mgi
+        -DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib
+        -DMORPHEUS_LATIN_PARADIGMS=${PROJECT_SOURCE_DIR}/test/latin-generation-paradigms.tsv
+        -DMORPHEUS_LATIN_CORRECTED=${PROJECT_BINARY_DIR}/test-latin-corrected-data
+        -DMORPHEUS_LATIN_GENERATION_WORK_DIR=${PROJECT_BINARY_DIR}/test-latin-generation
+        "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
+        -P "${PROJECT_SOURCE_DIR}/test/latin-generation.cmake"
+    )
+    set_tests_properties(
+      latin_generation
+      PROPERTIES FIXTURES_REQUIRED "latin_generation_index;latin_corrected_data"
+    )
+  endif()
   # The Emscripten tests run on files of the host, with its directories.
   if(NOT EMSCRIPTEN)
     add_executable(

@@ -163,13 +163,14 @@ foreach(rejected IN ITEMS "${MORPHEUS_GENER_SOURCE_ORPHAN}"
   endif()
 endforeach()
 
-# Data patches: a patch replaces one source line after checking its
-# fingerprint. A wrong fingerprint, a patch that matches no line, a
+# Data patches: a patch replaces one source line, by one or several, after
+# checking its fingerprint. A wrong fingerprint, a patch that matches no line, a
 # replacement with surrounding whitespace and a manifest out of source order
 # fail.
 string(SHA256 confined_sha256 ":de:a)rx euw pres")
 string(SHA256 middle_sha256 ":de:a)gwn izw mid")
 set(patch_cases
+    "several|gener-derivation-defaults.txt\t31\t${confined_sha256}\t:de:a)rx euw || :vs:a)rxou euw_stem || :le:a)rxw/n || :no:a)rxwn wn_ontos masc"
     "applied|gener-derivation-defaults.txt\t31\t${confined_sha256}\t:de:a)rx euw"
     "mismatch|gener-derivation-defaults.txt\t31\t0000000000000000000000000000000000000000000000000000000000000000\t:de:a)rx euw"
     "unmatched|gener-derivation-defaults.txt\t999\t${confined_sha256}\t:de:a)rx euw"
@@ -209,6 +210,16 @@ foreach(case IN LISTS patch_cases)
     if(NOT patched_records MATCHES "\n:vs:a\\)rxeus  aor1 euw\n" OR
        patched_records MATCHES " euw pres\n")
       message(FATAL_ERROR "data patch was not applied:\n${patched_records}")
+    endif()
+  elseif(name STREQUAL "several")
+    if(NOT patch_result EQUAL 0)
+      message(FATAL_ERROR "data patch failed (${patch_result}):\n${patch_error}")
+    endif()
+    file(READ "${patched}" patched_records)
+    # The lines of the replacement, in order, with a lemma of their own.
+    if(NOT patched_records MATCHES
+       "\n:vs:a\\)rxeus  aor1 euw\n.*:le:a\\)rxw/n\n[^:]*:no:a\\)rxwn")
+      message(FATAL_ERROR "data patch of several lines failed:\n${patched_records}")
     endif()
   elseif(patch_result EQUAL 0 OR EXISTS "${patched}")
     message(FATAL_ERROR "data patch case ${name} was not rejected")

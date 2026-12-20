@@ -38,6 +38,25 @@ the corpus.
 
 ### Fixed
 
+- **Errors of the Latin data** (`docs/analysis-data-corrections.md`). The commands
+  that acquire the Perseids data make three more corrections, which the paradigms
+  of Latin generation brought to light. With them, the generator gives
+  every form of the 58 reference paradigms, and the analyzer reads what it gives:
+  - `latin-ending-tables`: the passive imperatives *amator*, *amantor*; *audire*
+    for *audiere*; the supine, now an accusative and an ablative; the vocative of
+    *consul*, *manus*, *res*; *audaci*, *audacia*; *acris*; the accusative *poema*;
+    the gender of *acerrima*;
+  - `latin-wrong-records`: *ferrem* is a subjunctive, *fiebam* an imperfect,
+    *animalia* and *vectigalia* belong to *animal* and *vectigal*; *vi*, *pede*,
+    *pedum*, *ossa*; *natus* is the participle of *nascor*; *pepulsi* and *ferreretur* are gone;
+  - `latin-compound-verbs`: the list of compounds is in order, and names no nouns
+    any more. *redeunt* is `redeo` and no longer `re-eo#1`, *reveretur* is
+    `revereor`, and *senatat* no longer comes from *senator*.
+
+  Over six annotated corpora, 388 more words have the lemma that the annotators
+  chose, and 37 lose it, nearly all of them by the loss of a wrong reading. 75
+  words, nearly all medieval spellings (*alie*, *iustitie*), lose their only
+  reading, the vocative of a neuter that does not exist.
 - **The compounds of ἵημι** (ἀφίημι, συνίημι, καθίημι and 67 others) receive all
   their forms from generation. The tool that prepares the generation index wrote
   the stems of ἵημι that occur only in compounds under a damaged name, where

@@ -9,7 +9,7 @@ foreach(required IN ITEMS
     MORPHEUS_GENER_LATIN_INDEX
     MORPHEUS_STEMLIB
     MORPHEUS_LATIN_PARADIGMS
-    MORPHEUS_LATIN_GAPS
+    MORPHEUS_LATIN_CORRECTED
     MORPHEUS_LATIN_GENERATION_WORK_DIR)
   if(NOT DEFINED ${required})
     message(FATAL_ERROR "${required} is required")
@@ -18,13 +18,15 @@ endforeach()
 
 set(work "${MORPHEUS_LATIN_GENERATION_WORK_DIR}")
 file(REMOVE_RECURSE "${work}")
-foreach(root IN ITEMS stemlib no-index greek-index no-compounds
-                    italian-data)
+foreach(root IN ITEMS published no-index greek-index no-compounds italian-data)
   file(MAKE_DIRECTORY "${work}/${root}")
   file(COPY "${MORPHEUS_STEMLIB}/Latin" DESTINATION "${work}/${root}"
        PATTERN "ls.nom" EXCLUDE PATTERN "camena" EXCLUDE)
 endforeach()
-foreach(root IN ITEMS stemlib no-compounds)
+file(MAKE_DIRECTORY "${work}/stemlib")
+file(COPY "${MORPHEUS_LATIN_CORRECTED}/Latin" DESTINATION "${work}/stemlib"
+     PATTERN "ls.nom" EXCLUDE PATTERN "camena" EXCLUDE)
+foreach(root IN ITEMS stemlib published no-compounds)
   configure_file("${MORPHEUS_GENER_LATIN_INDEX}"
                  "${work}/${root}/Latin/gener.index" COPYONLY)
 endforeach()
@@ -48,7 +50,7 @@ endif()
 execute_process(
   COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_LATIN_GENERATION_TEST}"
           "${work}/stemlib" "${MORPHEUS_LATIN_PARADIGMS}"
-          "${MORPHEUS_LATIN_GAPS}" "${work}/no-index" "${work}/greek-index"
+          "${work}/published" "${work}/no-index" "${work}/greek-index"
           "${work}/no-compounds" "${work}/italian"
   RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error
 )

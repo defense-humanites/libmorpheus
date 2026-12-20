@@ -353,11 +353,14 @@ test("the Latin corrections change the pinned files and no other", async () => {
       "latin-unknown-classes",
       "latin-mislabeled-records",
       "latin-empty-stem",
+      "latin-ending-tables",
+      "latin-wrong-records",
+      "latin-compound-verbs",
     ]);
     const pins = Object.entries(definition.corrections.files);
     assert.equal(receipt.corrections.count, pins.length);
     for (const [path, pin] of pins) assert.equal(sha256(await readFile(join(output, "Latin", path))), pin, path);
-    const unchanged = "Latin/endtables/out/es_itis.out";
+    const unchanged = "Latin/endtables/out/a_ae.out";
     assert.equal(sha256(await readFile(join(output, unchanged))), sha256(await readFile(join(repository, "stemlib", unchanged))));
   });
   await withOutput("latin-published", async (output) => {

@@ -24,15 +24,15 @@ published files, so that the data package obtains the same bytes;
 `test/gener-latin-published-sources.cmake` undoes the corrections for the tests.
 
 The index has 58,529 keys, 60,020 blocks, and 77,068 records. CI prepares it
-twice, and freezes the SHA-256 of the prepared corpus (`275908e6…`) and of the
-index (`092e52ad…`).
+twice, and freezes the SHA-256 of the prepared corpus (`cfbd3593…`) and of the
+index (`bc6c71d0…`).
 
 ### Exceptions and patches
 
 Six records have no stem, and `tools/gener-latin-corpus-exceptions.tsv` lists
 them: the preparer skips them.
 
-`tools/gener-latin-corpus-patches.tsv` corrects 77 lines, by the mechanism of
+`tools/gener-latin-corpus-patches.tsv` corrects 208 lines, by the mechanism of
 [gener-data-patches.md](gener-data-patches.md#mechanism):
 
 | Lines | Correction | Evidence |
@@ -45,6 +45,7 @@ them: the preparer skips them.
 | 3 | A supine `/ityp`, left by the extraction from the dictionary, under *cubo*, *ingemisco* and *prosilio*, is left out. | The slash. *cubo* has `cubit` in another record. |
 | 2 | The adverbs *dispergo* and *dispargo* are left out. | The dictionary has only the verb, of which the extraction misread the entry. |
 | 5 | `vbs.latin.bas`: `:de:` for `:vs:` or the reverse (*eneco*, *explicui*, *silio*), and a class that does not exist (*necatum*, *subreptum*). | The tag that the class takes everywhere else. This repository has corrected its own copy in the same way. |
+| 131 | The labels of *fero*, *fio*, *inquam*, and *ite*; *animal* and the other neuters in -*al* and -*ar*; the compounds of *eo*; *vis*, *pes*, *os*, *idem*, *uter*; *natus*; the names with an HTML entity; the words that only false compounds named. | [`latin-wrong-records`](analysis-data-corrections.md#latin-wrong-records). |
 
 ## The preparation
 
@@ -83,19 +84,24 @@ number, the name is its own: `capio` does not give `capio#1`.
 A compound that is not there has the name that analysis makes up, `re-eo#1` for
 instance, which a request may give with its hyphen or without.
 
-Analysis does not find every entry. It searches the list by bisection, while the
-list is not in order, and it stops at the first of two names for one verb. It
+The packages correct this list
+([`latin-compound-verbs`](analysis-data-corrections.md#latin-compound-verbs)). What
+follows concerns the data as published, which generation also accepts.
+
+Analysis does not find every entry of the published list. It searches it by
+bisection, while the list is not in order, and it stops at the first of two names
+for one verb. It
 reads *effodit* under `ex-fodio`, *redeunt* under `re-eo#1`, and *reveretur* under
 *reverendus*. Generation finds `effodio`, `redeo`, and `revereor`, and gives them
 the forms under the name that was asked.
 
-The list has 960 entries, and 338 of them name a word that is no verb and that
+The published list has 960 entries, and 338 of them name a word that is no verb and that
 only begins with the letters of a preverb: *senator* as `se-nato`, *auris* as
 `a-uro`. Analysis then reads *senatat* as a form of *senator*. Generation leaves
 these entries out: *senator* has the forms of a noun. An entry is taken for a
 verb when the index has a verb of that name, or, when the index does not have
 the name, when it ends as Latin verbs are cited (-*o*, -*or*, -*m*, -*t*, -*tur*,
--*i*, -*re*). This rule has two flaws:
+-*i*, -*re*). This rule has two flaws, which the correction does not have:
 
 - eighteen other words that are no verbs have such an ending, and are conjugated,
   as analysis does: *aliquando*, *immerito*, *improviso*, *extremo*, *concolor*,
@@ -109,7 +115,7 @@ engine reads this key as "no comparison", so that analysis accepts *abdedit* too
 Generation follows the intention of the mark, except in the compounds that keep
 the simple verb: those of *circum*, *ante* and *super* (*circumdedi*), and, for the
 other stems than the perfect, those whose name keeps it (*percaedo*,
-*supergradior*).
+*supergredior*).
 
 ## The spelling of the preverbs
 
@@ -138,28 +144,22 @@ not read. Three rules are its own:
   it. Other active forms, such as *sequunt*, come where the data give the verb an
   active stem.
 - **The movable nu** that the Greek index adds to some endings, and that the
-  Latin one also has by mistake (*sin* under *si*).
+  published Latin one also has by mistake (*sin* under *si*).
 - **Enclitics**: *virumque* is not a form of *vir*.
 
 ## Where the data are wrong
 
-Analysis shares these errors, which generation returns as they are.
-`test/latin-generation-gaps.tsv` lists the 137 forms, of the 3,401 of the
-[reference paradigms](#measures), that are missing for such a reason:
+The first version of the index shared the errors of the analysis data: of the
+3,401 forms of the [reference paradigms](#measures), 137 had a wrong label or were
+missing, and some forms did not exist. Three
+[corrections of the analysis data](analysis-data-corrections.md#latin-ending-tables)
+and the patches above repair them. One form keeps a label that a grammar would
+not give it: *fieri*, which is passive, as its ending is.
 
-- **The label is wrong.** *ferrem* has no mood, *fiebam* and *fierem* have no
-  tense, *fieri* is passive, the imperative *ite* is singular, and the supine is a
-  neuter noun. With a filter on these features, the forms do not come.
-- **The form is missing.** The future imperatives in -*tor* (*amator*,
-  *amantor*); the passives *audire* and *partire*, for which the tables have
-  *audiere* and *partiere*, and *ferre*; the vocative of *consul*, *manus*, *res*,
-  and others; the dative *manu* and the accusative *cornu*; the ablative *vi*; the
-  feminine *acris*; *animali* and *animalia*, which are only under *animalis*.
-- **The form does not exist.** *ferreretur*, *tegiotote*, *tegitunto*, and the
-  forms of the third conjugation that the data give *redeo* (*rediebam*).
-- **The analysis index lacks records** that the patches above restore:
-  *explicui*, which analysis reads under the name *explicate*, *subreptum* under
-  *surripio*, and *prodero*, which it reads under `pro-sum#1`.
+**Take the corrected data with this index**, as the packages do. Generation reads
+the endings in the data: with the data as published (`--no-corrections`), it has
+neither *amator* nor *audaci*, and analysis does not read all the forms that the
+corrected records give.
 
 A record is skipped, and counted, when its class has no table of endings: 99
 over the whole lexicon, `ior_ius_comp` under *bonus* for one.
@@ -168,47 +168,46 @@ over the whole lexicon, `ior_ius_comp` under *bonus* for one.
 
 **Reference paradigms.** `test/latin-generation-paradigms.tsv` has 3,401 forms of
 58 lemmas, of every declension and conjugation, written after Allen and
-Greenough's *New Latin Grammar* and not after the output of the generator.
-Generation gives 3,264 of them. Analysis does not read the 137 others either, at
-least not with that label. The test `latin_generation` requires each form, and
-refuses that one of the 137 comes back unnoticed.
+Greenough's *New Latin Grammar* and not after the output of the generator. With the
+corrected data, generation gives them all. The test `latin_generation` requires
+each of them, and requires that analysis read every form of these lemmas.
 
-**From the form to the lemma.** The names of the index and those of the list of
-compounds, 58,988 in all, give 5,406,091 forms with the corrected data. Analysis
-reads 5,398,497 of them (99.86 %) under the same lemma, its hyphens apart, with
-the same features. The 7,594 others are all known:
+**From the form to the lemma.** The names of the index and those of the published
+list of compounds, 58,988 in all, give 5,376,546 forms. Analysis
+reads 5,374,799 of them (99.97 %) under the same lemma, its hyphens apart, with
+the same features. The 1,747 others are all known:
 
 | Forms | Lemma | Reason |
 | ---: | --- | --- |
-| 7,118 | 14 compounds, such as *redeo*, *reverto*, *effodio* | Analysis reads them under another name, since it does not reach their entry in the list. |
-| 326 | *surripio*, *explico*, *prosum* | The records that the analysis index lacks, and the forms of *explico* that it gives to *explicate*. |
-| 74 | *similis*, *primus* | Two records differ only by the degree that they give the superlative; analysis keeps one of them. |
-| 76 | 11 others | A stem with an HTML entity (`Cu&sect;rtius`), a name with a point (`L.junius`), or a spelling that analysis gives to a commoner word (*Dites*). |
+| 1,636 | *reverto* | Analysis gives its compounds the name *revorto*, which is the other name of the verb in the list. |
+| 72 | *similis*, *primus* | Two records differ only by the degree that they give the superlative; analysis keeps one of them. |
+| 39 | 7 others | A name with a point (`L.junius`), or a spelling that analysis gives to a commoner word (*Dites*). |
 
-177 names have no form: their class has no table of endings, or they are those
-that the list of compounds gives to no verb.
+185 names have no form: their class has no table of endings, or they are those
+that the published list of compounds gives to no verb.
 
 **From the text to the lemma.** The words of annotated corpora, each taken once,
 were analyzed, and each reading looked for among the forms of its lemma:
 
 | Corpus | Words read | Words with a generated reading | Readings generated |
 | --- | ---: | ---: | ---: |
-| Caesar, *De bello Gallico* | 6,151 | 100.00 % | 99.63 % |
-| Cicero, *Ad Atticum*, *De officiis* | 10,360 | 99.99 % | 99.55 % |
-| Latin Dependency Treebank, without Caesar | 18,984 | 99.96 % | 99.65 % |
-| UD Latin-ITTB, Thomas Aquinas | 17,680 | 99.97 % | 99.63 % |
-| UD Latin-LLCT, charters of Tuscia | 4,281 | 99.70 % | 99.38 % |
-| UD Latin-UDante, Dante | 10,720 | 99.93 % | 99.62 % |
-| UD Latin-CIRCSE, Seneca, Tacitus, and others | 10,112 | 99.91 % | 99.56 % |
+| Caesar, *De bello Gallico* | 6,151 | 100.00 % | 99.99 % |
+| Cicero, *Ad Atticum*, *De officiis* | 10,362 | 100.00 % | 99.91 % |
+| Latin Dependency Treebank, without Caesar | 18,987 | 99.99 % | 99.95 % |
+| UD Latin-ITTB, Thomas Aquinas | 17,684 | 99.99 % | 99.97 % |
+| UD Latin-LLCT, charters of Tuscia | 4,275 | 99.79 % | 99.78 % |
+| UD Latin-UDante, Dante | 10,718 | 99.98 % | 99.95 % |
+| UD Latin-CIRCSE, Seneca, Tacitus, and others | 10,115 | 100.00 % | 99.96 % |
 
-The rules were written with the first two at hand. The five others were opened
-once, when the rules were settled, and nothing was changed after them; they are
-the [corpora](latin-annotated-corpora.md#the-corpora) of the Latin research, at the
-same revisions. Nearly all the readings that are missing are those of the words
-that analysis takes for compound verbs (*aures* as a form of `a-uro`), and of the
-active perfect of deponents. These figures compare generation with analysis: they
-do not say whether analysis is right.
+The five last are the [corpora](latin-annotated-corpora.md#the-corpora) of the Latin
+research, at the same revisions. They were opened once the rules of generation were
+settled, and gave 99.38 to 99.65 % with the data of then. They are no longer unseen:
+the effect of the three corrections was measured on them, and decided a few
+cases. Most of the readings that are still missing are the active perfects of
+deponents, which generation leaves out. These figures compare generation with
+analysis: they do not say whether analysis is right.
 
 ## Report to the publishers
 
-The patches above have not been reported to Perseids or Perseus.
+The patches above, and the errors of the ending tables, have not been reported to
+Perseids or Perseus.
