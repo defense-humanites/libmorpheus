@@ -233,15 +233,17 @@ def plain(form):
     return form.replace("_", "").replace("^", "")
 
 
-lemma = convert("φέρω", "greek", "beta-code")
-forms = {plain(form.surface) for form in greek.generate(lemma)}
+generated = greek.generate(convert("φέρω", "greek", "beta-code"))
+forms = {plain(form.surface) for form in generated}
+# The lemmas of the forms, which homographs make several
+lemmas = {form.lemma for form in generated}
 
 text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν"
 for word in re.findall(r"\w+", text):
     # Running text writes a grave accent where a form alone has an acute
     form = convert(word, "greek", "beta-code").replace("\\", "/")
     if form in forms:
-        readings = [a for a in greek.analyze(form) if a.lemma == lemma]
+        readings = [a for a in greek.analyze(form) if a.lemma in lemmas]
         print(word, *{a.tense: None for a in readings})
 # → ἤνεγκαν aorist
 # → οἴσει aorist future
@@ -253,9 +255,10 @@ import { convert } from "@humanities/greek-conversion";
 
 const plain = (form) => form.replace(/[_^]/g, "");
 
-const lemma = convert("φέρω", "greek", "beta-code");
-const generated = await greek.generate(lemma);
+const generated = await greek.generate(convert("φέρω", "greek", "beta-code"));
 const forms = new Set(generated.map((form) => plain(form.surface)));
+// The lemmas of the forms, which homographs make several
+const lemmas = new Set(generated.map((form) => form.lemma));
 
 const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν";
 for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
@@ -263,7 +266,7 @@ for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
   const form = convert(word, "greek", "beta-code").replaceAll("\\", "/");
   if (!forms.has(form)) continue;
   const readings = (await greek.analyze(form))
-    .filter((a) => a.lemma === lemma);
+    .filter((a) => lemmas.has(a.lemma));
   console.log(word, ...new Set(readings.map((a) => a.tense)));
 }
 // → ἤνεγκαν aorist
@@ -276,16 +279,17 @@ import { convert } from "@humanities/greek-conversion";
 
 const plain = (form) => form.replace(/[_^]/g, "");
 
-const lemma = convert("φέρω", "greek", "beta-code");
-const generated = greek.generate(lemma);
+const generated = greek.generate(convert("φέρω", "greek", "beta-code"));
 const forms = new Set(generated.map((form) => plain(form.surface)));
+// The lemmas of the forms, which homographs make several
+const lemmas = new Set(generated.map((form) => form.lemma));
 
 const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν";
 for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
   // Running text writes a grave accent where a form alone has an acute
   const form = convert(word, "greek", "beta-code").replaceAll("\\", "/");
   if (!forms.has(form)) continue;
-  const readings = greek.analyze(form).filter((a) => a.lemma === lemma);
+  const readings = greek.analyze(form).filter((a) => lemmas.has(a.lemma));
   console.log(word, ...new Set(readings.map((a) => a.tense)));
 }
 // → ἤνεγκαν 4
@@ -302,6 +306,46 @@ This way finds less. It looks for the form as it is by itself, and so misses Φ�
 
 No table has elisions or crases: analyze the words that end in an apostrophe, and those that you suspect.
 
-**Give the lemma as an analysis writes it.** φέρω has no number, but many lemmas have one, which tells homographs apart: λέγω is `le/gw2`, and ξένος `ce/nos1` or `ce/nos2`. `le/gw` gives no form at all, without an error.
+### A name and its homographs
+
+The stem library numbers the homographs, as LSJ has (A) and (B): λέγω is `le/gw2`, and ξένος `ce/nos1`, the guest, or `ce/nos2`, the stranger. A name without a number stands for all of them, so that the name of a dictionary is enough: `le/gw` gives the forms of `le/gw2`, each under its own lemma. A numbered name gives that homograph alone. Latin numbers with a mark, `amicus#1`, and follows the same rule.
+
+```python goes-on
+for name in "le/gw", "ce/nos", "ce/nos2":
+    print(name, *sorted({form.lemma for form in greek.generate(name)}))
+print(*sorted({form.lemma for form in latin.generate("amicus")}))
+# → le/gw le/gw2
+# → ce/nos ce/nos1 ce/nos2
+# → ce/nos2 ce/nos2
+# → amicus amicus#1 amicus#2
+```
+
+```js [node] goes-on
+for (const name of ["le/gw", "ce/nos", "ce/nos2"]) {
+  const generated = await greek.generate(name);
+  console.log(name, ...new Set(generated.map((form) => form.lemma).sort()));
+}
+const amicus = await latin.generate("amicus");
+console.log(...new Set(amicus.map((form) => form.lemma).sort()));
+// → le/gw le/gw2
+// → ce/nos ce/nos1 ce/nos2
+// → ce/nos2 ce/nos2
+// → amicus amicus#1 amicus#2
+```
+
+```js [wasm] goes-on
+for (const name of ["le/gw", "ce/nos", "ce/nos2"]) {
+  const generated = greek.generate(name);
+  console.log(name, ...new Set(generated.map((form) => form.lemma).sort()));
+}
+const amicus = latin.generate("amicus");
+console.log(...new Set(amicus.map((form) => form.lemma).sort()));
+// → le/gw le/gw2
+// → ce/nos ce/nos1 ce/nos2
+// → ce/nos2 ce/nos2
+// → amicus amicus#1 amicus#2
+```
+
+The name of a lemma is sometimes one of these homographs, and not always the commoner: `w(/ra` has the Ionic forms of ὥρα, `w(/ra2` the Attic ones, and `amicus` is the noun, `amicus#1` the adjective. To keep the forms of one word, keep those of its lemma, as the program above does with the lemmas of an analysis, or ask for its number. Where the library holds one word twice, as `capio` and `capio#1`, both *capere*, its forms come twice, under each lemma, as analysis gives both.
 
 **Confirm each match by an analysis**, as the program does, since a form of one lemma is often a form of another: the Doric aorist ἄγγελον, of ἀγγέλλω, is written as the accusative of ἄγγελος.

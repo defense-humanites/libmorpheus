@@ -151,4 +151,4 @@ for (int f = 0; f < 4; f++) {
 
 ## What is missing
 
-The Latin vocabulary is smaller than the Greek one, and some archaic and late forms are missing. Generation does not exist for Latin, and the dialect options do not apply to it.
+The Latin vocabulary is smaller than the Greek one, and some archaic and late forms are missing. Generation needs an index of its own, which `--with-gener` adds to the Latin data, and the dialect options do not apply to it.

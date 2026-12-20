@@ -28,4 +28,4 @@ if (process.platform === "darwin") {
   await symlink("libmorpheus.dylib", `${DIRECTORY}/morpheus-native/lib/libmorpheus.so`);
 }
 run("npx", "libmorpheus-data", "--dataset", "alpheios", "--with-gener", "--manifest", "--output", "morpheus-data");
-run("npx", "libmorpheus-data", "--dataset", "perseids", "--subset", "runtime", "--languages", "lat", "--output", "latin-data");
+run("npx", "libmorpheus-data", "--dataset", "perseids", "--subset", "runtime", "--languages", "lat", "--with-gener", "--output", "latin-data");
