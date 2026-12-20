@@ -819,6 +819,9 @@ if(BUILD_TESTING AND MORPHEUS_BUILD_STEMLIB_TOOLS)
   add_test(NAME measure_scansion
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/measure-scansion.py)
+  add_test(NAME compare_scansion
+    COMMAND ${Python3_EXECUTABLE}
+      ${PROJECT_SOURCE_DIR}/test/compare-scansion.py)
   add_test(NAME measure_corpus_coverage
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/measure-corpus-coverage.py)

@@ -1,0 +1,216 @@
+{
+ "project": {
+  "title": "Latin Macronizer, by Johan Winge",
+  "repository": "https://github.com/Alatius/latin-macronizer",
+  "commit": "81f95a10a46f394e43e0e45ab445c1e0fa2c06b5",
+  "license": "GPL-3.0"
+ },
+ "library_sha256": "8315bfee218320ea29576a6f46e5e259131e42a8dfb1a3091ba3f7bb380fe469",
+ "texts": {
+  "virgil-aeneid": {
+   "meters": {
+    "hexameter": {
+     "both_same": 9167,
+     "library_only": 576,
+     "library_same": 9743,
+     "macronizer_only": 46,
+     "macronizer_refused_0": 431,
+     "macronizer_refused_1": 431,
+     "macronizer_refused_2": 431,
+     "macronizer_same_0": 9213,
+     "macronizer_same_1": 9211,
+     "macronizer_same_2": 9208,
+     "macronizer_same_every_draw": 9191,
+     "macronizer_same_some_draw": 9231,
+     "neither": 23,
+     "neither_and_agree": 28,
+     "verses": 9840
+    }
+   },
+   "left_out": {
+    "no regular pattern": 56
+   }
+  },
+  "ovid-metamorphoses": {
+   "meters": {
+    "hexameter": {
+     "both_same": 11180,
+     "library_only": 715,
+     "library_same": 11895,
+     "macronizer_only": 80,
+     "macronizer_refused_0": 493,
+     "macronizer_refused_1": 493,
+     "macronizer_refused_2": 493,
+     "macronizer_same_0": 11260,
+     "macronizer_same_1": 11263,
+     "macronizer_same_2": 11259,
+     "macronizer_same_every_draw": 11247,
+     "macronizer_same_some_draw": 11276,
+     "neither": 16,
+     "neither_and_agree": 18,
+     "verses": 12009
+    }
+   },
+   "left_out": {}
+  },
+  "lucan": {
+   "meters": {
+    "hexameter": {
+     "both_same": 7552,
+     "library_only": 436,
+     "library_same": 7988,
+     "macronizer_only": 48,
+     "macronizer_refused_0": 309,
+     "macronizer_refused_1": 309,
+     "macronizer_refused_2": 309,
+     "macronizer_same_0": 7600,
+     "macronizer_same_1": 7595,
+     "macronizer_same_2": 7598,
+     "macronizer_same_every_draw": 7578,
+     "macronizer_same_some_draw": 7617,
+     "neither": 6,
+     "neither_and_agree": 18,
+     "verses": 8060
+    }
+   },
+   "left_out": {}
+  },
+  "silius": {
+   "meters": {
+    "hexameter": {
+     "both_same": 11565,
+     "library_only": 570,
+     "library_same": 12135,
+     "macronizer_only": 43,
+     "macronizer_refused_0": 335,
+     "macronizer_refused_1": 335,
+     "macronizer_refused_2": 335,
+     "macronizer_same_0": 11608,
+     "macronizer_same_1": 11604,
+     "macronizer_same_2": 11607,
+     "macronizer_same_every_draw": 11602,
+     "macronizer_same_some_draw": 11610,
+     "neither": 9,
+     "neither_and_agree": 13,
+     "verses": 12200
+    }
+   },
+   "left_out": {
+    "no regular pattern": 4
+   }
+  },
+  "statius": {
+   "meters": {
+    "hexameter": {
+     "both_same": 8970,
+     "library_only": 683,
+     "library_same": 9653,
+     "macronizer_only": 54,
+     "macronizer_refused_0": 462,
+     "macronizer_refused_1": 462,
+     "macronizer_refused_2": 462,
+     "macronizer_same_0": 9024,
+     "macronizer_same_1": 9028,
+     "macronizer_same_2": 9026,
+     "macronizer_same_every_draw": 9018,
+     "macronizer_same_some_draw": 9036,
+     "neither": 22,
+     "neither_and_agree": 17,
+     "verses": 9746
+    }
+   },
+   "left_out": {
+    "no regular pattern": 8
+   }
+  },
+  "juvenal": {
+   "meters": {
+    "hexameter": {
+     "both_same": 3441,
+     "library_only": 391,
+     "library_same": 3832,
+     "macronizer_only": 21,
+     "macronizer_refused_0": 266,
+     "macronizer_refused_1": 266,
+     "macronizer_refused_2": 266,
+     "macronizer_same_0": 3462,
+     "macronizer_same_1": 3467,
+     "macronizer_same_2": 3465,
+     "macronizer_same_every_draw": 3460,
+     "macronizer_same_some_draw": 3470,
+     "neither": 8,
+     "neither_and_agree": 5,
+     "verses": 3866
+    }
+   },
+   "left_out": {
+    "another metre": 3,
+    "no regular pattern": 2
+   }
+  },
+  "ovid-fasti": {
+   "meters": {
+    "hexameter": {
+     "both_same": 2302,
+     "library_only": 161,
+     "library_same": 2463,
+     "macronizer_only": 18,
+     "macronizer_refused_0": 125,
+     "macronizer_refused_1": 125,
+     "macronizer_refused_2": 125,
+     "macronizer_same_0": 2320,
+     "macronizer_same_1": 2316,
+     "macronizer_same_2": 2320,
+     "macronizer_same_every_draw": 2315,
+     "macronizer_same_some_draw": 2322,
+     "neither": 2,
+     "neither_and_agree": 3,
+     "verses": 2486
+    },
+    "pentameter": {
+     "both_same": 2363,
+     "library_only": 111,
+     "library_same": 2474,
+     "macronizer_only": 5,
+     "macronizer_refused_0": 90,
+     "macronizer_refused_1": 90,
+     "macronizer_refused_2": 90,
+     "macronizer_same_0": 2368,
+     "macronizer_same_1": 2368,
+     "macronizer_same_2": 2367,
+     "macronizer_same_every_draw": 2367,
+     "macronizer_same_some_draw": 2368,
+     "neither": 3,
+     "neither_and_agree": 4,
+     "verses": 2486
+    }
+   },
+   "left_out": {}
+  },
+  "virgil-georgics": {
+   "meters": {
+    "hexameter": {
+     "both_same": 2039,
+     "library_only": 118,
+     "library_same": 2157,
+     "macronizer_only": 17,
+     "macronizer_refused_0": 94,
+     "macronizer_refused_1": 94,
+     "macronizer_refused_2": 94,
+     "macronizer_same_0": 2056,
+     "macronizer_same_1": 2055,
+     "macronizer_same_2": 2055,
+     "macronizer_same_every_draw": 2055,
+     "macronizer_same_some_draw": 2056,
+     "neither": 4,
+     "neither_and_agree": 10,
+     "verses": 2188
+    }
+   },
+   "left_out": {}
+  }
+ },
+ "sample": 0,
+ "draws": 3,
+ "rftagger": false
+}

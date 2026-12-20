@@ -1,0 +1,245 @@
+{
+ "project": {
+  "title": "SEDES, metrical position in Greek hexameter, by Stephen Sansom and David Fifield",
+  "repository": "https://github.com/sasansom/sedes",
+  "commit": "b4de03d9b31b21cf4fd7c96dc5502153c63414ae",
+  "license": "none stated"
+ },
+ "library_sha256": "8315bfee218320ea29576a6f46e5e259131e42a8dfb1a3091ba3f7bb380fe469",
+ "texts": {
+  "iliad": {
+   "text_of_sedes": {
+    "verses": 15684,
+    "verses_by_hand": 352,
+    "verses_by_hand_same": 340,
+    "verses_refused": 2,
+    "verses_same": 15556,
+    "verses_sure": 15384,
+    "verses_sure_same": 15291
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 13415,
+    "all_agree_by_hand": 272,
+    "all_differ": 1,
+    "hypotactic_alone": 32,
+    "hypotactic_alone_by_hand": 31,
+    "library_alone": 26,
+    "library_alone_by_hand": 5,
+    "sedes_alone": 93,
+    "sedes_alone_by_hand": 7,
+    "verses": 13567
+   },
+   "left_out": {
+    "no hexameter": 1,
+    "without one scansion": 2
+   }
+  },
+  "odyssey": {
+   "text_of_sedes": {
+    "verses": 12088,
+    "verses_by_hand": 237,
+    "verses_by_hand_same": 224,
+    "verses_refused": 0,
+    "verses_same": 11966,
+    "verses_sure": 11887,
+    "verses_sure_same": 11812
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 9663,
+    "all_agree_by_hand": 179,
+    "all_differ": 1,
+    "all_differ_by_hand": 1,
+    "hypotactic_alone": 17,
+    "hypotactic_alone_by_hand": 2,
+    "library_alone": 116,
+    "library_alone_by_hand": 9,
+    "sedes_alone": 79,
+    "sedes_alone_by_hand": 3,
+    "verses": 9876
+   },
+   "left_out": {
+    "without one scansion": 19
+   }
+  },
+  "hesiod": {
+   "text_of_sedes": {
+    "verses": 2352,
+    "verses_by_hand": 49,
+    "verses_by_hand_same": 40,
+    "verses_refused": 0,
+    "verses_same": 2325,
+    "verses_sure": 2283,
+    "verses_sure_same": 2273
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 2113,
+    "all_agree_by_hand": 33,
+    "hypotactic_alone": 40,
+    "hypotactic_alone_by_hand": 5,
+    "library_alone": 8,
+    "library_alone_by_hand": 6,
+    "sedes_alone": 21,
+    "verses": 2182
+   },
+   "left_out": {}
+  },
+  "apollonius": {
+   "text_of_sedes": {
+    "verses": 5834,
+    "verses_by_hand": 87,
+    "verses_by_hand_same": 80,
+    "verses_refused": 0,
+    "verses_same": 5787,
+    "verses_sure": 5742,
+    "verses_sure_same": 5717
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 5706,
+    "all_agree_by_hand": 72,
+    "all_differ": 2,
+    "hypotactic_alone": 46,
+    "hypotactic_alone_by_hand": 2,
+    "library_alone": 7,
+    "library_alone_by_hand": 2,
+    "sedes_alone": 36,
+    "sedes_alone_by_hand": 3,
+    "verses": 5797
+   },
+   "left_out": {}
+  },
+  "nonnus": {
+   "text_of_sedes": {
+    "verses": 21279,
+    "verses_by_hand": 208,
+    "verses_by_hand_same": 197,
+    "verses_refused": 1,
+    "verses_same": 21189,
+    "verses_sure": 21085,
+    "verses_sure_same": 21027
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 20567,
+    "all_agree_by_hand": 166,
+    "hypotactic_alone": 9,
+    "hypotactic_alone_by_hand": 8,
+    "library_alone": 26,
+    "library_alone_by_hand": 6,
+    "sedes_alone": 54,
+    "verses": 20656
+   },
+   "left_out": {
+    "no hexameter": 1,
+    "without one scansion": 1
+   }
+  },
+  "quintus": {
+   "text_of_sedes": {
+    "verses": 8794,
+    "verses_by_hand": 271,
+    "verses_by_hand_same": 262,
+    "verses_refused": 3,
+    "verses_same": 8684,
+    "verses_sure": 8564,
+    "verses_sure_same": 8485
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 8323,
+    "all_agree_by_hand": 213,
+    "all_differ": 1,
+    "hypotactic_alone": 83,
+    "hypotactic_alone_by_hand": 30,
+    "library_alone": 6,
+    "library_alone_by_hand": 3,
+    "sedes_alone": 96,
+    "sedes_alone_by_hand": 2,
+    "verses": 8509
+   },
+   "left_out": {
+    "no hexameter": 10
+   }
+  },
+  "theocritus": {
+   "text_of_sedes": {
+    "verses": 2502,
+    "verses_by_hand": 157,
+    "verses_by_hand_same": 147,
+    "verses_refused": 2,
+    "verses_same": 2466,
+    "verses_sure": 2406,
+    "verses_sure_same": 2388
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 2298,
+    "all_agree_by_hand": 131,
+    "all_differ": 2,
+    "all_differ_by_hand": 1,
+    "hypotactic_alone": 120,
+    "hypotactic_alone_by_hand": 16,
+    "library_alone": 5,
+    "library_alone_by_hand": 2,
+    "sedes_alone": 27,
+    "sedes_alone_by_hand": 5,
+    "verses": 2452
+   },
+   "left_out": {}
+  },
+  "aratus": {
+   "text_of_sedes": {
+    "verses": 1155,
+    "verses_by_hand": 15,
+    "verses_by_hand_same": 15,
+    "verses_refused": 0,
+    "verses_same": 1153,
+    "verses_sure": 1143,
+    "verses_sure_same": 1142
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 1137,
+    "all_agree_by_hand": 8,
+    "hypotactic_alone": 8,
+    "hypotactic_alone_by_hand": 3,
+    "library_alone": 1,
+    "sedes_alone": 1,
+    "verses": 1147
+   },
+   "left_out": {}
+  },
+  "callimachus": {
+   "text_of_sedes": {
+    "verses": 934,
+    "verses_by_hand": 20,
+    "verses_by_hand_same": 19,
+    "verses_refused": 0,
+    "verses_same": 922,
+    "verses_sure": 912,
+    "verses_sure_same": 906
+   },
+   "shared_with_hypotactic": {
+    "all_agree": 900,
+    "all_agree_by_hand": 15,
+    "hypotactic_alone": 13,
+    "hypotactic_alone_by_hand": 3,
+    "library_alone": 2,
+    "sedes_alone": 9,
+    "verses": 924
+   },
+   "left_out": {
+    "no hexameter": 1,
+    "without one scansion": 5
+   }
+  },
+  "homeric-hymns": {
+   "text_of_sedes": {
+    "verses": 2342,
+    "verses_by_hand": 41,
+    "verses_by_hand_same": 37,
+    "verses_refused": 0,
+    "verses_same": 2300,
+    "verses_sure": 2283,
+    "verses_sure_same": 2265
+   },
+   "shared_with_hypotactic": {},
+   "left_out": {}
+  }
+ }
+}
