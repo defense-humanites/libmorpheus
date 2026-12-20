@@ -18,6 +18,16 @@ the corpus.
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
 
+### Fixed
+
+- **The compounds of ἵημι** (ἀφίημι, συνίημι, καθίημι and 67 others) receive all
+  their forms from generation. The tool that prepares the generation index wrote
+  the stems of ἵημι that occur only in compounds under a damaged name, where
+  generation never found them. 70 lemmas gain 4,894 forms; no form is lost, and
+  no other lemma changes. The generation index changes (`ddd173ed…` instead of
+  `25ec6c82…`): prepare it again with `--with-gener`. The indexes prepared before
+  stay valid.
+
 ## [0.8.0] - 2026-12-19
 
 Target project version: **0.8.0**. C ABI: **2**. Shared-library SONAME: **1**.

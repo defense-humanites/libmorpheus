@@ -65,11 +65,11 @@ endforeach()
 file(SHA256 "${first_source}" source_sha256)
 file(SHA256 "${first_index}" index_sha256)
 if(NOT source_sha256 STREQUAL
-   "4d6284920a762762646517c10eafbdb2def75ce389b61137190814782ea6c525")
+   "5de028ce9755562b5aaf416188b5740885fc9e136ccecb328ca15c937864941e")
   message(FATAL_ERROR "complete prepared corpus changed: ${source_sha256}")
 endif()
 if(NOT index_sha256 STREQUAL
-   "25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05")
+   "ddd173ed643060acb93cb21396944f602b8669cd8994786f797990e2e7bbe9c3")
   message(FATAL_ERROR "complete generation index changed: ${index_sha256}")
 endif()
 
@@ -271,8 +271,10 @@ endforeach()
 # The records whose stem only occurs in compounds leave the simple lemma for
 # a block under the lemma prefixed with '-', which the runtime reads only to
 # compose a compound (e)pidhme/w from -dhme/w). dhme/w has no other record;
-# gra/fw keeps its others.
-foreach(verb IN ITEMS "dhme/w" "gra/fw")
+# gra/fw keeps its others. The compound-only records of i(/hmi are the last
+# lines of a long block, kept records of which are moved over the line that
+# names the lemma: their key was once damaged.
+foreach(verb IN ITEMS "dhme/w" "gra/fw" "i(/hmi")
   collect_lemma_blocks("${historical}" "${verb}" earlier)
   collect_lemma_blocks("${prepared}" "${verb}" current)
   collect_lemma_blocks("${prepared}" "-${verb}" moved)

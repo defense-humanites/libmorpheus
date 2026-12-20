@@ -126,8 +126,8 @@ contains 106,590 canonical keys and 180,521 records: 106,081 lemmas with
 177,672 records, and 509 reserved keys with the 2,849 records whose stems
 occur only in compounds. CI prepares and indexes the 49 sources twice,
 requires byte-for-byte reproducibility, and freezes the SHA-256 of both the
-290,741-line prepared corpus (`4d628492…`) and the final index
-(`25ec6c82…`).
+290,741-line prepared corpus (`5de028ce…`) and the final index
+(`ddd173ed…`).
 
 These figures include the default principal parts described in
 [Greek generation derivations](gener-derivations.md#default-principal-parts),

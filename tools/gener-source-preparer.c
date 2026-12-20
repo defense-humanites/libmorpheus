@@ -1351,8 +1351,12 @@ move_compound_only_records(prepared_buffer *prepared)
 				goto finish;
 		}
 		if (keep) {
-			if (write != read)
+			if (write != read) {
 				memmove(prepared->data + write,line,length);
+				/* The lines that follow may be moved over the old one. */
+				if (lemma && lemma >= line && lemma < line + length)
+					lemma = prepared->data + write + (lemma - line);
+			}
 			write += length;
 		}
 		read += length;
