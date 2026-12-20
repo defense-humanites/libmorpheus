@@ -27,8 +27,6 @@ typedef struct {
 	char lemma[MORPHEUS_TEXT_CAPACITY];
 	uint32_t part_of_speech;
 	morpheus_dialect dialect;
-	/* Whether its parts name dialects with nothing in common. */
-	int mixed_dialects;
 	morpheus_geographic_region geographic_region;
 	morpheus_person person;
 	morpheus_number number;

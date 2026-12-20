@@ -17,15 +17,17 @@ the corpus.
   inscription capitals hid (see 0.8.0 below). The data that their commands
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
-- **Greek generation returns every form that analysis accepts**
-  (`docs/public-api.md`), attested or not, like Latin generation. On the Perseus
-  treebank, 98.88 % of the tokens that analysis reads have all their readings
+- **Greek generation returns every form that analysis recognizes by its preverb,
+  stem and ending** (`docs/public-api.md`), attested or not, like Latin
+  generation. It does not return the spellings that analysis only tolerates, such
+  as a crasis or the accent of another word. On the Perseus treebank, 97.87 % of the tokens that analysis reads have all their readings
   generated, against 95.17 %. It left out:
   - the forms whose parts share no dialect, such as the lyric ἁλίοιο, a Doric
     stem with an epic ending. They have the label that analysis gives them, the
-    dialects of every part, and **a request that names a dialect leaves them out**;
+    dialects of every part, and the new flag `mixed-dialects`. **A request that
+    names a dialect leaves them out**;
   - the other rules of a principal part: τιμάσω beside τιμήσω, κομίξω beside κομίσω;
-  - the clitics with an accent that belongs to another word: τίνα under τις;
+  - a few accents of the clitics: τινῶν, τινοῖν, σφίσι, ἕο, and ὥς as a conjunction;
   - preverb variants that analysis finds by the sounds that meet: κάτθεσαν,
     παρθέμενοι, ἐπιήνδανε, ἀπολλήγω; and those of compounds of several preverbs
     (ξυνεπέθετο). `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out.
@@ -39,6 +41,10 @@ the corpus.
 
 ### Added
 
+- `MORPHEUS_MORPH_FLAG_MIXED_DIALECTS` (84), `mixed-dialects` in the Node.js and
+  Python bindings: a generated form whose parts name dialects with nothing in
+  common, and which belongs to none of those that its record names. The layout
+  of the records does not change, nor does C ABI 2.
 - **Latin generation** (`docs/gener-latin.md`). `morpheus_generate()`, and
   `generate()` in the bindings, take a Latin lemma in a Latin context, and return
   the forms that the analyzer accepts for it: 5.4 million over the whole lexicon.

@@ -132,7 +132,8 @@ export type MorpheusMorphFlagName =
   | "lost-accent" | "sigma-to-ci" | "short-eis" | "pros-to-poti"
   | "meta-to-peda" | "pros-to-proti" | "upo-to-upai" | "para-to-parai"
   | "uper-to-upeir" | "en-to-eni" | "alpha-privative" | "alpha-copulative"
-  | "metrically-long" | "delta-preverb" | "tau-preverb" | "group-name";
+  | "metrically-long" | "delta-preverb" | "tau-preverb" | "group-name"
+  | "mixed-dialects";
 
 export interface MorpheusGenerationOptions {
   readonly resultLimit?: number;

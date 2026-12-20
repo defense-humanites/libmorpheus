@@ -96,6 +96,12 @@ static int mask_matches(uint32_t filter, uint32_t value)
   return(!filter || (filter & value));
 }
 
+static int is_mixed(const morpheus_normalized_generation *generation)
+{
+  return(generation->morph_flags[MORPHEUS_MORPH_FLAG_MIXED_DIALECTS/8u]>>
+         (MORPHEUS_MORPH_FLAG_MIXED_DIALECTS%8u)&1);
+}
+
 static int generation_matches(
     const morpheus_normalized_generation *generation,
     const morpheus_generation_options *options)
@@ -110,7 +116,7 @@ static int generation_matches(
   if(options->degree && options->degree != generation->degree) return(0);
   /* A form of mixed dialects has the labels of each, and belongs to none. */
   if(options->dialect && generation->dialect &&
-     (generation->mixed_dialects ||
+     (is_mixed(generation) ||
       !(options->dialect & generation->dialect))) return(0);
   if(!mask_matches(options->geographic_region,
                    generation->geographic_region) ||

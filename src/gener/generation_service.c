@@ -247,9 +247,8 @@ typedef struct {
 	int unaugmented;
 	/* The pass of irregular forms with a movable nu. */
 	int nu_movable;
-	/* The pass of accented clitics: the accent it gives, and the syllable. */
+	/* The pass of accented clitics, and the accent it gives (CLITIC_*). */
 	int clitic_accent;
-	int clitic_syllable;
 	/* Whether the preverb variants are generated. */
 	int preverb_variants;
 	/* Whether a form already returned, with its reading, is left out. */
@@ -448,49 +447,153 @@ nu_movable_form(gk_word *form)
 
 /*
  * Analysis reads a clitic with any accent as it reads it without: the indexer
- * stores a proclitic with an acute (indexstems.c, dumpaccstem), and the accent
- * of an enclitic does not decide its reading. So ti/na and tou= are read under
- * the indefinite tis, and w(/s under w(s. A pass after the others gives each
- * unaccented form of a clitic each accent that its syllables can carry: an
- * acute on any of the last three, a circumflex on either of the last two when
- * its vowel is long or may be.
+ * stores a proclitic with an acute on its penult, or on its ultima when it
+ * has one syllable (indexstems.c, dumpaccstem), and the accent of an
+ * enclitic does not decide its reading. That is a tolerance for the spelling
+ * of a text, and no part of a paradigm: ti/na and tou=, which it also reads
+ * under the indefinite tis, belong to the interrogative and to the article.
+ * Generation returns, after the others, the accents that the clitic itself
+ * takes:
+ * - CLITIC_LAST: a proclitic as the indexer accents it (o(/, oi(/, ei)/s,
+ *   ou)/k); an enclitic with the accent that its record writes and the
+ *   engine strips (a)/ssa, a)/tta under tis), or else with the acute that
+ *   it takes on its ultima from a following enclitic (e)sti/, tino/s,
+ *   fhsi/, moi/; Smyth 185);
+ * - CLITIC_CIRCUMFLEX: the circumflex that a genitive or dative of two
+ *   syllables takes instead on a long ultima, where it keeps an accent of its
+ *   own (tinw=n, tinoi=n; Smyth 183);
+ * - CLITIC_PENULT: the words that also have an accent on their penult
+ *   (penult_accented).
+ * A verb takes that acute only in an indicative of two syllables or fewer:
+ * Smyth (181) counts as enclitic the dissyllabic forms of the present
+ * indicative of ei)mi/ and fhmi/, and the data add fhs. They also mark as
+ * enclitic the infinitive e)men, the epic e)a_si and the imperative fa^qi,
+ * which stay unaccented.
  */
-#define CLITIC_SYLLABLES 3
+#define CLITIC_LAST 1
+#define CLITIC_CIRCUMFLEX 2
+#define CLITIC_PENULT 3
+
+/*
+ * The enclitics with another accent of their own: e)/sti(n), at the head of a
+ * sentence or meaning "exists" (Smyth 187), and the emphatic forms of the
+ * personal pronoun that the data give as enclitic only, sfi/si(n) and e(/o
+ * (Smyth 325).
+ */
+static const char *const penult_accented[] = {
+	"e)sti", "e)stin", "sfisi", "sfisin", "e(o"
+};
 
 static const morpheus_preverb_variant clitic_variant = { "", NULL };
 
+/* Whether text carries an accent. */
 static int
-clitic_accent_form(gk_word *form, int accent, int syllable_number)
+has_accent(const char *text)
+{
+	for (; *text; text++)
+		if (Is_accent(*text))
+			return 1;
+	return 0;
+}
+
+/* Whether a syllable is a diphthong, eta, omega, or a vowel marked long. */
+static int
+long_by_nature(char *syllable, char *word)
+{
+	const char *mark = syllable + 1;
+
+	while (Is_breath(*mark))
+		mark++;
+	return is_diphth(syllable,word) || *syllable == 'h' ||
+	       *syllable == 'w' || *mark == HARDLONG;
+}
+
+/*
+ * Gives an enclitic form the accent that its record's stem writes, when the
+ * form is that stem without its accent, or that stem with a movable nu.
+ * Returns 0 when the form is neither.
+ */
+static int
+written_clitic_accent(char *word, const char *stem)
+{
+	char bare[MAXWORDSIZE];
+	size_t length = strlen(stem);
+	size_t bare_length;
+
+	if (length >= sizeof bare)
+		return 0;
+	memcpy(bare,stem,length + 1);
+	stripacc(bare);
+	bare_length = strlen(bare);
+	if (strncmp(word,bare,bare_length))
+		return 0;
+	if (!word[bare_length]) {
+		memcpy(word,stem,length + 1);
+		return 1;
+	}
+	if (!strcmp(word + bare_length,"n") && length + 2 <= MAXWORDSIZE) {
+		memcpy(word,stem,length);
+		word[length] = 'n';
+		word[length + 1] = 0;
+		return 1;
+	}
+	return 0;
+}
+
+static int
+clitic_accent_form(gk_word *form, int accent, const char *stem)
 {
 	char *word = workword_of(form);
+	int enclitic = Is_enclitic(morphflags_of(form)) ||
+	               Is_enclitic(morphflags_of(stem_gstr_of(form)));
+	int proclitic = Is_proclitic(morphflags_of(form)) ||
+	                Is_proclitic(morphflags_of(stem_gstr_of(form)));
+	int mood = mood_of(forminfo_of(form));
 	char *syllable;
 	const char *cursor;
+	size_t item;
 
-	if (!Is_enclitic(morphflags_of(form)) &&
-	    !Is_enclitic(morphflags_of(stem_gstr_of(form))) &&
-	    !Is_proclitic(morphflags_of(form)) &&
-	    !Is_proclitic(morphflags_of(stem_gstr_of(form))))
+	if (!enclitic && !proclitic)
 		return 0;
 	if (strlen(word) + 2 > MAXWORDSIZE)
 		return 0;
 	for (cursor = word; *cursor; cursor++)
 		if (Is_accent(*cursor) || *cursor == '\'')
 			return 0;
-	syllable = getsyll(word,syllable_number);
+	if (enclitic && has_accent(stem))
+		return accent == CLITIC_LAST && written_clitic_accent(word,stem);
+	if (enclitic && mood && (mood != INDICATIVE || nsylls(word) > 2))
+		return 0;
+	if (accent == CLITIC_CIRCUMFLEX) {
+		if (!enclitic || nsylls(word) != 2 ||
+		    !(case_of(forminfo_of(form)) & (GENITIVE|DATIVE)))
+			return 0;
+		syllable = getsyll(word,ULTIMA);
+		if (syllable == P_ERR || !long_by_nature(syllable,word))
+			return 0;
+		addaccent(word,CIRCUMFLEX,syllable);
+		return 1;
+	}
+	if (accent == CLITIC_PENULT) {
+		if (!enclitic)
+			return 0;
+		for (item = 0; item != sizeof penult_accented /
+		                       sizeof *penult_accented; item++)
+			if (!strcmp(word,penult_accented[item]))
+				break;
+		if (item == sizeof penult_accented / sizeof *penult_accented)
+			return 0;
+		syllable = getsyll(word,PENULT);
+	} else if (proclitic) {
+		syllable = getsyll(word,PENULT);
+		if (syllable == P_ERR)
+			syllable = getsyll(word,ULTIMA);
+	} else {
+		syllable = getsyll(word,ULTIMA);
+	}
 	if (syllable == P_ERR)
 		return 0;
-	if (accent == CIRCUMFLEX) {
-		if (syllable_number == ANTEPENULT)
-			return 0;
-		if (!is_diphth(syllable,word)) {
-			cursor = syllable + 1;
-			while (Is_breath(*cursor))
-				cursor++;
-			if (*syllable == 'e' || *syllable == 'o' || *cursor == HARDSHORT)
-				return 0;
-		}
-	}
-	addaccent(word,accent,syllable);
+	addaccent(word,ACUTE,syllable);
 	return 1;
 }
 
@@ -919,7 +1022,7 @@ generate_record(const generation_pass *pass,
 			continue;
 		if (pass->clitic_accent &&
 		    !clitic_accent_form(forms + form,pass->clitic_accent,
-		                        pass->clitic_syllable))
+		                        record->stem))
 			continue;
 		if (stated && !morpheus_generation_form_dialect(forms + form,NULL))
 			join_dialects(forms + form,own,
@@ -1548,16 +1651,27 @@ generate_nu_movable(generation_pass *pass,
 }
 
 /*
- * The accented clitics of the lemma come last (see clitic_accent_form), without
- * and with a movable nu (ei)si/, ei)si/n). Clitics are the lemma's own irregular
- * forms: a compound accents its preverb.
+ * The accented clitics of the lemma come last (see clitic_accent_form):
+ * with their acute, then with their acute and a movable nu (ei)si/n), then with
+ * the accents of some of them alone. Clitics are the lemma's own irregular forms: a compound accents
+ * its preverb.
  */
 static morpheus_generation_status
 generate_clitic_accents(generation_pass *pass)
 {
+	static const struct {
+		const morpheus_preverb_variant *variant;
+		int accent;
+	} steps[] = {
+		{ &clitic_variant, CLITIC_LAST },
+		{ &nu_movable_variant, CLITIC_LAST },
+		{ &clitic_variant, CLITIC_CIRCUMFLEX },
+		{ &clitic_variant, CLITIC_PENULT },
+		{ &nu_movable_variant, CLITIC_PENULT }
+	};
 	morpheus_generation_status result = MORPHEUS_GENERATION_OK;
 	morpheus_gener_lemma_view entry;
-	int step;
+	size_t step;
 	int verbs;
 	int clitics;
 
@@ -1575,14 +1689,13 @@ generate_clitic_accents(generation_pass *pass)
 	if (result != MORPHEUS_GENERATION_OK || !clitics)
 		return result;
 	pass->preverbs = NULL;
-	for (step = 0; step != 4 * CLITIC_SYLLABLES &&
+	for (step = 0; step != sizeof steps / sizeof steps[0] &&
 	               result == MORPHEUS_GENERATION_OK; step++) {
 		surface_set added = { 0 };
 
-		pass->nu_movable = step >= 2 * CLITIC_SYLLABLES;
-		pass->variant = pass->nu_movable ? &nu_movable_variant : &clitic_variant;
-		pass->clitic_accent = step & 1 ? CIRCUMFLEX : ACUTE;
-		pass->clitic_syllable = step / 2 % CLITIC_SYLLABLES;
+		pass->variant = steps[step].variant;
+		pass->clitic_accent = steps[step].accent;
+		pass->nu_movable = steps[step].variant == &nu_movable_variant;
 		pass->added = &added;
 		result = end_pass(pass,generate_key(pass,pass->lemma));
 		surface_set_free(&added);

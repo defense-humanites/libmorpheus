@@ -211,6 +211,7 @@ MORPH_FLAG_NAMES = (
     "sigma-to-ci", "stem-accent", "suffix-accent", "syllabic-augment",
     "syncope", "tau-preverb", "tmesis", "unaspirated-preverb", "unaugmented",
     "uncontracted-ending", "uncontracted-stem", "uper-to-upeir", "upo-to-upai",
+    "mixed-dialects",
 )
 
 
@@ -459,7 +460,7 @@ def has_morph_flag(
 # The name tuples of normalized records are cached per code and shared
 # between the records that carry it: a paradigm of thousands of forms holds a
 # few dozen distinct values, and recomputing them for every form (the morph
-# flags by testing each of the 84 known flags) made normalization most of the
+# flags by testing each of the 85 known flags) made normalization most of the
 # cost of generate() and analyze(). Tuples are immutable, so sharing them is
 # invisible to callers. lru_cache is thread-safe and bounds each cache.
 _NAME_CACHE_SIZE = 4096

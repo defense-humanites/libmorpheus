@@ -284,10 +284,9 @@ median and 218 ms at the 99th percentile, against 23 ms and 124 ms before.
 
 #### As the inverse of analysis
 
-Generation then left out four kinds of forms that analysis accepts, and now
+Generation then left out three kinds of forms that analysis recognizes, and now
 returns them: those whose parts share no dialect, those of the other rules of
-a part, the clitics with every accent, and the preverb variants that analysis
-finds by the sounds that meet
+a part, and the preverb variants that analysis finds by the sounds that meet
 ([public-api.md](public-api.md#greek-lemma-generation)). The index has 217,766
 records instead of 180,521, under the same 106,590 keys.
 

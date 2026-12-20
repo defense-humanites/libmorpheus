@@ -114,8 +114,13 @@ and aims at two properties:
 
 - every generated form analyzes back to its lemma, with the same tense and
   mood;
-- every form that analysis attributes to a lemma through its stems and
-  endings can be generated.
+- every form that analysis recognizes by its preverb, stem and ending,
+  attested or not, can be generated.
+
+The second stops there. Analysis does something else too: it tolerates
+spellings that differ from the form, such as a crasis, an iota adscript, or an
+accent that belongs to another word. Generation does not return these
+([Measures](#measures) lists them).
 
 These forms include dialectal, poetic and late variants, endings that a
 source forces, and regular principal parts that no text may attest. They
@@ -128,9 +133,12 @@ The parts of a form may name dialects with nothing in common: the lyric
 ἁλίοιο has a Doric stem and an epic ending, and τιμήσωντι an Attic-Ionic
 stem and a Doric ending. Analysis reads such mixed forms, with the
 dialects of every part, and generation returns them with the same label. They
-belong to none of these dialects, so **a request that names a dialect leaves
-them out**: without a filter, the paradigm is what analysis accepts; with one,
-it is that of the dialect.
+belong to none of these dialects: τιμήσωντι is labelled Attic, Ionic and Doric,
+and is neither Attic nor Doric. The flag `mixed-dialects`
+(`MORPHEUS_MORPH_FLAG_MIXED_DIALECTS`) marks them, and **a request that names a
+dialect leaves them out**. Without a filter, the paradigm is what analysis
+accepts; with one, it is that of the dialect. Code that filters the records itself
+by their dialects has to look at the flag.
 
 A verb's own records may list its verbal adjective in -τός (`:aj:fert os_on
 reg_conj` under φέρω). Analysis reads φερτός as a lemma of its own, never
@@ -166,16 +174,27 @@ is Ionic and epic, and the `aor2,pb:e)pi/` stems filed under αὐρέω belong
 to ἐπαυρέω, which leaves αὐρέω with nothing to generate.
 
 Analysis reads a clitic with any accent as it reads it without: its index
-holds a proclitic with an acute, and the accent of an enclitic does not
-decide its reading. After the others, generation returns each unaccented
-clitic of the lemma with each accent that its syllables can carry: an acute
-on any of the last three, a circumflex on either of the last two when its
-vowel is not short. The reading and the `enclitic` or `proclitic` flag are
-those of the unaccented form. Among them are the accents that texts write
-(ὅ, οἵ, εἴς, οὔκ, ἐστί, ἔστι, τινός, τινῶν, ὥς), and others that belong to
-another word: τίνα and τοῦ under τις are forms of the interrogative τίς.
-An application that wants only the former has to choose them itself: the flag
-marks all these forms, and nothing in the data tells them apart.
+holds a proclitic with an acute on its penult, or on its ultima when it has
+one syllable, and the accent of an enclitic does not decide its reading.
+That is a tolerance: it also reads τίνα and τοῦ under τις, though they belong to
+the interrogative and to the article. Generation returns the accents that the
+clitic itself takes, after the other forms, with the reading and the
+`enclitic` or `proclitic` flag of the unaccented one:
+- a proclitic as the analysis index accents it: ὅ, οἵ, εἴς, οὔκ, ὥς;
+- an enclitic with the accent that its record writes (ἄσσα, ἄττα), or else
+  with the acute that a following enclitic gives its ultima (Smyth 185):
+  ἐστί, εἰσίν, φησί, τινός, μοί;
+- a genitive or dative of two syllables with a long ultima also with the
+  circumflex that it keeps after a paroxytone (Smyth 183d): τινῶν, τινοῖν;
+- ἐστί(ν) also as ἔστι(ν), the form at the head of a sentence or meaning
+  "exists" (Smyth 187), and σφισι(ν) and ἑο also as σφίσι(ν) and ἕο, their
+  emphatic forms (Smyth 325).
+
+A verb takes the acute only in an indicative of two syllables or fewer:
+Smyth (181) counts as enclitic the dissyllabic forms of the present
+indicative of εἰμί and φημί, and the data add φής. They also mark as
+enclitic the infinitive ἐμεν, the epic ἐασι and the imperative φαθι, which
+generation leaves without an accent; texts write ἔμεν and ἔασι.
 
 Generation thus returns what analysis accepts, not what texts attest. It
 serves to find the forms of a lemma in a text, to precompute a form-to-lemma
@@ -197,7 +216,7 @@ needs a table of its own.
 #### Measures
 
 **From the form to the lemma.** On 1,500 lemmas of the Alpheios data, 99.70 %
-of the 477,703 generated forms analyze back to their lemma with the same tense
+of the 477,702 generated forms analyze back to their lemma with the same tense
 and mood; on 120 listed compounds, 97.36 % of their 991,042 forms, one in three
 read; on 60 compounds of several preverbs, 98.74 % of 563,162, one in five read
 (seed 78). Before the mixed forms and the variants below were generated, the
@@ -207,10 +226,10 @@ forms of συναΐσσω and καταΐσσω.
 
 **From the text to the lemma.** Of the 419,145 tokens of the Perseus treebank
 (AGDT 2.1) that analysis reads as nouns, adjectives, pronouns, verbs or
-indeclinables, 98.88 % have every one of their readings generated (95.17 %
+indeclinables, 97.87 % have every one of their readings generated (95.17 %
 before), capitals, the acute that an enclitic adds and the diaeresis aside. The
-readings that are still missing come nearly all from what analysis does to a
-word before it looks for its stem and ending, which is no part of a paradigm:
+readings that are still missing come nearly all from the spellings that analysis
+tolerates. Four in ten are τοῦ and τῷ, read under τις beside the article:
 
 | Reading | Example |
 | --- | --- |
@@ -218,6 +237,7 @@ word before it looks for its stem and ending, which is no part of a paradigm:
 | an iota adscript, or a subscript read as one | νωΐ as νόῳ; πάλαι as πάλᾳ |
 | ξυ- for συ- in nouns, ττ for σσ, tried when nothing else is found | ξυμμάχων |
 | a suffix | ἅπερ, οἴκονδε |
+| the accent of another word, on a clitic | τοῦ, τίνα under τις; πῶς under πως |
 | an accent that analysis overlooks on a word that is no clitic | παῖσον under παίζω |
 | the preverb of a stem taken from a `:de:` line ([below](#compound-verbs)) | κούρη as κουρέω |
 
@@ -392,14 +412,17 @@ internal identifiers. No stemlib record number is a supported ABI value.
 ## Public traits
 
 `morph_flags` is an 11-byte public bitset covering
-`MORPHEUS_MORPH_FLAG_COUNT` named traits. Trait values are zero-based,
-alphabetically ordered public indices. For trait `n`, inspect byte `n / 8` and
+`MORPHEUS_MORPH_FLAG_COUNT` named traits. Trait values are zero-based
+public indices, in alphabetical order up to 83, and then in the order in which
+they were added. A new trait takes a free bit, without a new ABI version, so
+ignore the bits that your code does not know. For trait `n`, inspect byte `n / 8` and
 bit `1 << (n % 8)`. The bridge translates each selected historical flag into
 this representation; raw engine bytes and sparse historical flag numbers are
 not returned.
 
 An analysis and a generated record carry the same flags for the same form:
-those of the word together with those of its preverb, stem and ending. Stem
+those of the word together with those of its preverb, stem and ending. Only
+`mixed-dialects` is proper to [generation](#greek-lemma-generation). Stem
 flags such as the irregular comparative and superlative markers therefore set
 the generated record's degree as they set the analysis's.
 

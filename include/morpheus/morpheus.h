@@ -62,10 +62,13 @@ typedef enum {
 
 #define MORPHEUS_TEXT_CAPACITY 64u
 #define MORPHEUS_DOMAIN_CAPACITY 24u
-#define MORPHEUS_MORPH_FLAG_COUNT 84u
+#define MORPHEUS_MORPH_FLAG_COUNT 85u
 #define MORPHEUS_MORPH_FLAG_CAPACITY 11u
 
-/** Zero-based, alphabetically ordered trait indices used by the public ABI. */
+/**
+ * Zero-based trait indices used by the public ABI, in alphabetical order up to
+ * 83, then in the order in which they were added.
+ */
 typedef uint32_t morpheus_morph_flag;
 #define MORPHEUS_MORPH_FLAG_ACCENT_OPTIONAL 0u
 #define MORPHEUS_MORPH_FLAG_ALPHA_COPULATIVE 1u
@@ -151,6 +154,12 @@ typedef uint32_t morpheus_morph_flag;
 #define MORPHEUS_MORPH_FLAG_UNCONTRACTED_STEM 81u
 #define MORPHEUS_MORPH_FLAG_UPER_TO_UPEIR 82u
 #define MORPHEUS_MORPH_FLAG_UPO_TO_UPAI 83u
+/**
+ * The parts of a generated Greek form name dialects with nothing in common: its
+ * dialect field has those of every part, and the form belongs to none of them.
+ * Analysis does not set this trait.
+ */
+#define MORPHEUS_MORPH_FLAG_MIXED_DIALECTS 84u
 
 /** Lexical part-of-speech classification exposed by ABI version 2. */
 typedef enum {

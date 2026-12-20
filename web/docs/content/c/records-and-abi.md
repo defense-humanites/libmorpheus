@@ -58,7 +58,7 @@ morpheus_result_free(result);
 // → e)/lusa has its augment, e)
 ```
 
-[Morphology flags](/reference/morphology-flags) lists the 84 of them.
+[Morphology flags](/reference/morphology-flags) lists the 85 of them.
 
 ## Truncated texts
 

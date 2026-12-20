@@ -85,6 +85,7 @@
 :wd:tinos   indef gen sg enclitic
 :wd:tisi indef dat pl enclitic
 :wd:a)/tta indef_pron enclitic neut nom acc pl epic
+:wd:tinwn   indef gen pl enclitic
 :wd:tinoii+n   indef gen/dat dual epic enclitic
 
 :le:sfei=s

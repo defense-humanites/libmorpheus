@@ -280,6 +280,7 @@ export const MorpheusMorphFlag = {
   MetaToPeda: 41, ProsToProti: 59, UpoToUpai: 83, ParaToParai: 51,
   UperToUpeir: 82, EnToEni: 21, AlphaPrivative: 2, AlphaCopulative: 1,
   MetricallyLong: 42, DeltaPreverb: 9, TauPreverb: 76, GroupName: 24,
+  MixedDialects: 84,
 };
 
 const MORPH_FLAG_NAMES = new Map([
@@ -313,6 +314,7 @@ const MORPH_FLAG_NAMES = new Map([
   [82, "uper-to-upeir"], [21, "en-to-eni"], [2, "alpha-privative"],
   [1, "alpha-copulative"], [42, "metrically-long"],
   [9, "delta-preverb"], [76, "tau-preverb"], [24, "group-name"],
+  [84, "mixed-dialects"],
 ]);
 
 export function hasMorpheusMorphFlag(analysis, flag) {

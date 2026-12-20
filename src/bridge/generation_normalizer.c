@@ -197,6 +197,7 @@ collect_form(const gk_word *form, void *state)
 	word_form info = forminfo_of(form);
 	MorphFlags flags[MORPHFLAG_STORAGE_BYTES];
 	unsigned dialect = 0;
+	int mixed;
 
 	if (collect->result->count == collect->limit) {
 		collect->limit_exceeded = 1;
@@ -216,7 +217,7 @@ collect_form(const gk_word *form, void *state)
 		record->truncated_fields |= MORPHEUS_TRUNCATED_LEMMA;
 	record->part_of_speech =
 	    morpheus_public_part_of_speech((uint32_t)stemtype_of(form));
-	record->mixed_dialects = !morpheus_generation_form_dialect(form,&dialect);
+	mixed = !morpheus_generation_form_dialect(form,&dialect);
 	record->dialect = morpheus_public_dialect((uint32_t)dialect);
 	record->geographic_region =
 	    morpheus_public_region((uint32_t)geogregion_of(form));
@@ -233,6 +234,9 @@ collect_form(const gk_word *form, void *state)
 	    (uint32_t)degree_of(info),
 	    (morpheus_part_of_speech)record->part_of_speech,flags);
 	morpheus_public_morph_flags(record->morph_flags,flags);
+	if (mixed)
+		record->morph_flags[MORPHEUS_MORPH_FLAG_MIXED_DIALECTS / 8u] |=
+		    (uint8_t)(1u << (MORPHEUS_MORPH_FLAG_MIXED_DIALECTS % 8u));
 	collect->result->count++;
 	return 1;
 }
