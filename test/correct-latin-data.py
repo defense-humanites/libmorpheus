@@ -7,10 +7,15 @@ Usage: correct-latin-data.py SOURCE_DIR OUTPUT_DIR
 from pathlib import Path
 import shutil
 import sys
+import types
 
 source, output = map(Path, sys.argv[1:])
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(source / 'bindings/python/src'))
+# The package without its __init__, which takes Python 3.11: the container of
+# Emscripten has 3.10, and the corrections need no more.
+package = types.ModuleType('libmorpheus')
+package.__path__ = [str(source / 'bindings/python/src/libmorpheus')]
+sys.modules['libmorpheus'] = package
 from libmorpheus._acquisition import _correct_dataset  # noqa: E402
 from libmorpheus._manifest import DATASETS  # noqa: E402
 

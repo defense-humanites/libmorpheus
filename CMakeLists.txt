@@ -2097,7 +2097,7 @@ if(BUILD_TESTING)
     morpheus_latin_generation_test PRIVATE morpheus morpheus_build_options
   )
   # The analysis data as the packages correct them, by the Python package.
-  find_package(Python3 3.11 COMPONENTS Interpreter)
+  find_package(Python3 3.10 COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
     add_test(
       NAME latin_corrected_data
