@@ -370,23 +370,32 @@ static void check_compounds(morpheus_context *context)
   assert(gives(context,"transfero","translatus",NULL,&options));
   assert(gives(context,"absum","abfuit",NULL,&options));
   assert(!gives(context,"absum","absfuit",NULL,&options));
-  /* red- and prod- before a vowel, and nothing that Latin does not write. */
+  /*
+   * red- and prod- before a vowel, and trans- before eo. Analysis also reads
+   * what Latin does not write, reit and traitum: other spellings.
+   */
   assert(gives(context,"redeo","redit",NULL,NULL));
   assert(gives(context,"prodeo","prodit",NULL,NULL));
-  assert(!gives(context,"redeo","reit",NULL,NULL));
-  assert(!gives(context,"prodeo","proit",NULL,NULL));
+  assert(gives(context,"redeo","reit",NULL,NULL));
+  assert(!gives(context,"redeo","reit",NULL,&options));
+  assert(gives(context,"prodeo","proit",NULL,NULL));
+  assert(!gives(context,"prodeo","proit",NULL,&options));
   assert(gives(context,"transeo","transiit",NULL,NULL));
-  assert(!gives(context,"transeo","traiit",NULL,NULL));
-  assert(!gives(context,"transeo","traitum",NULL,NULL));
+  assert(gives(context,"transeo","traitum",NULL,NULL));
+  assert(!gives(context,"transeo","traitum",NULL,&options));
   /* A stem for compounds only: rigo is no form of rego, corrigo is one of
      corrigo. */
   assert(!gives(context,"rego","rigit",NULL,NULL));
   assert(gives(context,"corrigo","corrigit",NULL,NULL));
   assert(gives(context,"corrigo","correxit",NULL,NULL));
-  /* Stems marked no_comp, which some compounds keep. */
-  assert(gives(context,"circumdo","circumdedit",NULL,NULL));
-  assert(gives(context,"abdo","abdidit",NULL,NULL));
-  assert(!gives(context,"abdo","abdedit",NULL,NULL));
+  /* Stems marked no_comp, which some compounds keep: analysis reads all. */
+  assert(gives(context,"circumdo","circumdedit",NULL,&options));
+  assert(gives(context,"abdo","abdidit",NULL,&options));
+  assert(gives(context,"abdo","abdedit",NULL,NULL));
+  assert(!gives(context,"abdo","abdedit",NULL,&options));
+  /* The active perfect of deponents, which analysis and late texts have. */
+  assert(gives(context,"causor","causavi",NULL,&options));
+  assert(!gives(context,"causor","causat",NULL,NULL));
   assert(gives(context,"supergredior","supergreditur",NULL,NULL) ||
          gives(context,"supergredior","supergraditur",NULL,NULL));
   /* Entries that analysis does not reach, the list not being in order. */

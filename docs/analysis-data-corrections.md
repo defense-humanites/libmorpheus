@@ -475,6 +475,7 @@ readings instead of 172,593.
   *tradedisse*: the reading is useful.
 - **The active perfect of deponents**, *iuravit* under *juror*. Late texts have
   *causavi*, *testificaverunt*.
+  Generation, the inverse of analysis, gives these two kinds of perfect too.
 - ***fieri*** has the label of its ending, passive.
 - **Quantities and vocabulary.** A wrong vowel length does not stop an analysis,
   and belongs with scansion. Words that are missing, such as *salem*,

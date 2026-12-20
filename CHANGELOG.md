@@ -34,6 +34,9 @@ the corpus.
   - A compound has the forms that its name spells (*affert*) and, as preverb
     variants, which a flag leaves out, the other spellings that the analyzer reads
     (*adfert*).
+  - It is the inverse of analysis, like Greek generation: it also returns the active
+    perfect of deponents (*causavi*, from *causor*), which late texts have, and, as
+    other spellings, *abdedit* for *abdidit* or *traitum* for *transitum*.
   - Like Greek generation, it is experimental, and not a paradigm to learn from.
 
 ### Fixed

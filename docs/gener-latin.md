@@ -24,8 +24,8 @@ published files, so that the data package obtains the same bytes;
 `test/gener-latin-published-sources.cmake` undoes the corrections for the tests.
 
 The index has 58,529 keys, 60,020 blocks, and 77,068 records. CI prepares it
-twice, and freezes the SHA-256 of the prepared corpus (`cfbd3593…`) and of the
-index (`bc6c71d0…`).
+twice, and freezes the SHA-256 of the prepared corpus (`c099861c…`) and of the
+index (`a90c1f6f…`).
 
 ### Exceptions and patches
 
@@ -111,11 +111,19 @@ the name, when it ends as Latin verbs are cited (-*o*, -*or*, -*m*, -*t*, -*tur*
 
 **Stems that compounds change.** The data mark `no_comp` the stems of the simple
 verb that its compounds replace (*caedo*, but *incido*; *dedi*, but *abdidi*). The
-engine reads this key as "no comparison", so that analysis accepts *abdedit* too.
-Generation follows the intention of the mark, except in the compounds that keep
-the simple verb: those of *circum*, *ante* and *super* (*circumdedi*), and, for the
-other stems than the perfect, those whose name keeps it (*percaedo*,
+engine reads this key as "no comparison", so that analysis accepts *abdedit* too,
+and the charters of Tuscia write *tradedisse*. Generation returns these forms with
+the other spellings of the compound, which
+`MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves out, except in the compounds
+that keep the simple verb: those of *circum*, *ante* and *super* (*circumdedi*), and,
+for the other stems than the perfect, those whose name keeps it (*percaedo*,
 *supergredior*).
+
+**The active perfect of deponents.** Analysis reads *causavi* under *causor*,
+because the perfect stem of a deponent has no mark, and late texts have such forms:
+*causavi*, *recordavimus*, *testificaverunt*. Generation returns them, with the
+active voice. Other active forms, such as *sequunt*, come where the data give the
+verb an active stem.
 
 ## The spelling of the preverbs
 
@@ -130,19 +138,12 @@ stems of its own in the index, as *asto*, keeps the spellings that these give.
 
 Each spelling goes through the rule by which analysis recognizes a preverb
 (`CombPbStemL()` in `preverb2.c`): generation writes none that analysis would
-not read. Three rules are its own:
-
-- *redeo* and *prodeo* have no form in *ree-* or *proe-*;
-- *trans* before *eo* is never *tra-*: analysis reads *traitum* as *transitum*,
-  but no one writes it;
-- a verb takes one preverb. Analysis reads no more.
+not read. Analysis also reads spellings that no one writes, *reit* as *redit* and
+*traitum* as *transitum*: they are among the other spellings. A verb takes one
+preverb, since analysis reads no more.
 
 ## What is left out
 
-- **The active perfect of deponents.** Analysis reads *iuravit* under *juror*,
-  because the perfect stem of a deponent has no mark. Generation does not give
-  it. Other active forms, such as *sequunt*, come where the data give the verb an
-  active stem.
 - **The movable nu** that the Greek index adds to some endings, and that the
   published Latin one also has by mistake (*sin* under *si*).
 - **Enclitics**: *virumque* is not a form of *vir*.
@@ -173,8 +174,8 @@ corrected data, generation gives them all. The test `latin_generation` requires
 each of them, and requires that analysis read every form of these lemmas.
 
 **From the form to the lemma.** The names of the index and those of the published
-list of compounds, 58,988 in all, give 5,376,546 forms. Analysis
-reads 5,374,799 of them (99.97 %) under the same lemma, its hyphens apart, with
+list of compounds, 58,988 in all, give 5,412,615 forms. Analysis
+reads 5,410,868 of them (99.97 %) under the same lemma, its hyphens apart, with
 the same features. The 1,747 others are all known:
 
 | Forms | Lemma | Reason |
@@ -191,20 +192,20 @@ were analyzed, and each reading looked for among the forms of its lemma:
 
 | Corpus | Words read | Words with a generated reading | Readings generated |
 | --- | ---: | ---: | ---: |
-| Caesar, *De bello Gallico* | 6,151 | 100.00 % | 99.99 % |
-| Cicero, *Ad Atticum*, *De officiis* | 10,362 | 100.00 % | 99.91 % |
-| Latin Dependency Treebank, without Caesar | 18,987 | 99.99 % | 99.95 % |
-| UD Latin-ITTB, Thomas Aquinas | 17,684 | 99.99 % | 99.97 % |
-| UD Latin-LLCT, charters of Tuscia | 4,275 | 99.79 % | 99.78 % |
-| UD Latin-UDante, Dante | 10,718 | 99.98 % | 99.95 % |
-| UD Latin-CIRCSE, Seneca, Tacitus, and others | 10,115 | 100.00 % | 99.96 % |
+| Caesar, *De bello Gallico* | 6,151 | 100.00 % | 100.00 % |
+| Cicero, *Ad Atticum*, *De officiis* | 10,362 | 100.00 % | 100.00 % |
+| Latin Dependency Treebank, without Caesar | 18,987 | 99.99 % | 99.99 % |
+| UD Latin-ITTB, Thomas Aquinas | 17,684 | 100.00 % | 100.00 % |
+| UD Latin-LLCT, charters of Tuscia | 4,275 | 100.00 % | 99.99 % |
+| UD Latin-UDante, Dante | 10,718 | 100.00 % | 100.00 % |
+| UD Latin-CIRCSE, Seneca, Tacitus, and others | 10,115 | 100.00 % | 100.00 % |
 
 The five last are the [corpora](latin-annotated-corpora.md#the-corpora) of the Latin
 research, at the same revisions. They were opened once the rules of generation were
 settled, and gave 99.38 to 99.65 % with the data of then. They are no longer unseen:
 the effect of the three corrections was measured on them, and decided a few
-cases. Most of the readings that are still missing are the active perfects of
-deponents, which generation leaves out. These figures compare generation with
+cases. Seven readings of 233,718 are still missing: *Cyclops*, *Iesu*, *complexa*
+under `con-flexo`, and *perplexa* under `per-flexo`. These figures compare generation with
 analysis: they do not say whether analysis is right.
 
 ## Report to the publishers
