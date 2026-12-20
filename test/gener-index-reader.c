@@ -86,20 +86,25 @@ main(int argc, char **argv)
 	size_t record_offset;
 	size_t string_offset;
 
-	assert(argc == 2 || argc == 5);
+	/* INDEX [LEMMAS BLOCKS RECORDS [LEMMA]] ; LEMMA makes the index Latin. */
+	assert(argc == 2 || argc == 5 || argc == 6);
 	assert(morpheus_gener_index_open_file("missing-gener-index",&index) ==
 	       MORPHEUS_GENER_INDEX_IO_ERROR);
 	assert(!index);
 	assert(morpheus_gener_index_open_file(argv[1],&index) ==
 	       MORPHEUS_GENER_INDEX_OK);
-	if (argc == 5) {
+	assert(morpheus_gener_index_language(index) ==
+	       (argc == 6 ? MORPHEUS_GENER_LANGUAGE_LATIN :
+	                    MORPHEUS_GENER_LANGUAGE_GREEK));
+	if (argc >= 5) {
 		assert(morpheus_gener_index_lemma_count(index) ==
 		       (uint64_t)strtoull(argv[2],NULL,10));
 		assert(morpheus_gener_index_block_count(index) ==
 		       (uint64_t)strtoull(argv[3],NULL,10));
 		assert(morpheus_gener_index_record_count(index) ==
 		       (uint64_t)strtoull(argv[4],NULL,10));
-		assert(morpheus_gener_index_lookup(index,"lo/gos",&lemma) ==
+		assert(morpheus_gener_index_lookup(index,
+		           argc == 6 ? argv[5] : "lo/gos",&lemma) ==
 		       MORPHEUS_GENER_INDEX_OK);
 		morpheus_gener_index_close(index);
 		return 0;
@@ -151,6 +156,17 @@ main(int argc, char **argv)
 	assert_invalid(changed,size);
 	memcpy(changed,file,size);
 	put_u32(changed + 8,2);
+	assert_invalid(changed,size);
+	memcpy(changed,file,size);
+	put_u32(changed + 12,MORPHEUS_GENER_LANGUAGE_LATIN);
+	assert(morpheus_gener_index_open_memory(changed,size,&index) ==
+	       MORPHEUS_GENER_INDEX_OK);
+	assert(morpheus_gener_index_language(index) ==
+	       MORPHEUS_GENER_LANGUAGE_LATIN);
+	morpheus_gener_index_close(index);
+	put_u32(changed + 12,0);
+	assert_invalid(changed,size);
+	put_u32(changed + 12,3);
 	assert_invalid(changed,size);
 	memcpy(changed,file,size);
 	changed[56] = 1;

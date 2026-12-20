@@ -12,6 +12,8 @@
 #include <gkstring.h>
 
 #include "../src/gener/derivation.h"
+#include "../src/includes/prntflags.h"
+#include "../src/morphlib/setlang.proto.h"
 
 #define LINE_CAPACITY 8192u
 
@@ -459,7 +461,7 @@ expand_request(prepare_state *state, const char *request, const char *path,
 		report_errno("cannot finalize derivation",path);
 		return 0;
 	}
-	if (expanded != 1) {
+	if (expanded < 1) {
 		fprintf(stderr,
 		        "morpheus-gener-prepare: %s:%llu: derivation %s produced no record\n",
 		        path,line_number,state->derivation_type);
@@ -563,6 +565,25 @@ lemma_has_record(const prepare_state *state, const char *record, size_t size)
 	return 0;
 }
 
+/* Append the lines of records that the lemma does not have yet. */
+static int
+append_new_records(prepare_state *state, const char *records, size_t size)
+{
+	const char *end = records + size;
+
+	while (records != end) {
+		const char *line_end = memchr(records,'\n',(size_t)(end - records));
+		size_t length = line_end ? (size_t)(line_end - records) + 1
+		                         : (size_t)(end - records);
+
+		if (!lemma_has_record(state,records,length) &&
+		    !append_bytes(state->output,records,length))
+			return 0;
+		records += length;
+	}
+	return 1;
+}
+
 /*
  * Whether a part can carry the voice that the :de: keys fix for the whole
  * group. An active group has no perfect middle-passive, aorist passive or
@@ -640,8 +661,7 @@ finish_lemma(prepare_state *state, const char *path)
 				free(record);
 				return 0;
 			}
-			if (expanded == 1 && !lemma_has_record(state,record,size) &&
-			    !append_bytes(state->output,record,size)) {
+			if (!append_new_records(state,record,size)) {
 				fprintf(stderr,"morpheus-gener-prepare: out of memory\n");
 				free(record);
 				return 0;
@@ -749,7 +769,7 @@ apply_exception(prepare_state *state, source_exception *exception,
 		break;
 	case EXCEPTION_INVALID_RECORD:
 		if (!is_generation_record(content) ||
-		    (content[4] != ' ' && content[4] != '\t'))
+		    (content[4] && content[4] != ' ' && content[4] != '\t'))
 			return 0;
 		break;
 	case EXCEPTION_ORPHAN_CONTINUATION:
@@ -1022,6 +1042,44 @@ write_line(prepared_buffer *output, const char *line)
 	       append_bytes(output,"\n",1);
 }
 
+/*
+ * The Latin sources write the perfect of amo, peto or fleo with its v:
+ * `:vs:peti_v perfstem`. The makefile of the Latin stemlib rewrites such a
+ * record before it expands and indexes it,
+ *
+ *     perl -pe 's/([a-z])([aei])_v[ \t]+perfstem/$1\t$2vperf/g;'
+ *
+ * to `:vs:pet ivperf`, whose endings also have the contracted forms (petisti,
+ * petisse). This does the same, so that generation has the stems of analysis.
+ */
+static void
+rewrite_latin_perfect(char *content)
+{
+	static const char type[] = "perfstem";
+	char *cursor = content;
+
+	while ((cursor = strstr(cursor,"_v")) != NULL) {
+		char *keys = cursor + 2 + strspn(cursor + 2," \t");
+
+		if (cursor - content >= 2 && keys != cursor + 2 &&
+		    strchr("aei",cursor[-1]) &&
+		    cursor[-2] >= 'a' && cursor[-2] <= 'z' &&
+		    !strncmp(keys,type,sizeof type - 1)) {
+			char vowel = cursor[-1];
+			char *rest = keys + sizeof type - 1;
+
+			/* "a_v perfstem" is longer than "\tavperf". */
+			cursor[-1] = '\t';
+			cursor[0] = vowel;
+			memcpy(cursor + 1,"vperf",5);
+			memmove(cursor + 6,rest,strlen(rest) + 1);
+			cursor += 6;
+		} else {
+			cursor += 2;
+		}
+	}
+}
+
 static int
 prepare_file(prepare_state *state, exception_set *exceptions,
              patch_set *patches, const char *path)
@@ -1113,6 +1171,9 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 				continue;
 			}
 		}
+
+		if (cur_lang() == LATIN)
+			rewrite_latin_perfect(content);
 
 		if (!strncmp(content,":le:",4)) {
 			char *lemma = trim(content + 4);
@@ -1415,6 +1476,7 @@ main(int argc, char **argv)
 	patch_set patches = { 0 };
 	patch_set *active_patches = NULL;
 	const char *output_path;
+	const char *language = NULL;
 	int input;
 	int result = EXIT_FAILURE;
 
@@ -1442,6 +1504,13 @@ main(int argc, char **argv)
 			if (!load_patches(&patches,argv[++input]))
 				goto finish;
 			active_patches = &patches;
+		} else if (!strcmp(argv[input],"--language") && input + 1 < argc &&
+		           !language) {
+			language = argv[++input];
+			if (!strcmp(language,"latin"))
+				set_lang(LATIN);
+			else if (strcmp(language,"greek"))
+				goto usage;
 		} else {
 			goto usage;
 		}
@@ -1455,10 +1524,16 @@ main(int argc, char **argv)
 		        "morpheus-gener-prepare: --historical reads the sources unpatched; it cannot be combined with --patches\n");
 		goto finish;
 	}
+	/* No Latin index was ever built that way: do_conj had no "full" mode. */
+	if (state.historical && cur_lang() == LATIN) {
+		fprintf(stderr,
+		        "morpheus-gener-prepare: --historical is the preparation of the Greek sources\n");
+		goto finish;
+	}
 	if (argc - input < 2) {
 usage:
 		fprintf(stderr,
-		        "usage: morpheus_gener_source_preparer [--historical] [--exceptions MANIFEST] [--patches MANIFEST] OUTPUT INPUT...\n");
+		        "usage: morpheus_gener_source_preparer [--language greek|latin] [--historical] [--exceptions MANIFEST] [--patches MANIFEST] OUTPUT INPUT...\n");
 		goto finish;
 	}
 	output_path = argv[input++];

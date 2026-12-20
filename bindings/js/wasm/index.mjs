@@ -93,8 +93,8 @@ export const MorpheusCompatFlag = Object.freeze({
  * Files that `open()` requires under `<root>/<Language>/`. The analyzer also
  * reads lazily, by stem class and analysis path: `endtables/out/*.out`,
  * `derivs/indices/derivind`, `stemsrc/vbs.cmp.ml` (compound verbs) and
- * `stemsrc/lemlist` (dictionary entries); Greek generation reads
- * `<root>/gener.index`.
+ * `stemsrc/lemlist` (dictionary entries); generation reads
+ * `<root>/gener.index` for Greek and `<root>/Latin/gener.index` for Latin.
  */
 export const REQUIRED_STEMLIB_FILES = Object.freeze({
   common: Object.freeze([
@@ -468,8 +468,9 @@ export class MorpheusContext {
   }
 
   /**
-   * Generate Greek Beta Code forms for one lemma (experimental). Requires
-   * `<root>/gener.index`.
+   * Generate the forms of one Greek (Beta Code) or Latin lemma
+   * (experimental). Requires `<root>/gener.index` for Greek and
+   * `<root>/Latin/gener.index` for Latin.
    */
   generate(lemma, options = {}) {
     const context = this.#require();

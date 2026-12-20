@@ -145,7 +145,14 @@ static void copy_generation(
 
 static morpheus_status ensure_generation_service(morpheus_context *context)
 {
-  static const char suffix[]="/gener.index";
+  /*
+   * The Greek index is at the root of the stem library, where data packages
+   * have put it since the first; the Latin one is with the Latin files, so
+   * that both can be in one library.
+   */
+  const int latin=context->language == LATIN;
+  const char *suffix=latin ? "/Latin/gener.index" : "/gener.index";
+  const size_t suffix_size=strlen(suffix)+1;
   morpheus_gener_index *index=NULL;
   morpheus_generation_service *service=NULL;
   morpheus_gener_index_status index_status;
@@ -156,18 +163,24 @@ static morpheus_status ensure_generation_service(morpheus_context *context)
 
   if(context->public_generation_service) return(MORPHEUS_OK);
   /* Without the list of compound verbs, a compound would have no form. */
-  status=morpheus_validate_stemlib_file(context->stemlib_path,"Greek",CMPVBLIST);
+  status=morpheus_validate_stemlib_file(context->stemlib_path,
+                                        latin ? "Latin" : "Greek",CMPVBLIST);
   if(status != MORPHEUS_OK) return(status);
   root_length=strlen(context->stemlib_path);
-  if(root_length > SIZE_MAX-sizeof suffix) return(MORPHEUS_INPUT_TOO_LONG);
-  path=malloc(root_length+sizeof suffix);
+  if(root_length > SIZE_MAX-suffix_size) return(MORPHEUS_INPUT_TOO_LONG);
+  path=malloc(root_length+suffix_size);
   if(!path) return(MORPHEUS_NO_MEMORY);
   memcpy(path,context->stemlib_path,root_length);
-  memcpy(path+root_length,suffix,sizeof suffix);
+  memcpy(path+root_length,suffix,suffix_size);
   index_status=morpheus_gener_index_open_file(path,&index);
   free(path);
   if(index_status == MORPHEUS_GENER_INDEX_NO_MEMORY) return(MORPHEUS_NO_MEMORY);
   if(index_status != MORPHEUS_GENER_INDEX_OK) return(MORPHEUS_STEMLIB_ERROR);
+  if(morpheus_gener_index_language(index) !=
+     (latin ? MORPHEUS_GENER_LANGUAGE_LATIN : MORPHEUS_GENER_LANGUAGE_GREEK)) {
+    morpheus_gener_index_close(index);
+    return(MORPHEUS_STEMLIB_ERROR);
+  }
   service_status=morpheus_generation_service_create_at_path(
       index,context->stemlib_path,&service);
   if(service_status != MORPHEUS_GENERATION_OK) {
@@ -217,7 +230,8 @@ morpheus_status morpheus_generate(
 
   if(!context || !lemma || !result) return(MORPHEUS_INVALID_ARGUMENT);
   *result=NULL;
-  if(context->language != GREEK) return(MORPHEUS_INVALID_ARGUMENT);
+  if(context->language != GREEK && context->language != LATIN)
+    return(MORPHEUS_INVALID_ARGUMENT);
   status=validate_options(options,&limit);
   if(status != MORPHEUS_OK) return(status);
   if(!length) return(MORPHEUS_INVALID_ARGUMENT);

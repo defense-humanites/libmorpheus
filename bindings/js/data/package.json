@@ -49,6 +49,7 @@
     "internal/data-internal.js",
     "internal/data-manifest.js",
     "internal/gener-index.js",
+    "internal/gener-latin-manifest.js",
     "internal/gener-manifest.js",
     "internal/gener-preparer.mjs",
     "internal/gener-runtime.js",

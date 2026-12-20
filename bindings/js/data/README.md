@@ -42,8 +42,8 @@ installed.
 # Greek, with the index that generation needs
 npx @libmorpheus/data --dataset alpheios --with-gener --output ./morpheus-data
 
-# Latin, the files that the library reads, with their list
-npx @libmorpheus/data --dataset perseids --languages lat \
+# Latin, the files that the library reads, with the index and their list
+npx @libmorpheus/data --dataset perseids --languages lat --with-gener \
   --subset runtime --manifest --output ./latin-data
 ```
 
@@ -52,11 +52,11 @@ jsr:@libmorpheus/data`.
 
 | Option | Effect |
 | --- | --- |
-| `--dataset <alpheios\|perseids>` | `alpheios`: Greek, for analysis and generation. `perseids`: Greek and Latin, for analysis. |
+| `--dataset <alpheios\|perseids>` | `alpheios`: Greek, for analysis and generation. `perseids`: Greek and Latin, for analysis, and Latin for generation. |
 | `--output <directory>` | The directory to create. An existing one is refused. |
 | `--languages <grc,lat>` | Keeps only these languages. |
 | `--subset <full\|runtime>` | `full`, the default, writes every file of the languages kept; `runtime`, only those that the library reads. |
-| `--with-gener` | Prepares the index for generation, with `alpheios`. |
+| `--with-gener` | Prepares the index for generation: Greek with `alpheios`, Latin with `perseids`. |
 | `--no-corrections` | Writes the data exactly as their publisher has them. By default, [a few errors](https://github.com/defense-humanites/libmorpheus/blob/main/docs/analysis-data-corrections.md) of `alpheios`, and of the Latin of `perseids`, are corrected. |
 | `--manifest` | Also writes `stemlib-manifest.json`, the list of the files, with their sizes and digests. |
 
@@ -80,7 +80,7 @@ console.log(receipt.subset.count, receipt.source.revision);
 | Dataset | Source | Languages | Generation |
 | --- | --- | --- | --- |
 | `alpheios` | [alpheios-project/morpheus](https://github.com/alpheios-project/morpheus) at `4632415` | Greek | experimental |
-| `perseids` | [perseids-tools/morpheus](https://github.com/perseids-tools/morpheus) at `ab6898f` | Greek, Latin | no |
+| `perseids` | [perseids-tools/morpheus](https://github.com/perseids-tools/morpheus) at `ab6898f` | Greek, Latin | experimental, for Latin |
 
 They stay under the terms of their publishers: read
 [Licensing](https://libmorpheus.humanites.fr/reference/licensing) before you

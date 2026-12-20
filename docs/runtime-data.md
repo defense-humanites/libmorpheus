@@ -58,7 +58,7 @@ documents it.
 | ----------------------- | -------------------------------------------------- | ----------------------- | -------------------------------- |
 | Analysis                | `stemlib/`                                         | Ancient Greek and Latin | Not required                     |
 | Reference analysis      | `vendor/alpheios-morpheus/dist/stemlib`            | Ancient Greek           | Not required                     |
-| Experimental generation | Prepared directory described below                 | Ancient Greek           | Included after local preparation |
+| Experimental generation | Prepared directories described below               | Ancient Greek and Latin | Included after local preparation |
 
 Either dataset can be acquired without Git or a C toolchain. For Greek and
 Latin analysis:
@@ -128,6 +128,27 @@ and `@libmorpheus/data` 0.2.0 prepare
 drops the compound-only stems. Native releases up to 0.4.6 and
 `@libmorpheus/data` 0.1.0 prepare the historical index,
 `5aa76d8c86c54af5121a3cce506ecaa57d14c6667ac0f091efd164ddfa9822d6`.
+
+## Prepare Latin generation data
+
+With the Perseids dataset, `--with-gener` prepares the Latin index, from the same
+download:
+
+```sh
+npx @libmorpheus/data --dataset perseids --languages lat --with-gener \
+  --output ./morpheus-latin-data
+```
+
+It writes `Latin/gener.index`, whose SHA-256 is:
+
+```text
+092e52adb8aba5d626abe7e2d9ec3da3f486d4c68bfc624e3b38b2a1c6765aad
+```
+
+`morpheus-latin-data` serves both analysis and experimental generation. Native
+releases before 0.9.0 do not read this index. The Python command installs it with
+`--gener-index`, with the same dataset. See
+[Latin generation](gener-latin.md).
 
 The native preparer and index builder remain internal build-time programs. The
 data package exposes only the acquisition operation; its WebAssembly preparer

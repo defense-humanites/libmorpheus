@@ -3,14 +3,14 @@
 # Generation index format
 
 This document specifies version 1 of the deterministic offline index used to
-map a Greek lemma to the source records consumed by the inherited generation
+map a Greek or Latin lemma to the source records consumed by the inherited generation
 core. The index is a build artifact, not a public ABI structure. Readers must
 validate every count, offset, reserved field, and checksum before exposing any
 entry to the runtime.
 
 ## Input contract
 
-`morpheus_gener_index_builder OUTPUT INPUT...` reads stem-source files in the
+`morpheus_gener_index_builder [--language greek|latin] OUTPUT INPUT...` reads stem-source files in the
 order supplied on the command line. It recognizes lemma blocks beginning with
 `:le:` and retains these generation records:
 
@@ -55,8 +55,8 @@ byte representation; records retain source order within each block.
 
 All integers are unsigned little-endian values. All offsets in lemma and record
 entries are relative to the beginning of the string table. Strings are
-NUL-terminated byte strings. Version 1 uses Greek Beta Code and does not permit
-embedded NUL bytes.
+NUL-terminated byte strings. Version 1 uses Greek Beta Code, or Latin letters,
+and does not permit embedded NUL bytes.
 
 The file consists of a 64-byte header followed by four contiguous payload
 sections:
@@ -72,7 +72,7 @@ sections:
 | ---: | ---: | --- |
 | 0 | 8 | ASCII magic `MORPHGEN`. |
 | 8 | 4 | Format version, currently 1. |
-| 12 | 4 | Language identifier, 1 for Greek. |
+| 12 | 4 | Language identifier: 1 for Greek, 2 for Latin. |
 | 16 | 8 | Lemma-entry count. |
 | 24 | 8 | Block-entry count. |
 | 32 | 8 | Record-entry count. |
@@ -85,6 +85,10 @@ The expected file size is exactly:
 ```text
 64 + lemma_count * 24 + block_count * 16 + record_count * 24 + string_bytes
 ```
+
+The Greek index is read from `gener.index`, at the root of the stem library, and
+the Latin one from `Latin/gener.index`. Readers before native release 0.9.0 refuse
+a Latin index, and a context refuses the index of another language.
 
 ### Lemma entry
 

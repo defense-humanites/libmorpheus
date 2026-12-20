@@ -4,7 +4,8 @@
 
 This document freezes the source universe from which the first complete Greek
 generation index will be prepared. It records selection and provenance; it does
-not make the raw stem sources a runtime dependency.
+not make the raw stem sources a runtime dependency. The Latin corpus is in
+[Latin generation](gener-latin.md#the-corpus).
 
 ## Pinned source
 

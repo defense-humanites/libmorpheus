@@ -29,6 +29,9 @@ DATA_MANIFEST_FILE = "stemlib-manifest.json"
 #: pinned Alpheios and Perseids revisions (``gener.index``). The Python package
 #: does not prepare the index itself; it verifies and installs one.
 GENER_INDEX_SHA256 = "ddd173ed643060acb93cb21396944f602b8669cd8994786f797990e2e7bbe9c3"
+#: The same for the Latin index, prepared from the pinned Perseids revision
+#: (``Latin/gener.index``).
+LATIN_GENER_INDEX_SHA256 = "092e52adb8aba5d626abe7e2d9ec3da3f486d4c68bfc624e3b38b2a1c6765aad"
 
 
 @dataclass(frozen=True)
@@ -107,6 +110,8 @@ class Dataset:
     languages: tuple[str, ...]
     generation: bool
     corrections: Corrections | None = None
+    #: The language of the generation index that goes with the dataset.
+    generation_language: str = "grc"
 
 
 _ALPHEIOS_REVISION = "4632415fe93c85e9fdca47a0c5a13f31385f0023"
@@ -169,7 +174,8 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
         license_path="LICENSE",
         license_sha256="1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
         languages=("grc", "lat"),
-        generation=False,
+        generation=True,
+        generation_language="lat",
         corrections=Corrections(
             names=("latin-classes-without-endings", "latin-unknown-classes", "latin-mislabeled-records", "latin-empty-stem"),
             source_prefix="stemlib/Latin/",
@@ -194,11 +200,18 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
 #: Stemlib directory of each ISO 639-3 language code the datasets declare.
 LANGUAGE_DIRECTORIES: MappingProxyType[str, str] = MappingProxyType({"grc": "Greek", "lat": "Latin"})
 
+#: Path and pinned digest of the generation index of each language. The Greek
+#: one is at the stemlib root, where it was before there was another.
+GENERATION_INDICES: MappingProxyType[str, tuple[str, str]] = MappingProxyType({
+    "grc": ("gener.index", GENER_INDEX_SHA256),
+    "lat": ("Latin/gener.index", LATIN_GENER_INDEX_SHA256),
+})
+
 # The subset of a stemlib that the libmorpheus runtime reads: what open()
 # validates (the rule tables, the stem indices and their pre-index sidecars,
 # the ending and derivation indices) plus what analysis and generation read
 # lazily (the ending tables by stem class, the compound verb list, the
-# dictionary entries, and gener.index at the stemlib root).
+# dictionary entries, and the generation indices).
 _RUNTIME_FILE = re.compile(
     r"^(?:rule_files/[^/]+|steminds/(?:nomind|vbind)(?:\.lindex)?"
     r"|endtables/(?:indices|out)/[^/]+|derivs/indices/derivind"
@@ -225,8 +238,10 @@ def is_language_file(path: str, languages: tuple[str, ...] | list[str]) -> bool:
 def is_runtime_file(path: str, languages: tuple[str, ...] | list[str]) -> bool:
     """Whether ``path`` (relative to the stemlib root) is read at run time
     for one of ``languages``."""
-    if path == "gener.index":
+    if path == GENERATION_INDICES["grc"][0]:
         return True
+    if path == GENERATION_INDICES["lat"][0]:
+        return "lat" in languages
     return _language_of(path) in languages and _RUNTIME_FILE.match(path.partition("/")[2]) is not None
 
 
@@ -253,8 +268,10 @@ __all__ = [
     "DATA_MANIFEST_FILE",
     "DATA_RECEIPT_FILE",
     "Dataset",
+    "GENERATION_INDICES",
     "GENER_INDEX_SHA256",
     "LANGUAGE_DIRECTORIES",
+    "LATIN_GENER_INDEX_SHA256",
     "MORPHEUS_DATA_SCHEMA_VERSION",
     "MORPHEUS_MANIFEST_SCHEMA_VERSION",
     "MORPHEUS_NATIVE_ABI_VERSION",

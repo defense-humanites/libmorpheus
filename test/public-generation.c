@@ -1086,13 +1086,15 @@ int main(int argc, char **argv)
   assert(!result);
   morpheus_close(context);
   {
-    morpheus_config latin={
-      MORPHEUS_ABI_VERSION,sizeof latin,argv[2],MORPHEUS_LANGUAGE_LATIN
+    morpheus_config other={
+      MORPHEUS_ABI_VERSION,sizeof other,argv[2],MORPHEUS_LANGUAGE_LATIN
     };
+    /* Latin needs its index, as Greek does. */
     context=NULL;
-    assert(morpheus_open(&latin,&context)==MORPHEUS_OK);
+    assert(morpheus_open(&other,&context)==MORPHEUS_OK);
     assert(morpheus_generate(context,(const uint8_t *)"amo",3,NULL,&result)==
-           MORPHEUS_INVALID_ARGUMENT);
+           MORPHEUS_STEMLIB_ERROR);
+    assert(!result);
     morpheus_close(context);
   }
   check_relative_path(argv[1]);

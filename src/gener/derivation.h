@@ -17,10 +17,10 @@
 
 /*
  * Expand one historical principal-part request into one explicit generation
- * record. The rule tables are resolved through the active MORPHLIB context.
+ * record, or, in Latin, into one for each rule that matches. The rule tables are resolved through the active MORPHLIB context.
  * flags is 0 or MORPHEUS_GENER_EXPAND_CORRECTED.
  *
- * Returns 1 when a rule produced a record, 0 when no rule matched, and -1 on
+ * Returns the number of records produced, 0 when no rule matched, and -1 on
  * malformed input, I/O failure, or allocation failure.
  */
 int morpheus_gener_expand_derivation(FILE *output, const char *stem,

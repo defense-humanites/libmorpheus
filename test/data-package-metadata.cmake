@@ -115,7 +115,8 @@ set(expected_files
     LICENSE LICENSES NOTICE README.md data.d.ts data.js
     internal/analysis-corrections.js
     internal/archive.js internal/data-internal.js internal/data-manifest.js
-    internal/gener-index.js internal/gener-manifest.js
+    internal/gener-index.js internal/gener-latin-manifest.js
+    internal/gener-manifest.js
     internal/gener-preparer.mjs internal/gener-runtime.js
     internal/main-module.js internal/runtime-subset.js internal/version.js)
 string(JSON files_length LENGTH "${package}" files)

@@ -10,7 +10,7 @@ import { RULES } from "./analysis-corrections.js";
 import { parseTarArchive } from "./archive.js";
 import { MORPHEUS_DATA_SCHEMA_VERSION, MORPHEUS_DATASETS } from "./data-manifest.js";
 import { prepareGenerIndex } from "./gener-runtime.js";
-import { isLanguageFile, isRuntimeFile, LANGUAGE_DIRECTORIES, selectLanguages } from "./runtime-subset.js";
+import { GENERATION_INDICES, isLanguageFile, isRuntimeFile, LANGUAGE_DIRECTORIES, selectLanguages } from "./runtime-subset.js";
 import { MORPHEUS_DATA_VERSION } from "./version.js";
 
 const gunzipAsync = promisify(gunzip);
@@ -204,8 +204,11 @@ export async function acquireMorpheusDataWithDependencies(options, dependencies)
   const subset = options.subset ?? "full";
   if (subset !== "full" && subset !== "runtime") throw new TypeError(`unsupported subset: ${subset}`);
   const languages = selectLanguages(options.languages, definition.languages);
-  if (options.withGener && !languages.includes("grc")) {
-    throw new TypeError("--with-gener requires Greek among the selected languages");
+  const generationLanguage = options.withGener ? definition.generationLanguage : null;
+  if (options.withGener && !languages.includes(generationLanguage)) {
+    throw new TypeError(
+      `--with-gener requires ${LANGUAGE_DIRECTORIES[generationLanguage]} among the selected languages of ${definition.name}`,
+    );
   }
   const output = resolve(options.output);
   if (await pathExists(output)) throw new Error(`output path already exists: ${output}`);
@@ -220,22 +223,28 @@ export async function acquireMorpheusDataWithDependencies(options, dependencies)
     let indexSha256 = null;
     let supportSource = null;
     if (options.withGener) {
+      // The corpora are pinned on the data as published, whatever was
+      // corrected above. Alpheios does not publish the tables that expand its
+      // Greek derivations; those of Perseids, which has its own, are read.
+      let supportFiles = dataset.files;
       const supportDefinition = dependencies.datasets.perseids;
-      if (supportDefinition === undefined) {
-        throw new Error("Perseids support dataset is unavailable");
+      if (definition !== supportDefinition) {
+        if (supportDefinition === undefined) {
+          throw new Error("Perseids support dataset is unavailable");
+        }
+        supportFiles = extractArchiveDataset(
+          await downloadArchive(supportDefinition, dependencies.fetch),
+          supportDefinition,
+        ).files;
+        supportSource = {
+          repository: supportDefinition.repository,
+          revision: supportDefinition.revision,
+          archiveUrl: supportDefinition.archiveUrl,
+        };
       }
-      const supportDataset = extractArchiveDataset(
-        await downloadArchive(supportDefinition, dependencies.fetch),
-        supportDefinition,
-      );
-      const index = await prepareGenerIndex(dataset.files, supportDataset.files, sha256);
+      const index = await prepareGenerIndex(generationLanguage, dataset.files, supportFiles, sha256);
       indexSha256 = sha256(index);
-      written.set("gener.index", index);
-      supportSource = {
-        repository: supportDefinition.repository,
-        revision: supportDefinition.revision,
-        archiveUrl: supportDefinition.archiveUrl,
-      };
+      written.set(GENERATION_INDICES[generationLanguage], index);
     }
     await writeFiles(written, output);
     await writeFile(join(output, "UPSTREAM-LICENSE"), dataset.license, { flag: "wx" });
@@ -256,6 +265,7 @@ export async function acquireMorpheusDataWithDependencies(options, dependencies)
       generation: {
         experimental: true,
         available: options.withGener === true,
+        language: generationLanguage,
         indexSha256,
         supportSource,
       },

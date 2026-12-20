@@ -367,6 +367,8 @@ GenIrregForm(gk_word *Gkword, char *keys, int mode)
 	    morpheus_runtime_context_error(morpheus_runtime_context_current()) !=
 	    MORPHEUS_RUNTIME_ERROR_NONE) {
 		DetachGkAnalStorage(gkforms);
+		/* The keys belong to Gkword, which the caller releases. */
+		oddkeys_of(gkforms) = NULL;
 		FreeGkword(gkforms);
 		FreeGkString(gstring);
 		return(NULL);

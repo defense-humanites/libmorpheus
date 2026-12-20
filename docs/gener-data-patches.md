@@ -8,7 +8,9 @@ written. `tools/gener-corpus-exceptions.tsv` records them as observations, and
 the preparer skips them. When the intended reading is clear, or can be argued
 from the neighbouring records, a **data patch** corrects the line instead.
 Patches are listed in `tools/gener-corpus-patches.tsv` and documented here,
-with the evidence for each and how firm it is.
+with the evidence for each and how firm it is. Those of the Latin corpus are in
+`tools/gener-latin-corpus-patches.tsv`, with the same mechanism, and in
+[Latin generation](gener-latin.md#exceptions-and-patches).
 
 ## Mechanism
 

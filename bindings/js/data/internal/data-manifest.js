@@ -17,6 +17,7 @@ export const MORPHEUS_DATASETS = {
     licenseSha256: "f27c9386a3a6dcad6e733e951aadb7dd548fcdde7518de82f60ac6ed5da67951",
     languages: ["grc"],
     generation: true,
+    generationLanguage: "grc",
     // The corrections of docs/analysis-data-corrections.md: the digests of the
     // sources that they read beside the dataset, and of the files they write,
     // relative to the Greek stemlib.
@@ -63,7 +64,8 @@ export const MORPHEUS_DATASETS = {
     licensePath: "LICENSE",
     licenseSha256: "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
     languages: ["grc", "lat"],
-    generation: false,
+    generation: true,
+    generationLanguage: "lat",
     // The corrections of the Latin data: they read nothing beside the
     // dataset, and the digests are those of the files they write, relative to
     // the Latin stemlib.
