@@ -110,8 +110,8 @@ A word taken from a text needs no other preparation. The analyzer reads:
 - the **second accent** that an enclitic puts on the word before it: τοῦτό;
 - an **elision** marked by an apostrophe: `a)p'` is ἀπό, and `a)/lge'` ἄλγεα;
 - a **crasis**: κἀγώ, τοὔνομα;
-- a **punctuation mark** at the end of the word, such as a comma or a full stop.
+- a **punctuation mark** around the word: a comma, a question mark, a hyphen, a square bracket, or the straight quotation mark `"`.
 
-Remove the other marks around the word. Parentheses are breathings in Beta Code; a question mark, a dash, or a quotation mark at the end leaves it without analysis, and so does a quotation mark or a bracket before a capital.
+Remove the others, for the word has no analysis with them: parentheses, which are breathings in Beta Code, single quotation marks, which are apostrophes, and every mark that is not ASCII, such as “ ”, « », an em dash, or a dagger.
 
 It reads one word at a time: divide the text first. The apostrophe belongs to the word before it.
