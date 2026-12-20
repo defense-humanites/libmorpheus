@@ -18,9 +18,14 @@ the corpus.
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
 - **Greek generation gives more of the forms that texts have**
-  (`docs/public-api.md`). Of the words of the Perseus treebank, 98.54 % are among the
-  forms of the lemma that its annotators gave them, against 98.27 %, for a fifth
+  (`docs/public-api.md`). Of the words of the Perseus treebank, 98.74 % are among the
+  forms of the lemma that its annotators gave them, against 97.27 %, for a fifth
   more forms. It now has:
+  - **the homographs that the data number**: a name without a number stands for
+    all of them, each form under its own lemma. λέγω, ἀπορέω, ὁδός and ξένος gave
+    nothing, since the data name them `le/gw2`, `o(do/s1`..., and ὥρα only the
+    Ionic word, the season being `w(/ra2`. A numbered name gives that homograph
+    alone;
   - every rule of a principal part that the tables give the verb, and not the first
     alone: πράττω beside πράσσω, τιμάσω beside τιμήσω, ἐθήρᾱσα;
   - Attic προὔ- (προὔβαλλον, προὔχω), and ξυ- in the nominals of σύν (ξύμμαχος) as in

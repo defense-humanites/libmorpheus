@@ -91,7 +91,7 @@
 :le:sfei=s
 :wd:sf' pron3 masc fem pl dat enclitic
 
-:le:ei)mi/2
+:le:ei)=nai
 :vb:e)sti irreg_mi pres ind act sg 3rd  enclitic
 :vb:e)stin irreg_mi pres ind act sg 3rd  enclitic nu_movable
 :vb:ei)si irreg_mi pres ind act pl enclitic 3rd
@@ -113,3 +113,15 @@
 :le:nomi/zw
 :vs:nomis aor1
 :vs:nomic aor1 other_rule
+
+:le:o(do/s
+:wd:proodou= adverb
+
+:le:o(do/s1
+:no:o(d os_ou fem suff_acc
+
+:le:o(do/s2
+:no:o(d os_ou masc suff_acc
+
+:le:ce/nos2
+:no:cen os_ou masc

@@ -859,6 +859,37 @@ int main(int argc, char **argv)
   }
 
   /*
+   * A name without a number stands for all its homographs, each form under its
+   * own lemma, whether a lemma has the bare name (o(do/s) or not (ce/nos). A
+   * name with a number is that homograph alone.
+   */
+  {
+    const struct { const char *asked, *surface; size_t count; } homographs[] = {
+      { "o(do/s", "proodou=", 1 }, { "o(do/s", "o(do/n", 2 },
+      { "o(do/s1", "proodou=", 0 }, { "o(do/s1", "o(do/n", 1 },
+      { "o(do/s2", "o(do/n", 1 }, { "o(do/s3", "o(do/n", 0 },
+      { "ce/nos", "ce/non", 1 }, { "ce/nos2", "ce/non", 1 },
+      { "ce/nos1", "ce/non", 0 }
+    };
+    size_t entry;
+
+    for(entry=0;entry != sizeof homographs/sizeof *homographs;entry++)
+      assert(default_records(context,homographs[entry].asked,
+                             homographs[entry].surface)==
+             homographs[entry].count);
+    assert(morpheus_generate(context,(const uint8_t *)"o(do/s",6,NULL,
+                             &result)==MORPHEUS_OK);
+    for(i=0;i!=morpheus_generation_result_count(result);i++) {
+      assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
+      assert(!strcmp(item.lemma,strcmp(item.surface,"proodou=")
+                                    ? strchr(item.lemma,'1') ? "o(do/s1"
+                                                             : "o(do/s2"
+                                    : "o(do/s"));
+    }
+    morpheus_generation_result_free(result);
+  }
+
+  /*
    * Two more spellings come with the variants: Attic prou)- for proe-, and
    * cu- in the nominals of su/n as in its verbs. Not cu- in a word that has no
    * su/n (su=kon). The rule of derivation that the table gives for other verbs
@@ -1063,17 +1094,17 @@ int main(int argc, char **argv)
       { "tis", "tinos", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "tis", "tisi/", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "tis", "tisi/n", MORPHEUS_MORPH_FLAG_ENCLITIC },
-      { "ei)mi/2", "e)sti/", MORPHEUS_MORPH_FLAG_ENCLITIC },
-      { "ei)mi/2", "e)sti/n", MORPHEUS_MORPH_FLAG_ENCLITIC },
-      { "ei)mi/2", "e)/sti", MORPHEUS_MORPH_FLAG_ENCLITIC },
-      { "ei)mi/2", "e)/stin", MORPHEUS_MORPH_FLAG_ENCLITIC },
-      { "ei)mi/2", "ei)si/n", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)=nai", "e)sti/", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)=nai", "e)sti/n", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)=nai", "e)/sti", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)=nai", "e)/stin", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)=nai", "ei)si/n", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "tis", "tinw/n", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "tis", "tinw=n", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "tis", "a)/tta", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "tis", "tinoii/+n", MORPHEUS_MORPH_FLAG_ENCLITIC },
-      { "ei)mi/2", "e)a_si", MORPHEUS_MORPH_FLAG_ENCLITIC },
-      { "ei)mi/2", "e)men", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)=nai", "e)a_si", MORPHEUS_MORPH_FLAG_ENCLITIC },
+      { "ei)=nai", "e)men", MORPHEUS_MORPH_FLAG_ENCLITIC },
       { "ei)mi/", "ei)mi/", MORPHEUS_MORPH_FLAG_ENCLITIC }
     };
     static const struct {
@@ -1086,9 +1117,9 @@ int main(int argc, char **argv)
       { "tis", "tou=" },
       { "tis", "tw=|" },
       { "o(", "oi(=" },
-      { "ei)mi/2", "e)a_si/" },
-      { "ei)mi/2", "e)a_si/n" },
-      { "ei)mi/2", "e)me/n" }
+      { "ei)=nai", "e)a_si/" },
+      { "ei)=nai", "e)a_si/n" },
+      { "ei)=nai", "e)me/n" }
     };
     static const char *const unchanged[] = { "sfei=s", "a)/peimi1" };
     size_t entry;

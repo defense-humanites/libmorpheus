@@ -44,6 +44,11 @@ GIVEN = {
     'proba/llw': 'proe/ballon prou)/ballon prou)ba/lleto',
     'proe/xw': 'proe/xein prou)/xein',
     'su/mmaxos': 'su/mmaxos cumma/xwn',
+    # Homographs that the data number: le/gw2, ce/nos1 and 2, o(do/s1 and 2, w(/ra2.
+    'le/gw': 'le/gei le/cw e)/legon',
+    'ce/nos': 'ce/nos cei=nos ce/nwn',
+    'o(do/s': 'o(do/s o(do/n o(dou=',
+    'w(/ra': 'w(/ra w(/ran',
     'sumfora/': 'sumfora/ cumfora=s',
 }
 # Forms that analysis recognizes and no text has: an exhaustive request alone.

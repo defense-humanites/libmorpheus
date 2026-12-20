@@ -230,13 +230,15 @@ typedef enum {
 typedef struct {
 	morpheus_generation_service *service;
 	const char *lemma;
+	/* The request's flags (MORPHEUS_GENERATION_SERVICE_*). */
+	unsigned flags;
 	/* The compound's preverbs, NULL for the lemma's own records. */
 	const char *preverbs;
 	/* A preverb variant, or NULL. */
 	const morpheus_preverb_variant *variant;
 	/* Whether the compound has several preverbs. */
 	int several_preverbs;
-	/* Forms returned so far, when variants are to follow. */
+	/* Forms returned so far, which the passes that follow leave out. */
 	surface_set *seen;
 	/*
 	 * The forms of the current variant pass, which join seen when the pass
@@ -2054,39 +2056,106 @@ generate_latin_lemma(generation_pass *pass, const char *lemma)
 }
 
 /*
- * Latin has no augment, movable nu or accent, so none of the Greek passes.
- * The data number homographs (dico#1, dico, dicare; dico#2, dico, dicere):
- * when they have no lemma of the name asked, the forms are those of the
- * compound of that name and of all its homographs, each under its own lemma
- * (incubo, the verb, and incubo#2, the noun).
+ * The forms of one Greek lemma: its own and those of the compounds of its
+ * name, then the passes that add to them.
  */
-#define LATIN_HOMOGRAPHS 9
+static morpheus_generation_status
+generate_greek_lemma(generation_pass *pass, const char *lemma)
+{
+	const unsigned flags = pass->flags;
+	morpheus_compound_decomposition *decompositions = NULL;
+	morpheus_generation_status result = MORPHEUS_GENERATION_OK;
+	morpheus_compound_status compounds;
+	size_t count = 0;
+	size_t item;
+
+	compounds = morpheus_compound_decompositions(&pass->service->compounds,
+	                                             lemma,&decompositions,&count);
+	if (compounds != MORPHEUS_COMPOUND_OK)
+		return compound_failure(compounds);
+	pass->lemma = lemma;
+	pass->preverbs = NULL;
+	pass->preverb_variants = 0;
+	for (item = 0; item != count; item++)
+		if (composes(decompositions + item,lemma))
+			pass->preverb_variants = 1;
+	if (flags & MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS)
+		pass->preverb_variants = 0;
+	result = generate_key(pass,lemma);
+	for (item = 0; item != count && result == MORPHEUS_GENERATION_OK; item++)
+		if (composes(decompositions + item,lemma))
+			result = generate_decomposition(pass,decompositions + item);
+	for (item = 0; pass->preverb_variants && item != count &&
+	               result == MORPHEUS_GENERATION_OK; item++)
+		if (composes(decompositions + item,lemma))
+			result = generate_variants(pass,decompositions + item);
+	if (!(flags & MORPHEUS_GENERATION_SERVICE_NO_UNAUGMENTED) &&
+	    result == MORPHEUS_GENERATION_OK)
+		result = generate_unaugmented(pass,decompositions,count);
+	if (!(flags & MORPHEUS_GENERATION_SERVICE_NO_NU_MOVABLE) &&
+	    result == MORPHEUS_GENERATION_OK)
+		result = generate_nu_movable(pass,decompositions,count);
+	if (!(flags & MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS) &&
+	    result == MORPHEUS_GENERATION_OK)
+		result = generate_respelled(pass,decompositions,count);
+	if (!(flags & MORPHEUS_GENERATION_SERVICE_NO_CLITIC_ACCENTS) &&
+	    result == MORPHEUS_GENERATION_OK)
+		result = generate_clitic_accents(pass);
+	free(decompositions);
+	return result;
+}
+
+/* Latin has no augment, movable nu or accent, so none of the Greek passes. */
+static morpheus_generation_status
+generate_lemma(generation_pass *pass, const char *lemma)
+{
+	return pass->service->language == LATIN ? generate_latin_lemma(pass,lemma)
+	                                        : generate_greek_lemma(pass,lemma);
+}
+
+/*
+ * The data number homographs, and a name without a number stands for them: the
+ * forms are those of the lemma and the compound of that name, and of its
+ * homographs, each under its own lemma. The two languages differ when a lemma
+ * has the bare name:
+ * - in Greek it is one homograph among the others, often the rarer: w(/ra is
+ *   an Ionic word and w(/ra2 the season, o(do/s a stray proodou= beside o(do/s1
+ *   and o(do/s2. The request returns them all;
+ * - in Latin the name is its own, and the numbers count only without it: dico
+ *   gives dico#1, dicare, and dico#2, dicere, but capio not capio#1. A compound
+ *   is no lemma there: incubo is the verb, and incubo#2 the noun.
+ * Nine Latin lemmas have their number without the mark, as all Greek ones do:
+ * caro2, intercido1.
+ */
+#define MAX_HOMOGRAPHS 9
 
 static morpheus_generation_status
-generate_latin(generation_pass *pass, const char *lemma)
+generate_named(generation_pass *pass, const char *lemma)
 {
-	static const char *const marks[] = { "#", "" };
+	static const char *const marks[] = { "", "#" };
+	const int latin = pass->service->language == LATIN;
 	char homograph[MAXWORDSIZE];
 	morpheus_gener_lemma_view entry;
 	morpheus_generation_status result;
 	size_t mark;
 	int number;
 
-	pass->distinct = 1;
-	result = generate_latin_lemma(pass,lemma);
-	if (result != MORPHEUS_GENERATION_OK || strchr(lemma,'#'))
+	result = generate_lemma(pass,lemma);
+	if (result != MORPHEUS_GENERATION_OK || strchr(lemma,'#') ||
+	    (lemma[strlen(lemma) - 1] >= '0' && lemma[strlen(lemma) - 1] <= '9'))
 		return result;
 	switch (morpheus_gener_index_lookup(pass->service->index,lemma,&entry)) {
 	case MORPHEUS_GENER_INDEX_OK:
-		return result;
+		if (latin)
+			return result;
+		break;
 	case MORPHEUS_GENER_INDEX_NOT_FOUND:
 		break;
 	default:
 		return MORPHEUS_GENERATION_INVALID;
 	}
-	/* Nine lemmas have their number without the mark: caro2, intercido1. */
-	for (mark = 0; mark != sizeof marks / sizeof marks[0]; mark++) {
-		for (number = 1; number <= LATIN_HOMOGRAPHS &&
+	for (mark = latin ? 2 : 1; mark-- != 0;) {
+		for (number = 1; number <= MAX_HOMOGRAPHS &&
 		                 result == MORPHEUS_GENERATION_OK; number++) {
 			int length = snprintf(homograph,sizeof homograph,"%s%s%d",
 			                      lemma,marks[mark],number);
@@ -2094,7 +2163,7 @@ generate_latin(generation_pass *pass, const char *lemma)
 			if (length < 0 || (size_t)length >= sizeof homograph)
 				break;
 			surface_set_free(pass->seen);
-			result = generate_latin_lemma(pass,homograph);
+			result = generate_lemma(pass,homograph);
 		}
 	}
 	return result;
@@ -2119,17 +2188,9 @@ morpheus_generation_service_generate_flags(
 {
 	morpheus_runtime_context *previous;
 	morpheus_generation_status result = MORPHEUS_GENERATION_OK;
-	morpheus_compound_status compounds;
-	morpheus_compound_decomposition *decompositions = NULL;
-	size_t count = 0;
-	size_t item;
 	surface_set seen = { 0 };
 	generation_pass pass = { 0 };
 	int found = 0;
-	int variants = 0;
-	int unaugmented;
-	int nu_movable;
-	int clitics;
 
 	if (!service || !canonical_lemma || !*canonical_lemma || !visitor ||
 	    !form_count ||
@@ -2149,68 +2210,26 @@ morpheus_generation_service_generate_flags(
 	morpheus_runtime_context_set_language(service->context,service->language);
 	morpheus_runtime_context_clear_error(service->context);
 	service->context->data_file_unreadable = 0;
-	if (service->language == LATIN) {
-		pass.service = service;
-		pass.seen = &seen;
-		pass.visitor = visitor;
-		pass.state = state;
-		pass.form_count = form_count;
-		pass.skipped_records = skipped_records;
-		pass.found = &found;
-		pass.preverb_variants =
-		    !(flags & MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS);
-		result = generate_latin(&pass,canonical_lemma);
-		goto finish;
-	}
-	compounds = morpheus_compound_decompositions(
-	    &service->compounds,canonical_lemma,&decompositions,&count);
-	if (compounds != MORPHEUS_COMPOUND_OK)
-		result = compound_failure(compounds);
-	for (item = 0; item != count; item++)
-		if (composes(decompositions + item,canonical_lemma))
-			variants = 1;
-	if (flags & MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS)
-		variants = 0;
 	pass.service = service;
-	pass.lemma = canonical_lemma;
-	unaugmented = !(flags & MORPHEUS_GENERATION_SERVICE_NO_UNAUGMENTED);
-	nu_movable = !(flags & MORPHEUS_GENERATION_SERVICE_NO_NU_MOVABLE);
-	clitics = !(flags & MORPHEUS_GENERATION_SERVICE_NO_CLITIC_ACCENTS);
-	pass.seen = variants || unaugmented || nu_movable || clitics ? &seen
-	                                                             : NULL;
+	pass.flags = flags;
+	pass.seen = &seen;
 	pass.visitor = visitor;
 	pass.state = state;
 	pass.form_count = form_count;
 	pass.skipped_records = skipped_records;
 	pass.found = &found;
-	pass.preverb_variants = variants;
 	pass.exhaustive = (flags & MORPHEUS_GENERATION_SERVICE_EXHAUSTIVE) != 0;
-	if (result == MORPHEUS_GENERATION_OK)
-		result = generate_key(&pass,canonical_lemma);
-	for (item = 0; item != count && result == MORPHEUS_GENERATION_OK; item++)
-		if (composes(decompositions + item,canonical_lemma))
-			result = generate_decomposition(&pass,decompositions + item);
-	for (item = 0; variants && item != count &&
-	               result == MORPHEUS_GENERATION_OK; item++)
-		if (composes(decompositions + item,canonical_lemma))
-			result = generate_variants(&pass,decompositions + item);
-	if (unaugmented && result == MORPHEUS_GENERATION_OK)
-		result = generate_unaugmented(&pass,decompositions,count);
-	if (nu_movable && result == MORPHEUS_GENERATION_OK)
-		result = generate_nu_movable(&pass,decompositions,count);
-	if (pass.seen &&
-	    !(flags & MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS) &&
-	    result == MORPHEUS_GENERATION_OK)
-		result = generate_respelled(&pass,decompositions,count);
-	if (clitics && result == MORPHEUS_GENERATION_OK)
-		result = generate_clitic_accents(&pass);
-finish:
+	if (service->language == LATIN) {
+		pass.distinct = 1;
+		pass.preverb_variants =
+		    !(flags & MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS);
+	}
+	result = generate_named(&pass,canonical_lemma);
 	/* A step may have gone on without a file it could not read: do not. */
 	if (result == MORPHEUS_GENERATION_OK &&
 	    service->context->data_file_unreadable)
 		result = MORPHEUS_GENERATION_UNREADABLE;
 	morpheus_runtime_context_activate(previous);
-	free(decompositions);
 	surface_set_free(&seen);
 	if (result == MORPHEUS_GENERATION_OK && !found)
 		return MORPHEUS_GENERATION_NOT_FOUND;
