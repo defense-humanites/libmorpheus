@@ -41,6 +41,9 @@ class Compare(unittest.TestCase):
         self.assertRegex(''.join(c.FEET[foot] for foot in 'DSDSDT'), c.measure.POSSIBLE['hexameter'])
         self.assertRegex(''.join(c.FEET[foot] for foot in 'DS-DD-'), c.measure.POSSIBLE['pentameter'])
 
+    def test_capital_u(self):
+        self.assertEqual(c.Macronizer.prepared('Vt uia Vlixi'), 'Ut uia Ulixi.')
+
 
 if __name__ == '__main__':
     unittest.main()

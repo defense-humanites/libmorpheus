@@ -161,8 +161,9 @@ Latin verses neither was right; it is counted with the reference. So:
 - the figures for Latin are fair: most differences are errors here;
 - the eleven verses of Quintus all have Πηλείδης or Πηλείων, where the text has no
   diaeresis and the reference scans one. The other frequent cause in Quintus and
-  Nonnus, δήϊος, may stand both ways for this reader: with its first two vowels
-  joined, as the reference has it, or both short.
+  Nonnus, forms of δήϊος such as δηΐων, may stand both ways for this reader: with the
+  first two vowels joined, as the reference has them, or both short. Another reader
+  held the reference to be right.
 
 This is an indication, not a proof: the lots are small, the reader can be wrong, and
 verses where the library and the reference agree were not judged, so that an error
@@ -171,10 +172,11 @@ they share is not seen.
 ### A second reference for Greek: SEDES
 
 [SEDES](https://github.com/sasansom/sedes) scans Greek hexameters (revision
-`b4de03d`). Most of its verses are scanned by a program, from the spelling alone,
-and from 1 to 6 % of them by hand, where the program does not decide. The library scanned the
-text of SEDES, with the same frozen rules. The *Homeric Hymns* had not been used here
-before.
+`b4de03d`). Most of its verses are scanned by a program, from the spelling and the
+meter alone, and from 1 to 6 % of them by hand, mostly where the program does not
+decide. The library scanned the text of SEDES, with the same frozen rules. The *Homeric
+Hymns* had not been used here before. Eighteen verses, without one scansion in SEDES or
+that are no hexameter, are left out.
 
 | Text | Verses | Same as SEDES | Sure | Same, of the sure |
 | --- | ---: | ---: | ---: | ---: |
@@ -185,9 +187,14 @@ before.
 | Callimachus, *Hymns* | 934 | 98.7 | 97.6 | 99.3 |
 | *Homeric Hymns* | 2,342 | 98.2 | 97.5 | 99.2 |
 
-Theocritus goes from 94.7 %, as Hypotactic has him, to 98.6 %. The verses that have the same
-letters in both references were then compared three ways. Where the library and
-Hypotactic differ:
+Theocritus goes from 94.7 %, as Hypotactic has him (96.3 % without the impossible
+verses), to 98.6 %. On the 712 verses scanned by hand, which are the hard ones, the
+library agrees in 95.1 %.
+
+The verses that have the same letters in both references were then compared three
+ways, the library scanning the text of Hypotactic, whose accents and diaereses may
+differ. Verses that SEDES has twice are left out. Where the library and Hypotactic
+differ:
 
 | Text | Library and Hypotactic differ | SEDES as the library | SEDES as Hypotactic | SEDES otherwise |
 | --- | ---: | ---: | ---: | ---: |
@@ -198,20 +205,25 @@ Hypotactic differ:
 | Callimachus, *Hymns* | 15 | 13 | 2 | 0 |
 | **All** | **276** | **233** | **40** | **3** |
 
-Of these 276 verses, SEDES has 72 by hand: 60 as the library, 11 as Hypotactic, one
-otherwise. So the arbitration above is confirmed for Theocritus and Callimachus.
-For Quintus, SEDES takes the side of the library, with two cases to tell apart. Some 50
-verses have a name such as Πηλείδης: its program goes by the spelling, as the library
-does, and a missing diaeresis would mislead both, so that this proves nothing. The
-other 30 have δήϊος, and people scanned them: they make its first two vowels short, and
-not one by synizesis, as the library does (in 38 of 39 verses with Nonnus). In Nonnus,
-SEDES is mostly against the library, for χρύσεος and Αἰγύπτιος.
+SEDES scans like the library in 233 of these 276 verses. But 173 of the 233 were scanned
+by its program, which works much as the library does on such verses, so that both can be
+misled alike. By hand, it has 72: 60 as the library, 11 as Hypotactic, one otherwise.
+
+- **Theocritus.** The arbitration above is supported: by hand, 16 as the library, 2 as
+  Hypotactic, one otherwise. For Callimachus there are only three verses by hand, all as
+  the library.
+- **Quintus.** In some 50 verses a name such as Πηλείδης is concerned, scanned by the
+  program: a missing diaeresis misleads it as it does the library, and this proves
+  nothing. In 30 others, with forms such as δηΐων, the hand scansions have two short
+  vowels, as the library does, where Hypotactic joins them in one syllable (38 of 39
+  verses, with those of Nonnus). The meter allows both: it is a shared convention, not a
+  proof.
+- **Nonnus.** SEDES is mostly against the library, for χρύσεος and Αἰγύπτιος above all.
 
 Where the library and Hypotactic agree, SEDES differs in 187 verses of 33,412
-(0.6 %): that is about the most that the errors of both could hide here, if SEDES does not
-share them. The two references are not independent of each other: they rest on
-much the same editions and on the spelling. SEDES says nothing of trimeters and
-pentameters, hence nothing of the targets that are missed.
+(0.6 %). That is about the most that errors of both could hide here, if SEDES does not
+share them. SEDES says nothing of trimeters and pentameters, hence nothing of the
+targets that are missed.
 
 ### Working texts
 
@@ -258,27 +270,33 @@ The [Latin Macronizer](https://github.com/Alatius/latin-macronizer) of Johan Win
 (revision `81f95a1`) marks the long vowels of a text, and can scan it to choose between
 the readings of a word. Both programs scanned the verses of Pedecerto. Same scansion:
 
-| Text | Meter | Verses | Library | Macronizer | refused by the Macronizer |
+| Text | Meter | Verses | Library | Macronizer | Refused by the Macronizer |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Silius Italicus | hexameter | 12,200 | 99.5 | 95.1 | 2.7 |
-| Statius, *Thebaid* | hexameter | 9,746 | 99.0 | 92.6 | 4.7 |
-| Juvenal | hexameter | 3,866 | 99.1 | 89.6 | 6.9 |
-| Ovid, *Fasti* | hexameter | 2,486 | 99.1 | 93.3 | 5.0 |
-| Ovid, *Fasti* | pentameter | 2,486 | 99.5 | 95.2 | 3.6 |
-| Virgil, *Georgics* | hexameter | 2,188 | 98.6 | 93.9 | 4.3 |
+| Silius Italicus | hexameter | 12,200 | 99.5 | 96.5 | 1.8 |
+| Statius, *Thebaid* | hexameter | 9,746 | 99.0 | 93.9 | 3.9 |
+| Juvenal | hexameter | 3,866 | 99.1 | 91.8 | 5.4 |
+| Ovid, *Fasti* | hexameter | 2,486 | 99.1 | 96.3 | 2.5 |
+| Ovid, *Fasti* | pentameter | 2,486 | 99.5 | 97.5 | 2.2 |
+| Virgil, *Georgics* | hexameter | 2,188 | 98.6 | 95.2 | 3.3 |
 
-Of the 30,486 hexameters, the library alone is right in 1,923, and the Macronizer alone in 153. In
-48, both have the same scansion against Pedecerto. This is no judgement of the Macronizer:
+Over the 30,486 hexameters, the library has 99.2 % and the Macronizer 94.9 %. The
+library alone is right in 1,452, and the Macronizer alone in 158. In 40, both have the
+same scansion against Pedecerto. Near a third of the verses that the Macronizer misses
+(451 of 1,540) have a word in *-o* whose last vowel is short in verse, as *ergo* or
+*nemo*, and that its list gives as long only.
+
+This is no judgement of the Macronizer:
 
 - scansion is not its purpose, but a help to it, and a verse that it does not scan still
   gets its long vowels;
 - the rules of the library were written while looking at other texts of Pedecerto;
 - it ran without RFTagger, a program that it uses to choose the first reading of a word,
-  and that could not be had here. The choice was drawn at random instead, three times: the
-  three results are within 0.2 % of one another for every text, so that it matters little
-  for scansion;
-- it was given the texts without punctuation, but for a full stop after each verse, and
-  it ran as its own page runs it, with its list of words and without calling Morpheus.
+  and that could not be had here. The choice was drawn at random instead, three times:
+  for each text the results are within 0.2 % of one another, so that it matters little
+  for scansion. The figures are those of the first draw;
+- it ran as its own page runs it, with its list of words and without calling Morpheus.
+  The texts had no punctuation, but for a full stop after each verse, which helps it,
+  and the capital V of Pedecerto (*Vt*) was put back to U, which it needs.
 
 It takes words and quantities from Morpheus too, so that the two can share errors.
 
@@ -294,7 +312,8 @@ python3 tools/measure-scansion.py --references DIR library \
 clones named `sedes` and `macronizer`. `DIR` holds clones of the two references, named `hypotactic` and `pedecerto`, at
 the revisions above. `--texts` names the texts, `--sample` draws some of their
 verses, and the test texts need `--open-test-texts`. The counts are in [`qualification/scansion-test-texts.json`](qualification/scansion-test-texts.json),
-[`scansion-working-texts.json`](qualification/scansion-working-texts.json) [`scansion-first-scando.json`](qualification/scansion-first-scando.json),
+[`scansion-working-texts.json`](qualification/scansion-working-texts.json),
+[`scansion-first-scando.json`](qualification/scansion-first-scando.json),
 [`scansion-sedes.json`](qualification/scansion-sedes.json) and
 [`scansion-macronizer.json`](qualification/scansion-macronizer.json).
 

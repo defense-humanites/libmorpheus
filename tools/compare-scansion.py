@@ -175,6 +175,14 @@ class Macronizer:
         scansion.scanverse = scanverse
         tokenization.Tokenization.addtags = lambda text: self.draw_tags(text)
 
+    @staticmethod
+    def prepared(verse):
+        """Pedecerto writes u for v but V for a capital U, as in Vt, which the list of words does not have.
+
+        The full stop is there so that the capital of the first word is not held for that of a name.
+        """
+        return verse.replace('V', 'U') + '.'
+
     def draw_tags(self, text):
         """In the place of RFTagger: a tag that the word can have."""
         known = self.program.wordlist.formtotaglemmaaccents
@@ -186,8 +194,7 @@ class Macronizer:
     def scan(self, verses, metre, seed):
         """The weights of each verse, '' when it does not scan."""
         self.feet, self.random = [], random.Random(seed)
-        # A full stop, so that the capital of the first word is not held for that of a name.
-        self.program.settext('\n'.join(verse + '.' for verse in verses))
+        self.program.settext('\n'.join(map(self.prepared, verses)))
         self.program.scan(self.meters[metre])
         if len(self.feet) != len(verses):
             raise ValueError('the macronizer did not answer for every verse')
@@ -215,7 +222,8 @@ def compare_macronizer(engine, macronizer, selected, draws):
             count[f'macronizer_refused_{seed}'] = sum(not got for got in other)
         for mine, theirs, (_, gold) in zip(library, tries[0], chosen):
             count['both_same' if mine == theirs == gold else 'library_only' if mine == gold else
-                  'macronizer_only' if theirs == gold else 'neither_and_agree' if mine == theirs else 'neither'] += 1
+                  'macronizer_only' if theirs == gold else
+                  'neither_and_agree' if mine and mine == theirs else 'neither'] += 1
         count['macronizer_same_every_draw'] = sum(all(one[i] == chosen[i][1] for one in tries)
                                                   for i in range(len(chosen)))
         count['macronizer_same_some_draw'] = sum(any(one[i] == chosen[i][1] for one in tries)
