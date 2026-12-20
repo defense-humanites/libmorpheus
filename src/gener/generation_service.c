@@ -2114,18 +2114,14 @@ generate_lemma(generation_pass *pass, const char *lemma)
 }
 
 /*
- * The data number homographs, and a name without a number stands for them: the
- * forms are those of the lemma and the compound of that name, and of its
- * homographs, each under its own lemma. The two languages differ when a lemma
- * has the bare name:
- * - in Greek it is one homograph among the others, often the rarer: w(/ra is
- *   an Ionic word and w(/ra2 the season, o(do/s a stray proodou= beside o(do/s1
- *   and o(do/s2. The request returns them all;
- * - in Latin the name is its own, and the numbers count only without it: dico
- *   gives dico#1, dicare, and dico#2, dicere, but capio not capio#1. A compound
- *   is no lemma there: incubo is the verb, and incubo#2 the noun.
- * Nine Latin lemmas have their number without the mark, as all Greek ones do:
- * caro2, intercido1.
+ * The data number homographs, and a name without a number stands for them all:
+ * the forms are those of the lemma and the compound of that name, if any, and
+ * of each numbered homograph, each under its own lemma. The bare name is often
+ * one homograph among the others, and not the commoner: w(/ra is an Ionic word
+ * and w(/ra2 the season, o(do/s a stray proodou= beside o(do/s1 and o(do/s2,
+ * os both os#1, the mouth, and os#2, the bone. Latin numbers with a mark
+ * (dico#1, dicare; dico#2, dicere), but nine of its lemmas have their number
+ * without it, as all Greek ones do: caro2, intercido1.
  */
 #define MAX_HOMOGRAPHS 9
 
@@ -2133,7 +2129,6 @@ static morpheus_generation_status
 generate_named(generation_pass *pass, const char *lemma)
 {
 	static const char *const marks[] = { "", "#" };
-	const int latin = pass->service->language == LATIN;
 	char homograph[MAXWORDSIZE];
 	morpheus_gener_lemma_view entry;
 	morpheus_generation_status result;
@@ -2146,15 +2141,12 @@ generate_named(generation_pass *pass, const char *lemma)
 		return result;
 	switch (morpheus_gener_index_lookup(pass->service->index,lemma,&entry)) {
 	case MORPHEUS_GENER_INDEX_OK:
-		if (latin)
-			return result;
-		break;
 	case MORPHEUS_GENER_INDEX_NOT_FOUND:
 		break;
 	default:
 		return MORPHEUS_GENERATION_INVALID;
 	}
-	for (mark = latin ? 2 : 1; mark-- != 0;) {
+	for (mark = pass->service->language == LATIN ? 2 : 1; mark-- != 0;) {
 		for (number = 1; number <= MAX_HOMOGRAPHS &&
 		                 result == MORPHEUS_GENERATION_OK; number++) {
 			int length = snprintf(homograph,sizeof homograph,"%s%s%d",

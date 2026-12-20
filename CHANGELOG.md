@@ -57,8 +57,10 @@ the corpus.
     Perseids: `@libmorpheus/data --dataset perseids --with-gener` prepares it, and
     the Python command installs it with `--gener-index`. The receipt names the
     language of the index (`generation.language`).
-  - The data number the homographs, and a name that only numbered lemmas have
-    returns them all: `dico` gives the forms of *dicare* (`dico#1`) and of *dicere* (`dico#2`).
+  - The data number the homographs, and a name without a number returns them all,
+    with the lemma of that name if any: `dico` gives the forms of *dicare*
+    (`dico#1`) and of *dicere* (`dico#2`), `amicus` those of the noun and of the
+    adjective `amicus#1`.
   - A compound has the forms that its name spells (*affert*) and, as preverb
     variants, which a flag leaves out, the other spellings that the analyzer reads
     (*adfert*).

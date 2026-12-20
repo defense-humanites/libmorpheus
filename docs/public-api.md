@@ -306,9 +306,10 @@ not the commoner: `w(/ra` has only Ionic forms, and `w(/ra2` the Attic ones. A
 name without a number stands for all of them: `o(do/s` gives the forms of the
 lemma and of the compound of that name, if any, and of each numbered homograph,
 each under its own lemma. Code that wants one of them asks for it by its number,
-or keeps the forms of its lemma: `o(do/s1` gives its own alone. Latin
-does the same where no lemma has the bare name, but there the bare name is its
-own: `capio` does not give `capio#1`.
+or keeps the forms of its lemma: `o(do/s1` gives its own alone. Latin does the
+same, though it numbers with a mark: `amicus`, the noun, also gives `amicus#1`,
+the adjective. Before 0.9.0, a bare name that a lemma had gave that lemma
+alone.
 
 Pass `NULL` options for defaults, including a 65,536-record limit (4,096 before
 0.6.0, which many compound verbs exceed). A non-NULL
@@ -450,9 +451,10 @@ gives `MORPHEUS_STEMLIB_ERROR`, and so does the index of the other language at
 its place.
 
 - The lemma is in Latin letters, with *v* and *j* as the data have them.
-- When no lemma has the name asked, but numbered homographs do, the result has
-  the forms of each, under its own lemma: `dico` gives those of `dico#1` and
-  `dico#2`.
+- A name without a number stands for its [homographs](#homographs) too: the
+  result has the forms of the lemma of that name, if any, and of each numbered
+  homograph, under its own lemma. `dico` gives those of `dico#1` and `dico#2`,
+  and `amicus` those of the noun and of the adjective `amicus#1`.
 - A compound has the forms that join its preverb as its name does (*affert*,
   *attulit*) and, as preverb variants, those of the other spellings that analysis
   reads (*adfert*, *adtulit*). `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`
