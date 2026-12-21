@@ -1,20 +1,32 @@
 :le:a)gaqopoie/w
 :vs:a)gaqopoi  ew_pr ew_denom
+:vs:a)gaqopoia_s  reg_fut ew_denom attic r_e_i_alpha other_rule
 :vs:a)gaqopoihs  reg_fut ew_denom
+:vs:a)gaqopoia_s  aor1 ew_denom attic r_e_i_alpha other_rule
 :vs:a)gaqopoihs  aor1 ew_denom
+:vs:h)gaqopoia_k  perf_act ew_denom attic r_e_i_alpha other_rule
 :vs:h)gaqopoihk  perf_act ew_denom
+:vs:h)gaqopoia_  perfp_vow ew_denom attic r_e_i_alpha other_rule
 :vs:h)gaqopoih  perfp_vow ew_denom
+:vs:a)gaqopoia_q  aor_pass ew_denom attic r_e_i_alpha other_rule
 :vs:a)gaqopoihq  aor_pass ew_denom
+:vs:h)gaqopoia_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:h)gaqopoihs  fut_perf ew_denom mp
 :le:cover-requested
 :vs:pepoihk perf_act
 :vs:poi  ew_pr ew_denom
 :vs:poihs  reg_fut ew_denom mid
 :vs:poihq  aor_pass ew_denom
+:vs:poia_s  reg_fut ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  reg_fut ew_denom
+:vs:poia_s  aor1 ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  aor1 ew_denom
+:vs:pepoia_k  perf_act ew_denom attic r_e_i_alpha other_rule
 :vs:pepoihk  perf_act ew_denom
+:vs:pepoia_  perfp_vow ew_denom attic r_e_i_alpha other_rule
 :vs:pepoih  perfp_vow ew_denom
+:vs:poia_q  aor_pass ew_denom attic r_e_i_alpha other_rule
+:vs:pepoia_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:pepoihs  fut_perf ew_denom mp
 :le:a)gge/llw
 :vs:a)ggel aor2
@@ -22,7 +34,9 @@
 :vs:a)ggell  w_stem ellw
 :vs:a)ggel  ew_fut ellw epic ionic end:e/w
 :vs:a)ggel  ew_fut ellw
+:vs:a)ggels  reg_fut ellw epic
 :vs:a)ggeil  aor1 ellw
+:vs:a)ggels  aor1 ellw epic
 :vs:h)ggelk  perf_act ellw
 :vs:h)gge  perfp_l ellw
 :vs:a)ggelq  aor_pass ellw
@@ -34,18 +48,34 @@
 :vs:bibaz  w_stem azw pres_redupl
 :le:active-group
 :vs:poi  ew_pr ew_denom act
+:vs:poia_s  reg_fut ew_denom act attic r_e_i_alpha other_rule
 :vs:poihs  reg_fut ew_denom act
+:vs:poia_s  aor1 ew_denom act attic r_e_i_alpha other_rule
 :vs:poihs  aor1 ew_denom act
+:vs:pepoia_k  perf_act ew_denom act attic r_e_i_alpha other_rule
 :vs:pepoihk  perf_act ew_denom act
 :le:a)gwni/zomai
 :vs:a)gwniz  w_stem izw mid
+:vs:a)gwnisd  w_stem izw mid doric
+:vs:a)gwnidd  w_stem izw mid boeotia other_rule
+:vs:a)gwni+z  w_stem izw mid other_rule
 :vs:a)gwni  ew_fut izw mid
+:vs:a)gwnis  reg_fut izw mid
+:vs:a)gwnic  reg_fut izw mid other_rule
+:vs:a)gwniss  reg_fut izw mid epic
 :vs:a)gwnis  aor1 izw mid
+:vs:a)gwniss  aor1 izw mid epic
+:vs:a)gwni+s  aor1 izw mid poetic other_rule
+:vs:a)gwnic  aor1 izw mid other_rule
 :vs:h)gwni  perfp_d izw mid
+:vs:h)gwni  perfp_g izw mid
 :le:passive-group
 :vs:poi  ew_pr ew_denom pass
+:vs:pepoia_  perfp_vow ew_denom pass attic r_e_i_alpha other_rule
 :vs:pepoih  perfp_vow ew_denom pass
+:vs:poia_q  aor_pass ew_denom pass attic r_e_i_alpha other_rule
 :vs:poihq  aor_pass ew_denom pass
+:vs:pepoia_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:pepoihs  fut_perf ew_denom mp
 :le:primary-conjugation
 :vs:lu  w_stem reg_conj
@@ -61,39 +91,63 @@
 :vs:pepoh  perfp_vow ew_denom poetic
 :vs:pohq  aor_pass ew_denom poetic
 :vs:pepohs  fut_perf ew_denom mp poetic
+:vs:poia_s  reg_fut ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  reg_fut ew_denom
+:vs:poia_s  aor1 ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  aor1 ew_denom
+:vs:pepoia_k  perf_act ew_denom attic r_e_i_alpha other_rule
 :vs:pepoihk  perf_act ew_denom
+:vs:pepoia_  perfp_vow ew_denom attic r_e_i_alpha other_rule
 :vs:pepoih  perfp_vow ew_denom
+:vs:poia_q  aor_pass ew_denom attic r_e_i_alpha other_rule
 :vs:poihq  aor_pass ew_denom
+:vs:pepoia_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:pepoihs  fut_perf ew_denom mp
 :le:record-after-group
 :vs:poih reg_fut ew_denom
 :vs:poi  ew_pr ew_denom
+:vs:poia_s  reg_fut ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  reg_fut ew_denom
+:vs:poia_s  aor1 ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  aor1 ew_denom
+:vs:pepoia_k  perf_act ew_denom attic r_e_i_alpha other_rule
 :vs:pepoihk  perf_act ew_denom
+:vs:pepoia_  perfp_vow ew_denom attic r_e_i_alpha other_rule
 :vs:pepoih  perfp_vow ew_denom
+:vs:poia_q  aor_pass ew_denom attic r_e_i_alpha other_rule
 :vs:poihq  aor_pass ew_denom
+:vs:pepoia_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:pepoihs  fut_perf ew_denom mp
 :le:split-lemma
 :vs:poi  ew_pr ew_denom
+:vs:poia_s  reg_fut ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  reg_fut ew_denom
+:vs:poia_s  aor1 ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  aor1 ew_denom
+:vs:pepoia_k  perf_act ew_denom attic r_e_i_alpha other_rule
 :vs:pepoihk  perf_act ew_denom
+:vs:pepoia_  perfp_vow ew_denom attic r_e_i_alpha other_rule
 :vs:pepoih  perfp_vow ew_denom
+:vs:poia_q  aor_pass ew_denom attic r_e_i_alpha other_rule
 :vs:poihq  aor_pass ew_denom
+:vs:pepoia_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:pepoihs  fut_perf ew_denom mp
 :le:split-lemma
 :vs:poihs aor1 ew_denom
 :le:implicit-present
 :vs:poi  ew_pr ew_denom
 :vs:pohs  reg_fut ew_denom poetic
+:vs:poia_s  reg_fut ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  reg_fut ew_denom
+:vs:poia_s  aor1 ew_denom attic r_e_i_alpha other_rule
 :vs:poihs  aor1 ew_denom
+:vs:pepoia_k  perf_act ew_denom attic r_e_i_alpha other_rule
 :vs:pepoihk  perf_act ew_denom
+:vs:pepoia_  perfp_vow ew_denom attic r_e_i_alpha other_rule
 :vs:pepoih  perfp_vow ew_denom
+:vs:poia_q  aor_pass ew_denom attic r_e_i_alpha other_rule
 :vs:poihq  aor_pass ew_denom
+:vs:pepoia_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:pepoihs  fut_perf ew_denom mp
 :vs:po  ew_pr ew_denom poetic
 :vs:pohs  aor1 ew_denom poetic
@@ -107,17 +161,25 @@
 :vs:a)lhqeus  aor1 euw
 :vs:h)lhqeuk  perf_act euw
 :vs:h)lhqeu  perfp_vow euw
+:vs:h)lhqeu  perfp_s euw
 :vs:a)lhqeuq  aor_pass euw
+:vs:a)lhqeusq  aor_pass euw other_rule
 :vs:h)lhqeus  fut_perf euw mp
 :le:a)/xqomai
 :vs:a)xqesq  aor_pass e_stem
 :le:i)xquofore/w
 :vs:i)xquofor  ew_pr ew_denom
+:vs:i)xquofora_s  reg_fut ew_denom attic r_e_i_alpha other_rule
 :vs:i)xquoforhs  reg_fut ew_denom
+:vs:i)xquofora_s  aor1 ew_denom attic r_e_i_alpha other_rule
 :vs:i)xquoforhs  aor1 ew_denom
+:vs:i_)xquofora_k  perf_act ew_denom attic r_e_i_alpha other_rule
 :vs:i_)xquoforhk  perf_act ew_denom
+:vs:i_)xquofora_  perfp_vow ew_denom attic r_e_i_alpha other_rule
 :vs:i_)xquoforh  perfp_vow ew_denom
+:vs:i)xquofora_q  aor_pass ew_denom attic r_e_i_alpha other_rule
 :vs:i)xquoforhq  aor_pass ew_denom
+:vs:i_)xquofora_s  fut_perf ew_denom mp attic r_e_i_alpha other_rule
 :vs:i_)xquoforhs  fut_perf ew_denom mp
 :le:glwssoxarite/w
 :vs:glwssoxarit  ew_pr ew_denom

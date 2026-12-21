@@ -50,9 +50,8 @@ morpheus_generation_status morpheus_generation_service_generate(
  * The dialects of a generated form: those its preverb, augment, stem, ending
  * and request all allow, the ones that name no dialect aside; 0 when none
  * names one. Returns 0 when they name dialects with nothing in common
- * (a)erth/swnti: an Attic-Ionic stem in -h- with a Doric ending). Generation
- * leaves such forms out, unless their record forces the ending; analysis
- * accepts them with the union of the dialects (checkgenwds.c).
+ * (a)erth/swnti: an Attic-Ionic stem in -h- with a Doric ending): *dialect is
+ * then what analysis gives, all those that they name (checkgenwds.c).
  */
 int morpheus_generation_form_dialect(const gk_word *form, unsigned *dialect);
 
@@ -64,6 +63,14 @@ int morpheus_generation_form_dialect(const gk_word *form, unsigned *dialect);
 #define MORPHEUS_GENERATION_SERVICE_NO_NU_MOVABLE 4u
 /* Leaves out the accented forms of clitics (o(/, e)sti/). */
 #define MORPHEUS_GENERATION_SERVICE_NO_CLITIC_ACCENTS 8u
+/*
+ * Returns all that analysis recognizes of a Greek lemma, and not only what the
+ * tables give as a form of it: the forms whose parts have no dialect in common,
+ * the rules of derivation that may be another verb's
+ * (MORPHEUS_GENER_OTHER_RULE), and the preverb variants that the table does not
+ * name.
+ */
+#define MORPHEUS_GENERATION_SERVICE_EXHAUSTIVE 16u
 
 /* As above, with MORPHEUS_GENERATION_SERVICE_* flags. */
 morpheus_generation_status morpheus_generation_service_generate_flags(

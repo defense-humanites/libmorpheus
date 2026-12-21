@@ -592,6 +592,45 @@ add_prefix(char **list, const char *letters, size_t length)
 }
 
 /*
+ * Whether a table line gives a preverb in -a or -o without its vowel (an, ap,
+ * kat, par), where analysis also reads it before a consonant, as apocope
+ * (CombPbStemG() in preverb2.c): a)nsta/ntes, parqe/menoi. Neither met nor up:
+ * that function does not take them for cut.
+ */
+static int
+cuts_preverb(const char *raw, size_t raw_length, const char *preverb,
+             size_t preverb_length)
+{
+	while (preverb_length && strchr("/\\=",preverb[preverb_length - 1]))
+		preverb_length--;
+	if (!preverb_length || raw_length < 2 ||
+	    !strchr("ao",preverb[preverb_length - 1]))
+		return 0;
+	return (raw[raw_length - 2] == 'a' || raw[raw_length - 2] == ')') &&
+	       strchr("nptr",raw[raw_length - 1]) != NULL;
+}
+
+/*
+ * The variants that analysis finds without a line of the table, by the sounds
+ * that meet: the preverb kept whole before a vowel, an r or a labial
+ * (e)pih/ndane, a)porei=n, e)npi/mplhmi), and an epic consonant doubled after
+ * it (a)pollh/gw). joins_whole() says which preverbs have the first.
+ */
+static const char *const joined_variants[] = {
+	"raw_preverb poetic", "doubled_cons"
+};
+
+static int
+joins_whole(const char *preverb)
+{
+	size_t length = strlen(preverb);
+
+	while (length && strchr("/\\=",preverb[length - 1]))
+		length--;
+	return length && strchr("aion",preverb[length - 1]);
+}
+
+/*
  * Reads rule_files/raw_preverbs.table: "raw preverb flags...". A missing
  * table leaves only the unaspirated variant, as a missing compound list
  * leaves no compound. After a failure nothing is kept, and the next request
@@ -643,6 +682,12 @@ read_variants(morpheus_compound_table *table)
 		flags[flags_length] = 0;
 		if (field < 2)
 			continue;
+		if (!flags_length && cuts_preverb(fields[0],field_lengths[0],
+		                                  fields[1],field_lengths[1])) {
+			strcpy(flags,"apocope poetic");
+			flags_length = strlen(flags);
+			variant = 1;
+		}
 		/*
 		 * Dissimilation (a)mp-) and the elided forms of a)mfi/, a)nti/,
 		 * peri/ and pro/s depend on the sounds that follow, which analysis
@@ -706,7 +751,15 @@ read_variants(morpheus_compound_table *table)
 		morpheus_runtime_context_clear_error(morpheus_runtime_context_current());
 	for (preverb = 0; preverb < table->preverb_count; preverb++) {
 		preverb_variants *list = table->variants + preverb;
+		size_t joined;
 
+		for (joined = 0; joined != sizeof joined_variants /
+		                              sizeof *joined_variants; joined++)
+			if (list->count != MAX_PREVERB_VARIANTS &&
+			    (joined || joins_whole(table->preverbs[preverb]))) {
+				list->items[list->count].keys = joined_variants[joined];
+				list->items[list->count++].prefixes = NULL;
+			}
 		list->items[list->count].keys = UNASPIRATED_VARIANT;
 		list->items[list->count++].prefixes = NULL;
 	}

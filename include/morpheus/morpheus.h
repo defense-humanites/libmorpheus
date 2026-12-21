@@ -62,10 +62,13 @@ typedef enum {
 
 #define MORPHEUS_TEXT_CAPACITY 64u
 #define MORPHEUS_DOMAIN_CAPACITY 24u
-#define MORPHEUS_MORPH_FLAG_COUNT 84u
+#define MORPHEUS_MORPH_FLAG_COUNT 85u
 #define MORPHEUS_MORPH_FLAG_CAPACITY 11u
 
-/** Zero-based, alphabetically ordered trait indices used by the public ABI. */
+/**
+ * Zero-based trait indices used by the public ABI, in alphabetical order up to
+ * 83, then in the order in which they were added.
+ */
 typedef uint32_t morpheus_morph_flag;
 #define MORPHEUS_MORPH_FLAG_ACCENT_OPTIONAL 0u
 #define MORPHEUS_MORPH_FLAG_ALPHA_COPULATIVE 1u
@@ -151,6 +154,12 @@ typedef uint32_t morpheus_morph_flag;
 #define MORPHEUS_MORPH_FLAG_UNCONTRACTED_STEM 81u
 #define MORPHEUS_MORPH_FLAG_UPER_TO_UPEIR 82u
 #define MORPHEUS_MORPH_FLAG_UPO_TO_UPAI 83u
+/**
+ * The parts of a generated Greek form name dialects with nothing in common: its
+ * dialect field has those of every part, and the form belongs to none of them.
+ * Analysis does not set this trait.
+ */
+#define MORPHEUS_MORPH_FLAG_MIXED_DIALECTS 84u
 
 /** Lexical part-of-speech classification exposed by ABI version 2. */
 typedef enum {
@@ -407,6 +416,16 @@ typedef uint32_t morpheus_generation_flags;
  * earlier versions reject the flag.
  */
 #define MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS (UINT32_C(1) << 1)
+/**
+ * Return all that analysis recognizes of a Greek lemma, and not only the forms
+ * that the tables give it: also those of mixed dialects
+ * (MORPHEUS_MORPH_FLAG_MIXED_DIALECTS), those made by a rule that may be
+ * another verb's (nomi/cw beside nomi/sw), and preverb variants that the table
+ * of preverbs does not name (a)pdi/dwmi). Many are forms that no Greek
+ * wrote: the option serves to invert analysis, not to show a paradigm. It
+ * changes nothing in Latin. Versions before 0.9.0 reject it.
+ */
+#define MORPHEUS_GENERATION_EXHAUSTIVE (UINT32_C(1) << 2)
 
 /** Per-request filters for morpheus_generate(). Zero traits match all. */
 typedef struct {

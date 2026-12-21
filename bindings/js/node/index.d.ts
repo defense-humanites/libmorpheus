@@ -132,13 +132,20 @@ export type MorpheusMorphFlagName =
   | "lost-accent" | "sigma-to-ci" | "short-eis" | "pros-to-poti"
   | "meta-to-peda" | "pros-to-proti" | "upo-to-upai" | "para-to-parai"
   | "uper-to-upeir" | "en-to-eni" | "alpha-privative" | "alpha-copulative"
-  | "metrically-long" | "delta-preverb" | "tau-preverb" | "group-name";
+  | "metrically-long" | "delta-preverb" | "tau-preverb" | "group-name"
+  | "mixed-dialects";
 
 export interface MorpheusGenerationOptions {
   readonly resultLimit?: number;
   readonly excludeDuals?: boolean;
   /** Leaves out a compound verb's preverb variants (libmorpheus 0.6.0+). */
   readonly excludePreverbVariants?: boolean;
+  /**
+   * Returns all that analysis recognizes of a Greek lemma, many forms that no
+   * Greek wrote among them: to invert analysis, not to show a paradigm
+   * (libmorpheus 0.9.0+).
+   */
+  readonly exhaustive?: boolean;
   readonly partOfSpeech?: MorpheusPartOfSpeech;
   readonly dialect?: MorpheusDialect;
   readonly geographicRegion?: MorpheusGeographicRegion;

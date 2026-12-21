@@ -17,9 +17,32 @@ the corpus.
   inscription capitals hid (see 0.8.0 below). The data that their commands
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
+- **Greek generation gives more of the forms that texts have**
+  (`docs/public-api.md`). Of the words of the Perseus treebank, 98.54 % are among the
+  forms of the lemma that its annotators gave them, against 98.27 %, for a fifth
+  more forms. It now has:
+  - every rule of a principal part that the tables give the verb, and not the first
+    alone: πράττω beside πράσσω, τιμάσω beside τιμήσω, ἐθήρᾱσα;
+  - Attic προὔ- (προὔβαλλον, προὔχω), and ξυ- in the nominals of σύν (ξύμμαχος) as in
+    its verbs;
+  - the apocopes that the table of preverbs does not spell (ἀνστάντες, παρθέμενοι),
+    and the variants of the compounds of several preverbs (ξυνεπέθετο).
+    `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out, with προὔ- and
+    ξυ-;
+  - a few accents of the clitics: τινῶν, τινοῖν, σφίσι, ἕο, and ὥς as a conjunction.
 
 ### Added
 
+- `MORPHEUS_GENERATION_EXHAUSTIVE`, `exhaustive` in the bindings: all that analysis
+  recognizes of a Greek lemma by a preverb, a stem and an ending. It adds the forms
+  of mixed dialects, those of a rule that may be another verb's (νομίξω), and the
+  preverb variants that the tables do not name (ἀπδίδωμι, but also ἐπιήνδανε). It
+  serves to invert analysis, not to show a paradigm: most are forms that no Greek
+  wrote. Nothing changes in Latin.
+- `MORPHEUS_MORPH_FLAG_MIXED_DIALECTS` (84), `mixed-dialects` in the Node.js and
+  Python bindings: a generated form whose parts name dialects with nothing in
+  common, and which belongs to none of those that its record names. The layout
+  of the records does not change, nor does C ABI 2.
 - **Latin generation** (`docs/gener-latin.md`). `morpheus_generate()`, and
   `generate()` in the bindings, take a Latin lemma in a Latin context, and return
   the forms that the analyzer accepts for it: 5.4 million over the whole lexicon.
@@ -41,6 +64,9 @@ the corpus.
 
 ### Fixed
 
+- Greek generation applies the variants of a preverb to the irregular forms of a
+  compound verb: ξύνθεσαν, ἔσθεσαν, κάτθεσαν. It took those with a personal
+  ending for unchanged, and left them out.
 - **Errors of the Latin data** (`docs/analysis-data-corrections.md`). The commands
   that acquire the Perseids data make three more corrections, which the paradigms
   of Latin generation brought to light. With them, the generator gives
@@ -64,8 +90,8 @@ the corpus.
   their forms from generation. The tool that prepares the generation index wrote
   the stems of ἵημι that occur only in compounds under a damaged name, where
   generation never found them. 70 lemmas gain 4,894 forms; no form is lost, and
-  no other lemma changes. The generation index changes (`ddd173ed…` instead of
-  `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
+  no other lemma changes. The generation index changes (`b3e0f813…`, with the
+  rules above, instead of `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
   indexes prepared before; the Python command installs only the new one.
 
 ## [0.8.0] - 2026-12-19

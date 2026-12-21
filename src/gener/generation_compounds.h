@@ -79,9 +79,11 @@ typedef struct {
  * flags that lines of rule_files/raw_preverbs.table give the preverb with a
  * variant flag ("apocope poetic" for a)na/ and kata/, "short_eis" for ei)s,
  * "prevb_augment" for a)na/, a)po/, meta/...), except those that depend on
- * the following sounds (dissimilation, elision), then "unasp_preverb", the
- * psilosis that analysis applies without a table line and reads as Ionic
- * (a)pi/keto). *variants stays valid until the table is destroyed. Same
+ * the following sounds (dissimilation, elision), then those that analysis
+ * finds without a table line: "apocope poetic" for the preverbs that the table
+ * cuts before a vowel (parqe/menoi), "raw_preverb poetic" for a preverb kept
+ * whole (e)pih/ndane), "doubled_cons" (a)pollh/gw), and "unasp_preverb", the
+ * psilosis that it reads as Ionic (a)pi/keto). *variants stays valid until the table is destroyed. Same
  * conditions as above.
  */
 morpheus_compound_status morpheus_compound_preverb_variants(

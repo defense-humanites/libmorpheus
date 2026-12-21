@@ -24,6 +24,8 @@ typedef struct {
 	char preverb[MAXWORDSIZE];
 	unsigned int flags;
 	int regular;
+	/* Whether the record being written has MORPHEUS_GENER_OTHER_RULE. */
+	int other_rule;
 } derivation_request;
 
 static int
@@ -205,6 +207,22 @@ make_passive_stem(char *stem, gk_string *rule)
 	FreeGkString(table);
 }
 
+/*
+ * Whether analysis reads a perfect in -a_- of a verb that begins with a vowel:
+ * not when the a-, i- or u- of its stem is lengthened (a)gapa/w has neither
+ * h)ga/paka nor a)ga/paka), but for the Attic alpha after e, i or r
+ * (h)ni/aka). The Doric h)ga/paka would have the h- of Attic and Ionic, too.
+ */
+static int
+reads_alpha_perfect(const char *word, const char *stem, gk_string *rule)
+{
+	if (has_morphflag(morphflags_of(rule),R_E_I_ALPHA))
+		return 1;
+	if (*stem == 'i' || *stem == 'u')
+		return word[1] != '_';
+	return *stem != 'a' || *word != 'h' || !Is_breath(word[1]);
+}
+
 static int
 write_rule(FILE *output, derivation_request *request,
            gk_string *rule, const char *stem)
@@ -212,6 +230,8 @@ write_rule(FILE *output, derivation_request *request,
 	char flags[LONGSTRING];
 	char word[MAXWORDSIZE];
 	Stemtype principal_part = stemtype_of(rule) & PPARTMASK;
+	/* conjoin_rule() writes the stem over the suffix. */
+	int ending_alpha = strstr(gkstring_of(rule),"a_") != NULL;
 	int root_preverb;
 
 	if (!copy_text(word,sizeof word,stem))
@@ -265,6 +285,9 @@ write_rule(FILE *output, derivation_request *request,
 			    word,
 			    has_morphflag(morphflags_of(&request->constraints),SYLL_AUG),
 			    'e');
+		if (request->flags & MORPHEUS_GENER_EXPAND_EVERY_RULE &&
+		    ending_alpha && !reads_alpha_perfect(word,stem,rule))
+			return 0;
 		if (Is_primconj(rule)) {
 			if (principal_part == PP_PF)
 				fixperf(word);
@@ -289,7 +312,8 @@ write_rule(FILE *output, derivation_request *request,
 	}
 	add_morphflags(rule,morphflags_of(&request->constraints));
 	zap_morphflag(morphflags_of(rule),IS_DERIV);
-	zap_morphflag(morphflags_of(rule),R_E_I_ALPHA);
+	if (!(request->flags & MORPHEUS_GENER_EXPAND_EVERY_RULE))
+		zap_morphflag(morphflags_of(rule),R_E_I_ALPHA);
 
 	if (voice_of(forminfo_of(&request->constraints))) {
 		unsigned int voice = voice_of(forminfo_of(&request->constraints));
@@ -350,9 +374,76 @@ write_rule(FILE *output, derivation_request *request,
 		        request->preverb);
 	if (*request->odd_keys)
 		fprintf(output," %s",request->odd_keys);
+	if (request->other_rule)
+		fputs(" " MORPHEUS_GENER_OTHER_RULE,output);
 	if (fputc('\n',output) == EOF)
 		return -1;
 	return 1;
+}
+
+/*
+ * The index of derivations that analysis reads (derivs/indices/derivind of the
+ * Alpheios data) differs by six rules from the tables distributed here: it has
+ * no contracted future of every verb in -a/zw, no second aorist in -b- of those
+ * in -ptw or in -ell- of those in -ellw, no iota adscript in the Doric -ic-,
+ * and the passive in -g- of those in -ssw is a second aorist. Returns 0 for a
+ * rule that it does not have. test/gener-derivation-rules.py compares the two.
+ */
+static int
+rule_of_analysis(const char *derivation, const char *suffix, gk_string *rule)
+{
+	static const struct {
+		const char *derivation;
+		const char *suffix;
+	} absent[] = {
+		{ "azw", "*" }, { "ptw", "b" }, { "ellw", "ell" }, { "izw", "|c" }
+	};
+	size_t item;
+
+	for (item = 0; item != sizeof absent / sizeof absent[0]; item++)
+		if (!strcmp(derivation,absent[item].derivation) &&
+		    !strcmp(suffix,absent[item].suffix) &&
+		    (stemtype_of(rule) & PPARTMASK) != PP_PR)
+			return 0;
+	if (!strcmp(derivation,"ss") && !strcmp(suffix,"g") &&
+	    (stemtype_of(rule) & PPARTMASK) == PP_AP)
+		set_stemtype(rule,GetStemNum("aor2_pass"));
+	return 1;
+}
+
+/*
+ * Whether a rule of a regular verb class is one that its table gives without
+ * saying which verbs or which dialect take it, so that the class alone does not
+ * make the form. Analysis reads them all, since the text chooses:
+ * - a rule without dialect after another of the same stem class: -ic- after
+ *   -is- in the aorist of the verbs in -i/zw, for those whose stem ends in a
+ *   velar (sthri/zw), which would give nomi/cw. A rule of a region (Boeotian
+ *   -idd-) counts as one without dialect, since no filter of dialect leaves
+ *   its forms out;
+ * - the Attic long alpha after e, i or r, but for the verbs in -a/w (qhra/sw).
+ *   In the others it gives poia/sw for poih/sw; the source of the table in
+ *   -e/w (derivs/source/ew_denom.deriv) has these forms as hyperdoricisms that
+ *   should not be there.
+ * *classes holds the stem classes that had a rule without dialect.
+ */
+#define MAX_RULE_CLASSES 64
+
+static int
+other_rule(const char *derivation, gk_string *rule, Stemtype *classes,
+           size_t *count)
+{
+	size_t item;
+
+	if (has_morphflag(morphflags_of(rule),R_E_I_ALPHA))
+		return strcmp(derivation,"aw_denom") != 0;
+	if (dialect_of(rule))
+		return 0;
+	for (item = 0; item != *count; item++)
+		if (classes[item] == stemtype_of(rule))
+			return 1;
+	if (*count != MAX_RULE_CLASSES)
+		classes[(*count)++] = stemtype_of(rule);
+	return 0;
 }
 
 static int
@@ -443,6 +534,8 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 	FILE *table;
 	int path_length;
 	int written = 0;
+	Stemtype classes[MAX_RULE_CLASSES];
+	size_t class_count = 0;
 
 	if (!output || !stem || !*stem || !derivation || !*derivation ||
 	    !global_keys || !request_keys || !*request_keys)
@@ -469,6 +562,7 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		char suffix[MAXWORDSIZE];
 		gk_string rule = blank;
 		gk_word *word;
+		int matches;
 		int result;
 
 		if (is_blank(line) || Is_comment(line))
@@ -501,15 +595,34 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		    cur_lang() != LATIN &&
 		    (voice_of(forminfo_of(&request.constraints)) & MEDIO_PASS))
 			continue;
-		if (!WantGkEnd(&request.constraints,&rule,NO,NO))
+		if (flags & MORPHEUS_GENER_EXPAND_EVERY_RULE) {
+			if (!rule_of_analysis(derivation,suffix,&rule))
+				continue;
+			/* The Attic long alpha after e, i or r: e)qh/ra_sa. */
+			if (has_morphflag(morphflags_of(&rule),R_E_I_ALPHA)) {
+				if (!strchr("eir",*lastn((char *)stem,1)))
+					continue;
+				add_morphflag(morphflags_of(&request.constraints),
+				              R_E_I_ALPHA);
+			}
+		}
+		matches = WantGkEnd(&request.constraints,&rule,NO,NO);
+		zap_morphflag(morphflags_of(&request.constraints),R_E_I_ALPHA);
+		if (!matches)
 			continue;
+		request.other_rule =
+		    flags & MORPHEUS_GENER_EXPAND_EVERY_RULE &&
+		    cur_lang() != LATIN &&
+		    other_rule(derivation,&rule,classes,&class_count);
 		result = write_rule(output,&request,&rule,stem);
 		/*
 		 * The historical expansion takes the first rule that matches. A
 		 * Latin table may have two stems for one part, and analysis
 		 * reads both: munivit and muniit, by ire_vb.
 		 */
-		if (cur_lang() != LATIN || result <= 0) {
+		if (result < 0 ||
+		    (cur_lang() != LATIN &&
+		     !(flags & MORPHEUS_GENER_EXPAND_EVERY_RULE))) {
 			fclose(table);
 			return result;
 		}

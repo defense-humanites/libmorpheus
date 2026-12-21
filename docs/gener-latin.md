@@ -174,8 +174,8 @@ corrected data, generation gives them all. The test `latin_generation` requires
 each of them, and requires that analysis read every form of these lemmas.
 
 **From the form to the lemma.** The names of the index and those of the published
-list of compounds, 58,988 in all, give 5,412,615 forms. Analysis
-reads 5,410,868 of them (99.97 %) under the same lemma, its hyphens apart, with
+list of compounds, 58,988 in all, give 5,412,683 forms. Analysis
+reads 5,410,936 of them (99.97 %) under the same lemma, its hyphens apart, with
 the same features. The 1,747 others are all known:
 
 | Forms | Lemma | Reason |

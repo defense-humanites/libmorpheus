@@ -59,7 +59,8 @@ static morpheus_status validate_options(
      options->struct_size < sizeof *options)
     return(MORPHEUS_ABI_MISMATCH);
   if(options->flags & ~(MORPHEUS_GENERATION_EXCLUDE_DUALS|
-                        MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS))
+                        MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS|
+                        MORPHEUS_GENERATION_EXHAUSTIVE))
     return(MORPHEUS_INVALID_ARGUMENT);
   if(options->part_of_speech > MORPHEUS_PART_OF_SPEECH_INTERJECTION ||
      !enum_at_most(options->person,MORPHEUS_PERSON_THIRD) ||
@@ -96,6 +97,12 @@ static int mask_matches(uint32_t filter, uint32_t value)
   return(!filter || (filter & value));
 }
 
+static int is_mixed(const morpheus_normalized_generation *generation)
+{
+  return(generation->morph_flags[MORPHEUS_MORPH_FLAG_MIXED_DIALECTS/8u]>>
+         (MORPHEUS_MORPH_FLAG_MIXED_DIALECTS%8u)&1);
+}
+
 static int generation_matches(
     const morpheus_normalized_generation *generation,
     const morpheus_generation_options *options)
@@ -108,8 +115,10 @@ static int generation_matches(
   if(options->tense && options->tense != generation->tense) return(0);
   if(options->mood && options->mood != generation->mood) return(0);
   if(options->degree && options->degree != generation->degree) return(0);
+  /* A form of mixed dialects has the labels of each, and belongs to none. */
   if(options->dialect && generation->dialect &&
-     !(options->dialect & generation->dialect)) return(0);
+     (is_mixed(generation) ||
+      !(options->dialect & generation->dialect))) return(0);
   if(!mask_matches(options->geographic_region,
                    generation->geographic_region) ||
      !mask_matches(options->gender,generation->gender) ||
@@ -249,9 +258,11 @@ morpheus_status morpheus_generate(
   if(status != MORPHEUS_OK) return(status);
   normalized_status=morpheus_generation_normalize_flags(
       context->public_generation_service,canonical,
-      options && (options->flags &
-                  MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS)
-          ? MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS : 0u,
+      (options && (options->flags &
+                   MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS)
+           ? MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS : 0u)|
+      (options && (options->flags & MORPHEUS_GENERATION_EXHAUSTIVE)
+           ? MORPHEUS_GENERATION_SERVICE_EXHAUSTIVE : 0u),
       (size_t)MORPHEUS_GENERATION_MAX_LIMIT,&normalized);
   if(normalized_status == MORPHEUS_GENERATION_NORMALIZE_NOT_FOUND) {
     owned=generation_result_create(0);

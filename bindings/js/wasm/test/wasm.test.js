@@ -409,6 +409,13 @@ test(
       assert.equal(all.some(apocope), true);
       assert.equal(plain.some(apocope), false);
       assert.equal(plain.length > 0 && plain.length < all.length, true);
+      // An exhaustive request adds the doubled consonant (flag 14).
+      const doubled = (form) => (form.morphFlags[1] & (1 << 6)) !== 0;
+      assert.equal(all.some(doubled), false);
+      assert.equal(
+        context.generate("katalu/w", { exhaustive: true }).some(doubled),
+        true,
+      );
     } finally {
       context.close();
     }
