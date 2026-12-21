@@ -96,9 +96,11 @@ foreach(expected_workflow_value IN ITEMS
 endforeach()
 
 # A tag of an action can be moved to other code; a commit cannot.
-file(GLOB workflows "${MORPHEUS_SOURCE_DIR}/.github/workflows/*.yml")
+file(GLOB workflows
+  "${MORPHEUS_SOURCE_DIR}/.github/workflows/*.yml"
+  "${MORPHEUS_SOURCE_DIR}/.github/workflows/*.yaml")
 foreach(workflow IN LISTS workflows)
-  file(STRINGS "${workflow}" used_actions REGEX "^ *(- )?uses: ")
+  file(STRINGS "${workflow}" used_actions REGEX "^[^#]*[ {\"']uses[\"']? *:")
   foreach(used_action IN LISTS used_actions)
     string(REGEX MATCH "@([0-9a-f]+) # v[0-9.]+$" _ "${used_action}")
     string(LENGTH "${CMAKE_MATCH_1}" commit_length)

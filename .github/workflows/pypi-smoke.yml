@@ -29,8 +29,9 @@ concurrency:
 
 jobs:
   published-pypi-smoke:
-    # A pull request from a fork can bring a workflow of the same name: what
-    # follows runs scripts of the commit, only from this repository.
+    # A pull request from a fork can bring a workflow of the same name, and this
+    # job runs scripts of that commit: accept only the runs of this repository,
+    # and none of a pull request.
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&

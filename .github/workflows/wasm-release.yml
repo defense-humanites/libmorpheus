@@ -335,6 +335,9 @@ jobs:
           name: wasm-release-module
           path: ${{ runner.temp }}/wasm-module
 
+      - name: Check the digests of the files
+        run: cd "$RUNNER_TEMP/wasm-module" && sha256sum --check --strict SHA256SUMS
+
       - name: Publish binding release with the module and its digests
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         env:
