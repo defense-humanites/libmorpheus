@@ -119,7 +119,10 @@ is:
 b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23
 ```
 
-Native releases 0.6.0 and 0.7.0, and `@libmorpheus/data` 0.3.0 and 0.3.1,
+Native 0.8.0 and `@libmorpheus/data` 0.4.0 prepare
+`25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05`,
+where the compounds of ἵημι lack the stems that they alone have. Native
+releases 0.6.0 and 0.7.0, and `@libmorpheus/data` 0.3.0 and 0.3.1,
 prepare `8ba328ca8429c657aeb53a47a92045ac4bd64cdeab726af01e8afbcfd67d8fc2`,
 without the five
 [corrected records](gener-data-patches.md#current-patches). Native 0.5.0
