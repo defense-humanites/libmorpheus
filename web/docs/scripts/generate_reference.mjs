@@ -130,9 +130,9 @@ export async function generateReference() {
   // Values -----------------------------------------------------------------
   const page = [front(
     "Values and codes",
-    "Every value of an analysis, with its name, its numeric code, and its constant in Python, JavaScript, and C: parts of speech, cases, tenses, dialects, options, and statuses.",
+    "Every value of an analysis and of a scansion, with its name, its numeric code, and its constant in Python, JavaScript, and C: parts of speech, cases, tenses, dialects, options, meters, quantities, and statuses.",
   )];
-  page.push(`This page lists every value of an analysis: its name, which Python and Node.js return, its code, which WebAssembly and C return, and its constant, which the filters of generation and the options take. The raw records of Python and Node.js have the codes too.
+  page.push(`This page lists every value of an analysis and of a scansion: its name, which Python and Node.js return, its code, which WebAssembly and C return, and its constant, which the filters of generation and the options take. The raw records of Python and Node.js have the codes too.
 
 A value is either **one** of a list, to compare for equality, or a **mask**, in which several values combine as bits: a tuple in Python and an array in Node.js; in WebAssembly and C, test each with \`&\`. Code 0 stands for a value that does not apply, ${"`None`"} in Python and \`null\` in Node.js, or, for a mask, for no value.
 
@@ -189,18 +189,41 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
   // Scansion: the meters have constants in every language; the other values
   // are names in Python and Node.js, and constants in WebAssembly and C.
   const wasmDeclarations = await read("bindings/js/wasm/index.d.ts");
+  // Each check reads its own declaration, so that a name missing from one
+  // list is not found in another.
+  const wasmBlock = (object) => {
+    const block = wasmDeclarations.match(
+      new RegExp(`export const ${object}: Readonly<\\{([\\s\\S]*?)\\}>;`))?.[1];
+    if (block === undefined) throw new Error(`WebAssembly: no ${object}`);
+    return new Map([...block.matchAll(/(\w+): (\d+)/g)]
+      .map(([, key, value]) => [key, BigInt(value)]));
+  };
+  const nodeNames = (type) => {
+    const block = declarations.match(
+      new RegExp(`export type ${type} =([\\s\\S]*?);`))?.[1];
+    if (block === undefined) throw new Error(`Node.js: no ${type}`);
+    return block.match(/"[^"]+"/g).map((name) => name.slice(1, -1));
+  };
+  const same = (one, other) =>
+    one.length === other.length && one.every((item) => other.includes(item));
   const meter = ["Meter", "METER", "Meter", "MorpheusMeter"];
-  const scansion = [`## Scansion {#scansion}\n\nThe values of a [scansion](/guide/scansion) and of its syllables, which [Fields](/reference/fields#scansion) describes. They need libmorpheus 0.9.0.\n\n### Meter\n\n| Name | Code | Constant |\n| --- | ---: | --- |\n${
-    keysOf("METER").map((key) => {
+  const meterKeys = keysOf("METER");
+  const wasmMeters = wasmBlock("MorpheusMeter");
+  if (wasmMeters.size !== meterKeys.length) throw new Error("WebAssembly: MorpheusMeter");
+  if (!same(nodeNames("MorpheusMeterName"), meterKeys.filter((key) => key !== "NONE").map(dashed))) {
+    throw new Error("Node.js: MorpheusMeterName");
+  }
+  const scansion = [`## Scansion {#scansion}\n\nThe values of a [scansion](/guide/scansion) and of its syllables, which [Fields](/reference/fields#scansion) describes. They need libmorpheus 0.9.0. Here code 0 is a name, \`unknown\` or \`none\`; only a scansion without a meter has ${"`None`"} in Python and \`null\` in Node.js.\n\n:in[python node]{Python and Node.js have no constants for the quantities, the evidence, the weights and the flags of a syllable: compare their names.}\n\n### Meter\n\n| Name | Code | Constant |\n| --- | ---: | --- |\n${
+    meterKeys.map((key) => {
       const cell = constantCell(values, enums, declarations, meter, key, "METER");
       const wasm = `MorpheusMeter.${pascal(key)}`;
-      if (!wasmDeclarations.includes(`${pascal(key)}: ${cell.value}`)) throw new Error(`WebAssembly: ${wasm}`);
+      if (wasmMeters.get(pascal(key)) !== cell.value) throw new Error(`WebAssembly: ${wasm}`);
       return `| ${key === "NONE" ? "none" : `\`${dashed(key)}\``} | ${cell.value} | :n[${cell.python} / ${cell.node} / ${wasm} / ${cell.name}] |`;
     }).join("\n")
   }\n`];
   const named = [
     ["Quantity", "QUANTITY", "MorpheusQuantity", "QUANTITY_NAMES", "One value."],
-    ["Evidence", "EVIDENCE", "MorpheusEvidence", "EVIDENCE_NAMES", "One value: what the quantity rests on, the strongest first."],
+    ["Evidence", "EVIDENCE", "MorpheusEvidence", "EVIDENCE_NAMES", "One value: what the quantity rests on."],
     ["Weight", "WEIGHT", "MorpheusWeight", "WEIGHT_NAMES", "One value; `none` for a syllable that is not heard."],
     ["Syllable flags", "SYLLABLE", "MorpheusSyllableFlag", "SYLLABLE_FLAG_NAMES", "A mask: a tuple in Python and an array in Node.js."],
   ];
@@ -208,14 +231,18 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
     const names = types.match(new RegExp(`^${pythonNames} = \\(([\\s\\S]*?)\\)$`, "m"))?.[1].match(/"[^"]+"/g)
       ?.map((name) => name.slice(1, -1));
     if (!names) throw new Error(`Python: ${pythonNames}`);
-    const rows = keysOf(prefix).map((key) => {
+    const keys = keysOf(prefix);
+    if (names.length !== keys.length) throw new Error(`Python: ${pythonNames} has ${names.length} names`);
+    if (!same(nodeNames(`${wasmObject}Name`), keys.map(dashed))) throw new Error(`Node.js: ${wasmObject}Name`);
+    const wasmValues = wasmBlock(wasmObject);
+    if (wasmValues.size !== keys.length) throw new Error(`WebAssembly: ${wasmObject}`);
+    const rows = keys.map((key) => {
       const name = `MORPHEUS_${prefix}_${key}`;
       const value = values.get(name);
       const index = prefix === "SYLLABLE" ? value.toString(2).length - 1 : Number(value);
       if (names[index] !== dashed(key)) throw new Error(`Python: ${pythonNames} has no ${dashed(key)}`);
-      if (!declarations.includes(`"${dashed(key)}"`)) throw new Error(`Node.js: no ${dashed(key)}`);
       const wasm = `${wasmObject}.${pascal(key)}`;
-      if (!wasmDeclarations.includes(`${pascal(key)}: ${value}`)) throw new Error(`WebAssembly: ${wasm}`);
+      if (wasmValues.get(pascal(key)) !== value) throw new Error(`WebAssembly: ${wasm}`);
       return `| \`${dashed(key)}\` | ${value} | :n[— / — / ${wasm} / ${name}] |`;
     });
     scansion.push(`### ${title}\n\n${introduction}\n\n| Name | Code | Constant |\n| --- | ---: | --- |\n${rows.join("\n")}\n`);

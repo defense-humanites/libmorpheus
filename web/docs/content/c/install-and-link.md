@@ -35,6 +35,7 @@ On macOS, `shasum -a 256 --check` takes the place of `sha256sum --check`. The di
 include/morpheus/       morpheus.h, and compat.h
 lib/                    the shared library, its CMake and pkg-config files
 bin/cruncher            the historical program
+bin/scando              scansion, verse by verse
 share/doc/libmorpheus/  the licenses
 ```
 
