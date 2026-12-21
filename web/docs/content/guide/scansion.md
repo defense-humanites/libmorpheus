@@ -7,7 +7,7 @@ keywords: "scansion, scan, meter, metre, prosody, quantity, long and short sylla
 
 # Scansion
 
-Scansion tells the weight of each syllable of a Greek or Latin text, and the quantity of its vowels, from their spelling and from the stem library. Given a meter, it also finds how a verse scans. Use it to find the weights of a text, and the quantities it can tell, to scan verse in bulk, or to find the verses that do not scan. Do not use it to find verse in prose: a third of the Latin hexameters whose words were shuffled are still accepted.
+Scansion tells the [weight](/guide/glossary#syllable-weight) of each syllable of a Greek or Latin text, and the [quantity](/guide/glossary#quantity) of its vowels, from their spelling and from the stem library. Given a meter, it also finds how a verse scans. Use it to find the weights of a text, and the quantities it can tell, to scan verse in bulk, or to find the verses that do not scan.
 
 ::: warning Experimental
 Scansion needs libmorpheus 0.9.0. Its interface is tested, but its judgements may change from one version to the next. [What it cannot do](#what-it-cannot-do) is below.
@@ -104,7 +104,7 @@ The **penalty** adds up what is unusual in a scansion, in hundredths of a natura
 
 ### Sure or not
 
-The first scansion is **sure** when it costs 900 at most, and the next one, if there is one, at least 300 more: with a limit of 1, you cannot tell. The first above is sure. Of the verses that the library calls sure, it scans about 99 in 100 as the published scansions do. Above 900, the verse is irregular, its text is damaged, or it is of another meter.
+The first scansion is **sure** when it costs 900 at most, and the next one, if there is one, at least 300 more: with a limit of 1, you cannot tell. The first above is sure. Of the verses that the library calls sure, it scans about 99 in 100 as the published scansions do. Above 900, the verse is irregular, its text is damaged, or it is of another meter. But a line that scans is not always a verse: with its words shuffled, a third of the Latin hexameters still find a scansion, and one in twelve a sure one. Do not look for verse in prose with it.
 
 ## Read the syllables
 

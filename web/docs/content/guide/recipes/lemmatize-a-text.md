@@ -107,7 +107,7 @@ for (const [word] of text.matchAll(WORD)) {
 
 Most words of this verse have one lemma, but many words have several. ἄλγε’ may come from ἄλγος or from ἀλγέω, and ἄνδρα has two lemmas beside ἀνήρ, since the engine also takes its first letters for the preverb ἀνά: ἀναδράω, and a compound of διδράσκω. The analyzer does not read the sentence, and gives them all.
 
-Some can be left out at once, when the form has other analyses: the compounds that the engine made up by itself, whose lemma has a hyphen, and, in Attic prose, the past tenses without augment. Do it before the conversion, which writes the hyphen otherwise:
+Some can be left out at once, when the form has other analyses: the compounds that the engine made up by itself, whose lemma has a hyphen, and, in Attic prose, the past tenses without [augment](/guide/glossary#augment). Do it before the conversion, which writes the hyphen otherwise:
 
 ```python
 from libmorpheus import has_morph_flag

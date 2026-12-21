@@ -13,7 +13,7 @@ npm run build --prefix web/docs # builds it into web/docs/.vitepress/dist/
 | Path | What it holds |
 | --- | --- |
 | `content/` | The pages, in Markdown |
-| `.vitepress/sidebar.ts` | The order of the pages, which the menu and `llms.txt` follow |
+| `.vitepress/sidebar.ts` | The order of the pages, which the menu and `llms.txt` follow, and the route of each language, which the links to the previous and the next pages follow |
 | `.vitepress/snippets.ts` | The Markdown of the language selector |
 | `.vitepress/theme/` | The design system's tokens, and the theme |
 | `scripts/` | The pages made from the sources, and the checks |

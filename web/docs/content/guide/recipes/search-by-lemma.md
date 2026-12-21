@@ -9,7 +9,7 @@ keywords: "full-text search, search engine, concordance, lemma index, query"
 
 This recipe finds a word in a text under all its forms: ἤνεγκαν and οἴσει under φέρω, though they look nothing like it. It analyzes each word of the text once, and keeps its place under each of its lemmas. A search then analyzes the query too, and looks up its lemmas.
 
-It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text), but not the generation index.:in[c]{ There is no such library in C: on a text in Beta Code, the steps are the same.}
+It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text), but not the generation index.:in[c]{ **Its programs are not written in C**, which has no such library: they show in Python. On a text in Beta Code, the steps are the same.}
 
 ```python
 import re

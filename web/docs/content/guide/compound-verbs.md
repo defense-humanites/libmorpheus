@@ -6,7 +6,7 @@ description: "How Morpheus names a compound verb, listed or not, how to generate
 
 # Compound verbs
 
-The stem library holds simple verbs, with few compounds. Analysis removes the preverb from the form, analyzes the rest, then names the compound; generation starts from that name. This page explains the names, and the variants of the preverbs.
+The stem library holds simple verbs, with few compounds. Analysis removes the [preverb](/guide/glossary#preverb) from the form, analyzes the rest, then names the compound; generation starts from that name. This page explains the names, and the variants of the preverbs.
 
 ## The name of a compound
 

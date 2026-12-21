@@ -142,6 +142,16 @@ export function snippets(md: MarkdownIt): void {
     }
   });
 
+  // Each entry of the glossary has an address, that of its first name.
+  md.core.ruler.push("glossary", (state) => {
+    if (state.env.relativePath !== "guide/glossary.md") return;
+    state.tokens.forEach((token, index, tokens) => {
+      if (token.type !== "dt_open") return;
+      const [name] = tokens[index + 1]!.content.split(",");
+      token.attrSet("id", name!.trim().toLowerCase().replace(/\s+/g, "-"));
+    });
+  });
+
   // A column without a title, as the one that names the rows, has no header.
   md.core.ruler.push("headers", (state) => {
     state.tokens.forEach((token, index, tokens) => {

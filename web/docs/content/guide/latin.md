@@ -89,7 +89,7 @@ The examples below go on from this one, with `latin` open. Close it with the oth
 - **Capitals.** A word with a capital is also read as the same word in lowercase, unless [the option](/guide/analysis-options#capitals) requires the capital. It keeps its readings as a name: *Iam* gives `Ia` and `jam`. A proper noun needs its capital: *roma* is not found.
 - **Words all in capitals.** They are read in the same way, with *V* for both letters: *VIRTVS* is *virtus*, and *EVACVATVR* is *evacuatur*.
 - **Punctuation.** A comma, a question mark, a square bracket, or a straight quotation mark around the word does no harm: *nostra?* is *nostra*. Remove parentheses, single quotation marks, and the marks that are not ASCII, such as “ ” or an em dash: the word has no analysis with them.
-- **Enclitics.** The analyzer removes *-que*, *-ne*, and the like: it analyzes *virumque* as *virum*. No field names the enclitic: to find it, compare the form with the workword, without its `_` and `^`.
+- **[Enclitics](/guide/glossary#enclitic).** The analyzer removes *-que*, *-ne*, and the like: it analyzes *virumque* as *virum*. No field names the enclitic: to find it, compare the form with the workword, without its `_` and `^`.
 - **Ligatures.** Write `ae` and `oe`: *sæpe* has no analysis.
 - **Hyphens.** A lemma with a hyphen is a compound that the engine made up: *divisa* is under `divido`, and also under `dis-video`. Prefer the others, when there are any.
 - **Homographs.** A number follows the lemma: `sum#1`, `os#1`, `os#2`.
