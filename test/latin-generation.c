@@ -339,6 +339,15 @@ static void check_homographs(morpheus_context *context)
   assert(!count(context,"avide"));
   /* Compounds that the index does not have under their name. */
   assert(gives(context,"absum","abest","absum",NULL));
+  /*
+   * A bare name that a lemma has gives its numbered homographs too: amicus,
+   * the noun, and amicus#1, the adjective.
+   */
+  assert(gives(context,"amicus","amicum","amicus",NULL));
+  assert(gives(context,"amicus","amicissimus","amicus#1",NULL));
+  assert(!gives(context,"amicus#1","amicum","amicus",NULL));
+  assert(count(context,"amicus")==count(context,"amicus#1")+
+         count(context,"amicus#2")+13);
   /* A number that no lemma has is not another lemma. */
   assert(!count(context,"dico#3"));
   assert(!count(context,"amo#1"));

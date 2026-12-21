@@ -73,11 +73,14 @@ with these differences:
 ## The names of the lemmas
 
 **Homographs.** The data number them: `dico#1` is *dicare*, and `dico#2`
-*dicere*. A request for a name that no lemma has returns the forms of all its
-homographs, each under its own numbered lemma: `dico` gives those of both verbs.
-`dico#2` gives those of *dicere* alone. Nine lemmas have their number without the
-mark, as `caro2`, and are found in the same way. Where there is a lemma without a
-number, the name is its own: `capio` does not give `capio#1`.
+*dicere*. A request for a name without a number returns the forms of the lemma
+of that name, if any, and of all its homographs, each under its own lemma:
+`dico` gives those of both verbs, and `amicus` those of the noun, `amicus`, and
+of the adjective, `amicus#1`. `dico#2` gives those of *dicere* alone. Nine lemmas
+have their number without the mark, as `caro2`, and are found in the same way.
+The bare name and a number sometimes hold the same word twice (`capio` and
+`capio#1`, both *capere*): their forms then come twice, under each lemma, as
+analysis reads them. Greek has the same rule.
 
 **Compounds.** Analysis removes the preverb, and names the compound by the list
 `stemsrc/vbs.cmp.ml`: `con-facio` is `conficio`. Generation reads the same list.
