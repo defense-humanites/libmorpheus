@@ -104,7 +104,72 @@ because it returns a fifth more forms and reads each rule of a part.
 - C ABI: **2**
 - SONAME major: **1**
 - Previous release tag: `v0.8.0`
-- Benchmark evidence: **pending**
-- Pre-release platform qualification: pending
+- Benchmark evidence: **accepted**
+- Pre-release platform qualification: **passed** on the merge of the
+  preparation, `7cdb1692`
+  ([run 50863917600](https://github.com/defense-humanites/libmorpheus/actions/runs/50863917600):
+  macOS arm64, Linux x86-64 and aarch64, Alpine on both)
 - Tagged Linux CI: pending
 - Tagged platform run and release publication: pending
+
+## Benchmark evidence
+
+The schema 3 report from source revision
+`7cdb169211dfab02ac24d4aa5dd1ffb45ddb6c48` (the merge of the release
+preparation) uses the pinned Alpheios stemlib revision
+`4632415fe93c85e9fdca47a0c5a13f31385f0023` on the controlled Apple Silicon
+host, with the tree's Node.js binding, 0.6.0. It is retained as
+[`benchmark-0.9.0.json`](../bench/release-evidence/benchmark-0.9.0.json);
+its SHA-256 is
+`eeddda77e4c3002231fc3b604598d58c2f81dd11e5cdb70c770c5b93db546933`. The
+release validator passes with the recorded source revision and compiler, and
+the comparison with
+[`benchmark-0.8.0.json`](../bench/release-evidence/benchmark-0.8.0.json) has
+`complete` scope. The compiler, the system and Node.js (26.15.1) are those of
+the baseline.
+
+The thirteen result counts equal the baseline's: 740 analyses, 360, 720, 1,440
+and 180 records for `lo/gos`, and 58,980, 117,960, 235,920 and 29,490 for
+`i(/hmi`. The benchmark generates from the historical index (`5aa76d8c…`), on
+which the changes of 0.9.0 give these two lemmas the same forms: a 0.8.0 and a
+0.9.0 library give 18 and 2,949 records there.
+
+| Row | 0.8.0 (µs) | 0.9.0 (µs) | Change |
+| --- | --- | --- | --- |
+| `node`, 1 context | 220 | 209 | −4.9 % |
+| `node`, 2 contexts | 129 | 125 | −3.0 % |
+| `node`, 4 contexts | 84 | 82 | −1.6 % |
+| `cruncher-persistent` | 196 | 195 | −0.2 % |
+| `cruncher-cold` | 2,834 | 2,734 | −3.5 % |
+| maximal generation, warm, 1 / 2 / 4 contexts | 6,185 / 3,233 / 1,710 | 6,143 / 3,203 / 1,735 | −0.7 / −0.9 / +1.5 % |
+| small generation, warm, 1 / 2 / 4 contexts | 53 / 22 / 14 | 51 / 30 / 13 | −2.9 / +34.4 / −3.9 % |
+| maximal / small generation, cold | 27,129 / 19,824 | 26,934 / 19,833 | −0.7 / +0.0 % |
+
+No row shows a material regression. Analysis is as fast as with 0.8.0, which
+gives the same records. The one increase is 8 µs, in the small paradigm at two
+contexts, a row of 40 operations that lasts 1.2 ms; the same paradigm is faster
+at one and four contexts. It has a cause, which costs about as much on every
+generation by a name without a number: generation now looks for the numbered
+homographs of the name, `lo/gos1` to `lo/gos9`, nine lookups in the index. Over
+eight alternated rounds of 4,000 generations on the Linux sandbox, through
+Python, `lo/gos` takes 129 µs with 0.9.0 and 120 with 0.8.0. The maximal
+paradigm, which takes milliseconds, does not show it.
+
+Peak RSS stays within 1.5 %, but for three generation rows, which take 2.6 to
+8.9 % less. The report gives −62 % for the RSS growth of the cold maximal row:
+1.1 MB instead of 3.0 MB, in a process of 142 MB.
+
+The words of the benchmark are Greek, and it uses the data as published.
+
+This report replaces `benchmark-0.8.0.json` as the baseline of the next native
+release.
+
+## Remaining authorization
+
+Before publication, a maintainer must:
+
+1. confirm the final tagged Linux CI and platform runs and record their links
+   above;
+2. explicitly authorize creation of `v0.9.0`, then of `wasm-v0.6.0` on the
+   same commit or a descendant with an unchanged runtime, and of
+   `data-v0.5.0`.
