@@ -9,6 +9,30 @@ the corpus.
 
 ## [Unreleased]
 
+### Changed
+
+- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
+  0.7.0 (`docs/release-python-0.7.0.md`) declare native release 0.9.0
+  instead of 0.8.0, and add `scan()` and the option `exhaustive` (see 0.9.0
+  below). Their commands acquire the Latin data with the corrections of
+  `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
+  the Latin index with `--gener-index`. C ABI 2 does not change.
+
+## [0.9.0] - 2026-12-21
+
+Target project version: **0.9.0**. C ABI: **2**. Shared-library SONAME: **1**.
+
+This native release scans Greek and Latin verse, and generates Latin. Greek
+generation gives the homographs that the data number, and more of the forms
+that texts have, while an exhaustive request returns all that analysis
+recognizes. Analysis gives the same records over the same data, and the C ABI
+is unchanged. It is the release WebAssembly binding 0.6.0 is compiled from and
+declares. `@libmorpheus/data` 0.5.0 prepares the Latin generation index,
+corrects more errors of the Latin data, and prepares a new Greek index
+(`b3e0f813…`); the indexes prepared before stay valid. The binding releases
+published since 0.8.0 (Node.js 0.6.0 and Python 0.6.0) are listed below; both
+bindings declare this release in their next versions.
+
 ### Added
 
 - `morpheus_scan()` judges the syllables of a Greek or Latin text: the quantity of
@@ -29,35 +53,6 @@ the corpus.
   needs a native library 0.9.0; with an earlier one, the bindings still open it
   and `scan()` alone fails. The Node.js addon
   must be rebuilt.
-
-### Changed
-
-- Node.js binding 0.6.0 (`docs/release-node-0.6.0.md`) and Python binding
-  0.6.0 (`docs/release-python-0.6.0.md`) declare native release 0.8.0
-  instead of 0.7.0, which finds words that a question mark, a quotation mark or
-  inscription capitals hid (see 0.8.0 below). The data that their commands
-  acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
-  The generation index changes (`25ec6c82…`); C ABI 2 does not.
-- **Greek generation gives more of the forms that texts have**
-  (`docs/public-api.md`). Of the words of the Perseus treebank, 98.74 % are among the
-  forms of the lemma that its annotators gave them, against 97.27 %, for a fifth
-  more forms. It now has:
-  - **the homographs that the data number**: a name without a number stands for
-    all of them, each form under its own lemma. λέγω, ἀπορέω, ὁδός and ξένος gave
-    nothing, since the data name them `le/gw2`, `o(do/s1`..., and ὥρα only the
-    Ionic word, the season being `w(/ra2`. A numbered name gives that homograph
-    alone;
-  - every rule of a principal part that the tables give the verb, and not the first
-    alone: πράττω beside πράσσω, τιμάσω beside τιμήσω, ἐθήρᾱσα;
-  - Attic προὔ- (προὔβαλλον, προὔχω), and ξυ- in the nominals of σύν (ξύμμαχος) as in
-    its verbs;
-  - the apocopes that the table of preverbs does not spell (ἀνστάντες, παρθέμενοι),
-    and the variants of the compounds of several preverbs (ξυνεπέθετο).
-    `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out, with προὔ- and
-    ξυ-;
-  - a few accents of the clitics: τινῶν, τινοῖν, σφίσι, ἕο, and ὥς as a conjunction.
-
-### Added
 
 - `MORPHEUS_GENERATION_EXHAUSTIVE`, `exhaustive` in the bindings: all that analysis
   recognizes of a Greek lemma by a preverb, a stem and an ending. It adds the forms
@@ -90,6 +85,33 @@ the corpus.
     other spellings, *abdedit* for *abdidit* or *traitum* for *transitum*.
   - Like Greek generation, it is experimental, and not a paradigm to learn from.
 
+### Changed
+
+- Node.js binding 0.6.0 (`docs/release-node-0.6.0.md`) and Python binding
+  0.6.0 (`docs/release-python-0.6.0.md`) declare native release 0.8.0
+  instead of 0.7.0, which finds words that a question mark, a quotation mark or
+  inscription capitals hid (see 0.8.0 below). The data that their commands
+  acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
+  The generation index changes (`25ec6c82…`); C ABI 2 does not.
+- **Greek generation gives more of the forms that texts have**
+  (`docs/public-api.md`). Of the words of the Perseus treebank, 98.74 % are among the
+  forms of the lemma that its annotators gave them, against 97.27 %, for a fifth
+  more forms. It now has:
+  - **the homographs that the data number**: a name without a number stands for
+    all of them, each form under its own lemma. λέγω, ἀπορέω, ὁδός and ξένος gave
+    nothing, since the data name them `le/gw2`, `o(do/s1`..., and ὥρα only the
+    Ionic word, the season being `w(/ra2`. A numbered name gives that homograph
+    alone;
+  - every rule of a principal part that the tables give the verb, and not the first
+    alone: πράττω beside πράσσω, τιμάσω beside τιμήσω, ἐθήρᾱσα;
+  - Attic προὔ- (προὔβαλλον, προὔχω), and ξυ- in the nominals of σύν (ξύμμαχος) as in
+    its verbs;
+  - the apocopes that the table of preverbs does not spell (ἀνστάντες, παρθέμενοι),
+    and the variants of the compounds of several preverbs (ξυνεπέθετο).
+    `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out, with προὔ- and
+    ξυ-;
+  - a few accents of the clitics: τινῶν, τινοῖν, σφίσι, ἕο, and ὥς as a conjunction.
+
 ### Fixed
 
 - Greek generation applies the variants of a preverb to the irregular forms of a
@@ -121,6 +143,9 @@ the corpus.
   no other lemma changes. The generation index changes (`b3e0f813…`, with the
   rules above, instead of `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
   indexes prepared before; the Python command installs only the new one.
+  Native 0.8.0 reads the new index, but takes the rules that it keeps for an
+  exhaustive request for ordinary ones (νομίξω): keep the index of
+  `@libmorpheus/data` 0.4.0 with it.
 
 ### Removed
 
