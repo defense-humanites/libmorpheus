@@ -22,7 +22,7 @@ export const FLAGS = {
   "causal": ["A stem with a causal sense, beside another without it.", "e)/sthsa", "i(/sthmi"],
   "compound-only": ["The stem is found only after a preverb.", "summaxe/w", "summaxe/w"],
   "contracted": ["Two vowels are contracted.", "timw=men", "tima/w"],
-  "delta-preverb": ["Latin: the preverb takes a *d* before a vowel.", "redeo", "re-eo#1", "latin"],
+  "delta-preverb": ["Latin: the preverb takes a *d* before a vowel.", "redeunt", "redeo", "latin"],
   "derivative": ["The stem is derived from another."],
   "desiderative": ["A verb of desire, in -σείω or -ιάω.", "gelasei/w", "gela/w"],
   "diminutive": ["A diminutive.", "dwma/tion", "dwma/tion"],
