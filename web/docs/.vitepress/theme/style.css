@@ -448,10 +448,10 @@
     grid-template-columns: 1fr;
   }
 }
-/* On a wide screen, from the width where the header stops growing: the code,
-   and beside it what it shows and the ways in, as wide as the header, in the
+/* On a very wide screen, where two columns keep air around them: the code, and
+   beside it what it shows and the ways in, as wide as the header, in the
    middle of the height that the label of the association leaves. */
-@media (min-width: 1440px) {
+@media (min-width: 1920px) {
   .VPPage:has(.home-example) {
     display: flex;
     flex-direction: column;

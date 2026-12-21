@@ -92,7 +92,7 @@ h1 img {
   }
 }
 /* On a wide screen, with the example in two columns: see style.css. */
-@media (min-width: 1440px) {
+@media (min-width: 1920px) {
   .intro {
     gap: 28px;
     padding: 48px 0 72px;
