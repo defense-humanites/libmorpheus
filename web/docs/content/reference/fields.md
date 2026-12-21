@@ -25,8 +25,8 @@ They are in Beta Code for Greek, with quantities, and empty when the form has no
 | `crasis` | The word joined to the form by crasis: `kai/` in κἀγώ. |
 | :n[raw_preverb / rawPreverb / raw_preverb] | The preverb as the form has it. |
 | :n[dictionary_form / dictionaryForm / dictionary_form] | The form of the dictionary, when the stem library gives one. |
-| :n[english_form / englishForm / english_form] | The English name of a proper noun, when the stem library gives one. |
-| `domains` | The fields of knowledge to which the word belongs, when the stem library gives them. |
+| :n[english_form / englishForm / english_form] | Reserved for the English name of a proper noun. Always empty: nothing in the library fills it. |
+| `domains` | Reserved for the authors and genres, such as `*anth.`, under which the Greek stem library files some stems. Always empty: the analysis [does not return them](https://github.com/defense-humanites/libmorpheus/issues/218). |
 
 The last four, and `suffix`, come from the engine, but are empty in all the analyses that this documentation made with the Alpheios and Perseids data: do not rely on them.
 
