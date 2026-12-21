@@ -94,4 +94,27 @@ As for 0.4.0, `data-release.yml` does the following:
 
 ## Publication record
 
-Pending.
+- Tag: `data-v0.5.0`, created by the maintainer on 2026-12-21 on
+  `69658e7beb51e8c2c2683ab17eb51b8dde488604`, the commit of
+  [`v0.9.0`](release-0.9.0.md) and [`wasm-v0.6.0`](release-wasm-0.6.0.md).
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50885112913).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50885113251).
+  - The package checks passed, and the command installed from the tarball
+    acquired a dataset.
+  - npm accepted the version: `latest` is now `0.5.0`, with tarball
+    integrity
+    `sha512-bNBBauDrL/S6XKz5wK/JditVa3/gKmQLTJU1nfDTQn36oKcVbDBLpa8T1Qrr29H/dMu0R8Cz07zxRYo0V4BUlQ==`.
+  - JSR accepted the version.
+  - The [`data-v0.5.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/data-v0.5.0)
+    carries `libmorpheus-data-0.5.0.tgz` and `SHA256SUMS`. The tarball's
+    SHA-256 is
+    `8e3ed374b02b757b718bb543b33d0af05483b60e7eaeb8e4efdd98040a695cbb`, and
+    npm serves the same file.
+- npm check, with downloads: the command of `@libmorpheus/data@0.5.0` installed
+  from npm acquired both datasets with `--subset runtime --with-gener`. The
+  Greek index is `b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23`,
+  and the Latin one
+  `a90c1f6f88a50a4711a831b888c10178073328b0fcb422a67ede411f16c8aba1`. The
+  library of the `v0.9.0` archive generates from both.
+- JSR end-to-end check (with Deno): to be done by the maintainer, and recorded
+  here.

@@ -59,4 +59,28 @@ an unchanged runtime.
 
 ## Publication record
 
-Pending.
+- Tag: `wasm-v0.6.0`, created by the maintainer on 2026-12-21 on
+  `69658e7beb51e8c2c2683ab17eb51b8dde488604`, the commit of
+  [`v0.9.0`](release-0.9.0.md), once it was published.
+- Tagged qualification: [Linux CI](https://github.com/defense-humanites/libmorpheus/actions/runs/50885111868)
+  and [WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/50885112111),
+  both passed at their first attempt.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50885112094).
+  - The rebuilt module reproduced the qualified artifact byte for byte.
+  - npm accepted the version: `latest` is now `0.6.0`, with tarball
+    integrity
+    `sha512-hFRr9zhcqEPaFPMOkpLiguQygHb9+buIji3mvZTfdMfrIK+GK52WxY4GFKfyyWvoNxKkRAkh1wvdJtfm2X/utQ==`.
+  - JSR accepted the version.
+  - The [`wasm-v0.6.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/wasm-v0.6.0)
+    carries the module files.
+- Module digests (`SHA256SUMS`):
+  `6af6b99b6d0a3fc9d3402700ed12518ae7f400d542da34e385f1ce0e0d8d0a77`
+  (`morpheus.mjs`),
+  `3671d7466c5c4173fd0d200ef667ec8c42e6d67378d2240af1a1ff9c85cd9d6d`
+  (`morpheus.wasm`). The npm package holds the same two files.
+- npm check: `@libmorpheus/wasm@0.6.0` installed from npm reports
+  WebAssembly 0.6.0 and native 0.9.0. Over the corrected data of both languages,
+  it gives the same counts, lemmas and scansions as the native library in
+  [release-0.9.0.md](release-0.9.0.md#publication-record).
+- JSR end-to-end check: to be done by the maintainer, from
+  `@libmorpheus/wasm@0.6.0` as JSR serves it, and recorded here.
