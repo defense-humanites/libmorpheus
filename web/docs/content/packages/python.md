@@ -47,7 +47,7 @@ native = Path("morpheus-native")
 receipt = json.loads((native / "MORPHEUS-NATIVE.json").read_text())
 print(receipt["nativeVersion"], receipt["abiVersion"])
 library_path = native / receipt["libraryPath"]
-# → 0.8.0 2
+# → 0.9.0 2
 ```
 
 ## Types

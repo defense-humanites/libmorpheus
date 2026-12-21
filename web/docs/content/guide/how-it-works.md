@@ -23,12 +23,12 @@ Morpheus was a set of C programs, which kept their state in global variables and
 
 **Analysis** takes a form. It first undoes what happened to the word: an elision, a crasis, an augment, the assimilation of a preverb. It then splits the word into every stem and ending that the tables allow, and keeps the pairs that are compatible. Each pair is an analysis, with its lemma. The analyzer does not read the sentence, and does not rank its analyses.
 
-**Generation** takes a lemma, and returns the forms that analysis would attribute to it. It is experimental, and for Greek alone.
+**Generation** takes a lemma, and returns the forms that analysis would attribute to it. It is experimental.
 
 | | Ancient Greek | Latin | Status |
 | --- | :---: | :---: | --- |
 | Analysis | yes | yes | Supported |
-| Generation | yes | no | Experimental |
+| Generation | yes | yes | Experimental |
 
 ## The same calls in each language
 

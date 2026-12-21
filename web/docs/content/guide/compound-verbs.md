@@ -94,6 +94,7 @@ A compound of one preverb also comes with the variants that analysis accepts, ea
 | παραι-, ὑπαι-, ὑπειρ- | παραιβαίνω | `para-to-parai`, `upo-to-upai`, `uper-to-upeir` |
 | The augment before the preverb | ἠνείχετο, from ἀνέχω | `preverb-augment` |
 | The preverb without aspiration, in Ionic | ἀπίκετο, from ἀφικνέομαι | `unaspirated-preverb` |
+| προὔ- for προε-, in Attic | προὔβαλλον | none |
 
 :n[exclude_preverb_variants / excludePreverbVariants / MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS] leaves them all out:
 
@@ -103,16 +104,16 @@ from libmorpheus import GenerationOptions
 plain = GenerationOptions(exclude_preverb_variants=True)
 print(len(greek.generate("kataba/llw")))
 print(len(greek.generate("kataba/llw", plain)))
-# → 5825
-# → 3040
+# → 6605
+# → 3460
 ```
 
 ```js
 const plain = { excludePreverbVariants: true };
 console.log((await greek.generate("kataba/llw")).length);
 console.log((await greek.generate("kataba/llw", plain)).length);
-// → 5825
-// → 3040
+// → 6605
+// → 3460
 ```
 
 ```c
@@ -129,8 +130,12 @@ for (int i = 0; i < 2; i++) {
     printf("%zu\n", morpheus_generation_result_count(forms));
   morpheus_generation_result_free(forms);
 }
-// → 5825
-// → 3040
+// → 6605
+// → 3460
 ```
 
-Compounds of several preverbs come without variants. Two variants that analysis reads are not generated: the dissimilated ἀμπ-, as in ἀμπέχω, and the elided ἀμφ-, ἀντ-, περ-, and προτ- where the engine would keep the vowel. ἀμφέλυσε is thus analyzed, but not generated: its lemma gives ἀμφιέλυσε. The ordinary elision, as in ἀπέδωκε, is generated. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.
+In a compound of several preverbs, ἐς, ξυν-, ποτι-, and the like may stand on any preverb (ξυνεπέθετο), and the variants that depend on the sounds that follow are those of the last one. The nouns and adjectives of σύν have their forms in ξυ- too (ξύμμαχος), flagged `sigma-to-ci`.
+
+The [exhaustive option](/guide/generation#all-that-analysis-recognizes) adds the variants that analysis finds whatever the verb: ἀπ- cut before any consonant (ἀπδίδωμι), the preverb kept whole (συνβάλλω, flagged `raw-preverb`), and a consonant doubled after it (συμββάλλω, `doubled-consonant`). Homer has some of these forms, as ἐπιήνδανε; most are in no text.
+
+Two variants that analysis reads are not generated: the dissimilated ἀμπ-, as in ἀμπέχω, and the elided ἀμφ-, ἀντ-, περ-, and προτ- where the engine would keep the vowel. ἀμφέλυσε is thus analyzed, but not generated: its lemma gives ἀμφιέλυσε. The ordinary elision, as in ἀπέδωκε, is generated. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.

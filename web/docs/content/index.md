@@ -85,7 +85,7 @@ morpheus_result_free(result);
 // → lu/w e) lu_s a
 ```
 
-The library finds the lemma and the grammar of a Greek or Latin word: ἔλυσα, here in [Beta Code](/guide/greek-text), is the first person singular of the aorist indicative active of λύω. The other way round, it [generates](/guide/generation) the forms of a Greek lemma. Here, `greek` is a context, already open on its data: [Getting started](/guide/getting-started) gives the whole program.
+The library finds the lemma and the grammar of a Greek or Latin word: ἔλυσα, here in [Beta Code](/guide/greek-text), is the first person singular of the aorist indicative active of λύω. The other way round, it [generates](/guide/generation) the forms of a Greek or Latin lemma. Here, `greek` is a context, already open on its data: [Getting started](/guide/getting-started) gives the whole program.
 
 <div class="ways">
 

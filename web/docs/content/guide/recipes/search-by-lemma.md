@@ -255,7 +255,8 @@ import { convert } from "@humanities/greek-conversion";
 
 const plain = (form) => form.replace(/[_^]/g, "");
 
-const generated = await greek.generate(convert("φέρω", "greek", "beta-code"));
+const lemma = convert("φέρω", "greek", "beta-code");
+const generated = await greek.generate(lemma);
 const forms = new Set(generated.map((form) => plain(form.surface)));
 // The lemmas of the forms, which homographs make several
 const lemmas = new Set(generated.map((form) => form.lemma));
