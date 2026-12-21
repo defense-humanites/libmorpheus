@@ -35,6 +35,8 @@ def declared_version() -> str:
 
 
 def digest_of(archive: Path) -> str:
+    if not archive.is_file():
+        raise SystemExit(f"missing {archive}")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     sidecar = archive.with_name(f"{archive.name}.sha256")
     if sidecar.exists() and sidecar.read_text("ascii").split() != [digest, archive.name]:

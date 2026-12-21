@@ -27,7 +27,8 @@ the corpus.
   owner of an installed file may write to it.
 - `fetchStemlib()` and `writeStemlib()` in WebAssembly refuse a path that leaves
   the root of the data (`..`, a backslash), and `fetchStemlib()` one that leaves
-  the given address (`https://…`, `//…`, `/…`). A hostile list of files could
+  the given address (`https://…`, `//…`, `/…`). A query in that address is left
+  out: it was taken for a part of the path. A hostile list of files could
   overwrite a file in a directory mounted with `mountDirectory()`.
 
 ### Fixed
@@ -59,11 +60,12 @@ the corpus.
 - Values that no code can be are refused instead of being read as another one. In
   Python `tense=2**32` was no filter, `tense=1.9` was the present, and a language
   of `2**32` was Greek, as `NaN` was in Node.js; in WebAssembly the options
-  `1n << 64n` were none. Python raises `TypeError` or `ValueError`, Node.js
-  `TypeError` and WebAssembly `RangeError`. In Python, numbers given as strings
-  are no longer accepted.
-- A download that stops halfway raises `AcquisitionError` in Python, and no longer
-  `IncompleteRead` or `RemoteDisconnected`: the commands ended with a traceback.
+  `1n << 64n`, or the flags `2 ** 32` of `analyzeCompat()`, were none. Python raises `TypeError` or `ValueError`, Node.js
+  `TypeError` and WebAssembly `RangeError`. In Python, a number given as a string
+  or a float is no longer accepted.
+- A download that stops halfway says so in Python, with `AcquisitionError`. It was
+  a checksum mismatch, or `IncompleteRead`, which ended the commands with a
+  traceback.
 
 ## [0.9.0] - 2026-12-21
 

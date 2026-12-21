@@ -98,6 +98,11 @@ class _UrllibResponse:
                 if size > limit:
                     raise AcquisitionError(f"{description} exceeds size limit")
                 chunks.append(chunk)
+        # read() with a size returns what came, and does not say that the rest
+        # of the announced length did not.
+        length = self.headers.get("Content-Length")
+        if length is not None and length.isdigit() and size < int(length):
+            raise AcquisitionError(f"{description} download was interrupted: {size} of {length} bytes")
         return b"".join(chunks)
 
 

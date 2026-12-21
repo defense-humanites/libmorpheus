@@ -310,8 +310,9 @@ never moves, and a wrong publication is corrected by a new version.
   the digests of its archives into both bindings. Download the three archives
   and their `.sha256` files from the published GitHub release, then run
   `python3 tools/pin-native-archives.py <directory>`, which computes the digests
-  from the archives. The installers accept nothing else, so that a forgotten
-  digest fails in CI, where both bindings acquire the declared release.
+  from the archives, and again with `--check` on the commit to tag. The
+  installers accept nothing else. CI acquires the Linux x86-64 archive alone: a
+  wrong digest of another one would only show on the machines that need it.
 - For a Node.js release, inspect `npm pack --dry-run --ignore-scripts` for the
   facade and every staged platform package. Tag the exact qualified commit as
   `node-v<version>`. The dedicated workflow verifies the existing declared

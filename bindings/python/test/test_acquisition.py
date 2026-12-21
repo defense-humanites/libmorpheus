@@ -49,7 +49,7 @@ def tar_bytes(entries: list[tuple[str, bytes | None, str | None]]) -> bytes:
             if content is not None:
                 info.type = tarfile.REGTYPE
                 info.size = len(content)
-                info.mode = 0o644
+                info.mode = 0o777
                 tar.addfile(info, io.BytesIO(content))
             elif link is not None:
                 info.type = tarfile.SYMTYPE
@@ -138,6 +138,8 @@ class NativeAcquisitionTest(TemporaryDirectoryTest):
         self.assertEqual((output / "lib/libmorpheus.so").read_bytes(), b"native fixture")
         self.assertEqual((output / "lib/libmorpheus.so.1").read_bytes(), b"native fixture")
         self.assertFalse((output / "lib/libmorpheus.so").is_symlink())
+        for name in ("libmorpheus.so", f"libmorpheus.so.{MORPHEUS_NATIVE_VERSION}"):
+            self.assertEqual((output / "lib" / name).stat().st_mode & 0o777, 0o755)
         self.assertEqual(json.loads((output / "MORPHEUS-NATIVE.json").read_text()), receipt)
         self.assertEqual(fetch.requests[0], NATIVE_URL)
         self.assertTrue(fetch.requests[1].startswith(REDIRECT_HOST))
@@ -164,6 +166,11 @@ class NativeAcquisitionTest(TemporaryDirectoryTest):
             body.read.side_effect = [b"start", error]
             with self.subTest(error), self.assertRaisesRegex(AcquisitionError, "native archive download was interrupted"):
                 acquisition._UrllibResponse(200, {}, body).read_limited(1024, "native archive")
+        body = unittest.mock.MagicMock()
+        body.__enter__.return_value = body
+        body.read.side_effect = [b"start", b""]
+        with self.assertRaisesRegex(AcquisitionError, "native archive download was interrupted: 5 of 9 bytes"):
+            acquisition._UrllibResponse(200, {"Content-Length": "9"}, body).read_limited(1024, "native archive")
         for error in (http.client.RemoteDisconnected("closed"), http.client.BadStatusLine("?")):
             opener = unittest.mock.Mock()
             opener.open.side_effect = error

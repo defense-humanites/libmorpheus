@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { access, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -19,7 +19,7 @@ function writeString(buffer, offset, length, value) {
 function tarEntry(path, content = Buffer.alloc(0), type = "0", linkPath = "") {
   const header = Buffer.alloc(512);
   writeString(header, 0, 100, path);
-  writeString(header, 100, 8, "0000755\0");
+  writeString(header, 100, 8, "0000777\0");
   writeString(header, 108, 8, "0000000\0");
   writeString(header, 116, 8, "0000000\0");
   writeString(header, 124, 12, `${content.length.toString(8).padStart(11, "0")}\0`);
@@ -70,6 +70,9 @@ test("native acquisition verifies, extracts, materializes links, and records pro
     assert.equal(receipt.archiveSha256, digest);
     assert.equal(receipt.abiVersion, 2);
     assert.equal(await readFile(join(output, "lib/libmorpheus.so"), "utf8"), "native fixture");
+    for (const name of ["libmorpheus.so", `libmorpheus.so.${MORPHEUS_NATIVE_VERSION}`]) {
+      assert.equal((await stat(join(output, "lib", name))).mode & 0o022, 0);
+    }
     assert.deepEqual(
       JSON.parse(await readFile(join(output, "MORPHEUS-NATIVE.json"), "utf8")),
       receipt,

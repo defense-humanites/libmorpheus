@@ -401,7 +401,7 @@ function normalizeAnalyzeOptions(options) {
 /** The path of a stemlib file, which must stay under the stemlib's root. */
 function stemlibPath(path) {
   const text = String(path);
-  if (/[\\\0]/.test(text) || text.split("/").some((part) => part === "." || part === "..")) {
+  if (/[\\\0]/.test(text) || text.split("/").includes("..")) {
     throw new Error(`unsafe stemlib path: ${text}`);
   }
   return text;
@@ -526,6 +526,9 @@ export class MorpheusContext {
     const context = this.#require();
     const module = this.#module;
     const input = encodeInput(betaCode, "betaCode");
+    if (!Number.isInteger(flags) || flags !== (flags | 0) && flags !== flags >>> 0) {
+      throw new RangeError(`flags must be a mask of MorpheusCompatFlag, not ${String(flags)}`);
+    }
     return withArena(module, (arena) => {
       const inputPointer = arena.bytes(input);
       const outputSlot = arena.alloc(POINTER_SIZE);
@@ -858,9 +861,11 @@ export class Morpheus {
    */
   async fetchStemlib(baseUrl, paths, { root = "/stemlib", fetch: fetcher = globalThis.fetch, concurrency = 8 } = {}) {
     if (typeof fetcher !== "function") throw new Error("fetch is unavailable; pass options.fetch");
-    const directory = String(baseUrl).endsWith("/") ? String(baseUrl) : `${baseUrl}/`;
     // In a page or a worker, a relative address starts from its own.
-    const base = new URL(directory, globalThis.location?.href);
+    const base = new URL(baseUrl, globalThis.location?.href);
+    base.search = "";
+    base.hash = "";
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
     const queue = [...paths];
     const entries = [];
     const worker = async () => {
@@ -868,7 +873,7 @@ export class Morpheus {
         const relativePath = queue.shift();
         const address = new URL(stemlibPath(relativePath), base);
         // An absolute address, or one from the root of the site.
-        if (address.origin !== base.origin || !address.pathname.startsWith(base.pathname)) {
+        if (!address.href.startsWith(base.href)) {
           throw new Error(`unsafe stemlib path: ${relativePath}`);
         }
         const response = await fetcher(address);

@@ -127,7 +127,7 @@ test("a stemlib path cannot leave the root", async () => {
     },
   };
   for (const path of [
-    "../secret", "Latin/../../secret", "Latin/./a", "Latin\\a", "Latin/\0", "%2e%2e/secret",
+    "../secret", "Latin/../../secret", "Latin\\a", "Latin/\0", "%2e%2e/secret",
     "https://example.net/a", "//example.net/a", "/a", "data:text/plain,a", "\t../secret", ".\t./secret",
   ]) {
     await assert.rejects(
@@ -144,6 +144,14 @@ test("a stemlib path cannot leave the root", async () => {
   // The names that the data have.
   await morpheus.fetchStemlib(new URL("https://example.org/stemlib/"), ["Greek/endtables/out/a_hs.out"], options);
   assert.equal(requested.at(-1), "https://example.org/stemlib/Greek/endtables/out/a_hs.out");
+  // Those that `find .` gives, and an address with a query of its own.
+  await morpheus.fetchStemlib("https://example.org/stemlib?v=1#top", ["./Latin/b"], options);
+  assert.equal(requested.at(-1), "https://example.org/stemlib/Latin/b");
+  assert.equal(morpheus.fs.readFile("/stemlib/Latin/b", { encoding: "utf8" }), "a");
+  // A scheme without an origin, as an application has for its own pages.
+  for (const path of ["app://evil/s/a", "//evil/s/a"]) {
+    await assert.rejects(morpheus.fetchStemlib("app://local/s", [path], options), /unsafe stemlib path/, path);
+  }
 });
 
 test("generate() refuses a filter that is not a number", async () => {
@@ -237,6 +245,9 @@ test("Latin analysis over a mounted host directory", async () => {
     );
     assert.equal(compat.analysisCount, 1);
     assert.match(compat.text, /lupus/);
+    for (const flags of [2 ** 32, Number.NaN, 1.5, "x"]) {
+      assert.throws(() => context.analyzeCompat("lupus", flags), /^RangeError: flags must be/);
+    }
   } finally {
     context.close();
   }
