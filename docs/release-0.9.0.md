@@ -109,8 +109,11 @@ because it returns a fifth more forms and reads each rule of a part.
   preparation, `7cdb1692`
   ([run 50863917600](https://github.com/defense-humanites/libmorpheus/actions/runs/50863917600):
   macOS arm64, Linux x86-64 and aarch64, Alpine on both)
-- Tagged Linux CI: pending
-- Tagged platform run and release publication: pending
+- Tagged Linux CI: [passed on `69658e7b`](https://github.com/defense-humanites/libmorpheus/actions/runs/50880289967)
+- Tagged platform run and release publication: [passed on `69658e7b`](https://github.com/defense-humanites/libmorpheus/actions/runs/50880289914),
+  at the second attempt
+- Release: [`v0.9.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.9.0),
+  created on 2026-12-21 on `69658e7beb51e8c2c2683ab17eb51b8dde488604`
 
 ## Benchmark evidence
 
@@ -164,12 +167,47 @@ The words of the benchmark are Greek, and it uses the data as published.
 This report replaces `benchmark-0.8.0.json` as the baseline of the next native
 release.
 
-## Remaining authorization
+## Publication record
 
-Before publication, a maintainer must:
+The tag was created by the maintainer on 2026-12-21 on `69658e7b`, the merge of
+the accepted benchmark evidence. That commit descends from the measured
+revision `7cdb1692` and differs from it only by that evidence, its
+documentation, and the checks that read it. Linux CI and
+[WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/50880290071)
+passed at their first attempt. In the first attempt of the platform run, no
+hosted runner picked up the macOS arm64 job, which was cancelled before any
+step ran, and nothing was published. The maintainer re-ran the failed jobs of
+the same run, as [releasing.md](releasing.md) says for this case, without moving
+the tag; the second attempt passed and created the release.
 
-1. confirm the final tagged Linux CI and platform runs and record their links
-   above;
-2. explicitly authorize creation of `v0.9.0`, then of `wasm-v0.6.0` on the
-   same commit or a descendant with an unchanged runtime, and of
-   `data-v0.5.0`.
+The release carries the three native archives and their digests, plus the
+accepted benchmark report and its sidecar:
+
+| Asset | SHA-256 |
+|---|---|
+| `libmorpheus-0.9.0-Linux-x86_64-glibc.tar.gz` | `73a8b700da5e066013d2dec8c5a486f2a3f305219597d1435224c478f4e3b5f8` |
+| `libmorpheus-0.9.0-Linux-aarch64-glibc.tar.gz` | `5defce08433f9b787979f54f85943c8984f0dd0f7c6a87b56fcd96131f192af8` |
+| `libmorpheus-0.9.0-macOS-arm64.tar.gz` | `ec7965ad1833efc2bbfcbfaa26f301db97cbbdb4dbba416f627d7cb809469bc0` |
+| `benchmark-0.9.0.json` | `eeddda77e4c3002231fc3b604598d58c2f81dd11e5cdb70c770c5b93db546933` |
+
+After publication, the four files were downloaded and checked against their
+sidecars. The library of the Linux x86-64 archive was exercised through the
+Python binding of the tree, over the corrected data and the indexes
+`b3e0f813…` and `a90c1f6f…`:
+
+- δίδωμι generates 3,317 records, καταβάλλω 6,605 and λύω 2,233, none of mixed
+  dialects; an exhaustive request gives 3,811, 11,655 and 2,305;
+- `le/gw` gives the forms of `le/gw2`, and `ce/nos` those of `ce/nos1` and
+  `ce/nos2`;
+- `dico` generates 992 records, under `dico#1` and `dico#2`;
+- *ferrem* is a subjunctive, *redeunt* is under `redeo`, and NOSSETQVE is still
+  under *nosco*;
+- the likeliest scansions of the first verses of the Iliad and of the Aeneid,
+  as hexameters, are the right ones.
+
+The archive's `cruncher` and `scando` run from the directory where it is
+unpacked. The aarch64 and macOS archives were inspected, not run.
+
+WebAssembly binding 0.6.0 and data package 0.5.0 were tagged afterwards on the
+same commit; see [`release-wasm-0.6.0.md`](release-wasm-0.6.0.md) and
+[`release-data-0.5.0.md`](release-data-0.5.0.md).
