@@ -58,4 +58,32 @@ The steps are those of 0.6.0:
 
 ## Publication record
 
-Pending.
+- Tag: `node-v0.7.0`, created by the maintainer on 2026-12-21 on
+  `bf4c4e9fa116c35fc2583df20e8ab9a3ac61a594`, the merge of this decision,
+  together with `python-v0.7.0`.
+- Tagged qualification: [Linux CI](https://github.com/defense-humanites/libmorpheus/actions/runs/50889591380)
+  and [platform](https://github.com/defense-humanites/libmorpheus/actions/runs/50889591411)
+  (Linux x86_64 and aarch64 glibc, macOS arm64, Alpine x86_64 and aarch64),
+  both passed at the first attempt.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50889591354).
+- Tarball integrities on npm:
+
+  | Package | Integrity |
+  | --- | --- |
+  | `@libmorpheus/node` | `sha512-hF+nCYC2MFkJXnyxUTNehtxRJxp4P2VLqdXHT6yd3ICS8TzHrVVNRms6MAWzMx1Q5IZY/wpg4uGJjCqRq/uSUg==` |
+  | `node-darwin-arm64` | `sha512-hPnibTAi4NLkLrOLzzkWbozUT2+dqluTaxb17RMsarYEoRlxl1o0L2yha4fujPB4kvjNyxebhNGRa5pRQku2JA==` |
+  | `node-linux-arm64-gnu` | `sha512-RrxxUrcFdvB7GITmCUqJHYCtRPe3xtQwBc4T4WyTErLUd+eRwcnQmL9MT3xPvG/Kw2MhmXtEuett82aTPzUkgQ==` |
+  | `node-linux-x64-gnu` | `sha512-uhbtKPOAWZNG6syUYpJ0rd4L8WeT05ftuKnjlDKPClt9GKV/Lz4OOad0BnwfJipYqWByrBB87PK+ZukeVdGQQQ==` |
+- GitHub release: [`node-v0.7.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/node-v0.7.0),
+  published at 20:35 UTC with the four tarballs npm serves and `SHA256SUMS`.
+  The repository's latest release stays `v0.9.0`.
+- Published npm smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/50893330810).
+- Check from npm, under Node.js 22: `@libmorpheus/node@0.7.0` installs
+  `@libmorpheus/data` 0.5.0 and the Linux x86-64 addon, and
+  `libmorpheus-native` acquires the `v0.9.0` archive. Over the data that
+  `@libmorpheus/data` 0.5.0 downloads and corrects, with both indexes:
+  - δίδωμι generates 3,317 records, καταβάλλω 6,605 and λύω 2,233; an exhaustive
+    request gives 3,811, 11,655 and 2,305;
+  - `le/gw` gives the forms of `le/gw2`, and `dico` those of `dico#1` and `dico#2`;
+  - *ferrem* is under `fero`, and *redeunt* under `redeo`;
+  - the first verses of the Iliad and of the Aeneid are scanned rightly.
