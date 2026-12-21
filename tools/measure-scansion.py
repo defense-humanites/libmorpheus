@@ -231,7 +231,7 @@ class Engine:
     def __init__(self, library, stemlib, language):
         self.library = ctypes.CDLL(str(library))
         self.library.morpheus_status_message.restype = ctypes.c_char_p
-        self.library.morpheus_scan_result_count.restype = ctypes.c_size_t
+        self.library.morpheus_scansion_result_count.restype = ctypes.c_size_t
         for function, size in (('morpheus_scansion_size', Scansion), ('morpheus_syllable_size', Syllable)):
             getattr(self.library, function).restype = ctypes.c_size_t
             if getattr(self.library, function)() != ctypes.sizeof(size):
@@ -254,20 +254,20 @@ class Engine:
                                               ctypes.byref(result)))
         try:
             found = []
-            for index in range(self.library.morpheus_scan_result_count(result)):
+            for index in range(self.library.morpheus_scansion_result_count(result)):
                 scansion = Scansion()
-                self.check(self.library.morpheus_scan_result_get(result, ctypes.c_size_t(index),
+                self.check(self.library.morpheus_scansion_result_get(result, ctypes.c_size_t(index),
                                                                  ctypes.byref(scansion)))
                 syllables = []
                 for place in range(scansion.syllable_count):
                     syllable = Syllable()
-                    self.check(self.library.morpheus_scan_result_syllable(
+                    self.check(self.library.morpheus_scansion_result_syllable(
                         result, ctypes.c_size_t(index), ctypes.c_size_t(place), ctypes.byref(syllable)))
                     syllables.append(syllable)
                 found.append((scansion.penalty, syllables))
             return found
         finally:
-            self.library.morpheus_scan_result_free(result)
+            self.library.morpheus_scansion_result_free(result)
 
 
 WEIGHTS = {1: 'u', 2: '-', 3: '?'}

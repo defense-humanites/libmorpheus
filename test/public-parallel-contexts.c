@@ -39,16 +39,16 @@ analyze_repeatedly(void *argument)
     morpheus_result_free(result);
   }
   for(iteration=0;iteration<5;iteration++) {
-    const morpheus_scan_options options={
-      MORPHEUS_SCAN_OPTIONS_VERSION,sizeof options,MORPHEUS_METER_HEXAMETER,0,0
+    const morpheus_scansion_options options={
+      MORPHEUS_SCANSION_OPTIONS_VERSION,sizeof options,MORPHEUS_METER_HEXAMETER,0,0
     };
-    morpheus_scan_result *result=NULL;
+    morpheus_scansion_result *result=NULL;
     const morpheus_status status=morpheus_scan(
         input->context,(const uint8_t *)input->verse,strlen(input->verse),
         &options,&result);
-    if(status != MORPHEUS_OK || !morpheus_scan_result_count(result))
+    if(status != MORPHEUS_OK || !morpheus_scansion_result_count(result))
       input->failed=1;
-    morpheus_scan_result_free(result);
+    morpheus_scansion_result_free(result);
   }
   return(NULL);
 }

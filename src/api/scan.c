@@ -21,7 +21,7 @@ typedef struct {
   morpheus_syllable *syllables;
 } scansion;
 
-struct morpheus_scan_result {
+struct morpheus_scansion_result {
   size_t count;
   scansion *scansions;
 };
@@ -226,9 +226,9 @@ static morpheus_status read_words(morpheus_context *context,
   return(MORPHEUS_OK);
 }
 
-static morpheus_scan_result *create_result(size_t count)
+static morpheus_scansion_result *create_result(size_t count)
 {
-  morpheus_scan_result *result=calloc(1,sizeof *result);
+  morpheus_scansion_result *result=calloc(1,sizeof *result);
   if(!result) return(NULL);
   if(count) {
     result->scansions=calloc(count,sizeof *result->scansions);
@@ -498,10 +498,10 @@ static morpheus_status fill_verse(scansion *destination, uint32_t meter,
 
 static morpheus_status scan_verse(prosody_language language, uint32_t meter,
                                   const reading_of_text *text, size_t limit,
-                                  morpheus_scan_result **result)
+                                  morpheus_scansion_result **result)
 {
   verse_scansion found[VERSE_SCANSIONS];
-  morpheus_scan_result *owned;
+  morpheus_scansion_result *owned;
   size_t count;
   size_t i;
 
@@ -514,7 +514,7 @@ static morpheus_status scan_verse(prosody_language language, uint32_t meter,
     const morpheus_status status=fill_verse(owned->scansions+i,meter,text,
                                             found+i);
     if(status != MORPHEUS_OK) {
-      morpheus_scan_result_free(owned);
+      morpheus_scansion_result_free(owned);
       return(status);
     }
   }
@@ -622,9 +622,9 @@ static void scan_plain_word(prosody_language language,
 
 static morpheus_status scan_plain(prosody_language language,
                                   const reading_of_text *text,
-                                  morpheus_scan_result **result)
+                                  morpheus_scansion_result **result)
 {
-  morpheus_scan_result *owned=create_result(text->sounding_count ? 1 : 0);
+  morpheus_scansion_result *owned=create_result(text->sounding_count ? 1 : 0);
   size_t vowels=0;
   size_t count=0;
   size_t i;
@@ -636,7 +636,7 @@ static morpheus_status scan_plain(prosody_language language,
     vowels+=plain_variant(text->sounding+i)->count;
   owned->scansions[0].syllables=calloc(vowels,sizeof(morpheus_syllable));
   if(!owned->scansions[0].syllables) {
-    morpheus_scan_result_free(owned);
+    morpheus_scansion_result_free(owned);
     *result=NULL;
     return(MORPHEUS_NO_MEMORY);
   }
@@ -649,29 +649,29 @@ static morpheus_status scan_plain(prosody_language language,
   return(MORPHEUS_OK);
 }
 
-static morpheus_status read_options(const morpheus_scan_options *options,
+static morpheus_status read_options(const morpheus_scansion_options *options,
                                     uint32_t *meter, int *spelling_only,
                                     size_t *limit)
 {
   *meter=MORPHEUS_METER_NONE;
   *spelling_only=0;
-  *limit=(size_t)MORPHEUS_SCAN_DEFAULT_LIMIT;
+  *limit=(size_t)MORPHEUS_SCANSION_DEFAULT_LIMIT;
   if(!options) return(MORPHEUS_OK);
-  if(options->version != MORPHEUS_SCAN_OPTIONS_VERSION ||
+  if(options->version != MORPHEUS_SCANSION_OPTIONS_VERSION ||
      options->struct_size < sizeof *options) return(MORPHEUS_ABI_MISMATCH);
   if(options->meter > MORPHEUS_METER_IAMBIC_TRIMETER ||
-     (options->flags & ~MORPHEUS_SCAN_SPELLING_ONLY) ||
-     options->result_limit > MORPHEUS_SCAN_MAX_LIMIT)
+     (options->flags & ~MORPHEUS_SCANSION_SPELLING_ONLY) ||
+     options->result_limit > MORPHEUS_SCANSION_MAX_LIMIT)
     return(MORPHEUS_INVALID_ARGUMENT);
   *meter=options->meter;
-  *spelling_only=!!(options->flags & MORPHEUS_SCAN_SPELLING_ONLY);
+  *spelling_only=!!(options->flags & MORPHEUS_SCANSION_SPELLING_ONLY);
   if(options->result_limit) *limit=(size_t)options->result_limit;
   return(MORPHEUS_OK);
 }
 
 morpheus_status morpheus_scan(
     morpheus_context *context, const uint8_t *text, size_t length,
-    const morpheus_scan_options *options, morpheus_scan_result **result)
+    const morpheus_scansion_options *options, morpheus_scansion_result **result)
 {
   reading_of_text words;
   prosody_language language;
@@ -687,7 +687,7 @@ morpheus_status morpheus_scan(
   if(context->language == GREEK) language=PROSODY_GREEK;
   else if(context->language == LATIN) language=PROSODY_LATIN;
   else return(MORPHEUS_INVALID_ARGUMENT);
-  if(length > MORPHEUS_SCAN_TEXT_CAPACITY) return(MORPHEUS_INPUT_TOO_LONG);
+  if(length > MORPHEUS_SCANSION_TEXT_CAPACITY) return(MORPHEUS_INPUT_TOO_LONG);
   memset(&words,0,sizeof words);
   status=split_text(language,(const char *)text,length,&words);
   if(status == MORPHEUS_OK && meter && exceeds_verse(language,&words)) {
@@ -707,13 +707,13 @@ morpheus_status morpheus_scan(
   return(status);
 }
 
-size_t morpheus_scan_result_count(const morpheus_scan_result *result)
+size_t morpheus_scansion_result_count(const morpheus_scansion_result *result)
 {
   return(result ? result->count : 0);
 }
 
-morpheus_status morpheus_scan_result_copy(
-    const morpheus_scan_result *result, size_t index, void *buffer,
+morpheus_status morpheus_scansion_result_copy(
+    const morpheus_scansion_result *result, size_t index, void *buffer,
     size_t buffer_size)
 {
   if(!result || !buffer) return(MORPHEUS_INVALID_ARGUMENT);
@@ -724,15 +724,15 @@ morpheus_status morpheus_scan_result_copy(
   return(MORPHEUS_OK);
 }
 
-morpheus_status morpheus_scan_result_get(
-    const morpheus_scan_result *result, size_t index,
+morpheus_status morpheus_scansion_result_get(
+    const morpheus_scansion_result *result, size_t index,
     morpheus_scansion *scansion)
 {
-  return(morpheus_scan_result_copy(result,index,scansion,sizeof *scansion));
+  return(morpheus_scansion_result_copy(result,index,scansion,sizeof *scansion));
 }
 
-morpheus_status morpheus_scan_result_copy_syllable(
-    const morpheus_scan_result *result, size_t index, size_t syllable_index,
+morpheus_status morpheus_scansion_result_copy_syllable(
+    const morpheus_scansion_result *result, size_t index, size_t syllable_index,
     void *buffer, size_t buffer_size)
 {
   if(!result || !buffer) return(MORPHEUS_INVALID_ARGUMENT);
@@ -746,15 +746,15 @@ morpheus_status morpheus_scan_result_copy_syllable(
   return(MORPHEUS_OK);
 }
 
-morpheus_status morpheus_scan_result_syllable(
-    const morpheus_scan_result *result, size_t index, size_t syllable_index,
+morpheus_status morpheus_scansion_result_syllable(
+    const morpheus_scansion_result *result, size_t index, size_t syllable_index,
     morpheus_syllable *syllable)
 {
-  return(morpheus_scan_result_copy_syllable(result,index,syllable_index,
+  return(morpheus_scansion_result_copy_syllable(result,index,syllable_index,
                                             syllable,sizeof *syllable));
 }
 
-void morpheus_scan_result_free(morpheus_scan_result *result)
+void morpheus_scansion_result_free(morpheus_scansion_result *result)
 {
   size_t i;
   if(!result) return;

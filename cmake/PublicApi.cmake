@@ -29,12 +29,12 @@ set(MORPHEUS_PUBLIC_API_SYMBOLS
   morpheus_result_get
   morpheus_result_truncated_fields
   morpheus_scan
-  morpheus_scan_result_copy
-  morpheus_scan_result_copy_syllable
-  morpheus_scan_result_count
-  morpheus_scan_result_free
-  morpheus_scan_result_get
-  morpheus_scan_result_syllable
+  morpheus_scansion_result_copy
+  morpheus_scansion_result_copy_syllable
+  morpheus_scansion_result_count
+  morpheus_scansion_result_free
+  morpheus_scansion_result_get
+  morpheus_scansion_result_syllable
   morpheus_scansion_size
   morpheus_status_message
   morpheus_syllable_size
