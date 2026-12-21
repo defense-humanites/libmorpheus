@@ -98,6 +98,23 @@ foreach(forbidden IN ITEMS
   endif()
 endforeach()
 
+# Both bindings carry the same digests of the native archives, those of the
+# release that they declare (tools/pin-native-archives.py).
+file(READ "${python_dir}/src/libmorpheus/_manifest.py" python_manifest)
+file(READ "${MORPHEUS_SOURCE_DIR}/bindings/js/node/internal/native-manifest.js" node_manifest)
+string(REGEX MATCHALL "sha256: \"[0-9a-f]+\"" native_digests "${node_manifest}")
+list(LENGTH native_digests native_digest_count)
+if(NOT native_digest_count EQUAL 3)
+  message(FATAL_ERROR "The Node.js binding names ${native_digest_count} native archives, not 3")
+endif()
+foreach(native_digest IN LISTS native_digests)
+  string(REPLACE "sha256: " "" native_digest "${native_digest}")
+  string(FIND "${python_manifest}" "${native_digest}" native_digest_at)
+  if(native_digest_at EQUAL -1)
+    message(FATAL_ERROR "The bindings name different native archives: ${native_digest}")
+  endif()
+endforeach()
+
 # The acquisition sources are pinned once: the Python manifest must carry
 # the same upstream revisions, counts and digests as the @libmorpheus/data
 # manifest, the same runtime subset rule, and the same generation-index

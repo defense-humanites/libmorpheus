@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import ctypes
+import operator
 import struct
 from os import PathLike, fspath
 from threading import RLock
@@ -263,6 +264,18 @@ def _raw_generation(
     )
 
 
+def _code(name: str, value: object) -> int:
+    """``value`` as a uint32. ctypes would cut a larger one, and ``int()`` a
+    fraction, to another value or to 0, which is no filter."""
+    try:
+        code = operator.index(value)  # type: ignore[arg-type]
+    except TypeError:
+        raise TypeError(f"{name} must be one of its values, not {value!r}") from None
+    if not 0 <= code <= 0xFFFF_FFFF:
+        raise ValueError(f"{name} must be one of its values, not {value!r}")
+    return code
+
+
 def _generation_options(options: GenerationOptions) -> NativeGenerationOptions:
     if not isinstance(options.result_limit, int) or isinstance(
         options.result_limit, bool
@@ -275,17 +288,17 @@ def _generation_options(options: GenerationOptions) -> NativeGenerationOptions:
         flags=(1 if options.exclude_duals else 0)
         | (2 if options.exclude_preverb_variants else 0)
         | (4 if options.exhaustive else 0),
-        part_of_speech=int(options.part_of_speech),
-        dialect=int(options.dialect),
-        geographic_region=int(options.geographic_region),
-        person=int(options.person),
-        number=int(options.number),
-        gender=int(options.gender),
-        grammatical_case=int(options.grammatical_case),
-        tense=int(options.tense),
-        mood=int(options.mood),
-        voice=int(options.voice),
-        degree=int(options.degree),
+        part_of_speech=_code("part_of_speech", options.part_of_speech),
+        dialect=_code("dialect", options.dialect),
+        geographic_region=_code("geographic_region", options.geographic_region),
+        person=_code("person", options.person),
+        number=_code("number", options.number),
+        gender=_code("gender", options.gender),
+        grammatical_case=_code("grammatical_case", options.grammatical_case),
+        tense=_code("tense", options.tense),
+        mood=_code("mood", options.mood),
+        voice=_code("voice", options.voice),
+        degree=_code("degree", options.degree),
     )
 
 
@@ -345,13 +358,14 @@ class Library:
             path = fspath(stemlib_path)
             if not isinstance(path, str):
                 raise TypeError("stemlib path must resolve to a string")
+            code = _code("language", language)
             encoded, buffer = encoded_buffer(path, "stemlib path")
             pointer = ctypes.c_void_p()
             status = native.open_path(
                 ABI_VERSION,
                 buffer,
                 len(encoded),
-                int(language),
+                code,
                 ctypes.byref(pointer),
             )
             if status != Status.OK:
@@ -418,7 +432,10 @@ class Context:
 
     def _analyze(self, beta_code: str, options: Option, build: Callable) -> tuple:
         encoded, buffer = encoded_buffer(beta_code, "Beta Code input")
-        option_value = int(options)
+        try:
+            option_value = operator.index(options)
+        except TypeError:
+            raise TypeError(f"options must be one or more of Option, not {options!r}") from None
         if option_value < 0 or option_value > (1 << 64) - 1:
             raise ValueError("analysis options exceed uint64")
         with self._lock:

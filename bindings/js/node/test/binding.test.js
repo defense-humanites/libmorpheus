@@ -47,6 +47,19 @@ test("a second close waits for the queued work like the first", async () => {
   await context.close();
 });
 
+test("createContext() refuses a language that is not a number", () => {
+  const library = new MorpheusLibrary(nativeLibrary);
+  for (const [language, given] of [[Number.NaN, "NaN"], [1.9, "1.9"], [-1, "-1"], [2 ** 32, "4294967296"], ["1", '"1"'], [undefined, "undefined"]]) {
+    assert.throws(() => library.createContext(stemlib, language), {
+      name: "TypeError",
+      message: `language must be one of MorpheusLanguage, not ${given}`,
+    });
+  }
+  // One that no release has is for the library to refuse.
+  assert.throws(() => library.createContext(stemlib, 99), { name: "MorpheusError" });
+  library.close();
+});
+
 test("generate() refuses a filter that is not a number", async () => {
   const library = new MorpheusLibrary(nativeLibrary);
   const context = library.createContext(stemlib, MorpheusLanguage.Greek);

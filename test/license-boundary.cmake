@@ -20,6 +20,7 @@ set(agpl_files
     test/stem-fields.c
     test/wsl-smoke.sh
     tools/registry-release-assets.py
+    tools/pin-native-archives.py
     tools/backfill-binding-releases.sh
     CHANGELOG.md
     CMakeLists.txt

@@ -117,6 +117,35 @@ test("fetchStemlib resolves a relative address against the page", async () => {
   assert.deepEqual(requested, ["https://example.org/app/stemlib/Latin/a"]);
 });
 
+test("a stemlib path cannot leave the root", async () => {
+  const morpheus = await createMorpheus({ moduleUrl });
+  const requested = [];
+  const options = {
+    fetch: async (url) => {
+      requested.push(String(url));
+      return new Response("a");
+    },
+  };
+  for (const path of [
+    "../secret", "Latin/../../secret", "Latin/./a", "Latin\\a", "Latin/\0", "%2e%2e/secret",
+    "https://example.net/a", "//example.net/a", "/a", "data:text/plain,a", "\t../secret", ".\t./secret",
+  ]) {
+    await assert.rejects(
+      morpheus.fetchStemlib("https://example.org/stemlib", ["Latin/a", path], { ...options, concurrency: 1 }),
+      /unsafe stemlib path/,
+      path,
+    );
+  }
+  assert.deepEqual([...new Set(requested)], ["https://example.org/stemlib/Latin/a"]);
+  for (const path of ["../secret", "Latin/../../secret", "Latin\\a"]) {
+    assert.throws(() => morpheus.writeStemlib([[path, "a"]]), /unsafe stemlib path/, path);
+  }
+  assert.throws(() => morpheus.fs.readFile("/secret"));
+  // The names that the data have.
+  await morpheus.fetchStemlib(new URL("https://example.org/stemlib/"), ["Greek/endtables/out/a_hs.out"], options);
+  assert.equal(requested.at(-1), "https://example.org/stemlib/Greek/endtables/out/a_hs.out");
+});
+
 test("generate() refuses a filter that is not a number", async () => {
   const morpheus = await createMorpheus({ moduleUrl });
   const context = morpheus.open({
@@ -225,6 +254,13 @@ test("Greek analysis with option object and dialect filter", async () => {
     assert.equal(strict[0].lemma, "di/dwmi");
     const viaMask = context.analyze("e)/dwken", MorpheusOption.StrictCase);
     assert.deepEqual(viaMask, strict);
+    // The module would take them for 0, or for every option.
+    for (const options of [1n << 64n, -1n, -1]) {
+      assert.throws(() => context.analyze("e)/dwken", options), /^RangeError: analyze options exceed uint64/);
+    }
+    for (const options of [Number.NaN, 1.5]) {
+      assert.throws(() => context.analyze("e)/dwken", options), RangeError);
+    }
     const attic = context.analyze("lo/gos", { dialects: ["Attic"] });
     assert.equal(attic.length >= 1, true);
     assert.equal(attic[0].lemma, "lo/gos");

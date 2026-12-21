@@ -18,6 +18,18 @@ the corpus.
   `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
   the Latin index with `--gener-index`. C ABI 2 does not change.
 
+### Security
+
+- The Node.js and Python packages carry the SHA-256 of the native archives that
+  they install. They compared an archive with the checksum published beside it,
+  so that whoever could replace one in the GitHub release could replace both. The
+  `.sha256` file is no longer downloaded. Whatever the archive says, only the
+  owner of an installed file may write to it.
+- `fetchStemlib()` and `writeStemlib()` in WebAssembly refuse a path that leaves
+  the root of the data (`..`, a backslash), and `fetchStemlib()` one that leaves
+  the given address (`https://…`, `//…`, `/…`). A hostile list of files could
+  overwrite a file in a directory mounted with `mountDirectory()`.
+
 ### Fixed
 
 - **A short made-up Latin word no longer keeps the analyzer busy for seconds, or
@@ -40,6 +52,18 @@ the corpus.
   that it cannot analyze, still does not change what it returns.
 - `cruncher -P -e` gives an adverb no longer the number, gender and case of the
   word before it. The flag `MORPHEUS_COMPAT_ENDING_INDEX` had the same fault.
+- The types of the Node.js package accept several values of a filter that is a
+  mask, as the library does: `MorpheusGender.Masculine | MorpheusGender.Neuter`
+  was a TypeScript error. The fields are `dialect`, `geographicRegion`, `gender`,
+  `grammaticalCase` and `voice`.
+- Values that no code can be are refused instead of being read as another one. In
+  Python `tense=2**32` was no filter, `tense=1.9` was the present, and a language
+  of `2**32` was Greek, as `NaN` was in Node.js; in WebAssembly the options
+  `1n << 64n` were none. Python raises `TypeError` or `ValueError`, Node.js
+  `TypeError` and WebAssembly `RangeError`. In Python, numbers given as strings
+  are no longer accepted.
+- A download that stops halfway raises `AcquisitionError` in Python, and no longer
+  `IncompleteRead` or `RemoteDisconnected`: the commands ended with a traceback.
 
 ## [0.9.0] - 2026-12-21
 

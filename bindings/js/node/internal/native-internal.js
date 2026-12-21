@@ -19,7 +19,6 @@ import { MORPHEUS_NODE_VERSION } from "./version.js";
 const gunzipAsync = promisify(gunzip);
 const MAX_COMPRESSED_SIZE = 64 * 1024 * 1024;
 const MAX_UNCOMPRESSED_SIZE = 256 * 1024 * 1024;
-const MAX_CHECKSUM_SIZE = 4096;
 const RELEASE_ASSET_HOST = "release-assets.githubusercontent.com";
 
 function safeRelativePath(path) {
@@ -62,15 +61,6 @@ async function fetchReleaseAsset(url, limit, description, fetcher) {
   return readLimited(response, limit, description);
 }
 
-function checksumFromSidecar(sidecar, asset) {
-  const text = new TextDecoder().decode(sidecar).trim();
-  const match = /^([0-9a-fA-F]{64})\s+\*?([^\s]+)$/.exec(text);
-  if (match === null || match[2] !== asset) {
-    throw new Error("invalid native archive checksum sidecar");
-  }
-  return match[1].toLowerCase();
-}
-
 async function extractNativeArchive(archive, directory, target) {
   const paths = new Set();
   const regularFiles = new Map();
@@ -86,11 +76,11 @@ async function extractNativeArchive(archive, directory, target) {
     paths.add(relative);
     const destination = join(directory, ...relative.split("/"));
     if (entry.type === "5") {
-      await mkdir(destination, { recursive: true, mode: entry.mode & 0o777 });
+      await mkdir(destination, { recursive: true, mode: entry.mode & 0o755 });
     } else if (entry.type === "0" || entry.type === "\0") {
       await mkdir(dirname(destination), { recursive: true });
-      await writeFile(destination, entry.content, { flag: "wx", mode: entry.mode & 0o777 });
-      regularFiles.set(relative, { content: entry.content, mode: entry.mode & 0o777 });
+      await writeFile(destination, entry.content, { flag: "wx", mode: entry.mode & 0o755 });
+      regularFiles.set(relative, { content: entry.content, mode: entry.mode & 0o755 });
     } else if (entry.type === "2") {
       if (entry.linkPath === "" || entry.linkPath.startsWith("/") ||
           entry.linkPath.includes("\\") || entry.linkPath.includes("\0")) {
@@ -148,12 +138,11 @@ export async function acquireMorpheusNativeWithDependencies(options, dependencie
   await mkdir(output);
   try {
     const sourceUrl = `${MORPHEUS_NATIVE_REPOSITORY}/releases/download/v${MORPHEUS_NATIVE_VERSION}/${target.asset}`;
-    const [compressed, sidecar] = await Promise.all([
-      fetchReleaseAsset(sourceUrl, MAX_COMPRESSED_SIZE, "native archive", dependencies.fetch),
-      fetchReleaseAsset(`${sourceUrl}.sha256`, MAX_CHECKSUM_SIZE, "native archive checksum", dependencies.fetch),
-    ]);
+    const compressed = await fetchReleaseAsset(
+      sourceUrl, MAX_COMPRESSED_SIZE, "native archive", dependencies.fetch,
+    );
     const archiveSha256 = createHash("sha256").update(compressed).digest("hex");
-    if (archiveSha256 !== checksumFromSidecar(sidecar, target.asset)) {
+    if (archiveSha256 !== (dependencies.archiveSha256 ?? target.sha256)) {
       throw new Error("native archive checksum mismatch");
     }
     const archive = await gunzipAsync(compressed, { maxOutputLength: MAX_UNCOMPRESSED_SIZE });

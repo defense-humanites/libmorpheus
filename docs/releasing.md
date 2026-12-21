@@ -306,6 +306,12 @@ never moves, and a wrong publication is corrected by a new version.
   versioned release workflow then needs no long-lived npm token. See npm's
   [trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/)
   for the registry-side settings.
+- Before a Node.js or Python release that declares another native release, write
+  the digests of its archives into both bindings. Download the three archives
+  and their `.sha256` files from the published GitHub release, then run
+  `python3 tools/pin-native-archives.py <directory>`, which computes the digests
+  from the archives. The installers accept nothing else, so that a forgotten
+  digest fails in CI, where both bindings acquire the declared release.
 - For a Node.js release, inspect `npm pack --dry-run --ignore-scripts` for the
   facade and every staged platform package. Tag the exact qualified commit as
   `node-v<version>`. The dedicated workflow verifies the existing declared

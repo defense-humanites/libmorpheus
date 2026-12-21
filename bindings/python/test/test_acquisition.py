@@ -6,6 +6,7 @@ from __future__ import annotations
 import dataclasses
 import gzip
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -23,6 +24,7 @@ from libmorpheus._manifest import (
     DATASETS,
     GENER_INDEX_SHA256,
     MORPHEUS_NATIVE_VERSION,
+    NATIVE_TARGETS,
     Dataset,
     is_language_file,
     is_runtime_file,
@@ -98,19 +100,20 @@ class Fetcher:
             return Response(404)
 
 
-def native_fetcher(compressed: bytes, sidecar: bytes, redirect: bool = False) -> Fetcher:
+def native_fetcher(compressed: bytes, redirect: bool = False) -> Fetcher:
     if redirect:
         target = f"{REDIRECT_HOST}{ASSET}"
         return Fetcher({
             NATIVE_URL: Response(302, headers={"Location": target}),
             target: Response(200, compressed),
-            f"{NATIVE_URL}.sha256": Response(200, sidecar),
         })
-    return Fetcher({NATIVE_URL: Response(200, compressed), f"{NATIVE_URL}.sha256": Response(200, sidecar)})
+    return Fetcher({NATIVE_URL: Response(200, compressed)})
 
 
-def sidecar_for(compressed: bytes) -> bytes:
-    return f"{hashlib.sha256(compressed).hexdigest()}  {ASSET}\n".encode()
+def pinned(compressed: bytes) -> unittest.mock._patch:
+    """Has the package name ``compressed`` as the archive of the test host."""
+    target = dataclasses.replace(select_native_target(*HOST), sha256=sha256(compressed))
+    return unittest.mock.patch.object(acquisition, "select_native_target", lambda *_: target)
 
 
 class TemporaryDirectoryTest(unittest.TestCase):
@@ -123,9 +126,10 @@ class TemporaryDirectoryTest(unittest.TestCase):
 class NativeAcquisitionTest(TemporaryDirectoryTest):
     def test_verifies_extracts_materializes_links_and_records_provenance(self) -> None:
         compressed = gzip.compress(native_archive())
-        fetch = native_fetcher(compressed, sidecar_for(compressed), redirect=True)
+        fetch = native_fetcher(compressed, redirect=True)
         output = self.parent / "runtime"
-        receipt = acquire_native(output, fetch=fetch, host=HOST)
+        with pinned(compressed):
+            receipt = acquire_native(output, fetch=fetch, host=HOST)
         self.assertEqual(receipt["archiveSha256"], hashlib.sha256(compressed).hexdigest())
         self.assertEqual(receipt["nativeVersion"], MORPHEUS_NATIVE_VERSION)
         self.assertEqual(receipt["abiVersion"], 2)
@@ -138,27 +142,44 @@ class NativeAcquisitionTest(TemporaryDirectoryTest):
         self.assertEqual(fetch.requests[0], NATIVE_URL)
         self.assertTrue(fetch.requests[1].startswith(REDIRECT_HOST))
 
-    def test_rolls_back_a_checksum_mismatch(self) -> None:
-        compressed = gzip.compress(native_archive())
-        fetch = native_fetcher(compressed, f"{'0' * 64}  {ASSET}\n".encode())
+    def test_refuses_any_archive_but_the_one_the_package_names(self) -> None:
+        fetch = native_fetcher(gzip.compress(native_archive()))
         output = self.parent / "runtime"
         with self.assertRaisesRegex(AcquisitionError, "checksum mismatch"):
             acquire_native(output, fetch=fetch, host=HOST)
         self.assertFalse(output.exists())
+        # The checksum beside the archive proves nothing: it is not asked for.
+        self.assertEqual(fetch.requests, [NATIVE_URL])
+
+    def test_names_the_digest_of_each_archive(self) -> None:
+        digests = [target.sha256 for target in NATIVE_TARGETS]
+        self.assertEqual(len(set(digests)), 3)
+        for digest in digests:
+            self.assertRegex(digest, r"\A[0-9a-f]{64}\Z")
+
+    def test_an_interrupted_download_is_an_acquisition_error(self) -> None:
+        for error in (http.client.IncompleteRead(b"half"), ConnectionResetError("reset"), TimeoutError("slow")):
+            body = unittest.mock.MagicMock()
+            body.__enter__.return_value = body
+            body.read.side_effect = [b"start", error]
+            with self.subTest(error), self.assertRaisesRegex(AcquisitionError, "native archive download was interrupted"):
+                acquisition._UrllibResponse(200, {}, body).read_limited(1024, "native archive")
+        for error in (http.client.RemoteDisconnected("closed"), http.client.BadStatusLine("?")):
+            opener = unittest.mock.Mock()
+            opener.open.side_effect = error
+            with self.subTest(error), unittest.mock.patch.object(acquisition, "_opener", opener):
+                with self.assertRaisesRegex(AcquisitionError, "download failed: https://example.com/x"):
+                    acquisition.default_fetch("https://example.com/x")
 
     def test_refuses_what_is_not_an_archive(self) -> None:
         page = b"<html>Sign in to the network</html>"
         output = self.parent / "runtime"
-        with self.assertRaisesRegex(AcquisitionError, "not a valid gzip archive"):
-            acquire_native(output, fetch=native_fetcher(page, sidecar_for(page)), host=HOST)
+        with pinned(page), self.assertRaisesRegex(AcquisitionError, "not a valid gzip archive"):
+            acquire_native(output, fetch=native_fetcher(page), host=HOST)
         self.assertFalse(output.exists())
 
     def test_refuses_an_unsafe_redirect_and_an_existing_output(self) -> None:
-        compressed = gzip.compress(native_archive())
-        fetch = Fetcher({
-            NATIVE_URL: Response(302, headers={"Location": "https://example.com/evil.tar.gz"}),
-            f"{NATIVE_URL}.sha256": Response(200, sidecar_for(compressed)),
-        })
+        fetch = Fetcher({NATIVE_URL: Response(302, headers={"Location": "https://example.com/evil.tar.gz"})})
         with self.assertRaisesRegex(AcquisitionError, "unsafe redirect"):
             acquire_native(self.parent / "runtime", fetch=fetch, host=HOST)
         existing = self.parent / "existing"
@@ -170,12 +191,12 @@ class NativeAcquisitionTest(TemporaryDirectoryTest):
     def test_refuses_escaping_links_and_a_missing_library(self) -> None:
         escaping = tar_bytes([(f"{ROOT}lib/libmorpheus.so", None, "../../etc/passwd")])
         compressed = gzip.compress(escaping)
-        with self.assertRaisesRegex(AcquisitionError, "escapes output"):
-            acquire_native(self.parent / "a", fetch=native_fetcher(compressed, sidecar_for(compressed)), host=HOST)
+        with pinned(compressed), self.assertRaisesRegex(AcquisitionError, "escapes output"):
+            acquire_native(self.parent / "a", fetch=native_fetcher(compressed), host=HOST)
         missing = tar_bytes([(f"{ROOT}include/morpheus/morpheus.h", b"/* header */", None)])
         compressed = gzip.compress(missing)
-        with self.assertRaisesRegex(AcquisitionError, "missing lib/libmorpheus.so"):
-            acquire_native(self.parent / "b", fetch=native_fetcher(compressed, sidecar_for(compressed)), host=HOST)
+        with pinned(compressed), self.assertRaisesRegex(AcquisitionError, "missing lib/libmorpheus.so"):
+            acquire_native(self.parent / "b", fetch=native_fetcher(compressed), host=HOST)
         self.assertFalse((self.parent / "a").exists())
         self.assertFalse((self.parent / "b").exists())
 
@@ -430,10 +451,10 @@ class SetupTest(TemporaryDirectoryTest):
 
     def test_rolls_back_the_native_installation_when_data_fails(self) -> None:
         compressed = gzip.compress(native_archive())
-        fetch = native_fetcher(compressed, sidecar_for(compressed))
+        fetch = native_fetcher(compressed)
         native_output = self.parent / "native"
         data_output = self.parent / "data"
-        with self.assertRaisesRegex(AcquisitionError, "download failed: HTTP 404"):
+        with pinned(compressed), self.assertRaisesRegex(AcquisitionError, "download failed: HTTP 404"):
             setup_morpheus("perseids", native_output=native_output, data_output=data_output, fetch=fetch, host=HOST)
         self.assertFalse(native_output.exists())
         self.assertFalse(data_output.exists())

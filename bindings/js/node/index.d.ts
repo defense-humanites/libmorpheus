@@ -135,6 +135,11 @@ export type MorpheusMorphFlagName =
   | "metrically-long" | "delta-preverb" | "tau-preverb" | "group-name"
   | "mixed-dialects";
 
+/**
+ * What a request for forms keeps. A dialect, a region, a gender, a case and a
+ * voice are masks: `MorpheusGender.Masculine | MorpheusGender.Neuter` keeps the
+ * forms of either.
+ */
 export interface MorpheusGenerationOptions {
   readonly resultLimit?: number;
   readonly excludeDuals?: boolean;
@@ -147,15 +152,20 @@ export interface MorpheusGenerationOptions {
    */
   readonly exhaustive?: boolean;
   readonly partOfSpeech?: MorpheusPartOfSpeech;
-  readonly dialect?: MorpheusDialect;
-  readonly geographicRegion?: MorpheusGeographicRegion;
+  /** One or more values of `MorpheusDialect`. */
+  readonly dialect?: number;
+  /** One or more values of `MorpheusGeographicRegion`. */
+  readonly geographicRegion?: number;
   readonly person?: MorpheusPerson;
   readonly number?: MorpheusNumber;
-  readonly gender?: MorpheusGender;
-  readonly grammaticalCase?: MorpheusCase;
+  /** One or more values of `MorpheusGender`. */
+  readonly gender?: number;
+  /** One or more values of `MorpheusCase`. */
+  readonly grammaticalCase?: number;
   readonly tense?: MorpheusTense;
   readonly mood?: MorpheusMood;
-  readonly voice?: MorpheusVoice;
+  /** One or more values of `MorpheusVoice`. */
+  readonly voice?: number;
   readonly degree?: MorpheusDegree;
 }
 

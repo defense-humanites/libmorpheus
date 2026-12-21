@@ -9,7 +9,7 @@ import test from "node:test";
 import { gzipSync } from "node:zlib";
 
 import { acquireMorpheusNativeWithDependencies } from "../internal/native-internal.js";
-import { MORPHEUS_NATIVE_VERSION } from "../internal/native-manifest.js";
+import { MORPHEUS_NATIVE_VERSION, selectMorpheusNativeTarget } from "../internal/native-manifest.js";
 import { parseMorpheusNativeArgs } from "../native.js";
 
 function writeString(buffer, offset, length, value) {
@@ -46,12 +46,13 @@ function nativeArchive() {
   ]);
 }
 
-function dependencies(compressed, sidecar) {
+function dependencies(compressed, archiveSha256) {
   return {
     platform: "linux",
     arch: "x64",
     glibcVersion: "2.39",
-    fetch: async (url) => new Response(url.endsWith(".sha256") ? sidecar : compressed),
+    archiveSha256,
+    fetch: async () => new Response(compressed),
   };
 }
 
@@ -62,10 +63,9 @@ test("native acquisition verifies, extracts, materializes links, and records pro
   try {
     const compressed = gzipSync(nativeArchive());
     const digest = createHash("sha256").update(compressed).digest("hex");
-    const asset = `libmorpheus-${MORPHEUS_NATIVE_VERSION}-Linux-x86_64-glibc.tar.gz`;
     const receipt = await acquireMorpheusNativeWithDependencies(
       { output },
-      dependencies(compressed, Buffer.from(`${digest}  ${asset}\n`)),
+      dependencies(compressed, digest),
     );
     assert.equal(receipt.archiveSha256, digest);
     assert.equal(receipt.abiVersion, 2);
@@ -79,24 +79,34 @@ test("native acquisition verifies, extracts, materializes links, and records pro
   }
 });
 
-test("native acquisition rolls back a checksum mismatch", async () => {
+test("native acquisition refuses any archive but the one the package names", async () => {
   await mkdir(tmpdir(), { recursive: true });
   const parent = await mkdtemp(join(tmpdir(), "libmorpheus-node-native-"));
   const output = join(parent, "runtime");
   try {
     const compressed = gzipSync(nativeArchive());
-    const asset = `libmorpheus-${MORPHEUS_NATIVE_VERSION}-Linux-x86_64-glibc.tar.gz`;
+    const requests = [];
+    const host = dependencies(compressed);
     await assert.rejects(
-      acquireMorpheusNativeWithDependencies(
-        { output },
-        dependencies(compressed, Buffer.from(`${"0".repeat(64)}  ${asset}\n`)),
-      ),
+      acquireMorpheusNativeWithDependencies({ output }, {
+        ...host,
+        fetch: (url) => { requests.push(url); return host.fetch(url); },
+      }),
       /checksum mismatch/,
     );
+    // The checksum beside the archive proves nothing: it is not asked for.
+    assert.equal(requests.length, 1);
     await assert.rejects(access(output), { code: "ENOENT" });
   } finally {
     await rm(parent, { recursive: true, force: true });
   }
+});
+
+test("the package names the digest of each archive", () => {
+  const digests = [["linux", "x64"], ["linux", "arm64"], ["darwin", "arm64"]]
+    .map(([platform, arch]) => selectMorpheusNativeTarget(platform, arch, "2.39").sha256);
+  for (const digest of digests) assert.match(digest, /^[0-9a-f]{64}$/);
+  assert.equal(new Set(digests).size, 3);
 });
 
 test("native CLI parsing requires an explicit output", () => {

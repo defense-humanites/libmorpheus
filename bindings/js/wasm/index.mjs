@@ -373,8 +373,13 @@ function encodeInput(text, label) {
 
 function normalizeAnalyzeOptions(options) {
   if (options === undefined) return 0n;
-  if (typeof options === "bigint") return options;
-  if (typeof options === "number") return BigInt(options);
+  if (typeof options === "bigint" || typeof options === "number") {
+    const flags = BigInt(options);
+    if (flags !== BigInt.asUintN(64, flags)) {
+      throw new RangeError("analyze options exceed uint64");
+    }
+    return flags;
+  }
   if (typeof options !== "object" || options === null) {
     throw new TypeError("analyze options must be a bigint, number, or object");
   }
@@ -391,6 +396,15 @@ function normalizeAnalyzeOptions(options) {
     flags |= flag;
   }
   return flags;
+}
+
+/** The path of a stemlib file, which must stay under the stemlib's root. */
+function stemlibPath(path) {
+  const text = String(path);
+  if (/[\\\0]/.test(text) || text.split("/").some((part) => part === "." || part === "..")) {
+    throw new Error(`unsafe stemlib path: ${text}`);
+  }
+  return text;
 }
 
 /** Scoped native allocations released together. */
@@ -815,7 +829,7 @@ export class Morpheus {
       : Object.entries(entries);
     const directories = new Set();
     for (const [relativePath, data] of iterable) {
-      const fullPath = `${root}/${relativePath}`.replace(/\/+/g, "/");
+      const fullPath = `${root}/${stemlibPath(relativePath)}`.replace(/\/+/g, "/");
       const directory = fullPath.slice(0, fullPath.lastIndexOf("/"));
       if (!directories.has(directory)) {
         this.#ensureDirectory(directory);
@@ -852,7 +866,12 @@ export class Morpheus {
     const worker = async () => {
       while (queue.length) {
         const relativePath = queue.shift();
-        const response = await fetcher(new URL(relativePath, base));
+        const address = new URL(stemlibPath(relativePath), base);
+        // An absolute address, or one from the root of the site.
+        if (address.origin !== base.origin || !address.pathname.startsWith(base.pathname)) {
+          throw new Error(`unsafe stemlib path: ${relativePath}`);
+        }
+        const response = await fetcher(address);
         if (!response.ok) {
           throw new MorpheusError(
             MorpheusStatus.StemlibError,

@@ -3,14 +3,15 @@
 
 Standard library only: ``urllib`` for the downloads, ``zlib`` and ``tarfile``
 for the archives, ``hashlib`` for the digests. Every download is bounded in
-size, verified against a pinned digest or a published sidecar before anything
-is used, written into a directory that must not exist beforehand, and rolled
-back on failure. The contracts mirror the Node.js binding's commands.
+size, verified against a digest that this package carries before anything is
+used, written into a directory that must not exist beforehand, and rolled back
+on failure. The contracts mirror the Node.js binding's commands.
 """
 
 from __future__ import annotations
 
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -55,7 +56,6 @@ from ._version import MORPHEUS_PYTHON_VERSION
 
 MAX_COMPRESSED_SIZE = 64 * 1024 * 1024
 MAX_UNCOMPRESSED_SIZE = 256 * 1024 * 1024
-MAX_CHECKSUM_SIZE = 4096
 RELEASE_ASSET_HOST = "release-assets.githubusercontent.com"
 _CHUNK = 64 * 1024
 _PRODUCER = "libmorpheus-python"
@@ -88,7 +88,10 @@ class _UrllibResponse:
         size = 0
         with self._body as body:
             while True:
-                chunk = body.read(_CHUNK)
+                try:
+                    chunk = body.read(_CHUNK)
+                except (OSError, http.client.HTTPException) as error:
+                    raise AcquisitionError(f"{description} download was interrupted: {error!r}") from error
                 if not chunk:
                     break
                 size += len(chunk)
@@ -119,6 +122,10 @@ def default_fetch(url: str) -> Response:
         return _UrllibResponse(error.code, error.headers, error)
     except urllib.error.URLError as error:
         raise AcquisitionError(f"download failed: {url}: {error.reason}") from error
+    except (OSError, http.client.HTTPException) as error:
+        # A connection that ends before the answer: urllib wraps only what
+        # happens while it sends the request.
+        raise AcquisitionError(f"download failed: {url}: {error!r}") from error
     return _UrllibResponse(response.status, response.headers, response)
 
 
@@ -185,13 +192,13 @@ def _iter_tar(archive: bytes, description: str) -> Iterator[_Entry]:
                 if member.isdir():
                     # tarfile strips the trailing slash that marks a directory.
                     name = member.name if member.name.endswith("/") else f"{member.name}/"
-                    yield _Entry(name, "dir", b"", member.mode & 0o777, "")
+                    yield _Entry(name, "dir", b"", member.mode & 0o755, "")
                 elif member.isfile():
                     stream = tar.extractfile(member)
                     content = b"" if stream is None else stream.read()
-                    yield _Entry(member.name, "file", content, member.mode & 0o777, "")
+                    yield _Entry(member.name, "file", content, member.mode & 0o755, "")
                 elif member.issym():
-                    yield _Entry(member.name, "symlink", b"", member.mode & 0o777, member.linkname)
+                    yield _Entry(member.name, "symlink", b"", member.mode & 0o755, member.linkname)
                 else:
                     raise AcquisitionError(f"unsupported {description} entry type: {member.name}")
     except tarfile.TarError as error:
@@ -233,17 +240,6 @@ def _rollback(output: Path, error: BaseException) -> None:
 
 
 # Native runtime ------------------------------------------------------------
-
-
-def _checksum_from_sidecar(sidecar: bytes, asset: str) -> str:
-    text = sidecar.decode("utf-8", errors="replace").strip()
-    fields = text.split()
-    if len(fields) != 2 or len(fields[0]) != 64 or fields[1].lstrip("*") != asset:
-        raise AcquisitionError("invalid native archive checksum sidecar")
-    digest = fields[0].lower()
-    if any(character not in "0123456789abcdef" for character in digest):
-        raise AcquisitionError("invalid native archive checksum sidecar")
-    return digest
 
 
 def _extract_native_archive(archive: bytes, directory: Path, target: NativeTarget) -> None:
@@ -336,9 +332,8 @@ def acquire_native(
     try:
         source_url = f"{MORPHEUS_NATIVE_REPOSITORY}/releases/download/v{MORPHEUS_NATIVE_VERSION}/{target.asset}"
         compressed = _fetch_release_asset(source_url, MAX_COMPRESSED_SIZE, "native archive", fetch)
-        sidecar = _fetch_release_asset(f"{source_url}.sha256", MAX_CHECKSUM_SIZE, "native archive checksum", fetch)
         archive_sha256 = sha256(compressed)
-        if archive_sha256 != _checksum_from_sidecar(sidecar, target.asset):
+        if archive_sha256 != target.sha256:
             raise AcquisitionError("native archive checksum mismatch")
         archive = _gunzip_limited(compressed, MAX_UNCOMPRESSED_SIZE, "native archive")
         _extract_native_archive(archive, destination, target)
