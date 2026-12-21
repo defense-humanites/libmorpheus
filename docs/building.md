@@ -40,7 +40,7 @@ ctest --preset dev
 ```
 
 This produces `build/dev/libmorpheus.so` (or the platform equivalent) and, by
-default, `build/dev/cruncher`. The runtime build consumes compiled stemlibs and
+default, `build/dev/cruncher` and `build/dev/scando`. The runtime build consumes compiled stemlibs and
 does not require Flex.
 
 To use another compiled stemlib for the Alpheios fixture suite:
@@ -81,8 +81,8 @@ cmake --install build/dev --prefix /chosen/prefix
 ```
 
 The installation contains the shared library, `morpheus/morpheus.h`, the
-`Morpheus::morpheus` CMake target, `libmorpheus.pc`, and `cruncher`. Runtime data
-is not installed with the library.
+`Morpheus::morpheus` CMake target, `libmorpheus.pc`, `cruncher`, and `scando`.
+Runtime data is not installed with the library.
 
 With CMake:
 
@@ -227,7 +227,7 @@ closed pending an explicit review.
 The Dockerfile supports `linux/amd64` and `linux/arm64` with BuildKit/QEMU. Its
 image is a local qualification and application-build target. The default
 Alpine multi-stage image builds and tests the C17 runtime on musl,
-then ships the installed library, `cruncher`, runtime dependencies, and the
+then ships the installed library, `cruncher`, `scando`, runtime dependencies, and the
 prepared `alpheios-project` stemlib:
 
 ```sh
@@ -249,6 +249,17 @@ printf 'a)/nqrwpos\n' | \
 Retained options include `-L` for Latin, `-S` for non-strict case, `-n` to
 ignore accents, `-d` for database format, `-e` for numeric feature indices,
 `-k` to retain Beta Code, `-l` for lemma-only output, and `-V` for verbs only.
+
+## `scando`
+
+`scando` scans one verse on each line, as [`scansion.md`](scansion.md) explains:
+
+```sh
+printf 'Arma virumque cano, Troiae qui primus ab oris\n' | \
+  MORPHLIB="$PWD/stemlib" build/dev/scando -L -m hexameter -n 2
+```
+
+`scando -h` lists its options. `-DMORPHEUS_BUILD_SCANDO=OFF` leaves it out.
 
 ## The bindings
 

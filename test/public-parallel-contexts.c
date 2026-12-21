@@ -14,6 +14,7 @@
 typedef struct {
   morpheus_context *context;
   const char *word;
+  const char *verse;
   size_t expected_count;
   int failed;
 } worker_input;
@@ -37,6 +38,18 @@ analyze_repeatedly(void *argument)
     }
     morpheus_result_free(result);
   }
+  for(iteration=0;iteration<5;iteration++) {
+    const morpheus_scansion_options options={
+      MORPHEUS_SCANSION_OPTIONS_VERSION,sizeof options,MORPHEUS_METER_HEXAMETER,0,0
+    };
+    morpheus_scansion_result *result=NULL;
+    const morpheus_status status=morpheus_scan(
+        input->context,(const uint8_t *)input->verse,strlen(input->verse),
+        &options,&result);
+    if(status != MORPHEUS_OK || !morpheus_scansion_result_count(result))
+      input->failed=1;
+    morpheus_scansion_result_free(result);
+  }
   return(NULL);
 }
 
@@ -53,8 +66,12 @@ main(void)
   };
   morpheus_context *greek_context=NULL;
   morpheus_context *latin_context=NULL;
-  worker_input greek={NULL,"bi/ou",4,0};
-  worker_input latin={NULL,"est",2,0};
+  worker_input greek={
+    NULL,"bi/ou","mh=nin a)/eide qea\\ *phlhi+a/dew *)axilh=os",4,0
+  };
+  worker_input latin={
+    NULL,"est","Arma virumque cano, Troiae qui primus ab oris",2,0
+  };
   pthread_t greek_thread;
   pthread_t latin_thread;
 

@@ -9,6 +9,18 @@ the corpus.
 
 ## [Unreleased]
 
+### Added
+
+- `morpheus_scan()` judges the syllables of a Greek or Latin text: the quantity of
+  each vowel and what tells it, the weight of the syllable, and the elisions,
+  synizeses and shortenings. With a meter it scans a hexameter, a pentameter or an
+  iambic trimeter, and gives the likeliest scansions with their penalties. It is
+  experimental, and additive: the C ABI remains 2. `docs/scansion.md` explains how
+  it works, how good it is and what it cannot do.
+- `scando`, the scansion program of Morpheus, is installed beside `cruncher`. It is
+  rewritten on `morpheus_scan()`: it reads lines and no longer single words.
+  `-DMORPHEUS_BUILD_SCANDO=OFF` leaves it out.
+
 ### Changed
 
 - Node.js binding 0.6.0 (`docs/release-node-0.6.0.md`) and Python binding
@@ -100,6 +112,11 @@ the corpus.
   no other lemma changes. The generation index changes (`b3e0f813…`, with the
   rules above, instead of `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
   indexes prepared before; the Python command installs only the new one.
+
+### Removed
+
+- `src/scan/fullquantity.c` and the former `scando.c`, which were never compiled
+  by the portable build.
 
 ## [0.8.0] - 2026-12-19
 

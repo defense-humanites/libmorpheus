@@ -314,10 +314,11 @@ function prose(comment) {
 }
 
 const FUNCTION_GROUPS = [
-  ["Library", /^morpheus_(abi_version|analysis_size|generation_size|status_message)$/],
+  ["Library", /^morpheus_(abi_version|analysis_size|generation_size|scansion_size|syllable_size|status_message)$/],
   ["Contexts", /^morpheus_(open|open_path|close)$/],
   ["Analysis", /^morpheus_(analyze|result_\w+)$/],
   ["Generation", /^morpheus_(generate|generation_result_\w+)$/],
+  ["Scansion", /^morpheus_scan$|^morpheus_scansion_result_\w+$/],
 ];
 
 function cApi(header, compat) {
@@ -373,11 +374,30 @@ ${
       "MORPHEUS_GENERATION_OPTIONS_VERSION",
       "MORPHEUS_GENERATION_DEFAULT_LIMIT",
       "MORPHEUS_GENERATION_MAX_LIMIT",
+      "MORPHEUS_SCANSION_OPTIONS_VERSION",
+      "MORPHEUS_SCANSION_DEFAULT_LIMIT",
+      "MORPHEUS_SCANSION_MAX_LIMIT",
+      "MORPHEUS_SCANSION_TEXT_CAPACITY",
     ].map((name) => `#define ${name} ${capacity(name)}`).join("\n")
   }
 \`\`\`
 
 The macros of the truncated fields begin with \`MORPHEUS_TRUNCATED_\`, and those of the generation flags are \`MORPHEUS_GENERATION_EXCLUDE_DUALS\` and \`MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS\`.
+`);
+  const scansion = (name) => header.match(new RegExp(`typedef enum \\{\\n(?:(?!\\n\\})[\\s\\S])*\\n\\} ${name};`))[0];
+  out.push(`## Constants of scansion
+
+These belong to \`morpheus_scan()\`, which only the C library has for now.
+
+\`\`\`c
+${
+    ["morpheus_meter", "morpheus_quantity", "morpheus_evidence", "morpheus_weight"].map(scansion).join("\n\n")
+  }
+
+${
+    header.match(/(?:\/\*\*(?:(?!\*\/)[\s\S])*\*\/\n)#define MORPHEUS_(?:SCAN_SPELLING_ONLY|SYLLABLE_\w+) .+/g).join("\n")
+  }
+\`\`\`
 `);
   const declarations = compat.slice(
     compat.indexOf("typedef struct morpheus_compat_output"),

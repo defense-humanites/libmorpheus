@@ -1,0 +1,201 @@
+number	text	verdict	confidence	reason
+1	lycophron	library	high	προσράνας: aorist ῥᾱν- long, anceps 9 heavy
+2	nonnus	either	medium	δηΐους: synizesis (--) or internal shortening of η (uu-), metrically indistinguishable
+3	lycophron	library	high	ναόν: Doric νᾱός, long α
+4	ovid-fasti	library	high	Cranaen = Crănăēn uu-
+5	silius	reference	high	liquida abl. uu-; Mavortem has long ā
+6	ovid-fasti	reference	high	Chalybeia = Chalybēĭă uu-uu, fem. nom. short -a
+7	ovid-fasti	reference	medium	Iuleos: vocalic I, quadrisyllabic Ĭūlēos
+8	quintus	reference	medium	Πηλεΐωνος: epic diaeresis εϊ, dactylic fifth foot (spelling ει leaves some doubt)
+9	silius	reference	high	Simoentis = Sĭmŏentis uu-u
+10	lycophron	library	high	ψῡχρόν, long υ
+11	nonnus	either	low	χρυσέῳ: χρῡ- with synizesis or χρῠσέῳ uu-; Nonnus avoids synizesis
+12	quintus	reference	medium	Πηλεΐδη: epic diaeresis -uu-
+13	lycophron	library	medium	ἀΐτα: long ι (cf. Theocr. 12.14); βράσας short α
+14	statius	reference	high	Larisa = Lārīsa --u, viros u-
+15	juvenal	reference	high	Quadringenta: short final a; tibī u-
+16	callimachus	library	high	ἰσχύν is two syllables (text misprinted ἰοχύν)
+17	virgil-georgics	reference	high	Aera = āĕra 'air' -uu
+18	quintus	either	medium	δηΐοισι: synizesis or shortened η, equivalent
+19	statius	library	high	Ialmenus = Ĭalmĕnus u-uu
+20	lycophron	library	high	κορείαν: abstract in -εία, long ᾱν
+21	theocritus	library	high	Φοινίκας = Φοινῑ́κᾱς ---, ἀποτέμνεται uu-uu
+22	statius	reference	high	aere = āĕre 'air' -uu
+23	quintus	library	medium	Ἀτρεΐδῃσι: epic diaeresis -uu-x
+24	theocritus	library	high	ωὑτός: crasis, two syllables
+25	callimachus	library	high	ἤλυθε -uu, short υ
+26	quintus	reference	medium	Πηλεΐωνι: epic diaeresis, dactylic fifth foot
+27	lycophron	library	high	κυροῦσα: κῠρέω, short υ
+28	virgil-georgics	reference	high	aera = āĕra 'air' -uu
+29	nonnus	either	low	χρυσέων: χρῡ- with synizesis or χρῠσέων uu-
+30	quintus	reference	medium	Πηλεΐωνα: epic diaeresis, dactylic fifth foot
+31	quintus	reference	medium	Πηλεΐδαο: epic diaeresis -uu-u
+32	theocritus	library	high	ὄχνας: Doric short acc. pl. -ᾰς; ἐνείκαι short ἐ
+33	silius	reference	high	Cuspis -u before et; elata = ēlātā ---
+34	theocritus	library	high	Νύμφαισιν ἀπεχθῆ: --u u-x
+35	callimachus	library	high	μεσαμβρινά: fem. Doric with long ι and long final α; ἁσυχία -uux
+36	lycophron	reference	high	κεκμηκότι: κεκ- closed, heavy
+37	ovid-fasti	reference	medium	Iuleis: vocalic I, Ĭūlēis
+38	statius	reference	high	Aegion -uu, Arenen = Ārēnēn
+39	nonnus	library	high	Only B is a hexameter; Πᾱνὶ δασυστέρνῳ, ἐγκύμονι --uu
+40	lycophron	library	high	κρᾱτῆρα, long α
+41	silius	reference	high	Nereus: -eus diphthong, two syllables
+42	callimachus	library	high	φαιδρύνασα: -ῡνᾱσα ---x
+43	callimachus	library	high	Ἄϊδι three syllables -uu
+44	lycophron	library	medium	Τῡφῶνος, long υ in Τυφῶν/Τυφώς
+45	quintus	either	medium	δηΐοισιν: synizesis or shortened η, equivalent
+46	nonnus	library	high	δρυΐ two short syllables uu
+47	virgil-georgics	reference	high	Glauco in hiatus, Panopeae et: final ae shortened in hiatus, not elided
+48	lycophron	library	high	σύρουσαν = σῡ́ρω, long υ
+49	lycophron	library	high	ἀμβλύνων: present -ῡ́νω, long υ
+50	lycophron	library	high	κρᾱτῆρος, long α
+51	statius	reference	high	Odrysia abl. -uu-; Mavors long ā
+52	lycophron	library	high	σφρᾱγίς, long α
+53	quintus	reference	medium	Πηλεΐωνα: epic diaeresis, dactylic fifth foot
+54	nonnus	either	medium	δηΐων: synizesis or shortened η, equivalent
+55	theocritus	library	high	ξυνά = ξῡνᾱ́ fem., ὁδός uu before heavy foot
+56	theocritus	library	high	ἴδμεν -u, ἀτάρ u-
+57	lycophron	library	high	ἁγνίτην: suffix -ῑ́της, long ι
+58	quintus	reference	medium	Πηλεΐωνος: epic diaeresis, dactylic fifth foot
+59	theocritus	library	high	ἁ long article, κᾱλά; ἐπινίσσεται uu-uu
+60	theocritus	library	high	γαρύεται --uu, long υ needed
+61	lycophron	reference	medium	θρυλιγμάτων: θρῡλ- long (cf. Hom. θρυλίχθη)
+62	lycophron	library	high	ἅς fem. acc. pl., long
+63	silius	reference	medium	adversa metu ite: short -a, metu u- in hiatus before īte
+64	virgil-georgics	reference	high	saluere = perfect of salio, săluēre uu-u
+65	theocritus	library	high	ὅσσον ὄϊς: -u u-, ὄϊς disyllabic
+66	lycophron	library	high	σφρᾱγίς, long α
+67	ovid-fasti	reference	high	Iasonis = Ĭāsonis u-uu
+68	juvenal	reference	high	aloes = ălŏēs uu-
+69	theocritus	library	high	Ἀφροδίτα: φρ does not close, uu-x
+70	theocritus	library	high	δέ τε two short syllables
+71	ovid-fasti	library	high	Cranaen = Crănăēn uu-
+72	statius	library	high	Interiunctus: consonantal i, ---u
+73	virgil-georgics	reference	high	Pleas = Plēăs two syllables, et light before vowel
+74	lycophron	library	high	πιθήσας: participle -ᾱς long
+75	theocritus	library	high	μοχθίζοντι four syllables ---x
+76	lycophron	library	high	φίλαντο: aorist φῑλ-, long ι
+77	juvenal	reference	high	Veiiento = Vēiento --u, first syllable heavy
+78	lycophron	library	high	πτερωτάς: acc. pl. -ᾱς long
+79	silius	library	high	subiisti uu- with short sub-
+80	theocritus	library	high	ἄνυσε -uu, short υ
+81	theocritus	library	high	Τιμαγήτοιο = Τῑμᾱγήτοιο ----u
+82	lycophron	library	high	ψῡχρόν, long υ
+83	juvenal	reference	high	volvitque, present of volvo (unrolls), --u
+84	juvenal	reference	high	Veiiento = Vēiento --u
+85	lycophron	either	medium	δαφνηφάγων: ᾰ before φν in anceps 1
+86	juvenal	reference	high	volvit, present of volvo, --
+87	lycophron	library	high	φήμας: acc. pl. -ᾱς long
+88	silius	reference	high	iubas u-; Suevo read as three syllables
+89	lycophron	either	medium	τέκνων: ε before κν in anceps 1
+90	theocritus	library	high	ἀϊόνι = ᾱ̓ϊόνι, four syllables, final ι heavy before πτ
+91	statius	either	medium	conubialia: conŭbi- or conūbj- , both recognised
+92	lycophron	library	high	Μαμέρσας: genitive -ᾱς long
+93	theocritus	library	high	ἰγνύαν = ἰγνῡ́ᾱν (Hom. ἰγνύη), ἐρύσαισαι uu-x
+94	statius	reference	high	Simoentis = Sĭmŏentis uu-u
+95	theocritus	library	high	κἤφα = κἤφᾱ --; Δάφνι -u
+96	statius	reference	high	coierunt four syllables uu--
+97	juvenal	reference	high	Involvitque, volvo, ---u
+98	quintus	reference	medium	Πηλεΐωνι: epic diaeresis, dactylic fifth foot
+99	quintus	either	medium	δηΐων: synizesis or shortened η, equivalent
+100	statius	reference	high	ira nominative -u, deusque u-u
+101	lycophron	library	high	Τρῑ́τωνι, long ι
+102	virgil-georgics	reference	high	Hypermetric umorem --x; Volcanō ---, decoquit -uu
+103	ovid-fasti	reference	high	Tereus: -eus diphthong, two syllables
+104	statius	either	medium	Conubia et: conŭbi(a) or conūbj(a), both recognised
+105	lycophron	library	high	ταρχύσαντο: ταρχῡσ- long
+106	lycophron	library	high	μακεδνάς: acc. pl. -ᾱς long
+107	statius	reference	high	tenebris uu-, imaeque --u
+108	silius	reference	high	volvit, volvo, --
+109	statius	reference	high	servit two syllables --
+110	quintus	either	medium	δηΐων: synizesis or shortened η, equivalent
+111	lycophron	library	high	ὑσμίναισι = ὑσμῑν-, long ι
+112	lycophron	library	high	δίναισιν = δῑν-, long ι
+113	callimachus	reference	medium	δ stands for δύ' (u); ἀδελφαί short α
+114	nonnus	either	low	χρυσέῳ: χρῡ- with synizesis or χρῠσέῳ uu-
+115	callimachus	library	high	μὴ οὐκ one syllable by synizesis, ἐθέλων uu-
+116	nonnus	library	high	οἷα -u, σαοφρονέουσαν short σᾰ-
+117	lycophron	library	high	ἐκδύνουσα: δῡ́νω, long υ
+118	lycophron	library	high	Τρῑ́τωνος, long ι
+119	lycophron	either	medium	πυκνῇ: ῠ before κν in anceps 1
+120	callimachus	library	high	Ἄϊδι three syllables -uu
+121	nonnus	library	high	γὰρ ἀπό uu + heavy before χρ; χρῡσοῖο long υ
+122	statius	neither	high	Danaeia = Dănăēĭă uu-uu; both make the first syllable heavy
+123	lycophron	library	high	τρύχουσαν = τρῡ́χω, long υ
+124	lycophron	either	medium	πρόβλημα: ο before βλ at compound joint, anceps 5
+125	quintus	reference	medium	Πηλεΐωνα: epic diaeresis, dactylic fifth foot
+126	virgil-georgics	library	high	Rhodopeiae = Rhŏdŏpēĭae uu-uu, ae shortened in hiatus
+127	statius	reference	high	Phoroneos u-uu, Greek genitive -ĕŏs
+128	lycophron	library	high	ἀκτάς: acc. pl. -ᾱς long
+129	silius	reference	high	Therapnaeo = Thĕră- uu-, a long preposition
+130	silius	reference	high	Simoentis = Sĭmŏentis uu-u
+131	quintus	either	medium	δηΐοισι: synizesis or shortened η, equivalent
+132	juvenal	either	medium	fortuitus: fortŭĭtus or trisyllabic fortwītus, both accepted here
+133	ovid-fasti	reference	medium	Iuleae: vocalic I, Ĭūlēae, tot light
+134	statius	reference	high	Iocasta uu-u, mihī u-, Adrastus u-x
+135	lycophron	library	high	ἀγαλματώσας: participle -ᾱς long
+136	theocritus	library	high	κατά: second α heavy before βρ; βρόχθοιο --u, γένοιτο u-x
+137	callimachus	library	high	ἐπαΐξασα = ἐπᾱΐξᾱσα u---u; Μίμαντι short ι
+138	theocritus	library	high	πράτα fem. Doric --; ἀνέκραγε u-uu
+139	lycophron	library	medium	Καστανάιαν: long final -ᾱν
+140	callimachus	library	high	ὠθάνα = ὠθᾱ́νᾱ ---; φέρεται uu
+141	juvenal	reference	high	inutile = ĭnūtĭlĕ u-uu, et light; rabie in hiatus at caesura
+142	callimachus	library	high	ἀΰτει = ἀῡτ- three syllables u-x
+143	callimachus	library	high	ἀποκλίνασα = -κλῑ́νᾱσα u---u, καρήατα u-uu
+144	lycophron	reference	medium	Σκυλητρίᾳ: σκῡλ- as in σκῦλον
+145	statius	reference	high	Eleae = Ēlēae ---
+146	ovid-fasti	reference	high	saluisse, perfect of salio, uu-u
+147	silius	reference	high	Tauromenitana = Taurŏmĕnītāna -uu---
+148	lycophron	library	high	ταρχύσουσι: ταρχῡσ- long
+149	lycophron	library	high	νηρίταις: suffix -ῑτης, long ι
+150	theocritus	library	high	Διομήδεα: final -εα by synizesis, uu-x
+151	lycophron	library	high	γενάρχας: acc. pl. -ᾱς long
+152	lycophron	library	high	περάσας: participle -ᾱς long
+153	theocritus	library	high	σχέτλιοι three syllables, -οι shortened in hiatus, -uu
+154	silius	reference	high	Involvit, volvo, ---
+155	ovid-fasti	reference	high	Proteus: -eus diphthong, two syllables
+156	theocritus	library	high	ἄϋσεν three syllables --u with long augment
+157	nonnus	library	high	Αἰγυπτίης: υ closed by πτ, synizesis of -ίης, ---
+158	silius	reference	high	sinuato: consonantal u, sinwato ---
+159	ovid-fasti	reference	high	Iunius = Iūnĭus, consonantal I, -uu
+160	quintus	either	medium	δηΐοισι: synizesis or shortened η, equivalent
+161	statius	either	medium	conubii et: conŭbi- or conūbj-, both recognised
+162	ovid-fasti	reference	high	Inde -u, fere = fĕrē u-
+163	virgil-georgics	reference	high	Ora -u, fove = fŏvē u-
+164	juvenal	reference	high	Tauromenitanae = Taurŏmĕnītānae -uu---
+165	virgil-georgics	reference	high	volvit, volvo, --
+166	lycophron	reference	medium	ἄμναμοι: long ᾱ (cf. Call. ἀμνάμων in dactylic verse)
+167	theocritus	library	high	ἄϋσαν three syllables ᾰ-ῡ-, παῖδες -u
+168	quintus	reference	medium	Πηλεΐδης: epic diaeresis -uu-
+169	callimachus	reference	high	καθαρή uu-; ἥτις stands after a whole syllable ἀλλ'
+170	ovid-fasti	reference	high	volui, perfect of volo, uu-
+171	ovid-fasti	reference	high	vocat uu; Uriona = Ūrīōna ---x
+172	theocritus	library	high	ἐλυγίχθης four syllables uu-x
+173	juvenal	reference	high	Persice -uu, short vowels
+174	virgil-georgics	reference	high	advolvere, perfect of advolvo, ---u
+175	juvenal	reference	high	Incipit -uu
+176	theocritus	library	high	ὄϊες three syllables uu-
+177	lycophron	library	high	δαρόν = δᾱρόν, long α
+178	lycophron	either	medium	προβλῆτας: ο before βλ at compound joint, anceps 1
+179	lycophron	library	high	πατρῴας: genitive -ᾱς long
+180	juvenal	reference	high	abicit = ăbĭcit uu-; saevā abl. --
+181	quintus	library	high	εὔπεπλον --x, εὐ- cannot give two shorts
+182	quintus	reference	medium	Πηλεΐωνα: epic diaeresis, dactylic fifth foot
+183	callimachus	library	high	ἀπελάμπετο uu-uu
+184	callimachus	library	low	χρυσέῳ: epic χρῡ- with synizesis; ῠ is mainly lyric
+185	juvenal	reference	high	aenigmata: diphthong ae, --uu
+186	lycophron	either	medium	ὕπνος: ῠ before πν in anceps 9
+187	juvenal	reference	high	Veiiento = Vēiento --u
+188	silius	reference	high	volvit, volvo, --
+189	ovid-fasti	reference	high	Aere = āĕre 'air' -uu
+190	theocritus	either	medium	δηΐων: synizesis or shortened η, equivalent
+191	statius	reference	low	Tanagraeumque u---u, first a short; Cydona needs lengthened y
+192	lycophron	library	high	ἀλγυνοῦσι: contracted future, short υ
+193	theocritus	library	high	ἐπιβρίσας u---; ὁ δέ two shorts
+194	lycophron	library	high	αἰθαλώσασαι: participle -ᾱσαι long
+195	theocritus	library	high	Μίλατος = Μῑ́λᾱτος --u
+196	statius	either	medium	Conubiisve: conŭbi- or conūbj-, both recognised
+197	quintus	either	medium	δηΐων: synizesis or shortened η, equivalent
+198	theocritus	library	high	ἁλίῳ = ᾱ̔λίῳ -uu, final ῳ shortened in hiatus
+199	theocritus	library	high	Ἀφροδίτα: φρ does not close, uu-x
+200	silius	reference	high	Acheloias = Ăchĕlōĭăs uu-uu

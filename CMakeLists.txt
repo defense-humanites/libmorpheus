@@ -98,6 +98,11 @@ endif()
 
 option(MORPHEUS_BUILD_CRUNCHER "Build the legacy-compatible cruncher CLI" ON)
 option(
+  MORPHEUS_BUILD_SCANDO
+  "Build the scando CLI, which scans verse"
+  ${MORPHEUS_BUILD_CRUNCHER}
+)
+option(
   MORPHEUS_BUILD_NODE_BINDING
   "Build the experimental Node-API binding addon"
   OFF
@@ -811,6 +816,12 @@ if(BUILD_TESTING AND MORPHEUS_BUILD_STEMLIB_TOOLS)
   add_test(NAME compare_stemlib_revisions
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/compare-stemlib-revisions.py)
+  add_test(NAME measure_scansion
+    COMMAND ${Python3_EXECUTABLE}
+      ${PROJECT_SOURCE_DIR}/test/measure-scansion.py)
+  add_test(NAME compare_scansion
+    COMMAND ${Python3_EXECUTABLE}
+      ${PROJECT_SOURCE_DIR}/test/compare-scansion.py)
   add_test(NAME measure_corpus_coverage
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/measure-corpus-coverage.py)
@@ -1863,6 +1874,10 @@ add_library(
   src/api/result.c
   src/api/analyze.c
   src/api/generation.c
+  src/api/scan.c
+  src/scan/prosody.c
+  src/scan/meter.c
+  src/scan/verse.c
   src/bridge/legacy_values.c
   src/compat/compat.c
 )
@@ -1936,7 +1951,16 @@ if(MORPHEUS_BUILD_WASM)
     _morpheus_result_free
     _morpheus_result_get
     _morpheus_result_truncated_fields
+    _morpheus_scan
+    _morpheus_scansion_result_copy
+    _morpheus_scansion_result_copy_syllable
+    _morpheus_scansion_result_count
+    _morpheus_scansion_result_free
+    _morpheus_scansion_result_get
+    _morpheus_scansion_result_syllable
+    _morpheus_scansion_size
     _morpheus_status_message
+    _morpheus_syllable_size
     _morpheus_wasm_module_version
   )
   set(morpheus_wasm_runtime_methods
@@ -2095,6 +2119,28 @@ if(BUILD_TESTING)
     morpheus_public_result_test PRIVATE morpheus morpheus_build_options
   )
   add_test(NAME public_result COMMAND morpheus_public_result_test)
+  add_executable(morpheus_public_scan_test test/public-scan.c)
+  target_compile_definitions(
+    morpheus_public_scan_test
+    PRIVATE
+      MORPHEUS_TEST_STEMLIB="${PROJECT_SOURCE_DIR}/stemlib"
+      MORPHEUS_TEST_VERSES="${PROJECT_SOURCE_DIR}/test/scan-verses.tsv"
+  )
+  target_link_libraries(
+    morpheus_public_scan_test PRIVATE morpheus morpheus_build_options
+  )
+  add_test(NAME public_scan COMMAND morpheus_public_scan_test)
+  add_executable(
+    morpheus_scan_search_test
+    test/scan-search.c
+    src/scan/meter.c
+    src/scan/prosody.c
+    src/scan/verse.c
+  )
+  target_link_libraries(
+    morpheus_scan_search_test PRIVATE morpheus_build_options
+  )
+  add_test(NAME scan_search COMMAND morpheus_scan_search_test)
   add_executable(
     morpheus_public_generation_test
     test/public-generation.c
@@ -2424,6 +2470,8 @@ if(BUILD_TESTING)
         "-DMORPHEUS_LIBRARY_FILE_NAME=$<TARGET_FILE_NAME:morpheus>"
         "-DMORPHEUS_CRUNCHER_FILE_NAME=cruncher${CMAKE_EXECUTABLE_SUFFIX}"
         "-DMORPHEUS_EXPECT_CRUNCHER=${MORPHEUS_BUILD_CRUNCHER}"
+        "-DMORPHEUS_SCANDO_FILE_NAME=scando${CMAKE_EXECUTABLE_SUFFIX}"
+        "-DMORPHEUS_EXPECT_SCANDO=${MORPHEUS_BUILD_SCANDO}"
         -P "${PROJECT_SOURCE_DIR}/test/test-installed-surface.cmake"
     )
     find_program(MORPHEUS_PKG_CONFIG_EXECUTABLE pkg-config)
@@ -2455,45 +2503,65 @@ if(BUILD_TESTING)
   endif()
 endif()
 
-if(MORPHEUS_BUILD_CRUNCHER)
-  add_executable(cruncher src/anal/stdiomorph.c)
+# An installed program finds the library from its own place, so that an archive
+# works wherever it is unpacked.
+if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")
+  set(morpheus_program_rpath "${CMAKE_INSTALL_LIBDIR}")
+else()
+  file(
+    RELATIVE_PATH morpheus_program_rpath
+    "${CMAKE_INSTALL_FULL_BINDIR}"
+    "${CMAKE_INSTALL_FULL_LIBDIR}"
+  )
+  if(APPLE)
+    string(PREPEND morpheus_program_rpath "@loader_path/")
+  else()
+    string(PREPEND morpheus_program_rpath "$ORIGIN/")
+  endif()
+endif()
+# An empty entry would stand for the current directory.
+if(CMAKE_INSTALL_RPATH)
+  list(APPEND morpheus_program_rpath ${CMAKE_INSTALL_RPATH})
+endif()
+
+function(morpheus_add_program name source)
+  add_executable(${name} ${source})
   target_compile_options(
-    cruncher
+    ${name}
     PRIVATE
       $<$<COMPILE_LANG_AND_ID:C,GNU,Clang,AppleClang>:-Werror=implicit-function-declaration>
   )
   target_link_libraries(
-    cruncher
+    ${name}
     PRIVATE
       morpheus
       morpheus_build_options
   )
-
-  # The installed program finds the library from its own place, so that an
-  # archive works wherever it is unpacked.
-  if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")
-    set(morpheus_cruncher_rpath "${CMAKE_INSTALL_LIBDIR}")
-  else()
-    file(
-      RELATIVE_PATH morpheus_cruncher_rpath
-      "${CMAKE_INSTALL_FULL_BINDIR}"
-      "${CMAKE_INSTALL_FULL_LIBDIR}"
-    )
-    if(APPLE)
-      string(PREPEND morpheus_cruncher_rpath "@loader_path/")
-    else()
-      string(PREPEND morpheus_cruncher_rpath "$ORIGIN/")
-    endif()
-  endif()
-  # An empty entry would stand for the current directory.
-  if(CMAKE_INSTALL_RPATH)
-    list(APPEND morpheus_cruncher_rpath ${CMAKE_INSTALL_RPATH})
-  endif()
   set_target_properties(
-    cruncher
+    ${name}
     PROPERTIES
-      INSTALL_RPATH "${morpheus_cruncher_rpath}"
+      INSTALL_RPATH "${morpheus_program_rpath}"
   )
+endfunction()
+
+if(MORPHEUS_BUILD_SCANDO)
+  morpheus_add_program(scando src/scan/scando.c)
+  install(TARGETS scando RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+  if(BUILD_TESTING)
+    add_test(
+      NAME scando
+      COMMAND
+        "${CMAKE_COMMAND}"
+        "-DMORPHEUS_SCANDO=$<TARGET_FILE:scando>"
+        "-DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib"
+        "-DMORPHEUS_WORK_DIR=${PROJECT_BINARY_DIR}/scando-test"
+        -P "${PROJECT_SOURCE_DIR}/test/scando.cmake"
+    )
+  endif()
+endif()
+
+if(MORPHEUS_BUILD_CRUNCHER)
+  morpheus_add_program(cruncher src/anal/stdiomorph.c)
   install(TARGETS cruncher RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 
   if(BUILD_TESTING)
@@ -2594,6 +2662,8 @@ string(
   "set(MORPHEUS_PACKAGE_LIBRARY_FILE \"$<TARGET_FILE_NAME:morpheus>\")\n"
   "set(MORPHEUS_PACKAGE_CRUNCHER \"${MORPHEUS_BUILD_CRUNCHER}\")\n"
   "set(MORPHEUS_PACKAGE_CRUNCHER_FILE \"cruncher${CMAKE_EXECUTABLE_SUFFIX}\")\n"
+  "set(MORPHEUS_PACKAGE_SCANDO \"${MORPHEUS_BUILD_SCANDO}\")\n"
+  "set(MORPHEUS_PACKAGE_SCANDO_FILE \"scando${CMAKE_EXECUTABLE_SUFFIX}\")\n"
   "set(MORPHEUS_PACKAGE_VERSION \"${PROJECT_VERSION}\")\n"
   "set(MORPHEUS_PACKAGE_GENERATOR \"${CMAKE_GENERATOR}\")\n"
   "set(MORPHEUS_PACKAGE_C_COMPILER \"${CMAKE_C_COMPILER}\")\n"

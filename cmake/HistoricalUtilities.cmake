@@ -8,6 +8,7 @@
 
 set(MORPHEUS_SUPPORTED_ENTRY_POINTS
   src/anal/stdiomorph.c
+  src/scan/scando.c
 )
 
 set(MORPHEUS_INTERNAL_DATA_ENTRY_POINTS
@@ -69,7 +70,6 @@ set(MORPHEUS_HISTORICAL_PLATFORM_ENTRY_POINTS
   src/retr/testmark.c
   src/retr/tlgscan.c
   src/retr/x.c
-  src/scan/scando.c
   src/tlg/tlg_wsplit.c
 )
 

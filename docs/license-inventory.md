@@ -12,6 +12,12 @@ The following groups were introduced after the imported Perseids baseline and
 have no counterpart at the same path in either audited upstream tree:
 
 - the normalized public ABI in `include/morpheus/morpheus.h` and `src/api/`;
+- `test/scan-verses.tsv`, whose Greek verses have the weights of Hypotactic, by
+  David Chamberlain (CC BY 4.0), as the file says; its Latin verses were scanned by
+  hand, and nothing comes from Pedecerto (CC BY-NC-ND 4.0);
+- the scansion engine in `src/scan/` (`prosody`, `meter` and `verse`), written
+  anew against the public API; `src/scan/scando.c`, at the path of an inherited
+  program, is MPL-2.0;
 - the independently written JavaScript bindings and their local documentation
   under `bindings/js/`, except the explicitly MPL-marked generation preparer
   components;
