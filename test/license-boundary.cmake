@@ -15,6 +15,9 @@ set(agpl_files
     .github/workflows/data-release.yml
     .github/workflows/release-notes.yml
     .github/workflows/windows-wsl.yml
+    test/cruncher.cmake
+    test/latin-spelling-search.c
+    test/stem-fields.c
     test/wsl-smoke.sh
     tools/registry-release-assets.py
     tools/backfill-binding-releases.sh

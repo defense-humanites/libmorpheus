@@ -263,8 +263,9 @@ parsefield(char *s, char *buf, int c, int len)
 	while(*s&&*s!=c&&!isspace((unsigned char)*s)) *buf++ = *s++;
 */
 	for(i=0;*s&&*s!=c&&!isspace((unsigned char)*s);i++) {
-		*buf++ = *s++;
-		if( i >= len ) {
+		/* buf has len bytes, the last of them for the null */
+		if( i < len-1 ) *buf++ = *s++;
+		else {
 			morpheus_runtime_diagnostic("Hey %d chars; %zu s [%s] left!\n", len , Xstrlen(s) ,s );
 			*buf = 0;
 			while(*s&&!isspace((unsigned char)*s)) s++;

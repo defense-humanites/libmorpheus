@@ -18,6 +18,29 @@ the corpus.
   `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
   the Latin index with `--gener-index`. C ABI 2 does not change.
 
+### Fixed
+
+- **A short made-up Latin word no longer keeps the analyzer busy for seconds, or
+  minutes.** `iuiuiuiuiuiuiuiunnnnnnnnnnnn`, 28 bytes, took 3 seconds, and one
+  of 59 bytes more than eight minutes, during which nothing could stop it;
+  `morpheus_scan()` reads each word of a verse in the same way. The limit that
+  0.7.0 set (#142) was on the *i* read as *j* alone, while the other spellings
+  still multiplied. No more than 1,000 spellings of a word are now tried. A word
+  that reaches the limit keeps the analyses found so far, usually none. No word
+  known to have an analysis needs more than 65, and the analyses of 27,409 Latin
+  forms, in seven ways of writing each, do not change. A service that
+  analyzes Latin words from anyone should upgrade.
+- A field of more than 79 bytes in an index of stems, `steminds/nomind` or
+  `vbind`, was written two bytes past its buffer. The distributed data have none
+  over 37 bytes: only damaged data, or a lexicon of one's own, could reach it.
+- `morpheus_compat_analyze()` returns `MORPHEUS_NO_MEMORY`, and no longer
+  `MORPHEUS_OK` without a text, when memory fails at the very end.
+- `cruncher` returns 1, with a message, when its output could not be written: a
+  full disk left a truncated file and a success. A word without analysis, or one
+  that it cannot analyze, still does not change what it returns.
+- `cruncher -P -e` gives an adverb no longer the number, gender and case of the
+  word before it. The flag `MORPHEUS_COMPAT_ENDING_INDEX` had the same fault.
+
 ## [0.9.0] - 2026-12-21
 
 Target project version: **0.9.0**. C ABI: **2**. Shared-library SONAME: **1**.

@@ -12,6 +12,14 @@
  */
 #define MORPHEUS_LATIN_J_LIMIT 2
 
+/*
+ * The most spellings of one word that are tried, each with the search of its
+ * enclitics, its preverbs and its j's. Made-up words could have millions. Of
+ * 27,000 Latin forms in eleven ways of writing each, one with an analysis
+ * takes 65 at most, and one without, 299 (VNIVSCVIVSQVEN).
+ */
+#define MORPHEUS_SPELLING_LIMIT 1000
+
 /* Only an interior i followed by a vowel can take this historical retry. */
 static inline int
 morpheus_latin_can_retry_j(const char *position)

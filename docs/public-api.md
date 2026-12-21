@@ -108,6 +108,13 @@ standard error, as `cruncher` always printed them.
 Analysis inputs are explicit-length byte sequences. They need not end in NUL,
 but an embedded NUL is invalid.
 
+A Latin word is read in several spellings: *u* as *v*, *i* as *j*, without its
+enclitic. No more than 1,000 are tried, and a word that reaches this limit keeps
+the analyses found so far, usually none, with `MORPHEUS_OK`: nothing tells it
+from an unknown word. Real words stay far below it (65 for those that have an
+analysis). It bounds the time that a made-up word can take, to about half a
+second.
+
 ## Greek lemma generation
 
 Latin generation has the same functions and the same contract; what is proper to

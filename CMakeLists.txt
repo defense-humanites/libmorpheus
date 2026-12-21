@@ -1564,6 +1564,19 @@ if(BUILD_TESTING)
   add_executable(morpheus_latin_spelling_test test/latin-spelling.c)
   target_link_libraries(morpheus_latin_spelling_test PRIVATE morpheus_build_options)
   add_test(NAME latin_spelling COMMAND morpheus_latin_spelling_test)
+  add_executable(morpheus_stem_fields_test test/stem-fields.c)
+  target_link_libraries(
+    morpheus_stem_fields_test
+    PRIVATE
+      morpheus_anal
+      morpheus_gener
+      morpheus_gkends
+      morpheus_gkdict
+      morpheus_morphlib
+      morpheus_greeklib
+      morpheus_build_options
+  )
+  add_test(NAME stem_fields COMMAND morpheus_stem_fields_test)
   add_executable(
     morpheus_analysis_output_context_test
     test/analysis-output-context.c
@@ -2340,6 +2353,22 @@ if(BUILD_TESTING)
     morpheus_public_analysis_test PRIVATE morpheus morpheus_build_options
   )
   add_test(NAME public_analysis COMMAND morpheus_public_analysis_test)
+  add_executable(
+    morpheus_latin_spelling_search_test test/latin-spelling-search.c
+  )
+  target_compile_definitions(
+    morpheus_latin_spelling_search_test
+    PRIVATE MORPHEUS_TEST_STEMLIB="${PROJECT_SOURCE_DIR}/stemlib"
+  )
+  target_link_libraries(
+    morpheus_latin_spelling_search_test
+    PRIVATE morpheus morpheus_build_options
+  )
+  add_test(
+    NAME latin_spelling_search COMMAND morpheus_latin_spelling_search_test
+  )
+  # A minute under the sanitizers; without a limit to the search, hours.
+  set_tests_properties(latin_spelling_search PROPERTIES TIMEOUT 300)
   if(EXISTS "${MORPHEUS_STEMLIB_DIR}/Greek")
     add_executable(morpheus_high_ambiguity_analysis_test
       test/high-ambiguity-analysis.c)
@@ -2574,6 +2603,15 @@ if(MORPHEUS_BUILD_CRUNCHER)
         "-DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib"
         "-DMORPHEUS_WORK_DIR=${PROJECT_BINARY_DIR}/fixture-test/legacy"
         -P "${PROJECT_SOURCE_DIR}/test/test-fixtures.cmake"
+    )
+    add_test(
+      NAME cruncher
+      COMMAND
+        "${CMAKE_COMMAND}"
+        "-DMORPHEUS_CRUNCHER=$<TARGET_FILE:cruncher>"
+        "-DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib"
+        "-DMORPHEUS_WORK_DIR=${PROJECT_BINARY_DIR}/cruncher-test"
+        -P "${PROJECT_SOURCE_DIR}/test/cruncher.cmake"
     )
 
     if(EXISTS "${MORPHEUS_STEMLIB_DIR}/Greek/steminds/nomind")
