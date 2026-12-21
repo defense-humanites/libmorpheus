@@ -24,6 +24,19 @@ the corpus.
 - Of 63,492 Greek forms of the treebanks, 440 change (851 of 392,025 words), in
   their dialects or in this flag only. None gains or loses a reading.
 
+### Fixed in generation
+
+- An exhaustive request has every form of the default. It left out a form that
+  came after one of the same reading in mixed dialects, or in other ones, and a
+  filter then found nothing: φέρω had no Ionic ἐνεικέατο and ἄγω no epic ἄχθεν,
+  which the default gave. Of 700 lemmas, 32 lacked such forms, and their
+  exhaustive paradigms grow by 0.2 % in all.
+- In Latin, the variants of a preverb no longer change the other forms of a
+  compound. *eripienda* and other forms of 21 compounds had the flag
+  `no-comparison` or not, depending on
+  `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`: comparing the two requests, as
+  `docs/gener-latin.md` advises, took them for variants.
+
 ### Changed
 
 - Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding

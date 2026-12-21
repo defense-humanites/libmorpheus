@@ -262,6 +262,14 @@ typedef struct {
 	int distinct;
 	/* A Latin compound, and how its preverb is joined to the stem. */
 	int latin_compound;
+	/*
+	 * Whether the pass is of the stems that the compound changes, and those
+	 * alone (latin_keeps_simple_stem()). They come after the others, whose
+	 * records say better what a form of both is.
+	 */
+	int changed_stems;
+	/* Whether an earlier pass has read the same records, and counted them. */
+	int read_again;
 	latin_spelling spelling;
 	/*
 	 * The preverb as the name of the compound spells it (af in affero), and
@@ -931,6 +939,73 @@ exact_reading(const gk_word *form, const char *reading, char *exact,
 	}
 }
 
+/* The key of a reading in one dialect, or, with none, in all of them. */
+static void
+dialect_reading(const char *reading, unsigned dialect, char *own, size_t size)
+{
+	snprintf(own,size,"%s|%x",reading,dialect);
+}
+
+/*
+ * Whether a pass has given a form with this reading. By default, all the
+ * forms are those of parts that agree in dialect, and one is enough. An
+ * exhaustive request must not lose any of them to a mixed form, which a
+ * request for a dialect leaves out, nor to one of another dialect: the forms
+ * given must have each dialect of this one, or one of them no dialect.
+ */
+static int
+reading_given(const generation_pass *pass, const gk_word *form,
+              const char *reading)
+{
+	char own[MAXWORDSIZE + 80];
+	unsigned dialect;
+	unsigned bit;
+
+	if (!surface_set_has(pass->seen,reading))
+		return 0;
+	/* A mixed form is no more than any other of its reading. */
+	if (!pass->exhaustive || !morpheus_generation_form_dialect(form,&dialect))
+		return 1;
+	dialect_reading(reading,0,own,sizeof own);
+	if (surface_set_has(pass->seen,own))
+		return 1;
+	for (bit = 1; bit <= dialect; bit <<= 1) {
+		if (!(dialect & bit))
+			continue;
+		dialect_reading(reading,bit,own,sizeof own);
+		if (!surface_set_has(pass->seen,own))
+			return 0;
+	}
+	return dialect != 0;
+}
+
+/* Keeps the reading of a form for reading_given(). Returns 0 out of memory. */
+static int
+keep_reading(surface_set *set, const generation_pass *pass,
+             const gk_word *form, const char *reading)
+{
+	char own[MAXWORDSIZE + 80];
+	unsigned dialect;
+	unsigned bit;
+
+	if (!surface_set_add(set,reading))
+		return 0;
+	if (!pass->exhaustive || !morpheus_generation_form_dialect(form,&dialect))
+		return 1;
+	if (!dialect) {
+		dialect_reading(reading,0,own,sizeof own);
+		return surface_set_add(set,own);
+	}
+	for (bit = 1; bit <= dialect; bit <<= 1) {
+		if (!(dialect & bit))
+			continue;
+		dialect_reading(reading,bit,own,sizeof own);
+		if (!surface_set_add(set,own))
+			return 0;
+	}
+	return 1;
+}
+
 /* The letters of a stem, without its marks; 0 when they do not fit. */
 static int
 latin_letters(const char *text, char *letters, size_t size)
@@ -1175,10 +1250,10 @@ generate_record(const generation_pass *pass,
 					return MORPHEUS_GENERATION_NO_MEMORY;
 				}
 			}
-			if (pass->variant && surface_set_has(pass->seen,reading))
+			if (pass->variant && reading_given(pass,forms + form,reading))
 				continue;
-			if (!surface_set_add(pass->variant ? pass->added : pass->seen,
-			                     reading)) {
+			if (!keep_reading(pass->variant ? pass->added : pass->seen,pass,
+			                  forms + form,reading)) {
 				release_forms(forms);
 				release_input(&input);
 				return MORPHEUS_GENERATION_NO_MEMORY;
@@ -1499,9 +1574,10 @@ generate_key(const generation_pass *pass, const char *key)
 			    record.kind != MORPHEUS_GENER_RECORD_VERB_STEM &&
 			    record.kind != MORPHEUS_GENER_RECORD_IRREGULAR_VERB)
 				continue;
-			if (pass->latin_compound && !pass->preverb_variants &&
-			    has_key(record.keys,"no_comp") &&
-			    !latin_keeps_simple_stem(pass,record.keys))
+			if (pass->latin_compound &&
+			    pass->changed_stems !=
+			        (has_key(record.keys,"no_comp") &&
+			         !latin_keeps_simple_stem(pass,record.keys)))
 				continue;
 			/*
 			 * Only a stem takes or leaves the augment: an irregular
@@ -1539,7 +1615,7 @@ generate_key(const generation_pass *pass, const char *key)
 				/* A record the engine cannot generate leaves the others usable. */
 				morpheus_runtime_context_clear_error(service->context);
 				/* A variant pass reads records the plain pass counted. */
-				if (!pass->variant)
+				if (!pass->variant && !pass->read_again)
 					(*pass->skipped_records)++;
 				result = MORPHEUS_GENERATION_OK;
 				continue;
@@ -1963,18 +2039,30 @@ generate_latin_compound(generation_pass *pass,
 		    strcmp(letters,decomposition->preverbs))
 			pass->named_spelling = LATIN_SPELLING_NONE;
 	}
+	/*
+	 * First what a request without preverb variants returns, so that the
+	 * variants add to it and change nothing of it.
+	 */
 	for (other = 0; other <= pass->preverb_variants; other++) {
-		for (item = 0; item != sizeof spellings / sizeof spellings[0] &&
-		               result == MORPHEUS_GENERATION_OK; item++) {
-			if (!named && other != (item != 0))
-				continue;
-			pass->spelling = spellings[item];
-			pass->spelled = named ? letters : NULL;
-			pass->other_spelling = other;
-			result = generate_decomposition(pass,decomposition);
+		for (pass->changed_stems = 0;
+		     pass->changed_stems <= pass->preverb_variants;
+		     pass->changed_stems++) {
+			pass->read_again = other;
+			for (item = 0; item != sizeof spellings / sizeof spellings[0] &&
+			               result == MORPHEUS_GENERATION_OK; item++) {
+				if (!named && other != (item != 0))
+					continue;
+				pass->spelling = spellings[item];
+				pass->spelled = named ? letters : NULL;
+				pass->other_spelling = other;
+				result = generate_decomposition(pass,decomposition);
+				pass->read_again = 1;
+			}
 		}
 	}
 	pass->latin_compound = 0;
+	pass->changed_stems = 0;
+	pass->read_again = 0;
 	pass->spelling = LATIN_SPELLING_RULE;
 	pass->spelled = NULL;
 	pass->named_spelling = LATIN_SPELLING_RULE;

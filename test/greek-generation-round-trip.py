@@ -61,6 +61,9 @@ EXHAUSTIVE = {
     'a)polh/gw': 'a)pollh/gw',
     'h(/lios': 'a(li/oio',
 }
+# Verbs with a form of agreeing dialects beside a mixed one, or one of other
+# dialects, of the same reading: e)neike/ato, a)/xqen, gra^ye/ato.
+SEVERAL_DIALECTS = 'fe/rw a)/gw gra/fw au)da/zomai dakru/w kaqi/hmi katade/w'.split()
 # Spellings that analysis tolerates, and that no request returns.
 TOLERATED = {'tis': 'ti/na tou= tw=|', 'su=kon': 'cu=kon', 'proei=pon': 'prou)i=pon'}
 COMPOUNDS = 'a)podi/dwmi sumba/llw sunepiti/qhmi proba/llw'.split()
@@ -78,6 +81,16 @@ def check(condition, message):
 
 def plain(surface):
     return surface.replace('_', '').replace('^', '')
+
+
+ANY_DIALECT = 0xFFFF
+
+
+def reading(form):
+    return (
+        form.surface, form.tense, form.mood, form.voice, form.person,
+        form.number, form.grammatical_case, form.gender, form.degree,
+    )
 
 
 def canonical(lemma):
@@ -115,6 +128,19 @@ with m.Library(library_path) as library, library.context(root, m.Language.GREEK)
             check(form in everything, f'the exhaustive {lemma} does not give {form}')
     for lemma, forms in TOLERATED.items():
         check(not surfaces(lemma, EVERYTHING) & set(forms.split()), f'{lemma} gives one of {forms}')
+
+    # The exhaustive request has every form of the ordinary one, in each of its
+    # dialects, as a filter would ask for them.
+    for lemma in SEVERAL_DIALECTS:
+        given = {}
+        for form in context.generate_raw(lemma, EVERYTHING):
+            if not m.has_morph_flag(form, 'mixed-dialects'):
+                given.setdefault(reading(form), []).append(form.dialect or ANY_DIALECT)
+        for form in context.generate_raw(lemma):
+            wanted = form.dialect or ANY_DIALECT
+            for dialect in given.get(reading(form), ()):
+                wanted &= ~dialect
+            check(not wanted, f'the exhaustive {lemma} lacks {form.surface} in the dialects {wanted:#x}')
 
     names = []
     with open(source / 'stemlib/Greek/stemsrc/lemlist', encoding='latin-1') as lines:
