@@ -9,6 +9,15 @@ the corpus.
 
 ## [Unreleased]
 
+### Changed
+
+- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
+  0.7.0 (`docs/release-python-0.7.0.md`) declare native release 0.9.0
+  instead of 0.8.0, and add `scan()` and the option `exhaustive` (see 0.9.0
+  below). Their commands acquire the Latin data with the corrections of
+  `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
+  the Latin index with `--gener-index`. C ABI 2 does not change.
+
 ## [0.9.0] - 2026-12-21
 
 Target project version: **0.9.0**. C ABI: **2**. Shared-library SONAME: **1**.
