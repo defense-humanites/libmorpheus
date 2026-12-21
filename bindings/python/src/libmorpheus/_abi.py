@@ -13,6 +13,7 @@ TEXT_CAPACITY = 64
 DOMAIN_CAPACITY = 24
 MORPH_FLAG_CAPACITY = 11
 GENERATION_OPTIONS_VERSION = 1
+SCAN_OPTIONS_VERSION = 1
 
 
 class AnalysisRecord(ctypes.Structure):
@@ -84,6 +85,93 @@ class NativeGenerationOptions(ctypes.Structure):
         ("voice", ctypes.c_uint32),
         ("degree", ctypes.c_uint32),
     ]
+
+
+class NativeScanOptions(ctypes.Structure):
+    _fields_ = [
+        ("version", ctypes.c_uint32),
+        ("struct_size", ctypes.c_uint32),
+        ("meter", ctypes.c_uint32),
+        ("flags", ctypes.c_uint32),
+        ("result_limit", ctypes.c_uint64),
+    ]
+
+
+class ScansionRecord(ctypes.Structure):
+    _fields_ = [
+        ("struct_size", ctypes.c_uint32),
+        ("meter", ctypes.c_uint32),
+        ("penalty", ctypes.c_uint32),
+        ("syllable_count", ctypes.c_uint32),
+        ("word_count", ctypes.c_uint32),
+    ]
+
+
+class SyllableRecord(ctypes.Structure):
+    _fields_ = [
+        ("struct_size", ctypes.c_uint32),
+        ("word", ctypes.c_uint32),
+        ("word_offset", ctypes.c_uint32),
+        ("word_length", ctypes.c_uint32),
+        ("offset", ctypes.c_uint32),
+        ("length", ctypes.c_uint32),
+        ("quantity", ctypes.c_uint32),
+        ("evidence", ctypes.c_uint32),
+        ("weight", ctypes.c_uint32),
+        ("foot", ctypes.c_uint32),
+        ("flags", ctypes.c_uint32),
+    ]
+
+
+class ScanFunctions:
+    """The scansion functions, which libmorpheus has since 0.9.0."""
+
+    def __init__(self, handle: ctypes.CDLL, held: ctypes.PyDLL) -> None:
+        self.scan = _function(
+            handle,
+            "morpheus_scan",
+            ctypes.c_uint32,
+            ctypes.c_void_p,
+            ctypes.POINTER(ctypes.c_uint8),
+            ctypes.c_size_t,
+            ctypes.POINTER(NativeScanOptions),
+            ctypes.POINTER(ctypes.c_void_p),
+        )
+        self.result_count = _function(
+            held, "morpheus_scan_result_count", ctypes.c_size_t, ctypes.c_void_p
+        )
+        self.result_copy = _function(
+            held,
+            "morpheus_scan_result_copy",
+            ctypes.c_uint32,
+            ctypes.c_void_p,
+            ctypes.c_size_t,
+            ctypes.c_void_p,
+            ctypes.c_size_t,
+        )
+        self.result_copy_syllable = _function(
+            held,
+            "morpheus_scan_result_copy_syllable",
+            ctypes.c_uint32,
+            ctypes.c_void_p,
+            ctypes.c_size_t,
+            ctypes.c_size_t,
+            ctypes.c_void_p,
+            ctypes.c_size_t,
+        )
+        self.result_free = _function(
+            held, "morpheus_scan_result_free", None, ctypes.c_void_p
+        )
+        self.scansion_size = _function(
+            handle, "morpheus_scansion_size", ctypes.c_size_t
+        )()
+        self.syllable_size = _function(
+            handle, "morpheus_syllable_size", ctypes.c_size_t
+        )()
+        if self.scansion_size < ctypes.sizeof(ScansionRecord) or (
+            self.syllable_size < ctypes.sizeof(SyllableRecord)
+        ):
+            raise RuntimeError("libmorpheus scansion records are too small")
 
 
 def _function(library: ctypes.CDLL, name: str, restype: object, *argtypes: object):
@@ -226,6 +314,14 @@ class NativeLibrary:
             None,
             ctypes.c_void_p,
         )
+
+        # Libraries before 0.9.0 cannot scan; only Context.scan() fails then.
+        try:
+            self.scansion: ScanFunctions | None = ScanFunctions(
+                self.handle, self.held
+            )
+        except RuntimeError:
+            self.scansion = None
 
         if self.abi_version() != ABI_VERSION:
             raise RuntimeError("Unsupported libmorpheus ABI version")

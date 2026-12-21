@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from libmorpheus import Language, Library
+from libmorpheus import Language, Library, Meter, ScanOptions
 
 
 def main() -> None:
@@ -44,6 +44,16 @@ def main() -> None:
                 "Latin analysis lost the expected sum#1 lemma"
             )
             results["latin_analyses"] = len(analyses)
+
+            scansions = latin.scan(
+                "Arma virumque cano, Troiae qui primus ab oris",
+                ScanOptions(meter=Meter.HEXAMETER, result_limit=2),
+            )
+            assert scansions[0].pattern == "-uu-uu-----uu-x", (
+                "scansion lost the first verse of the Aeneid"
+            )
+            assert scansions[0].penalty < scansions[1].penalty
+            results["latin_scansions"] = len(scansions)
 
     print(json.dumps(results, sort_keys=True))
 

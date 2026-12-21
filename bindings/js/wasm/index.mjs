@@ -132,6 +132,52 @@ const MIN_GENERATION_SIZE = 188;
 const GENERATION_OPTIONS_SIZE = 64;
 const GENERATION_OPTIONS_VERSION = 1;
 const POINTER_SIZE = 4;
+const MIN_SCANSION_SIZE = 20;
+const MIN_SYLLABLE_SIZE = 44;
+const SCAN_OPTIONS_SIZE = 24;
+const SCAN_OPTIONS_VERSION = 1;
+const VERSE_END = 1 << 9;
+const PATTERN_SIGNS = ["", "u", "-", "?"];
+
+/** Meters of `scan()`. */
+export const MorpheusMeter = Object.freeze({
+  None: 0,
+  Hexameter: 1,
+  Pentameter: 2,
+  IambicTrimeter: 3,
+});
+
+/** The quantity of the vowel of a syllable. */
+export const MorpheusQuantity = Object.freeze({ Unknown: 0, Short: 1, Long: 2 });
+
+/** What tells the quantity of a vowel. */
+export const MorpheusEvidence = Object.freeze({
+  None: 0,
+  Text: 1,
+  Spelling: 2,
+  Accent: 3,
+  Marked: 4,
+  Unmarked: 5,
+  Readings: 6,
+  Meter: 7,
+});
+
+/** The weight of a syllable; `None` for one that is not heard. */
+export const MorpheusWeight = Object.freeze({ None: 0, Light: 1, Heavy: 2, Either: 3 });
+
+/** Bit flags of a syllable; combine with `&`. */
+export const MorpheusSyllableFlag = Object.freeze({
+  Elided: 1 << 0,
+  Prodelision: 1 << 1,
+  Synizesis: 1 << 2,
+  Correption: 1 << 3,
+  Hiatus: 1 << 4,
+  Closed: 1 << 5,
+  StopAndLiquid: 1 << 6,
+  Lengthened: 1 << 7,
+  Shortened: 1 << 8,
+  VerseEnd: 1 << 9,
+});
 
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
@@ -285,6 +331,25 @@ function encodeGenerationOptions(options) {
   view.setUint32(52, filterValue(options, "mood"), true);
   view.setUint32(56, filterValue(options, "voice"), true);
   view.setUint32(60, filterValue(options, "degree"), true);
+  return bytes;
+}
+
+function encodeScanOptions(options) {
+  const resultLimit = options.resultLimit ?? 0;
+  if (!Number.isSafeInteger(resultLimit) || resultLimit < 0 || resultLimit > 16) {
+    throw new RangeError("resultLimit must be an integer from 0 to 16");
+  }
+  const meter = options.meter ?? MorpheusMeter.None;
+  if (!Object.values(MorpheusMeter).includes(meter)) {
+    throw new TypeError(`meter must be one of MorpheusMeter, not ${JSON.stringify(meter) ?? typeof meter}`);
+  }
+  const bytes = new Uint8Array(SCAN_OPTIONS_SIZE);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(0, SCAN_OPTIONS_VERSION, true);
+  view.setUint32(4, SCAN_OPTIONS_SIZE, true);
+  view.setUint32(8, meter, true);
+  view.setUint32(12, options.spellingOnly ? 1 : 0, true);
+  view.setBigUint64(16, BigInt(resultLimit), true);
   return bytes;
 }
 
@@ -520,6 +585,88 @@ export class MorpheusContext {
         });
       } finally {
         module._morpheus_generation_result_free(result);
+      }
+    });
+  }
+
+  /**
+   * Scan a text, Beta Code for Greek and ASCII for Latin (experimental).
+   * Without a meter, it may be verse or prose, and there is one scansion. With
+   * one, it is one verse: the scansions that fit come the likeliest first, and
+   * none when the words do not fit. Values are the numeric codes of the C ABI.
+   */
+  scan(text, options = {}) {
+    const context = this.#require();
+    const module = this.#module;
+    if (typeof module._morpheus_scan !== "function") {
+      throw new MorpheusError(MorpheusStatus.InvalidArgument, "this module cannot scan");
+    }
+    const input = encodeInput(text, "text");
+    const encodedOptions = encodeScanOptions(options);
+    return withArena(module, (arena) => {
+      const inputPointer = arena.bytes(input);
+      const optionsPointer = arena.bytes(encodedOptions);
+      const resultSlot = arena.alloc(POINTER_SIZE);
+      module.setValue(resultSlot, 0, "i32");
+      this.#library._check(
+        module._morpheus_scan(context, inputPointer, input.length, optionsPointer, resultSlot),
+        "scansion failed",
+      );
+      const result = module.getValue(resultSlot, "i32");
+      try {
+        const scansionSize = module._morpheus_scansion_size();
+        const syllableSize = module._morpheus_syllable_size();
+        if (scansionSize < MIN_SCANSION_SIZE || syllableSize < MIN_SYLLABLE_SIZE) {
+          throw new MorpheusError(MorpheusStatus.AbiMismatch, "unexpected scansion layout");
+        }
+        const summary = arena.alloc(scansionSize);
+        const buffer = arena.alloc(syllableSize);
+        const scansions = [];
+        const count = module._morpheus_scan_result_count(result);
+        for (let index = 0; index < count; index++) {
+          this.#library._check(
+            module._morpheus_scan_result_copy(result, index, summary, scansionSize),
+            "scansion copy failed",
+          );
+          const head = new DataView(module.HEAPU8.slice(summary, summary + scansionSize).buffer);
+          const syllables = [];
+          let pattern = "";
+          for (let at = 0; at < head.getUint32(12, true); at++) {
+            this.#library._check(
+              module._morpheus_scan_result_copy_syllable(result, index, at, buffer, syllableSize),
+              "syllable copy failed",
+            );
+            const view = new DataView(module.HEAPU8.slice(buffer, buffer + syllableSize).buffer);
+            const field = (number) => view.getUint32(number * 4, true);
+            const syllable = {
+              word: field(1),
+              wordOffset: field(2),
+              wordLength: field(3),
+              offset: field(4),
+              length: field(5),
+              text: text.slice(field(4), field(4) + field(5)),
+              quantity: field(6),
+              evidence: field(7),
+              weight: field(8),
+              foot: field(9),
+              flags: field(10),
+            };
+            if (syllable.weight !== 0) {
+              pattern += syllable.flags & VERSE_END ? "x" : PATTERN_SIGNS[syllable.weight] ?? "?";
+            }
+            syllables.push(syllable);
+          }
+          scansions.push({
+            meter: head.getUint32(4, true),
+            penalty: head.getUint32(8, true),
+            wordCount: head.getUint32(16, true),
+            pattern,
+            syllables,
+          });
+        }
+        return scansions;
+      } finally {
+        module._morpheus_scan_result_free(result);
       }
     });
   }

@@ -564,6 +564,95 @@ function decodeRawGenerationResult(packed) {
   return withSkippedRecords(decodeGenerationRecords(packed), packed);
 }
 
+export const MorpheusMeter = Object.freeze({
+  None: 0, Hexameter: 1, Pentameter: 2, IambicTrimeter: 3,
+});
+
+const METER_NAMES = [null, "hexameter", "pentameter", "iambic-trimeter"];
+const QUANTITY_NAMES = ["unknown", "short", "long"];
+const EVIDENCE_NAMES = [
+  "none", "text", "spelling", "accent", "marked", "unmarked", "readings",
+  "meter",
+];
+const WEIGHT_NAMES = ["none", "light", "heavy", "either"];
+const SYLLABLE_FLAG_NAMES = [
+  "elided", "prodelision", "synizesis", "correption", "hiatus", "closed",
+  "stop-and-liquid", "lengthened", "shortened", "verse-end",
+];
+const VERSE_END = 1 << SYLLABLE_FLAG_NAMES.indexOf("verse-end");
+const PATTERN_SIGNS = ["", "u", "-", "?"];
+const SCANSION_FIELDS = 5;
+const SYLLABLE_FIELDS = 11;
+
+const cachedSyllableFlags = nameCache((value) => SYLLABLE_FLAG_NAMES
+  .filter((_, bit) => (value >>> bit) & 1));
+
+function codeName(names, value) {
+  return value < names.length ? names[value] : String(value);
+}
+
+// The text is ASCII, so that its offsets in bytes are those of the string.
+function decodeScansions(packed, text) {
+  if (packed.recordSize < SCANSION_FIELDS * 4 ||
+      packed.syllableSize < SYLLABLE_FIELDS * 4) {
+    throw new Error("unexpected scansion record layout");
+  }
+  const view = new DataView(packed.buffer);
+  const scansions = [];
+  let at = packed.count * packed.recordSize;
+  for (let index = 0; index < packed.count; index++) {
+    const base = index * packed.recordSize;
+    const field = (number) => view.getUint32(base + number * 4, littleEndian);
+    const syllables = [];
+    let pattern = "";
+    for (let count = field(3); count > 0; count--) {
+      const read = (number) => view.getUint32(at + number * 4, littleEndian);
+      const offset = read(4);
+      const length = read(5);
+      const weight = read(8);
+      const flags = read(10);
+      syllables.push(Object.freeze({
+        word: read(1),
+        wordOffset: read(2),
+        wordLength: read(3),
+        offset,
+        length,
+        text: text.slice(offset, offset + length),
+        quantity: codeName(QUANTITY_NAMES, read(6)),
+        evidence: codeName(EVIDENCE_NAMES, read(7)),
+        weight: codeName(WEIGHT_NAMES, weight),
+        foot: read(9),
+        flags: cachedSyllableFlags(flags),
+      }));
+      if (weight !== 0) {
+        pattern += flags & VERSE_END ? "x" : PATTERN_SIGNS[weight] ?? "?";
+      }
+      at += packed.syllableSize;
+    }
+    scansions.push(Object.freeze({
+      meter: field(1) < METER_NAMES.length ? METER_NAMES[field(1)] : String(field(1)),
+      penalty: field(2),
+      wordCount: field(4),
+      pattern,
+      syllables: Object.freeze(syllables),
+    }));
+  }
+  return scansions;
+}
+
+function nativeScanOptions(options) {
+  const resultLimit = options.resultLimit ?? 0;
+  if (!Number.isSafeInteger(resultLimit) || resultLimit < 0 || resultLimit > 16) {
+    throw new RangeError("resultLimit must be an integer from 0 to 16");
+  }
+  const meter = options.meter ?? MorpheusMeter.None;
+  if (!Object.values(MorpheusMeter).includes(meter)) {
+    const given = typeof meter === "string" ? JSON.stringify(meter) : String(meter);
+    throw new TypeError(`meter must be one of MorpheusMeter, not ${given}`);
+  }
+  return { meter, resultLimit, spellingOnly: options.spellingOnly ? 1 : 0 };
+}
+
 export class MorpheusError extends Error {
   constructor(status, message) {
     super(message);
@@ -696,6 +785,21 @@ export class MorpheusContext {
     const encoded = nativeGenerationOptions(options);
     return this.#enqueue(() => addon.generate(this.#native, lemma, encoded)
       .then(decodeRawGenerationResult, (error) => { throw asMorpheusError(error); }));
+  }
+
+  scan(text, options = {}) {
+    if (typeof addon.scan !== "function") {
+      return Promise.reject(new Error(
+        "This libmorpheus Node-API addon cannot scan; update it",
+      ));
+    }
+    if (typeof text !== "string") {
+      return Promise.reject(new TypeError("text must be a string"));
+    }
+    const encoded = nativeScanOptions(options);
+    return this.#enqueue(() => addon.scan(this.#native, text, encoded)
+      .then((packed) => decodeScansions(packed, text),
+        (error) => { throw asMorpheusError(error); }));
   }
 
   close() {

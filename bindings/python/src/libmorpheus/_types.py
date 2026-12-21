@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Public Python values and normalized analysis and generation records."""
+"""Public Python values and normalized analysis, generation and scansion records."""
 
 from __future__ import annotations
 
@@ -573,3 +573,97 @@ def normalize_generation(raw: RawGeneration) -> Generation:
         morph_flags=_morph_flag_names(raw.morph_flags),
         truncated_fields=_generation_truncated_names(raw.truncated_fields),
     )
+
+
+class Meter(IntEnum):
+    """A meter that ``Context.scan()`` can use (libmorpheus 0.9.0 or later)."""
+
+    NONE = 0
+    HEXAMETER = 1
+    PENTAMETER = 2
+    IAMBIC_TRIMETER = 3
+
+
+@dataclass(frozen=True, slots=True)
+class ScanOptions:
+    """Options of ``Context.scan()``.
+
+    Without a meter, the text may be verse or prose, and there is one
+    scansion. With one, the text is one verse, and there are as many
+    scansions as fit, up to ``result_limit`` (0 for 4, at most 16).
+    ``spelling_only`` judges without analyzing the words.
+    """
+
+    meter: Meter = Meter.NONE
+    result_limit: int = 0
+    spelling_only: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Syllable:
+    """One syllable of a scansion.
+
+    ``word`` counts the words of the text from 0, those without a vowel too.
+    Offsets and lengths are those of the text given, which is ASCII: ``text``
+    is the vowel or vowels of the syllable, with their marks. ``foot`` counts
+    from 1, the metron of a trimeter; it is 0 without a meter, and for a
+    syllable that is not heard.
+    """
+
+    word: int
+    word_offset: int
+    word_length: int
+    offset: int
+    length: int
+    text: str
+    quantity: str
+    evidence: str
+    weight: str
+    foot: int
+    flags: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Scansion:
+    """One way to scan a text.
+
+    ``pattern`` writes its weights, the syllables that are not heard left
+    out: ``-`` heavy, ``u`` light, ``?`` either, ``x`` the last syllable of a
+    verse. ``penalty`` is 0 without a meter.
+    """
+
+    meter: str | None
+    penalty: int
+    word_count: int
+    pattern: str
+    syllables: tuple[Syllable, ...]
+
+
+METER_NAMES = (None, "hexameter", "pentameter", "iambic-trimeter")
+QUANTITY_NAMES = ("unknown", "short", "long")
+EVIDENCE_NAMES = (
+    "none", "text", "spelling", "accent", "marked", "unmarked", "readings",
+    "meter",
+)
+WEIGHT_NAMES = ("none", "light", "heavy", "either")
+SYLLABLE_FLAG_NAMES = (
+    "elided", "prodelision", "synizesis", "correption", "hiatus", "closed",
+    "stop-and-liquid", "lengthened", "shortened", "verse-end",
+)
+_VERSE_END = 1 << SYLLABLE_FLAG_NAMES.index("verse-end")
+_PATTERN_SIGNS = ("", "u", "-", "?")
+
+
+@lru_cache(maxsize=_NAME_CACHE_SIZE)
+def _syllable_flag_names(value: int) -> tuple[str, ...]:
+    return tuple(
+        name for bit, name in enumerate(SYLLABLE_FLAG_NAMES) if value >> bit & 1
+    )
+
+
+def _pattern_sign(weight: int, flags: int) -> str:
+    if weight == 0:
+        return ""
+    if flags & _VERSE_END:
+        return "x"
+    return _PATTERN_SIGNS[weight] if weight < len(_PATTERN_SIGNS) else "?"
