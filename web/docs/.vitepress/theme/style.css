@@ -448,6 +448,38 @@
     grid-template-columns: 1fr;
   }
 }
+/* On a wide screen, from the width where the header stops growing: the code,
+   and beside it what it shows and the ways in, as wide as the header, in the
+   middle of the height that the label of the association leaves. */
+@media (min-width: 1440px) {
+  .VPPage:has(.home-example) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--vp-nav-height));
+  }
+  .VPPage:has(.home-example) > :first-child {
+    margin: auto 0;
+  }
+  .home-example {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 72px;
+    max-width: calc(var(--vp-layout-max-width) - 64px);
+    padding: 0 0 48px;
+  }
+  .vp-doc.home-example > .snippet {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .vp-doc.home-example > p {
+    margin: 0;
+  }
+  .vp-doc .ways ul {
+    gap: 0 32px;
+    margin-top: 28px;
+  }
+}
 
 /* The bold and the italics of the code theme, which VitePress leaves out. */
 .vp-code span {
