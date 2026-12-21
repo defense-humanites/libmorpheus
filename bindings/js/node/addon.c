@@ -45,14 +45,14 @@ typedef struct {
   /* Since 0.9.0; NULL when the library cannot scan, and then why. */
   const char *scan_unavailable;
   morpheus_status (*scan)(morpheus_context *, const uint8_t *, size_t,
-                          const morpheus_scan_options *,
-                          morpheus_scan_result **);
-  size_t (*scan_result_count)(const morpheus_scan_result *);
-  morpheus_status (*scan_result_copy)(const morpheus_scan_result *, size_t,
-                                      void *, size_t);
-  morpheus_status (*scan_result_copy_syllable)(const morpheus_scan_result *,
-                                               size_t, size_t, void *, size_t);
-  void (*scan_result_free)(morpheus_scan_result *);
+                          const morpheus_scansion_options *,
+                          morpheus_scansion_result **);
+  size_t (*scansion_result_count)(const morpheus_scansion_result *);
+  morpheus_status (*scansion_result_copy)(const morpheus_scansion_result *,
+                                          size_t, void *, size_t);
+  morpheus_status (*scansion_result_copy_syllable)(
+      const morpheus_scansion_result *, size_t, size_t, void *, size_t);
+  void (*scansion_result_free)(morpheus_scansion_result *);
   size_t (*scansion_size_fn)(void);
   size_t (*syllable_size_fn)(void);
 } node_morpheus_library;
@@ -82,7 +82,7 @@ typedef struct {
   size_t input_length;
   morpheus_options analysis_options;
   morpheus_generation_options generation_options;
-  morpheus_scan_options scan_options;
+  morpheus_scansion_options scansion_options;
   morpheus_status status;
   size_t count;
   size_t skipped_records;
@@ -301,21 +301,22 @@ static napi_value node_morpheus_open_library(napi_env env,
   if (!node_morpheus_load_symbol(library->dynamic_library, "morpheus_scan",
                                  &library->scan, sizeof(library->scan)) ||
       !node_morpheus_load_symbol(library->dynamic_library,
-                                 "morpheus_scan_result_count",
-                                 &library->scan_result_count,
-                                 sizeof(library->scan_result_count)) ||
+                                 "morpheus_scansion_result_count",
+                                 &library->scansion_result_count,
+                                 sizeof(library->scansion_result_count)) ||
       !node_morpheus_load_symbol(library->dynamic_library,
-                                 "morpheus_scan_result_copy",
-                                 &library->scan_result_copy,
-                                 sizeof(library->scan_result_copy)) ||
+                                 "morpheus_scansion_result_copy",
+                                 &library->scansion_result_copy,
+                                 sizeof(library->scansion_result_copy)) ||
       !node_morpheus_load_symbol(library->dynamic_library,
-                                 "morpheus_scan_result_copy_syllable",
-                                 &library->scan_result_copy_syllable,
-                                 sizeof(library->scan_result_copy_syllable)) ||
+                                 "morpheus_scansion_result_copy_syllable",
+                                 &library->scansion_result_copy_syllable,
+                                 sizeof(
+                                     library->scansion_result_copy_syllable)) ||
       !node_morpheus_load_symbol(library->dynamic_library,
-                                 "morpheus_scan_result_free",
-                                 &library->scan_result_free,
-                                 sizeof(library->scan_result_free)) ||
+                                 "morpheus_scansion_result_free",
+                                 &library->scansion_result_free,
+                                 sizeof(library->scansion_result_free)) ||
       !node_morpheus_load_symbol(library->dynamic_library,
                                  "morpheus_scansion_size",
                                  &library->scansion_size_fn,
@@ -579,18 +580,18 @@ static bool node_morpheus_packed_scan(napi_env env,
 
 static void node_morpheus_execute_scan(node_morpheus_operation *operation) {
   node_morpheus_library *library = operation->context->library;
-  morpheus_scan_result *result = NULL;
+  morpheus_scansion_result *result = NULL;
   operation->status = library->scan(
       operation->context->context, operation->input, operation->input_length,
-      &operation->scan_options, &result);
+      &operation->scansion_options, &result);
   if (operation->status != MORPHEUS_OK) return;
-  operation->count = library->scan_result_count(result);
+  operation->count = library->scansion_result_count(result);
   operation->scansions = calloc(operation->count, sizeof(*operation->scansions));
   if (operation->count != 0u && operation->scansions == NULL)
     operation->status = MORPHEUS_NO_MEMORY;
   for (size_t index = 0;
        operation->status == MORPHEUS_OK && index < operation->count; index++) {
-    operation->status = library->scan_result_copy(
+    operation->status = library->scansion_result_copy(
         result, index, &operation->scansions[index],
         sizeof(operation->scansions[index]));
     if (operation->status == MORPHEUS_OK)
@@ -608,13 +609,13 @@ static void node_morpheus_execute_scan(node_morpheus_operation *operation) {
          operation->status == MORPHEUS_OK &&
          syllable < operation->scansions[index].syllable_count;
          syllable++) {
-      operation->status = library->scan_result_copy_syllable(
+      operation->status = library->scansion_result_copy_syllable(
           result, index, syllable, &operation->syllables[at],
           sizeof(operation->syllables[at]));
       at++;
     }
   }
-  library->scan_result_free(result);
+  library->scansion_result_free(result);
 }
 
 static void node_morpheus_execute(napi_env env, void *data) {
@@ -778,10 +779,10 @@ static bool node_morpheus_generation_options(napi_env env, napi_value object,
   return true;
 }
 
-static bool node_morpheus_scan_options(napi_env env, napi_value object,
-                                       morpheus_scan_options *out) {
+static bool node_morpheus_scansion_options(napi_env env, napi_value object,
+                                       morpheus_scansion_options *out) {
   memset(out, 0, sizeof(*out));
-  out->version = MORPHEUS_SCAN_OPTIONS_VERSION;
+  out->version = MORPHEUS_SCANSION_OPTIONS_VERSION;
   out->struct_size = (uint32_t)sizeof(*out);
   uint32_t result_limit = 0;
   uint32_t spelling_only = 0;
@@ -794,7 +795,7 @@ static bool node_morpheus_scan_options(napi_env env, napi_value object,
     return false;
   }
   out->result_limit = result_limit;
-  if (spelling_only != 0u) out->flags |= MORPHEUS_SCAN_SPELLING_ONLY;
+  if (spelling_only != 0u) out->flags |= MORPHEUS_SCANSION_SPELLING_ONLY;
   return true;
 }
 
@@ -853,7 +854,8 @@ static napi_value node_morpheus_queue_operation(napi_env env,
       return NULL;
     }
   } else if (kind == NODE_MORPHEUS_SCAN) {
-    if (!node_morpheus_scan_options(env, argv[2], &operation->scan_options)) {
+    if (!node_morpheus_scansion_options(env, argv[2],
+                                        &operation->scansion_options)) {
       free(operation->input);
       free(operation);
       return NULL;

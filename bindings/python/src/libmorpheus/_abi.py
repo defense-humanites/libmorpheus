@@ -13,7 +13,7 @@ TEXT_CAPACITY = 64
 DOMAIN_CAPACITY = 24
 MORPH_FLAG_CAPACITY = 11
 GENERATION_OPTIONS_VERSION = 1
-SCAN_OPTIONS_VERSION = 1
+SCANSION_OPTIONS_VERSION = 1
 
 
 class AnalysisRecord(ctypes.Structure):
@@ -87,7 +87,7 @@ class NativeGenerationOptions(ctypes.Structure):
     ]
 
 
-class NativeScanOptions(ctypes.Structure):
+class NativeScansionOptions(ctypes.Structure):
     _fields_ = [
         ("version", ctypes.c_uint32),
         ("struct_size", ctypes.c_uint32),
@@ -123,11 +123,11 @@ class SyllableRecord(ctypes.Structure):
     ]
 
 
-class ScanRecordSizeError(RuntimeError):
+class ScansionRecordSizeError(RuntimeError):
     """The library scans, with records that this binding cannot read."""
 
 
-class ScanFunctions:
+class ScansionFunctions:
     """The scansion functions, which libmorpheus has since 0.9.0."""
 
     def __init__(self, handle: ctypes.CDLL, held: ctypes.PyDLL) -> None:
@@ -138,15 +138,18 @@ class ScanFunctions:
             ctypes.c_void_p,
             ctypes.POINTER(ctypes.c_uint8),
             ctypes.c_size_t,
-            ctypes.POINTER(NativeScanOptions),
+            ctypes.POINTER(NativeScansionOptions),
             ctypes.POINTER(ctypes.c_void_p),
         )
         self.result_count = _function(
-            held, "morpheus_scan_result_count", ctypes.c_size_t, ctypes.c_void_p
+            held,
+            "morpheus_scansion_result_count",
+            ctypes.c_size_t,
+            ctypes.c_void_p,
         )
         self.result_copy = _function(
             held,
-            "morpheus_scan_result_copy",
+            "morpheus_scansion_result_copy",
             ctypes.c_uint32,
             ctypes.c_void_p,
             ctypes.c_size_t,
@@ -155,7 +158,7 @@ class ScanFunctions:
         )
         self.result_copy_syllable = _function(
             held,
-            "morpheus_scan_result_copy_syllable",
+            "morpheus_scansion_result_copy_syllable",
             ctypes.c_uint32,
             ctypes.c_void_p,
             ctypes.c_size_t,
@@ -164,7 +167,7 @@ class ScanFunctions:
             ctypes.c_size_t,
         )
         self.result_free = _function(
-            held, "morpheus_scan_result_free", None, ctypes.c_void_p
+            held, "morpheus_scansion_result_free", None, ctypes.c_void_p
         )
         self.scansion_size = _function(
             handle, "morpheus_scansion_size", ctypes.c_size_t
@@ -175,7 +178,7 @@ class ScanFunctions:
         if self.scansion_size < ctypes.sizeof(ScansionRecord) or (
             self.syllable_size < ctypes.sizeof(SyllableRecord)
         ):
-            raise ScanRecordSizeError(
+            raise ScansionRecordSizeError(
                 "this libmorpheus library has scansion records of an "
                 "unexpected size"
             )
@@ -324,10 +327,10 @@ class NativeLibrary:
 
         # Libraries before 0.9.0 cannot scan; only Context.scan() fails then.
         try:
-            self.scansion: ScanFunctions | None = ScanFunctions(
+            self.scansion: ScansionFunctions | None = ScansionFunctions(
                 self.handle, self.held
             )
-        except ScanRecordSizeError as error:
+        except ScansionRecordSizeError as error:
             self.scansion = None
             self.scansion_unavailable = str(error)
         except RuntimeError:

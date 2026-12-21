@@ -12,12 +12,12 @@ from typing import Callable, Self
 from ._abi import (
     ABI_VERSION,
     GENERATION_OPTIONS_VERSION,
-    SCAN_OPTIONS_VERSION,
+    SCANSION_OPTIONS_VERSION,
     AnalysisRecord,
     GenerationRecord,
     NativeGenerationOptions,
     NativeLibrary,
-    NativeScanOptions,
+    NativeScansionOptions,
     ScansionRecord,
     SyllableRecord,
     encoded_buffer,
@@ -32,7 +32,7 @@ from ._types import (
     Option,
     RawAnalysis,
     RawGeneration,
-    ScanOptions,
+    ScansionOptions,
     Scansion,
     Status,
     Syllable,
@@ -289,7 +289,7 @@ def _generation_options(options: GenerationOptions) -> NativeGenerationOptions:
     )
 
 
-def _scan_options(options: ScanOptions) -> NativeScanOptions:
+def _scansion_options(options: ScansionOptions) -> NativeScansionOptions:
     if not isinstance(options.result_limit, int) or isinstance(
         options.result_limit, bool
     ) or not 0 <= options.result_limit <= 16:
@@ -300,9 +300,9 @@ def _scan_options(options: ScanOptions) -> NativeScanOptions:
         meter = Meter(options.meter)
     except ValueError as error:
         raise ValueError(f"unknown meter: {options.meter!r}") from error
-    return NativeScanOptions(
-        version=SCAN_OPTIONS_VERSION,
-        struct_size=ctypes.sizeof(NativeScanOptions),
+    return NativeScansionOptions(
+        version=SCANSION_OPTIONS_VERSION,
+        struct_size=ctypes.sizeof(NativeScansionOptions),
         meter=int(meter),
         flags=1 if options.spelling_only else 0,
         result_limit=options.result_limit,
@@ -494,7 +494,7 @@ class Context:
                 self._native.generation_result_free(result)
 
     def scan(
-        self, text: str, options: ScanOptions = ScanOptions()
+        self, text: str, options: ScansionOptions = ScansionOptions()
     ) -> tuple[Scansion, ...]:
         """Scan a text through the experimental native API (0.9.0 or later).
 
@@ -507,7 +507,7 @@ class Context:
         if functions is None:
             raise RuntimeError(self._native.scansion_unavailable)
         encoded, buffer = encoded_buffer(text, "text")
-        native_options = _scan_options(options)
+        native_options = _scansion_options(options)
         with self._lock:
             pointer = self._require_open()
             result = ctypes.c_void_p()

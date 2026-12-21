@@ -90,7 +90,7 @@ its weight: measured again, the library gives the same counts. Trust the test te
 
 *Same scansion* is the share of verses where every syllable but the last, which is
 free, has the weight that the reference gives. *Spelling alone* is the same, by
-the same engine, without the stem library (`MORPHEUS_SCAN_SPELLING_ONLY`).
+the same engine, without the stem library (`MORPHEUS_SCANSION_SPELLING_ONLY`).
 
 ### Test texts
 

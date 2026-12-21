@@ -24,20 +24,20 @@ static morpheus_context *open_context(uint32_t language)
   return(context);
 }
 
-static morpheus_scan_options options_for(uint32_t meter)
+static morpheus_scansion_options options_for(uint32_t meter)
 {
-  morpheus_scan_options options;
+  morpheus_scansion_options options;
   memset(&options,0,sizeof options);
-  options.version=MORPHEUS_SCAN_OPTIONS_VERSION;
+  options.version=MORPHEUS_SCANSION_OPTIONS_VERSION;
   options.struct_size=sizeof options;
   options.meter=meter;
   return(options);
 }
 
-static morpheus_scan_result *scan(morpheus_context *context, const char *text,
-                                  const morpheus_scan_options *options)
+static morpheus_scansion_result *scan(morpheus_context *context, const char *text,
+                                  const morpheus_scansion_options *options)
 {
-  morpheus_scan_result *result=NULL;
+  morpheus_scansion_result *result=NULL;
   const morpheus_status status=morpheus_scan(
       context,(const uint8_t *)text,strlen(text),options,&result);
   if(status != MORPHEUS_OK) {
@@ -48,17 +48,17 @@ static morpheus_scan_result *scan(morpheus_context *context, const char *text,
 }
 
 /* The weights: - u ?, x at the end of a verse, and . for a lost vowel. */
-static void weights(const morpheus_scan_result *result, size_t index,
+static void weights(const morpheus_scansion_result *result, size_t index,
                     char *signs, size_t capacity)
 {
   morpheus_scansion scansion;
   uint32_t i;
-  assert(morpheus_scan_result_get(result,index,&scansion) == MORPHEUS_OK);
+  assert(morpheus_scansion_result_get(result,index,&scansion) == MORPHEUS_OK);
   assert(scansion.struct_size == sizeof scansion);
   assert(scansion.syllable_count < capacity);
   for(i=0;i<scansion.syllable_count;i++) {
     morpheus_syllable syllable;
-    assert(morpheus_scan_result_syllable(result,index,i,&syllable) ==
+    assert(morpheus_scansion_result_syllable(result,index,i,&syllable) ==
            MORPHEUS_OK);
     assert(syllable.struct_size == sizeof syllable);
     signs[i]=syllable.flags & MORPHEUS_SYLLABLE_VERSE_END ?
@@ -72,28 +72,28 @@ static void weights(const morpheus_scan_result *result, size_t index,
 static void check(morpheus_context *context, uint32_t meter, const char *text,
                   const char *expected)
 {
-  const morpheus_scan_options options=options_for(meter);
-  morpheus_scan_result *result=scan(context,text,&options);
+  const morpheus_scansion_options options=options_for(meter);
+  morpheus_scansion_result *result=scan(context,text,&options);
   char signs[256];
-  if(!morpheus_scan_result_count(result)) strcpy(signs,"none");
+  if(!morpheus_scansion_result_count(result)) strcpy(signs,"none");
   else weights(result,0,signs,sizeof signs);
   if(strcmp(signs,expected)) {
     fprintf(stderr,"%s\n  expected %s\n  found    %s\n",text,expected,signs);
     abort();
   }
-  morpheus_scan_result_free(result);
+  morpheus_scansion_result_free(result);
 }
 
 static morpheus_syllable syllable_of(morpheus_context *context,
                                      uint32_t meter, const char *text,
                                      size_t index)
 {
-  const morpheus_scan_options options=options_for(meter);
-  morpheus_scan_result *result=scan(context,text,&options);
+  const morpheus_scansion_options options=options_for(meter);
+  morpheus_scansion_result *result=scan(context,text,&options);
   morpheus_syllable syllable;
-  assert(morpheus_scan_result_syllable(result,0,index,&syllable) ==
+  assert(morpheus_scansion_result_syllable(result,0,index,&syllable) ==
          MORPHEUS_OK);
-  morpheus_scan_result_free(result);
+  morpheus_scansion_result_free(result);
   return(syllable);
 }
 
@@ -176,19 +176,19 @@ static void check_verse(morpheus_context *context, uint32_t meter,
                         const char *text, const char *expected,
                         uint32_t penalty)
 {
-  const morpheus_scan_options options=options_for(meter);
-  morpheus_scan_result *result=scan(context,text,&options);
+  const morpheus_scansion_options options=options_for(meter);
+  morpheus_scansion_result *result=scan(context,text,&options);
   morpheus_scansion scansion;
   check(context,meter,text,expected);
-  if(morpheus_scan_result_count(result)) {
-    assert(morpheus_scan_result_get(result,0,&scansion) == MORPHEUS_OK);
+  if(morpheus_scansion_result_count(result)) {
+    assert(morpheus_scansion_result_get(result,0,&scansion) == MORPHEUS_OK);
     if(scansion.penalty != penalty) {
       fprintf(stderr,"%s\n  expected %u\n  found    %u\n",text,
               (unsigned)penalty,(unsigned)scansion.penalty);
       abort();
     }
   }
-  morpheus_scan_result_free(result);
+  morpheus_scansion_result_free(result);
 }
 
 static void check_verses(morpheus_context *greek, morpheus_context *latin)
@@ -395,10 +395,10 @@ static void check_meter(morpheus_context *latin, uint32_t meter,
                         size_t shortest, size_t longest,
                         int (*fits)(const char *), size_t *fitting)
 {
-  morpheus_scan_options options=options_for(meter);
+  morpheus_scansion_options options=options_for(meter);
   size_t length;
 
-  options.flags=MORPHEUS_SCAN_SPELLING_ONLY;
+  options.flags=MORPHEUS_SCANSION_SPELLING_ONLY;
   options.result_limit=1;
   *fitting=0;
   for(length=shortest;length<=longest;length++) {
@@ -407,7 +407,7 @@ static void check_meter(morpheus_context *latin, uint32_t meter,
       char signs[32];
       char text[32*4];
       char found[64];
-      morpheus_scan_result *result;
+      morpheus_scansion_result *result;
       size_t i;
       int same;
       for(i=0;i<length;i++) {
@@ -418,7 +418,7 @@ static void check_meter(morpheus_context *latin, uint32_t meter,
       text[4*length]=0;
       result=scan(latin,text,&options);
       same=0;
-      if(morpheus_scan_result_count(result)) {
+      if(morpheus_scansion_result_count(result)) {
         weights(result,0,found,sizeof found);
         same=strlen(found) == length && !strncmp(found,signs,length-1);
       }
@@ -427,7 +427,7 @@ static void check_meter(morpheus_context *latin, uint32_t meter,
         abort();
       }
       *fitting+=(size_t)same;
-      morpheus_scan_result_free(result);
+      morpheus_scansion_result_free(result);
     }
   }
 }
@@ -546,55 +546,55 @@ static void check_flags(morpheus_context *greek, morpheus_context *latin)
 
 static void check_results(morpheus_context *latin)
 {
-  morpheus_scan_options options=options_for(MORPHEUS_METER_HEXAMETER);
+  morpheus_scansion_options options=options_for(MORPHEUS_METER_HEXAMETER);
   const char *verse="Arma virumque cano, Troiae qui primus ab oris";
-  morpheus_scan_result *result;
+  morpheus_scansion_result *result;
   morpheus_scansion scansion;
   morpheus_syllable syllable;
   uint32_t penalty=0;
   size_t i;
 
-  options.result_limit=MORPHEUS_SCAN_MAX_LIMIT;
+  options.result_limit=MORPHEUS_SCANSION_MAX_LIMIT;
   result=scan(latin,verse,&options);
-  assert(morpheus_scan_result_count(result) > 1);
-  assert(morpheus_scan_result_count(result) <= MORPHEUS_SCAN_MAX_LIMIT);
-  for(i=0;i<morpheus_scan_result_count(result);i++) {
-    assert(morpheus_scan_result_copy(result,i,&scansion,sizeof scansion) ==
+  assert(morpheus_scansion_result_count(result) > 1);
+  assert(morpheus_scansion_result_count(result) <= MORPHEUS_SCANSION_MAX_LIMIT);
+  for(i=0;i<morpheus_scansion_result_count(result);i++) {
+    assert(morpheus_scansion_result_copy(result,i,&scansion,sizeof scansion) ==
            MORPHEUS_OK);
     assert(scansion.meter == MORPHEUS_METER_HEXAMETER);
     assert(scansion.word_count == 8);
     assert(scansion.penalty >= penalty);
     penalty=scansion.penalty;
   }
-  assert(morpheus_scan_result_get(result,i,&scansion) ==
+  assert(morpheus_scansion_result_get(result,i,&scansion) ==
          MORPHEUS_OUT_OF_RANGE);
-  assert(morpheus_scan_result_syllable(result,0,99,&syllable) ==
+  assert(morpheus_scansion_result_syllable(result,0,99,&syllable) ==
          MORPHEUS_OUT_OF_RANGE);
-  assert(morpheus_scan_result_copy(result,0,&scansion,sizeof scansion-1) ==
+  assert(morpheus_scansion_result_copy(result,0,&scansion,sizeof scansion-1) ==
          MORPHEUS_BUFFER_TOO_SMALL);
-  assert(morpheus_scan_result_copy_syllable(result,0,0,&syllable,
+  assert(morpheus_scansion_result_copy_syllable(result,0,0,&syllable,
                                             sizeof syllable-1) ==
          MORPHEUS_BUFFER_TOO_SMALL);
-  assert(morpheus_scan_result_get(NULL,0,&scansion) ==
+  assert(morpheus_scansion_result_get(NULL,0,&scansion) ==
          MORPHEUS_INVALID_ARGUMENT);
-  assert(morpheus_scan_result_get(result,0,NULL) ==
+  assert(morpheus_scansion_result_get(result,0,NULL) ==
          MORPHEUS_INVALID_ARGUMENT);
-  morpheus_scan_result_free(result);
-  morpheus_scan_result_free(NULL);
-  assert(morpheus_scan_result_count(NULL) == 0);
+  morpheus_scansion_result_free(result);
+  morpheus_scansion_result_free(NULL);
+  assert(morpheus_scansion_result_count(NULL) == 0);
   assert(morpheus_scansion_size() == sizeof scansion);
   assert(morpheus_syllable_size() == sizeof syllable);
   options.result_limit=1;
   result=scan(latin,verse,&options);
-  assert(morpheus_scan_result_count(result) == 1);
-  morpheus_scan_result_free(result);
+  assert(morpheus_scansion_result_count(result) == 1);
+  morpheus_scansion_result_free(result);
   /* No words, and words without a vowel. */
   result=scan(latin,"",NULL);
-  assert(morpheus_scan_result_count(result) == 0);
-  morpheus_scan_result_free(result);
+  assert(morpheus_scansion_result_count(result) == 0);
+  morpheus_scansion_result_free(result);
   result=scan(latin," . st! ",&options);
-  assert(morpheus_scan_result_count(result) == 0);
-  morpheus_scan_result_free(result);
+  assert(morpheus_scansion_result_count(result) == 0);
+  morpheus_scansion_result_free(result);
 }
 
 /* Scansions all differ in their weights, and a word that can be divided in a
@@ -617,25 +617,25 @@ static void check_search(morpheus_context *greek, morpheus_context *latin)
     memcpy(long_text+text*(sizeof slow-1),slow,sizeof slow);
   check(latin,MORPHEUS_METER_HEXAMETER,long_text,"none");
   {
-    morpheus_scan_options options=options_for(MORPHEUS_METER_IAMBIC_TRIMETER);
+    morpheus_scansion_options options=options_for(MORPHEUS_METER_IAMBIC_TRIMETER);
     const char *open="tata tata tata tata tata tata tata";
-    morpheus_scan_result *result=scan(latin,open,&options);
-    assert(morpheus_scan_result_count(result) == MORPHEUS_SCAN_DEFAULT_LIMIT);
-    morpheus_scan_result_free(result);
-    options.result_limit=MORPHEUS_SCAN_DEFAULT_LIMIT+1;
+    morpheus_scansion_result *result=scan(latin,open,&options);
+    assert(morpheus_scansion_result_count(result) == MORPHEUS_SCANSION_DEFAULT_LIMIT);
+    morpheus_scansion_result_free(result);
+    options.result_limit=MORPHEUS_SCANSION_DEFAULT_LIMIT+1;
     result=scan(latin,open,&options);
-    assert(morpheus_scan_result_count(result) > MORPHEUS_SCAN_DEFAULT_LIMIT);
-    morpheus_scan_result_free(result);
+    assert(morpheus_scansion_result_count(result) > MORPHEUS_SCANSION_DEFAULT_LIMIT);
+    morpheus_scansion_result_free(result);
   }
   for(meter=1;meter<=3;meter++) for(text=0;text<3;text++) {
-    morpheus_scan_options options=options_for(meter);
-    morpheus_scan_result *result;
-    char signs[MORPHEUS_SCAN_MAX_LIMIT][64];
+    morpheus_scansion_options options=options_for(meter);
+    morpheus_scansion_result *result;
+    char signs[MORPHEUS_SCANSION_MAX_LIMIT][64];
     size_t count;
     size_t i;
-    options.result_limit=MORPHEUS_SCAN_MAX_LIMIT;
+    options.result_limit=MORPHEUS_SCANSION_MAX_LIMIT;
     result=scan(text == 2 ? greek : latin,texts[text],&options);
-    count=morpheus_scan_result_count(result);
+    count=morpheus_scansion_result_count(result);
     for(i=0;i<count;i++) {
       size_t from;
       size_t to=0;
@@ -646,15 +646,15 @@ static void check_search(morpheus_context *greek, morpheus_context *latin)
       signs[i][to]=0;
       for(j=0;j<i;j++) assert(strcmp(signs[i],signs[j]));
     }
-    morpheus_scan_result_free(result);
+    morpheus_scansion_result_free(result);
   }
 }
 
 static void refuse(morpheus_context *context, const char *text, size_t length,
-                   const morpheus_scan_options *options,
+                   const morpheus_scansion_options *options,
                    morpheus_status expected)
 {
-  morpheus_scan_result *result=(morpheus_scan_result *)&length;
+  morpheus_scansion_result *result=(morpheus_scansion_result *)&length;
   assert(morpheus_scan(context,(const uint8_t *)text,length,options,&result) ==
          expected);
   assert(!result);
@@ -662,9 +662,9 @@ static void refuse(morpheus_context *context, const char *text, size_t length,
 
 static void check_refusals(morpheus_context *latin)
 {
-  static char text[MORPHEUS_SCAN_TEXT_CAPACITY+2];
-  morpheus_scan_options options=options_for(MORPHEUS_METER_NONE);
-  morpheus_scan_result *result=NULL;
+  static char text[MORPHEUS_SCANSION_TEXT_CAPACITY+2];
+  morpheus_scansion_options options=options_for(MORPHEUS_METER_NONE);
+  morpheus_scansion_result *result=NULL;
 
   assert(morpheus_scan(NULL,(const uint8_t *)"a",1,NULL,&result) ==
          MORPHEUS_INVALID_ARGUMENT);
@@ -681,7 +681,7 @@ static void check_refusals(morpheus_context *latin)
   options.flags=2;
   refuse(latin,"arma",4,&options,MORPHEUS_INVALID_ARGUMENT);
   options=options_for(MORPHEUS_METER_NONE);
-  options.result_limit=MORPHEUS_SCAN_MAX_LIMIT+1;
+  options.result_limit=MORPHEUS_SCANSION_MAX_LIMIT+1;
   refuse(latin,"arma",4,&options,MORPHEUS_INVALID_ARGUMENT);
   options=options_for(MORPHEUS_METER_NONE);
   options.version=2;
@@ -696,15 +696,15 @@ static void check_refusals(morpheus_context *latin)
    * verse with one. */
   {
     size_t i;
-    for(i=1;i<MORPHEUS_SCAN_TEXT_CAPACITY;i+=2) text[i]=' ';
-    text[MORPHEUS_SCAN_TEXT_CAPACITY]=0;
+    for(i=1;i<MORPHEUS_SCANSION_TEXT_CAPACITY;i+=2) text[i]=' ';
+    text[MORPHEUS_SCANSION_TEXT_CAPACITY]=0;
     result=scan(latin,text,NULL);
-    assert(morpheus_scan_result_count(result) == 1);
-    morpheus_scan_result_free(result);
+    assert(morpheus_scansion_result_count(result) == 1);
+    morpheus_scansion_result_free(result);
     options=options_for(MORPHEUS_METER_HEXAMETER);
     result=scan(latin,text,&options);
-    assert(morpheus_scan_result_count(result) == 0);
-    morpheus_scan_result_free(result);
+    assert(morpheus_scansion_result_count(result) == 0);
+    morpheus_scansion_result_free(result);
   }
 }
 

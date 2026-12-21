@@ -31,7 +31,7 @@ requires another ABI review.
 - `morpheus_generate()` returns an owned generation result, including when its
   count is zero; release it with `morpheus_generation_result_free()`.
 - `morpheus_scan()` returns an owned scansion result, including when its count
-  is zero; release it with `morpheus_scan_result_free()`.
+  is zero; release it with `morpheus_scansion_result_free()`.
 - `morpheus_compat_analyze()` returns an owned compatibility output; release it
   with `morpheus_compat_output_free()`.
 - Distinct contexts may be used concurrently. Calls on one context, including
@@ -90,12 +90,12 @@ standard error, as `cruncher` always printed them.
 | `morpheus_generation_result_skipped_records()` | Returns the number of source records skipped because they could not be generated. |
 | `morpheus_generation_result_free()` | Destroys a generation result. |
 | `morpheus_scan()` | Judges the syllables of a text, or scans a verse. |
-| `morpheus_scan_result_count()` | Returns the number of scansions, or zero for `NULL`. |
-| `morpheus_scan_result_copy()` | Copies the description of a scansion into caller storage. |
-| `morpheus_scan_result_get()` | Copies it into `morpheus_scansion`. |
-| `morpheus_scan_result_copy_syllable()` | Copies one syllable into caller storage. |
-| `morpheus_scan_result_syllable()` | Copies one syllable into `morpheus_syllable`. |
-| `morpheus_scan_result_free()` | Destroys a scansion result. |
+| `morpheus_scansion_result_count()` | Returns the number of scansions, or zero for `NULL`. |
+| `morpheus_scansion_result_copy()` | Copies the description of a scansion into caller storage. |
+| `morpheus_scansion_result_get()` | Copies it into `morpheus_scansion`. |
+| `morpheus_scansion_result_copy_syllable()` | Copies one syllable into caller storage. |
+| `morpheus_scansion_result_syllable()` | Copies one syllable into `morpheus_syllable`. |
+| `morpheus_scansion_result_free()` | Destroys a scansion result. |
 | `morpheus_scansion_size()` | Returns the native scansion-record size. |
 | `morpheus_syllable_size()` | Returns the native syllable-record size. |
 | `morpheus_compat_analyze()` | Produces historical `cruncher` text and counts. |
@@ -491,17 +491,17 @@ is a byte outside ASCII: a text in Greek script fails with
 editor out of the text first. Write names with their capital, for the stem library
 knows `Troia` and not `troia`.
 
-`morpheus_scan_options` has a version, `MORPHEUS_SCAN_OPTIONS_VERSION`, and its
+`morpheus_scansion_options` has a version, `MORPHEUS_SCANSION_OPTIONS_VERSION`, and its
 own size, as the generation options do. `NULL` stands for the defaults.
 
 | Field | Meaning |
 | --- | --- |
 | `meter` | `MORPHEUS_METER_NONE`, `_HEXAMETER`, `_PENTAMETER` or `_IAMBIC_TRIMETER`. |
-| `flags` | `MORPHEUS_SCAN_SPELLING_ONLY` judges without analyzing the words. |
-| `result_limit` | The most scansions wanted: zero for `MORPHEUS_SCAN_DEFAULT_LIMIT` (4), at most `MORPHEUS_SCAN_MAX_LIMIT` (16). |
+| `flags` | `MORPHEUS_SCANSION_SPELLING_ONLY` judges without analyzing the words. |
+| `result_limit` | The most scansions wanted: zero for `MORPHEUS_SCANSION_DEFAULT_LIMIT` (4), at most `MORPHEUS_SCANSION_MAX_LIMIT` (16). |
 
 **Without a meter**, the text may be verse or prose, up to
-`MORPHEUS_SCAN_TEXT_CAPACITY` bytes, and the result has one scansion. A syllable
+`MORPHEUS_SCANSION_TEXT_CAPACITY` bytes, and the result has one scansion. A syllable
 whose weight the words leave open is `MORPHEUS_WEIGHT_EITHER`. An unknown word is
 judged by habit, with `MORPHEUS_EVIDENCE_NONE`. Latin vowels are
 elided as in verse.

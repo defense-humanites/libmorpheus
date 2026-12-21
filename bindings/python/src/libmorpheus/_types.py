@@ -584,7 +584,7 @@ class Meter(IntEnum):
 
 
 @dataclass(frozen=True, slots=True)
-class ScanOptions:
+class ScansionOptions:
     """Options of ``Context.scan()``.
 
     Without a meter, the text may be verse or prose, and there is one

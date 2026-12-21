@@ -1952,12 +1952,12 @@ if(MORPHEUS_BUILD_WASM)
     _morpheus_result_get
     _morpheus_result_truncated_fields
     _morpheus_scan
-    _morpheus_scan_result_copy
-    _morpheus_scan_result_copy_syllable
-    _morpheus_scan_result_count
-    _morpheus_scan_result_free
-    _morpheus_scan_result_get
-    _morpheus_scan_result_syllable
+    _morpheus_scansion_result_copy
+    _morpheus_scansion_result_copy_syllable
+    _morpheus_scansion_result_count
+    _morpheus_scansion_result_free
+    _morpheus_scansion_result_get
+    _morpheus_scansion_result_syllable
     _morpheus_scansion_size
     _morpheus_status_message
     _morpheus_syllable_size

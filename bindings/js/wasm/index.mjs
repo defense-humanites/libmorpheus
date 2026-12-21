@@ -134,8 +134,8 @@ const GENERATION_OPTIONS_VERSION = 1;
 const POINTER_SIZE = 4;
 const MIN_SCANSION_SIZE = 20;
 const MIN_SYLLABLE_SIZE = 44;
-const SCAN_OPTIONS_SIZE = 24;
-const SCAN_OPTIONS_VERSION = 1;
+const SCANSION_OPTIONS_SIZE = 24;
+const SCANSION_OPTIONS_VERSION = 1;
 const ELIDED = 1;
 const VERSE_END = 1 << 9;
 // The signs of scando, without its separators.
@@ -340,7 +340,7 @@ function encodeGenerationOptions(options) {
   return bytes;
 }
 
-function encodeScanOptions(options) {
+function encodeScansionOptions(options) {
   const resultLimit = options.resultLimit ?? 0;
   if (!Number.isSafeInteger(resultLimit) || resultLimit < 0 || resultLimit > 16) {
     throw new RangeError("resultLimit must be an integer from 0 to 16");
@@ -349,10 +349,10 @@ function encodeScanOptions(options) {
   if (!Object.values(MorpheusMeter).includes(meter)) {
     throw new TypeError(`meter must be one of MorpheusMeter, not ${JSON.stringify(meter) ?? typeof meter}`);
   }
-  const bytes = new Uint8Array(SCAN_OPTIONS_SIZE);
+  const bytes = new Uint8Array(SCANSION_OPTIONS_SIZE);
   const view = new DataView(bytes.buffer);
-  view.setUint32(0, SCAN_OPTIONS_VERSION, true);
-  view.setUint32(4, SCAN_OPTIONS_SIZE, true);
+  view.setUint32(0, SCANSION_OPTIONS_VERSION, true);
+  view.setUint32(4, SCANSION_OPTIONS_SIZE, true);
   view.setUint32(8, meter, true);
   view.setUint32(12, options.spellingOnly ? 1 : 0, true);
   view.setBigUint64(16, BigInt(resultLimit), true);
@@ -608,7 +608,7 @@ export class MorpheusContext {
       throw new MorpheusError(MorpheusStatus.InvalidArgument, "this module cannot scan");
     }
     const input = encodeInput(text, "text");
-    const encodedOptions = encodeScanOptions(options);
+    const encodedOptions = encodeScansionOptions(options);
     return withArena(module, (arena) => {
       const inputPointer = arena.bytes(input);
       const optionsPointer = arena.bytes(encodedOptions);
@@ -628,10 +628,10 @@ export class MorpheusContext {
         const summary = arena.alloc(scansionSize);
         const buffer = arena.alloc(syllableSize);
         const scansions = [];
-        const count = module._morpheus_scan_result_count(result);
+        const count = module._morpheus_scansion_result_count(result);
         for (let index = 0; index < count; index++) {
           this.#library._check(
-            module._morpheus_scan_result_copy(result, index, summary, scansionSize),
+            module._morpheus_scansion_result_copy(result, index, summary, scansionSize),
             "scansion copy failed",
           );
           const head = new DataView(module.HEAPU8.slice(summary, summary + scansionSize).buffer);
@@ -639,7 +639,7 @@ export class MorpheusContext {
           let pattern = "";
           for (let at = 0; at < head.getUint32(12, true); at++) {
             this.#library._check(
-              module._morpheus_scan_result_copy_syllable(result, index, at, buffer, syllableSize),
+              module._morpheus_scansion_result_copy_syllable(result, index, at, buffer, syllableSize),
               "syllable copy failed",
             );
             const view = new DataView(module.HEAPU8.slice(buffer, buffer + syllableSize).buffer);
@@ -670,7 +670,7 @@ export class MorpheusContext {
         }
         return scansions;
       } finally {
-        module._morpheus_scan_result_free(result);
+        module._morpheus_scansion_result_free(result);
       }
     });
   }

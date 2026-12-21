@@ -21,7 +21,7 @@ the corpus.
   rewritten on `morpheus_scan()`: it reads lines and no longer single words.
   `-DMORPHEUS_BUILD_SCANDO=OFF` leaves it out.
 - `scan()` in the Python, Node.js and WebAssembly bindings, on `morpheus_scan()`:
-  `Meter` and `ScanOptions` in Python, `MorpheusMeter` in JavaScript. Python and
+  `Meter` and `ScansionOptions` in Python, `MorpheusMeter` in JavaScript. Python and
   Node.js name the quantity, evidence, weight and flags of each syllable, and
   WebAssembly gives their numeric codes, with `MorpheusQuantity`,
   `MorpheusEvidence`, `MorpheusWeight` and `MorpheusSyllableFlag`. Each scansion

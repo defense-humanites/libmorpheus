@@ -381,7 +381,7 @@ const FUNCTION_GROUPS = [
   ["Contexts", /^morpheus_(open|open_path|close)$/],
   ["Analysis", /^morpheus_(analyze|result_\w+)$/],
   ["Generation", /^morpheus_(generate|generation_result_\w+)$/],
-  ["Scansion", /^morpheus_scan(_result_\w+)?$/],
+  ["Scansion", /^morpheus_scan$|^morpheus_scansion_result_\w+$/],
 ];
 
 function cApi(header, compat) {
@@ -437,10 +437,10 @@ ${
       "MORPHEUS_GENERATION_OPTIONS_VERSION",
       "MORPHEUS_GENERATION_DEFAULT_LIMIT",
       "MORPHEUS_GENERATION_MAX_LIMIT",
-      "MORPHEUS_SCAN_OPTIONS_VERSION",
-      "MORPHEUS_SCAN_DEFAULT_LIMIT",
-      "MORPHEUS_SCAN_MAX_LIMIT",
-      "MORPHEUS_SCAN_TEXT_CAPACITY",
+      "MORPHEUS_SCANSION_OPTIONS_VERSION",
+      "MORPHEUS_SCANSION_DEFAULT_LIMIT",
+      "MORPHEUS_SCANSION_MAX_LIMIT",
+      "MORPHEUS_SCANSION_TEXT_CAPACITY",
     ].map((name) => `#define ${name} ${capacity(name)}`).join("\n")
   }
 \`\`\`
