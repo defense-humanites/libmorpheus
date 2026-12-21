@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Greek generation and analysis agree, on the data that the packages acquire.
+
+Usage: greek-generation-round-trip.py LIBRARY SOURCE_DIR ROOT
+
+ROOT is the corrected Alpheios data with the generation index, as
+analysis-data-corrections.py leaves them. The contract
+(docs/public-api.md, "Greek lemma generation"):
+
+- analysis reads every generated form under its lemma, with its tense and mood;
+- by default the forms are those that the tables give the lemma, and an
+  exhaustive request adds the rest of what analysis recognizes.
+"""
+from collections import Counter
+from pathlib import Path
+import random
+import sys
+
+library_path, source, root = sys.argv[1], *map(Path, sys.argv[2:])
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(source / 'bindings/python/src'))
+import libmorpheus as m  # noqa: E402
+
+EVERYTHING = m.GenerationOptions(exhaustive=True)
+# Forms that texts have, and that a lemma must give without options.
+GIVEN = {
+    'lu/w': 'lu/w e)/luse lelu/kamen luqh/setai lu/wn lu=on',
+    'tima/w': 'timw= timh/sw tima/sw e)ti/mhsen tetimhme/nos',
+    'poie/w': 'poiw= poih/sw e)poi/hse pepoi/hka poihqei/s',
+    'qhra/w': 'qhrw= e)qh/rasa',
+    'nomi/zw': 'nomi/zw nomiw= e)no/misa neno/mistai',
+    'pra/ssw': 'pra/ssein pra/ttein e)/praca pe/praktai',
+    'a)/nqrwpos': 'a)/nqrwpos a)nqrw/pou a)nqrw/poisin',
+    'tis': 'tis tinos tino/s tinw=n',
+    'ei)mi/': 'ei)mi/ e)sti/ e)/stin ei)si/n',
+    'a)ni/sthmi': 'a)ne/sthn a)nasta/s a)nsta/ntes',
+    'katati/qhmi': 'kate/qhka ka/tqesan',
+    'parati/qhmi': 'pare/qhke parqe/menoi',
+    'kataba/llw': 'kate/balon ka/bbale',
+    'sunti/qhmi': 'sune/qesan cune/qento cu/nqesan',
+    'sunepiti/qhmi': 'sunepe/qeto cunepe/qeto',
+    'a)fikne/omai': 'a)fi/keto a)pi/keto',
+    'proba/llw': 'proe/ballon prou)/ballon prou)ba/lleto',
+    'proe/xw': 'proe/xein prou)/xein',
+    'su/mmaxos': 'su/mmaxos cumma/xwn',
+    # Homographs that the data number: le/gw2, ce/nos1 and 2, o(do/s1 and 2, w(/ra2.
+    'le/gw': 'le/gei le/cw e)/legon',
+    'ce/nos': 'ce/nos cei=nos ce/nwn',
+    'o(do/s': 'o(do/s o(do/n o(dou=',
+    'w(/ra': 'w(/ra w(/ran',
+    'sumfora/': 'sumfora/ cumfora=s',
+}
+# Forms that analysis recognizes and no text has: an exhaustive request alone.
+EXHAUSTIVE = {
+    'poie/w': 'poia/sw',
+    'nomi/zw': 'nomi/cw',
+    'tima/w': 'timou=',
+    'a)podi/dwmi': 'a)pdi/dwmi',
+    'sumba/llw': 'sunba/llw sumbba/llw',
+    'a)polh/gw': 'a)pollh/gw',
+    'h(/lios': 'a(li/oio',
+}
+# Spellings that analysis tolerates, and that no request returns.
+TOLERATED = {'tis': 'ti/na tou= tw=|', 'su=kon': 'cu=kon', 'proei=pon': 'prou)i=pon'}
+COMPOUNDS = 'a)podi/dwmi sumba/llw sunepiti/qhmi proba/llw'.split()
+SAMPLE = 400
+# The forms of the sample that do not read back, by lemma.
+KNOWN = {}
+
+failures = []
+
+
+def check(condition, message):
+    if not condition:
+        failures.append(message)
+
+
+def plain(surface):
+    return surface.replace('_', '').replace('^', '')
+
+
+def canonical(lemma):
+    """The name that generation reports: analysis keeps a diaeresis."""
+    return plain(lemma).replace('-', '').replace('+', '')
+
+
+with m.Library(library_path) as library, library.context(root, m.Language.GREEK) as context:
+    def surfaces(lemma, options=m.GenerationOptions()):
+        return {plain(form.surface) for form in context.generate(lemma, options)}
+
+    def unread(lemma, forms):
+        """How many of at most 400 forms, spread over all, do not read back."""
+        count = 0
+        for form in forms[::len(forms) // 400 + 1]:
+            analyses = context.analyze(plain(form.surface))
+            # In a nominal, analysis tries cu- for su- only when it finds nothing.
+            if form.mood is None and 'sigma-to-ci' in form.morph_flags and analyses:
+                continue
+            count += not any(
+                canonical(analysis.lemma) == form.lemma and analysis.tense == form.tense and analysis.mood == form.mood
+                for analysis in analyses
+            )
+        return count
+
+    for lemma, forms in GIVEN.items():
+        generated = surfaces(lemma)
+        for form in forms.split():
+            check(form in generated, f'{lemma} does not give {form}')
+    for lemma, forms in EXHAUSTIVE.items():
+        ordinary, everything = surfaces(lemma), surfaces(lemma, EVERYTHING)
+        check(ordinary < everything, f'{lemma}: the exhaustive request does not add to the ordinary one')
+        for form in forms.split():
+            check(form not in ordinary, f'{lemma} gives {form} without being asked')
+            check(form in everything, f'the exhaustive {lemma} does not give {form}')
+    for lemma, forms in TOLERATED.items():
+        check(not surfaces(lemma, EVERYTHING) & set(forms.split()), f'{lemma} gives one of {forms}')
+
+    names = []
+    with open(source / 'stemlib/Greek/stemsrc/lemlist', encoding='latin-1') as lines:
+        names = sorted({line.split()[0] for line in lines if line.strip()})
+    reviewed = list(GIVEN)
+    found = {}
+    for lemma in reviewed + random.Random(1).sample(names, SAMPLE):
+        forms = context.generate(lemma)
+        check(not any('mixed-dialects' in form.morph_flags for form in forms), f'{lemma} has forms of mixed dialects')
+        bad = unread(lemma, forms)
+        if bad:
+            found[lemma] = bad
+    check(found == KNOWN, f'forms that do not read back: {found}, not {KNOWN}')
+    for lemma in COMPOUNDS:
+        forms = context.generate(lemma, EVERYTHING)
+        bad = unread(lemma, forms)
+        check(not bad, f'the exhaustive {lemma}: {bad} of {len(forms)} forms do not read back')
+        kinds = Counter(flag for form in forms for flag in form.morph_flags)
+        check(kinds['doubled-consonant'] or kinds['raw-preverb'], f'the exhaustive {lemma} has no variant by the sounds')
+
+if failures:
+    sys.exit('\n'.join(failures))

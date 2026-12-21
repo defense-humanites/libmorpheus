@@ -1,5 +1,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# The Greek corpus, or the Latin one with MORPHEUS_GENER_CORPUS_LANGUAGE.
+if(NOT DEFINED MORPHEUS_GENER_CORPUS_LANGUAGE)
+  set(MORPHEUS_GENER_CORPUS_LANGUAGE greek)
+endif()
+if(MORPHEUS_GENER_CORPUS_LANGUAGE STREQUAL "greek")
+  set(expected_counts 45 4)
+  # All, then invalid derivations, invalid records, orphan continuations,
+  # orphan requests, zero-output continuations, zero-output requests.
+  set(expected_exceptions "99;7;3;1;15;18;55")
+  set(expected_patches 12)
+elseif(MORPHEUS_GENER_CORPUS_LANGUAGE STREQUAL "latin")
+  set(expected_counts 11 4)
+  set(expected_exceptions "6;0;6;0;0;0;0")
+  set(expected_patches 208)
+else()
+  message(FATAL_ERROR
+    "unknown generation-corpus language: ${MORPHEUS_GENER_CORPUS_LANGUAGE}")
+endif()
+
 foreach(required IN ITEMS MORPHEUS_GENER_CORPUS_ROOT
                           MORPHEUS_GENER_CORPUS_MANIFEST
                           MORPHEUS_GENER_CORPUS_EXCEPTIONS
@@ -12,7 +31,7 @@ endforeach()
 
 if(NOT IS_DIRECTORY "${MORPHEUS_GENER_CORPUS_ROOT}/stemsrc")
   message(FATAL_ERROR
-    "Greek stem source directory is missing: ${MORPHEUS_GENER_CORPUS_ROOT}/stemsrc")
+    "stem source directory is missing: ${MORPHEUS_GENER_CORPUS_ROOT}/stemsrc")
 endif()
 
 file(STRINGS "${MORPHEUS_GENER_CORPUS_MANIFEST}" manifest_lines)
@@ -64,19 +83,35 @@ foreach(line IN LISTS manifest_lines)
   endif()
 endforeach()
 
-file(GLOB nominal_files
-  RELATIVE "${MORPHEUS_GENER_CORPUS_ROOT}"
-  "${MORPHEUS_GENER_CORPUS_ROOT}/stemsrc/nom.*"
-  "${MORPHEUS_GENER_CORPUS_ROOT}/stemsrc/nom[0-9]*"
-)
-list(FILTER nominal_files EXCLUDE REGEX "~$")
-list(APPEND nominal_files stemsrc/lsj.nom stemsrc/lsj.byhand)
-set(verb_files
-  stemsrc/vbs.irreg
-  stemsrc/vbs.simp.ml
-  stemsrc/vbs.simp.02.new
-  stemsrc/lsj.vbs
-)
+if(MORPHEUS_GENER_CORPUS_LANGUAGE STREQUAL "greek")
+  file(GLOB nominal_files
+    RELATIVE "${MORPHEUS_GENER_CORPUS_ROOT}"
+    "${MORPHEUS_GENER_CORPUS_ROOT}/stemsrc/nom.*"
+    "${MORPHEUS_GENER_CORPUS_ROOT}/stemsrc/nom[0-9]*"
+  )
+  list(FILTER nominal_files EXCLUDE REGEX "~$")
+  list(APPEND nominal_files stemsrc/lsj.nom stemsrc/lsj.byhand)
+  set(verb_files
+    stemsrc/vbs.irreg
+    stemsrc/vbs.simp.ml
+    stemsrc/vbs.simp.02.new
+    stemsrc/lsj.vbs
+  )
+else()
+  # The files that the makefile of the Latin stemlib concatenates
+  # (`nommorph` and `conjfile`), in its order. It also names vbs.mpi, which
+  # no published revision has.
+  set(nominal_files
+    stemsrc/nom.01 stemsrc/nom.02 stemsrc/nom.03 stemsrc/nom.04
+    stemsrc/nom.cic.pname stemsrc/nom.irreg stemsrc/nom.latin.bas
+    stemsrc/nom.livy stemsrc/nom.smithbio.latin stemsrc/nom.smithgeo
+    stemsrc/ls.nom
+  )
+  set(verb_files
+    stemsrc/vbs.latin.bas stemsrc/vbs.latin.irreg stemsrc/vbs.latin
+    stemsrc/vbs.irreg
+  )
+endif()
 
 if(NOT "${manifest_nominal}" STREQUAL "${nominal_files}")
   message(FATAL_ERROR
@@ -89,7 +124,7 @@ endif()
 
 list(LENGTH manifest_nominal nominal_count)
 list(LENGTH manifest_verbs verb_count)
-if(NOT nominal_count EQUAL 45 OR NOT verb_count EQUAL 4)
+if(NOT "${nominal_count};${verb_count}" STREQUAL "${expected_counts}")
   message(FATAL_ERROR
     "unexpected generation-corpus size: ${nominal_count} nominal, ${verb_count} verb")
 endif()
@@ -153,13 +188,11 @@ foreach(line IN LISTS exception_lines)
 endforeach()
 
 list(LENGTH exception_locations exception_count)
-if(NOT exception_count EQUAL 99 OR
-   NOT invalid_derivation_count EQUAL 7 OR
-   NOT invalid_record_count EQUAL 3 OR
-   NOT orphan_continuation_count EQUAL 1 OR
-   NOT orphan_request_count EQUAL 15 OR
-   NOT zero_continuation_count EQUAL 18 OR
-   NOT zero_request_count EQUAL 55)
+set(exception_counts
+  ${exception_count} ${invalid_derivation_count} ${invalid_record_count}
+  ${orphan_continuation_count} ${orphan_request_count}
+  ${zero_continuation_count} ${zero_request_count})
+if(NOT exception_counts STREQUAL expected_exceptions)
   message(FATAL_ERROR
     "unexpected generation-corpus exceptions: ${exception_count} total; "
     "${invalid_derivation_count} invalid derivations, "
@@ -218,7 +251,7 @@ foreach(line IN LISTS patch_lines)
   set(previous_patch_line "${source_line}")
 endforeach()
 list(LENGTH patch_locations patch_count)
-if(NOT patch_count EQUAL 12)
+if(NOT patch_count EQUAL expected_patches)
   message(FATAL_ERROR "unexpected generation-corpus patches: ${patch_count}")
 endif()
 

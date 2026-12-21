@@ -125,7 +125,7 @@ export interface MorpheusRawAnalysis {
   readonly englishForm: string;
   readonly rawPreverb: string;
   readonly domains: string;
-  /** Bit set of the 84 engine morph flags, least significant bit first. */
+  /** Bit set of the 85 morph flags, least significant bit first. */
   readonly morphFlags: Uint8Array;
   /** Bit mask of `MORPHEUS_TRUNCATED_*` text fields. */
   readonly truncatedFields: number;
@@ -157,6 +157,11 @@ export interface MorpheusGenerationOptions {
   excludeDuals?: boolean;
   /** Leaves out a compound verb's preverb variants (apocope, psilosis...). */
   excludePreverbVariants?: boolean;
+  /**
+   * Returns all that analysis recognizes of a Greek lemma, many forms that no
+   * Greek wrote among them: to invert analysis, not to show a paradigm.
+   */
+  exhaustive?: boolean;
   partOfSpeech?: number;
   dialect?: number;
   geographicRegion?: number;

@@ -1221,6 +1221,60 @@ if(BUILD_TESTING)
     gener_corpus
     PROPERTIES ENVIRONMENT "MORPHLIB=${PROJECT_SOURCE_DIR}/stemlib"
   )
+  # The Latin corpus, on the sources as Perseids publishes them.
+  set(MORPHEUS_GENER_LATIN_PUBLISHED_ROOT
+      "${CMAKE_CURRENT_BINARY_DIR}/test-gener-latin-published")
+  add_test(
+    NAME gener_latin_published_sources
+    COMMAND
+      "${CMAKE_COMMAND}"
+      -DMORPHEUS_GENER_LATIN_SOURCE_ROOT=${PROJECT_SOURCE_DIR}/stemlib/Latin
+      -DMORPHEUS_GENER_CORPUS_MANIFEST=${PROJECT_SOURCE_DIR}/tools/gener-latin-corpus-manifest.tsv
+      -DMORPHEUS_GENER_LATIN_PUBLISHED_ROOT=${MORPHEUS_GENER_LATIN_PUBLISHED_ROOT}
+      -P "${PROJECT_SOURCE_DIR}/test/gener-latin-published-sources.cmake"
+  )
+  add_test(
+    NAME gener_latin_corpus_manifest
+    COMMAND
+      "${CMAKE_COMMAND}"
+      -DMORPHEUS_GENER_CORPUS_LANGUAGE=latin
+      -DMORPHEUS_GENER_CORPUS_ROOT=${MORPHEUS_GENER_LATIN_PUBLISHED_ROOT}
+      -DMORPHEUS_GENER_CORPUS_MANIFEST=${PROJECT_SOURCE_DIR}/tools/gener-latin-corpus-manifest.tsv
+      -DMORPHEUS_GENER_CORPUS_EXCEPTIONS=${PROJECT_SOURCE_DIR}/tools/gener-latin-corpus-exceptions.tsv
+      -DMORPHEUS_GENER_CORPUS_PATCHES=${PROJECT_SOURCE_DIR}/tools/gener-latin-corpus-patches.tsv
+      -DMORPHEUS_GENER_DATA_MANIFEST=${PROJECT_SOURCE_DIR}/bindings/js/data/internal/gener-latin-manifest.js
+      -P "${PROJECT_SOURCE_DIR}/test/gener-corpus-manifest.cmake"
+  )
+  add_test(
+    NAME gener_latin_corpus
+    COMMAND
+      "${CMAKE_COMMAND}"
+      -DMORPHEUS_GENER_SOURCE_PREPARER=$<TARGET_FILE:morpheus_gener_source_preparer>
+      -DMORPHEUS_GENER_INDEX_BUILDER=$<TARGET_FILE:morpheus_gener_index_builder>
+      -DMORPHEUS_GENER_INDEX_READER_TEST=$<TARGET_FILE:morpheus_gener_index_reader_test>
+      -DMORPHEUS_GENER_CORPUS_ROOT=${MORPHEUS_GENER_LATIN_PUBLISHED_ROOT}
+      -DMORPHEUS_GENER_CORPUS_MANIFEST=${PROJECT_SOURCE_DIR}/tools/gener-latin-corpus-manifest.tsv
+      -DMORPHEUS_GENER_CORPUS_EXCEPTIONS=${PROJECT_SOURCE_DIR}/tools/gener-latin-corpus-exceptions.tsv
+      -DMORPHEUS_GENER_CORPUS_PATCHES=${PROJECT_SOURCE_DIR}/tools/gener-latin-corpus-patches.tsv
+      -DMORPHEUS_GENER_CORPUS_WORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-gener-latin-corpus
+      "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
+      -P "${PROJECT_SOURCE_DIR}/test/gener-latin-corpus.cmake"
+  )
+  set_tests_properties(
+    gener_latin_corpus
+    PROPERTIES ENVIRONMENT "MORPHLIB=${PROJECT_SOURCE_DIR}/stemlib"
+  )
+  set_tests_properties(
+    gener_latin_published_sources
+    PROPERTIES FIXTURES_SETUP latin_published_sources
+  )
+  set_tests_properties(
+    gener_latin_corpus_manifest gener_latin_corpus
+    PROPERTIES FIXTURES_REQUIRED latin_published_sources
+  )
+  set_tests_properties(
+    gener_latin_corpus PROPERTIES FIXTURES_SETUP latin_generation_index
+  )
   # The engine, through the Python binding, on the data as the packages correct
   # them. A sanitized library cannot be loaded into an ordinary interpreter.
   if(NOT MORPHEUS_ENABLE_SANITIZERS AND
@@ -1243,7 +1297,22 @@ if(BUILD_TESTING)
         gener_corpus PROPERTIES FIXTURES_SETUP generation_index
       )
       set_tests_properties(
-        analysis_data_corrections PROPERTIES FIXTURES_REQUIRED generation_index
+        analysis_data_corrections PROPERTIES
+        FIXTURES_REQUIRED generation_index
+        FIXTURES_SETUP corrected_greek_data
+      )
+      add_test(
+        NAME greek_generation_round_trip
+        COMMAND
+          "${Python3_EXECUTABLE}"
+          "${PROJECT_SOURCE_DIR}/test/greek-generation-round-trip.py"
+          "$<TARGET_FILE:morpheus>"
+          "${PROJECT_SOURCE_DIR}"
+          "${CMAKE_CURRENT_BINARY_DIR}/test-analysis-data-corrections/corrected"
+      )
+      set_tests_properties(
+        greek_generation_round_trip PROPERTIES
+        FIXTURES_REQUIRED corrected_greek_data
       )
     endif()
   endif()
@@ -1264,6 +1333,16 @@ if(BUILD_TESTING)
           "${CMAKE_CURRENT_BINARY_DIR}/test-latin-analysis-data-corrections"
       )
     endif()
+  endif()
+  find_package(Python3 3.10 COMPONENTS Interpreter)
+  if(Python3_Interpreter_FOUND)
+    add_test(
+      NAME gener_derivation_rules
+      COMMAND
+        "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/test/gener-derivation-rules.py"
+        "${PROJECT_SOURCE_DIR}"
+    )
   endif()
   add_test(
     NAME gener_derivation_manifest
@@ -2081,6 +2160,47 @@ if(BUILD_TESTING)
       "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
       -P "${PROJECT_SOURCE_DIR}/test/public-generation.cmake"
   )
+  add_executable(
+    morpheus_latin_generation_test
+    test/latin-generation.c
+  )
+  target_link_libraries(
+    morpheus_latin_generation_test PRIVATE morpheus morpheus_build_options
+  )
+  # The analysis data as the packages correct them, by the Python package.
+  find_package(Python3 3.10 COMPONENTS Interpreter)
+  if(Python3_Interpreter_FOUND)
+    add_test(
+      NAME latin_corrected_data
+      COMMAND
+        "${Python3_EXECUTABLE}"
+        "${PROJECT_SOURCE_DIR}/test/correct-latin-data.py"
+        "${PROJECT_SOURCE_DIR}"
+        "${PROJECT_BINARY_DIR}/test-latin-corrected-data"
+    )
+    set_tests_properties(
+      latin_corrected_data PROPERTIES FIXTURES_SETUP latin_corrected_data
+    )
+    add_test(
+      NAME latin_generation
+      COMMAND
+        "${CMAKE_COMMAND}"
+        -DMORPHEUS_LATIN_GENERATION_TEST=$<TARGET_FILE:morpheus_latin_generation_test>
+        -DMORPHEUS_GENER_INDEX_BUILDER=$<TARGET_FILE:morpheus_gener_index_builder>
+        -DMORPHEUS_GENERATION_SOURCE=${PROJECT_SOURCE_DIR}/test/generation-service-source.txt
+        -DMORPHEUS_GENER_LATIN_INDEX=${PROJECT_BINARY_DIR}/test-gener-latin-corpus/first.mgi
+        -DMORPHEUS_STEMLIB=${PROJECT_SOURCE_DIR}/stemlib
+        -DMORPHEUS_LATIN_PARADIGMS=${PROJECT_SOURCE_DIR}/test/latin-generation-paradigms.tsv
+        -DMORPHEUS_LATIN_CORRECTED=${PROJECT_BINARY_DIR}/test-latin-corrected-data
+        -DMORPHEUS_LATIN_GENERATION_WORK_DIR=${PROJECT_BINARY_DIR}/test-latin-generation
+        "-DMORPHEUS_TEST_LAUNCHER=${CMAKE_CROSSCOMPILING_EMULATOR}"
+        -P "${PROJECT_SOURCE_DIR}/test/latin-generation.cmake"
+    )
+    set_tests_properties(
+      latin_generation
+      PROPERTIES FIXTURES_REQUIRED "latin_generation_index;latin_corrected_data"
+    )
+  endif()
   # The Emscripten tests run on files of the host, with its directories.
   if(NOT EMSCRIPTEN)
     add_executable(

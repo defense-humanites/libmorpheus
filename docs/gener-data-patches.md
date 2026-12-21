@@ -8,16 +8,18 @@ written. `tools/gener-corpus-exceptions.tsv` records them as observations, and
 the preparer skips them. When the intended reading is clear, or can be argued
 from the neighbouring records, a **data patch** corrects the line instead.
 Patches are listed in `tools/gener-corpus-patches.tsv` and documented here,
-with the evidence for each and how firm it is.
+with the evidence for each and how firm it is. Those of the Latin corpus are in
+`tools/gener-latin-corpus-patches.tsv`, with the same mechanism, and in
+[Latin generation](gener-latin.md#exceptions-and-patches).
 
 ## Mechanism
 
 Each patch has four tab-separated fields:
 
-- the source path, relative to the Greek stemlib root;
+- the source path, relative to the stemlib root of the language;
 - the one-based line number;
 - the SHA-256 of the trimmed source line;
-- the line that replaces it.
+- the line that replaces it, or the lines, separated by ` || `.
 
 The preparer (`--patches MANIFEST`) applies a patch only after it has checked
 the path, the line number and the fingerprint. It fails on a fingerprint

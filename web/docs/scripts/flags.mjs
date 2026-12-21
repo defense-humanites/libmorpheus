@@ -97,4 +97,5 @@ export const FLAGS = {
   "uncontracted-stem": ["The vowels of the stem are not contracted."],
   "uper-to-upeir": ["ὑπειρ- for ὑπερ-.", "u(pei/rexon", "u(pere/xw"],
   "upo-to-upai": ["ὑπαι- for ὑπο-.", "u(paibai/nw", "u(pobai/nw"],
+  "mixed-dialects": ["Generation only: the parts of the form name dialects with nothing in common."],
 };

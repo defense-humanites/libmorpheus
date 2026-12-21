@@ -15,7 +15,8 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-from libmorpheus import AcquisitionError, acquire_data, acquire_native, setup_morpheus
+from libmorpheus import AcquisitionError, acquire_data, acquire_native, setup_morpheus, verify_gener_index
+from libmorpheus import _acquisition as acquisition
 from libmorpheus._acquisition import select_files, sha256
 from libmorpheus._cli import data_main, native_main, setup_main
 from libmorpheus._manifest import (
@@ -312,6 +313,28 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
             )
         self.assertEqual(len(GENER_INDEX_SHA256), 64)
 
+    def test_installs_the_latin_index_among_the_latin_files(self) -> None:
+        content = b"a Latin index"
+        index = self.parent / "gener.index"
+        index.write_bytes(content)
+        datasets = {"latin": dataclasses.replace(self.definition, generation_language="lat")}
+        fetch = self.fetch
+        with self.assertRaisesRegex(AcquisitionError, "Latin/gener.index digest .* differs from the pinned"):
+            acquire_data("latin", self.parent / "a", gener_index=index, fetch=fetch, datasets=datasets)
+        with self.assertRaisesRegex(ValueError, "requires Latin"):
+            acquire_data("latin", self.parent / "b", languages=["grc"], gener_index=index, fetch=fetch, datasets=datasets)
+        with self.assertRaisesRegex(ValueError, "no generation index"):
+            verify_gener_index(index, "ita")
+        indices = {"lat": ("Latin/gener.index", sha256(content))}
+        with unittest.mock.patch.object(acquisition, "GENERATION_INDICES", indices):
+            receipt = acquire_data("latin", self.parent / "c", gener_index=index, fetch=fetch, datasets=datasets)
+        self.assertEqual((self.parent / "c/Latin/gener.index").read_bytes(), content)
+        self.assertFalse((self.parent / "c/gener.index").exists())
+        self.assertEqual(receipt["generation"], {
+            "experimental": True, "available": True, "language": "lat",
+            "indexSha256": sha256(content), "supportSource": None,
+        })
+
     def test_language_validation_and_subset_selection(self) -> None:
         self.assertEqual(select_languages(None, ("grc", "lat")), ("grc", "lat"))
         self.assertEqual(select_languages(["lat", "grc", "lat"], ("grc", "lat")), ("grc", "lat"))
@@ -321,6 +344,9 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
             select_languages(["xyz"], ("grc",))
         self.assertTrue(is_runtime_file("Greek/steminds/vbind.lindex", ["grc"]))
         self.assertTrue(is_runtime_file("gener.index", []))
+        self.assertTrue(is_runtime_file("Latin/gener.index", ["lat"]))
+        self.assertFalse(is_runtime_file("Latin/gener.index", ["grc"]))
+        self.assertFalse(is_runtime_file("Greek/gener.index", ["grc"]))
         self.assertFalse(is_runtime_file("Greek/stemsrc/nom01", ["grc"]))
         self.assertFalse(is_runtime_file("Latin/rule_files/ending", ["grc"]))
         self.assertEqual(
@@ -335,6 +361,9 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertEqual(DATASETS["alpheios"].revision, "4632415fe93c85e9fdca47a0c5a13f31385f0023")
         self.assertEqual(DATASETS["perseids"].revision, "ab6898ffed335fc6169fa02c9940657a9b5a78e0")
         self.assertTrue(DATASETS["alpheios"].generation)
+        self.assertEqual(DATASETS["alpheios"].generation_language, "grc")
+        self.assertTrue(DATASETS["perseids"].generation)
+        self.assertEqual(DATASETS["perseids"].generation_language, "lat")
         self.assertEqual(DATASETS["perseids"].languages, ("grc", "lat"))
 
 
@@ -398,8 +427,6 @@ class SetupTest(TemporaryDirectoryTest):
     def test_refuses_overlapping_outputs(self) -> None:
         with self.assertRaisesRegex(ValueError, "non-overlapping"):
             setup_morpheus("perseids", native_output=self.parent / "x", data_output=self.parent / "x" / "data")
-        with self.assertRaisesRegex(ValueError, "only with the Alpheios"):
-            setup_morpheus("perseids", native_output=self.parent / "a", data_output=self.parent / "b", gener_index="i")
 
     def test_rolls_back_the_native_installation_when_data_fails(self) -> None:
         compressed = gzip.compress(native_archive())

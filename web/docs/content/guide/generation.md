@@ -41,7 +41,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
 
 A request takes a lemma, and filters, which a form must all match: part of speech, person, number, gender, case, tense, mood, voice, degree, dialect, region.
 
-**Take the lemma from an analysis, not from a dictionary.** The stem library numbers the homographs: λέγω is `le/gw2`, and ξένος `ce/nos1` or `ce/nos2`. Without the number, generation returns nothing, or the forms of another word.
+**A name without a number stands for its homographs.** The stem library numbers them: λέγω is `le/gw2`, and ξένος `ce/nos1` or `ce/nos2`. `le/gw` gives the forms of `le/gw2`, and `ce/nos` those of both, each under its own lemma; `ce/nos2` gives its own alone. [Search a text by lemma](/guide/recipes/search-by-lemma#a-name-and-its-homographs) shows how to keep those of one word.
 
 Here is the present indicative active of λύω in Attic, without its duals:
 

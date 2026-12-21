@@ -12,6 +12,8 @@
 #include <gkstring.h>
 
 #include "../src/gener/derivation.h"
+#include "../src/includes/prntflags.h"
+#include "../src/morphlib/setlang.proto.h"
 
 #define LINE_CAPACITY 8192u
 
@@ -459,7 +461,7 @@ expand_request(prepare_state *state, const char *request, const char *path,
 		report_errno("cannot finalize derivation",path);
 		return 0;
 	}
-	if (expanded != 1) {
+	if (expanded < 1) {
 		fprintf(stderr,
 		        "morpheus-gener-prepare: %s:%llu: derivation %s produced no record\n",
 		        path,line_number,state->derivation_type);
@@ -545,15 +547,27 @@ remember_group(prepare_state *state, const char *keys, const char *path,
 	return 1;
 }
 
-/* Whether the current lemma's records already contain this record line. */
+/*
+ * Whether the current lemma's records already contain this record line, with or
+ * without the key of another rule.
+ */
 static int
 lemma_has_record(const prepare_state *state, const char *record, size_t size)
 {
+	static const char other[] = " " MORPHEUS_GENER_OTHER_RULE "\n";
+	const size_t mark = sizeof other - 1;
 	const char *cursor = state->output->data + state->lemma_start;
 	const char *end = state->output->data + state->output->size;
+	size_t plain = size > mark && !memcmp(record + size - mark,other,mark)
+	                   ? size - mark : 0;
 
-	while ((size_t)(end - cursor) >= size) {
-		if (!memcmp(cursor,record,size))
+	while (cursor != end) {
+		size_t left = (size_t)(end - cursor);
+
+		if (left >= size && !memcmp(cursor,record,size))
+			return 1;
+		if (plain && left > plain && !memcmp(cursor,record,plain) &&
+		    cursor[plain] == '\n')
 			return 1;
 		cursor = memchr(cursor,'\n',(size_t)(end - cursor));
 		if (!cursor)
@@ -561,6 +575,25 @@ lemma_has_record(const prepare_state *state, const char *record, size_t size)
 		cursor++;
 	}
 	return 0;
+}
+
+/* Append the lines of records that the lemma does not have yet. */
+static int
+append_new_records(prepare_state *state, const char *records, size_t size)
+{
+	const char *end = records + size;
+
+	while (records != end) {
+		const char *line_end = memchr(records,'\n',(size_t)(end - records));
+		size_t length = line_end ? (size_t)(line_end - records) + 1
+		                         : (size_t)(end - records);
+
+		if (!lemma_has_record(state,records,length) &&
+		    !append_bytes(state->output,records,length))
+			return 0;
+		records += length;
+	}
+	return 1;
 }
 
 /*
@@ -627,7 +660,8 @@ finish_lemma(prepare_state *state, const char *path)
 			}
 			expanded = morpheus_gener_expand_derivation(
 			    stream,current->stem,current->type,current->keys,
-			    principal_parts[part],expansion_flags(state));
+			    principal_parts[part],
+			    expansion_flags(state)|MORPHEUS_GENER_EXPAND_EVERY_RULE);
 			if (fclose(stream)) {
 				free(record);
 				report_errno("cannot finalize derivation",path);
@@ -640,8 +674,7 @@ finish_lemma(prepare_state *state, const char *path)
 				free(record);
 				return 0;
 			}
-			if (expanded == 1 && !lemma_has_record(state,record,size) &&
-			    !append_bytes(state->output,record,size)) {
+			if (!append_new_records(state,record,size)) {
 				fprintf(stderr,"morpheus-gener-prepare: out of memory\n");
 				free(record);
 				return 0;
@@ -749,7 +782,7 @@ apply_exception(prepare_state *state, source_exception *exception,
 		break;
 	case EXCEPTION_INVALID_RECORD:
 		if (!is_generation_record(content) ||
-		    (content[4] != ' ' && content[4] != '\t'))
+		    (content[4] && content[4] != ' ' && content[4] != '\t'))
 			return 0;
 		break;
 	case EXCEPTION_ORPHAN_CONTINUATION:
@@ -792,7 +825,10 @@ free_patches(patch_set *patches)
 	patches->count = 0;
 }
 
-/* path<TAB>line<TAB>SHA-256 of the trimmed source line<TAB>replacement */
+/*
+ * path<TAB>line<TAB>SHA-256 of the trimmed source line<TAB>replacement, whose
+ * lines, when it has several, are separated by " || ".
+ */
 static int
 load_patches(patch_set *patches, const char *path)
 {
@@ -1022,6 +1058,65 @@ write_line(prepared_buffer *output, const char *line)
 	       append_bytes(output,"\n",1);
 }
 
+/*
+ * The Latin sources write the perfect of amo, peto or fleo with its v:
+ * `:vs:peti_v perfstem`. The makefile of the Latin stemlib rewrites such a
+ * record before it expands and indexes it,
+ *
+ *     perl -pe 's/([a-z])([aei])_v[ \t]+perfstem/$1\t$2vperf/g;'
+ *
+ * to `:vs:pet ivperf`, whose endings also have the contracted forms (petisti,
+ * petisse). This does the same, so that generation has the stems of analysis.
+ */
+static void
+rewrite_latin_perfect(char *content)
+{
+	static const char type[] = "perfstem";
+	char *cursor = content;
+
+	while ((cursor = strstr(cursor,"_v")) != NULL) {
+		char *keys = cursor + 2 + strspn(cursor + 2," \t");
+
+		if (cursor - content >= 2 && keys != cursor + 2 &&
+		    strchr("aei",cursor[-1]) &&
+		    cursor[-2] >= 'a' && cursor[-2] <= 'z' &&
+		    !strncmp(keys,type,sizeof type - 1)) {
+			char vowel = cursor[-1];
+			char *rest = keys + sizeof type - 1;
+
+			/* "a_v perfstem" is longer than "\tavperf". */
+			cursor[-1] = '\t';
+			cursor[0] = vowel;
+			memcpy(cursor + 1,"vperf",5);
+			memmove(cursor + 6,rest,strlen(rest) + 1);
+			cursor += 6;
+		} else {
+			cursor += 2;
+		}
+	}
+}
+
+/* Between the lines of a replacement; no source has it. */
+static const char line_separator[] = " || ";
+
+/*
+ * Copy the next line of a replacement, and leave in *rest those that follow,
+ * or NULL.
+ */
+static int
+next_replacement(const char **rest, char *line, size_t size)
+{
+	const char *separator = strstr(*rest,line_separator);
+	size_t length = separator ? (size_t)(separator - *rest) : strlen(*rest);
+
+	if (length >= size)
+		return 0;
+	memcpy(line,*rest,length);
+	line[length] = 0;
+	*rest = separator ? separator + sizeof line_separator - 1 : NULL;
+	return 1;
+}
+
 static int
 prepare_file(prepare_state *state, exception_set *exceptions,
              patch_set *patches, const char *path)
@@ -1029,6 +1124,8 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 	FILE *input = fopen(path,"r");
 	char line[LINE_CAPACITY];
 	unsigned long long line_number = 0;
+	/* What is left of a replacement of several lines. */
+	const char *rest = NULL;
 	int result = 0;
 
 	if (!input) {
@@ -1044,11 +1141,18 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 	state->skip_invalid_derivation = 0;
 	state->group_count = 0;
 
-	while (fgets(line,sizeof line,input)) {
+	while (rest || fgets(line,sizeof line,input)) {
 		char *content;
 		size_t length;
 		int patched;
 
+		if (rest) {
+			if (!next_replacement(&rest,line,sizeof line))
+				goto write_error;
+			content = trim(line);
+			patched = 1;
+			goto parse;
+		}
 		line_number++;
 		length = strlen(line);
 		if (length == sizeof line - 1 && line[length - 1] != '\n') {
@@ -1086,12 +1190,14 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 					}
 					superseded->seen = 1;
 				}
-				if (!copy_text(line,sizeof line,patch->replacement))
+				rest = patch->replacement;
+				if (!next_replacement(&rest,line,sizeof line))
 					goto write_error;
-				content = line;
+				content = trim(line);
 				patched = 1;
 			}
 		}
+parse:
 		if (!*content || *content == '#' || *content == '?')
 			continue;
 		if (state->skip_invalid_derivation &&
@@ -1113,6 +1219,9 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 				continue;
 			}
 		}
+
+		if (cur_lang() == LATIN)
+			rewrite_latin_perfect(content);
 
 		if (!strncmp(content,":le:",4)) {
 			char *lemma = trim(content + 4);
@@ -1351,8 +1460,12 @@ move_compound_only_records(prepared_buffer *prepared)
 				goto finish;
 		}
 		if (keep) {
-			if (write != read)
+			if (write != read) {
 				memmove(prepared->data + write,line,length);
+				/* The lines that follow may be moved over the old one. */
+				if (lemma && lemma >= line && lemma < line + length)
+					lemma = prepared->data + write + (lemma - line);
+			}
 			write += length;
 		}
 		read += length;
@@ -1411,6 +1524,7 @@ main(int argc, char **argv)
 	patch_set patches = { 0 };
 	patch_set *active_patches = NULL;
 	const char *output_path;
+	const char *language = NULL;
 	int input;
 	int result = EXIT_FAILURE;
 
@@ -1438,6 +1552,13 @@ main(int argc, char **argv)
 			if (!load_patches(&patches,argv[++input]))
 				goto finish;
 			active_patches = &patches;
+		} else if (!strcmp(argv[input],"--language") && input + 1 < argc &&
+		           !language) {
+			language = argv[++input];
+			if (!strcmp(language,"latin"))
+				set_lang(LATIN);
+			else if (strcmp(language,"greek"))
+				goto usage;
 		} else {
 			goto usage;
 		}
@@ -1451,10 +1572,16 @@ main(int argc, char **argv)
 		        "morpheus-gener-prepare: --historical reads the sources unpatched; it cannot be combined with --patches\n");
 		goto finish;
 	}
+	/* No Latin index was ever built that way: do_conj had no "full" mode. */
+	if (state.historical && cur_lang() == LATIN) {
+		fprintf(stderr,
+		        "morpheus-gener-prepare: --historical is the preparation of the Greek sources\n");
+		goto finish;
+	}
 	if (argc - input < 2) {
 usage:
 		fprintf(stderr,
-		        "usage: morpheus_gener_source_preparer [--historical] [--exceptions MANIFEST] [--patches MANIFEST] OUTPUT INPUT...\n");
+		        "usage: morpheus_gener_source_preparer [--language greek|latin] [--historical] [--exceptions MANIFEST] [--patches MANIFEST] OUTPUT INPUT...\n");
 		goto finish;
 	}
 	output_path = argv[input++];

@@ -146,7 +146,7 @@ jobs:
           test -d build/runtime-data-test/Greek
           test -f build/runtime-data-test/MORPHEUS-DATA.txt
           cmake -E sha256sum build/runtime-data-test/gener.index | \
-            grep -F '25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05'
+            grep -F 'b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23'
 
   release:
     if: >-
@@ -429,7 +429,7 @@ jobs:
             --output ../../../build/node-data-gener-acquired
           cmake -E sha256sum \
             ../../../build/node-data-gener-acquired/gener.index | \
-            grep -F '25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05'
+            grep -F 'b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23'
 
       - name: Test the data acquisition package
         working-directory: bindings/js/data
@@ -461,7 +461,12 @@ jobs:
             --output ../../../build/data-runtime-gener-acquired
           cmake -E sha256sum \
             ../../../build/data-runtime-gener-acquired/gener.index | \
-            grep -F '25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05'
+            grep -F 'b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23'
+          node data.js --dataset perseids --languages lat --subset runtime \
+            --with-gener --output ../../../build/data-runtime-latin-acquired
+          cmake -E sha256sum \
+            ../../../build/data-runtime-latin-acquired/Latin/gener.index | \
+            grep -F 'a90c1f6f88a50a4711a831b888c10178073328b0fcb422a67ede411f16c8aba1'
           node --input-type=module -e '
             import { MorpheusLanguage, MorpheusLibrary } from "../node/index.js";
             const library = new MorpheusLibrary(process.env.MORPHEUS_LIBRARY);
@@ -472,6 +477,10 @@ jobs:
               if (!analyses.some((analysis) => analysis.lemma === lemma)) throw new Error(`${word}: ${JSON.stringify(analyses)}`);
               await context.close();
             }
+            const latin = library.createContext("../../../build/data-runtime-latin-acquired", MorpheusLanguage.Latin);
+            const forms = await latin.generate("affero");
+            if (!forms.some((form) => form.surface.replace(/[-_^+]/g, "") === "attulit")) throw new Error(JSON.stringify(forms.slice(0, 20)));
+            await latin.close();
             library.close();
           '
 

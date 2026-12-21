@@ -63,10 +63,13 @@ typedef enum {
 
 #define MORPHEUS_TEXT_CAPACITY 64u
 #define MORPHEUS_DOMAIN_CAPACITY 24u
-#define MORPHEUS_MORPH_FLAG_COUNT 84u
+#define MORPHEUS_MORPH_FLAG_COUNT 85u
 #define MORPHEUS_MORPH_FLAG_CAPACITY 11u
 
-/** Zero-based, alphabetically ordered trait indices used by the public ABI. */
+/**
+ * Zero-based trait indices used by the public ABI, in alphabetical order up to
+ * 83, then in the order in which they were added.
+ */
 typedef uint32_t morpheus_morph_flag;
 #define MORPHEUS_MORPH_FLAG_ACCENT_OPTIONAL 0u
 #define MORPHEUS_MORPH_FLAG_ALPHA_COPULATIVE 1u
@@ -152,6 +155,12 @@ typedef uint32_t morpheus_morph_flag;
 #define MORPHEUS_MORPH_FLAG_UNCONTRACTED_STEM 81u
 #define MORPHEUS_MORPH_FLAG_UPER_TO_UPEIR 82u
 #define MORPHEUS_MORPH_FLAG_UPO_TO_UPAI 83u
+/**
+ * The parts of a generated Greek form name dialects with nothing in common: its
+ * dialect field has those of every part, and the form belongs to none of them.
+ * Analysis does not set this trait.
+ */
+#define MORPHEUS_MORPH_FLAG_MIXED_DIALECTS 84u
 
 /** Lexical part-of-speech classification exposed by ABI version 2. */
 typedef enum {
@@ -408,6 +417,16 @@ typedef uint32_t morpheus_generation_flags;
  * earlier versions reject the flag.
  */
 #define MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS (UINT32_C(1) << 1)
+/**
+ * Return all that analysis recognizes of a Greek lemma, and not only the forms
+ * that the tables give it: also those of mixed dialects
+ * (MORPHEUS_MORPH_FLAG_MIXED_DIALECTS), those made by a rule that may be
+ * another verb's (nomi/cw beside nomi/sw), and preverb variants that the table
+ * of preverbs does not name (a)pdi/dwmi). Many are forms that no Greek
+ * wrote: the option serves to invert analysis, not to show a paradigm. It
+ * changes nothing in Latin. Versions before 0.9.0 reject it.
+ */
+#define MORPHEUS_GENERATION_EXHAUSTIVE (UINT32_C(1) << 2)
 
 /** Per-request filters for morpheus_generate(). Zero traits match all. */
 typedef struct {
@@ -619,15 +638,18 @@ MORPHEUS_API morpheus_status morpheus_analyze(
     morpheus_options options, morpheus_result **result);
 
 /**
- * Generate Greek Beta Code forms for one lemma.
+ * Generate the forms of one Greek (Beta Code) or Latin lemma.
  *
  * @warning This generation surface is experimental pending sufficient
  * real-world validation in addition to its automated test coverage.
  *
  * Input need not be NUL-terminated and must not contain an embedded NUL.
  * options may be NULL for defaults. The generation index is loaded lazily
- * from <stemlib_path>/gener.index. On success, the caller owns *result,
- * including when the lemma is absent and the result contains zero records.
+ * from <stemlib_path>/gener.index for Greek, and from
+ * <stemlib_path>/Latin/gener.index for Latin, since 0.9.0. A context of another
+ * language returns MORPHEUS_INVALID_ARGUMENT. On success, the caller owns
+ * *result, including when the lemma is absent and the result contains zero
+ * records.
  * A source record that the engine cannot generate (for example, one whose
  * stem class has no ending table) is skipped rather than failing the request;
  * morpheus_generation_result_skipped_records() reports how many were. A data

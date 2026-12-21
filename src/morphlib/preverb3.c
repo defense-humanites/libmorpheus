@@ -199,3 +199,44 @@ int preverb_lemmas(const char **lemmas, int capacity)
 	}
 	return(count);
 }
+
+/*
+ * The raw preverbs that the table reads as one preverb (con, com, col, cor
+ * for con), in table order. Stores at most capacity pointers into the table
+ * and returns how many there are, or -1 when the table cannot be loaded.
+ */
+int preverb_spellings(const char *lemma, const char **raw, int capacity)
+{
+	morpheus_runtime_context *context = morpheus_runtime_context_current();
+	int count = 0;
+	int i;
+
+	if (!valid_preverb_argument(lemma) || !valid_preverb_argument(raw))
+		return(-1);
+	if (!ensure_preverb_table()) return(-1);
+	for ( i = 0; i < context->raw_preverb_count; i++) {
+		const gk_string *entry = context->raw_preverb_table+i;
+
+		if (strcmp(gkstring_of(entry)+MAXSUBSTRING,lemma)) continue;
+		if (count == capacity) return(-1);
+		raw[count++] = gkstring_of(entry);
+	}
+	return(count);
+}
+
+/*
+ * The preverb as which the table reads a raw one (re for red, de_ for de), or
+ * NULL when it has no such line or cannot be loaded. The pointer is into the
+ * table.
+ */
+const char *preverb_read_as(const char *raw)
+{
+	morpheus_runtime_context *context = morpheus_runtime_context_current();
+	int i;
+
+	if (!valid_preverb_argument(raw) || !ensure_preverb_table()) return(NULL);
+	for ( i = 0; i < context->raw_preverb_count; i++)
+		if (!strcmp(gkstring_of(context->raw_preverb_table+i),raw))
+			return(gkstring_of(context->raw_preverb_table+i)+MAXSUBSTRING);
+	return(NULL);
+}

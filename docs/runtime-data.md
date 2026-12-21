@@ -58,7 +58,7 @@ documents it.
 | ----------------------- | -------------------------------------------------- | ----------------------- | -------------------------------- |
 | Analysis                | `stemlib/`                                         | Ancient Greek and Latin | Not required                     |
 | Reference analysis      | `vendor/alpheios-morpheus/dist/stemlib`            | Ancient Greek           | Not required                     |
-| Experimental generation | Prepared directory described below                 | Ancient Greek           | Included after local preparation |
+| Experimental generation | Prepared directories described below               | Ancient Greek and Latin | Included after local preparation |
 
 Either dataset can be acquired without Git or a C toolchain. For Greek and
 Latin analysis:
@@ -116,7 +116,7 @@ the [compound-only stems](gener-derivations.md#compound-only-records) apart,
 is:
 
 ```text
-25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05
+b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23
 ```
 
 Native releases 0.6.0 and 0.7.0, and `@libmorpheus/data` 0.3.0 and 0.3.1,
@@ -128,6 +128,27 @@ and `@libmorpheus/data` 0.2.0 prepare
 drops the compound-only stems. Native releases up to 0.4.6 and
 `@libmorpheus/data` 0.1.0 prepare the historical index,
 `5aa76d8c86c54af5121a3cce506ecaa57d14c6667ac0f091efd164ddfa9822d6`.
+
+## Prepare Latin generation data
+
+With the Perseids dataset, `--with-gener` prepares the Latin index, from the same
+download:
+
+```sh
+npx @libmorpheus/data --dataset perseids --languages lat --with-gener \
+  --output ./morpheus-latin-data
+```
+
+It writes `Latin/gener.index`, whose SHA-256 is:
+
+```text
+a90c1f6f88a50a4711a831b888c10178073328b0fcb422a67ede411f16c8aba1
+```
+
+`morpheus-latin-data` serves both analysis and experimental generation. Native
+releases before 0.9.0 do not read this index. The Python command installs it with
+`--gener-index`, with the same dataset. See
+[Latin generation](gener-latin.md).
 
 The native preparer and index builder remain internal build-time programs. The
 data package exposes only the acquisition operation; its WebAssembly preparer

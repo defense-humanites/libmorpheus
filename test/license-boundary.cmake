@@ -160,6 +160,7 @@ foreach(agpl_file IN LISTS agpl_files)
 endforeach()
 
 foreach(mpl_file IN ITEMS
+        bindings/js/data/internal/gener-latin-manifest.js
         bindings/js/data/internal/gener-manifest.js
         bindings/js/data/internal/gener-preparer.mjs
                 include/morpheus/compat.h

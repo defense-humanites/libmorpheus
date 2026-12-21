@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MPL-2.0
+# category	path relative to Latin stemlib root	line	SHA-256 of trimmed source line
+invalid_record	stemsrc/ls.nom	90933	44d3bbb7f2b662a37c5cc3e39947d10f3da5fc5b9660bbfd717afe05d59c4740
+invalid_record	stemsrc/ls.nom	104425	fee5ac5eb30aec597b996e86f534470af3c589d8f339d4fa7005eaa19a7c0a95
+invalid_record	stemsrc/ls.nom	105337	083ba8fb4807bc11993bc908caf29254a1c53717605460fe2a297e176bb0745f
+invalid_record	stemsrc/ls.nom	105341	083ba8fb4807bc11993bc908caf29254a1c53717605460fe2a297e176bb0745f
+invalid_record	stemsrc/ls.nom	153611	25177b4e31d7d081312c8592333b7fa4ab8515b69accda3b69c357e292951684
+invalid_record	stemsrc/vbs.irreg	535	35c319b2c496de3c7a41f7343b62843dea0f0625c30cb019dab5e5904c8be096

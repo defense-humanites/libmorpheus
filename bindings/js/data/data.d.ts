@@ -17,6 +17,8 @@ export interface MorpheusDatasetDefinition {
   readonly licenseSha256: string;
   readonly languages: readonly MorpheusLanguageCode[];
   readonly generation: boolean;
+  /** The language whose generation index `withGener` prepares. */
+  readonly generationLanguage?: MorpheusLanguageCode;
   /** What libmorpheus corrects in this dataset, if anything. */
   readonly corrections?: MorpheusCorrectionDefinition;
 }
@@ -38,7 +40,11 @@ export interface AcquireMorpheusDataOptions {
   readonly subset?: MorpheusDataSubset;
   /** Languages to keep (default: all of the dataset). */
   readonly languages?: readonly MorpheusLanguageCode[];
-  /** Build the experimental Greek generation index (Alpheios only). */
+  /**
+   * Build the experimental generation index of the dataset's
+   * `generationLanguage`: Greek with Alpheios (`gener.index`), Latin with
+   * Perseids (`Latin/gener.index`).
+   */
   readonly withGener?: boolean;
   /**
    * Apply the corrections of libmorpheus to the dataset (default: `true`);
@@ -73,12 +79,15 @@ export interface MorpheusDataReceipt {
     readonly count: number;
     readonly treeSha256: string;
   } | null;
-  /** What was written, `gener.index` included when built. */
+  /** What was written, the generation index included when built. */
   readonly subset: { readonly name: MorpheusDataSubset; readonly count: number; readonly treeSha256: string };
   readonly generation: {
     readonly experimental: true;
     readonly available: boolean;
+    /** Language of the index, or `null`. */
+    readonly language: MorpheusLanguageCode | null;
     readonly indexSha256: string | null;
+    /** Another dataset that the preparation of the index read, or `null`. */
     readonly supportSource: MorpheusDataSource | null;
   };
   /** Name of the written manifest, or `null`. */

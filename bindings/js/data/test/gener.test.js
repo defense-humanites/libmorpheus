@@ -7,7 +7,7 @@ import test from "node:test";
 import createGenerPreparer from "../internal/gener-preparer.mjs";
 import { buildGenerIndex } from "../internal/gener-index.js";
 
-async function prepare(source) {
+async function prepare(source, options = []) {
   const module = await createGenerPreparer({
     noInitialRun: true,
     print: () => undefined,
@@ -17,7 +17,7 @@ async function prepare(source) {
   const previousExitCode = process.exitCode;
   let status;
   try {
-    status = module.callMain(["/output.txt", "/input.txt"]);
+    status = module.callMain([...options, "/output.txt", "/input.txt"]);
   } finally {
     process.exitCode = previousExitCode;
   }
@@ -100,4 +100,18 @@ test("compound-only records move to a reserved key", async () => {
       ":le:-gra/fw\n:vs:graf  ew_pr,comp_only\n",
   );
   assert.deepEqual(indexKeys(buildGenerIndex([output])), ["-dhme/w", "-gra/fw", "gra/fw"]);
+});
+
+test("the Latin sources are prepared as the makefile of their stemlib does", async () => {
+  const source = ":le:peto\n:vs:pe^ti_v perfstem\n:vs:qui^e_v perfstem\n";
+  const { status, output } = await prepare(source, ["--language", "latin"]);
+  assert.equal(status, 0);
+  assert.equal(output, ":le:peto\n:vs:pe^t\tivperf\n:vs:qui^e_v perfstem\n");
+  // A Greek source is left as it is.
+  assert.equal((await prepare(source)).output, source);
+  assert.notEqual((await prepare(source, ["--language", "italian"])).status, 0);
+  const languageId = (index) => new DataView(index.buffer, index.byteOffset).getUint32(12, true);
+  assert.equal(languageId(buildGenerIndex([output], "lat")), 2);
+  assert.equal(languageId(buildGenerIndex([output])), 1);
+  assert.throws(() => buildGenerIndex([output], "ita"), TypeError);
 });

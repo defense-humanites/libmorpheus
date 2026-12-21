@@ -29,6 +29,89 @@ the corpus.
   inscription capitals hid (see 0.8.0 below). The data that their commands
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
+- **Greek generation gives more of the forms that texts have**
+  (`docs/public-api.md`). Of the words of the Perseus treebank, 98.74 % are among the
+  forms of the lemma that its annotators gave them, against 97.27 %, for a fifth
+  more forms. It now has:
+  - **the homographs that the data number**: a name without a number stands for
+    all of them, each form under its own lemma. λέγω, ἀπορέω, ὁδός and ξένος gave
+    nothing, since the data name them `le/gw2`, `o(do/s1`..., and ὥρα only the
+    Ionic word, the season being `w(/ra2`. A numbered name gives that homograph
+    alone;
+  - every rule of a principal part that the tables give the verb, and not the first
+    alone: πράττω beside πράσσω, τιμάσω beside τιμήσω, ἐθήρᾱσα;
+  - Attic προὔ- (προὔβαλλον, προὔχω), and ξυ- in the nominals of σύν (ξύμμαχος) as in
+    its verbs;
+  - the apocopes that the table of preverbs does not spell (ἀνστάντες, παρθέμενοι),
+    and the variants of the compounds of several preverbs (ξυνεπέθετο).
+    `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves them out, with προὔ- and
+    ξυ-;
+  - a few accents of the clitics: τινῶν, τινοῖν, σφίσι, ἕο, and ὥς as a conjunction.
+
+### Added
+
+- `MORPHEUS_GENERATION_EXHAUSTIVE`, `exhaustive` in the bindings: all that analysis
+  recognizes of a Greek lemma by a preverb, a stem and an ending. It adds the forms
+  of mixed dialects, those of a rule that may be another verb's (νομίξω), and the
+  preverb variants that the tables do not name (ἀπδίδωμι, but also ἐπιήνδανε). It
+  serves to invert analysis, not to show a paradigm: most are forms that no Greek
+  wrote. Nothing changes in Latin.
+- `MORPHEUS_MORPH_FLAG_MIXED_DIALECTS` (84), `mixed-dialects` in the Node.js and
+  Python bindings: a generated form whose parts name dialects with nothing in
+  common, and which belongs to none of those that its record names. The layout
+  of the records does not change, nor does C ABI 2.
+- **Latin generation** (`docs/gener-latin.md`). `morpheus_generate()`, and
+  `generate()` in the bindings, take a Latin lemma in a Latin context, and return
+  the forms that the analyzer accepts for it: 5.4 million over the whole lexicon.
+  Before, the call was an invalid argument, as it still is for Italian. The C ABI
+  is unchanged.
+  - It reads an index of its own, `Latin/gener.index`, prepared from the sources of
+    Perseids: `@libmorpheus/data --dataset perseids --with-gener` prepares it, and
+    the Python command installs it with `--gener-index`. The receipt names the
+    language of the index (`generation.language`).
+  - The data number the homographs, and a name without a number returns them all,
+    with the lemma of that name if any: `dico` gives the forms of *dicare*
+    (`dico#1`) and of *dicere* (`dico#2`), `amicus` those of the noun and of the
+    adjective `amicus#1`.
+  - A compound has the forms that its name spells (*affert*) and, as preverb
+    variants, which a flag leaves out, the other spellings that the analyzer reads
+    (*adfert*).
+  - It is the inverse of analysis, like Greek generation: it also returns the active
+    perfect of deponents (*causavi*, from *causor*), which late texts have, and, as
+    other spellings, *abdedit* for *abdidit* or *traitum* for *transitum*.
+  - Like Greek generation, it is experimental, and not a paradigm to learn from.
+
+### Fixed
+
+- Greek generation applies the variants of a preverb to the irregular forms of a
+  compound verb: ξύνθεσαν, ἔσθεσαν, κάτθεσαν. It took those with a personal
+  ending for unchanged, and left them out.
+- **Errors of the Latin data** (`docs/analysis-data-corrections.md`). The commands
+  that acquire the Perseids data make three more corrections, which the paradigms
+  of Latin generation brought to light. With them, the generator gives
+  every form of the 58 reference paradigms, and the analyzer reads what it gives:
+  - `latin-ending-tables`: the passive imperatives *amator*, *amantor*; *audire*
+    for *audiere*; the supine, now an accusative and an ablative; the vocative of
+    *consul*, *manus*, *res*; *audaci*, *audacia*; *acris*; the accusative *poema*;
+    the gender of *acerrima*;
+  - `latin-wrong-records`: *ferrem* is a subjunctive, *fiebam* an imperfect,
+    *animalia* and *vectigalia* belong to *animal* and *vectigal*; *vi*, *pede*,
+    *pedum*, *ossa*; *natus* is the participle of *nascor*; *pepulsi* and *ferreretur* are gone;
+  - `latin-compound-verbs`: the list of compounds is in order, and names no nouns
+    any more. *redeunt* is `redeo` and no longer `re-eo#1`, *reveretur* is
+    `revereor`, and *senatat* no longer comes from *senator*.
+
+  Over six annotated corpora, 388 more words have the lemma that the annotators
+  chose, and 37 lose it, nearly all of them by the loss of a wrong reading. 75
+  words, nearly all medieval spellings (*alie*, *iustitie*), lose their only
+  reading, the vocative of a neuter that does not exist.
+- **The compounds of ἵημι** (ἀφίημι, συνίημι, καθίημι and 67 others) receive all
+  their forms from generation. The tool that prepares the generation index wrote
+  the stems of ἵημι that occur only in compounds under a damaged name, where
+  generation never found them. 70 lemmas gain 4,894 forms; no form is lost, and
+  no other lemma changes. The generation index changes (`b3e0f813…`, with the
+  rules above, instead of `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
+  indexes prepared before; the Python command installs only the new one.
 
 ### Removed
 

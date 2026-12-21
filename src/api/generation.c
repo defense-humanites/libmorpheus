@@ -59,7 +59,8 @@ static morpheus_status validate_options(
      options->struct_size < sizeof *options)
     return(MORPHEUS_ABI_MISMATCH);
   if(options->flags & ~(MORPHEUS_GENERATION_EXCLUDE_DUALS|
-                        MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS))
+                        MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS|
+                        MORPHEUS_GENERATION_EXHAUSTIVE))
     return(MORPHEUS_INVALID_ARGUMENT);
   if(options->part_of_speech > MORPHEUS_PART_OF_SPEECH_INTERJECTION ||
      !enum_at_most(options->person,MORPHEUS_PERSON_THIRD) ||
@@ -96,6 +97,12 @@ static int mask_matches(uint32_t filter, uint32_t value)
   return(!filter || (filter & value));
 }
 
+static int is_mixed(const morpheus_normalized_generation *generation)
+{
+  return(generation->morph_flags[MORPHEUS_MORPH_FLAG_MIXED_DIALECTS/8u]>>
+         (MORPHEUS_MORPH_FLAG_MIXED_DIALECTS%8u)&1);
+}
+
 static int generation_matches(
     const morpheus_normalized_generation *generation,
     const morpheus_generation_options *options)
@@ -108,8 +115,10 @@ static int generation_matches(
   if(options->tense && options->tense != generation->tense) return(0);
   if(options->mood && options->mood != generation->mood) return(0);
   if(options->degree && options->degree != generation->degree) return(0);
+  /* A form of mixed dialects has the labels of each, and belongs to none. */
   if(options->dialect && generation->dialect &&
-     !(options->dialect & generation->dialect)) return(0);
+     (is_mixed(generation) ||
+      !(options->dialect & generation->dialect))) return(0);
   if(!mask_matches(options->geographic_region,
                    generation->geographic_region) ||
      !mask_matches(options->gender,generation->gender) ||
@@ -145,7 +154,14 @@ static void copy_generation(
 
 static morpheus_status ensure_generation_service(morpheus_context *context)
 {
-  static const char suffix[]="/gener.index";
+  /*
+   * The Greek index is at the root of the stem library, where data packages
+   * have put it since the first; the Latin one is with the Latin files, so
+   * that both can be in one library.
+   */
+  const int latin=context->language == LATIN;
+  const char *suffix=latin ? "/Latin/gener.index" : "/gener.index";
+  const size_t suffix_size=strlen(suffix)+1;
   morpheus_gener_index *index=NULL;
   morpheus_generation_service *service=NULL;
   morpheus_gener_index_status index_status;
@@ -156,18 +172,24 @@ static morpheus_status ensure_generation_service(morpheus_context *context)
 
   if(context->public_generation_service) return(MORPHEUS_OK);
   /* Without the list of compound verbs, a compound would have no form. */
-  status=morpheus_validate_stemlib_file(context->stemlib_path,"Greek",CMPVBLIST);
+  status=morpheus_validate_stemlib_file(context->stemlib_path,
+                                        latin ? "Latin" : "Greek",CMPVBLIST);
   if(status != MORPHEUS_OK) return(status);
   root_length=strlen(context->stemlib_path);
-  if(root_length > SIZE_MAX-sizeof suffix) return(MORPHEUS_INPUT_TOO_LONG);
-  path=malloc(root_length+sizeof suffix);
+  if(root_length > SIZE_MAX-suffix_size) return(MORPHEUS_INPUT_TOO_LONG);
+  path=malloc(root_length+suffix_size);
   if(!path) return(MORPHEUS_NO_MEMORY);
   memcpy(path,context->stemlib_path,root_length);
-  memcpy(path+root_length,suffix,sizeof suffix);
+  memcpy(path+root_length,suffix,suffix_size);
   index_status=morpheus_gener_index_open_file(path,&index);
   free(path);
   if(index_status == MORPHEUS_GENER_INDEX_NO_MEMORY) return(MORPHEUS_NO_MEMORY);
   if(index_status != MORPHEUS_GENER_INDEX_OK) return(MORPHEUS_STEMLIB_ERROR);
+  if(morpheus_gener_index_language(index) !=
+     (latin ? MORPHEUS_GENER_LANGUAGE_LATIN : MORPHEUS_GENER_LANGUAGE_GREEK)) {
+    morpheus_gener_index_close(index);
+    return(MORPHEUS_STEMLIB_ERROR);
+  }
   service_status=morpheus_generation_service_create_at_path(
       index,context->stemlib_path,&service);
   if(service_status != MORPHEUS_GENERATION_OK) {
@@ -217,7 +239,8 @@ morpheus_status morpheus_generate(
 
   if(!context || !lemma || !result) return(MORPHEUS_INVALID_ARGUMENT);
   *result=NULL;
-  if(context->language != GREEK) return(MORPHEUS_INVALID_ARGUMENT);
+  if(context->language != GREEK && context->language != LATIN)
+    return(MORPHEUS_INVALID_ARGUMENT);
   status=validate_options(options,&limit);
   if(status != MORPHEUS_OK) return(status);
   if(!length) return(MORPHEUS_INVALID_ARGUMENT);
@@ -235,9 +258,11 @@ morpheus_status morpheus_generate(
   if(status != MORPHEUS_OK) return(status);
   normalized_status=morpheus_generation_normalize_flags(
       context->public_generation_service,canonical,
-      options && (options->flags &
-                  MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS)
-          ? MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS : 0u,
+      (options && (options->flags &
+                   MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS)
+           ? MORPHEUS_GENERATION_SERVICE_NO_PREVERB_VARIANTS : 0u)|
+      (options && (options->flags & MORPHEUS_GENERATION_EXHAUSTIVE)
+           ? MORPHEUS_GENERATION_SERVICE_EXHAUSTIVE : 0u),
       (size_t)MORPHEUS_GENERATION_MAX_LIMIT,&normalized);
   if(normalized_status == MORPHEUS_GENERATION_NORMALIZE_NOT_FOUND) {
     owned=generation_result_create(0);

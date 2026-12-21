@@ -219,6 +219,9 @@ class BindingTest(unittest.TestCase):
             ).flags,
             2,
         )
+        self.assertEqual(
+            _generation_options(GenerationOptions(exhaustive=True)).flags, 4
+        )
 
     def test_reports_native_status_and_enforces_lifetimes(self) -> None:
         library = Library(self.library_path)

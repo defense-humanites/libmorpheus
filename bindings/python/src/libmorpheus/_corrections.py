@@ -637,6 +637,376 @@ def _index_empty_stem(files: Mapping[str, bytes], sources: Mapping[str, bytes]) 
     return {"steminds/nomind": index.encode("latin-1"), "steminds/nomind.lindex": _index_lines(index)}
 
 
+#: Classes of the third, fourth and fifth declensions whose table has a
+#: nominative without the vocative, which is the same in Latin. The Greek
+#: declensions that have a vocative of their own are not here.
+_LATIN_VOCATIVES = (
+    "0_is", "e_is", "en_inis", "eps_ipis", "eps_ipitis", "es_eLdis", "es_eLi", "es_ei", "es_is", "es_itis",
+    "ex_icis", "ex_icis_adj", "ex_igis", "is_eris", "is_idis", "is_is", "is_is_C", "ma_matis", "o_eLnis",
+    "o_inis", "o_onis", "s_dis", "s_nis", "s_tis", "s_tis_adj", "tas_tatis", "us_us", "x_cis", "x_gis",
+)
+#: The other endings to leave out (``-``) and to add (``+``), by class, in the
+#: notation of ``endtables/source``.
+_LATIN_ENDINGS = {
+    # The future imperative of the passive, which the tables do not have.
+    "conj1": ("+a_tor fut imperat pass 2nd sg", "+a_tor fut imperat pass 3rd sg", "+antor fut imperat pass 3rd pl"),
+    "conj2": ("+e_tor fut imperat pass 2nd sg", "+e_tor fut imperat pass 3rd sg", "+entor fut imperat pass 3rd pl"),
+    "conj3": (
+        "+itor fut imperat pass 2nd sg", "+itor fut imperat pass 3rd sg", "+untor fut imperat pass 3rd pl",
+        # tegiotote, tegitunto: the table has the right forms, tegitote and tegunto, too.
+        "-io_to_te fut imperat act 2nd pl", "-itunto_ fut imperat act 3rd pl",
+    ),
+    "conj3_io": ("+itor fut imperat pass 2nd sg", "+itor fut imperat pass 3rd sg", "+iuntor fut imperat pass 3rd pl"),
+    "conj4": (
+        "+i_tor fut imperat pass 2nd sg", "+i_tor fut imperat pass 3rd sg", "+iuntor fut imperat pass 3rd pl",
+        # audire, not audiere.
+        "-iere pres ind pass 2nd sg", "+i_re pres ind pass 2nd sg",
+        "-iere pres imperat pass 2nd sg", "+i_re pres imperat pass 2nd sg",
+    ),
+    # A misspelled tense (plub); the same endings are there as pluperfects.
+    "evperf": (
+        "-e_ssem subj act 1st sg", "-e_sse_s subj act 2nd sg", "-e_sset subj act 3rd sg",
+        "-e_sse_mus subj act 1st pl", "-e_sse_tis subj act 2nd pl", "-e_ssent subj act 3rd pl",
+    ),
+    # The supine is an accusative, and an ablative.
+    "pp4": (
+        "-um supine neut nom sg", "+um supine neut acc sg", "-u_ supine neut dat sg", "+u_ supine neut abl sg",
+    ),
+    # The accusative of a neuter is its nominative: poema, cornu, rete.
+    "ma_matis": ("-ma nom/voc sg", "+ma nom/voc/acc sg"),
+    "is_is_C": ("-e neut nom/voc sg", "+e neut nom/voc/acc sg"),
+    # manu, cornu are datives too.
+    "us_us": ("-u neut nom/voc sg", "+u neut nom/voc/acc sg", "+u_ dat sg"),
+    # acris, celebris, not acis, celebis.
+    "er_ris_re": ("-is masc fem nom/voc sg", "+ris masc fem nom/voc sg"),
+    # Adjectives of one ending: audaci, audacia, audacium, not audaca.
+    "ax_adj": ("-a_ca neut nom/voc/acc pl", "+a_cia neut nom/voc/acc pl", "+a_cium gen pl", "+a_ci_ abl sg", "+a_ci_s masc fem acc pl"),
+    "ix_adj": ("-i_ca neut nom/voc/acc pl", "+i_cia neut nom/voc/acc pl", "+i_cium gen pl", "+i_ci_ abl sg", "+i_ci_s masc fem acc pl"),
+    "ox_adj": ("-o_ca neut nom/voc/acc pl", "+o_cia neut nom/voc/acc pl", "+o_cium gen pl", "+o_ci_ abl sg", "+o_ci_s masc fem acc pl"),
+    "0_adj3": ("+i_ masc fem neut abl sg",),
+    # A misspelled case (able).
+    "ex_icis_adj": ("-ice masc fem neut sg", "+ice masc fem neut abl sg", "+ici_ masc fem neut abl sg", "+ex neut acc sg"),
+}
+_LATIN_VOICES = {"act": 1, "pass": 4}
+_LATIN_MOODS = {"ind": 1, "subj": 2, "imperat": 4, "supine": 8}
+_LATIN_TENSES = {"pres": 1, "fut": 3}
+_PERSONS = {"1st": 1, "2nd": 2, "3rd": 4}
+_VOCATIVE_SINGULAR = 1 << 14 | 16 << 17
+_CASE_MASK = 63 << 17
+_DEGREE_MASK = 3 << 23
+_SUPERLATIVE = 2 << 23
+_NEUTER = 4 << 25
+#: Where the stem type ends, in the fields that follow the form of a record.
+_STEM_TYPE_END = 10
+
+
+def _latin_form(keys: list[str]) -> int:
+    """The morphology of an ending record, as ``buildend -L`` encodes it."""
+    return (
+        _bits(keys, _LATIN_VOICES) | _bits(keys, _LATIN_MOODS) << 3 | _bits(keys, _LATIN_TENSES) << 7
+        | _bits(keys, _PERSONS) << 11 | _bits(keys, _NUMBERS) << 14 | _bits(keys, _LATIN_CASES) << 17
+        | _bits(keys, _GENDERS) << 25
+    )
+
+
+def _ending_table(table: bytes) -> tuple[int, list[tuple[str, int, bytes]]]:
+    """The width of an ending table, and its records: the ending, its form and
+    the other fields."""
+    width = struct.unpack_from("<I", table, 4)[0]
+    size = width + _RECORD_SIZE
+    return width, [
+        (
+            table[at:table.index(b"\0", at)].decode("latin-1"),
+            struct.unpack_from("<I", table, at + width)[0],
+            table[at + width + 4:at + size],
+        )
+        for at in range(8, len(table), size)
+    ]
+
+
+def _correct_latin_table(
+    name: str, records: list[tuple[str, int, bytes]], superlatives: list[tuple[str, int, bytes]]
+) -> list[tuple[str, int, bytes]]:
+    """The records of one ending table, corrected."""
+    if name == "er_ris_re":
+        # acerrima was masculine and neuter, and acerrimus feminine: take the
+        # endings of the regular superlative, levissimus, with their genders.
+        own = records[0][2][:_STEM_TYPE_END]
+        records = [record for record in records if not record[0].startswith("err")] + [
+            ("err" + ending[3:], form, own + rest[_STEM_TYPE_END:])
+            for ending, form, rest in superlatives if re.match(r"iss[iu]m(?!e_)", ending)
+        ]
+    corrected = []
+    for ending, form, rest in records:
+        if form & (_CASE_MASK | 7 << 14) == _VOCATIVE_SINGULAR and ending.endswith("e"):
+            # The vocative in -e of the second declension is not of a neuter.
+            if form & 15 << 25 == _NEUTER:
+                continue
+            if not form & 15 << 25:
+                form |= 3 << 25
+                if (ending, form, rest) in records:
+                    continue
+            form &= ~_NEUTER
+        elif form & _DEGREE_MASK == _SUPERLATIVE:
+            # sanctissime, and not sanctissimus.
+            if ending.endswith("imus"):
+                form &= ~(16 << 17)
+        elif name in _LATIN_VOCATIVES and form & _CASE_MASK == 1 << 17:
+            form |= 16 << 17
+        corrected.append((ending, form, rest))
+    for edit in _LATIN_ENDINGS.get(name, ()):
+        ending, *keys = edit[1:].split(" ")
+        form = _latin_form(keys)
+        if edit[0] == "+":
+            corrected.append((ending, form, min(rest for _, _, rest in corrected)))
+            continue
+        found = [number for number, record in enumerate(corrected) if record[:2] == (ending, form)]
+        if not found:
+            raise ValueError(f"the table of {name} does not have the ending {edit[1:]}")
+        for number in reversed(found):
+            del corrected[number]
+    return corrected
+
+
+def _replace_endings(text: str, changed: Mapping[str, tuple[set[str], set[str]]]) -> str:
+    """The index of the endings, with the classes that each one has in the
+    corrected tables. ``changed`` gives, by class, its endings before and after."""
+    index = {line.split()[0]: set(line.split()[1:]) for line in text.split("\n") if line.strip()}
+    for name, (before, after) in changed.items():
+        for ending in before - after:
+            index[ending].discard(name)
+        for ending in after - before:
+            index.setdefault(ending, set()).add(name)
+    return "".join(f"{' '.join([ending, *sorted(index[ending])])}\n" for ending in sorted(index) if index[ending])
+
+
+def _correct_latin_endings(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Latin ending tables with the errors of their sources corrected, and
+    the indices of their endings."""
+    del sources
+    prefix = "endtables/out/"
+    superlatives = _ending_table(files[f"{prefix}is_e.out"])[1]
+    written: dict[str, bytes] = {}
+    changed: dict[str, dict[str, tuple[set[str], set[str]]]] = {"nendind": {}, "vbendind": {}}
+    for path in sorted(path for path in files if path.startswith(prefix) and path.endswith(".out")):
+        name = path[len(prefix):-len(".out")]
+        width, records = _ending_table(files[path])
+        corrected = _correct_latin_table(name, records, superlatives)
+        if corrected == records:
+            continue
+        corrected.sort(key=lambda record: record[0])
+        width = max(width, *(len(ending) + 1 for ending, _, _ in corrected))
+        written[path] = struct.pack("<II", _TABLE_MAGIC, width) + b"".join(
+            ending.encode("latin-1").ljust(width, b"\0") + struct.pack("<I", form) + rest for ending, form, rest in corrected
+        )
+        kind = "vbendind" if re.fullmatch(r"conj\w+|\wvperf|perfstem|pp4", name) else "nendind"
+        changed[kind][name] = tuple({re.sub("[_^]", "", ending) for ending, _, _ in side} for side in (records, corrected))
+    for kind, tables in changed.items():
+        path = f"endtables/indices/{kind}"
+        written[path] = _replace_endings(_read(files, path), tables).encode("latin-1")
+    return written
+
+
+#: Labels of the Latin verb index to correct wherever they are: the entries that
+#: have them, what is wrong, and what it should be.
+_LATIN_LABELS = (
+    # ferrem is a subjunctive, like amarem, and fiebam and inquiebat are
+    # imperfects, like amabam.
+    (r":(?:fero|aufero|refero):irreg_pp1:imperf:(?:act|pass):", ":imperf:", ":imperf:subj:"),
+    (r":(?:fio|inquam):irreg_pp1:(?:ind|subj):act:", ":irreg_pp1:", ":irreg_pp1:imperf:"),
+)
+#: Entries of the Latin stem indices that give forms that do not exist.
+_LATIN_FALSE_ENTRIES = {
+    "nomind": (
+        r":nu_movable",  # quasin: the nu of Greek
+        r"^:dispergo:adverb$",  # a verb, whose article was misread
+        r"^:nascor:us_i:",  # natus is its participle
+        r":tribunal:is_is:",  # replaced below
+    ),
+    "vbind": (
+        r":nu_movable",
+        r":(?:fero|aufero|refero):conj3:imperf:subj$",  # ferreretur
+        r"^re_tro:retroeo:ire_vb$",  # retroivi, not retrovi
+        r"/ityp:",  # a mark of the dictionary in place of a stem
+        r":(?:rapio|pello):perfstem:no_comp$",  # rapti, pepulsi: the perfects are rapui and pepuli
+    ),
+}
+#: Other entries of the Latin stem indices: the index, the key of the line, the
+#: entry or ``None`` to add one, and what it should be.
+_LATIN_ENTRIES = (
+    ("vbind", "1ite", "i_te:eo#1:irreg_pp1:pres:imperat:act:2nd:sg", "i_te:eo#1:irreg_pp1:pres:imperat:act:2nd:pl"),
+    ("vbind", "1ferre", None, ":fero:irreg_pp1:pres:ind:pass:2nd:sg"),
+    ("vbind", "1auferre", None, ":aufero:irreg_pp1:pres:ind:pass:2nd:sg"),
+    ("vbind", "1referre", None, ":refero:irreg_pp1:pres:ind:pass:2nd:sg"),
+    # Records whose class the data misspell, or whose tag is wrong.
+    ("vbind", "enec", "e_nec:eneco:are_vb", None),
+    ("vbind", "3enec", None, "e_nec:eneco:are_vb"),
+    ("vbind", "explicu", None, ":explico:perfstem"),
+    ("vbind", "necat", "neca_t:neco:no_comp", "neca_t:neco:pp4:no_comp"),
+    ("vbind", "sil", ":salio#2:ire_vb:comp_only", None),
+    ("vbind", "3sil", None, ":salio#2:ire_vb:comp_only"),
+    ("vbind", "subrept", ":surripio", ":surripio:pp4:orth"),
+    ("vbind", "nat", None, "na_t:nascor:pp4"),
+    ("vbind", "gnat", None, "gna_t:nascor:pp4"),
+    # Words that only the list of compound verbs named (a-liquo, a-reno, pro-cero).
+    ("nomind", "2aliquando", None, "aliquando_:aliquando:adverb"),
+    ("nomind", "aren", None, "are_n:arena:a_ae:fem"),
+    ("nomind", "concolor", None, ":concolor:0_adj3"),
+    ("nomind", "discolor", None, ":discolor:0_adj3"),
+    ("nomind", "2decies", None, "decie_s:decies:adverb"),
+    ("nomind", "2deforis", None, "defori_s:deforis:adverb"),
+    ("nomind", "2ador", None, ":ador:irreg_nom3:neut:nom/voc/acc:sg"),
+    ("nomind", "alig", None, "a_lig:aliger:er_era_erum"),
+    ("nomind", "astrig", None, ":astriger:er_era_erum"),
+    ("nomind", "circuit", None, ":circuitor:or_oLris:masc"),
+    ("nomind", "conflat", None, "confla_t:conflator:or_oLris:masc"),
+    ("nomind", "devors", None, "de_vors:devorsor:or_oLris:masc"),
+    ("nomind", "procer", None, ":proceres:0_is:masc:pl"),
+    ("nomind", "coen", None, ":cena:a_ae:fem"),
+    ("nomind", "2vi", None, "vi_:vis:irreg_nom3:fem:abl:sg"),
+    ("nomind", "2vis", "vi_s:vis:irreg_nom3:fem:nom:sg", "vi_s:vis:irreg_nom3:fem:nom/voc:sg"),
+    ("nomind", "2pedium", ":pes:irreg_nom3:masc:gen:pl", None),
+    ("nomind", "2pedum", None, ":pes:irreg_nom3:masc:gen:pl"),
+    ("nomind", "2pede", None, ":pes:irreg_nom3:masc:abl:sg"),
+    ("nomind", "2os", "o_s:os#1:irreg_nom3:neut", "o_s:os#1:irreg_nom3:neut:nom/voc/acc:sg"),
+    ("nomind", "2ossia", ":os#2:irreg_nom3:neut:nom/voc/acc:pl", None),
+    ("nomind", "2ossa", None, ":os#2:irreg_nom3:neut:nom/voc/acc:pl"),
+    ("nomind", "2osse", None, ":os#2:irreg_nom3:neut:abl:sg"),
+    ("nomind", "2utrum", ":uter:irreg_adj1:neut:nom/voc:sg", ":uter:irreg_adj1:neut:nom/voc/acc:sg"),
+    ("nomind", "2alterutrum", ":alteruter:irreg_adj1:neut:nom/voc:sg", ":alteruter:irreg_adj1:neut:nom/voc/acc:sg"),
+    ("nomind", "2eidem", None, "ei_dem:idem:pron3:masc/fem/neut:dat:sg"),
+    ("nomind", "2eodem", "eo_dem:idem:pron3:masc/fem/neut:dat:sg", None),
+    ("nomind", "2iisdem", None, "ii_sdem:idem:pron3:masc/fem/neut:abl:pl"),
+    ("nomind", "2isdem", None, "i_sdem:idem:pron3:masc/fem/neut:abl:pl"),
+    # Names where an entity of the dictionary took the place of a letter.
+    ("nomind", "Cu&sect;rt", ":Cu&sect;rtius:ius_i:masc:pers_name", None),
+    ("nomind", "Curt", None, ":Curtius:ius_i:masc:pers_name"),
+    ("nomind", "L&auml;niv", ":Lanuvium:ius_i:neut", None),
+    ("nomind", "Laniv", None, "La_niv:Lanuvium:ius_i:neut"),
+    ("nomind", "Philome&sect;l", ":Philome&sect;lus:us_i:masc:pers_name", None),
+    ("nomind", "Philomu&sect;s", ":Philomu&sect;sus:us_i:masc:pers_name", None),
+    ("nomind", "Philomus", None, ":Philomusus:us_i:masc:pers_name"),
+)
+#: The compounds of *eo* that have the endings of *audio* in the index. Their
+#: forms are those of *eo*, which the list of compounds gives them; only the
+#: imperfect *rediebam* and the future *rediam* are those of *audio*, in late
+#: texts.
+_LATIN_EO = re.compile(r"^(\S*:(?:ante|inter|intro|prae|prod|red|retro|sub)eo:conj4)(?::ire_vb)?$")
+#: *prodero*, *proderis*... are forms of *prosum*, and not whole words.
+_LATIN_WHOLE_VERBS = r"^(\S*:prosum):(fut:ind:act:)"
+#: Neuters in *-al* and *-ar* that do not decline as *animal*, *animalia*.
+_LATIN_SHORT_NEUTERS = frozenset({"baccar", "hyphear", "laccar", "nectar"})
+
+
+def _correct_latin_records(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Latin stem indices with the wrong records of the lists above corrected."""
+    del sources
+    written = {}
+    for name in ("nomind", "vbind"):
+        text = _read(files, f"steminds/{name}")
+        index = {line.split(" ", 1)[0]: line.split(" ")[1:] for line in text.split("\n") if line}
+        false = re.compile("|".join(_LATIN_FALSE_ENTRIES[name]))
+        for key in list(index):
+            kept = [entry for entry in index[key] if not false.search(entry)]
+            if name == "vbind":
+                for pattern, error, correct in _LATIN_LABELS:
+                    kept = [entry.replace(error, correct) if re.search(pattern, entry) else entry for entry in kept]
+                for entry in [entry for entry in kept if _LATIN_EO.search(entry)]:
+                    late = _LATIN_EO.sub(r"\1", entry)
+                    kept.remove(entry)
+                    kept += [f"{late}:imperf:ind:late", f"{late}:fut:ind:late"]
+                if key.startswith("2"):
+                    whole = [entry for entry in kept if re.search(_LATIN_WHOLE_VERBS, entry)]
+                    kept = [entry for entry in kept if entry not in whole]
+                    if whole:
+                        index.setdefault("1" + key[1:], []).extend(
+                            re.sub(_LATIN_WHOLE_VERBS, r"\1:irreg_pp1:\2", entry) for entry in whole
+                        )
+            elif re.search("a[lr]$", key) and key not in _LATIN_SHORT_NEUTERS:
+                for entry in [entry for entry in kept if entry.endswith(":0_is:neut")]:
+                    stem, lemma, *_ = entry.split(":")
+                    long = re.sub("a([lr])$", r"a_\1", stem or key)
+                    kept.remove(entry)
+                    kept += [f"{entry}:nom/voc/acc:sg", f"{long}:{lemma}:e_is:neut:gen/dat/abl:sg", f"{long}:{lemma}:e_is:neut:pl"]
+            index[key] = kept
+        for _, key, error, correct in (entry for entry in _LATIN_ENTRIES if entry[0] == name):
+            entries = index.setdefault(key, [])
+            if error is not None:
+                if entries.count(error) != 1:
+                    raise ValueError(f"{name} does not have the entry {error} as expected")
+                entries.remove(error)
+            if correct is not None:
+                if correct in entries:
+                    raise ValueError(f"{name} already has the entry {correct}")
+                entries.append(correct)
+        stems = "\n".join(" ".join([key, *sorted(set(index[key]))]) for key in sorted(index) if index[key])
+        stems += text[len(text.rstrip("\n")):]
+        written[f"steminds/{name}"] = stems.encode("latin-1")
+        written[f"steminds/{name}.lindex"] = _index_lines(stems)
+    return written
+
+
+#: Preverbs of the list of compound verbs that analysis does not look for: it
+#: takes red-, prod- and op- for re-, pro- and ob-.
+_LATIN_PREVERBS = {"red": "re", "prod": "pro", "op": "ob"}
+#: Endings by which the dictionaries cite a verb (affero, affor, absum,
+#: distaedet, depotitur, perodi, exrogare).
+_LATIN_CITED = re.compile(r"(?:o|or|m|t|tur|i|re)(?:#[0-9])?\Z")
+#: Names of the list with such an ending that are no verbs.
+_LATIN_NOT_VERBS = frozenset({
+    "ador", "aliquando", "autor", "circuitor", "concolor", "conflator", "devorsor", "discolor", "extremo",
+    "immerito", "imparentem", "improviso", "incomitem", "intercisi", "intestato", "permulto", "semet", "supervacuo",
+})
+#: Verbs that the list names by a word of another kind, or by one of their forms.
+_LATIN_VERB_NAMES = {
+    "de-sponso desponsor": "de-sponso desponso",
+    "per-opto peroptato": "per-opto peropto",
+    "pro-cito#2 procitant": "pro-cito#2 procito",
+    "trans-ito transitor": "trans-ito transito",
+}
+#: The one key that keeps two names, since both are in use: the search gives the
+#: first, as before, and generation knows the second.
+_LATIN_TWO_NAMES = ("re-verto reverto", "re-verto revorto")
+#: Second names of a verb, of which the search would give one at random.
+_LATIN_SECOND_NAMES = frozenset({
+    "ad-nasco adnascor", "ad-nasco annascor", "ad-nascor adnascor", "ex-edo exesto",
+    "per-taedeo pertaedeo", "pro-cito#2 procitare", "se-pio sepio", "super-gradior supergradior",
+})
+
+
+def _correct_latin_compounds(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Latin list of compound verbs: in order, as the binary search of the
+    engine needs it, with the preverbs that the engine looks for, one name for
+    each key, and without the names that are no verbs (*senator* as ``se-nato``)."""
+    del sources
+    lemmas: dict[str, set[str]] = {}
+    for name in ("nomind", "vbind"):
+        lemmas[name] = {
+            re.sub("[_^-]", "", entry.split(":")[1])
+            for line in _read(files, f"steminds/{name}").split("\n") for entry in line.split(" ")[1:] if ":" in entry
+        }
+    path = "stemsrc/vbs.cmp.ml"
+    # retroeo was in the index with the endings of audio, and not in the list.
+    kept = {"retro-eo#1 retroeo"}
+    for line in _read(files, path).split("\n"):
+        if not line.strip() or line.startswith("#"):
+            continue
+        key, name = (line := " ".join(line.split())).split(" ")
+        renamed = _LATIN_VERB_NAMES.get(line)
+        if renamed:
+            kept.add(renamed)
+            continue
+        plain = re.sub("[_^-]", "", name)
+        cited = plain not in lemmas["nomind"] and plain not in _LATIN_NOT_VERBS and _LATIN_CITED.search(plain)
+        if line in _LATIN_SECOND_NAMES or not (plain in lemmas["vbind"] or cited):
+            continue
+        preverb, hyphen, verb = key.partition("-")
+        kept.add(f"{_LATIN_PREVERBS.get(preverb, preverb)}{hyphen}{verb} {name}")
+    lines = "\n".join(sorted(kept)) + "\n"
+    lines = lines.replace("\n".join(_LATIN_TWO_NAMES), "\n".join(reversed(_LATIN_TWO_NAMES)))
+    return {path: lines.encode("latin-1")}
+
+
 #: The rules by the name that the receipts give them. A dataset applies those
 #: that it names, in order; each one reads the files as the others left them, by
 #: path relative to the stemlib of the language, and gives those that it changes
@@ -649,6 +1019,9 @@ RULES = {
     "latin-unknown-classes": _correct_latin_classes,
     "latin-mislabeled-records": _correct_latin_labels,
     "latin-empty-stem": _index_empty_stem,
+    "latin-ending-tables": _correct_latin_endings,
+    "latin-wrong-records": _correct_latin_records,
+    "latin-compound-verbs": _correct_latin_compounds,
 }
 
 __all__ = ["RULES"]

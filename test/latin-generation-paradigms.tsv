@@ -1,0 +1,3265 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Latin paradigms after the tables of Allen and Greenough, New Latin Grammar
+# (1903). They are a reference of their own: no form comes from the generator.
+# lemma	features	forms, separated by |
+stella	nom sg fem	stella
+stella	voc sg fem	stella
+stella	gen sg fem	stellae
+stella	dat sg fem	stellae
+stella	acc sg fem	stellam
+stella	abl sg fem	stella
+stella	nom pl fem	stellae
+stella	voc pl fem	stellae
+stella	gen pl fem	stellarum
+stella	dat pl fem	stellis
+stella	acc pl fem	stellas
+stella	abl pl fem	stellis
+servus	nom sg masc	servus
+servus	voc sg masc	serve
+servus	gen sg masc	servi
+servus	dat sg masc	servo
+servus	acc sg masc	servum
+servus	abl sg masc	servo
+servus	nom pl masc	servi
+servus	voc pl masc	servi
+servus	gen pl masc	servorum
+servus	dat pl masc	servis
+servus	acc pl masc	servos
+servus	abl pl masc	servis
+bellum	nom sg neut	bellum
+bellum	voc sg neut	bellum
+bellum	gen sg neut	belli
+bellum	dat sg neut	bello
+bellum	acc sg neut	bellum
+bellum	abl sg neut	bello
+bellum	nom pl neut	bella
+bellum	voc pl neut	bella
+bellum	gen pl neut	bellorum
+bellum	dat pl neut	bellis
+bellum	acc pl neut	bella
+bellum	abl pl neut	bellis
+puer	nom sg masc	puer
+puer	voc sg masc	puer
+puer	gen sg masc	pueri
+puer	dat sg masc	puero
+puer	acc sg masc	puerum
+puer	abl sg masc	puero
+puer	nom pl masc	pueri
+puer	voc pl masc	pueri
+puer	gen pl masc	puerorum
+puer	dat pl masc	pueris
+puer	acc pl masc	pueros
+puer	abl pl masc	pueris
+ager	nom sg masc	ager
+ager	voc sg masc	ager
+ager	gen sg masc	agri
+ager	dat sg masc	agro
+ager	acc sg masc	agrum
+ager	abl sg masc	agro
+ager	nom pl masc	agri
+ager	voc pl masc	agri
+ager	gen pl masc	agrorum
+ager	dat pl masc	agris
+ager	acc pl masc	agros
+ager	abl pl masc	agris
+vir	nom sg masc	vir
+vir	voc sg masc	vir
+vir	gen sg masc	viri
+vir	dat sg masc	viro
+vir	acc sg masc	virum
+vir	abl sg masc	viro
+vir	nom pl masc	viri
+vir	voc pl masc	viri
+vir	gen pl masc	virorum
+vir	dat pl masc	viris
+vir	acc pl masc	viros
+vir	abl pl masc	viris
+filius	nom sg masc	filius
+filius	voc sg masc	fili
+filius	gen sg masc	fili|filii
+filius	dat sg masc	filio
+filius	acc sg masc	filium
+filius	abl sg masc	filio
+filius	nom pl masc	filii
+filius	voc pl masc	filii
+filius	gen pl masc	filiorum
+filius	dat pl masc	filiis
+filius	acc pl masc	filios
+filius	abl pl masc	filiis
+consul	nom sg masc	consul
+consul	voc sg masc	consul
+consul	gen sg masc	consulis
+consul	dat sg masc	consuli
+consul	acc sg masc	consulem
+consul	abl sg masc	consule
+consul	nom pl masc	consules
+consul	voc pl masc	consules
+consul	gen pl masc	consulum
+consul	dat pl masc	consulibus
+consul	acc pl masc	consules
+consul	abl pl masc	consulibus
+rex	nom sg masc	rex
+rex	voc sg masc	rex
+rex	gen sg masc	regis
+rex	dat sg masc	regi
+rex	acc sg masc	regem
+rex	abl sg masc	rege
+rex	nom pl masc	reges
+rex	voc pl masc	reges
+rex	gen pl masc	regum
+rex	dat pl masc	regibus
+rex	acc pl masc	reges
+rex	abl pl masc	regibus
+miles	nom sg masc	miles
+miles	voc sg masc	miles
+miles	gen sg masc	militis
+miles	dat sg masc	militi
+miles	acc sg masc	militem
+miles	abl sg masc	milite
+miles	nom pl masc	milites
+miles	voc pl masc	milites
+miles	gen pl masc	militum
+miles	dat pl masc	militibus
+miles	acc pl masc	milites
+miles	abl pl masc	militibus
+leo	nom sg masc	leo
+leo	voc sg masc	leo
+leo	gen sg masc	leonis
+leo	dat sg masc	leoni
+leo	acc sg masc	leonem
+leo	abl sg masc	leone
+leo	nom pl masc	leones
+leo	voc pl masc	leones
+leo	gen pl masc	leonum
+leo	dat pl masc	leonibus
+leo	acc pl masc	leones
+leo	abl pl masc	leonibus
+pater	nom sg masc	pater
+pater	voc sg masc	pater
+pater	gen sg masc	patris
+pater	dat sg masc	patri
+pater	acc sg masc	patrem
+pater	abl sg masc	patre
+pater	nom pl masc	patres
+pater	voc pl masc	patres
+pater	gen pl masc	patrum
+pater	dat pl masc	patribus
+pater	acc pl masc	patres
+pater	abl pl masc	patribus
+nomen	nom sg neut	nomen
+nomen	voc sg neut	nomen
+nomen	gen sg neut	nominis
+nomen	dat sg neut	nomini
+nomen	acc sg neut	nomen
+nomen	abl sg neut	nomine
+nomen	nom pl neut	nomina
+nomen	voc pl neut	nomina
+nomen	gen pl neut	nominum
+nomen	dat pl neut	nominibus
+nomen	acc pl neut	nomina
+nomen	abl pl neut	nominibus
+corpus	nom sg neut	corpus
+corpus	voc sg neut	corpus
+corpus	gen sg neut	corporis
+corpus	dat sg neut	corpori
+corpus	acc sg neut	corpus
+corpus	abl sg neut	corpore
+corpus	nom pl neut	corpora
+corpus	voc pl neut	corpora
+corpus	gen pl neut	corporum
+corpus	dat pl neut	corporibus
+corpus	acc pl neut	corpora
+corpus	abl pl neut	corporibus
+civis	nom sg masc	civis
+civis	voc sg masc	civis
+civis	gen sg masc	civis
+civis	dat sg masc	civi
+civis	acc sg masc	civem
+civis	abl sg masc	civi|cive
+civis	nom pl masc	cives
+civis	voc pl masc	cives
+civis	gen pl masc	civium
+civis	dat pl masc	civibus
+civis	acc pl masc	civis|cives
+civis	abl pl masc	civibus
+urbs	nom sg fem	urbs
+urbs	voc sg fem	urbs
+urbs	gen sg fem	urbis
+urbs	dat sg fem	urbi
+urbs	acc sg fem	urbem
+urbs	abl sg fem	urbe
+urbs	nom pl fem	urbes
+urbs	voc pl fem	urbes
+urbs	gen pl fem	urbium
+urbs	dat pl fem	urbibus
+urbs	acc pl fem	urbis|urbes
+urbs	abl pl fem	urbibus
+mare	nom sg neut	mare
+mare	voc sg neut	mare
+mare	gen sg neut	maris
+mare	dat sg neut	mari
+mare	acc sg neut	mare
+mare	abl sg neut	mari
+mare	nom pl neut	maria
+mare	voc pl neut	maria
+mare	dat pl neut	maribus
+mare	acc pl neut	maria
+mare	abl pl neut	maribus
+animal	nom sg neut	animal
+animal	voc sg neut	animal
+animal	gen sg neut	animalis
+animal	dat sg neut	animali
+animal	acc sg neut	animal
+animal	abl sg neut	animali
+animal	nom pl neut	animalia
+animal	voc pl neut	animalia
+animal	gen pl neut	animalium
+animal	dat pl neut	animalibus
+animal	acc pl neut	animalia
+animal	abl pl neut	animalibus
+vis	nom sg fem	vis
+vis	voc sg fem	vis
+vis	acc sg fem	vim
+vis	abl sg fem	vi
+vis	nom pl fem	vires
+vis	voc pl fem	vires
+vis	gen pl fem	virium
+vis	dat pl fem	viribus
+vis	acc pl fem	viris|vires
+vis	abl pl fem	viribus
+manus	nom sg fem	manus
+manus	voc sg fem	manus
+manus	gen sg fem	manus
+manus	dat sg fem	manui|manu
+manus	acc sg fem	manum
+manus	abl sg fem	manu
+manus	nom pl fem	manus
+manus	voc pl fem	manus
+manus	gen pl fem	manuum
+manus	dat pl fem	manibus
+manus	acc pl fem	manus
+manus	abl pl fem	manibus
+cornu	nom sg neut	cornu
+cornu	voc sg neut	cornu
+cornu	gen sg neut	cornus
+cornu	dat sg neut	cornu
+cornu	acc sg neut	cornu
+cornu	abl sg neut	cornu
+cornu	nom pl neut	cornua
+cornu	voc pl neut	cornua
+cornu	gen pl neut	cornuum
+cornu	dat pl neut	cornibus
+cornu	acc pl neut	cornua
+cornu	abl pl neut	cornibus
+res	nom sg fem	res
+res	voc sg fem	res
+res	gen sg fem	rei
+res	dat sg fem	rei
+res	acc sg fem	rem
+res	abl sg fem	re
+res	nom pl fem	res
+res	voc pl fem	res
+res	gen pl fem	rerum
+res	dat pl fem	rebus
+res	acc pl fem	res
+res	abl pl fem	rebus
+dies	nom sg masc	dies
+dies	voc sg masc	dies
+dies	gen sg masc	diei
+dies	dat sg masc	diei
+dies	acc sg masc	diem
+dies	abl sg masc	die
+dies	nom pl masc	dies
+dies	voc pl masc	dies
+dies	gen pl masc	dierum
+dies	dat pl masc	diebus
+dies	acc pl masc	dies
+dies	abl pl masc	diebus
+deus	nom sg masc	deus
+deus	gen sg masc	dei
+deus	dat sg masc	deo
+deus	acc sg masc	deum
+deus	abl sg masc	deo
+deus	nom pl masc	di|dei
+deus	gen pl masc	deorum|deum
+deus	dat pl masc	dis|deis
+deus	acc pl masc	deos
+deus	abl pl masc	dis|deis
+bonus	nom sg masc	bonus
+bonus	voc sg masc	bone
+bonus	gen sg masc	boni
+bonus	dat sg masc	bono
+bonus	acc sg masc	bonum
+bonus	abl sg masc	bono
+bonus	nom pl masc	boni
+bonus	voc pl masc	boni
+bonus	gen pl masc	bonorum
+bonus	dat pl masc	bonis
+bonus	acc pl masc	bonos
+bonus	abl pl masc	bonis
+bonus	nom sg fem	bona
+bonus	voc sg fem	bona
+bonus	gen sg fem	bonae
+bonus	dat sg fem	bonae
+bonus	acc sg fem	bonam
+bonus	abl sg fem	bona
+bonus	nom pl fem	bonae
+bonus	voc pl fem	bonae
+bonus	gen pl fem	bonarum
+bonus	dat pl fem	bonis
+bonus	acc pl fem	bonas
+bonus	abl pl fem	bonis
+bonus	nom sg neut	bonum
+bonus	voc sg neut	bonum
+bonus	gen sg neut	boni
+bonus	dat sg neut	bono
+bonus	acc sg neut	bonum
+bonus	abl sg neut	bono
+bonus	nom pl neut	bona
+bonus	voc pl neut	bona
+bonus	gen pl neut	bonorum
+bonus	dat pl neut	bonis
+bonus	acc pl neut	bona
+bonus	abl pl neut	bonis
+miser	nom sg masc	miser
+miser	voc sg masc	miser
+miser	gen sg masc	miseri
+miser	dat sg masc	misero
+miser	acc sg masc	miserum
+miser	abl sg masc	misero
+miser	nom pl masc	miseri
+miser	voc pl masc	miseri
+miser	gen pl masc	miserorum
+miser	dat pl masc	miseris
+miser	acc pl masc	miseros
+miser	abl pl masc	miseris
+miser	nom sg fem	misera
+miser	voc sg fem	misera
+miser	gen sg fem	miserae
+miser	dat sg fem	miserae
+miser	acc sg fem	miseram
+miser	abl sg fem	misera
+miser	nom pl fem	miserae
+miser	voc pl fem	miserae
+miser	gen pl fem	miserarum
+miser	dat pl fem	miseris
+miser	acc pl fem	miseras
+miser	abl pl fem	miseris
+miser	nom sg neut	miserum
+miser	voc sg neut	miserum
+miser	gen sg neut	miseri
+miser	dat sg neut	misero
+miser	acc sg neut	miserum
+miser	abl sg neut	misero
+miser	nom pl neut	misera
+miser	voc pl neut	misera
+miser	gen pl neut	miserorum
+miser	dat pl neut	miseris
+miser	acc pl neut	misera
+miser	abl pl neut	miseris
+niger	nom sg masc	niger
+niger	voc sg masc	niger
+niger	gen sg masc	nigri
+niger	dat sg masc	nigro
+niger	acc sg masc	nigrum
+niger	abl sg masc	nigro
+niger	nom pl masc	nigri
+niger	voc pl masc	nigri
+niger	gen pl masc	nigrorum
+niger	dat pl masc	nigris
+niger	acc pl masc	nigros
+niger	abl pl masc	nigris
+niger	nom sg fem	nigra
+niger	voc sg fem	nigra
+niger	gen sg fem	nigrae
+niger	dat sg fem	nigrae
+niger	acc sg fem	nigram
+niger	abl sg fem	nigra
+niger	nom pl fem	nigrae
+niger	voc pl fem	nigrae
+niger	gen pl fem	nigrarum
+niger	dat pl fem	nigris
+niger	acc pl fem	nigras
+niger	abl pl fem	nigris
+niger	nom sg neut	nigrum
+niger	voc sg neut	nigrum
+niger	gen sg neut	nigri
+niger	dat sg neut	nigro
+niger	acc sg neut	nigrum
+niger	abl sg neut	nigro
+niger	nom pl neut	nigra
+niger	voc pl neut	nigra
+niger	gen pl neut	nigrorum
+niger	dat pl neut	nigris
+niger	acc pl neut	nigra
+niger	abl pl neut	nigris
+levis	nom sg masc	levis
+levis	voc sg masc	levis
+levis	gen sg masc	levis
+levis	dat sg masc	levi
+levis	acc sg masc	levem
+levis	abl sg masc	levi
+levis	nom pl masc	leves
+levis	voc pl masc	leves
+levis	gen pl masc	levium
+levis	dat pl masc	levibus
+levis	acc pl masc	levis|leves
+levis	abl pl masc	levibus
+levis	nom sg fem	levis
+levis	voc sg fem	levis
+levis	gen sg fem	levis
+levis	dat sg fem	levi
+levis	acc sg fem	levem
+levis	abl sg fem	levi
+levis	nom pl fem	leves
+levis	voc pl fem	leves
+levis	gen pl fem	levium
+levis	dat pl fem	levibus
+levis	acc pl fem	levis|leves
+levis	abl pl fem	levibus
+levis	nom sg neut	leve
+levis	voc sg neut	leve
+levis	gen sg neut	levis
+levis	dat sg neut	levi
+levis	acc sg neut	leve
+levis	abl sg neut	levi
+levis	nom pl neut	levia
+levis	voc pl neut	levia
+levis	gen pl neut	levium
+levis	dat pl neut	levibus
+levis	acc pl neut	levia
+levis	abl pl neut	levibus
+acer	nom sg masc	acer
+acer	voc sg masc	acer
+acer	gen sg masc	acris
+acer	dat sg masc	acri
+acer	acc sg masc	acrem
+acer	abl sg masc	acri
+acer	nom pl masc	acres
+acer	voc pl masc	acres
+acer	gen pl masc	acrium
+acer	dat pl masc	acribus
+acer	acc pl masc	acris|acres
+acer	abl pl masc	acribus
+acer	nom sg fem	acris
+acer	voc sg fem	acris
+acer	gen sg fem	acris
+acer	dat sg fem	acri
+acer	acc sg fem	acrem
+acer	abl sg fem	acri
+acer	nom pl fem	acres
+acer	voc pl fem	acres
+acer	gen pl fem	acrium
+acer	dat pl fem	acribus
+acer	acc pl fem	acris|acres
+acer	abl pl fem	acribus
+acer	nom sg neut	acre
+acer	voc sg neut	acre
+acer	gen sg neut	acris
+acer	dat sg neut	acri
+acer	acc sg neut	acre
+acer	abl sg neut	acri
+acer	nom pl neut	acria
+acer	voc pl neut	acria
+acer	gen pl neut	acrium
+acer	dat pl neut	acribus
+acer	acc pl neut	acria
+acer	abl pl neut	acribus
+amo	pres ind act 1st sg	amo
+amo	pres ind act 2nd sg	amas
+amo	pres ind act 3rd sg	amat
+amo	pres ind act 1st pl	amamus
+amo	pres ind act 2nd pl	amatis
+amo	pres ind act 3rd pl	amant
+amo	imperf ind act 1st sg	amabam
+amo	imperf ind act 2nd sg	amabas
+amo	imperf ind act 3rd sg	amabat
+amo	imperf ind act 1st pl	amabamus
+amo	imperf ind act 2nd pl	amabatis
+amo	imperf ind act 3rd pl	amabant
+amo	fut ind act 1st sg	amabo
+amo	fut ind act 2nd sg	amabis
+amo	fut ind act 3rd sg	amabit
+amo	fut ind act 1st pl	amabimus
+amo	fut ind act 2nd pl	amabitis
+amo	fut ind act 3rd pl	amabunt
+amo	pres subj act 1st sg	amem
+amo	pres subj act 2nd sg	ames
+amo	pres subj act 3rd sg	amet
+amo	pres subj act 1st pl	amemus
+amo	pres subj act 2nd pl	ametis
+amo	pres subj act 3rd pl	ament
+amo	imperf subj act 1st sg	amarem
+amo	imperf subj act 2nd sg	amares
+amo	imperf subj act 3rd sg	amaret
+amo	imperf subj act 1st pl	amaremus
+amo	imperf subj act 2nd pl	amaretis
+amo	imperf subj act 3rd pl	amarent
+amo	imperat act 2nd sg	ama
+amo	imperat act 2nd pl	amate
+amo	imperat act 2nd sg	amato
+amo	imperat act 3rd sg	amato
+amo	imperat act 2nd pl	amatote
+amo	imperat act 3rd pl	amanto
+amo	pres inf act	amare
+amo	pres ind pass 1st sg	amor
+amo	pres ind pass 2nd sg	amaris|amare
+amo	pres ind pass 3rd sg	amatur
+amo	pres ind pass 1st pl	amamur
+amo	pres ind pass 2nd pl	amamini
+amo	pres ind pass 3rd pl	amantur
+amo	imperf ind pass 1st sg	amabar
+amo	imperf ind pass 2nd sg	amabaris|amabare
+amo	imperf ind pass 3rd sg	amabatur
+amo	imperf ind pass 1st pl	amabamur
+amo	imperf ind pass 2nd pl	amabamini
+amo	imperf ind pass 3rd pl	amabantur
+amo	fut ind pass 1st sg	amabor
+amo	fut ind pass 2nd sg	amaberis|amabere
+amo	fut ind pass 3rd sg	amabitur
+amo	fut ind pass 1st pl	amabimur
+amo	fut ind pass 2nd pl	amabimini
+amo	fut ind pass 3rd pl	amabuntur
+amo	pres subj pass 1st sg	amer
+amo	pres subj pass 2nd sg	ameris|amere
+amo	pres subj pass 3rd sg	ametur
+amo	pres subj pass 1st pl	amemur
+amo	pres subj pass 2nd pl	amemini
+amo	pres subj pass 3rd pl	amentur
+amo	imperf subj pass 1st sg	amarer
+amo	imperf subj pass 2nd sg	amareris|amarere
+amo	imperf subj pass 3rd sg	amaretur
+amo	imperf subj pass 1st pl	amaremur
+amo	imperf subj pass 2nd pl	amaremini
+amo	imperf subj pass 3rd pl	amarentur
+amo	imperat pass 2nd sg	amare
+amo	imperat pass 2nd pl	amamini
+amo	imperat pass 2nd sg	amator
+amo	imperat pass 3rd sg	amator
+amo	imperat pass 3rd pl	amantor
+amo	pres inf pass	amari
+amo	perf ind act 1st sg	amavi
+amo	perf ind act 2nd sg	amavisti
+amo	perf ind act 3rd sg	amavit
+amo	perf ind act 1st pl	amavimus
+amo	perf ind act 2nd pl	amavistis
+amo	perf ind act 3rd pl	amaverunt|amavere
+amo	plup ind act 1st sg	amaveram
+amo	plup ind act 2nd sg	amaveras
+amo	plup ind act 3rd sg	amaverat
+amo	plup ind act 1st pl	amaveramus
+amo	plup ind act 2nd pl	amaveratis
+amo	plup ind act 3rd pl	amaverant
+amo	futperf ind act 1st sg	amavero
+amo	futperf ind act 2nd sg	amaveris
+amo	futperf ind act 3rd sg	amaverit
+amo	futperf ind act 1st pl	amaverimus
+amo	futperf ind act 2nd pl	amaveritis
+amo	futperf ind act 3rd pl	amaverint
+amo	perf subj act 1st sg	amaverim
+amo	perf subj act 2nd sg	amaveris
+amo	perf subj act 3rd sg	amaverit
+amo	perf subj act 1st pl	amaverimus
+amo	perf subj act 2nd pl	amaveritis
+amo	perf subj act 3rd pl	amaverint
+amo	plup subj act 1st sg	amavissem
+amo	plup subj act 2nd sg	amavisses
+amo	plup subj act 3rd sg	amavisset
+amo	plup subj act 1st pl	amavissemus
+amo	plup subj act 2nd pl	amavissetis
+amo	plup subj act 3rd pl	amavissent
+amo	perf inf act	amavisse
+amo	pres part act nom sg masc	amans
+amo	pres part act gen sg masc	amantis
+amo	pres part act dat sg masc	amanti
+amo	pres part act acc sg masc	amantem
+amo	pres part act abl sg masc	amante|amanti
+amo	pres part act nom pl masc	amantes
+amo	pres part act gen pl masc	amantium
+amo	pres part act nom pl neut	amantia
+amo	perf part pass nom sg masc	amatus
+amo	perf part pass gen sg masc	amati
+amo	perf part pass dat sg masc	amato
+amo	perf part pass acc sg masc	amatum
+amo	perf part pass abl sg masc	amato
+amo	perf part pass nom pl masc	amati
+amo	perf part pass gen pl masc	amatorum
+amo	perf part pass dat pl masc	amatis
+amo	perf part pass acc pl masc	amatos
+amo	perf part pass abl pl masc	amatis
+amo	perf part pass nom sg fem	amata
+amo	perf part pass nom pl neut	amata
+amo	fut part act nom sg masc	amaturus
+amo	fut part act gen sg masc	amaturi
+amo	fut part act dat sg masc	amaturo
+amo	fut part act acc sg masc	amaturum
+amo	fut part act abl sg masc	amaturo
+amo	fut part act nom pl masc	amaturi
+amo	fut part act gen pl masc	amaturorum
+amo	fut part act dat pl masc	amaturis
+amo	fut part act acc pl masc	amaturos
+amo	fut part act abl pl masc	amaturis
+amo	fut part act nom sg fem	amatura
+amo	fut part act nom pl neut	amatura
+amo	gerundive gen sg neut	amandi
+amo	gerundive dat sg neut	amando
+amo	gerundive acc sg neut	amandum
+amo	gerundive abl sg neut	amando
+amo	gerundive nom sg masc	amandus
+amo	gerundive nom sg fem	amanda
+amo	supine acc sg	amatum
+amo	supine abl sg	amatu
+moneo	pres ind act 1st sg	moneo
+moneo	pres ind act 2nd sg	mones
+moneo	pres ind act 3rd sg	monet
+moneo	pres ind act 1st pl	monemus
+moneo	pres ind act 2nd pl	monetis
+moneo	pres ind act 3rd pl	monent
+moneo	imperf ind act 1st sg	monebam
+moneo	imperf ind act 2nd sg	monebas
+moneo	imperf ind act 3rd sg	monebat
+moneo	imperf ind act 1st pl	monebamus
+moneo	imperf ind act 2nd pl	monebatis
+moneo	imperf ind act 3rd pl	monebant
+moneo	fut ind act 1st sg	monebo
+moneo	fut ind act 2nd sg	monebis
+moneo	fut ind act 3rd sg	monebit
+moneo	fut ind act 1st pl	monebimus
+moneo	fut ind act 2nd pl	monebitis
+moneo	fut ind act 3rd pl	monebunt
+moneo	pres subj act 1st sg	moneam
+moneo	pres subj act 2nd sg	moneas
+moneo	pres subj act 3rd sg	moneat
+moneo	pres subj act 1st pl	moneamus
+moneo	pres subj act 2nd pl	moneatis
+moneo	pres subj act 3rd pl	moneant
+moneo	imperf subj act 1st sg	monerem
+moneo	imperf subj act 2nd sg	moneres
+moneo	imperf subj act 3rd sg	moneret
+moneo	imperf subj act 1st pl	moneremus
+moneo	imperf subj act 2nd pl	moneretis
+moneo	imperf subj act 3rd pl	monerent
+moneo	imperat act 2nd sg	mone
+moneo	imperat act 2nd pl	monete
+moneo	imperat act 2nd sg	moneto
+moneo	imperat act 3rd sg	moneto
+moneo	imperat act 2nd pl	monetote
+moneo	imperat act 3rd pl	monento
+moneo	pres inf act	monere
+moneo	pres ind pass 1st sg	moneor
+moneo	pres ind pass 2nd sg	moneris|monere
+moneo	pres ind pass 3rd sg	monetur
+moneo	pres ind pass 1st pl	monemur
+moneo	pres ind pass 2nd pl	monemini
+moneo	pres ind pass 3rd pl	monentur
+moneo	imperf ind pass 1st sg	monebar
+moneo	imperf ind pass 2nd sg	monebaris|monebare
+moneo	imperf ind pass 3rd sg	monebatur
+moneo	imperf ind pass 1st pl	monebamur
+moneo	imperf ind pass 2nd pl	monebamini
+moneo	imperf ind pass 3rd pl	monebantur
+moneo	fut ind pass 1st sg	monebor
+moneo	fut ind pass 2nd sg	moneberis|monebere
+moneo	fut ind pass 3rd sg	monebitur
+moneo	fut ind pass 1st pl	monebimur
+moneo	fut ind pass 2nd pl	monebimini
+moneo	fut ind pass 3rd pl	monebuntur
+moneo	pres subj pass 1st sg	monear
+moneo	pres subj pass 2nd sg	monearis|moneare
+moneo	pres subj pass 3rd sg	moneatur
+moneo	pres subj pass 1st pl	moneamur
+moneo	pres subj pass 2nd pl	moneamini
+moneo	pres subj pass 3rd pl	moneantur
+moneo	imperf subj pass 1st sg	monerer
+moneo	imperf subj pass 2nd sg	monereris|monerere
+moneo	imperf subj pass 3rd sg	moneretur
+moneo	imperf subj pass 1st pl	moneremur
+moneo	imperf subj pass 2nd pl	moneremini
+moneo	imperf subj pass 3rd pl	monerentur
+moneo	imperat pass 2nd sg	monere
+moneo	imperat pass 2nd pl	monemini
+moneo	imperat pass 2nd sg	monetor
+moneo	imperat pass 3rd sg	monetor
+moneo	imperat pass 3rd pl	monentor
+moneo	pres inf pass	moneri
+moneo	perf ind act 1st sg	monui
+moneo	perf ind act 2nd sg	monuisti
+moneo	perf ind act 3rd sg	monuit
+moneo	perf ind act 1st pl	monuimus
+moneo	perf ind act 2nd pl	monuistis
+moneo	perf ind act 3rd pl	monuerunt|monuere
+moneo	plup ind act 1st sg	monueram
+moneo	plup ind act 2nd sg	monueras
+moneo	plup ind act 3rd sg	monuerat
+moneo	plup ind act 1st pl	monueramus
+moneo	plup ind act 2nd pl	monueratis
+moneo	plup ind act 3rd pl	monuerant
+moneo	futperf ind act 1st sg	monuero
+moneo	futperf ind act 2nd sg	monueris
+moneo	futperf ind act 3rd sg	monuerit
+moneo	futperf ind act 1st pl	monuerimus
+moneo	futperf ind act 2nd pl	monueritis
+moneo	futperf ind act 3rd pl	monuerint
+moneo	perf subj act 1st sg	monuerim
+moneo	perf subj act 2nd sg	monueris
+moneo	perf subj act 3rd sg	monuerit
+moneo	perf subj act 1st pl	monuerimus
+moneo	perf subj act 2nd pl	monueritis
+moneo	perf subj act 3rd pl	monuerint
+moneo	plup subj act 1st sg	monuissem
+moneo	plup subj act 2nd sg	monuisses
+moneo	plup subj act 3rd sg	monuisset
+moneo	plup subj act 1st pl	monuissemus
+moneo	plup subj act 2nd pl	monuissetis
+moneo	plup subj act 3rd pl	monuissent
+moneo	perf inf act	monuisse
+moneo	pres part act nom sg masc	monens
+moneo	pres part act gen sg masc	monentis
+moneo	pres part act dat sg masc	monenti
+moneo	pres part act acc sg masc	monentem
+moneo	pres part act abl sg masc	monente|monenti
+moneo	pres part act nom pl masc	monentes
+moneo	pres part act gen pl masc	monentium
+moneo	pres part act nom pl neut	monentia
+moneo	perf part pass nom sg masc	monitus
+moneo	perf part pass gen sg masc	moniti
+moneo	perf part pass dat sg masc	monito
+moneo	perf part pass acc sg masc	monitum
+moneo	perf part pass abl sg masc	monito
+moneo	perf part pass nom pl masc	moniti
+moneo	perf part pass gen pl masc	monitorum
+moneo	perf part pass dat pl masc	monitis
+moneo	perf part pass acc pl masc	monitos
+moneo	perf part pass abl pl masc	monitis
+moneo	perf part pass nom sg fem	monita
+moneo	perf part pass nom pl neut	monita
+moneo	fut part act nom sg masc	moniturus
+moneo	fut part act gen sg masc	monituri
+moneo	fut part act dat sg masc	monituro
+moneo	fut part act acc sg masc	moniturum
+moneo	fut part act abl sg masc	monituro
+moneo	fut part act nom pl masc	monituri
+moneo	fut part act gen pl masc	moniturorum
+moneo	fut part act dat pl masc	monituris
+moneo	fut part act acc pl masc	monituros
+moneo	fut part act abl pl masc	monituris
+moneo	fut part act nom sg fem	monitura
+moneo	fut part act nom pl neut	monitura
+moneo	gerundive gen sg neut	monendi
+moneo	gerundive dat sg neut	monendo
+moneo	gerundive acc sg neut	monendum
+moneo	gerundive abl sg neut	monendo
+moneo	gerundive nom sg masc	monendus
+moneo	gerundive nom sg fem	monenda
+moneo	supine acc sg	monitum
+moneo	supine abl sg	monitu
+tego	pres ind act 1st sg	tego
+tego	pres ind act 2nd sg	tegis
+tego	pres ind act 3rd sg	tegit
+tego	pres ind act 1st pl	tegimus
+tego	pres ind act 2nd pl	tegitis
+tego	pres ind act 3rd pl	tegunt
+tego	imperf ind act 1st sg	tegebam
+tego	imperf ind act 2nd sg	tegebas
+tego	imperf ind act 3rd sg	tegebat
+tego	imperf ind act 1st pl	tegebamus
+tego	imperf ind act 2nd pl	tegebatis
+tego	imperf ind act 3rd pl	tegebant
+tego	fut ind act 1st sg	tegam
+tego	fut ind act 2nd sg	teges
+tego	fut ind act 3rd sg	teget
+tego	fut ind act 1st pl	tegemus
+tego	fut ind act 2nd pl	tegetis
+tego	fut ind act 3rd pl	tegent
+tego	pres subj act 1st sg	tegam
+tego	pres subj act 2nd sg	tegas
+tego	pres subj act 3rd sg	tegat
+tego	pres subj act 1st pl	tegamus
+tego	pres subj act 2nd pl	tegatis
+tego	pres subj act 3rd pl	tegant
+tego	imperf subj act 1st sg	tegerem
+tego	imperf subj act 2nd sg	tegeres
+tego	imperf subj act 3rd sg	tegeret
+tego	imperf subj act 1st pl	tegeremus
+tego	imperf subj act 2nd pl	tegeretis
+tego	imperf subj act 3rd pl	tegerent
+tego	imperat act 2nd sg	tege
+tego	imperat act 2nd pl	tegite
+tego	imperat act 2nd sg	tegito
+tego	imperat act 3rd sg	tegito
+tego	imperat act 2nd pl	tegitote
+tego	imperat act 3rd pl	tegunto
+tego	pres inf act	tegere
+tego	pres ind pass 1st sg	tegor
+tego	pres ind pass 2nd sg	tegeris|tegere
+tego	pres ind pass 3rd sg	tegitur
+tego	pres ind pass 1st pl	tegimur
+tego	pres ind pass 2nd pl	tegimini
+tego	pres ind pass 3rd pl	teguntur
+tego	imperf ind pass 1st sg	tegebar
+tego	imperf ind pass 2nd sg	tegebaris|tegebare
+tego	imperf ind pass 3rd sg	tegebatur
+tego	imperf ind pass 1st pl	tegebamur
+tego	imperf ind pass 2nd pl	tegebamini
+tego	imperf ind pass 3rd pl	tegebantur
+tego	fut ind pass 1st sg	tegar
+tego	fut ind pass 2nd sg	tegeris|tegere
+tego	fut ind pass 3rd sg	tegetur
+tego	fut ind pass 1st pl	tegemur
+tego	fut ind pass 2nd pl	tegemini
+tego	fut ind pass 3rd pl	tegentur
+tego	pres subj pass 1st sg	tegar
+tego	pres subj pass 2nd sg	tegaris|tegare
+tego	pres subj pass 3rd sg	tegatur
+tego	pres subj pass 1st pl	tegamur
+tego	pres subj pass 2nd pl	tegamini
+tego	pres subj pass 3rd pl	tegantur
+tego	imperf subj pass 1st sg	tegerer
+tego	imperf subj pass 2nd sg	tegereris|tegerere
+tego	imperf subj pass 3rd sg	tegeretur
+tego	imperf subj pass 1st pl	tegeremur
+tego	imperf subj pass 2nd pl	tegeremini
+tego	imperf subj pass 3rd pl	tegerentur
+tego	imperat pass 2nd sg	tegere
+tego	imperat pass 2nd pl	tegimini
+tego	imperat pass 2nd sg	tegitor
+tego	imperat pass 3rd sg	tegitor
+tego	imperat pass 3rd pl	teguntor
+tego	pres inf pass	tegi
+tego	perf ind act 1st sg	texi
+tego	perf ind act 2nd sg	texisti
+tego	perf ind act 3rd sg	texit
+tego	perf ind act 1st pl	teximus
+tego	perf ind act 2nd pl	texistis
+tego	perf ind act 3rd pl	texerunt|texere
+tego	plup ind act 1st sg	texeram
+tego	plup ind act 2nd sg	texeras
+tego	plup ind act 3rd sg	texerat
+tego	plup ind act 1st pl	texeramus
+tego	plup ind act 2nd pl	texeratis
+tego	plup ind act 3rd pl	texerant
+tego	futperf ind act 1st sg	texero
+tego	futperf ind act 2nd sg	texeris
+tego	futperf ind act 3rd sg	texerit
+tego	futperf ind act 1st pl	texerimus
+tego	futperf ind act 2nd pl	texeritis
+tego	futperf ind act 3rd pl	texerint
+tego	perf subj act 1st sg	texerim
+tego	perf subj act 2nd sg	texeris
+tego	perf subj act 3rd sg	texerit
+tego	perf subj act 1st pl	texerimus
+tego	perf subj act 2nd pl	texeritis
+tego	perf subj act 3rd pl	texerint
+tego	plup subj act 1st sg	texissem
+tego	plup subj act 2nd sg	texisses
+tego	plup subj act 3rd sg	texisset
+tego	plup subj act 1st pl	texissemus
+tego	plup subj act 2nd pl	texissetis
+tego	plup subj act 3rd pl	texissent
+tego	perf inf act	texisse
+tego	pres part act nom sg masc	tegens
+tego	pres part act gen sg masc	tegentis
+tego	pres part act dat sg masc	tegenti
+tego	pres part act acc sg masc	tegentem
+tego	pres part act abl sg masc	tegente|tegenti
+tego	pres part act nom pl masc	tegentes
+tego	pres part act gen pl masc	tegentium
+tego	pres part act nom pl neut	tegentia
+tego	perf part pass nom sg masc	tectus
+tego	perf part pass gen sg masc	tecti
+tego	perf part pass dat sg masc	tecto
+tego	perf part pass acc sg masc	tectum
+tego	perf part pass abl sg masc	tecto
+tego	perf part pass nom pl masc	tecti
+tego	perf part pass gen pl masc	tectorum
+tego	perf part pass dat pl masc	tectis
+tego	perf part pass acc pl masc	tectos
+tego	perf part pass abl pl masc	tectis
+tego	perf part pass nom sg fem	tecta
+tego	perf part pass nom pl neut	tecta
+tego	fut part act nom sg masc	tecturus
+tego	fut part act gen sg masc	tecturi
+tego	fut part act dat sg masc	tecturo
+tego	fut part act acc sg masc	tecturum
+tego	fut part act abl sg masc	tecturo
+tego	fut part act nom pl masc	tecturi
+tego	fut part act gen pl masc	tecturorum
+tego	fut part act dat pl masc	tecturis
+tego	fut part act acc pl masc	tecturos
+tego	fut part act abl pl masc	tecturis
+tego	fut part act nom sg fem	tectura
+tego	fut part act nom pl neut	tectura
+tego	gerundive gen sg neut	tegendi
+tego	gerundive dat sg neut	tegendo
+tego	gerundive acc sg neut	tegendum
+tego	gerundive abl sg neut	tegendo
+tego	gerundive nom sg masc	tegendus
+tego	gerundive nom sg fem	tegenda
+tego	supine acc sg	tectum
+tego	supine abl sg	tectu
+capio	pres ind act 1st sg	capio
+capio	pres ind act 2nd sg	capis
+capio	pres ind act 3rd sg	capit
+capio	pres ind act 1st pl	capimus
+capio	pres ind act 2nd pl	capitis
+capio	pres ind act 3rd pl	capiunt
+capio	imperf ind act 1st sg	capiebam
+capio	imperf ind act 2nd sg	capiebas
+capio	imperf ind act 3rd sg	capiebat
+capio	imperf ind act 1st pl	capiebamus
+capio	imperf ind act 2nd pl	capiebatis
+capio	imperf ind act 3rd pl	capiebant
+capio	fut ind act 1st sg	capiam
+capio	fut ind act 2nd sg	capies
+capio	fut ind act 3rd sg	capiet
+capio	fut ind act 1st pl	capiemus
+capio	fut ind act 2nd pl	capietis
+capio	fut ind act 3rd pl	capient
+capio	pres subj act 1st sg	capiam
+capio	pres subj act 2nd sg	capias
+capio	pres subj act 3rd sg	capiat
+capio	pres subj act 1st pl	capiamus
+capio	pres subj act 2nd pl	capiatis
+capio	pres subj act 3rd pl	capiant
+capio	imperf subj act 1st sg	caperem
+capio	imperf subj act 2nd sg	caperes
+capio	imperf subj act 3rd sg	caperet
+capio	imperf subj act 1st pl	caperemus
+capio	imperf subj act 2nd pl	caperetis
+capio	imperf subj act 3rd pl	caperent
+capio	imperat act 2nd sg	cape
+capio	imperat act 2nd pl	capite
+capio	imperat act 2nd sg	capito
+capio	imperat act 3rd sg	capito
+capio	imperat act 2nd pl	capitote
+capio	imperat act 3rd pl	capiunto
+capio	pres inf act	capere
+capio	pres ind pass 1st sg	capior
+capio	pres ind pass 2nd sg	caperis|capere
+capio	pres ind pass 3rd sg	capitur
+capio	pres ind pass 1st pl	capimur
+capio	pres ind pass 2nd pl	capimini
+capio	pres ind pass 3rd pl	capiuntur
+capio	imperf ind pass 1st sg	capiebar
+capio	imperf ind pass 2nd sg	capiebaris|capiebare
+capio	imperf ind pass 3rd sg	capiebatur
+capio	imperf ind pass 1st pl	capiebamur
+capio	imperf ind pass 2nd pl	capiebamini
+capio	imperf ind pass 3rd pl	capiebantur
+capio	fut ind pass 1st sg	capiar
+capio	fut ind pass 2nd sg	capieris|capiere
+capio	fut ind pass 3rd sg	capietur
+capio	fut ind pass 1st pl	capiemur
+capio	fut ind pass 2nd pl	capiemini
+capio	fut ind pass 3rd pl	capientur
+capio	pres subj pass 1st sg	capiar
+capio	pres subj pass 2nd sg	capiaris|capiare
+capio	pres subj pass 3rd sg	capiatur
+capio	pres subj pass 1st pl	capiamur
+capio	pres subj pass 2nd pl	capiamini
+capio	pres subj pass 3rd pl	capiantur
+capio	imperf subj pass 1st sg	caperer
+capio	imperf subj pass 2nd sg	capereris|caperere
+capio	imperf subj pass 3rd sg	caperetur
+capio	imperf subj pass 1st pl	caperemur
+capio	imperf subj pass 2nd pl	caperemini
+capio	imperf subj pass 3rd pl	caperentur
+capio	imperat pass 2nd sg	capere
+capio	imperat pass 2nd pl	capimini
+capio	imperat pass 2nd sg	capitor
+capio	imperat pass 3rd sg	capitor
+capio	imperat pass 3rd pl	capiuntor
+capio	pres inf pass	capi
+capio	perf ind act 1st sg	cepi
+capio	perf ind act 2nd sg	cepisti
+capio	perf ind act 3rd sg	cepit
+capio	perf ind act 1st pl	cepimus
+capio	perf ind act 2nd pl	cepistis
+capio	perf ind act 3rd pl	ceperunt|cepere
+capio	plup ind act 1st sg	ceperam
+capio	plup ind act 2nd sg	ceperas
+capio	plup ind act 3rd sg	ceperat
+capio	plup ind act 1st pl	ceperamus
+capio	plup ind act 2nd pl	ceperatis
+capio	plup ind act 3rd pl	ceperant
+capio	futperf ind act 1st sg	cepero
+capio	futperf ind act 2nd sg	ceperis
+capio	futperf ind act 3rd sg	ceperit
+capio	futperf ind act 1st pl	ceperimus
+capio	futperf ind act 2nd pl	ceperitis
+capio	futperf ind act 3rd pl	ceperint
+capio	perf subj act 1st sg	ceperim
+capio	perf subj act 2nd sg	ceperis
+capio	perf subj act 3rd sg	ceperit
+capio	perf subj act 1st pl	ceperimus
+capio	perf subj act 2nd pl	ceperitis
+capio	perf subj act 3rd pl	ceperint
+capio	plup subj act 1st sg	cepissem
+capio	plup subj act 2nd sg	cepisses
+capio	plup subj act 3rd sg	cepisset
+capio	plup subj act 1st pl	cepissemus
+capio	plup subj act 2nd pl	cepissetis
+capio	plup subj act 3rd pl	cepissent
+capio	perf inf act	cepisse
+capio	pres part act nom sg masc	capiens
+capio	pres part act gen sg masc	capientis
+capio	pres part act dat sg masc	capienti
+capio	pres part act acc sg masc	capientem
+capio	pres part act abl sg masc	capiente|capienti
+capio	pres part act nom pl masc	capientes
+capio	pres part act gen pl masc	capientium
+capio	pres part act nom pl neut	capientia
+capio	perf part pass nom sg masc	captus
+capio	perf part pass gen sg masc	capti
+capio	perf part pass dat sg masc	capto
+capio	perf part pass acc sg masc	captum
+capio	perf part pass abl sg masc	capto
+capio	perf part pass nom pl masc	capti
+capio	perf part pass gen pl masc	captorum
+capio	perf part pass dat pl masc	captis
+capio	perf part pass acc pl masc	captos
+capio	perf part pass abl pl masc	captis
+capio	perf part pass nom sg fem	capta
+capio	perf part pass nom pl neut	capta
+capio	fut part act nom sg masc	capturus
+capio	fut part act gen sg masc	capturi
+capio	fut part act dat sg masc	capturo
+capio	fut part act acc sg masc	capturum
+capio	fut part act abl sg masc	capturo
+capio	fut part act nom pl masc	capturi
+capio	fut part act gen pl masc	capturorum
+capio	fut part act dat pl masc	capturis
+capio	fut part act acc pl masc	capturos
+capio	fut part act abl pl masc	capturis
+capio	fut part act nom sg fem	captura
+capio	fut part act nom pl neut	captura
+capio	gerundive gen sg neut	capiendi
+capio	gerundive dat sg neut	capiendo
+capio	gerundive acc sg neut	capiendum
+capio	gerundive abl sg neut	capiendo
+capio	gerundive nom sg masc	capiendus
+capio	gerundive nom sg fem	capienda
+capio	supine acc sg	captum
+capio	supine abl sg	captu
+audio	pres ind act 1st sg	audio
+audio	pres ind act 2nd sg	audis
+audio	pres ind act 3rd sg	audit
+audio	pres ind act 1st pl	audimus
+audio	pres ind act 2nd pl	auditis
+audio	pres ind act 3rd pl	audiunt
+audio	imperf ind act 1st sg	audiebam
+audio	imperf ind act 2nd sg	audiebas
+audio	imperf ind act 3rd sg	audiebat
+audio	imperf ind act 1st pl	audiebamus
+audio	imperf ind act 2nd pl	audiebatis
+audio	imperf ind act 3rd pl	audiebant
+audio	fut ind act 1st sg	audiam
+audio	fut ind act 2nd sg	audies
+audio	fut ind act 3rd sg	audiet
+audio	fut ind act 1st pl	audiemus
+audio	fut ind act 2nd pl	audietis
+audio	fut ind act 3rd pl	audient
+audio	pres subj act 1st sg	audiam
+audio	pres subj act 2nd sg	audias
+audio	pres subj act 3rd sg	audiat
+audio	pres subj act 1st pl	audiamus
+audio	pres subj act 2nd pl	audiatis
+audio	pres subj act 3rd pl	audiant
+audio	imperf subj act 1st sg	audirem
+audio	imperf subj act 2nd sg	audires
+audio	imperf subj act 3rd sg	audiret
+audio	imperf subj act 1st pl	audiremus
+audio	imperf subj act 2nd pl	audiretis
+audio	imperf subj act 3rd pl	audirent
+audio	imperat act 2nd sg	audi
+audio	imperat act 2nd pl	audite
+audio	imperat act 2nd sg	audito
+audio	imperat act 3rd sg	audito
+audio	imperat act 2nd pl	auditote
+audio	imperat act 3rd pl	audiunto
+audio	pres inf act	audire
+audio	pres ind pass 1st sg	audior
+audio	pres ind pass 2nd sg	audiris|audire
+audio	pres ind pass 3rd sg	auditur
+audio	pres ind pass 1st pl	audimur
+audio	pres ind pass 2nd pl	audimini
+audio	pres ind pass 3rd pl	audiuntur
+audio	imperf ind pass 1st sg	audiebar
+audio	imperf ind pass 2nd sg	audiebaris|audiebare
+audio	imperf ind pass 3rd sg	audiebatur
+audio	imperf ind pass 1st pl	audiebamur
+audio	imperf ind pass 2nd pl	audiebamini
+audio	imperf ind pass 3rd pl	audiebantur
+audio	fut ind pass 1st sg	audiar
+audio	fut ind pass 2nd sg	audieris|audiere
+audio	fut ind pass 3rd sg	audietur
+audio	fut ind pass 1st pl	audiemur
+audio	fut ind pass 2nd pl	audiemini
+audio	fut ind pass 3rd pl	audientur
+audio	pres subj pass 1st sg	audiar
+audio	pres subj pass 2nd sg	audiaris|audiare
+audio	pres subj pass 3rd sg	audiatur
+audio	pres subj pass 1st pl	audiamur
+audio	pres subj pass 2nd pl	audiamini
+audio	pres subj pass 3rd pl	audiantur
+audio	imperf subj pass 1st sg	audirer
+audio	imperf subj pass 2nd sg	audireris|audirere
+audio	imperf subj pass 3rd sg	audiretur
+audio	imperf subj pass 1st pl	audiremur
+audio	imperf subj pass 2nd pl	audiremini
+audio	imperf subj pass 3rd pl	audirentur
+audio	imperat pass 2nd sg	audire
+audio	imperat pass 2nd pl	audimini
+audio	imperat pass 2nd sg	auditor
+audio	imperat pass 3rd sg	auditor
+audio	imperat pass 3rd pl	audiuntor
+audio	pres inf pass	audiri
+audio	perf ind act 1st sg	audivi
+audio	perf ind act 2nd sg	audivisti
+audio	perf ind act 3rd sg	audivit
+audio	perf ind act 1st pl	audivimus
+audio	perf ind act 2nd pl	audivistis
+audio	perf ind act 3rd pl	audiverunt|audivere
+audio	plup ind act 1st sg	audiveram
+audio	plup ind act 2nd sg	audiveras
+audio	plup ind act 3rd sg	audiverat
+audio	plup ind act 1st pl	audiveramus
+audio	plup ind act 2nd pl	audiveratis
+audio	plup ind act 3rd pl	audiverant
+audio	futperf ind act 1st sg	audivero
+audio	futperf ind act 2nd sg	audiveris
+audio	futperf ind act 3rd sg	audiverit
+audio	futperf ind act 1st pl	audiverimus
+audio	futperf ind act 2nd pl	audiveritis
+audio	futperf ind act 3rd pl	audiverint
+audio	perf subj act 1st sg	audiverim
+audio	perf subj act 2nd sg	audiveris
+audio	perf subj act 3rd sg	audiverit
+audio	perf subj act 1st pl	audiverimus
+audio	perf subj act 2nd pl	audiveritis
+audio	perf subj act 3rd pl	audiverint
+audio	plup subj act 1st sg	audivissem
+audio	plup subj act 2nd sg	audivisses
+audio	plup subj act 3rd sg	audivisset
+audio	plup subj act 1st pl	audivissemus
+audio	plup subj act 2nd pl	audivissetis
+audio	plup subj act 3rd pl	audivissent
+audio	perf inf act	audivisse
+audio	pres part act nom sg masc	audiens
+audio	pres part act gen sg masc	audientis
+audio	pres part act dat sg masc	audienti
+audio	pres part act acc sg masc	audientem
+audio	pres part act abl sg masc	audiente|audienti
+audio	pres part act nom pl masc	audientes
+audio	pres part act gen pl masc	audientium
+audio	pres part act nom pl neut	audientia
+audio	perf part pass nom sg masc	auditus
+audio	perf part pass gen sg masc	auditi
+audio	perf part pass dat sg masc	audito
+audio	perf part pass acc sg masc	auditum
+audio	perf part pass abl sg masc	audito
+audio	perf part pass nom pl masc	auditi
+audio	perf part pass gen pl masc	auditorum
+audio	perf part pass dat pl masc	auditis
+audio	perf part pass acc pl masc	auditos
+audio	perf part pass abl pl masc	auditis
+audio	perf part pass nom sg fem	audita
+audio	perf part pass nom pl neut	audita
+audio	fut part act nom sg masc	auditurus
+audio	fut part act gen sg masc	audituri
+audio	fut part act dat sg masc	audituro
+audio	fut part act acc sg masc	auditurum
+audio	fut part act abl sg masc	audituro
+audio	fut part act nom pl masc	audituri
+audio	fut part act gen pl masc	auditurorum
+audio	fut part act dat pl masc	audituris
+audio	fut part act acc pl masc	audituros
+audio	fut part act abl pl masc	audituris
+audio	fut part act nom sg fem	auditura
+audio	fut part act nom pl neut	auditura
+audio	gerundive gen sg neut	audiendi
+audio	gerundive dat sg neut	audiendo
+audio	gerundive acc sg neut	audiendum
+audio	gerundive abl sg neut	audiendo
+audio	gerundive nom sg masc	audiendus
+audio	gerundive nom sg fem	audienda
+audio	supine acc sg	auditum
+audio	supine abl sg	auditu
+miror	pres ind dep 1st sg	miror
+miror	pres ind dep 2nd sg	miraris|mirare
+miror	pres ind dep 3rd sg	miratur
+miror	pres ind dep 1st pl	miramur
+miror	pres ind dep 2nd pl	miramini
+miror	pres ind dep 3rd pl	mirantur
+miror	imperf ind dep 1st sg	mirabar
+miror	imperf ind dep 2nd sg	mirabaris|mirabare
+miror	imperf ind dep 3rd sg	mirabatur
+miror	imperf ind dep 1st pl	mirabamur
+miror	imperf ind dep 2nd pl	mirabamini
+miror	imperf ind dep 3rd pl	mirabantur
+miror	fut ind dep 1st sg	mirabor
+miror	fut ind dep 2nd sg	miraberis|mirabere
+miror	fut ind dep 3rd sg	mirabitur
+miror	fut ind dep 1st pl	mirabimur
+miror	fut ind dep 2nd pl	mirabimini
+miror	fut ind dep 3rd pl	mirabuntur
+miror	pres subj dep 1st sg	mirer
+miror	pres subj dep 2nd sg	mireris|mirere
+miror	pres subj dep 3rd sg	miretur
+miror	pres subj dep 1st pl	miremur
+miror	pres subj dep 2nd pl	miremini
+miror	pres subj dep 3rd pl	mirentur
+miror	imperf subj dep 1st sg	mirarer
+miror	imperf subj dep 2nd sg	mirareris|mirarere
+miror	imperf subj dep 3rd sg	miraretur
+miror	imperf subj dep 1st pl	miraremur
+miror	imperf subj dep 2nd pl	miraremini
+miror	imperf subj dep 3rd pl	mirarentur
+miror	imperat dep 2nd sg	mirare
+miror	imperat dep 2nd pl	miramini
+miror	imperat dep 2nd sg	mirator
+miror	imperat dep 3rd sg	mirator
+miror	imperat dep 3rd pl	mirantor
+miror	pres inf dep	mirari
+miror	pres part act nom sg masc	mirans
+miror	pres part act gen sg masc	mirantis
+miror	pres part act dat sg masc	miranti
+miror	pres part act acc sg masc	mirantem
+miror	pres part act abl sg masc	mirante|miranti
+miror	pres part act nom pl masc	mirantes
+miror	pres part act gen pl masc	mirantium
+miror	pres part act nom pl neut	mirantia
+miror	perf part dep nom sg masc	miratus
+miror	perf part dep gen sg masc	mirati
+miror	perf part dep dat sg masc	mirato
+miror	perf part dep acc sg masc	miratum
+miror	perf part dep abl sg masc	mirato
+miror	perf part dep nom pl masc	mirati
+miror	perf part dep gen pl masc	miratorum
+miror	perf part dep dat pl masc	miratis
+miror	perf part dep acc pl masc	miratos
+miror	perf part dep abl pl masc	miratis
+miror	perf part dep nom sg fem	mirata
+miror	perf part dep nom pl neut	mirata
+miror	fut part act nom sg masc	miraturus
+miror	fut part act gen sg masc	miraturi
+miror	fut part act dat sg masc	miraturo
+miror	fut part act acc sg masc	miraturum
+miror	fut part act abl sg masc	miraturo
+miror	fut part act nom pl masc	miraturi
+miror	fut part act gen pl masc	miraturorum
+miror	fut part act dat pl masc	miraturis
+miror	fut part act acc pl masc	miraturos
+miror	fut part act abl pl masc	miraturis
+miror	fut part act nom sg fem	miratura
+miror	fut part act nom pl neut	miratura
+miror	gerundive gen sg neut	mirandi
+miror	gerundive dat sg neut	mirando
+miror	gerundive acc sg neut	mirandum
+miror	gerundive abl sg neut	mirando
+miror	gerundive nom sg masc	mirandus
+miror	gerundive nom sg fem	miranda
+vereor	pres ind dep 1st sg	vereor
+vereor	pres ind dep 2nd sg	vereris|verere
+vereor	pres ind dep 3rd sg	veretur
+vereor	pres ind dep 1st pl	veremur
+vereor	pres ind dep 2nd pl	veremini
+vereor	pres ind dep 3rd pl	verentur
+vereor	imperf ind dep 1st sg	verebar
+vereor	imperf ind dep 2nd sg	verebaris|verebare
+vereor	imperf ind dep 3rd sg	verebatur
+vereor	imperf ind dep 1st pl	verebamur
+vereor	imperf ind dep 2nd pl	verebamini
+vereor	imperf ind dep 3rd pl	verebantur
+vereor	fut ind dep 1st sg	verebor
+vereor	fut ind dep 2nd sg	vereberis|verebere
+vereor	fut ind dep 3rd sg	verebitur
+vereor	fut ind dep 1st pl	verebimur
+vereor	fut ind dep 2nd pl	verebimini
+vereor	fut ind dep 3rd pl	verebuntur
+vereor	pres subj dep 1st sg	verear
+vereor	pres subj dep 2nd sg	verearis|vereare
+vereor	pres subj dep 3rd sg	vereatur
+vereor	pres subj dep 1st pl	vereamur
+vereor	pres subj dep 2nd pl	vereamini
+vereor	pres subj dep 3rd pl	vereantur
+vereor	imperf subj dep 1st sg	vererer
+vereor	imperf subj dep 2nd sg	verereris|vererere
+vereor	imperf subj dep 3rd sg	vereretur
+vereor	imperf subj dep 1st pl	vereremur
+vereor	imperf subj dep 2nd pl	vereremini
+vereor	imperf subj dep 3rd pl	vererentur
+vereor	imperat dep 2nd sg	verere
+vereor	imperat dep 2nd pl	veremini
+vereor	imperat dep 2nd sg	veretor
+vereor	imperat dep 3rd sg	veretor
+vereor	imperat dep 3rd pl	verentor
+vereor	pres inf dep	vereri
+vereor	pres part act nom sg masc	verens
+vereor	pres part act gen sg masc	verentis
+vereor	pres part act dat sg masc	verenti
+vereor	pres part act acc sg masc	verentem
+vereor	pres part act abl sg masc	verente|verenti
+vereor	pres part act nom pl masc	verentes
+vereor	pres part act gen pl masc	verentium
+vereor	pres part act nom pl neut	verentia
+vereor	perf part dep nom sg masc	veritus
+vereor	perf part dep gen sg masc	veriti
+vereor	perf part dep dat sg masc	verito
+vereor	perf part dep acc sg masc	veritum
+vereor	perf part dep abl sg masc	verito
+vereor	perf part dep nom pl masc	veriti
+vereor	perf part dep gen pl masc	veritorum
+vereor	perf part dep dat pl masc	veritis
+vereor	perf part dep acc pl masc	veritos
+vereor	perf part dep abl pl masc	veritis
+vereor	perf part dep nom sg fem	verita
+vereor	perf part dep nom pl neut	verita
+vereor	fut part act nom sg masc	veriturus
+vereor	fut part act gen sg masc	verituri
+vereor	fut part act dat sg masc	verituro
+vereor	fut part act acc sg masc	veriturum
+vereor	fut part act abl sg masc	verituro
+vereor	fut part act nom pl masc	verituri
+vereor	fut part act gen pl masc	veriturorum
+vereor	fut part act dat pl masc	verituris
+vereor	fut part act acc pl masc	verituros
+vereor	fut part act abl pl masc	verituris
+vereor	fut part act nom sg fem	veritura
+vereor	fut part act nom pl neut	veritura
+vereor	gerundive gen sg neut	verendi
+vereor	gerundive dat sg neut	verendo
+vereor	gerundive acc sg neut	verendum
+vereor	gerundive abl sg neut	verendo
+vereor	gerundive nom sg masc	verendus
+vereor	gerundive nom sg fem	verenda
+sequor	pres ind dep 1st sg	sequor
+sequor	pres ind dep 2nd sg	sequeris|sequere
+sequor	pres ind dep 3rd sg	sequitur
+sequor	pres ind dep 1st pl	sequimur
+sequor	pres ind dep 2nd pl	sequimini
+sequor	pres ind dep 3rd pl	sequuntur
+sequor	imperf ind dep 1st sg	sequebar
+sequor	imperf ind dep 2nd sg	sequebaris|sequebare
+sequor	imperf ind dep 3rd sg	sequebatur
+sequor	imperf ind dep 1st pl	sequebamur
+sequor	imperf ind dep 2nd pl	sequebamini
+sequor	imperf ind dep 3rd pl	sequebantur
+sequor	fut ind dep 1st sg	sequar
+sequor	fut ind dep 2nd sg	sequeris|sequere
+sequor	fut ind dep 3rd sg	sequetur
+sequor	fut ind dep 1st pl	sequemur
+sequor	fut ind dep 2nd pl	sequemini
+sequor	fut ind dep 3rd pl	sequentur
+sequor	pres subj dep 1st sg	sequar
+sequor	pres subj dep 2nd sg	sequaris|sequare
+sequor	pres subj dep 3rd sg	sequatur
+sequor	pres subj dep 1st pl	sequamur
+sequor	pres subj dep 2nd pl	sequamini
+sequor	pres subj dep 3rd pl	sequantur
+sequor	imperf subj dep 1st sg	sequerer
+sequor	imperf subj dep 2nd sg	sequereris|sequerere
+sequor	imperf subj dep 3rd sg	sequeretur
+sequor	imperf subj dep 1st pl	sequeremur
+sequor	imperf subj dep 2nd pl	sequeremini
+sequor	imperf subj dep 3rd pl	sequerentur
+sequor	imperat dep 2nd sg	sequere
+sequor	imperat dep 2nd pl	sequimini
+sequor	imperat dep 2nd sg	sequitor
+sequor	imperat dep 3rd sg	sequitor
+sequor	imperat dep 3rd pl	sequuntor
+sequor	pres inf dep	sequi
+sequor	pres part act nom sg masc	sequens
+sequor	pres part act gen sg masc	sequentis
+sequor	pres part act dat sg masc	sequenti
+sequor	pres part act acc sg masc	sequentem
+sequor	pres part act abl sg masc	sequente|sequenti
+sequor	pres part act nom pl masc	sequentes
+sequor	pres part act gen pl masc	sequentium
+sequor	pres part act nom pl neut	sequentia
+sequor	perf part dep nom sg masc	secutus
+sequor	perf part dep gen sg masc	secuti
+sequor	perf part dep dat sg masc	secuto
+sequor	perf part dep acc sg masc	secutum
+sequor	perf part dep abl sg masc	secuto
+sequor	perf part dep nom pl masc	secuti
+sequor	perf part dep gen pl masc	secutorum
+sequor	perf part dep dat pl masc	secutis
+sequor	perf part dep acc pl masc	secutos
+sequor	perf part dep abl pl masc	secutis
+sequor	perf part dep nom sg fem	secuta
+sequor	perf part dep nom pl neut	secuta
+sequor	fut part act nom sg masc	secuturus
+sequor	fut part act gen sg masc	secuturi
+sequor	fut part act dat sg masc	secuturo
+sequor	fut part act acc sg masc	secuturum
+sequor	fut part act abl sg masc	secuturo
+sequor	fut part act nom pl masc	secuturi
+sequor	fut part act gen pl masc	secuturorum
+sequor	fut part act dat pl masc	secuturis
+sequor	fut part act acc pl masc	secuturos
+sequor	fut part act abl pl masc	secuturis
+sequor	fut part act nom sg fem	secutura
+sequor	fut part act nom pl neut	secutura
+sequor	gerundive gen sg neut	sequendi
+sequor	gerundive dat sg neut	sequendo
+sequor	gerundive acc sg neut	sequendum
+sequor	gerundive abl sg neut	sequendo
+sequor	gerundive nom sg masc	sequendus
+sequor	gerundive nom sg fem	sequenda
+partior	pres ind dep 1st sg	partior
+partior	pres ind dep 2nd sg	partiris|partire
+partior	pres ind dep 3rd sg	partitur
+partior	pres ind dep 1st pl	partimur
+partior	pres ind dep 2nd pl	partimini
+partior	pres ind dep 3rd pl	partiuntur
+partior	imperf ind dep 1st sg	partiebar
+partior	imperf ind dep 2nd sg	partiebaris|partiebare
+partior	imperf ind dep 3rd sg	partiebatur
+partior	imperf ind dep 1st pl	partiebamur
+partior	imperf ind dep 2nd pl	partiebamini
+partior	imperf ind dep 3rd pl	partiebantur
+partior	fut ind dep 1st sg	partiar
+partior	fut ind dep 2nd sg	partieris|partiere
+partior	fut ind dep 3rd sg	partietur
+partior	fut ind dep 1st pl	partiemur
+partior	fut ind dep 2nd pl	partiemini
+partior	fut ind dep 3rd pl	partientur
+partior	pres subj dep 1st sg	partiar
+partior	pres subj dep 2nd sg	partiaris|partiare
+partior	pres subj dep 3rd sg	partiatur
+partior	pres subj dep 1st pl	partiamur
+partior	pres subj dep 2nd pl	partiamini
+partior	pres subj dep 3rd pl	partiantur
+partior	imperf subj dep 1st sg	partirer
+partior	imperf subj dep 2nd sg	partireris|partirere
+partior	imperf subj dep 3rd sg	partiretur
+partior	imperf subj dep 1st pl	partiremur
+partior	imperf subj dep 2nd pl	partiremini
+partior	imperf subj dep 3rd pl	partirentur
+partior	imperat dep 2nd sg	partire
+partior	imperat dep 2nd pl	partimini
+partior	imperat dep 2nd sg	partitor
+partior	imperat dep 3rd sg	partitor
+partior	imperat dep 3rd pl	partiuntor
+partior	pres inf dep	partiri
+partior	pres part act nom sg masc	partiens
+partior	pres part act gen sg masc	partientis
+partior	pres part act dat sg masc	partienti
+partior	pres part act acc sg masc	partientem
+partior	pres part act abl sg masc	partiente|partienti
+partior	pres part act nom pl masc	partientes
+partior	pres part act gen pl masc	partientium
+partior	pres part act nom pl neut	partientia
+partior	perf part dep nom sg masc	partitus
+partior	perf part dep gen sg masc	partiti
+partior	perf part dep dat sg masc	partito
+partior	perf part dep acc sg masc	partitum
+partior	perf part dep abl sg masc	partito
+partior	perf part dep nom pl masc	partiti
+partior	perf part dep gen pl masc	partitorum
+partior	perf part dep dat pl masc	partitis
+partior	perf part dep acc pl masc	partitos
+partior	perf part dep abl pl masc	partitis
+partior	perf part dep nom sg fem	partita
+partior	perf part dep nom pl neut	partita
+partior	fut part act nom sg masc	partiturus
+partior	fut part act gen sg masc	partituri
+partior	fut part act dat sg masc	partituro
+partior	fut part act acc sg masc	partiturum
+partior	fut part act abl sg masc	partituro
+partior	fut part act nom pl masc	partituri
+partior	fut part act gen pl masc	partiturorum
+partior	fut part act dat pl masc	partituris
+partior	fut part act acc pl masc	partituros
+partior	fut part act abl pl masc	partituris
+partior	fut part act nom sg fem	partitura
+partior	fut part act nom pl neut	partitura
+partior	gerundive gen sg neut	partiendi
+partior	gerundive dat sg neut	partiendo
+partior	gerundive acc sg neut	partiendum
+partior	gerundive abl sg neut	partiendo
+partior	gerundive nom sg masc	partiendus
+partior	gerundive nom sg fem	partienda
+sum	pres ind act 1st sg	sum
+sum	pres ind act 2nd sg	es
+sum	pres ind act 3rd sg	est
+sum	pres ind act 1st pl	sumus
+sum	pres ind act 2nd pl	estis
+sum	pres ind act 3rd pl	sunt
+sum	imperf ind act 1st sg	eram
+sum	imperf ind act 2nd sg	eras
+sum	imperf ind act 3rd sg	erat
+sum	imperf ind act 1st pl	eramus
+sum	imperf ind act 2nd pl	eratis
+sum	imperf ind act 3rd pl	erant
+sum	fut ind act 1st sg	ero
+sum	fut ind act 2nd sg	eris
+sum	fut ind act 3rd sg	erit
+sum	fut ind act 1st pl	erimus
+sum	fut ind act 2nd pl	eritis
+sum	fut ind act 3rd pl	erunt
+sum	pres subj act 1st sg	sim
+sum	pres subj act 2nd sg	sis
+sum	pres subj act 3rd sg	sit
+sum	pres subj act 1st pl	simus
+sum	pres subj act 2nd pl	sitis
+sum	pres subj act 3rd pl	sint
+sum	imperf subj act 1st sg	essem
+sum	imperf subj act 2nd sg	esses
+sum	imperf subj act 3rd sg	esset
+sum	imperf subj act 1st pl	essemus
+sum	imperf subj act 2nd pl	essetis
+sum	imperf subj act 3rd pl	essent
+sum	perf ind act 1st sg	fui
+sum	perf ind act 2nd sg	fuisti
+sum	perf ind act 3rd sg	fuit
+sum	perf ind act 1st pl	fuimus
+sum	perf ind act 2nd pl	fuistis
+sum	perf ind act 3rd pl	fuerunt|fuere
+sum	plup ind act 1st sg	fueram
+sum	plup ind act 2nd sg	fueras
+sum	plup ind act 3rd sg	fuerat
+sum	plup ind act 1st pl	fueramus
+sum	plup ind act 2nd pl	fueratis
+sum	plup ind act 3rd pl	fuerant
+sum	futperf ind act 1st sg	fuero
+sum	futperf ind act 2nd sg	fueris
+sum	futperf ind act 3rd sg	fuerit
+sum	futperf ind act 1st pl	fuerimus
+sum	futperf ind act 2nd pl	fueritis
+sum	futperf ind act 3rd pl	fuerint
+sum	perf subj act 1st sg	fuerim
+sum	perf subj act 2nd sg	fueris
+sum	perf subj act 3rd sg	fuerit
+sum	perf subj act 1st pl	fuerimus
+sum	perf subj act 2nd pl	fueritis
+sum	perf subj act 3rd pl	fuerint
+sum	plup subj act 1st sg	fuissem
+sum	plup subj act 2nd sg	fuisses
+sum	plup subj act 3rd sg	fuisset
+sum	plup subj act 1st pl	fuissemus
+sum	plup subj act 2nd pl	fuissetis
+sum	plup subj act 3rd pl	fuissent
+sum	perf inf act	fuisse
+sum	pres inf act	esse
+sum	imperat act 2nd sg	es
+sum	imperat act 2nd pl	este
+sum	imperat act 2nd sg	esto
+sum	imperat act 3rd sg	esto
+sum	imperat act 2nd pl	estote
+sum	imperat act 3rd pl	sunto
+sum	fut part act nom sg masc	futurus
+sum	fut part act gen sg masc	futuri
+sum	fut part act dat sg masc	futuro
+sum	fut part act acc sg masc	futurum
+sum	fut part act abl sg masc	futuro
+sum	fut part act nom pl masc	futuri
+sum	fut part act gen pl masc	futurorum
+sum	fut part act dat pl masc	futuris
+sum	fut part act acc pl masc	futuros
+sum	fut part act abl pl masc	futuris
+sum	fut part act nom sg fem	futura
+sum	fut part act nom pl neut	futura
+possum	pres ind act 1st sg	possum
+possum	pres ind act 2nd sg	potes
+possum	pres ind act 3rd sg	potest
+possum	pres ind act 1st pl	possumus
+possum	pres ind act 2nd pl	potestis
+possum	pres ind act 3rd pl	possunt
+possum	imperf ind act 1st sg	poteram
+possum	imperf ind act 2nd sg	poteras
+possum	imperf ind act 3rd sg	poterat
+possum	imperf ind act 1st pl	poteramus
+possum	imperf ind act 2nd pl	poteratis
+possum	imperf ind act 3rd pl	poterant
+possum	fut ind act 1st sg	potero
+possum	fut ind act 2nd sg	poteris
+possum	fut ind act 3rd sg	poterit
+possum	fut ind act 1st pl	poterimus
+possum	fut ind act 2nd pl	poteritis
+possum	fut ind act 3rd pl	poterunt
+possum	pres subj act 1st sg	possim
+possum	pres subj act 2nd sg	possis
+possum	pres subj act 3rd sg	possit
+possum	pres subj act 1st pl	possimus
+possum	pres subj act 2nd pl	possitis
+possum	pres subj act 3rd pl	possint
+possum	imperf subj act 1st sg	possem
+possum	imperf subj act 2nd sg	posses
+possum	imperf subj act 3rd sg	posset
+possum	imperf subj act 1st pl	possemus
+possum	imperf subj act 2nd pl	possetis
+possum	imperf subj act 3rd pl	possent
+possum	perf ind act 1st sg	potui
+possum	perf ind act 2nd sg	potuisti
+possum	perf ind act 3rd sg	potuit
+possum	perf ind act 1st pl	potuimus
+possum	perf ind act 2nd pl	potuistis
+possum	perf ind act 3rd pl	potuerunt|potuere
+possum	plup ind act 1st sg	potueram
+possum	plup ind act 2nd sg	potueras
+possum	plup ind act 3rd sg	potuerat
+possum	plup ind act 1st pl	potueramus
+possum	plup ind act 2nd pl	potueratis
+possum	plup ind act 3rd pl	potuerant
+possum	futperf ind act 1st sg	potuero
+possum	futperf ind act 2nd sg	potueris
+possum	futperf ind act 3rd sg	potuerit
+possum	futperf ind act 1st pl	potuerimus
+possum	futperf ind act 2nd pl	potueritis
+possum	futperf ind act 3rd pl	potuerint
+possum	perf subj act 1st sg	potuerim
+possum	perf subj act 2nd sg	potueris
+possum	perf subj act 3rd sg	potuerit
+possum	perf subj act 1st pl	potuerimus
+possum	perf subj act 2nd pl	potueritis
+possum	perf subj act 3rd pl	potuerint
+possum	plup subj act 1st sg	potuissem
+possum	plup subj act 2nd sg	potuisses
+possum	plup subj act 3rd sg	potuisset
+possum	plup subj act 1st pl	potuissemus
+possum	plup subj act 2nd pl	potuissetis
+possum	plup subj act 3rd pl	potuissent
+possum	perf inf act	potuisse
+possum	pres inf act	posse
+volo	pres ind act 1st sg	volo
+volo	pres ind act 2nd sg	vis
+volo	pres ind act 3rd sg	vult
+volo	pres ind act 1st pl	volumus
+volo	pres ind act 2nd pl	vultis
+volo	pres ind act 3rd pl	volunt
+volo	imperf ind act 1st sg	volebam
+volo	imperf ind act 2nd sg	volebas
+volo	imperf ind act 3rd sg	volebat
+volo	imperf ind act 1st pl	volebamus
+volo	imperf ind act 2nd pl	volebatis
+volo	imperf ind act 3rd pl	volebant
+volo	fut ind act 1st sg	volam
+volo	fut ind act 2nd sg	voles
+volo	fut ind act 3rd sg	volet
+volo	fut ind act 1st pl	volemus
+volo	fut ind act 2nd pl	voletis
+volo	fut ind act 3rd pl	volent
+volo	pres subj act 1st sg	velim
+volo	pres subj act 2nd sg	velis
+volo	pres subj act 3rd sg	velit
+volo	pres subj act 1st pl	velimus
+volo	pres subj act 2nd pl	velitis
+volo	pres subj act 3rd pl	velint
+volo	imperf subj act 1st sg	vellem
+volo	imperf subj act 2nd sg	velles
+volo	imperf subj act 3rd sg	vellet
+volo	imperf subj act 1st pl	vellemus
+volo	imperf subj act 2nd pl	velletis
+volo	imperf subj act 3rd pl	vellent
+volo	perf ind act 1st sg	volui
+volo	perf ind act 2nd sg	voluisti
+volo	perf ind act 3rd sg	voluit
+volo	perf ind act 1st pl	voluimus
+volo	perf ind act 2nd pl	voluistis
+volo	perf ind act 3rd pl	voluerunt|voluere
+volo	plup ind act 1st sg	volueram
+volo	plup ind act 2nd sg	volueras
+volo	plup ind act 3rd sg	voluerat
+volo	plup ind act 1st pl	volueramus
+volo	plup ind act 2nd pl	volueratis
+volo	plup ind act 3rd pl	voluerant
+volo	futperf ind act 1st sg	voluero
+volo	futperf ind act 2nd sg	volueris
+volo	futperf ind act 3rd sg	voluerit
+volo	futperf ind act 1st pl	voluerimus
+volo	futperf ind act 2nd pl	volueritis
+volo	futperf ind act 3rd pl	voluerint
+volo	perf subj act 1st sg	voluerim
+volo	perf subj act 2nd sg	volueris
+volo	perf subj act 3rd sg	voluerit
+volo	perf subj act 1st pl	voluerimus
+volo	perf subj act 2nd pl	volueritis
+volo	perf subj act 3rd pl	voluerint
+volo	plup subj act 1st sg	voluissem
+volo	plup subj act 2nd sg	voluisses
+volo	plup subj act 3rd sg	voluisset
+volo	plup subj act 1st pl	voluissemus
+volo	plup subj act 2nd pl	voluissetis
+volo	plup subj act 3rd pl	voluissent
+volo	perf inf act	voluisse
+volo	pres inf act	velle
+volo	pres part act nom sg masc	volens
+volo	pres part act gen sg masc	volentis
+volo	pres part act dat sg masc	volenti
+volo	pres part act acc sg masc	volentem
+volo	pres part act abl sg masc	volente|volenti
+volo	pres part act nom pl masc	volentes
+volo	pres part act gen pl masc	volentium
+volo	pres part act nom pl neut	volentia
+nolo	pres ind act 1st sg	nolo
+nolo	pres ind act 1st pl	nolumus
+nolo	pres ind act 3rd pl	nolunt
+nolo	imperf ind act 1st sg	nolebam
+nolo	imperf ind act 2nd sg	nolebas
+nolo	imperf ind act 3rd sg	nolebat
+nolo	imperf ind act 1st pl	nolebamus
+nolo	imperf ind act 2nd pl	nolebatis
+nolo	imperf ind act 3rd pl	nolebant
+nolo	fut ind act 1st sg	nolam
+nolo	fut ind act 2nd sg	noles
+nolo	fut ind act 3rd sg	nolet
+nolo	fut ind act 1st pl	nolemus
+nolo	fut ind act 2nd pl	noletis
+nolo	fut ind act 3rd pl	nolent
+nolo	pres subj act 1st sg	nolim
+nolo	pres subj act 2nd sg	nolis
+nolo	pres subj act 3rd sg	nolit
+nolo	pres subj act 1st pl	nolimus
+nolo	pres subj act 2nd pl	nolitis
+nolo	pres subj act 3rd pl	nolint
+nolo	imperf subj act 1st sg	nollem
+nolo	imperf subj act 2nd sg	nolles
+nolo	imperf subj act 3rd sg	nollet
+nolo	imperf subj act 1st pl	nollemus
+nolo	imperf subj act 2nd pl	nolletis
+nolo	imperf subj act 3rd pl	nollent
+nolo	perf ind act 1st sg	nolui
+nolo	perf ind act 2nd sg	noluisti
+nolo	perf ind act 3rd sg	noluit
+nolo	perf ind act 1st pl	noluimus
+nolo	perf ind act 2nd pl	noluistis
+nolo	perf ind act 3rd pl	noluerunt|noluere
+nolo	plup ind act 1st sg	nolueram
+nolo	plup ind act 2nd sg	nolueras
+nolo	plup ind act 3rd sg	noluerat
+nolo	plup ind act 1st pl	nolueramus
+nolo	plup ind act 2nd pl	nolueratis
+nolo	plup ind act 3rd pl	noluerant
+nolo	futperf ind act 1st sg	noluero
+nolo	futperf ind act 2nd sg	nolueris
+nolo	futperf ind act 3rd sg	noluerit
+nolo	futperf ind act 1st pl	noluerimus
+nolo	futperf ind act 2nd pl	nolueritis
+nolo	futperf ind act 3rd pl	noluerint
+nolo	perf subj act 1st sg	noluerim
+nolo	perf subj act 2nd sg	nolueris
+nolo	perf subj act 3rd sg	noluerit
+nolo	perf subj act 1st pl	noluerimus
+nolo	perf subj act 2nd pl	nolueritis
+nolo	perf subj act 3rd pl	noluerint
+nolo	plup subj act 1st sg	noluissem
+nolo	plup subj act 2nd sg	noluisses
+nolo	plup subj act 3rd sg	noluisset
+nolo	plup subj act 1st pl	noluissemus
+nolo	plup subj act 2nd pl	noluissetis
+nolo	plup subj act 3rd pl	noluissent
+nolo	perf inf act	noluisse
+nolo	pres inf act	nolle
+nolo	imperat act 2nd sg	noli
+nolo	imperat act 2nd pl	nolite
+malo	pres ind act 1st sg	malo
+malo	pres ind act 2nd sg	mavis
+malo	pres ind act 3rd sg	mavult
+malo	pres ind act 1st pl	malumus
+malo	pres ind act 2nd pl	mavultis
+malo	pres ind act 3rd pl	malunt
+malo	imperf ind act 1st sg	malebam
+malo	imperf ind act 2nd sg	malebas
+malo	imperf ind act 3rd sg	malebat
+malo	imperf ind act 1st pl	malebamus
+malo	imperf ind act 2nd pl	malebatis
+malo	imperf ind act 3rd pl	malebant
+malo	fut ind act 1st sg	malam
+malo	fut ind act 2nd sg	males
+malo	fut ind act 3rd sg	malet
+malo	fut ind act 1st pl	malemus
+malo	fut ind act 2nd pl	maletis
+malo	fut ind act 3rd pl	malent
+malo	pres subj act 1st sg	malim
+malo	pres subj act 2nd sg	malis
+malo	pres subj act 3rd sg	malit
+malo	pres subj act 1st pl	malimus
+malo	pres subj act 2nd pl	malitis
+malo	pres subj act 3rd pl	malint
+malo	imperf subj act 1st sg	mallem
+malo	imperf subj act 2nd sg	malles
+malo	imperf subj act 3rd sg	mallet
+malo	imperf subj act 1st pl	mallemus
+malo	imperf subj act 2nd pl	malletis
+malo	imperf subj act 3rd pl	mallent
+malo	perf ind act 1st sg	malui
+malo	perf ind act 2nd sg	maluisti
+malo	perf ind act 3rd sg	maluit
+malo	perf ind act 1st pl	maluimus
+malo	perf ind act 2nd pl	maluistis
+malo	perf ind act 3rd pl	maluerunt|maluere
+malo	plup ind act 1st sg	malueram
+malo	plup ind act 2nd sg	malueras
+malo	plup ind act 3rd sg	maluerat
+malo	plup ind act 1st pl	malueramus
+malo	plup ind act 2nd pl	malueratis
+malo	plup ind act 3rd pl	maluerant
+malo	futperf ind act 1st sg	maluero
+malo	futperf ind act 2nd sg	malueris
+malo	futperf ind act 3rd sg	maluerit
+malo	futperf ind act 1st pl	maluerimus
+malo	futperf ind act 2nd pl	malueritis
+malo	futperf ind act 3rd pl	maluerint
+malo	perf subj act 1st sg	maluerim
+malo	perf subj act 2nd sg	malueris
+malo	perf subj act 3rd sg	maluerit
+malo	perf subj act 1st pl	maluerimus
+malo	perf subj act 2nd pl	malueritis
+malo	perf subj act 3rd pl	maluerint
+malo	plup subj act 1st sg	maluissem
+malo	plup subj act 2nd sg	maluisses
+malo	plup subj act 3rd sg	maluisset
+malo	plup subj act 1st pl	maluissemus
+malo	plup subj act 2nd pl	maluissetis
+malo	plup subj act 3rd pl	maluissent
+malo	perf inf act	maluisse
+malo	pres inf act	malle
+fero	pres ind act 1st sg	fero
+fero	pres ind act 2nd sg	fers
+fero	pres ind act 3rd sg	fert
+fero	pres ind act 1st pl	ferimus
+fero	pres ind act 2nd pl	fertis
+fero	pres ind act 3rd pl	ferunt
+fero	pres ind pass 1st sg	feror
+fero	pres ind pass 2nd sg	ferris|ferre
+fero	pres ind pass 3rd sg	fertur
+fero	pres ind pass 1st pl	ferimur
+fero	pres ind pass 2nd pl	ferimini
+fero	pres ind pass 3rd pl	feruntur
+fero	imperf ind act 1st sg	ferebam
+fero	imperf ind act 2nd sg	ferebas
+fero	imperf ind act 3rd sg	ferebat
+fero	imperf ind act 1st pl	ferebamus
+fero	imperf ind act 2nd pl	ferebatis
+fero	imperf ind act 3rd pl	ferebant
+fero	imperf ind pass 1st sg	ferebar
+fero	imperf ind pass 2nd sg	ferebaris|ferebare
+fero	imperf ind pass 3rd sg	ferebatur
+fero	imperf ind pass 1st pl	ferebamur
+fero	imperf ind pass 2nd pl	ferebamini
+fero	imperf ind pass 3rd pl	ferebantur
+fero	fut ind act 1st sg	feram
+fero	fut ind act 2nd sg	feres
+fero	fut ind act 3rd sg	feret
+fero	fut ind act 1st pl	feremus
+fero	fut ind act 2nd pl	feretis
+fero	fut ind act 3rd pl	ferent
+fero	fut ind pass 1st sg	ferar
+fero	fut ind pass 2nd sg	fereris|ferere
+fero	fut ind pass 3rd sg	feretur
+fero	fut ind pass 1st pl	feremur
+fero	fut ind pass 2nd pl	feremini
+fero	fut ind pass 3rd pl	ferentur
+fero	pres subj act 1st sg	feram
+fero	pres subj act 2nd sg	feras
+fero	pres subj act 3rd sg	ferat
+fero	pres subj act 1st pl	feramus
+fero	pres subj act 2nd pl	feratis
+fero	pres subj act 3rd pl	ferant
+fero	pres subj pass 1st sg	ferar
+fero	pres subj pass 2nd sg	feraris|ferare
+fero	pres subj pass 3rd sg	feratur
+fero	pres subj pass 1st pl	feramur
+fero	pres subj pass 2nd pl	feramini
+fero	pres subj pass 3rd pl	ferantur
+fero	imperf subj act 1st sg	ferrem
+fero	imperf subj act 2nd sg	ferres
+fero	imperf subj act 3rd sg	ferret
+fero	imperf subj act 1st pl	ferremus
+fero	imperf subj act 2nd pl	ferretis
+fero	imperf subj act 3rd pl	ferrent
+fero	imperf subj pass 1st sg	ferrer
+fero	imperf subj pass 2nd sg	ferreris|ferrere
+fero	imperf subj pass 3rd sg	ferretur
+fero	imperf subj pass 1st pl	ferremur
+fero	imperf subj pass 2nd pl	ferremini
+fero	imperf subj pass 3rd pl	ferrentur
+fero	imperat act 2nd sg	fer
+fero	imperat act 2nd pl	ferte
+fero	imperat act 2nd sg	ferto
+fero	imperat act 3rd sg	ferto
+fero	imperat act 2nd pl	fertote
+fero	imperat act 3rd pl	ferunto
+fero	pres inf act	ferre
+fero	pres inf pass	ferri
+fero	perf ind act 1st sg	tuli
+fero	perf ind act 2nd sg	tulisti
+fero	perf ind act 3rd sg	tulit
+fero	perf ind act 1st pl	tulimus
+fero	perf ind act 2nd pl	tulistis
+fero	perf ind act 3rd pl	tulerunt|tulere
+fero	plup ind act 1st sg	tuleram
+fero	plup ind act 2nd sg	tuleras
+fero	plup ind act 3rd sg	tulerat
+fero	plup ind act 1st pl	tuleramus
+fero	plup ind act 2nd pl	tuleratis
+fero	plup ind act 3rd pl	tulerant
+fero	futperf ind act 1st sg	tulero
+fero	futperf ind act 2nd sg	tuleris
+fero	futperf ind act 3rd sg	tulerit
+fero	futperf ind act 1st pl	tulerimus
+fero	futperf ind act 2nd pl	tuleritis
+fero	futperf ind act 3rd pl	tulerint
+fero	perf subj act 1st sg	tulerim
+fero	perf subj act 2nd sg	tuleris
+fero	perf subj act 3rd sg	tulerit
+fero	perf subj act 1st pl	tulerimus
+fero	perf subj act 2nd pl	tuleritis
+fero	perf subj act 3rd pl	tulerint
+fero	plup subj act 1st sg	tulissem
+fero	plup subj act 2nd sg	tulisses
+fero	plup subj act 3rd sg	tulisset
+fero	plup subj act 1st pl	tulissemus
+fero	plup subj act 2nd pl	tulissetis
+fero	plup subj act 3rd pl	tulissent
+fero	perf inf act	tulisse
+fero	pres part act nom sg masc	ferens
+fero	pres part act gen sg masc	ferentis
+fero	pres part act dat sg masc	ferenti
+fero	pres part act acc sg masc	ferentem
+fero	pres part act abl sg masc	ferente|ferenti
+fero	pres part act nom pl masc	ferentes
+fero	pres part act gen pl masc	ferentium
+fero	pres part act nom pl neut	ferentia
+fero	perf part pass nom sg masc	latus
+fero	perf part pass gen sg masc	lati
+fero	perf part pass dat sg masc	lato
+fero	perf part pass acc sg masc	latum
+fero	perf part pass abl sg masc	lato
+fero	perf part pass nom pl masc	lati
+fero	perf part pass gen pl masc	latorum
+fero	perf part pass dat pl masc	latis
+fero	perf part pass acc pl masc	latos
+fero	perf part pass abl pl masc	latis
+fero	perf part pass nom sg fem	lata
+fero	perf part pass nom pl neut	lata
+fero	fut part act nom sg masc	laturus
+fero	fut part act gen sg masc	laturi
+fero	fut part act dat sg masc	laturo
+fero	fut part act acc sg masc	laturum
+fero	fut part act abl sg masc	laturo
+fero	fut part act nom pl masc	laturi
+fero	fut part act gen pl masc	laturorum
+fero	fut part act dat pl masc	laturis
+fero	fut part act acc pl masc	laturos
+fero	fut part act abl pl masc	laturis
+fero	fut part act nom sg fem	latura
+fero	fut part act nom pl neut	latura
+fero	gerundive gen sg neut	ferendi
+fero	gerundive dat sg neut	ferendo
+fero	gerundive acc sg neut	ferendum
+fero	gerundive abl sg neut	ferendo
+fero	gerundive nom sg masc	ferendus
+fero	gerundive nom sg fem	ferenda
+affero	pres ind act 1st sg	affero
+affero	pres ind act 2nd sg	affers
+affero	pres ind act 3rd sg	affert
+affero	pres ind act 1st pl	afferimus
+affero	pres ind act 2nd pl	affertis
+affero	pres ind act 3rd pl	afferunt
+affero	pres ind pass 1st sg	afferor
+affero	pres ind pass 2nd sg	afferris|afferre
+affero	pres ind pass 3rd sg	affertur
+affero	pres ind pass 1st pl	afferimur
+affero	pres ind pass 2nd pl	afferimini
+affero	pres ind pass 3rd pl	afferuntur
+affero	imperf ind act 1st sg	afferebam
+affero	imperf ind act 2nd sg	afferebas
+affero	imperf ind act 3rd sg	afferebat
+affero	imperf ind act 1st pl	afferebamus
+affero	imperf ind act 2nd pl	afferebatis
+affero	imperf ind act 3rd pl	afferebant
+affero	imperf ind pass 1st sg	afferebar
+affero	imperf ind pass 2nd sg	afferebaris|afferebare
+affero	imperf ind pass 3rd sg	afferebatur
+affero	imperf ind pass 1st pl	afferebamur
+affero	imperf ind pass 2nd pl	afferebamini
+affero	imperf ind pass 3rd pl	afferebantur
+affero	fut ind act 1st sg	afferam
+affero	fut ind act 2nd sg	afferes
+affero	fut ind act 3rd sg	afferet
+affero	fut ind act 1st pl	afferemus
+affero	fut ind act 2nd pl	afferetis
+affero	fut ind act 3rd pl	afferent
+affero	fut ind pass 1st sg	afferar
+affero	fut ind pass 2nd sg	affereris|afferere
+affero	fut ind pass 3rd sg	afferetur
+affero	fut ind pass 1st pl	afferemur
+affero	fut ind pass 2nd pl	afferemini
+affero	fut ind pass 3rd pl	afferentur
+affero	pres subj act 1st sg	afferam
+affero	pres subj act 2nd sg	afferas
+affero	pres subj act 3rd sg	afferat
+affero	pres subj act 1st pl	afferamus
+affero	pres subj act 2nd pl	afferatis
+affero	pres subj act 3rd pl	afferant
+affero	pres subj pass 1st sg	afferar
+affero	pres subj pass 2nd sg	afferaris|afferare
+affero	pres subj pass 3rd sg	afferatur
+affero	pres subj pass 1st pl	afferamur
+affero	pres subj pass 2nd pl	afferamini
+affero	pres subj pass 3rd pl	afferantur
+affero	imperf subj act 1st sg	afferrem
+affero	imperf subj act 2nd sg	afferres
+affero	imperf subj act 3rd sg	afferret
+affero	imperf subj act 1st pl	afferremus
+affero	imperf subj act 2nd pl	afferretis
+affero	imperf subj act 3rd pl	afferrent
+affero	imperf subj pass 1st sg	afferrer
+affero	imperf subj pass 2nd sg	afferreris|afferrere
+affero	imperf subj pass 3rd sg	afferretur
+affero	imperf subj pass 1st pl	afferremur
+affero	imperf subj pass 2nd pl	afferremini
+affero	imperf subj pass 3rd pl	afferrentur
+affero	imperat act 2nd sg	affer
+affero	imperat act 2nd pl	afferte
+affero	imperat act 2nd sg	afferto
+affero	imperat act 3rd sg	afferto
+affero	imperat act 2nd pl	affertote
+affero	imperat act 3rd pl	afferunto
+affero	pres inf act	afferre
+affero	pres inf pass	afferri
+affero	perf ind act 1st sg	attuli
+affero	perf ind act 2nd sg	attulisti
+affero	perf ind act 3rd sg	attulit
+affero	perf ind act 1st pl	attulimus
+affero	perf ind act 2nd pl	attulistis
+affero	perf ind act 3rd pl	attulerunt|attulere
+affero	plup ind act 1st sg	attuleram
+affero	plup ind act 2nd sg	attuleras
+affero	plup ind act 3rd sg	attulerat
+affero	plup ind act 1st pl	attuleramus
+affero	plup ind act 2nd pl	attuleratis
+affero	plup ind act 3rd pl	attulerant
+affero	futperf ind act 1st sg	attulero
+affero	futperf ind act 2nd sg	attuleris
+affero	futperf ind act 3rd sg	attulerit
+affero	futperf ind act 1st pl	attulerimus
+affero	futperf ind act 2nd pl	attuleritis
+affero	futperf ind act 3rd pl	attulerint
+affero	perf subj act 1st sg	attulerim
+affero	perf subj act 2nd sg	attuleris
+affero	perf subj act 3rd sg	attulerit
+affero	perf subj act 1st pl	attulerimus
+affero	perf subj act 2nd pl	attuleritis
+affero	perf subj act 3rd pl	attulerint
+affero	plup subj act 1st sg	attulissem
+affero	plup subj act 2nd sg	attulisses
+affero	plup subj act 3rd sg	attulisset
+affero	plup subj act 1st pl	attulissemus
+affero	plup subj act 2nd pl	attulissetis
+affero	plup subj act 3rd pl	attulissent
+affero	perf inf act	attulisse
+affero	pres part act nom sg masc	afferens
+affero	pres part act gen sg masc	afferentis
+affero	pres part act dat sg masc	afferenti
+affero	pres part act acc sg masc	afferentem
+affero	pres part act abl sg masc	afferente|afferenti
+affero	pres part act nom pl masc	afferentes
+affero	pres part act gen pl masc	afferentium
+affero	pres part act nom pl neut	afferentia
+affero	perf part pass nom sg masc	allatus
+affero	perf part pass gen sg masc	allati
+affero	perf part pass dat sg masc	allato
+affero	perf part pass acc sg masc	allatum
+affero	perf part pass abl sg masc	allato
+affero	perf part pass nom pl masc	allati
+affero	perf part pass gen pl masc	allatorum
+affero	perf part pass dat pl masc	allatis
+affero	perf part pass acc pl masc	allatos
+affero	perf part pass abl pl masc	allatis
+affero	perf part pass nom sg fem	allata
+affero	perf part pass nom pl neut	allata
+affero	fut part act nom sg masc	allaturus
+affero	fut part act gen sg masc	allaturi
+affero	fut part act dat sg masc	allaturo
+affero	fut part act acc sg masc	allaturum
+affero	fut part act abl sg masc	allaturo
+affero	fut part act nom pl masc	allaturi
+affero	fut part act gen pl masc	allaturorum
+affero	fut part act dat pl masc	allaturis
+affero	fut part act acc pl masc	allaturos
+affero	fut part act abl pl masc	allaturis
+affero	fut part act nom sg fem	allatura
+affero	fut part act nom pl neut	allatura
+affero	gerundive gen sg neut	afferendi
+affero	gerundive dat sg neut	afferendo
+affero	gerundive acc sg neut	afferendum
+affero	gerundive abl sg neut	afferendo
+affero	gerundive nom sg masc	afferendus
+affero	gerundive nom sg fem	afferenda
+eo	pres ind act 1st sg	eo
+eo	pres ind act 2nd sg	is
+eo	pres ind act 3rd sg	it
+eo	pres ind act 1st pl	imus
+eo	pres ind act 2nd pl	itis
+eo	pres ind act 3rd pl	eunt
+eo	imperf ind act 1st sg	ibam
+eo	imperf ind act 2nd sg	ibas
+eo	imperf ind act 3rd sg	ibat
+eo	imperf ind act 1st pl	ibamus
+eo	imperf ind act 2nd pl	ibatis
+eo	imperf ind act 3rd pl	ibant
+eo	fut ind act 1st sg	ibo
+eo	fut ind act 2nd sg	ibis
+eo	fut ind act 3rd sg	ibit
+eo	fut ind act 1st pl	ibimus
+eo	fut ind act 2nd pl	ibitis
+eo	fut ind act 3rd pl	ibunt
+eo	pres subj act 1st sg	eam
+eo	pres subj act 2nd sg	eas
+eo	pres subj act 3rd sg	eat
+eo	pres subj act 1st pl	eamus
+eo	pres subj act 2nd pl	eatis
+eo	pres subj act 3rd pl	eant
+eo	imperf subj act 1st sg	irem
+eo	imperf subj act 2nd sg	ires
+eo	imperf subj act 3rd sg	iret
+eo	imperf subj act 1st pl	iremus
+eo	imperf subj act 2nd pl	iretis
+eo	imperf subj act 3rd pl	irent
+eo	imperat act 2nd sg	i
+eo	imperat act 2nd pl	ite
+eo	imperat act 2nd sg	ito
+eo	imperat act 3rd sg	ito
+eo	imperat act 2nd pl	itote
+eo	imperat act 3rd pl	eunto
+eo	pres inf act	ire
+eo	perf ind act 1st sg	ii
+eo	perf ind act 3rd sg	iit
+eo	perf ind act 3rd pl	ierunt|iere
+eo	plup ind act 3rd sg	ierat
+eo	perf inf act	isse
+eo	pres part act nom sg masc	iens
+eo	pres part act gen sg masc	euntis
+eo	pres part act acc sg masc	euntem
+eo	fut part act nom sg masc	iturus
+eo	fut part act gen sg masc	ituri
+eo	fut part act dat sg masc	ituro
+eo	fut part act acc sg masc	iturum
+eo	fut part act abl sg masc	ituro
+eo	fut part act nom pl masc	ituri
+eo	fut part act gen pl masc	iturorum
+eo	fut part act dat pl masc	ituris
+eo	fut part act acc pl masc	ituros
+eo	fut part act abl pl masc	ituris
+eo	fut part act nom sg fem	itura
+eo	fut part act nom pl neut	itura
+eo	gerundive gen sg neut	eundi
+transeo	pres ind act 1st sg	transeo
+transeo	pres ind act 2nd sg	transis
+transeo	pres ind act 3rd sg	transit
+transeo	pres ind act 1st pl	transimus
+transeo	pres ind act 2nd pl	transitis
+transeo	pres ind act 3rd pl	transeunt
+transeo	imperf ind act 1st sg	transibam
+transeo	imperf ind act 2nd sg	transibas
+transeo	imperf ind act 3rd sg	transibat
+transeo	imperf ind act 1st pl	transibamus
+transeo	imperf ind act 2nd pl	transibatis
+transeo	imperf ind act 3rd pl	transibant
+transeo	fut ind act 1st sg	transibo
+transeo	fut ind act 2nd sg	transibis
+transeo	fut ind act 3rd sg	transibit
+transeo	fut ind act 1st pl	transibimus
+transeo	fut ind act 2nd pl	transibitis
+transeo	fut ind act 3rd pl	transibunt
+transeo	pres subj act 1st sg	transeam
+transeo	pres subj act 2nd sg	transeas
+transeo	pres subj act 3rd sg	transeat
+transeo	pres subj act 1st pl	transeamus
+transeo	pres subj act 2nd pl	transeatis
+transeo	pres subj act 3rd pl	transeant
+transeo	imperf subj act 1st sg	transirem
+transeo	imperf subj act 2nd sg	transires
+transeo	imperf subj act 3rd sg	transiret
+transeo	imperf subj act 1st pl	transiremus
+transeo	imperf subj act 2nd pl	transiretis
+transeo	imperf subj act 3rd pl	transirent
+transeo	imperat act 2nd sg	transi
+transeo	imperat act 2nd pl	transite
+transeo	imperat act 2nd sg	transito
+transeo	imperat act 3rd sg	transito
+transeo	imperat act 2nd pl	transitote
+transeo	imperat act 3rd pl	transeunto
+transeo	pres inf act	transire
+transeo	perf ind act 1st sg	transii
+transeo	perf ind act 3rd sg	transiit
+transeo	perf ind act 3rd pl	transierunt|transiere
+transeo	plup ind act 3rd sg	transierat
+transeo	perf inf act	transisse
+transeo	pres part act nom sg masc	transiens
+transeo	pres part act gen sg masc	transeuntis
+transeo	pres part act acc sg masc	transeuntem
+transeo	fut part act nom sg masc	transiturus
+transeo	fut part act gen sg masc	transituri
+transeo	fut part act dat sg masc	transituro
+transeo	fut part act acc sg masc	transiturum
+transeo	fut part act abl sg masc	transituro
+transeo	fut part act nom pl masc	transituri
+transeo	fut part act gen pl masc	transiturorum
+transeo	fut part act dat pl masc	transituris
+transeo	fut part act acc pl masc	transituros
+transeo	fut part act abl pl masc	transituris
+transeo	fut part act nom sg fem	transitura
+transeo	fut part act nom pl neut	transitura
+transeo	gerundive gen sg neut	transeundi
+redeo	pres ind act 1st sg	redeo
+redeo	pres ind act 2nd sg	redis
+redeo	pres ind act 3rd sg	redit
+redeo	pres ind act 1st pl	redimus
+redeo	pres ind act 2nd pl	reditis
+redeo	pres ind act 3rd pl	redeunt
+redeo	imperf ind act 1st sg	redibam
+redeo	imperf ind act 2nd sg	redibas
+redeo	imperf ind act 3rd sg	redibat
+redeo	imperf ind act 1st pl	redibamus
+redeo	imperf ind act 2nd pl	redibatis
+redeo	imperf ind act 3rd pl	redibant
+redeo	fut ind act 1st sg	redibo
+redeo	fut ind act 2nd sg	redibis
+redeo	fut ind act 3rd sg	redibit
+redeo	fut ind act 1st pl	redibimus
+redeo	fut ind act 2nd pl	redibitis
+redeo	fut ind act 3rd pl	redibunt
+redeo	pres subj act 1st sg	redeam
+redeo	pres subj act 2nd sg	redeas
+redeo	pres subj act 3rd sg	redeat
+redeo	pres subj act 1st pl	redeamus
+redeo	pres subj act 2nd pl	redeatis
+redeo	pres subj act 3rd pl	redeant
+redeo	imperf subj act 1st sg	redirem
+redeo	imperf subj act 2nd sg	redires
+redeo	imperf subj act 3rd sg	rediret
+redeo	imperf subj act 1st pl	rediremus
+redeo	imperf subj act 2nd pl	rediretis
+redeo	imperf subj act 3rd pl	redirent
+redeo	imperat act 2nd sg	redi
+redeo	imperat act 2nd pl	redite
+redeo	imperat act 2nd sg	redito
+redeo	imperat act 3rd sg	redito
+redeo	imperat act 2nd pl	reditote
+redeo	imperat act 3rd pl	redeunto
+redeo	pres inf act	redire
+redeo	perf ind act 1st sg	redii
+redeo	perf ind act 3rd sg	rediit
+redeo	perf ind act 3rd pl	redierunt|rediere
+redeo	plup ind act 3rd sg	redierat
+redeo	perf inf act	redisse
+redeo	pres part act nom sg masc	rediens
+redeo	pres part act gen sg masc	redeuntis
+redeo	pres part act acc sg masc	redeuntem
+redeo	fut part act nom sg masc	rediturus
+redeo	fut part act gen sg masc	redituri
+redeo	fut part act dat sg masc	redituro
+redeo	fut part act acc sg masc	rediturum
+redeo	fut part act abl sg masc	redituro
+redeo	fut part act nom pl masc	redituri
+redeo	fut part act gen pl masc	rediturorum
+redeo	fut part act dat pl masc	redituris
+redeo	fut part act acc pl masc	redituros
+redeo	fut part act abl pl masc	redituris
+redeo	fut part act nom sg fem	reditura
+redeo	fut part act nom pl neut	reditura
+redeo	gerundive gen sg neut	redeundi
+prodeo	pres ind act 1st sg	prodeo
+prodeo	pres ind act 2nd sg	prodis
+prodeo	pres ind act 3rd sg	prodit
+prodeo	pres ind act 1st pl	prodimus
+prodeo	pres ind act 2nd pl	proditis
+prodeo	pres ind act 3rd pl	prodeunt
+prodeo	imperf ind act 1st sg	prodibam
+prodeo	imperf ind act 2nd sg	prodibas
+prodeo	imperf ind act 3rd sg	prodibat
+prodeo	imperf ind act 1st pl	prodibamus
+prodeo	imperf ind act 2nd pl	prodibatis
+prodeo	imperf ind act 3rd pl	prodibant
+prodeo	fut ind act 1st sg	prodibo
+prodeo	fut ind act 2nd sg	prodibis
+prodeo	fut ind act 3rd sg	prodibit
+prodeo	fut ind act 1st pl	prodibimus
+prodeo	fut ind act 2nd pl	prodibitis
+prodeo	fut ind act 3rd pl	prodibunt
+prodeo	pres subj act 1st sg	prodeam
+prodeo	pres subj act 2nd sg	prodeas
+prodeo	pres subj act 3rd sg	prodeat
+prodeo	pres subj act 1st pl	prodeamus
+prodeo	pres subj act 2nd pl	prodeatis
+prodeo	pres subj act 3rd pl	prodeant
+prodeo	imperf subj act 1st sg	prodirem
+prodeo	imperf subj act 2nd sg	prodires
+prodeo	imperf subj act 3rd sg	prodiret
+prodeo	imperf subj act 1st pl	prodiremus
+prodeo	imperf subj act 2nd pl	prodiretis
+prodeo	imperf subj act 3rd pl	prodirent
+prodeo	imperat act 2nd sg	prodi
+prodeo	imperat act 2nd pl	prodite
+prodeo	imperat act 2nd sg	prodito
+prodeo	imperat act 3rd sg	prodito
+prodeo	imperat act 2nd pl	proditote
+prodeo	imperat act 3rd pl	prodeunto
+prodeo	pres inf act	prodire
+prodeo	perf ind act 1st sg	prodii
+prodeo	perf ind act 3rd sg	prodiit
+prodeo	perf ind act 3rd pl	prodierunt|prodiere
+prodeo	plup ind act 3rd sg	prodierat
+prodeo	perf inf act	prodisse
+prodeo	pres part act nom sg masc	prodiens
+prodeo	pres part act gen sg masc	prodeuntis
+prodeo	pres part act acc sg masc	prodeuntem
+prodeo	fut part act nom sg masc	proditurus
+prodeo	fut part act gen sg masc	prodituri
+prodeo	fut part act dat sg masc	prodituro
+prodeo	fut part act acc sg masc	proditurum
+prodeo	fut part act abl sg masc	prodituro
+prodeo	fut part act nom pl masc	prodituri
+prodeo	fut part act gen pl masc	proditurorum
+prodeo	fut part act dat pl masc	prodituris
+prodeo	fut part act acc pl masc	prodituros
+prodeo	fut part act abl pl masc	prodituris
+prodeo	fut part act nom sg fem	proditura
+prodeo	fut part act nom pl neut	proditura
+prodeo	gerundive gen sg neut	prodeundi
+abeo	pres ind act 1st sg	abeo
+abeo	pres ind act 2nd sg	abis
+abeo	pres ind act 3rd sg	abit
+abeo	pres ind act 1st pl	abimus
+abeo	pres ind act 2nd pl	abitis
+abeo	pres ind act 3rd pl	abeunt
+abeo	imperf ind act 1st sg	abibam
+abeo	imperf ind act 2nd sg	abibas
+abeo	imperf ind act 3rd sg	abibat
+abeo	imperf ind act 1st pl	abibamus
+abeo	imperf ind act 2nd pl	abibatis
+abeo	imperf ind act 3rd pl	abibant
+abeo	fut ind act 1st sg	abibo
+abeo	fut ind act 2nd sg	abibis
+abeo	fut ind act 3rd sg	abibit
+abeo	fut ind act 1st pl	abibimus
+abeo	fut ind act 2nd pl	abibitis
+abeo	fut ind act 3rd pl	abibunt
+abeo	pres subj act 1st sg	abeam
+abeo	pres subj act 2nd sg	abeas
+abeo	pres subj act 3rd sg	abeat
+abeo	pres subj act 1st pl	abeamus
+abeo	pres subj act 2nd pl	abeatis
+abeo	pres subj act 3rd pl	abeant
+abeo	imperf subj act 1st sg	abirem
+abeo	imperf subj act 2nd sg	abires
+abeo	imperf subj act 3rd sg	abiret
+abeo	imperf subj act 1st pl	abiremus
+abeo	imperf subj act 2nd pl	abiretis
+abeo	imperf subj act 3rd pl	abirent
+abeo	imperat act 2nd sg	abi
+abeo	imperat act 2nd pl	abite
+abeo	imperat act 2nd sg	abito
+abeo	imperat act 3rd sg	abito
+abeo	imperat act 2nd pl	abitote
+abeo	imperat act 3rd pl	abeunto
+abeo	pres inf act	abire
+abeo	perf ind act 1st sg	abii
+abeo	perf ind act 3rd sg	abiit
+abeo	perf ind act 3rd pl	abierunt|abiere
+abeo	plup ind act 3rd sg	abierat
+abeo	perf inf act	abisse
+abeo	pres part act nom sg masc	abiens
+abeo	pres part act gen sg masc	abeuntis
+abeo	pres part act acc sg masc	abeuntem
+abeo	fut part act nom sg masc	abiturus
+abeo	fut part act gen sg masc	abituri
+abeo	fut part act dat sg masc	abituro
+abeo	fut part act acc sg masc	abiturum
+abeo	fut part act abl sg masc	abituro
+abeo	fut part act nom pl masc	abituri
+abeo	fut part act gen pl masc	abiturorum
+abeo	fut part act dat pl masc	abituris
+abeo	fut part act acc pl masc	abituros
+abeo	fut part act abl pl masc	abituris
+abeo	fut part act nom sg fem	abitura
+abeo	fut part act nom pl neut	abitura
+abeo	gerundive gen sg neut	abeundi
+circumeo	pres ind act 1st sg	circumeo
+circumeo	pres ind act 2nd sg	circumis
+circumeo	pres ind act 3rd sg	circumit
+circumeo	pres ind act 1st pl	circumimus
+circumeo	pres ind act 2nd pl	circumitis
+circumeo	pres ind act 3rd pl	circumeunt
+circumeo	imperf ind act 1st sg	circumibam
+circumeo	imperf ind act 2nd sg	circumibas
+circumeo	imperf ind act 3rd sg	circumibat
+circumeo	imperf ind act 1st pl	circumibamus
+circumeo	imperf ind act 2nd pl	circumibatis
+circumeo	imperf ind act 3rd pl	circumibant
+circumeo	fut ind act 1st sg	circumibo
+circumeo	fut ind act 2nd sg	circumibis
+circumeo	fut ind act 3rd sg	circumibit
+circumeo	fut ind act 1st pl	circumibimus
+circumeo	fut ind act 2nd pl	circumibitis
+circumeo	fut ind act 3rd pl	circumibunt
+circumeo	pres subj act 1st sg	circumeam
+circumeo	pres subj act 2nd sg	circumeas
+circumeo	pres subj act 3rd sg	circumeat
+circumeo	pres subj act 1st pl	circumeamus
+circumeo	pres subj act 2nd pl	circumeatis
+circumeo	pres subj act 3rd pl	circumeant
+circumeo	imperf subj act 1st sg	circumirem
+circumeo	imperf subj act 2nd sg	circumires
+circumeo	imperf subj act 3rd sg	circumiret
+circumeo	imperf subj act 1st pl	circumiremus
+circumeo	imperf subj act 2nd pl	circumiretis
+circumeo	imperf subj act 3rd pl	circumirent
+circumeo	imperat act 2nd sg	circumi
+circumeo	imperat act 2nd pl	circumite
+circumeo	imperat act 2nd sg	circumito
+circumeo	imperat act 3rd sg	circumito
+circumeo	imperat act 2nd pl	circumitote
+circumeo	imperat act 3rd pl	circumeunto
+circumeo	pres inf act	circumire
+circumeo	perf ind act 1st sg	circumii
+circumeo	perf ind act 3rd sg	circumiit
+circumeo	perf ind act 3rd pl	circumierunt|circumiere
+circumeo	plup ind act 3rd sg	circumierat
+circumeo	perf inf act	circumisse
+circumeo	pres part act nom sg masc	circumiens
+circumeo	pres part act gen sg masc	circumeuntis
+circumeo	pres part act acc sg masc	circumeuntem
+circumeo	fut part act nom sg masc	circumiturus
+circumeo	fut part act gen sg masc	circumituri
+circumeo	fut part act dat sg masc	circumituro
+circumeo	fut part act acc sg masc	circumiturum
+circumeo	fut part act abl sg masc	circumituro
+circumeo	fut part act nom pl masc	circumituri
+circumeo	fut part act gen pl masc	circumiturorum
+circumeo	fut part act dat pl masc	circumituris
+circumeo	fut part act acc pl masc	circumituros
+circumeo	fut part act abl pl masc	circumituris
+circumeo	fut part act nom sg fem	circumitura
+circumeo	fut part act nom pl neut	circumitura
+circumeo	gerundive gen sg neut	circumeundi
+fio	pres ind act 1st sg	fio
+fio	pres ind act 2nd sg	fis
+fio	pres ind act 3rd sg	fit
+fio	pres ind act 1st pl	fimus
+fio	pres ind act 2nd pl	fitis
+fio	pres ind act 3rd pl	fiunt
+fio	imperf ind act 1st sg	fiebam
+fio	imperf ind act 2nd sg	fiebas
+fio	imperf ind act 3rd sg	fiebat
+fio	imperf ind act 1st pl	fiebamus
+fio	imperf ind act 2nd pl	fiebatis
+fio	imperf ind act 3rd pl	fiebant
+fio	fut ind act 1st sg	fiam
+fio	fut ind act 2nd sg	fies
+fio	fut ind act 3rd sg	fiet
+fio	fut ind act 1st pl	fiemus
+fio	fut ind act 2nd pl	fietis
+fio	fut ind act 3rd pl	fient
+fio	pres subj act 1st sg	fiam
+fio	pres subj act 2nd sg	fias
+fio	pres subj act 3rd sg	fiat
+fio	pres subj act 1st pl	fiamus
+fio	pres subj act 2nd pl	fiatis
+fio	pres subj act 3rd pl	fiant
+fio	imperf subj act 1st sg	fierem
+fio	imperf subj act 2nd sg	fieres
+fio	imperf subj act 3rd sg	fieret
+fio	imperf subj act 1st pl	fieremus
+fio	imperf subj act 2nd pl	fieretis
+fio	imperf subj act 3rd pl	fierent
+fio	pres inf act	fieri
+colloco	pres ind act 1st sg	colloco
+colloco	pres ind act 2nd sg	collocas
+colloco	pres ind act 3rd sg	collocat
+colloco	pres ind act 1st pl	collocamus
+colloco	pres ind act 2nd pl	collocatis
+colloco	pres ind act 3rd pl	collocant
+colloco	imperf ind act 1st sg	collocabam
+colloco	imperf ind act 2nd sg	collocabas
+colloco	imperf ind act 3rd sg	collocabat
+colloco	imperf ind act 1st pl	collocabamus
+colloco	imperf ind act 2nd pl	collocabatis
+colloco	imperf ind act 3rd pl	collocabant
+colloco	fut ind act 1st sg	collocabo
+colloco	fut ind act 2nd sg	collocabis
+colloco	fut ind act 3rd sg	collocabit
+colloco	fut ind act 1st pl	collocabimus
+colloco	fut ind act 2nd pl	collocabitis
+colloco	fut ind act 3rd pl	collocabunt
+colloco	pres subj act 1st sg	collocem
+colloco	pres subj act 2nd sg	colloces
+colloco	pres subj act 3rd sg	collocet
+colloco	pres subj act 1st pl	collocemus
+colloco	pres subj act 2nd pl	collocetis
+colloco	pres subj act 3rd pl	collocent
+colloco	imperf subj act 1st sg	collocarem
+colloco	imperf subj act 2nd sg	collocares
+colloco	imperf subj act 3rd sg	collocaret
+colloco	imperf subj act 1st pl	collocaremus
+colloco	imperf subj act 2nd pl	collocaretis
+colloco	imperf subj act 3rd pl	collocarent
+colloco	imperat act 2nd sg	colloca
+colloco	imperat act 2nd pl	collocate
+colloco	imperat act 2nd sg	collocato
+colloco	imperat act 3rd sg	collocato
+colloco	imperat act 2nd pl	collocatote
+colloco	imperat act 3rd pl	collocanto
+colloco	pres inf act	collocare
+colloco	pres ind pass 1st sg	collocor
+colloco	pres ind pass 2nd sg	collocaris|collocare
+colloco	pres ind pass 3rd sg	collocatur
+colloco	pres ind pass 1st pl	collocamur
+colloco	pres ind pass 2nd pl	collocamini
+colloco	pres ind pass 3rd pl	collocantur
+colloco	imperf ind pass 1st sg	collocabar
+colloco	imperf ind pass 2nd sg	collocabaris|collocabare
+colloco	imperf ind pass 3rd sg	collocabatur
+colloco	imperf ind pass 1st pl	collocabamur
+colloco	imperf ind pass 2nd pl	collocabamini
+colloco	imperf ind pass 3rd pl	collocabantur
+colloco	fut ind pass 1st sg	collocabor
+colloco	fut ind pass 2nd sg	collocaberis|collocabere
+colloco	fut ind pass 3rd sg	collocabitur
+colloco	fut ind pass 1st pl	collocabimur
+colloco	fut ind pass 2nd pl	collocabimini
+colloco	fut ind pass 3rd pl	collocabuntur
+colloco	pres subj pass 1st sg	collocer
+colloco	pres subj pass 2nd sg	colloceris|collocere
+colloco	pres subj pass 3rd sg	collocetur
+colloco	pres subj pass 1st pl	collocemur
+colloco	pres subj pass 2nd pl	collocemini
+colloco	pres subj pass 3rd pl	collocentur
+colloco	imperf subj pass 1st sg	collocarer
+colloco	imperf subj pass 2nd sg	collocareris|collocarere
+colloco	imperf subj pass 3rd sg	collocaretur
+colloco	imperf subj pass 1st pl	collocaremur
+colloco	imperf subj pass 2nd pl	collocaremini
+colloco	imperf subj pass 3rd pl	collocarentur
+colloco	imperat pass 2nd sg	collocare
+colloco	imperat pass 2nd pl	collocamini
+colloco	imperat pass 2nd sg	collocator
+colloco	imperat pass 3rd sg	collocator
+colloco	imperat pass 3rd pl	collocantor
+colloco	pres inf pass	collocari
+colloco	perf ind act 1st sg	collocavi
+colloco	perf ind act 2nd sg	collocavisti
+colloco	perf ind act 3rd sg	collocavit
+colloco	perf ind act 1st pl	collocavimus
+colloco	perf ind act 2nd pl	collocavistis
+colloco	perf ind act 3rd pl	collocaverunt|collocavere
+colloco	plup ind act 1st sg	collocaveram
+colloco	plup ind act 2nd sg	collocaveras
+colloco	plup ind act 3rd sg	collocaverat
+colloco	plup ind act 1st pl	collocaveramus
+colloco	plup ind act 2nd pl	collocaveratis
+colloco	plup ind act 3rd pl	collocaverant
+colloco	futperf ind act 1st sg	collocavero
+colloco	futperf ind act 2nd sg	collocaveris
+colloco	futperf ind act 3rd sg	collocaverit
+colloco	futperf ind act 1st pl	collocaverimus
+colloco	futperf ind act 2nd pl	collocaveritis
+colloco	futperf ind act 3rd pl	collocaverint
+colloco	perf subj act 1st sg	collocaverim
+colloco	perf subj act 2nd sg	collocaveris
+colloco	perf subj act 3rd sg	collocaverit
+colloco	perf subj act 1st pl	collocaverimus
+colloco	perf subj act 2nd pl	collocaveritis
+colloco	perf subj act 3rd pl	collocaverint
+colloco	plup subj act 1st sg	collocavissem
+colloco	plup subj act 2nd sg	collocavisses
+colloco	plup subj act 3rd sg	collocavisset
+colloco	plup subj act 1st pl	collocavissemus
+colloco	plup subj act 2nd pl	collocavissetis
+colloco	plup subj act 3rd pl	collocavissent
+colloco	perf inf act	collocavisse
+colloco	pres part act nom sg masc	collocans
+colloco	pres part act gen sg masc	collocantis
+colloco	pres part act dat sg masc	collocanti
+colloco	pres part act acc sg masc	collocantem
+colloco	pres part act abl sg masc	collocante|collocanti
+colloco	pres part act nom pl masc	collocantes
+colloco	pres part act gen pl masc	collocantium
+colloco	pres part act nom pl neut	collocantia
+colloco	perf part pass nom sg masc	collocatus
+colloco	perf part pass gen sg masc	collocati
+colloco	perf part pass dat sg masc	collocato
+colloco	perf part pass acc sg masc	collocatum
+colloco	perf part pass abl sg masc	collocato
+colloco	perf part pass nom pl masc	collocati
+colloco	perf part pass gen pl masc	collocatorum
+colloco	perf part pass dat pl masc	collocatis
+colloco	perf part pass acc pl masc	collocatos
+colloco	perf part pass abl pl masc	collocatis
+colloco	perf part pass nom sg fem	collocata
+colloco	perf part pass nom pl neut	collocata
+colloco	fut part act nom sg masc	collocaturus
+colloco	fut part act gen sg masc	collocaturi
+colloco	fut part act dat sg masc	collocaturo
+colloco	fut part act acc sg masc	collocaturum
+colloco	fut part act abl sg masc	collocaturo
+colloco	fut part act nom pl masc	collocaturi
+colloco	fut part act gen pl masc	collocaturorum
+colloco	fut part act dat pl masc	collocaturis
+colloco	fut part act acc pl masc	collocaturos
+colloco	fut part act abl pl masc	collocaturis
+colloco	fut part act nom sg fem	collocatura
+colloco	fut part act nom pl neut	collocatura
+colloco	gerundive gen sg neut	collocandi
+colloco	gerundive dat sg neut	collocando
+colloco	gerundive acc sg neut	collocandum
+colloco	gerundive abl sg neut	collocando
+colloco	gerundive nom sg masc	collocandus
+colloco	gerundive nom sg fem	collocanda
+colloco	supine acc sg	collocatum
+colloco	supine abl sg	collocatu
+conficio	pres ind act 1st sg	conficio
+conficio	pres ind act 2nd sg	conficis
+conficio	pres ind act 3rd sg	conficit
+conficio	pres ind act 1st pl	conficimus
+conficio	pres ind act 2nd pl	conficitis
+conficio	pres ind act 3rd pl	conficiunt
+conficio	imperf ind act 1st sg	conficiebam
+conficio	imperf ind act 2nd sg	conficiebas
+conficio	imperf ind act 3rd sg	conficiebat
+conficio	imperf ind act 1st pl	conficiebamus
+conficio	imperf ind act 2nd pl	conficiebatis
+conficio	imperf ind act 3rd pl	conficiebant
+conficio	fut ind act 1st sg	conficiam
+conficio	fut ind act 2nd sg	conficies
+conficio	fut ind act 3rd sg	conficiet
+conficio	fut ind act 1st pl	conficiemus
+conficio	fut ind act 2nd pl	conficietis
+conficio	fut ind act 3rd pl	conficient
+conficio	pres subj act 1st sg	conficiam
+conficio	pres subj act 2nd sg	conficias
+conficio	pres subj act 3rd sg	conficiat
+conficio	pres subj act 1st pl	conficiamus
+conficio	pres subj act 2nd pl	conficiatis
+conficio	pres subj act 3rd pl	conficiant
+conficio	imperf subj act 1st sg	conficerem
+conficio	imperf subj act 2nd sg	conficeres
+conficio	imperf subj act 3rd sg	conficeret
+conficio	imperf subj act 1st pl	conficeremus
+conficio	imperf subj act 2nd pl	conficeretis
+conficio	imperf subj act 3rd pl	conficerent
+conficio	imperat act 2nd sg	confice
+conficio	imperat act 2nd pl	conficite
+conficio	imperat act 2nd sg	conficito
+conficio	imperat act 3rd sg	conficito
+conficio	imperat act 2nd pl	conficitote
+conficio	imperat act 3rd pl	conficiunto
+conficio	pres inf act	conficere
+conficio	pres ind pass 1st sg	conficior
+conficio	pres ind pass 2nd sg	conficeris|conficere
+conficio	pres ind pass 3rd sg	conficitur
+conficio	pres ind pass 1st pl	conficimur
+conficio	pres ind pass 2nd pl	conficimini
+conficio	pres ind pass 3rd pl	conficiuntur
+conficio	imperf ind pass 1st sg	conficiebar
+conficio	imperf ind pass 2nd sg	conficiebaris|conficiebare
+conficio	imperf ind pass 3rd sg	conficiebatur
+conficio	imperf ind pass 1st pl	conficiebamur
+conficio	imperf ind pass 2nd pl	conficiebamini
+conficio	imperf ind pass 3rd pl	conficiebantur
+conficio	fut ind pass 1st sg	conficiar
+conficio	fut ind pass 2nd sg	conficieris|conficiere
+conficio	fut ind pass 3rd sg	conficietur
+conficio	fut ind pass 1st pl	conficiemur
+conficio	fut ind pass 2nd pl	conficiemini
+conficio	fut ind pass 3rd pl	conficientur
+conficio	pres subj pass 1st sg	conficiar
+conficio	pres subj pass 2nd sg	conficiaris|conficiare
+conficio	pres subj pass 3rd sg	conficiatur
+conficio	pres subj pass 1st pl	conficiamur
+conficio	pres subj pass 2nd pl	conficiamini
+conficio	pres subj pass 3rd pl	conficiantur
+conficio	imperf subj pass 1st sg	conficerer
+conficio	imperf subj pass 2nd sg	conficereris|conficerere
+conficio	imperf subj pass 3rd sg	conficeretur
+conficio	imperf subj pass 1st pl	conficeremur
+conficio	imperf subj pass 2nd pl	conficeremini
+conficio	imperf subj pass 3rd pl	conficerentur
+conficio	imperat pass 2nd sg	conficere
+conficio	imperat pass 2nd pl	conficimini
+conficio	imperat pass 2nd sg	conficitor
+conficio	imperat pass 3rd sg	conficitor
+conficio	imperat pass 3rd pl	conficiuntor
+conficio	pres inf pass	confici
+conficio	perf ind act 1st sg	confeci
+conficio	perf ind act 2nd sg	confecisti
+conficio	perf ind act 3rd sg	confecit
+conficio	perf ind act 1st pl	confecimus
+conficio	perf ind act 2nd pl	confecistis
+conficio	perf ind act 3rd pl	confecerunt|confecere
+conficio	plup ind act 1st sg	confeceram
+conficio	plup ind act 2nd sg	confeceras
+conficio	plup ind act 3rd sg	confecerat
+conficio	plup ind act 1st pl	confeceramus
+conficio	plup ind act 2nd pl	confeceratis
+conficio	plup ind act 3rd pl	confecerant
+conficio	futperf ind act 1st sg	confecero
+conficio	futperf ind act 2nd sg	confeceris
+conficio	futperf ind act 3rd sg	confecerit
+conficio	futperf ind act 1st pl	confecerimus
+conficio	futperf ind act 2nd pl	confeceritis
+conficio	futperf ind act 3rd pl	confecerint
+conficio	perf subj act 1st sg	confecerim
+conficio	perf subj act 2nd sg	confeceris
+conficio	perf subj act 3rd sg	confecerit
+conficio	perf subj act 1st pl	confecerimus
+conficio	perf subj act 2nd pl	confeceritis
+conficio	perf subj act 3rd pl	confecerint
+conficio	plup subj act 1st sg	confecissem
+conficio	plup subj act 2nd sg	confecisses
+conficio	plup subj act 3rd sg	confecisset
+conficio	plup subj act 1st pl	confecissemus
+conficio	plup subj act 2nd pl	confecissetis
+conficio	plup subj act 3rd pl	confecissent
+conficio	perf inf act	confecisse
+conficio	pres part act nom sg masc	conficiens
+conficio	pres part act gen sg masc	conficientis
+conficio	pres part act dat sg masc	conficienti
+conficio	pres part act acc sg masc	conficientem
+conficio	pres part act abl sg masc	conficiente|conficienti
+conficio	pres part act nom pl masc	conficientes
+conficio	pres part act gen pl masc	conficientium
+conficio	pres part act nom pl neut	conficientia
+conficio	perf part pass nom sg masc	confectus
+conficio	perf part pass gen sg masc	confecti
+conficio	perf part pass dat sg masc	confecto
+conficio	perf part pass acc sg masc	confectum
+conficio	perf part pass abl sg masc	confecto
+conficio	perf part pass nom pl masc	confecti
+conficio	perf part pass gen pl masc	confectorum
+conficio	perf part pass dat pl masc	confectis
+conficio	perf part pass acc pl masc	confectos
+conficio	perf part pass abl pl masc	confectis
+conficio	perf part pass nom sg fem	confecta
+conficio	perf part pass nom pl neut	confecta
+conficio	fut part act nom sg masc	confecturus
+conficio	fut part act gen sg masc	confecturi
+conficio	fut part act dat sg masc	confecturo
+conficio	fut part act acc sg masc	confecturum
+conficio	fut part act abl sg masc	confecturo
+conficio	fut part act nom pl masc	confecturi
+conficio	fut part act gen pl masc	confecturorum
+conficio	fut part act dat pl masc	confecturis
+conficio	fut part act acc pl masc	confecturos
+conficio	fut part act abl pl masc	confecturis
+conficio	fut part act nom sg fem	confectura
+conficio	fut part act nom pl neut	confectura
+conficio	gerundive gen sg neut	conficiendi
+conficio	gerundive dat sg neut	conficiendo
+conficio	gerundive acc sg neut	conficiendum
+conficio	gerundive abl sg neut	conficiendo
+conficio	gerundive nom sg masc	conficiendus
+conficio	gerundive nom sg fem	conficienda
+conficio	supine acc sg	confectum
+conficio	supine abl sg	confectu
+redigo	pres ind act 1st sg	redigo
+redigo	pres ind act 2nd sg	redigis
+redigo	pres ind act 3rd sg	redigit
+redigo	pres ind act 1st pl	redigimus
+redigo	pres ind act 2nd pl	redigitis
+redigo	pres ind act 3rd pl	redigunt
+redigo	imperf ind act 1st sg	redigebam
+redigo	imperf ind act 2nd sg	redigebas
+redigo	imperf ind act 3rd sg	redigebat
+redigo	imperf ind act 1st pl	redigebamus
+redigo	imperf ind act 2nd pl	redigebatis
+redigo	imperf ind act 3rd pl	redigebant
+redigo	fut ind act 1st sg	redigam
+redigo	fut ind act 2nd sg	rediges
+redigo	fut ind act 3rd sg	rediget
+redigo	fut ind act 1st pl	redigemus
+redigo	fut ind act 2nd pl	redigetis
+redigo	fut ind act 3rd pl	redigent
+redigo	pres subj act 1st sg	redigam
+redigo	pres subj act 2nd sg	redigas
+redigo	pres subj act 3rd sg	redigat
+redigo	pres subj act 1st pl	redigamus
+redigo	pres subj act 2nd pl	redigatis
+redigo	pres subj act 3rd pl	redigant
+redigo	imperf subj act 1st sg	redigerem
+redigo	imperf subj act 2nd sg	redigeres
+redigo	imperf subj act 3rd sg	redigeret
+redigo	imperf subj act 1st pl	redigeremus
+redigo	imperf subj act 2nd pl	redigeretis
+redigo	imperf subj act 3rd pl	redigerent
+redigo	imperat act 2nd sg	redige
+redigo	imperat act 2nd pl	redigite
+redigo	imperat act 2nd sg	redigito
+redigo	imperat act 3rd sg	redigito
+redigo	imperat act 2nd pl	redigitote
+redigo	imperat act 3rd pl	redigunto
+redigo	pres inf act	redigere
+redigo	pres ind pass 1st sg	redigor
+redigo	pres ind pass 2nd sg	redigeris|redigere
+redigo	pres ind pass 3rd sg	redigitur
+redigo	pres ind pass 1st pl	redigimur
+redigo	pres ind pass 2nd pl	redigimini
+redigo	pres ind pass 3rd pl	rediguntur
+redigo	imperf ind pass 1st sg	redigebar
+redigo	imperf ind pass 2nd sg	redigebaris|redigebare
+redigo	imperf ind pass 3rd sg	redigebatur
+redigo	imperf ind pass 1st pl	redigebamur
+redigo	imperf ind pass 2nd pl	redigebamini
+redigo	imperf ind pass 3rd pl	redigebantur
+redigo	fut ind pass 1st sg	redigar
+redigo	fut ind pass 2nd sg	redigeris|redigere
+redigo	fut ind pass 3rd sg	redigetur
+redigo	fut ind pass 1st pl	redigemur
+redigo	fut ind pass 2nd pl	redigemini
+redigo	fut ind pass 3rd pl	redigentur
+redigo	pres subj pass 1st sg	redigar
+redigo	pres subj pass 2nd sg	redigaris|redigare
+redigo	pres subj pass 3rd sg	redigatur
+redigo	pres subj pass 1st pl	redigamur
+redigo	pres subj pass 2nd pl	redigamini
+redigo	pres subj pass 3rd pl	redigantur
+redigo	imperf subj pass 1st sg	redigerer
+redigo	imperf subj pass 2nd sg	redigereris|redigerere
+redigo	imperf subj pass 3rd sg	redigeretur
+redigo	imperf subj pass 1st pl	redigeremur
+redigo	imperf subj pass 2nd pl	redigeremini
+redigo	imperf subj pass 3rd pl	redigerentur
+redigo	imperat pass 2nd sg	redigere
+redigo	imperat pass 2nd pl	redigimini
+redigo	imperat pass 2nd sg	redigitor
+redigo	imperat pass 3rd sg	redigitor
+redigo	imperat pass 3rd pl	rediguntor
+redigo	pres inf pass	redigi
+redigo	perf ind act 1st sg	redegi
+redigo	perf ind act 2nd sg	redegisti
+redigo	perf ind act 3rd sg	redegit
+redigo	perf ind act 1st pl	redegimus
+redigo	perf ind act 2nd pl	redegistis
+redigo	perf ind act 3rd pl	redegerunt|redegere
+redigo	plup ind act 1st sg	redegeram
+redigo	plup ind act 2nd sg	redegeras
+redigo	plup ind act 3rd sg	redegerat
+redigo	plup ind act 1st pl	redegeramus
+redigo	plup ind act 2nd pl	redegeratis
+redigo	plup ind act 3rd pl	redegerant
+redigo	futperf ind act 1st sg	redegero
+redigo	futperf ind act 2nd sg	redegeris
+redigo	futperf ind act 3rd sg	redegerit
+redigo	futperf ind act 1st pl	redegerimus
+redigo	futperf ind act 2nd pl	redegeritis
+redigo	futperf ind act 3rd pl	redegerint
+redigo	perf subj act 1st sg	redegerim
+redigo	perf subj act 2nd sg	redegeris
+redigo	perf subj act 3rd sg	redegerit
+redigo	perf subj act 1st pl	redegerimus
+redigo	perf subj act 2nd pl	redegeritis
+redigo	perf subj act 3rd pl	redegerint
+redigo	plup subj act 1st sg	redegissem
+redigo	plup subj act 2nd sg	redegisses
+redigo	plup subj act 3rd sg	redegisset
+redigo	plup subj act 1st pl	redegissemus
+redigo	plup subj act 2nd pl	redegissetis
+redigo	plup subj act 3rd pl	redegissent
+redigo	perf inf act	redegisse
+redigo	pres part act nom sg masc	redigens
+redigo	pres part act gen sg masc	redigentis
+redigo	pres part act dat sg masc	redigenti
+redigo	pres part act acc sg masc	redigentem
+redigo	pres part act abl sg masc	redigente|redigenti
+redigo	pres part act nom pl masc	redigentes
+redigo	pres part act gen pl masc	redigentium
+redigo	pres part act nom pl neut	redigentia
+redigo	perf part pass nom sg masc	redactus
+redigo	perf part pass gen sg masc	redacti
+redigo	perf part pass dat sg masc	redacto
+redigo	perf part pass acc sg masc	redactum
+redigo	perf part pass abl sg masc	redacto
+redigo	perf part pass nom pl masc	redacti
+redigo	perf part pass gen pl masc	redactorum
+redigo	perf part pass dat pl masc	redactis
+redigo	perf part pass acc pl masc	redactos
+redigo	perf part pass abl pl masc	redactis
+redigo	perf part pass nom sg fem	redacta
+redigo	perf part pass nom pl neut	redacta
+redigo	fut part act nom sg masc	redacturus
+redigo	fut part act gen sg masc	redacturi
+redigo	fut part act dat sg masc	redacturo
+redigo	fut part act acc sg masc	redacturum
+redigo	fut part act abl sg masc	redacturo
+redigo	fut part act nom pl masc	redacturi
+redigo	fut part act gen pl masc	redacturorum
+redigo	fut part act dat pl masc	redacturis
+redigo	fut part act acc pl masc	redacturos
+redigo	fut part act abl pl masc	redacturis
+redigo	fut part act nom sg fem	redactura
+redigo	fut part act nom pl neut	redactura
+redigo	gerundive gen sg neut	redigendi
+redigo	gerundive dat sg neut	redigendo
+redigo	gerundive acc sg neut	redigendum
+redigo	gerundive abl sg neut	redigendo
+redigo	gerundive nom sg masc	redigendus
+redigo	gerundive nom sg fem	redigenda
+redigo	supine acc sg	redactum
+redigo	supine abl sg	redactu
+aggredior	pres ind dep 1st sg	aggredior
+aggredior	pres ind dep 2nd sg	aggrederis|aggredere
+aggredior	pres ind dep 3rd sg	aggreditur
+aggredior	pres ind dep 1st pl	aggredimur
+aggredior	pres ind dep 2nd pl	aggredimini
+aggredior	pres ind dep 3rd pl	aggrediuntur
+aggredior	imperf ind dep 1st sg	aggrediebar
+aggredior	imperf ind dep 2nd sg	aggrediebaris|aggrediebare
+aggredior	imperf ind dep 3rd sg	aggrediebatur
+aggredior	imperf ind dep 1st pl	aggrediebamur
+aggredior	imperf ind dep 2nd pl	aggrediebamini
+aggredior	imperf ind dep 3rd pl	aggrediebantur
+aggredior	fut ind dep 1st sg	aggrediar
+aggredior	fut ind dep 2nd sg	aggredieris|aggrediere
+aggredior	fut ind dep 3rd sg	aggredietur
+aggredior	fut ind dep 1st pl	aggrediemur
+aggredior	fut ind dep 2nd pl	aggrediemini
+aggredior	fut ind dep 3rd pl	aggredientur
+aggredior	pres subj dep 1st sg	aggrediar
+aggredior	pres subj dep 2nd sg	aggrediaris|aggrediare
+aggredior	pres subj dep 3rd sg	aggrediatur
+aggredior	pres subj dep 1st pl	aggrediamur
+aggredior	pres subj dep 2nd pl	aggrediamini
+aggredior	pres subj dep 3rd pl	aggrediantur
+aggredior	imperf subj dep 1st sg	aggrederer
+aggredior	imperf subj dep 2nd sg	aggredereris|aggrederere
+aggredior	imperf subj dep 3rd sg	aggrederetur
+aggredior	imperf subj dep 1st pl	aggrederemur
+aggredior	imperf subj dep 2nd pl	aggrederemini
+aggredior	imperf subj dep 3rd pl	aggrederentur
+aggredior	imperat dep 2nd sg	aggredere
+aggredior	imperat dep 2nd pl	aggredimini
+aggredior	imperat dep 2nd sg	aggreditor
+aggredior	imperat dep 3rd sg	aggreditor
+aggredior	imperat dep 3rd pl	aggrediuntor
+aggredior	pres inf dep	aggredi
+aggredior	pres part act nom sg masc	aggrediens
+aggredior	pres part act gen sg masc	aggredientis
+aggredior	pres part act dat sg masc	aggredienti
+aggredior	pres part act acc sg masc	aggredientem
+aggredior	pres part act abl sg masc	aggrediente|aggredienti
+aggredior	pres part act nom pl masc	aggredientes
+aggredior	pres part act gen pl masc	aggredientium
+aggredior	pres part act nom pl neut	aggredientia
+aggredior	perf part dep nom sg masc	aggressus
+aggredior	perf part dep gen sg masc	aggressi
+aggredior	perf part dep dat sg masc	aggresso
+aggredior	perf part dep acc sg masc	aggressum
+aggredior	perf part dep abl sg masc	aggresso
+aggredior	perf part dep nom pl masc	aggressi
+aggredior	perf part dep gen pl masc	aggressorum
+aggredior	perf part dep dat pl masc	aggressis
+aggredior	perf part dep acc pl masc	aggressos
+aggredior	perf part dep abl pl masc	aggressis
+aggredior	perf part dep nom sg fem	aggressa
+aggredior	perf part dep nom pl neut	aggressa
+aggredior	fut part act nom sg masc	aggressurus
+aggredior	fut part act gen sg masc	aggressuri
+aggredior	fut part act dat sg masc	aggressuro
+aggredior	fut part act acc sg masc	aggressurum
+aggredior	fut part act abl sg masc	aggressuro
+aggredior	fut part act nom pl masc	aggressuri
+aggredior	fut part act gen pl masc	aggressurorum
+aggredior	fut part act dat pl masc	aggressuris
+aggredior	fut part act acc pl masc	aggressuros
+aggredior	fut part act abl pl masc	aggressuris
+aggredior	fut part act nom sg fem	aggressura
+aggredior	fut part act nom pl neut	aggressura
+aggredior	gerundive gen sg neut	aggrediendi
+aggredior	gerundive dat sg neut	aggrediendo
+aggredior	gerundive acc sg neut	aggrediendum
+aggredior	gerundive abl sg neut	aggrediendo
+aggredior	gerundive nom sg masc	aggrediendus
+aggredior	gerundive nom sg fem	aggredienda
+duco	pres ind act 1st sg	duco
+duco	pres ind act 2nd sg	ducis
+duco	pres ind act 3rd sg	ducit
+duco	pres ind act 1st pl	ducimus
+duco	pres ind act 2nd pl	ducitis
+duco	pres ind act 3rd pl	ducunt
+duco	imperf ind act 1st sg	ducebam
+duco	imperf ind act 2nd sg	ducebas
+duco	imperf ind act 3rd sg	ducebat
+duco	imperf ind act 1st pl	ducebamus
+duco	imperf ind act 2nd pl	ducebatis
+duco	imperf ind act 3rd pl	ducebant
+duco	fut ind act 1st sg	ducam
+duco	fut ind act 2nd sg	duces
+duco	fut ind act 3rd sg	ducet
+duco	fut ind act 1st pl	ducemus
+duco	fut ind act 2nd pl	ducetis
+duco	fut ind act 3rd pl	ducent
+duco	pres subj act 1st sg	ducam
+duco	pres subj act 2nd sg	ducas
+duco	pres subj act 3rd sg	ducat
+duco	pres subj act 1st pl	ducamus
+duco	pres subj act 2nd pl	ducatis
+duco	pres subj act 3rd pl	ducant
+duco	imperf subj act 1st sg	ducerem
+duco	imperf subj act 2nd sg	duceres
+duco	imperf subj act 3rd sg	duceret
+duco	imperf subj act 1st pl	duceremus
+duco	imperf subj act 2nd pl	duceretis
+duco	imperf subj act 3rd pl	ducerent
+duco	imperat act 2nd sg	duc
+duco	imperat act 2nd pl	ducite
+duco	imperat act 2nd sg	ducito
+duco	imperat act 3rd sg	ducito
+duco	imperat act 2nd pl	ducitote
+duco	imperat act 3rd pl	ducunto
+duco	pres inf act	ducere
+duco	pres ind pass 1st sg	ducor
+duco	pres ind pass 2nd sg	duceris|ducere
+duco	pres ind pass 3rd sg	ducitur
+duco	pres ind pass 1st pl	ducimur
+duco	pres ind pass 2nd pl	ducimini
+duco	pres ind pass 3rd pl	ducuntur
+duco	imperf ind pass 1st sg	ducebar
+duco	imperf ind pass 2nd sg	ducebaris|ducebare
+duco	imperf ind pass 3rd sg	ducebatur
+duco	imperf ind pass 1st pl	ducebamur
+duco	imperf ind pass 2nd pl	ducebamini
+duco	imperf ind pass 3rd pl	ducebantur
+duco	fut ind pass 1st sg	ducar
+duco	fut ind pass 2nd sg	duceris|ducere
+duco	fut ind pass 3rd sg	ducetur
+duco	fut ind pass 1st pl	ducemur
+duco	fut ind pass 2nd pl	ducemini
+duco	fut ind pass 3rd pl	ducentur
+duco	pres subj pass 1st sg	ducar
+duco	pres subj pass 2nd sg	ducaris|ducare
+duco	pres subj pass 3rd sg	ducatur
+duco	pres subj pass 1st pl	ducamur
+duco	pres subj pass 2nd pl	ducamini
+duco	pres subj pass 3rd pl	ducantur
+duco	imperf subj pass 1st sg	ducerer
+duco	imperf subj pass 2nd sg	ducereris|ducerere
+duco	imperf subj pass 3rd sg	duceretur
+duco	imperf subj pass 1st pl	duceremur
+duco	imperf subj pass 2nd pl	duceremini
+duco	imperf subj pass 3rd pl	ducerentur
+duco	imperat pass 2nd sg	ducere
+duco	imperat pass 2nd pl	ducimini
+duco	imperat pass 2nd sg	ducitor
+duco	imperat pass 3rd sg	ducitor
+duco	imperat pass 3rd pl	ducuntor
+duco	pres inf pass	duci
+duco	perf ind act 1st sg	duxi
+duco	perf ind act 2nd sg	duxisti
+duco	perf ind act 3rd sg	duxit
+duco	perf ind act 1st pl	duximus
+duco	perf ind act 2nd pl	duxistis
+duco	perf ind act 3rd pl	duxerunt|duxere
+duco	plup ind act 1st sg	duxeram
+duco	plup ind act 2nd sg	duxeras
+duco	plup ind act 3rd sg	duxerat
+duco	plup ind act 1st pl	duxeramus
+duco	plup ind act 2nd pl	duxeratis
+duco	plup ind act 3rd pl	duxerant
+duco	futperf ind act 1st sg	duxero
+duco	futperf ind act 2nd sg	duxeris
+duco	futperf ind act 3rd sg	duxerit
+duco	futperf ind act 1st pl	duxerimus
+duco	futperf ind act 2nd pl	duxeritis
+duco	futperf ind act 3rd pl	duxerint
+duco	perf subj act 1st sg	duxerim
+duco	perf subj act 2nd sg	duxeris
+duco	perf subj act 3rd sg	duxerit
+duco	perf subj act 1st pl	duxerimus
+duco	perf subj act 2nd pl	duxeritis
+duco	perf subj act 3rd pl	duxerint
+duco	plup subj act 1st sg	duxissem
+duco	plup subj act 2nd sg	duxisses
+duco	plup subj act 3rd sg	duxisset
+duco	plup subj act 1st pl	duxissemus
+duco	plup subj act 2nd pl	duxissetis
+duco	plup subj act 3rd pl	duxissent
+duco	perf inf act	duxisse
+duco	pres part act nom sg masc	ducens
+duco	pres part act gen sg masc	ducentis
+duco	pres part act dat sg masc	ducenti
+duco	pres part act acc sg masc	ducentem
+duco	pres part act abl sg masc	ducente|ducenti
+duco	pres part act nom pl masc	ducentes
+duco	pres part act gen pl masc	ducentium
+duco	pres part act nom pl neut	ducentia
+duco	perf part pass nom sg masc	ductus
+duco	perf part pass gen sg masc	ducti
+duco	perf part pass dat sg masc	ducto
+duco	perf part pass acc sg masc	ductum
+duco	perf part pass abl sg masc	ducto
+duco	perf part pass nom pl masc	ducti
+duco	perf part pass gen pl masc	ductorum
+duco	perf part pass dat pl masc	ductis
+duco	perf part pass acc pl masc	ductos
+duco	perf part pass abl pl masc	ductis
+duco	perf part pass nom sg fem	ducta
+duco	perf part pass nom pl neut	ducta
+duco	fut part act nom sg masc	ducturus
+duco	fut part act gen sg masc	ducturi
+duco	fut part act dat sg masc	ducturo
+duco	fut part act acc sg masc	ducturum
+duco	fut part act abl sg masc	ducturo
+duco	fut part act nom pl masc	ducturi
+duco	fut part act gen pl masc	ducturorum
+duco	fut part act dat pl masc	ducturis
+duco	fut part act acc pl masc	ducturos
+duco	fut part act abl pl masc	ducturis
+duco	fut part act nom sg fem	ductura
+duco	fut part act nom pl neut	ductura
+duco	gerundive gen sg neut	ducendi
+duco	gerundive dat sg neut	ducendo
+duco	gerundive acc sg neut	ducendum
+duco	gerundive abl sg neut	ducendo
+duco	gerundive nom sg masc	ducendus
+duco	gerundive nom sg fem	ducenda
+duco	supine acc sg	ductum
+duco	supine abl sg	ductu
+dico	pres ind act 1st sg	dico
+dico	pres ind act 2nd sg	dicis
+dico	pres ind act 3rd sg	dicit
+dico	pres ind act 1st pl	dicimus
+dico	pres ind act 2nd pl	dicitis
+dico	pres ind act 3rd pl	dicunt
+dico	imperf ind act 1st sg	dicebam
+dico	imperf ind act 2nd sg	dicebas
+dico	imperf ind act 3rd sg	dicebat
+dico	imperf ind act 1st pl	dicebamus
+dico	imperf ind act 2nd pl	dicebatis
+dico	imperf ind act 3rd pl	dicebant
+dico	fut ind act 1st sg	dicam
+dico	fut ind act 2nd sg	dices
+dico	fut ind act 3rd sg	dicet
+dico	fut ind act 1st pl	dicemus
+dico	fut ind act 2nd pl	dicetis
+dico	fut ind act 3rd pl	dicent
+dico	pres subj act 1st sg	dicam
+dico	pres subj act 2nd sg	dicas
+dico	pres subj act 3rd sg	dicat
+dico	pres subj act 1st pl	dicamus
+dico	pres subj act 2nd pl	dicatis
+dico	pres subj act 3rd pl	dicant
+dico	imperf subj act 1st sg	dicerem
+dico	imperf subj act 2nd sg	diceres
+dico	imperf subj act 3rd sg	diceret
+dico	imperf subj act 1st pl	diceremus
+dico	imperf subj act 2nd pl	diceretis
+dico	imperf subj act 3rd pl	dicerent
+dico	imperat act 2nd sg	dic
+dico	imperat act 2nd pl	dicite
+dico	imperat act 2nd sg	dicito
+dico	imperat act 3rd sg	dicito
+dico	imperat act 2nd pl	dicitote
+dico	imperat act 3rd pl	dicunto
+dico	pres inf act	dicere
+dico	pres ind pass 1st sg	dicor
+dico	pres ind pass 2nd sg	diceris|dicere
+dico	pres ind pass 3rd sg	dicitur
+dico	pres ind pass 1st pl	dicimur
+dico	pres ind pass 2nd pl	dicimini
+dico	pres ind pass 3rd pl	dicuntur
+dico	imperf ind pass 1st sg	dicebar
+dico	imperf ind pass 2nd sg	dicebaris|dicebare
+dico	imperf ind pass 3rd sg	dicebatur
+dico	imperf ind pass 1st pl	dicebamur
+dico	imperf ind pass 2nd pl	dicebamini
+dico	imperf ind pass 3rd pl	dicebantur
+dico	fut ind pass 1st sg	dicar
+dico	fut ind pass 2nd sg	diceris|dicere
+dico	fut ind pass 3rd sg	dicetur
+dico	fut ind pass 1st pl	dicemur
+dico	fut ind pass 2nd pl	dicemini
+dico	fut ind pass 3rd pl	dicentur
+dico	pres subj pass 1st sg	dicar
+dico	pres subj pass 2nd sg	dicaris|dicare
+dico	pres subj pass 3rd sg	dicatur
+dico	pres subj pass 1st pl	dicamur
+dico	pres subj pass 2nd pl	dicamini
+dico	pres subj pass 3rd pl	dicantur
+dico	imperf subj pass 1st sg	dicerer
+dico	imperf subj pass 2nd sg	dicereris|dicerere
+dico	imperf subj pass 3rd sg	diceretur
+dico	imperf subj pass 1st pl	diceremur
+dico	imperf subj pass 2nd pl	diceremini
+dico	imperf subj pass 3rd pl	dicerentur
+dico	imperat pass 2nd sg	dicere
+dico	imperat pass 2nd pl	dicimini
+dico	imperat pass 2nd sg	dicitor
+dico	imperat pass 3rd sg	dicitor
+dico	imperat pass 3rd pl	dicuntor
+dico	pres inf pass	dici
+dico	perf ind act 1st sg	dixi
+dico	perf ind act 2nd sg	dixisti
+dico	perf ind act 3rd sg	dixit
+dico	perf ind act 1st pl	diximus
+dico	perf ind act 2nd pl	dixistis
+dico	perf ind act 3rd pl	dixerunt|dixere
+dico	plup ind act 1st sg	dixeram
+dico	plup ind act 2nd sg	dixeras
+dico	plup ind act 3rd sg	dixerat
+dico	plup ind act 1st pl	dixeramus
+dico	plup ind act 2nd pl	dixeratis
+dico	plup ind act 3rd pl	dixerant
+dico	futperf ind act 1st sg	dixero
+dico	futperf ind act 2nd sg	dixeris
+dico	futperf ind act 3rd sg	dixerit
+dico	futperf ind act 1st pl	dixerimus
+dico	futperf ind act 2nd pl	dixeritis
+dico	futperf ind act 3rd pl	dixerint
+dico	perf subj act 1st sg	dixerim
+dico	perf subj act 2nd sg	dixeris
+dico	perf subj act 3rd sg	dixerit
+dico	perf subj act 1st pl	dixerimus
+dico	perf subj act 2nd pl	dixeritis
+dico	perf subj act 3rd pl	dixerint
+dico	plup subj act 1st sg	dixissem
+dico	plup subj act 2nd sg	dixisses
+dico	plup subj act 3rd sg	dixisset
+dico	plup subj act 1st pl	dixissemus
+dico	plup subj act 2nd pl	dixissetis
+dico	plup subj act 3rd pl	dixissent
+dico	perf inf act	dixisse
+dico	pres part act nom sg masc	dicens
+dico	pres part act gen sg masc	dicentis
+dico	pres part act dat sg masc	dicenti
+dico	pres part act acc sg masc	dicentem
+dico	pres part act abl sg masc	dicente|dicenti
+dico	pres part act nom pl masc	dicentes
+dico	pres part act gen pl masc	dicentium
+dico	pres part act nom pl neut	dicentia
+dico	perf part pass nom sg masc	dictus
+dico	perf part pass gen sg masc	dicti
+dico	perf part pass dat sg masc	dicto
+dico	perf part pass acc sg masc	dictum
+dico	perf part pass abl sg masc	dicto
+dico	perf part pass nom pl masc	dicti
+dico	perf part pass gen pl masc	dictorum
+dico	perf part pass dat pl masc	dictis
+dico	perf part pass acc pl masc	dictos
+dico	perf part pass abl pl masc	dictis
+dico	perf part pass nom sg fem	dicta
+dico	perf part pass nom pl neut	dicta
+dico	fut part act nom sg masc	dicturus
+dico	fut part act gen sg masc	dicturi
+dico	fut part act dat sg masc	dicturo
+dico	fut part act acc sg masc	dicturum
+dico	fut part act abl sg masc	dicturo
+dico	fut part act nom pl masc	dicturi
+dico	fut part act gen pl masc	dicturorum
+dico	fut part act dat pl masc	dicturis
+dico	fut part act acc pl masc	dicturos
+dico	fut part act abl pl masc	dicturis
+dico	fut part act nom sg fem	dictura
+dico	fut part act nom pl neut	dictura
+dico	gerundive gen sg neut	dicendi
+dico	gerundive dat sg neut	dicendo
+dico	gerundive acc sg neut	dicendum
+dico	gerundive abl sg neut	dicendo
+dico	gerundive nom sg masc	dicendus
+dico	gerundive nom sg fem	dicenda
+dico	supine acc sg	dictum
+dico	supine abl sg	dictu
