@@ -32,8 +32,11 @@ Crane developed for the Perseus Project, made into a thread-safe library:
 
 - **Analysis**, for Ancient Greek and Latin: from a form as a text writes it to
   its lemmas, with the stem, the ending, and the morphology of each reading.
-- **Generation**, for Ancient Greek: from a lemma to the forms that the analyzer
-  accepts for it. It is experimental, and not a reference paradigm.
+- **Generation**, for Ancient Greek and Latin: from a lemma to the forms that
+  the analyzer accepts for it. It is experimental, and not a reference paradigm.
+- **Scansion**, for Ancient Greek and Latin: the quantity of each vowel and the
+  weight of each syllable, and the meter of hexameters, pentameters and iambic
+  trimeters. It is [experimental](https://libmorpheus.humanites.fr/guide/scansion?code=node).
 
 The package is a typed binding of the native library. Calls return promises, and
 run outside the main thread. In browsers, Deno, Bun, and edge runtimes, or where
@@ -51,7 +54,13 @@ The package requires Node.js 20 or later, and is ESM-only. The second command
 downloads what it does not contain, the native library and the stems and endings
 that it reads, verifies them, and writes them to `morpheus-native` and
 `morpheus-data`. `--with-gener` prepares the index that generation needs.
-`alpheios` is for Greek, and `perseids`, without `--with-gener`, for Latin.
+
+`alpheios` is for Greek. For Latin, acquire the other dataset, with its index:
+
+```sh
+npx libmorpheus-data --dataset perseids --languages lat --with-gener \
+  --output ./latin-data
+```
 
 Binding `0.7.0` currently
 acquires native runtime `0.9.0`, which is published for Linux (x86-64 and
@@ -67,6 +76,7 @@ Code](https://libmorpheus.humanites.fr/guide/greek-text?code=node): `e)/lusa` is
 import {
   MorpheusLanguage,
   MorpheusLibrary,
+  MorpheusMeter,
   MorpheusNumber,
 } from "@libmorpheus/node";
 import { nativeLibraryPath } from "@libmorpheus/node/native";
@@ -88,9 +98,19 @@ for (const form of await greek.generate("lo/gos", dual)) {
 // → lo/goii+n dative genitive
 // → lo/gw accusative nominative vocative
 
+// The first verse of the Iliad: the likeliest scansion comes first
+const verse = String.raw`mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os`;
+const hexameter = { meter: MorpheusMeter.Hexameter };
+const [scansion] = await greek.scan(verse, hexameter);
+console.log(scansion.pattern);
+// → -uu-uu---uu-uu-x
+
 await greek.close();
 library.close();
 ```
+
+In the pattern, `-` is a heavy syllable, `u` a light one, and `x` the last of
+the verse.
 
 ## Main functions
 
@@ -118,7 +138,9 @@ library.close();
   and [Search a text by
   lemma](https://libmorpheus.humanites.fr/guide/recipes/search-by-lemma?code=node).
 - [Generation](https://libmorpheus.humanites.fr/guide/generation?code=node): the
-  forms of a Greek lemma, and its limits.
+  forms of a lemma, and its limits.
+- [Scansion](https://libmorpheus.humanites.fr/guide/scansion?code=node): the
+  syllables of a text, the meter of a verse, and what it cannot do.
 - [The Node.js package](https://libmorpheus.humanites.fr/packages/node): its
   commands, modules, and threads.
 - [Functions and

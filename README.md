@@ -30,8 +30,8 @@ Crane developed for the Perseus Project, made into a thread-safe library:
 
 - **Analysis**, for Ancient Greek and Latin: from a form as a text writes it to
   its lemmas, with the stem, the ending, and the morphology of each reading.
-- **Generation**, for Ancient Greek: from a lemma to the forms that the analyzer
-  accepts for it. It is experimental, and not a reference paradigm.
+- **Generation**, for Ancient Greek and Latin: from a lemma to the forms that
+  the analyzer accepts for it. It is experimental, and not a reference paradigm.
 - **Scansion**, for Ancient Greek and Latin: the quantity of each vowel and the
   weight of each syllable, and the meter of hexameters, pentameters and iambic
   trimeters. It is experimental; [how it works](docs/scansion.md).
@@ -54,16 +54,50 @@ No distribution contains linguistic data: a command acquires a stem library, the
 stems and endings of a language, from its publisher. [Stem
 data](https://libmorpheus.humanites.fr/guide/stem-data) presents them.
 
-## Example
+## Examples
+
+In Python, with `greek` and `latin` open on their stem libraries. Greek is
+written in [Beta Code](https://libmorpheus.humanites.fr/guide/greek-text).
+
+**Analysis**: the lemma and the grammar of ἔλυσα.
 
 ```python
-for analysis in greek.analyze("e)/lusa"):  # ἔλυσα
+for analysis in greek.analyze("e)/lusa"):
     print(analysis.lemma, analysis.tense, analysis.mood)
 # → lu/w aorist indicative
 ```
 
+**Generation**: the plural of *rosa*. `_` marks a long vowel, and `^` a short
+one.
+
+```python
+from libmorpheus import GenerationOptions, Number
+
+for form in latin.generate("rosa", GenerationOptions(number=Number.PLURAL)):
+    print(form.surface, *form.grammatical_cases)
+# → ro^si_s ablative
+# → ro^sa_s accusative
+# → ro^si_s dative
+# → ro^sa_rum genitive
+# → ro^sae nominative vocative
+```
+
+**Scansion**: the first verse of the *Aeneid*. `-` is a heavy syllable, `u` a
+light one, and `x` the last of the verse.
+
+```python
+from libmorpheus import Meter, ScansionOptions
+
+verse = "Arma virumque cano, Troiae qui primus ab oris"
+scansions = latin.scan(verse, ScansionOptions(meter=Meter.HEXAMETER))
+print(scansions[0].pattern)  # the likeliest
+# → -uu-uu-----uu-x
+```
+
 [Getting started](https://libmorpheus.humanites.fr/guide/getting-started) gives
-the whole program, in Python, JavaScript, and C.
+a whole program, in Python, JavaScript, and C. Generation needs [an
+index](https://libmorpheus.humanites.fr/guide/generation#the-index), which is
+prepared with the data.
 
 ## Documentation
 
