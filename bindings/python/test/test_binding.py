@@ -19,7 +19,7 @@ from libmorpheus import (
     Number,
     Option,
     PartOfSpeech,
-    ScanOptions,
+    ScansionOptions,
     Scansion,
     Status,
     Syllable,
@@ -95,7 +95,7 @@ class BindingTest(unittest.TestCase):
             with library.context("fixture-stemlib", Language.LATIN) as context:
                 plain = context.scan("ta to te ti tu")
                 verse = context.scan(
-                    "ta to", ScanOptions(meter=Meter.HEXAMETER, result_limit=2)
+                    "ta to", ScansionOptions(meter=Meter.HEXAMETER, result_limit=2)
                 )
 
         self.assertEqual(len(plain), 1)
@@ -125,10 +125,10 @@ class BindingTest(unittest.TestCase):
             with library.context("fixture-stemlib", Language.LATIN) as context:
                 for limit in (-1, 17, True, 1.0):
                     with self.assertRaisesRegex(ValueError, "result_limit"):
-                        context.scan("ta", ScanOptions(result_limit=limit))
+                        context.scan("ta", ScansionOptions(result_limit=limit))
                 for meter in (9, True, 1.0):
                     with self.assertRaisesRegex(ValueError, "unknown meter"):
-                        context.scan("ta", ScanOptions(meter=meter))
+                        context.scan("ta", ScansionOptions(meter=meter))
                 with self.assertRaises(MorpheusError) as caught:
                     context.scan("μῆνιν")
                 self.assertEqual(caught.exception.status, Status.INVALID_ARGUMENT)

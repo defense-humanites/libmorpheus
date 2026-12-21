@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from libmorpheus import Language, Library, Meter, ScanOptions
+from libmorpheus import Language, Library, Meter, ScansionOptions
 
 
 def main() -> None:
@@ -47,7 +47,7 @@ def main() -> None:
 
             scansions = latin.scan(
                 "Arma virumque cano, Troiae qui primus ab oris",
-                ScanOptions(meter=Meter.HEXAMETER, result_limit=2),
+                ScansionOptions(meter=Meter.HEXAMETER, result_limit=2),
             )
             assert scansions[0].pattern == "-uu-uu-----uu-x", (
                 "scansion lost the first verse of the Aeneid"

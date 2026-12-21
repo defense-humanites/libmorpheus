@@ -644,7 +644,7 @@ function decodeScansions(packed, text) {
   return scansions;
 }
 
-function nativeScanOptions(options) {
+function nativeScansionOptions(options) {
   const resultLimit = options.resultLimit ?? 0;
   if (!Number.isSafeInteger(resultLimit) || resultLimit < 0 || resultLimit > 16) {
     throw new RangeError("resultLimit must be an integer from 0 to 16");
@@ -800,7 +800,7 @@ export class MorpheusContext {
     if (typeof text !== "string") {
       return Promise.reject(new TypeError("text must be a string"));
     }
-    const encoded = nativeScanOptions(options);
+    const encoded = nativeScansionOptions(options);
     return this.#enqueue(() => addon.scan(this.#native, text, encoded)
       .then((packed) => decodeScansions(packed, text),
         (error) => { throw asMorpheusError(error); }));

@@ -345,7 +345,7 @@ export type MorpheusSyllableFlagName =
  * the text is one verse, and there are as many scansions as fit, up to
  * `resultLimit` (0 for 4, at most 16).
  */
-export interface MorpheusScanOptions {
+export interface MorpheusScansionOptions {
   readonly meter?: MorpheusMeter;
   readonly resultLimit?: number;
   /** Judges without analyzing the words. */
@@ -407,7 +407,7 @@ export declare class MorpheusContext {
    */
   scan(
     text: string,
-    options?: MorpheusScanOptions,
+    options?: MorpheusScansionOptions,
   ): Promise<readonly MorpheusScansion[]>;
   close(): Promise<void>;
   [Symbol.asyncDispose](): Promise<void>;

@@ -228,7 +228,7 @@ export const MorpheusSyllableFlag: Readonly<{
  * or prose, and there is one scansion. With one, the text is one verse, and
  * there are as many scansions as fit, up to `resultLimit` (0 for 4, at most 16).
  */
-export interface MorpheusScanOptions {
+export interface MorpheusScansionOptions {
   meter?: MorpheusMeter;
   resultLimit?: number;
   /** Judges without analyzing the words. */
@@ -281,7 +281,7 @@ export class MorpheusContext {
   analyze(betaCode: string, options?: bigint | number | MorpheusAnalyzeOptions): MorpheusRawAnalysis[];
   analyzeCompat(betaCode: string, flags?: number): MorpheusCompatOutput;
   generate(lemma: string, options?: MorpheusGenerationOptions): MorpheusGenerations;
-  scan(text: string, options?: MorpheusScanOptions): MorpheusScansion[];
+  scan(text: string, options?: MorpheusScansionOptions): MorpheusScansion[];
   close(): void;
   [Symbol.dispose](): void;
 }
