@@ -14,24 +14,24 @@ A new version may correct an analysis, and so change your results without an err
 Ask for an exact version, so that your results change only when you decide it.:in[python node]{ Then acquire the native library that this version declares:}:in[c]{ Extract its archive in a new directory:}
 
 ```sh [python]
-pip install libmorpheus==0.6.0
-libmorpheus-native --output morpheus-native-0.8.0
+pip install libmorpheus==0.7.0
+libmorpheus-native --output morpheus-native-0.9.0
 ```
 
 ```sh [node]
-npm install --save-exact @libmorpheus/node@0.6.0
-npx libmorpheus-native --output morpheus-native-0.8.0
+npm install --save-exact @libmorpheus/node@0.7.0
+npx libmorpheus-native --output morpheus-native-0.9.0
 ```
 
 ```sh [wasm]
-npm install --save-exact @libmorpheus/wasm@0.5.0
+npm install --save-exact @libmorpheus/wasm@0.6.0
 ```
 
 ```sh [c]
 # As in Getting started, with the archive of the new release
-mkdir morpheus-native-0.8.0
-tar -xzf libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz \
-  --strip-components=1 -C morpheus-native-0.8.0
+mkdir morpheus-native-0.9.0
+tar -xzf libmorpheus-0.9.0-Linux-x86_64-glibc.tar.gz \
+  --strip-components=1 -C morpheus-native-0.9.0
 ```
 
 - **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library takes the new one without being compiled again, as long as the ABI is the same.}
@@ -39,9 +39,7 @@ tar -xzf libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz \
 
 ## From 0.8.0 to 0.9.0
 
-<!-- TODO(0.9.0): "Native 0.9.0 comes with Python …, Node.js …, and WebAssembly …." once the versions are set. -->
-
-Native 0.9.0 adds [scansion](/guide/scansion), and [generation](/guide/generation#latin) for Latin. Analysis gives the same results over the same data. Greek generation changes in these cases:
+Native 0.9.0 comes with Python 0.7.0, Node.js 0.7.0, WebAssembly 0.6.0, and the data tool 0.5.0. It adds [scansion](/guide/scansion), and [generation](/guide/generation#latin) for Latin. Analysis gives the same results over the same data. Greek generation changes in these cases:
 
 - **A name without a number** stands for all the homographs that the data number, each form under its own lemma, in both languages. `le/gw` and `o(do/s` gave nothing, since the data call them `le/gw2` and `o(do/s1`; `w(/ra` gave the Ionic word alone, and now gives the season, `w(/ra2`, too. To keep one word, ask for its number, or keep the forms of its lemma, as [Search a text by lemma](/guide/recipes/search-by-lemma#a-name-and-its-homographs) does.
 - **More forms by default**: every rule that the tables give a principal part (πράττω beside πράσσω, τιμάσω beside τιμήσω), Attic προὔ- (προὔβαλλον), ξυ- in the nouns and adjectives of σύν (ξύμμαχος), the apocopes that the table of preverbs does not spell (ἀνστάντες), the variants of the compounds of several preverbs (ξυνεπέθετο), the irregular forms of compounds (ξύνθεσαν), and the accents of a few clitics (τινῶν, σφίσι). καταβάλλω had 5,825 forms, and has 6,605. Of the words of the Perseus treebank, 98.7 % are among the forms of their lemma, against 97.3 %.

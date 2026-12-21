@@ -34,7 +34,7 @@ import { createMorpheus } from "@libmorpheus/wasm";
 
 const morpheus = await createMorpheus();
 console.log(morpheus.version, morpheus.abiVersion);
-// → 0.8.0 2
+// → 0.9.0 2
 ```
 
 The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 240 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
