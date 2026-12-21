@@ -38,7 +38,7 @@ extern "C" {
 typedef struct morpheus_runtime_context morpheus_context;
 typedef struct morpheus_result morpheus_result;
 typedef struct morpheus_generation_result morpheus_generation_result;
-typedef struct morpheus_scan_result morpheus_scan_result;
+typedef struct morpheus_scansion_result morpheus_scansion_result;
 
 /** Status returned by fallible public operations. */
 typedef enum {
@@ -455,26 +455,26 @@ typedef enum {
   MORPHEUS_METER_IAMBIC_TRIMETER=3
 } morpheus_meter;
 
-/** Current version of morpheus_scan_options. */
-#define MORPHEUS_SCAN_OPTIONS_VERSION 1u
+/** Current version of morpheus_scansion_options. */
+#define MORPHEUS_SCANSION_OPTIONS_VERSION 1u
 /** The default result_limit, and the largest one. */
-#define MORPHEUS_SCAN_DEFAULT_LIMIT UINT64_C(4)
-#define MORPHEUS_SCAN_MAX_LIMIT UINT64_C(16)
+#define MORPHEUS_SCANSION_DEFAULT_LIMIT UINT64_C(4)
+#define MORPHEUS_SCANSION_MAX_LIMIT UINT64_C(16)
 /** The longest text of one request, in bytes. */
-#define MORPHEUS_SCAN_TEXT_CAPACITY 4096u
+#define MORPHEUS_SCANSION_TEXT_CAPACITY 4096u
 
-typedef uint32_t morpheus_scan_flags;
+typedef uint32_t morpheus_scansion_flags;
 /** Judge by spelling, accent, and position alone, without analyzing words. */
-#define MORPHEUS_SCAN_SPELLING_ONLY (UINT32_C(1) << 0)
+#define MORPHEUS_SCANSION_SPELLING_ONLY (UINT32_C(1) << 0)
 
 /** Per-request options for morpheus_scan(). */
 typedef struct {
   uint32_t version;
   uint32_t struct_size;
   uint32_t meter;
-  morpheus_scan_flags flags;
+  morpheus_scansion_flags flags;
   uint64_t result_limit;
-} morpheus_scan_options;
+} morpheus_scansion_options;
 
 /** Quantity of a vowel. */
 typedef enum {
@@ -688,34 +688,36 @@ MORPHEUS_API morpheus_status morpheus_generate(
  */
 MORPHEUS_API morpheus_status morpheus_scan(
     morpheus_context *context, const uint8_t *text, size_t length,
-    const morpheus_scan_options *options, morpheus_scan_result **result);
+    const morpheus_scansion_options *options,
+    morpheus_scansion_result **result);
 
 /** Return the number of scansions, or zero for NULL. */
-MORPHEUS_API size_t morpheus_scan_result_count(
-    const morpheus_scan_result *result);
+MORPHEUS_API size_t morpheus_scansion_result_count(
+    const morpheus_scansion_result *result);
 
 /** Copy the description of one scansion into caller-owned storage. */
-MORPHEUS_API morpheus_status morpheus_scan_result_copy(
-    const morpheus_scan_result *result, size_t index, void *buffer,
+MORPHEUS_API morpheus_status morpheus_scansion_result_copy(
+    const morpheus_scansion_result *result, size_t index, void *buffer,
     size_t buffer_size);
 
 /** Copy the description of one scansion into a native structure. */
-MORPHEUS_API morpheus_status morpheus_scan_result_get(
-    const morpheus_scan_result *result, size_t index,
+MORPHEUS_API morpheus_status morpheus_scansion_result_get(
+    const morpheus_scansion_result *result, size_t index,
     morpheus_scansion *scansion);
 
 /** Copy one syllable of one scansion into caller-owned storage. */
-MORPHEUS_API morpheus_status morpheus_scan_result_copy_syllable(
-    const morpheus_scan_result *result, size_t index, size_t syllable_index,
+MORPHEUS_API morpheus_status morpheus_scansion_result_copy_syllable(
+    const morpheus_scansion_result *result, size_t index, size_t syllable_index,
     void *buffer, size_t buffer_size);
 
 /** Copy one syllable of one scansion into a native structure. */
-MORPHEUS_API morpheus_status morpheus_scan_result_syllable(
-    const morpheus_scan_result *result, size_t index, size_t syllable_index,
+MORPHEUS_API morpheus_status morpheus_scansion_result_syllable(
+    const morpheus_scansion_result *result, size_t index, size_t syllable_index,
     morpheus_syllable *syllable);
 
 /** Destroy an owned scansion result. Passing NULL is allowed. */
-MORPHEUS_API void morpheus_scan_result_free(morpheus_scan_result *result);
+MORPHEUS_API void morpheus_scansion_result_free(
+    morpheus_scansion_result *result);
 
 /** Return the number of analyses in a result, or zero for NULL. */
 MORPHEUS_API size_t morpheus_result_count(const morpheus_result *result);

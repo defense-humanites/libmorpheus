@@ -92,7 +92,7 @@ static void print_flags(morpheus_syllable_flags flags)
 }
 
 /* The weights, divided into feet, or into words without a meter. */
-static int print_scansion(const morpheus_scan_result *result, size_t index,
+static int print_scansion(const morpheus_scansion_result *result, size_t index,
                           const char *line, int with_meter, int verbose)
 {
   morpheus_scansion scansion;
@@ -101,12 +101,12 @@ static int print_scansion(const morpheus_scan_result *result, size_t index,
   uint32_t i;
   int begun=0;
 
-  if(morpheus_scan_result_get(result,index,&scansion) != MORPHEUS_OK)
+  if(morpheus_scansion_result_get(result,index,&scansion) != MORPHEUS_OK)
     return(0);
   printf("scansion:  ");
   for(i=0;i<scansion.syllable_count;i++) {
     uint32_t place;
-    if(morpheus_scan_result_syllable(result,index,i,&syllable) !=
+    if(morpheus_scansion_result_syllable(result,index,i,&syllable) !=
        MORPHEUS_OK) return(0);
     if(syllable.flags & MORPHEUS_SYLLABLE_ELIDED) continue;
     place=with_meter ? syllable.foot : syllable.word;
@@ -119,7 +119,7 @@ static int print_scansion(const morpheus_scan_result *result, size_t index,
   putchar('\n');
   if(!verbose) return(1);
   for(i=0;i<scansion.syllable_count;i++) {
-    if(morpheus_scan_result_syllable(result,index,i,&syllable) !=
+    if(morpheus_scansion_result_syllable(result,index,i,&syllable) !=
        MORPHEUS_OK) return(0);
     printf("  %.*s\t%.*s\t%c\t%s\t%s\t",
            (int)syllable.word_length,line+syllable.word_offset,
@@ -134,7 +134,7 @@ static int print_scansion(const morpheus_scan_result *result, size_t index,
 
 int main(int argc, char **argv)
 {
-  morpheus_scan_options options;
+  morpheus_scansion_options options;
   morpheus_context *context=NULL;
   morpheus_config config;
   morpheus_status status;
@@ -151,7 +151,7 @@ int main(int argc, char **argv)
   int option;
 
   memset(&options,0,sizeof options);
-  options.version=MORPHEUS_SCAN_OPTIONS_VERSION;
+  options.version=MORPHEUS_SCANSION_OPTIONS_VERSION;
   options.struct_size=sizeof options;
   options.result_limit=1;
   while((option=getopt(argc,argv,"Lm:n:svh")) != -1) {
@@ -171,14 +171,14 @@ int main(int argc, char **argv)
     case 'n': {
       char *end;
       const unsigned long count=strtoul(optarg,&end,10);
-      if(*end || !count || count > MORPHEUS_SCAN_MAX_LIMIT) {
+      if(*end || !count || count > MORPHEUS_SCANSION_MAX_LIMIT) {
         fputs(usage,stderr);
         return(1);
       }
       options.result_limit=count;
       break;
     }
-    case 's': options.flags|=MORPHEUS_SCAN_SPELLING_ONLY; break;
+    case 's': options.flags|=MORPHEUS_SCANSION_SPELLING_ONLY; break;
     case 'v': verbose=1; break;
     case 'h':
       fputs(usage,stdout);
@@ -208,7 +208,7 @@ int main(int argc, char **argv)
     return(1);
   }
   while((read=getline(&line,&capacity,stdin)) != -1) {
-    morpheus_scan_result *result=NULL;
+    morpheus_scansion_result *result=NULL;
     size_t length=(size_t)read;
     size_t count;
     size_t i;
@@ -229,11 +229,11 @@ int main(int argc, char **argv)
       failed=1;
       continue;
     }
-    count=morpheus_scan_result_count(result);
+    count=morpheus_scansion_result_count(result);
     if(!count) printf("scansion:  none\n");
     for(i=0;i<count;i++)
       if(!print_scansion(result,i,line,meter != NULL,verbose)) failed=1;
-    morpheus_scan_result_free(result);
+    morpheus_scansion_result_free(result);
   }
   free(line);
   morpheus_close(context);
