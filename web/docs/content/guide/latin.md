@@ -1,13 +1,13 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Latin"
-description: "Analyze Latin: the stem library that has it, the spelling of u and v, i and j, macrons, enclitics, and what the Latin data leave out."
+description: "Analyze and generate Latin: the stem library that has it, the spelling of u and v, i and j, macrons, enclitics, and what the Latin data leave out."
 keywords: "declension, conjugation, macrons, diacritics"
 ---
 
 # Latin
 
-Latin is analyzed as Greek is, with the same calls, over another stem library: that of Perseids. This page acquires it, and says how to write Latin for the analyzer. Its examples go on from the program of [Getting started](/guide/getting-started#analyze-a-form).
+Latin is analyzed and generated as Greek is, with the same calls, over another stem library: that of Perseids. This page acquires it, and says how to write Latin for the analyzer. Its examples go on from the program of [Getting started](/guide/getting-started#analyze-a-form).
 
 ## Acquire the Latin data
 
@@ -18,15 +18,15 @@ libmorpheus-data --dataset perseids --subset runtime --languages lat \
 
 ```sh [node]
 npx libmorpheus-data --dataset perseids --subset runtime \
-  --languages lat --output ./latin-data
+  --languages lat --with-gener --output ./latin-data
 ```
 
 ```sh [wasm c]
 npx @libmorpheus/data --dataset perseids --subset runtime \
-  --languages lat --output ./latin-data
+  --languages lat --with-gener --output ./latin-data
 ```
 
-:in[python]{If you work on Latin alone, `libmorpheus-setup --dataset perseids` acquires the native library and the data at once: open `morpheus-data` in place of `latin-data`. }:in[node]{If you work on Latin alone, `npx libmorpheus-setup --dataset perseids` acquires the native library and the data at once: open `morpheus-data` in place of `latin-data`. }Open a context on the directory, for Latin:
+:in[python]{If you work on Latin alone, `libmorpheus-setup --dataset perseids` acquires the native library and the data at once: open `morpheus-data` in place of `latin-data`. }:in[node]{If you work on Latin alone, `npx libmorpheus-setup --dataset perseids` acquires the native library and the data at once: open `morpheus-data` in place of `latin-data`. }:in[node wasm c]{`--with-gener` adds the index that [generation](/guide/generation#latin) needs. }:in[python]{[Generation](/guide/generation#latin) needs an index, which this command does not prepare. }Open a context on the directory, for Latin:
 
 ```python
 from libmorpheus import Language
@@ -151,4 +151,4 @@ for (int f = 0; f < 4; f++) {
 
 ## What is missing
 
-The Latin vocabulary is smaller than the Greek one, and some archaic and late forms are missing. Generation needs an index of its own, which `--with-gener` adds to the Latin data, and the dialect options do not apply to it.
+The Latin vocabulary is smaller than the Greek one, and some archaic and late forms are missing. [Generation](/guide/generation#latin) gives the forms that analysis reads, and so the late spellings that it accepts, as the active perfect of deponents (*causavi*).

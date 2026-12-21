@@ -91,8 +91,9 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
 | Language | Dataset | Size |
 | --- | --- | ---: |
 | Greek | Alpheios | 7 MiB |
-| Generation index | Alpheios | 14 MiB |
+| Generation index | Alpheios | 16 MiB |
 | Latin | Perseids | 3 MiB |
+| Generation index | Perseids | 6 MiB |
 
 Give the module the whole set for a language. `open()` checks a few files, which `Morpheus.requiredFiles()` lists, and the others are read when a form needs them: one that is missing makes these forms fail, with `InternalError`. Leave out `gener.index` if you do not generate.
 

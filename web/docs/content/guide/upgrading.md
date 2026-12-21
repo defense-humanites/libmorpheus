@@ -37,6 +37,18 @@ tar -xzf libmorpheus-0.8.0-Linux-x86_64-glibc.tar.gz \
 - **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library takes the new one without being compiled again, as long as the ABI is the same.}
 - **The data.** Those that you have still work, but **acquire them again** to have their [corrections](/guide/stem-data#corrections), which are new in this version, in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
 
+## From 0.8.0 to 0.9.0
+
+<!-- TODO(0.9.0): "Native 0.9.0 comes with Python …, Node.js …, and WebAssembly …." once the versions are set. -->
+
+Native 0.9.0 adds [scansion](/guide/scansion), and [generation](/guide/generation#latin) for Latin. Analysis gives the same results over the same data. Greek generation changes in these cases:
+
+- **A name without a number** stands for all the homographs that the data number, each form under its own lemma, in both languages. `le/gw` and `o(do/s` gave nothing, since the data call them `le/gw2` and `o(do/s1`; `w(/ra` gave the Ionic word alone, and now gives the season, `w(/ra2`, too. To keep one word, ask for its number, or keep the forms of its lemma, as [Search a text by lemma](/guide/recipes/search-by-lemma#a-name-and-its-homographs) does.
+- **More forms by default**: every rule that the tables give a principal part (πράττω beside πράσσω, τιμάσω beside τιμήσω), Attic προὔ- (προὔβαλλον), ξυ- in the nouns and adjectives of σύν (ξύμμαχος), the apocopes that the table of preverbs does not spell (ἀνστάντες), the variants of the compounds of several preverbs (ξυνεπέθετο), the irregular forms of compounds (ξύνθεσαν), and the accents of a few clitics (τινῶν, σφίσι). καταβάλλω had 5,825 forms, and has 6,605. Of the words of the Perseus treebank, 98.7 % are among the forms of their lemma, against 97.3 %.
+- **The [exhaustive option](/guide/generation#all-that-analysis-recognizes)** is new, and adds all that analysis recognizes, with the flag `mixed-dialects`. An earlier native library refuses it.
+
+**The data are corrected** when you acquire them again. In Latin, *amator* and *amantor* are read as imperatives, *ferrem* as a subjunctive, *natus* as the participle of *nascor*, and *divisa* is no longer a form of *divisor*. Some Latin compounds change their name, as *redeunt*, which was under `re-eo#1` and is under `redeo`: if you store lemmas, [compare them](#compare-your-results). The Greek generation index changes too, and gives the compounds of ἵημι all their forms: prepare it again with `--with-gener`. The Python command takes only the new one.
+
 ## From 0.7.0 to 0.8.0
 
 Native 0.8.0 comes with Python 0.6.0, Node.js 0.6.0, and WebAssembly 0.5.0. The library changes these analyses:

@@ -77,4 +77,4 @@ A program compiled against a release thus runs with a later one of the same ABI.
 
 The structures that the program fills, `morpheus_config`, `morpheus_generation_options`, and `morpheus_scansion_options`, begin with a version and a size: set both, with `sizeof`, and set the other fields that you do not use to zero, as a designated initializer does.
 
-An option that a release adds is unknown to the earlier ones, which refuse it: `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` needs 0.6.0. To run with an earlier release, do not give it.
+An option that a release adds is unknown to the earlier ones, which refuse it: `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` needs 0.6.0, and `MORPHEUS_GENERATION_EXHAUSTIVE` 0.9.0. To run with an earlier release, do not give it.

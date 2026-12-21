@@ -207,7 +207,7 @@ for word in re.findall(r"\w+", text):
     print(word, *latin_lemmas(word))
 # → Verbum verbum
 # → sæpe saepe saepes saepis
-# → divisa divido divisor
+# → divisa divido
 # → virumque vir virus
 # → Venus Venus venus
 # → appellantur appello
@@ -234,7 +234,7 @@ for (const [word] of latinText.matchAll(/[\p{L}\p{M}]+/gu)) {
 }
 // → Verbum verbum
 // → sæpe saepe saepes saepis
-// → divisa divido divisor
+// → divisa divido
 // → virumque vir virus
 // → Venus Venus venus
 // → appellantur appello
@@ -264,7 +264,7 @@ for (const [word] of latinText.matchAll(/[\p{L}\p{M}]+/gu)) {
 }
 // → Verbum verbum
 // → sæpe saepe saepes saepis
-// → divisa divido divisor
+// → divisa divido
 // → virumque vir virus
 // → Venus Venus venus
 // → appellantur appello

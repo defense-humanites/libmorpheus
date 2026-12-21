@@ -82,6 +82,6 @@ analyze("rosarum").then((analyses) => console.log(analyses));
 
 ## What the reader downloads
 
-Latin is 3 MiB of data, Greek 7 MiB, and the generation index 14 MiB more, before compression. Serve them compressed, at an address that changes with their version, and let the browser keep them: `Cache-Control: max-age=31536000, immutable`. Load the data when the reader first needs them, not with the page.
+Latin is 3 MiB of data, Greek 7 MiB, and the generation indexes 6 and 16 MiB more, before compression. Serve them compressed, at an address that changes with their version, and let the browser keep them: `Cache-Control: max-age=31536000, immutable`. Load the data when the reader first needs them, not with the page.
 
 The module uses neither threads nor shared memory, and so needs none of the headers that isolate a page.

@@ -217,6 +217,7 @@ class GenerationOptions:
     voice: Voice = Voice.NONE
     degree: Degree = Degree.NONE
     exclude_preverb_variants: bool = False
+    exhaustive: bool = False  # libmorpheus 0.9.0
 ```
 :::
 
@@ -226,6 +227,7 @@ interface MorpheusGenerationOptions {
   resultLimit?: number; // at most, and by default, 65,536
   excludeDuals?: boolean;
   excludePreverbVariants?: boolean;
+  exhaustive?: boolean; // libmorpheus 0.9.0
   partOfSpeech?: MorpheusPartOfSpeech;
   dialect?: MorpheusDialect;
   geographicRegion?: MorpheusGeographicRegion;
@@ -249,6 +251,7 @@ interface MorpheusGenerationOptions {
   resultLimit?: number; // at most, and by default, 65,536
   excludeDuals?: boolean;
   excludePreverbVariants?: boolean;
+  exhaustive?: boolean; // libmorpheus 0.9.0
   partOfSpeech?: number;
   dialect?: number;
   geographicRegion?: number;
@@ -277,7 +280,7 @@ typedef struct {
 } morpheus_generation_options;
 ```
 
-The flags are `MORPHEUS_GENERATION_EXCLUDE_DUALS` and `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`.
+The flags are `MORPHEUS_GENERATION_EXCLUDE_DUALS`, `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`, and `MORPHEUS_GENERATION_EXHAUSTIVE`, which needs 0.9.0.
 :::
 
 ## Options of a scansion
