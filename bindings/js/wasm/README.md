@@ -34,8 +34,11 @@ Crane developed for the Perseus Project, made into a thread-safe library:
 
 - **Analysis**, for Ancient Greek and Latin: from a form as a text writes it to
   its lemmas, with the stem, the ending, and the morphology of each reading.
-- **Generation**, for Ancient Greek: from a lemma to the forms that the analyzer
-  accepts for it. It is experimental, and not a reference paradigm.
+- **Generation**, for Ancient Greek and Latin: from a lemma to the forms that
+  the analyzer accepts for it. It is experimental, and not a reference paradigm.
+- **Scansion**, for Ancient Greek and Latin: the quantity of each vowel and the
+  weight of each syllable, and the meter of hexameters, pentameters and iambic
+  trimeters. It is [experimental](https://libmorpheus.humanites.fr/guide/scansion?code=wasm).
 
 The compiled module is in the package, behind a small typed facade. Calls are
 synchronous, and return the numeric codes of the C library. On a server where
@@ -52,17 +55,21 @@ npx @libmorpheus/data --dataset alpheios --with-gener --output ./morpheus-data
 
 The last command downloads the stems and endings that the analyzer reads, which
 the package does not contain. `--with-gener` prepares the index that generation
-needs. `alpheios` is for Greek, and `perseids`, without `--with-gener`, for
-Latin. With Deno, run `deno run -A jsr:@libmorpheus/data`.
+needs. `alpheios` is for Greek, and `perseids`, with the same option, for Latin.
+With Deno, run `deno run -A jsr:@libmorpheus/data`.
 
-## Example
+## Examples
 
 Greek is written in [Beta
 Code](https://libmorpheus.humanites.fr/guide/greek-text?code=wasm): `e)/lusa` is
 ἔλυσα. In Node.js, Deno, or Bun:
 
 ```js
-import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
+import {
+  createMorpheus,
+  MorpheusLanguage,
+  MorpheusMeter,
+} from "@libmorpheus/wasm";
 
 const morpheus = await createMorpheus();
 const greek = morpheus.open({
@@ -82,7 +89,17 @@ for (const form of greek.generate("lo/gos", { number: 2 })) {
 // → lo/goin
 // → lo/goii+n
 // → lo/gw
+
+// The first verse of the Iliad: the likeliest scansion comes first
+const verse = String.raw`mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os`;
+const hexameter = { meter: MorpheusMeter.Hexameter };
+const [scansion] = greek.scan(verse, hexameter);
+console.log(scansion.pattern);
+// → -uu-uu---uu-uu-x
 ```
+
+In the pattern, `-` is a heavy syllable, `u` a light one, and `x` the last of
+the verse.
 
 Tense 4 is the aorist, and mood 4 the indicative: [Values and
 codes](https://libmorpheus.humanites.fr/reference/values?code=wasm) lists them.
@@ -98,7 +115,7 @@ codes](https://libmorpheus.humanites.fr/reference/values?code=wasm) lists them.
 | Open a stem library, for one language | `morpheus.open({ stemlib, language })` |
 | Analyze a form | `context.analyze(form, options)` |
 | Generate the forms of a lemma | `context.generate(lemma, options)` |
-| Scan a verse, or a text, from libmorpheus 0.9.0 | `context.scan(text, options)` |
+| Scan a verse, or a text | `context.scan(text, options)` |
 
 ## Where it runs
 
@@ -124,7 +141,9 @@ codes](https://libmorpheus.humanites.fr/reference/values?code=wasm) lists them.
   and [Search a text by
   lemma](https://libmorpheus.humanites.fr/guide/recipes/search-by-lemma?code=wasm).
 - [Generation](https://libmorpheus.humanites.fr/guide/generation?code=wasm): the
-  forms of a Greek lemma, and its limits.
+  forms of a lemma, and its limits.
+- [Scansion](https://libmorpheus.humanites.fr/guide/scansion?code=wasm): the
+  syllables of a text, the meter of a verse, and what it cannot do.
 - [The module and its
   data](https://libmorpheus.humanites.fr/wasm/module-and-data): the two files,
   and where to put the data.

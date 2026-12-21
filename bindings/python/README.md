@@ -32,8 +32,11 @@ Crane developed for the Perseus Project, made into a thread-safe library:
 
 - **Analysis**, for Ancient Greek and Latin: from a form as a text writes it to
   its lemmas, with the stem, the ending, and the morphology of each reading.
-- **Generation**, for Ancient Greek: from a lemma to the forms that the analyzer
-  accepts for it. It is experimental, and not a reference paradigm.
+- **Generation**, for Ancient Greek and Latin: from a lemma to the forms that
+  the analyzer accepts for it. It is experimental, and not a reference paradigm.
+- **Scansion**, for Ancient Greek and Latin: the quantity of each vowel and the
+  weight of each syllable, and the meter of hexameters, pentameters and iambic
+  trimeters. It is [experimental](https://libmorpheus.humanites.fr/guide/scansion?code=python).
 
 The package is a typed binding of the native library, without dependencies:
 results are immutable Python objects, and calls release the interpreter's lock,
@@ -81,7 +84,7 @@ for analysis in greek.analyze("e)/lusa"):
 
 With [the generation
 index](https://libmorpheus.humanites.fr/guide/generation?code=python#the-index),
-the dual of λόγος:
+which `libmorpheus-setup` does not prepare, the dual of λόγος:
 
 ```python
 from libmorpheus import GenerationOptions, Number
@@ -91,6 +94,18 @@ for form in greek.generate("lo/gos", GenerationOptions(number=Number.DUAL)):
 # → lo/goin dative genitive
 # → lo/goii+n dative genitive
 # → lo/gw accusative nominative vocative
+```
+
+The first verse of the *Iliad*, where `-` is a heavy syllable, `u` a light one,
+and `x` the last of the verse:
+
+```python
+from libmorpheus import Meter, ScansionOptions
+
+verse = r"mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os"
+scansions = greek.scan(verse, ScansionOptions(meter=Meter.HEXAMETER))
+print(scansions[0].pattern)  # the likeliest
+# → -uu-uu---uu-uu-x
 ```
 
 ## Main functions
@@ -119,7 +134,9 @@ for form in greek.generate("lo/gos", GenerationOptions(number=Number.DUAL)):
   and [Search a text by
   lemma](https://libmorpheus.humanites.fr/guide/recipes/search-by-lemma?code=python).
 - [Generation](https://libmorpheus.humanites.fr/guide/generation?code=python):
-  the forms of a Greek lemma, and its limits.
+  the forms of a lemma, and its limits.
+- [Scansion](https://libmorpheus.humanites.fr/guide/scansion?code=python): the
+  syllables of a text, the meter of a verse, and what it cannot do.
 - [The Python package](https://libmorpheus.humanites.fr/packages/python): its
   commands, typing, and threads.
 - [Functions and
