@@ -39,8 +39,6 @@ for a in latin.analyze("rosarum"):
 ```
 
 ```js [node]
-import { MorpheusLanguage } from "@libmorpheus/node";
-
 const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 for (const a of await latin.analyze("rosarum")) {
   console.log(a.lemma, a.partOfSpeech, a.grammaticalCases, a.mood);
@@ -50,8 +48,6 @@ for (const a of await latin.analyze("rosarum")) {
 ```
 
 ```js [wasm]
-import { MorpheusLanguage } from "@libmorpheus/wasm";
-
 const latin = morpheus.open({
   stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
   language: MorpheusLanguage.Latin,

@@ -59,7 +59,7 @@ The raw records have the names of the C structure, in the singular, with the cod
 | Field | Holds |
 | --- | --- |
 | `surface` | The form, with its quantities. |
-| `lemma` | The lemma that was asked for, without its hyphen, its diaeresis, or its quantities. |
+| `lemma` | The lemma of the form, with the number of its homograph: a request for `le/gw` gives `le/gw2`. It has no diaeresis, no quantity, and no hyphen: that of `a)mfi/-lu/w` is written `a)mfi/lu/w`, and is not found as it is among the lemmas of an analysis. |
 
 ## A scansion and its syllables {#scansion}
 

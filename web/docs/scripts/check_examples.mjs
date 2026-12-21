@@ -21,10 +21,12 @@
  *
  * The examples of a page are then run again one after the other, in one
  * program, as a reader who follows the page runs them: the first goes on from
- * Getting started, with `greek` alone, or is a whole program, and each sees
- * what those before it defined, opened, and closed. One that cannot run
- * without those before it has `goes-on` after its language, and runs there
- * alone.
+ * the program of Getting started, with `greek` alone, or is a whole program,
+ * and each sees what those before it defined, opened, and closed. In Python
+ * and JavaScript the program is what the reader pastes, to the letter: a name
+ * imported or declared twice fails, in JavaScript, as it does for the reader.
+ * One that cannot run without those before it has `goes-on` after its
+ * language, and runs there alone.
  *
  * No line of a code block is wider than the column of text (76 columns).
  *
@@ -52,15 +54,15 @@ greek = library.context("morpheus-data", _Language.GREEK)
 latin = library.context("latin-data", _Language.LATIN)
 `,
   node: `
-import * as _binding from "@libmorpheus/node";
-import { nativeLibraryPath as _path } from "@libmorpheus/node/native";
-const library = new _binding.MorpheusLibrary(_path("morpheus-native"));
+import { MorpheusLanguage, MorpheusLibrary } from "@libmorpheus/node";
+import { nativeLibraryPath } from "@libmorpheus/node/native";
+const library = new MorpheusLibrary(nativeLibraryPath("morpheus-native"));
 const greek = library.createContext("morpheus-data", 0);
 const latin = library.createContext("latin-data", 1);
 `,
   wasm: `
-import * as _binding from "@libmorpheus/wasm";
-const morpheus = await _binding.createMorpheus();
+import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
+const morpheus = await createMorpheus();
 const greek = morpheus.open({ stemlib: morpheus.mountDirectory("morpheus-data", "/greek"), language: 0 });
 const latin = morpheus.open({ stemlib: morpheus.mountDirectory("latin-data", "/latin"), language: 1 });
 `,
@@ -102,32 +104,21 @@ function isWhole(variant, code) {
 }
 
 /**
- * The examples of a page in one program: in Python, one after the other; in
- * JavaScript and C, each in a block inside that of the one before, whose
- * names it sees and may take for its own. The imports of JavaScript go first.
+ * The examples of a page in one program: one after the other, as they are, in
+ * Python and JavaScript, and in C each in a block inside that of the one
+ * before, whose names it sees and may take for its own.
  */
 function chain(variant, codes) {
-  if (variant === "python") return codes.join("\n");
+  if (variant !== "c") return { head: "", body: codes.join("\n") };
   const heads = new Set();
   const bodies = codes.map((code) => {
-    if (variant === "c") {
-      const at = code.search(/^\/\* In main\(\)/m);
-      if (at > 0) heads.add(code.slice(0, at));
-      return at > 0 ? code.slice(at) : code;
-    }
-    return code.replace(/^import [\s\S]*? from ".+";\n/gm, (line) => {
-      for (const [, names, from] of line.matchAll(/^import \{([\s\S]*)\} from (".+");/g)) {
-        for (const name of names.split(",").map((part) => part.trim()).filter(Boolean)) {
-          heads.add(`import { ${name} } from ${from};`);
-        }
-      }
-      return "";
-    });
+    const at = code.search(/^\/\* In main\(\)/m);
+    if (at > 0) heads.add(code.slice(0, at));
+    return at > 0 ? code.slice(at) : code;
   });
-  const last = bodies.length - 1;
   return {
     head: [...heads].join("\n"),
-    body: bodies.map((body, i) => i === 0 ? body : `{\n${body}`).join("\n") + "\n}".repeat(last),
+    body: bodies.map((body, i) => i === 0 ? body : `{\n${body}`).join("\n") + "\n}".repeat(bodies.length - 1),
   };
 }
 
@@ -213,8 +204,8 @@ for (const [key, chains] of pages) {
     jobs.push({
       place: `${path}, its examples one after the other`,
       variant,
-      code: variant === "python" ? made : made.body,
-      options: { alone: false, head: variant === "python" ? "" : `${made.head}\n` },
+      code: made.body,
+      options: { alone: false, head: `${made.head}\n` },
       wanted: codes.flatMap(expected).join("\n"),
       name: `${path.replace(/\W/g, "_")}_page${index}_${variant}`,
     });

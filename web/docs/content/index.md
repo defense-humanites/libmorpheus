@@ -57,7 +57,7 @@ for (const a of greek.analyze("e)/lusa")) {
 }
 // → lu/w e) lu_s a
 
-// The dual of λόγος
+// The dual of λόγος, whose code is 2
 for (const form of greek.generate("lo/gos", { number: 2 })) {
   console.log(form.surface);
 }

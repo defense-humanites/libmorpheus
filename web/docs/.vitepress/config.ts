@@ -220,7 +220,8 @@ export default async () =>
         provider: "local",
         options: {
           _render: (source, env, md) => {
-            const inC = env.relativePath.startsWith("c/");
+            // The table of the values gives the constants of C beside the others.
+            const inC = env.relativePath.startsWith("c/") || env.relativePath === "reference/values.md";
             const html = md.render(inC ? source : withoutC(source), env);
             if (env.frontmatter?.search === false) return "";
             // The words of readers that the page does not use, for the search
