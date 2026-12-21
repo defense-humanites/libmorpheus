@@ -91,4 +91,19 @@ h1 img {
     line-height: 26px;
   }
 }
+/* On a wide screen, with the example in two columns: see style.css. */
+@media (min-width: 1920px) {
+  .intro {
+    gap: 28px;
+    padding: 48px 0 72px;
+  }
+  h1 img {
+    width: 560px;
+  }
+  .description {
+    max-width: 50rem;
+    font-size: 25px;
+    line-height: 35px;
+  }
+}
 </style>
