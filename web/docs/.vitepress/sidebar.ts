@@ -40,6 +40,10 @@ export const GROUPS: readonly Group[] = [
     pages: ["guide/generation", "guide/compound-verbs"],
   },
   {
+    label: "Scansion",
+    pages: ["guide/scansion"],
+  },
+  {
     label: "Recipes",
     pages: [
       "guide/recipes/lemmatize-a-text",

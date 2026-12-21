@@ -186,6 +186,42 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
     }).join("\n")
   }\n`);
 
+  // Scansion: the meters have constants in every language; the other values
+  // are names in Python and Node.js, and constants in WebAssembly and C.
+  const wasmDeclarations = await read("bindings/js/wasm/index.d.ts");
+  const meter = ["Meter", "METER", "Meter", "MorpheusMeter"];
+  const scansion = [`## Scansion {#scansion}\n\nThe values of a [scansion](/guide/scansion) and of its syllables, which [Fields](/reference/fields#scansion) describes. They need libmorpheus 0.9.0.\n\n### Meter\n\n| Name | Code | Constant |\n| --- | ---: | --- |\n${
+    keysOf("METER").map((key) => {
+      const cell = constantCell(values, enums, declarations, meter, key, "METER");
+      const wasm = `MorpheusMeter.${pascal(key)}`;
+      if (!wasmDeclarations.includes(`${pascal(key)}: ${cell.value}`)) throw new Error(`WebAssembly: ${wasm}`);
+      return `| ${key === "NONE" ? "none" : `\`${dashed(key)}\``} | ${cell.value} | :n[${cell.python} / ${cell.node} / ${wasm} / ${cell.name}] |`;
+    }).join("\n")
+  }\n`];
+  const named = [
+    ["Quantity", "QUANTITY", "MorpheusQuantity", "QUANTITY_NAMES", "One value."],
+    ["Evidence", "EVIDENCE", "MorpheusEvidence", "EVIDENCE_NAMES", "One value: what the quantity rests on, the strongest first."],
+    ["Weight", "WEIGHT", "MorpheusWeight", "WEIGHT_NAMES", "One value; `none` for a syllable that is not heard."],
+    ["Syllable flags", "SYLLABLE", "MorpheusSyllableFlag", "SYLLABLE_FLAG_NAMES", "A mask: a tuple in Python and an array in Node.js."],
+  ];
+  for (const [title, prefix, wasmObject, pythonNames, introduction] of named) {
+    const names = types.match(new RegExp(`^${pythonNames} = \\(([\\s\\S]*?)\\)$`, "m"))?.[1].match(/"[^"]+"/g)
+      ?.map((name) => name.slice(1, -1));
+    if (!names) throw new Error(`Python: ${pythonNames}`);
+    const rows = keysOf(prefix).map((key) => {
+      const name = `MORPHEUS_${prefix}_${key}`;
+      const value = values.get(name);
+      const index = prefix === "SYLLABLE" ? value.toString(2).length - 1 : Number(value);
+      if (names[index] !== dashed(key)) throw new Error(`Python: ${pythonNames} has no ${dashed(key)}`);
+      if (!declarations.includes(`"${dashed(key)}"`)) throw new Error(`Node.js: no ${dashed(key)}`);
+      const wasm = `${wasmObject}.${pascal(key)}`;
+      if (!wasmDeclarations.includes(`${pascal(key)}: ${value}`)) throw new Error(`WebAssembly: ${wasm}`);
+      return `| \`${dashed(key)}\` | ${value} | :n[— / — / ${wasm} / ${name}] |`;
+    });
+    scansion.push(`### ${title}\n\n${introduction}\n\n| Name | Code | Constant |\n| --- | ---: | --- |\n${rows.join("\n")}\n`);
+  }
+  page.push(scansion.join("\n"));
+
   const statuses = header.match(/typedef enum \{\n([\s\S]*?)\} morpheus_status;/)[1]
     .matchAll(/MORPHEUS_(\w+)=(\d+)/g);
   const python = enums.get("Status");

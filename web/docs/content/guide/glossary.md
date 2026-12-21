@@ -86,6 +86,9 @@ receipt
 record
 : In a result, one analysis or one generated form. In the generation index, one stem of a lemma.
 
+scansion
+: The weights of the syllables of a text, and, in verse, the way in which they fill its meter. See [Scansion](/guide/scansion).
+
 stem
 : The part of a form that carries its sense, and to which its endings are added. A verb has several.
 
@@ -94,6 +97,9 @@ stem library, stemlib
 
 surface
 : A generated form, as the library writes it, with its quantities.
+
+syllable weight
+: A syllable is heavy when its vowel is long, or when consonants close it; light otherwise. Verse counts weights, not quantities: in *ar-ma*, the short *a* makes a heavy syllable.
 
 workword
 : The form that the engine analyzed, after crasis and elision are undone, with its quantities.

@@ -1,12 +1,12 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Fields"
-description: "Every field of an analysis and of a generated form: its name in Python, JavaScript, and C, what it holds, and when it is empty."
+description: "Every field of an analysis, of a generated form, and of a scansion: its name in Python, JavaScript, and C, what it holds, and when it is empty."
 ---
 
 # Fields
 
-This page describes each field of the two records, with the name that it has in the language of your snippets. [Reading an analysis](/guide/reading-an-analysis) introduces them.
+This page describes each field of the records, with the name that it has in the language of your snippets. [Reading an analysis](/guide/reading-an-analysis) introduces them.
 
 ## Texts of an analysis
 
@@ -60,3 +60,27 @@ The raw records have the names of the C structure, in the singular, with the cod
 | --- | --- |
 | `surface` | The form, with its quantities. |
 | `lemma` | The lemma that was asked for, without its hyphen, its diaeresis, or its quantities. |
+
+## A scansion and its syllables {#scansion}
+
+[Scansion](/guide/scansion) introduces them.:in[python node]{ The values are names, which [Values and codes](/reference/values#scansion) gives with their codes.}:in[wasm c]{ The values are the codes of [Values and codes](/reference/values#scansion).}:in[c]{ In C, `morpheus_scan_result_get()` gives the scansion and `morpheus_scan_result_syllable()` each of its syllables.}
+
+| Field of a scansion | Holds |
+| --- | --- |
+| `meter` | The meter:in[python]{, or `None`}:in[node]{, or `null`}:in[wasm c]{, or 0} without one. |
+| `penalty` | What is unusual in the scansion, in hundredths of a natural logarithm; 0 without a meter. |
+| :n[word_count / wordCount / word_count] | The number of words of the text, those without a vowel too. |
+| `pattern` | The weights: `-` heavy, `u` light, `?` either, `x` the last syllable of a verse, the syllables that are not heard left out.:in[c]{ (Not in C: write it from the syllables.)} |
+| :n[syllables / syllables / syllable_count] | :in[python node wasm]{The syllables, in the order of the text.}:in[c]{The number of syllables, from 0 to give to `morpheus_scan_result_syllable()`.} |
+
+| Field of a syllable | Holds |
+| --- | --- |
+| `word` | The word, counted from 0. |
+| :n[word_offset / wordOffset / word_offset], :n[word_length / wordLength / word_length] | The place of the word in the text, in bytes, which are characters since the text is ASCII. |
+| `offset`, `length` | The place of the vowel or vowels of the syllable, with their marks. |
+| `text` | :in[python node wasm]{Those vowels.}:in[c]{(Not in C: take them from the text.)} |
+| `quantity` | The quantity of the vowel: `unknown`, `short`, or `long`. |
+| `evidence` | What the quantity rests on. |
+| `weight` | `light`, `heavy`, `either`, or `none` for a syllable that is not heard. |
+| `foot` | The foot, from 1, or the metron of a trimeter; 0 without a meter, and for a syllable that is not heard. |
+| `flags` | What happens to the syllable::in[python]{ a tuple of names.}:in[node]{ an array of names.}:in[wasm c]{ a mask.} |
