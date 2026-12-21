@@ -649,8 +649,9 @@ SYLLABLE_FLAG_NAMES = (
     "elided", "prodelision", "synizesis", "correption", "hiatus", "closed",
     "stop-and-liquid", "lengthened", "shortened", "verse-end",
 )
+_ELIDED = 1 << SYLLABLE_FLAG_NAMES.index("elided")
 _VERSE_END = 1 << SYLLABLE_FLAG_NAMES.index("verse-end")
-_PATTERN_SIGNS = ("", "u", "-", "?")
+_PATTERN_SIGNS = (".", "u", "-", "?")
 
 
 @lru_cache(maxsize=_NAME_CACHE_SIZE)
@@ -661,8 +662,9 @@ def _syllable_flag_names(value: int) -> tuple[str, ...]:
 
 
 def _pattern_sign(weight: int, flags: int) -> str:
-    if weight == 0:
+    # The signs of scando, without its separators.
+    if flags & _ELIDED:
         return ""
-    if flags & _VERSE_END:
+    if weight == 3 and flags & _VERSE_END:
         return "x"
-    return _PATTERN_SIGNS[weight] if weight < len(_PATTERN_SIGNS) else "?"
+    return _PATTERN_SIGNS[weight] if weight < len(_PATTERN_SIGNS) else "."

@@ -100,6 +100,7 @@ for form in greek.generate("lo/gos", GenerationOptions(number=Number.DUAL)):
 | Open a stem library, for one language | `library.context(path, language)` |
 | Analyze a form | `context.analyze(form, options)` |
 | Generate the forms of a lemma | `context.generate(lemma, options)` |
+| Scan a verse, or a text, from libmorpheus 0.9.0 | `context.scan(text, options)` |
 | Get the numeric codes of the C library | `context.analyze_raw()`, `context.generate_raw()` |
 | Acquire the native library and a dataset | `libmorpheus-setup`, or `setup_morpheus()` |
 | …one of them alone | `libmorpheus-native`, `libmorpheus-data` |

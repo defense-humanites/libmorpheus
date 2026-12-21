@@ -126,8 +126,9 @@ class BindingTest(unittest.TestCase):
                 for limit in (-1, 17, True, 1.0):
                     with self.assertRaisesRegex(ValueError, "result_limit"):
                         context.scan("ta", ScanOptions(result_limit=limit))
-                with self.assertRaisesRegex(ValueError, "unknown meter"):
-                    context.scan("ta", ScanOptions(meter=9))
+                for meter in (9, True, 1.0):
+                    with self.assertRaisesRegex(ValueError, "unknown meter"):
+                        context.scan("ta", ScanOptions(meter=meter))
                 with self.assertRaises(MorpheusError) as caught:
                     context.scan("μῆνιν")
                 self.assertEqual(caught.exception.status, Status.INVALID_ARGUMENT)

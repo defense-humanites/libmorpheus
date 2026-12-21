@@ -98,6 +98,7 @@ codes](https://libmorpheus.humanites.fr/reference/values?code=wasm) lists them.
 | Open a stem library, for one language | `morpheus.open({ stemlib, language })` |
 | Analyze a form | `context.analyze(form, options)` |
 | Generate the forms of a lemma | `context.generate(lemma, options)` |
+| Scan a verse, or a text, from libmorpheus 0.9.0 | `context.scan(text, options)` |
 
 ## Where it runs
 

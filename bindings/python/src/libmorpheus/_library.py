@@ -294,6 +294,8 @@ def _scan_options(options: ScanOptions) -> NativeScanOptions:
         options.result_limit, bool
     ) or not 0 <= options.result_limit <= 16:
         raise ValueError("result_limit must be an integer from 0 to 16")
+    if not isinstance(options.meter, int) or isinstance(options.meter, bool):
+        raise ValueError(f"unknown meter: {options.meter!r}")
     try:
         meter = Meter(options.meter)
     except ValueError as error:
@@ -503,7 +505,7 @@ class Context:
         """
         functions = self._native.scansion
         if functions is None:
-            raise RuntimeError("scansion needs libmorpheus 0.9.0 or later")
+            raise RuntimeError(self._native.scansion_unavailable)
         encoded, buffer = encoded_buffer(text, "text")
         native_options = _scan_options(options)
         with self._lock:

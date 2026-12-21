@@ -136,8 +136,14 @@ const MIN_SCANSION_SIZE = 20;
 const MIN_SYLLABLE_SIZE = 44;
 const SCAN_OPTIONS_SIZE = 24;
 const SCAN_OPTIONS_VERSION = 1;
+const ELIDED = 1;
 const VERSE_END = 1 << 9;
-const PATTERN_SIGNS = ["", "u", "-", "?"];
+// The signs of scando, without its separators.
+const PATTERN_SIGNS = [".", "u", "-", "?"];
+const patternSign = (weight, flags) =>
+  flags & ELIDED ? ""
+    : weight === 3 && flags & VERSE_END ? "x"
+    : PATTERN_SIGNS[weight] ?? ".";
 
 /** Meters of `scan()`. */
 export const MorpheusMeter = Object.freeze({
@@ -651,9 +657,7 @@ export class MorpheusContext {
               foot: field(9),
               flags: field(10),
             };
-            if (syllable.weight !== 0) {
-              pattern += syllable.flags & VERSE_END ? "x" : PATTERN_SIGNS[syllable.weight] ?? "?";
-            }
+            pattern += patternSign(syllable.weight, syllable.flags);
             syllables.push(syllable);
           }
           scansions.push({

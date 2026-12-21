@@ -25,8 +25,9 @@ the corpus.
   Node.js name the quantity, evidence, weight and flags of each syllable, and
   WebAssembly gives their numeric codes, with `MorpheusQuantity`,
   `MorpheusEvidence`, `MorpheusWeight` and `MorpheusSyllableFlag`. Each scansion
-  also has its `pattern`, as `scando` prints it. With a native library before
-  0.9.0, the bindings still open it and `scan()` alone fails. The Node.js addon
+  also has its `pattern`: the signs of `scando`, without its separators. `scan()`
+  needs a native library 0.9.0; with an earlier one, the bindings still open it
+  and `scan()` alone fails. The Node.js addon
   must be rebuilt.
 
 ### Changed

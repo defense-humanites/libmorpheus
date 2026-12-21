@@ -366,7 +366,7 @@ morpheus_status morpheus_scan(morpheus_context *context, const uint8_t *text,
         syllable->foot = 0u;
         break;
       default:
-        syllable->weight = MORPHEUS_WEIGHT_HEAVY;
+        syllable->weight = MORPHEUS_WEIGHT_EITHER;
         syllable->flags = MORPHEUS_SYLLABLE_VERSE_END;
     }
   }

@@ -42,7 +42,8 @@ typedef struct {
   size_t (*generation_result_skipped_records)(
       const morpheus_generation_result *);
   void (*generation_result_free)(morpheus_generation_result *);
-  /* Since 0.9.0; NULL when the library cannot scan. */
+  /* Since 0.9.0; NULL when the library cannot scan, and then why. */
+  const char *scan_unavailable;
   morpheus_status (*scan)(morpheus_context *, const uint8_t *, size_t,
                           const morpheus_scan_options *,
                           morpheus_scan_result **);
@@ -325,6 +326,11 @@ static napi_value node_morpheus_open_library(napi_env env,
                                  sizeof(library->syllable_size_fn)) ||
       library->scansion_size_fn() != sizeof(morpheus_scansion) ||
       library->syllable_size_fn() != sizeof(morpheus_syllable)) {
+    library->scan_unavailable =
+        library->scansion_size_fn == NULL || library->syllable_size_fn == NULL
+            ? "Scansion needs libmorpheus 0.9.0 or later"
+            : "This libmorpheus library has scansion records of an "
+              "unexpected size";
     library->scan = NULL;
   }
   free(path);
@@ -812,7 +818,7 @@ static napi_value node_morpheus_queue_operation(napi_env env,
     return NULL;
   }
   if (kind == NODE_MORPHEUS_SCAN && context->library->scan == NULL) {
-    napi_throw_error(env, NULL, "Scansion needs libmorpheus 0.9.0 or later");
+    napi_throw_error(env, NULL, context->library->scan_unavailable);
     return NULL;
   }
 

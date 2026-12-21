@@ -268,7 +268,7 @@ export interface MorpheusSyllable {
  */
 export interface MorpheusScansion {
   /** A value of `MorpheusMeter`. */
-  readonly meter: number;
+  readonly meter: MorpheusMeter;
   readonly penalty: number;
   readonly wordCount: number;
   readonly pattern: string;

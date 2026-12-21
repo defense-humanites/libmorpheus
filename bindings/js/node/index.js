@@ -579,8 +579,14 @@ const SYLLABLE_FLAG_NAMES = [
   "elided", "prodelision", "synizesis", "correption", "hiatus", "closed",
   "stop-and-liquid", "lengthened", "shortened", "verse-end",
 ];
+const ELIDED = 1 << SYLLABLE_FLAG_NAMES.indexOf("elided");
 const VERSE_END = 1 << SYLLABLE_FLAG_NAMES.indexOf("verse-end");
-const PATTERN_SIGNS = ["", "u", "-", "?"];
+// The signs of scando, without its separators.
+const PATTERN_SIGNS = [".", "u", "-", "?"];
+const patternSign = (weight, flags) =>
+  flags & ELIDED ? ""
+    : weight === 3 && flags & VERSE_END ? "x"
+    : PATTERN_SIGNS[weight] ?? ".";
 const SCANSION_FIELDS = 5;
 const SYLLABLE_FIELDS = 11;
 
@@ -624,9 +630,7 @@ function decodeScansions(packed, text) {
         foot: read(9),
         flags: cachedSyllableFlags(flags),
       }));
-      if (weight !== 0) {
-        pattern += flags & VERSE_END ? "x" : PATTERN_SIGNS[weight] ?? "?";
-      }
+      pattern += patternSign(weight, flags);
       at += packed.syllableSize;
     }
     scansions.push(Object.freeze({

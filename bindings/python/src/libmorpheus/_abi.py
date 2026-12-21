@@ -123,6 +123,10 @@ class SyllableRecord(ctypes.Structure):
     ]
 
 
+class ScanRecordSizeError(RuntimeError):
+    """The library scans, with records that this binding cannot read."""
+
+
 class ScanFunctions:
     """The scansion functions, which libmorpheus has since 0.9.0."""
 
@@ -171,7 +175,10 @@ class ScanFunctions:
         if self.scansion_size < ctypes.sizeof(ScansionRecord) or (
             self.syllable_size < ctypes.sizeof(SyllableRecord)
         ):
-            raise RuntimeError("libmorpheus scansion records are too small")
+            raise ScanRecordSizeError(
+                "this libmorpheus library has scansion records of an "
+                "unexpected size"
+            )
 
 
 def _function(library: ctypes.CDLL, name: str, restype: object, *argtypes: object):
@@ -320,8 +327,12 @@ class NativeLibrary:
             self.scansion: ScanFunctions | None = ScanFunctions(
                 self.handle, self.held
             )
+        except ScanRecordSizeError as error:
+            self.scansion = None
+            self.scansion_unavailable = str(error)
         except RuntimeError:
             self.scansion = None
+            self.scansion_unavailable = "scansion needs libmorpheus 0.9.0 or later"
 
         if self.abi_version() != ABI_VERSION:
             raise RuntimeError("Unsupported libmorpheus ABI version")

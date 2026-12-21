@@ -99,6 +99,7 @@ library.close();
 | Open a stem library, for one language | `library.createContext(path, language)` |
 | Analyze a form | `context.analyze(form, options)` |
 | Generate the forms of a lemma | `context.generate(lemma, options)` |
+| Scan a verse, or a text, from libmorpheus 0.9.0 | `context.scan(text, options)` |
 | Get the numeric codes of the C library | `context.analyzeRaw()`, `context.generateRaw()` |
 | Acquire the native library and a dataset | `npx libmorpheus-setup`, or `@libmorpheus/node/setup` |
 | …one of them alone | `npx libmorpheus-native`, `npx libmorpheus-data` |
