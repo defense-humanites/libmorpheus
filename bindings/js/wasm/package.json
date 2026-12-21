@@ -33,6 +33,10 @@
       "types": "./index.d.ts",
       "import": "./index.mjs"
     },
+    "./names": {
+      "types": "./names.d.ts",
+      "import": "./names.mjs"
+    },
     "./module": {
       "types": "./module.d.ts",
       "import": "./dist/morpheus.mjs"
@@ -50,7 +54,9 @@
     "index.d.ts",
     "index.mjs",
     "internal/version.mjs",
-    "module.d.ts"
+    "module.d.ts",
+    "names.d.ts",
+    "names.mjs"
   ],
   "scripts": {
     "test": "node --test test/*.test.js",

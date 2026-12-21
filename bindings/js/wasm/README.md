@@ -103,6 +103,18 @@ the verse.
 
 Tense 4 is the aorist, and mood 4 the indicative: [Values and
 codes](https://libmorpheus.humanites.fr/reference/values?code=wasm) lists them.
+After 0.6.0, `@libmorpheus/wasm/names` gives the names instead, and the
+constants for the filters:
+
+```js
+import { MorpheusNumber, nameMorpheusAnalysis } from "@libmorpheus/wasm/names";
+
+const [named] = greek.analyze("e)/lusa").map(nameMorpheusAnalysis);
+console.log(named.tense, named.mood);
+// → aorist indicative
+console.log(greek.generate("lo/gos", { number: MorpheusNumber.Dual }).length);
+// → 3
+```
 
 ## Main functions
 
@@ -116,6 +128,7 @@ codes](https://libmorpheus.humanites.fr/reference/values?code=wasm) lists them.
 | Analyze a form | `context.analyze(form, options)` |
 | Generate the forms of a lemma | `context.generate(lemma, options)` |
 | Scan a verse, or a text | `context.scan(text, options)` |
+| Name the codes of a record | `nameMorpheusAnalysis(analysis)`, from `@libmorpheus/wasm/names` |
 
 ## Where it runs
 

@@ -3,7 +3,8 @@
   "version": "0.6.0",
   "license": "AGPL-3.0-or-later",
   "exports": {
-    ".": "./index.mjs"
+    ".": "./index.mjs",
+    "./names": "./names.mjs"
   },
   "nodeModulesDir": "none",
   "publish": {
@@ -17,7 +18,9 @@
       "dist/morpheus.wasm",
       "index.d.ts",
       "index.mjs",
-      "internal/version.mjs"
+      "internal/version.mjs",
+      "names.d.ts",
+      "names.mjs"
     ]
   }
 }

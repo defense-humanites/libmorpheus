@@ -79,8 +79,11 @@ set(agpl_files
     bindings/js/wasm/index.d.ts
     bindings/js/wasm/index.mjs
     bindings/js/wasm/module.d.ts
+    bindings/js/wasm/names.d.ts
+    bindings/js/wasm/names.mjs
     bindings/js/wasm/internal/version.mjs
     bindings/js/wasm/test/bootstrap-npm.test.js
+    bindings/js/wasm/test/names.test.js
     bindings/js/wasm/test/rewrite-wasm-imports.py
     bindings/js/wasm/test/wasm.test.js
     bindings/js/wasm/tools/bootstrap-npm.mjs
