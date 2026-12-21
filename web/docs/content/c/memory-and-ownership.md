@@ -15,6 +15,7 @@ The library gives two kinds of objects, contexts and results, which the caller o
 | `morpheus_open()`, `morpheus_open_path()` | `morpheus_close()` |
 | `morpheus_analyze()` | `morpheus_result_free()` |
 | `morpheus_generate()` | `morpheus_generation_result_free()` |
+| `morpheus_scan()` | `morpheus_scansion_result_free()` |
 | `morpheus_compat_analyze()` | `morpheus_compat_output_free()` |
 
 - **Free a result even when it is empty.** No analysis is a success, with a result of count zero.

@@ -19,7 +19,7 @@ The C interface was made to be called from other languages: no callback, no vari
 ## The calls, in order
 
 1. Load the library, and compare `morpheus_abi_version()` with the version that you support, 2.
-2. Compare `morpheus_analysis_size()` with the size that you decode, 852 bytes, and `morpheus_generation_size()` with 188.
+2. Compare `morpheus_analysis_size()` with the size that you decode, 852 bytes, and `morpheus_generation_size()` with 188. To scan, compare `morpheus_scansion_size()` with 20 and `morpheus_syllable_size()` with 44.
 3. Open a context with `morpheus_open_path()`.
 4. Analyze: give the bytes of the form, their length, the options on 64 bits, and the address of a pointer for the result.
 5. Read the count, then copy each record into one buffer, and decode it.

@@ -1,7 +1,7 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Functions and classes"
-description: "The interface of each package: opening the library and a context, analyzing, generating, and closing, with the signatures in the language you choose."
+description: "The interface of each package: opening the library and a context, analyzing, generating, scanning, and closing, with the signatures in the language you choose."
 keywords: "API reference, TypeScript, typings, type hints, methods"
 ---
 
@@ -34,6 +34,9 @@ class Context:
     def generate_raw(
         self, lemma: str, options: GenerationOptions = ...
     ) -> Generations[RawGeneration]: ...
+    def scan(
+        self, text: str, options: ScansionOptions = ...
+    ) -> tuple[Scansion, ...]: ...
     def close(self) -> None: ...
 ```
 
@@ -68,6 +71,10 @@ class MorpheusContext {
     lemma: string,
     options?: MorpheusGenerationOptions,
   ): Promise<MorpheusGenerations<MorpheusRawGeneration>>;
+  scan(
+    text: string,
+    options?: MorpheusScansionOptions,
+  ): Promise<readonly MorpheusScansion[]>;
   close(): Promise<void>;
 }
 ```
@@ -113,6 +120,7 @@ class MorpheusContext {
     lemma: string,
     options?: MorpheusGenerationOptions,
   ): MorpheusGenerations;
+  scan(text: string, options?: MorpheusScansionOptions): MorpheusScansion[];
   analyzeCompat(betaCode: string, flags?: number): MorpheusCompatOutput;
   close(): void;
 }
@@ -142,6 +150,20 @@ morpheus_status morpheus_generate(
     morpheus_context *context, const uint8_t *lemma, size_t length,
     const morpheus_generation_options *options,
     morpheus_generation_result **result);
+
+morpheus_status morpheus_scan(
+    morpheus_context *context, const uint8_t *text, size_t length,
+    const morpheus_scansion_options *options,
+    morpheus_scansion_result **result);
+size_t morpheus_scansion_result_count(
+    const morpheus_scansion_result *result);
+morpheus_status morpheus_scansion_result_get(
+    const morpheus_scansion_result *result, size_t index,
+    morpheus_scansion *scansion);
+morpheus_status morpheus_scansion_result_syllable(
+    const morpheus_scansion_result *result, size_t index,
+    size_t syllable_index, morpheus_syllable *syllable);
+void morpheus_scansion_result_free(morpheus_scansion_result *result);
 ```
 :::
 
@@ -256,6 +278,48 @@ typedef struct {
 ```
 
 The flags are `MORPHEUS_GENERATION_EXCLUDE_DUALS` and `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`.
+:::
+
+## Options of a scansion
+
+`scan()` needs libmorpheus 0.9.0; [Scansion](/guide/scansion) describes it.
+
+::: for python
+```python no-run
+@dataclass(frozen=True, slots=True)
+class ScansionOptions:
+    meter: Meter = Meter.NONE
+    result_limit: int = 0  # 0: 4; at most 16
+    spelling_only: bool = False
+```
+
+`Meter` has `NONE`, `HEXAMETER`, `PENTAMETER`, and `IAMBIC_TRIMETER`.
+:::
+
+::: for node wasm
+```ts
+interface MorpheusScansionOptions {
+  meter?: MorpheusMeter; // MorpheusMeter.None by default
+  resultLimit?: number; // 0: 4; at most 16
+  spellingOnly?: boolean;
+}
+```
+
+`MorpheusMeter` has `None`, `Hexameter`, `Pentameter`, and `IambicTrimeter`.
+:::
+
+::: for c
+```c no-run
+typedef struct {
+  uint32_t version;      /* MORPHEUS_SCANSION_OPTIONS_VERSION */
+  uint32_t struct_size;  /* sizeof the structure */
+  uint32_t meter;        /* MORPHEUS_METER_NONE by default */
+  morpheus_scansion_flags flags;
+  uint64_t result_limit; /* 0: 4; at most 16 */
+} morpheus_scansion_options;
+```
+
+The flag is `MORPHEUS_SCANSION_SPELLING_ONLY`. `NULL` stands for the defaults. A text has `MORPHEUS_SCANSION_TEXT_CAPACITY` bytes at most.
 :::
 
 ## Other names
