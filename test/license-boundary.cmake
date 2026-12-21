@@ -18,6 +18,7 @@ set(agpl_files
     test/cruncher.cmake
     test/latin-spelling-search.c
     test/stem-fields.c
+    test/unaspirated-preverb.c
     test/wsl-smoke.sh
     tools/registry-release-assets.py
     tools/pin-native-archives.py

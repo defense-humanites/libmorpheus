@@ -302,9 +302,8 @@ allow_dialects(gk_word *form, Dialect allowed)
 
 /*
  * The dialects of a form whose parts name some with nothing in common: all
- * those they name, as analysis labels it (checkgenwds.c). An unaspirated
- * preverb keeps Ionic alone, or, when the parts exclude it, has every dialect:
- * AndDialect() returns -1 there.
+ * those they name, as analysis labels it (checkgenwds.c). A form with an
+ * unaspirated preverb is Ionic, even when its parts exclude it.
  */
 static unsigned
 mixed_dialects(gk_word *form)
@@ -317,7 +316,7 @@ mixed_dialects(gk_word *form)
 
 	if (has_morphflag(morphflags_of(prvb_gstr_of(form)),UNASP_PREVERB) &&
 	    getbreath(stem_of(form)) == ROUGHBR)
-		return named & IONIC ? IONIC : (unsigned short)-1;
+		return IONIC;
 	return named;
 }
 

@@ -540,6 +540,7 @@ int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
   
   for(i = 0;;i++) {
     int rval;
+    int before_smooth;
 
     rval = nextpreverb(str,preverb,pblemma,gstr); 
 
@@ -564,9 +565,17 @@ int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
       return(0);
     }
     
+    /*
+     * CombPbStem() calls a preverb unaspirated before any vowel, until the
+     * breathing is known. checkhalf1() then goes by that of the stem, which
+     * says nothing of a preverb that another one follows: that one has a
+     * smooth breathing (e)pani/stamai), unless it is u(po/ or u(pe/r.
+     */
+    before_smooth = *str && *str != 'u';
     rval = exp_prevb2(str,fullpb,gstr);
     if(rval) {
-      if( has_morphflag(morphflags_of(&Gstr),UNASP_PREVERB ) ) 
+      if( !before_smooth &&
+	  has_morphflag(morphflags_of(&Gstr),UNASP_PREVERB ) )
 	add_morphflag(morphflags_of(gstr),UNASP_PREVERB );
       return(rval);
     } 

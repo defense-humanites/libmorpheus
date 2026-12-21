@@ -177,7 +177,9 @@ The parts of a form may name dialects with nothing in common: the lyric
 stem and a Doric ending. Analysis reads such mixed forms, with the
 dialects of every part, and an exhaustive request returns them with the same
 label. They belong to none of these dialects: τιμήσωντι is labelled Attic, Ionic
-and Doric, and is neither Attic nor Doric. The flag `mixed-dialects`
+and Doric, and is neither Attic nor Doric. A form with an unaspirated preverb is
+labelled Ionic alone, whatever its parts name: Herodotus' κατελεῖν has an ending
+that the tables call Attic. The flag `mixed-dialects`
 (`MORPHEUS_MORPH_FLAG_MIXED_DIALECTS`) marks them, and a request that also names a
 dialect leaves them out. Code that filters the records of an exhaustive request by
 their dialects has to look at the flag.
