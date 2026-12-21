@@ -9,6 +9,16 @@ the corpus.
 
 ## [Unreleased]
 
+### Added
+
+- `@libmorpheus/wasm/names`, a new entry of the WebAssembly package:
+  `nameMorpheusAnalysis()`, `nameMorpheusGeneration()` and
+  `nameMorpheusScansion()` give a record the names of the Node.js binding in
+  place of its codes; `hasMorpheusMorphFlag()` tests a flag by name; and the
+  constants `MorpheusTense`, `MorpheusCase` and the others serve the filters of
+  `generate()`. The records of `analyze()`, `generate()` and `scan()` do not
+  change. It comes with the next version of the package.
+
 ### Changed
 
 - Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
