@@ -577,7 +577,6 @@ def normalize_generation(raw: RawGeneration) -> Generation:
 
 class Meter(IntEnum):
     """A meter that ``Context.scan()`` can use (libmorpheus 0.9.0 or later)."""
-
     NONE = 0
     HEXAMETER = 1
     PENTAMETER = 2
