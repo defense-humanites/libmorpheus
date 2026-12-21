@@ -29,21 +29,25 @@ concurrency:
 
 jobs:
   published-pypi-smoke:
+    # A pull request from a fork can bring a workflow of the same name: what
+    # follows runs scripts of the commit, only from this repository.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     name: Install the public wheel and exercise the native runtime
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Check out runtime sources and stem data
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           submodules: recursive
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.14'
 

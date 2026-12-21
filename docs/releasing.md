@@ -142,6 +142,13 @@ both workflow files:
 - Node.js and Python binding tests;
 - inherited Makefile compatibility.
 
+Every workflow names the commit of the actions that it uses, with their version
+in a comment; `release_metadata` checks it. To update one, take the commit of the
+new release's tag from the action's own repository. In the publication workflows
+of the bindings and of the data package, a first job builds and tests with read
+access only, and hands what it tested to a job that publishes to the registry
+(`id-token: write`) and to one that makes the GitHub release (`contents: write`).
+
 Documentation-only work does not bypass the Linux documentation and release
 metadata checks. Do not broaden path exclusions without checking those
 contracts first.

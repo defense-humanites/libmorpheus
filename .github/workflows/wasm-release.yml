@@ -13,21 +13,24 @@ on:
         required: true
         type: string
 
+# The first job builds and tests with read access only. The jobs that publish
+# come after it, build and test nothing, and have only the right they need.
 permissions:
   actions: read
-  contents: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: wasm-release-${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
   cancel-in-progress: false
 
 jobs:
-  publish-wasm:
-    name: Build reproducibly, then publish to npm and JSR
+  qualify-wasm:
+    name: Build reproducibly and test the package
     runs-on: ubuntu-latest
     container: emscripten/emsdk:4.0.15
     timeout-minutes: 40
+    outputs:
+      binding-version: ${{ steps.metadata.outputs.binding-version }}
     defaults:
       run:
         # Inside a job container the default shell is sh; the verification
@@ -35,23 +38,14 @@ jobs:
         shell: bash
     steps:
       - name: Check out the binding tag
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
           submodules: recursive
           ref: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
 
-      - name: Install supported CMake and Node.js
-        # GITHUB_PATH prepends: the last directory written ends up first.
-        # Order matters here: the emsdk image ships a Node.js whose npm is
-        # too old for OIDC publication and a cmake older than the project's
-        # minimum, both ahead of /usr/bin on its PATH. /usr/bin (Node.js 24)
-        # must beat the image, and ~/.local/bin (cmake 3.31.6) must beat
-        # /usr/bin. emcc resolves its own Node.js through its configuration.
+      - name: Install supported CMake
         run: |
-          curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
-          apt-get install -y nodejs
-          echo "/usr/bin" >> "$GITHUB_PATH"
           python3 -m pip install --user cmake==3.31.6
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
@@ -115,20 +109,12 @@ jobs:
             -DMORPHEUS_ABI_VERSION="$tree_abi" \
             -P test/wasm-package-metadata.cmake
 
-          npm_version="$(npm --version)"
-          node -e '
-            const [major, minor, patch] = process.argv[1].split(".").map(Number);
-            if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) process.exit(1);
-          ' "$npm_version"
-
           echo "release-sha=$release_sha" >> "$GITHUB_OUTPUT"
           echo "binding-version=$binding_version" >> "$GITHUB_OUTPUT"
-          echo "native-version=$native_version" >> "$GITHUB_OUTPUT"
-          echo "native-abi=$native_abi" >> "$GITHUB_OUTPUT"
 
       - name: Wait for tagged qualification
         id: qualification
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         env:
           RELEASE_SHA: ${{ steps.metadata.outputs.release-sha }}
         with:
@@ -175,7 +161,7 @@ jobs:
             throw new Error('Timed out waiting for tagged qualification')
 
       - name: Download the qualified module
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           name: libmorpheus-wasm
           path: ${{ runner.temp }}/qualified-wasm
@@ -237,11 +223,63 @@ jobs:
           MORPHEUS_STEMLIB: stemlib
         run: node --test bindings/js/wasm/test/*.test.js
 
+      - name: Hand on the module that was tested
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: wasm-release-module
+          path: |
+            build/wasm-release/wasm/morpheus.mjs
+            build/wasm-release/wasm/morpheus.wasm
+            build/wasm-release/wasm/SHA256SUMS
+          if-no-files-found: error
+
+  publish-wasm:
+    name: Publish to npm and JSR
+    needs: qualify-wasm
+    runs-on: ubuntu-latest
+    # JSR may queue a publication for long, and its command waits.
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Require an npm that can publish without a token
+        run: |
+          npm_version="$(npm --version)"
+          node -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number);
+            if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) process.exit(1);
+          ' "$npm_version"
+
+      - name: Download the module that was tested
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: wasm-release-module
+          path: ${{ runner.temp }}/wasm-module
+
+      - name: Stage dist/
+        run: |
+          mkdir -p bindings/js/wasm/dist
+          cd "$RUNNER_TEMP/wasm-module"
+          sha256sum --check --strict SHA256SUMS
+          cp morpheus.mjs morpheus.wasm "$GITHUB_WORKSPACE/bindings/js/wasm/dist/"
+
       - name: Publish npm package
         # Trusted publishing: npm exchanges the job's OIDC token for the
         # publish grant configured on the package, as the Node.js track does.
         env:
-          BINDING_VERSION: ${{ steps.metadata.outputs.binding-version }}
+          BINDING_VERSION: ${{ needs.qualify-wasm.outputs.binding-version }}
         run: |
           published="$(npm view "@libmorpheus/wasm@$BINDING_VERSION" version \
             2>/dev/null || true)"
@@ -261,7 +299,7 @@ jobs:
         # tooling itself); libmorpheus does not depend on Deno.
         working-directory: bindings/js/wasm
         env:
-          BINDING_VERSION: ${{ steps.metadata.outputs.binding-version }}
+          BINDING_VERSION: ${{ needs.qualify-wasm.outputs.binding-version }}
         run: |
           status="$(curl -sS -o /dev/null -w '%{http_code}' \
             "https://jsr.io/@libmorpheus/wasm/${BINDING_VERSION}_meta.json" || echo 000)"
@@ -278,13 +316,30 @@ jobs:
               ;;
           esac
 
+  github-release:
+    name: Publish the GitHub release
+    needs: [qualify-wasm, publish-wasm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
+
+      - name: Download the module that was tested
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: wasm-release-module
+          path: ${{ runner.temp }}/wasm-module
+
       - name: Publish binding release with the module and its digests
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         env:
-          BINDING_VERSION: ${{ steps.metadata.outputs.binding-version }}
-          NATIVE_VERSION: ${{ steps.metadata.outputs.native-version }}
-          NATIVE_ABI: ${{ steps.metadata.outputs.native-abi }}
-          MODULE_DIR: build/wasm-release/wasm
+          BINDING_VERSION: ${{ needs.qualify-wasm.outputs.binding-version }}
+          MODULE_DIR: ${{ runner.temp }}/wasm-module
         with:
           script: |
             const fs = require('fs')

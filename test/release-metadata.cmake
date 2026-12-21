@@ -82,7 +82,7 @@ file(READ "${MORPHEUS_SOURCE_DIR}/.github/workflows/platform.yml"
      platform_workflow)
 foreach(expected_workflow_value IN ITEMS
         "publish-release:"
-        "actions/download-artifact@v5"
+        "actions/download-artifact@"
         "contents: write"
         "bench/release-evidence/benchmark-"
         "workflow_id: 'test.yml'"
@@ -94,6 +94,22 @@ foreach(expected_workflow_value IN ITEMS
       "platform workflow is missing: ${expected_workflow_value}")
   endif()
 endforeach()
+
+# A tag of an action can be moved to other code; a commit cannot.
+file(GLOB workflows "${MORPHEUS_SOURCE_DIR}/.github/workflows/*.yml")
+foreach(workflow IN LISTS workflows)
+  file(STRINGS "${workflow}" used_actions REGEX "^ *(- )?uses: ")
+  foreach(used_action IN LISTS used_actions)
+    string(REGEX MATCH "@([0-9a-f]+) # v[0-9.]+$" _ "${used_action}")
+    string(LENGTH "${CMAKE_MATCH_1}" commit_length)
+    if(NOT commit_length EQUAL 40)
+      message(FATAL_ERROR
+        "${workflow} uses an action without its commit and version: "
+        "${used_action}")
+    endif()
+  endforeach()
+endforeach()
+
 string(FIND "${platform_workflow}" "publish-jsr:" coupled_jsr_at)
 if(NOT coupled_jsr_at EQUAL -1)
   message(FATAL_ERROR "native platform workflow still publishes JSR")
