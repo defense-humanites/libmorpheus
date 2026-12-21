@@ -259,17 +259,22 @@ def measure(corpora, analyze, unanalyzed=None):
     return rows
 
 
+def check_revisions(corpora):
+    """Refuse clones at other revisions than those of the reports."""
+    for directory, (_, revision) in REVISIONS.items():
+        head = subprocess.run(['git', '-C', corpora / directory, 'rev-parse', 'HEAD'],
+                              check=True, capture_output=True, text=True).stdout.strip()
+        if head != revision:
+            raise SystemExit(f'{directory} is at {head}, not at {revision}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for option in ('--corpora', '--library', '--greek', '--latin', '--output'):
         parser.add_argument(option, type=Path, required=True)
     parser.add_argument('--unanalyzed', type=Path, help='write the words themselves here, for a private reading')
     arguments = parser.parse_args()
-    for directory, (_, revision) in REVISIONS.items():
-        head = subprocess.run(['git', '-C', arguments.corpora / directory, 'rev-parse', 'HEAD'],
-                              check=True, capture_output=True, text=True).stdout.strip()
-        if head != revision:
-            raise SystemExit(f'{directory} is at {head}, not at {revision}')
+    check_revisions(arguments.corpora)
 
     from greek_conversion import convert
     from libmorpheus import Language, Library, Option

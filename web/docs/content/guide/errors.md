@@ -7,7 +7,7 @@ keywords: "exception, troubleshooting, debugging, crash, failure"
 
 # Errors
 
-A call that fails says why with a status, the same in every language. This page says how to read it, and what each status means.
+A call that fails says why with a status, the same in every language. This page says how to read it, and what each status means. If you start from what you see, take [Troubleshooting](/guide/troubleshooting).
 
 ```python
 from libmorpheus import MorpheusError, Status

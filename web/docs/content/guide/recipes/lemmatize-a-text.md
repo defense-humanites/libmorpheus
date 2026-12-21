@@ -183,42 +183,48 @@ The same words come back often in a text: keep the lemmas of those already analy
 
 ## Latin
 
-Latin needs no conversion. This program avoids two other traps: the ligatures, which the analyzer does not read, and the made-up compounds, as in Greek. It uses `latin`, the context of the page on [Latin](/guide/latin#acquire-the-latin-data). If your edition writes macrons, remove them first.
+Latin needs no conversion. This program avoids two other traps: the signs that the analyzer does not read, macrons, diaereses, and ligatures, and the made-up compounds, as in Greek. It uses `latin`, the context that the page on [Latin](/guide/latin#acquire-the-latin-data) opens.
 
 ```python
 import re
+import unicodedata
 
-from libmorpheus import Language
+LIGATURES = {"æ": "ae", "œ": "oe", "Æ": "Ae", "Œ": "Oe"}
 
-latin = library.context("latin-data", Language.LATIN)
+
+def clean(word):
+    letters = unicodedata.normalize("NFD", word)
+    letters = "".join(c for c in letters if not unicodedata.combining(c))
+    return "".join(LIGATURES.get(c, c) for c in letters)
 
 
 def latin_lemmas(word):
-    word = word.replace("æ", "ae").replace("œ", "oe")
-    analyses = latin.analyze(word)
+    analyses = latin.analyze(clean(word))
     likely = [a for a in analyses if "-" not in a.lemma]
     return dict.fromkeys(
         a.lemma.rstrip("0123456789#") for a in likely or analyses
     )
 
 
-text = "Verbum sæpe divisa virumque Venus appellantur"
-for word in re.findall(r"\w+", text):
+text = "Verbum sæpe dīvīsa virumque Venus appellantur"
+for word in re.findall(r"\w+", unicodedata.normalize("NFC", text)):
     print(word, *latin_lemmas(word))
 # → Verbum verbum
 # → sæpe saepe saepes saepis
-# → divisa divido
+# → dīvīsa divido
 # → virumque vir virus
 # → Venus Venus venus
 # → appellantur appello
 ```
 
 ```js [node]
-const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
+const LIGATURES = { æ: "ae", œ: "oe", Æ: "Ae", Œ: "Oe" };
+const clean = (word) =>
+  word.normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[æœÆŒ]/g, (ligature) => LIGATURES[ligature]);
 
 async function latinLemmas(word) {
-  const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
-  const analyses = await latin.analyze(form);
+  const analyses = await latin.analyze(clean(word));
   const likely = analyses.filter((a) => !a.lemma.includes("-"));
   return new Set(
     (likely.length > 0 ? likely : analyses)
@@ -226,27 +232,27 @@ async function latinLemmas(word) {
   );
 }
 
-const latinText = "Verbum sæpe divisa virumque Venus appellantur";
+const latinText = "Verbum sæpe dīvīsa virumque Venus appellantur"
+  .normalize("NFC");
 for (const [word] of latinText.matchAll(/[\p{L}\p{M}]+/gu)) {
   console.log(word, ...await latinLemmas(word));
 }
 // → Verbum verbum
 // → sæpe saepe saepes saepis
-// → divisa divido
+// → dīvīsa divido
 // → virumque vir virus
 // → Venus Venus venus
 // → appellantur appello
 ```
 
 ```js [wasm]
-const latin = morpheus.open({
-  stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
-  language: MorpheusLanguage.Latin,
-});
+const LIGATURES = { æ: "ae", œ: "oe", Æ: "Ae", Œ: "Oe" };
+const clean = (word) =>
+  word.normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[æœÆŒ]/g, (ligature) => LIGATURES[ligature]);
 
 function latinLemmas(word) {
-  const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
-  const analyses = latin.analyze(form);
+  const analyses = latin.analyze(clean(word));
   const likely = analyses.filter((a) => !a.lemma.includes("-"));
   return new Set(
     (likely.length > 0 ? likely : analyses)
@@ -254,12 +260,51 @@ function latinLemmas(word) {
   );
 }
 
-const latinText = "Verbum sæpe divisa virumque Venus appellantur";
+const latinText = "Verbum sæpe dīvīsa virumque Venus appellantur"
+  .normalize("NFC");
 for (const [word] of latinText.matchAll(/[\p{L}\p{M}]+/gu)) {
   console.log(word, ...latinLemmas(word));
 }
 // → Verbum verbum
 // → sæpe saepe saepes saepis
+// → dīvīsa divido
+// → virumque vir virus
+// → Venus Venus venus
+// → appellantur appello
+```
+
+```c
+/* The words of the text, which has no macron and no ligature */
+const char *text = "Verbum saepe divisa virumque Venus appellantur";
+const char *letters = "abcdefghijklmnopqrstuvwxyz"
+                      "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+for (const char *word = text; *(word += strcspn(word, letters));) {
+  size_t length = strspn(word, letters);
+  printf("%.*s", (int)length, word);
+  morpheus_result *result = NULL;
+  morpheus_analysis a;
+  if (morpheus_analyze(latin, (const uint8_t *)word, length, 0, &result)
+      == MORPHEUS_OK) {
+    size_t count = morpheus_result_count(result), likely = 0;
+    for (size_t i = 0; i < count; i++)
+      if (morpheus_result_get(result, i, &a) == MORPHEUS_OK)
+        likely += strchr(a.lemma, '-') == NULL;
+    /* The analyses come sorted: a lemma follows itself */
+    char last[MORPHEUS_TEXT_CAPACITY] = "";
+    for (size_t i = 0; i < count; i++) {
+      if (morpheus_result_get(result, i, &a) != MORPHEUS_OK) continue;
+      if (likely > 0 && strchr(a.lemma, '-') != NULL) continue;
+      a.lemma[strcspn(a.lemma, "#0123456789")] = '\0';
+      if (strcmp(a.lemma, last) != 0) printf(" %s", a.lemma);
+      strcpy(last, a.lemma);
+    }
+  }
+  morpheus_result_free(result);
+  printf("\n");
+  word += length;
+}
+// → Verbum verbum
+// → saepe saepe saepes saepis
 // → divisa divido
 // → virumque vir virus
 // → Venus Venus venus

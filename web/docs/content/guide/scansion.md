@@ -19,12 +19,11 @@ A text in Greek script is refused, as an invalid argument: [Greek text](/guide/g
 
 ## Scan a verse
 
-With a meter, the text is one verse: the hexameter, the pentameter, or the iambic trimeter. The result has the scansions that fit, the likeliest first, four at most unless you ask for more, and none when the verse does not fit. Here are the two likeliest of the first verse of the *Aeneid*:
+With a meter, the text is one verse: the hexameter, the pentameter, or the iambic trimeter. The result has the scansions that fit, the likeliest first, four at most unless you ask for more, and none when the verse does not fit. Here are the two likeliest of the first verse of the *Aeneid*.:in[python node wasm]{ `latin` is the context that [Latin](/guide/latin#acquire-the-latin-data) opens, and `greek`, further down, that of [Getting started](/guide/getting-started#analyze-a-form):}:in[c]{ The example opens a context for Latin:}
 
 ```python
-from libmorpheus import Language, Meter, ScansionOptions
+from libmorpheus import Meter, ScansionOptions
 
-latin = library.context("latin-data", Language.LATIN)
 verse = "Arma virumque cano, Troiae qui primus ab oris"
 options = ScansionOptions(meter=Meter.HEXAMETER, result_limit=2)
 for scansion in latin.scan(verse, options):
@@ -36,7 +35,6 @@ for scansion in latin.scan(verse, options):
 ```js [node]
 import { MorpheusMeter } from "@libmorpheus/node";
 
-const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 const verse = "Arma virumque cano, Troiae qui primus ab oris";
 const options = { meter: MorpheusMeter.Hexameter, resultLimit: 2 };
 for (const scansion of await latin.scan(verse, options)) {
@@ -49,10 +47,6 @@ for (const scansion of await latin.scan(verse, options)) {
 ```js [wasm]
 import { MorpheusMeter } from "@libmorpheus/wasm";
 
-const latin = morpheus.open({
-  stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
-  language: MorpheusLanguage.Latin,
-});
 const verse = "Arma virumque cano, Troiae qui primus ab oris";
 const options = { meter: MorpheusMeter.Hexameter, resultLimit: 2 };
 for (const scansion of latin.scan(verse, options)) {
@@ -96,7 +90,7 @@ morpheus_scansion_result_free(result);
 // → -uu-uu-uu---uu-x 580
 ```
 
-The examples below go on from this one, with `latin` open. Close it with the others, at the end of the program.
+:in[c]{The Latin examples below go on from this one, with `latin` open. Close it with the others, at the end of the program.}
 
 The pattern writes a heavy syllable `-`, a light one `u`, one that may be either `?`, and the last syllable of a verse, whose weight is free, `x`; a syllable that is not heard is left out. :in[python node wasm]{It is a convenience: each syllable is in `syllables`, as below.}:in[c]{The bindings give it as `pattern`; in C, write it from the syllables.}
 

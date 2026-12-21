@@ -58,7 +58,7 @@ Two differences matter when you go from one to another:
 
 **Its vocabulary is that of its sources.** The files of the stem libraries name them: the lexicon of Liddell, Scott, and Jones for Greek, that of Lewis and Short for Latin, and Smith's dictionaries for the proper names, with additions made for the texts of Perseus. A word that they lack, or whose entry gave no stem, as *nux* in Latin, has no analysis.
 
-**It knows most of the words, but not all.** In classical Greek prose, about one word in a thousand has no analysis, and in classical Latin prose five: names, rare words, unusual spellings, misprints, and in Latin some common words. [Coverage](/guide/coverage) gives the figures by genre and by work, and what they leave out. They count the words that have an analysis, not those that have the right one, which has not been measured.
+**It knows most of the words, but not all.** In classical Greek prose, about one word in a thousand has no analysis, and in classical Latin prose five: names, rare words, unusual spellings, misprints, and in Latin some common words. [Coverage](/guide/coverage) gives the figures by genre and by work, and what they leave out. The lemma that annotators chose is among those that it proposes for 97 % of the Greek words, and 94 % of the Latin ones.
 
 ## Beta Code
 

@@ -1,7 +1,7 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Coverage"
-description: "The share of the words of 1.5 million words of Greek and Latin that the analyzer leaves without analysis, by genre and by work, what these words are, and how the measure was made."
+description: "The share of 1.5 million words of Greek and Latin that the analyzer leaves without analysis, by genre and by work, what these words are, and how often the right lemma is proposed."
 keywords: "recall, unknown words, unrecognized, missing, vocabulary, accuracy, corpus, treebank, proper names"
 ---
 
@@ -9,7 +9,7 @@ keywords: "recall, unknown words, unrecognized, missing, vocabulary, accuracy, c
 
 Over 1.2 million words of Greek, from Homer to the fifteenth century, the analyzer leaves five words in a thousand without analysis; over 270,000 words of Latin, eleven. This page gives the figures by genre and by work, and says what the missing words are.
 
-They were measured with the native library 0.8.0, its default options, and the stem libraries that the data tool 0.4.0 acquires, with its corrections: Alpheios for Greek, Perseids for Latin. The [corrections](/guide/stem-data#corrections) added since read a few more Latin words, and analysis is otherwise the same in 0.9.0.
+They were measured with the native library 0.9.0, its default options, and the stem libraries that the packages acquire, [with their corrections](/guide/stem-data#corrections): Alpheios for Greek, Perseids for Latin. [Another measure](#the-right-lemma) says how often the right lemma is among those proposed.
 
 ## By genre
 
@@ -31,7 +31,7 @@ They were measured with the native library 0.8.0, its default options, and the s
 | Classical prose | 116,382 | 0.51 % | 31 % |
 | Verse | 15,959 | 0.56 % | 39 % |
 | Vulgate | 110,230 | 1.20 % | 43 % |
-| Late prose | 29,458 | 3.76 % | 42 % |
+| Late prose | 29,458 | 3.77 % | 42 % |
 | All | 272,029 | 1.15 % | 40 % |
 
 Every occurrence counts: a word without analysis that comes ten times is ten words. The last column gives the share of these words that begin with a capital, most of them names. Sappho stands apart, because [her dialect](#what-is-missing) explains her figure; 1,592 other words of her fragments, damaged for the most part, were not counted.
@@ -48,9 +48,40 @@ Every occurrence counts: a word without analysis that comes ten times is ten wor
 
 **Misprints**, of the edition or of its digitization. A list of the words without analysis is a good way to find them.
 
+## The right lemma
+
+An analysis is of use if the right lemma is among those that it proposes. The annotators of the same texts gave each word its lemma, and this is how often the analyzer has it:
+
+| Greek | Right lemma proposed | One lemma only | Lemmas for a word |
+| --- | ---: | ---: | ---: |
+| Epic | 97.4 % | 77 % | 1.29 |
+| Tragedy | 98.0 % | 75 % | 1.34 |
+| Comedy | 96.1 % | 74 % | 1.32 |
+| Classical prose | 97.3 % | 78 % | 1.29 |
+| Hellenistic and imperial prose | 97.7 % | 80 % | 1.26 |
+| Greek Bible | 93.7 % | 75 % | 1.30 |
+| Late antique and Byzantine prose | 92.3 % | 75 % | 1.25 |
+| Sappho | 68.1 % | 60 % | 0.99 |
+| Elegy, iambus, and bucolic | 96.2 % | 78 % | 1.24 |
+| All | 96.7 % | 78 % | 1.28 |
+
+| Latin | Right lemma proposed | One lemma only | Lemmas for a word |
+| --- | ---: | ---: | ---: |
+| Classical prose | 94.6 % | 65 % | 1.45 |
+| Verse | 97.4 % | 63 % | 1.49 |
+| Vulgate | 94.8 % | 70 % | 1.36 |
+| Late prose | 91.3 % | 64 % | 1.39 |
+| All | 94.5 % | 67 % | 1.41 |
+
+**Many of the rest are conventions, and not errors.** The analyzer has οὐδέ as a word of its own, which the Perseus treebank puts under οὐ; it has εἶπον and not λέγω, σύ for ὑμεῖς, *tu* for *vos*, *neque* and not *ne*. Lemmas were compared letter by letter, without a table of equivalences: the figures are a lower bound.
+
+They have a bias the other way, since the Perseus trees were annotated with the help of Morpheus. PROIEL is another project, with conventions of its own: over its Herodotus, the right lemma is proposed for 95.4 % of the words, and over Caesar and Cicero for 93.6 %.
+
+**It proposes, and does not choose.** Three Greek words in four, and two Latin words in three, have a single lemma. For the others, see [Annotate a text](/guide/recipes/annotate-a-text#choose-a-lemma).
+
 ## What the figures do not say
 
-- **A word that has an analysis may not have the right one.** The measure counts the words that the analyzer knows nothing of. It says nothing of those that it reads wrongly, nor of the choice among several readings.
+- **Nothing here measures the grammar.** The case, the tense, or the person that an analysis gives was not compared with that of the annotators, nor was the choice among several readings.
 - **These texts are among those that Morpheus knows best.** Its stem libraries were completed on the texts of Perseus, where most of these works are, and the Perseus treebank was annotated with its help. An author that Perseus does not have may be less well covered.
 - **The texts are clean.** Their editors or annotators had already divided the words, and removed the hyphens of the lines. Expect more words without analysis in a text that comes from character recognition.
 
@@ -125,21 +156,21 @@ The numbers are those of the books or chapters that the treebanks give; some are
 | Cicero, Letters to Atticus 1-7 | 40,138 | 0.21 % |
 | Sallust, Catiline | 10,567 | 0.46 % |
 | Augustus, Res gestae | 2,541 | 1.30 % |
-| Petronius, 26-78 | 11,121 | 2.24 % |
+| Petronius, 26-78 | 11,121 | 2.21 % |
 | Tacitus, Histories 1 | 2,876 | 0.56 % |
 | Suetonius, Augustus | 6,934 | 0.55 % |
 | Virgil, Aeneid 6.1-295 | 2,186 | 0.59 % |
 | Propertius, 1 | 4,366 | 0.55 % |
-| Ovid, Metamorphoses 1 | 4,062 | 0.71 % |
+| Ovid, Metamorphoses 1 | 4,062 | 0.69 % |
 | Phaedrus, 1-3 | 5,345 | 0.45 % |
 | New Testament | 110,230 | 1.20 % |
-| Palladius, 1-3 | 11,938 | 2.04 % |
+| Palladius, 1-3 | 11,938 | 2.05 % |
 | Egeria | 17,520 | 4.94 % |
 
 ## How it was measured
 
-The texts are those of four treebanks, corpora whose words were annotated one by one: the [Ancient Greek and Latin Dependency Treebank](https://github.com/PerseusDL/treebank_data), the [trees of Vanessa Gorman](https://github.com/perseids-publications/gorman-trees), [Pedalion](https://github.com/perseids-publications/pedalion-trees), and the [PROIEL treebank](https://github.com/proiel/proiel-treebank). Only their words were read, not their annotations, and a text that several of them have was read in one.
+The texts are those of four treebanks, corpora whose words were annotated one by one: the [Ancient Greek and Latin Dependency Treebank](https://github.com/PerseusDL/treebank_data), the [trees of Vanessa Gorman](https://github.com/perseids-publications/gorman-trees), [Pedalion](https://github.com/perseids-publications/pedalion-trees), and the [PROIEL treebank](https://github.com/proiel/proiel-treebank). Only their words were read, and their lemmas for the second measure, and a text that several of them have was read in one.
 
 The words were put back as they are printed, where the annotators had divided them (*virum* and *-que*). Damaged words, numbers, abbreviations, single letters, Greek words in Latin texts, and crases that the annotators had undone were left out: 4,420 words in all. Greek was converted to Beta Code with [greek-conversion](/guide/greek-text#convert-a-text). Latin was read without its accents and diaereses, and with its ligatures undone, as [Latin](/guide/latin#how-latin-is-written) advises: *poëta* was read *poeta*.
 
-[Coverage of annotated corpora](https://github.com/defense-humanites/libmorpheus/blob/main/docs/corpus-coverage.md), in the repository, gives the rules, the revisions, and the program, which measures the same texts again with another version.
+[Coverage of annotated corpora](https://github.com/defense-humanites/libmorpheus/blob/main/docs/corpus-coverage.md), in the repository, gives the rules, the revisions, and the programs, which measure the same texts again with another version.

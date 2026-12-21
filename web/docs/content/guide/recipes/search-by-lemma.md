@@ -152,14 +152,9 @@ The query goes through the same steps as the text, so that a search typed withou
 
 ## In Latin
 
-Only `lemmas()` changes: Latin needs no conversion. `latin` is the context that the page on [Latin](/guide/latin#acquire-the-latin-data) opens.
+Only `lemmas()` changes: Latin needs no conversion. `latin` is the context that the page on [Latin](/guide/latin#acquire-the-latin-data) opens. If your text has macrons or diaereses, call [`clean()`](/guide/latin#clean-a-text) in place of undoing the ligatures.
 
 ```python goes-on
-from libmorpheus import Language
-
-latin = library.context("latin-data", Language.LATIN)
-
-
 def latin_lemmas(word):
     word = word.replace("æ", "ae").replace("œ", "oe")
     return {a.lemma for a in latin.analyze(word)}
@@ -175,8 +170,6 @@ for query in "vir", "fero", "Troia":
 ```
 
 ```js [node] goes-on
-const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
-
 async function latinLemmas(word) {
   const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
   return new Set((await latin.analyze(form)).map((a) => a.lemma));
@@ -194,11 +187,6 @@ for (const query of ["vir", "fero", "Troia"]) {
 ```
 
 ```js [wasm] goes-on
-const latin = morpheus.open({
-  stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
-  language: MorpheusLanguage.Latin,
-});
-
 function latinLemmas(word) {
   const form = word.replaceAll("æ", "ae").replaceAll("œ", "oe");
   return new Set(latin.analyze(form).map((a) => a.lemma));
