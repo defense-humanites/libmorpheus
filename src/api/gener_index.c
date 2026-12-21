@@ -11,7 +11,6 @@
 #define BLOCK_ENTRY_SIZE 16u
 #define RECORD_ENTRY_SIZE 24u
 #define FORMAT_VERSION 1u
-#define LANGUAGE_GREEK 1u
 
 struct morpheus_gener_index {
 	unsigned char *file;
@@ -21,6 +20,7 @@ struct morpheus_gener_index {
 	const unsigned char *records;
 	const unsigned char *strings;
 	size_t string_size;
+	morpheus_gener_language language;
 	uint64_t lemma_count;
 	uint64_t block_count;
 	uint64_t record_count;
@@ -102,9 +102,18 @@ valid_layout(morpheus_gener_index *index)
 	if (index->file_size < HEADER_SIZE ||
 	    memcmp(header,"MORPHGEN",8) ||
 	    get_u32(header + 8) != FORMAT_VERSION ||
-	    get_u32(header + 12) != LANGUAGE_GREEK ||
 	    get_u64(header + 56))
 		return 0;
+	switch (get_u32(header + 12)) {
+	case MORPHEUS_GENER_LANGUAGE_GREEK:
+		index->language = MORPHEUS_GENER_LANGUAGE_GREEK;
+		break;
+	case MORPHEUS_GENER_LANGUAGE_LATIN:
+		index->language = MORPHEUS_GENER_LANGUAGE_LATIN;
+		break;
+	default:
+		return 0;
+	}
 	index->lemma_count = get_u64(header + 16);
 	index->block_count = get_u64(header + 24);
 	index->record_count = get_u64(header + 32);
@@ -320,6 +329,12 @@ morpheus_gener_index_record(const morpheus_gener_index *index, uint64_t record,
 	view->stem = string_at(index,get_u64(entry + 8));
 	view->keys = string_at(index,get_u64(entry + 16));
 	return MORPHEUS_GENER_INDEX_OK;
+}
+
+morpheus_gener_language
+morpheus_gener_index_language(const morpheus_gener_index *index)
+{
+	return index ? index->language : MORPHEUS_GENER_LANGUAGE_GREEK;
 }
 
 uint64_t

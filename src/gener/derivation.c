@@ -10,6 +10,7 @@
 #include <gkstring.h>
 #include <contract.h>
 #include <libfiles.h>
+#include <prntflags.h>
 
 #include "../gkends/gkends_internal.h"
 #include "../greeklib/greeklib_internal.h"
@@ -220,7 +221,20 @@ write_rule(FILE *output, derivation_request *request,
 	if (has_morphflag(morphflags_of(&request->constraints),N_INFIX))
 		addninfix(word);
 
-	if (*gkstring_of(rule) != '*') {
+	/*
+	 * A Latin stem takes the suffix as it is: the diaeresis, the breathings,
+	 * the euphony, the reduplication and the dissimilation below are Greek,
+	 * and their letters those of Beta Code, in which f, q and x aspirate.
+	 */
+	if (cur_lang() == LATIN) {
+		if (*gkstring_of(rule) != '*') {
+			size_t length = strlen(word);
+
+			if (!copy_text(word + length,sizeof word - length,
+			               gkstring_of(rule)))
+				return -1;
+		}
+	} else if (*gkstring_of(rule) != '*') {
 		char *ending = gkstring_of(rule);
 
 		if (Is_vowel(*ending) && !is_diphth(ending + 1,ending) &&
@@ -243,8 +257,9 @@ write_rule(FILE *output, derivation_request *request,
 		}
 	}
 
-	if (principal_part == PP_PF || principal_part == PP_PP ||
-	    principal_part == PP_FP) {
+	if (cur_lang() != LATIN &&
+	    (principal_part == PP_PF || principal_part == PP_PP ||
+	     principal_part == PP_FP)) {
 		if (!has_morphflag(morphflags_of(&request->constraints),NO_REDUPL))
 			simpleredupit(
 			    word,
@@ -257,7 +272,7 @@ write_rule(FILE *output, derivation_request *request,
 				make_passive_stem(word,rule);
 		}
 	}
-	if (dissimilates(request,word,principal_part) &&
+	if (cur_lang() != LATIN && dissimilates(request,word,principal_part) &&
 	    do_dissim(word,principal_part))
 		add_morphflag(morphflags_of(&request->constraints),DISSIMILATION);
 
@@ -293,6 +308,8 @@ write_rule(FILE *output, derivation_request *request,
 				set_voice(forminfo_of(rule),MIDDLE);
 			else if (voice == PASSIVE)
 				set_voice(forminfo_of(rule),PASSIVE);
+			else if (voice == DEPONENT)
+				set_voice(forminfo_of(rule),DEPONENT);
 		}
 	}
 	if (tense_of(forminfo_of(&request->constraints)))
@@ -425,6 +442,7 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 	derivation_request request;
 	FILE *table;
 	int path_length;
+	int written = 0;
 
 	if (!output || !stem || !*stem || !derivation || !*derivation ||
 	    !global_keys || !request_keys || !*request_keys)
@@ -481,8 +499,16 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		if (!WantGkEnd(&request.constraints,&rule,NO,NO))
 			continue;
 		result = write_rule(output,&request,&rule,stem);
-		fclose(table);
-		return result;
+		/*
+		 * The historical expansion takes the first rule that matches. A
+		 * Latin table may have two stems for one part, and analysis
+		 * reads both: munivit and muniit, by ire_vb.
+		 */
+		if (cur_lang() != LATIN || result <= 0) {
+			fclose(table);
+			return result;
+		}
+		written += result;
 	}
 	if (ferror(table)) {
 		morpheus_runtime_data_file_failed();
@@ -490,5 +516,5 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		return -1;
 	}
 	fclose(table);
-	return 0;
+	return written;
 }

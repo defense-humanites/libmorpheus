@@ -8,7 +8,9 @@
 #include <libfiles.h>
 #include <stdio.h>
 
+#include "../includes/prntflags.h"
 #include "../morphlib/runtime_context_internal.h"
+#include "../morphlib/setlang.proto.h"
 
 FILE *MorphFopen(char *, char *);
 int compound_verb_lemma(const char *preverbs, const char *lemma, char *name,
@@ -306,12 +308,15 @@ first_simple(const morpheus_compound_table *table, const char *canonical)
 
 /*
  * Keeps (preverbs, lemma) when the name analysis gives that verb is the
- * requested lemma. A naming failure (a key too long for analysis) drops the
+ * requested lemma. An entry of the Latin list is kept in any case: analysis
+ * searches that list by bisection, while it is not in order, so that it does
+ * not find redeo or effodio there (re-eo#1, ex-fodio), and it stops at the
+ * first of two names for one verb (reverendus, before revereor). A naming failure (a key too long for analysis) drops the
  * candidate, as analysis drops the reading.
  */
 static morpheus_compound_status
 add_candidate(decomposition_list *list, const char *request,
-              const char *preverbs, const char *lemma)
+              const char *preverbs, const char *lemma, int listed)
 {
 	morpheus_runtime_context *context = morpheus_runtime_context_current();
 	char name[MAXWORDSIZE];
@@ -322,7 +327,11 @@ add_candidate(decomposition_list *list, const char *request,
 
 	if (strlen(preverbs) >= sizeof item->preverbs)
 		return MORPHEUS_COMPOUND_OK;
-	if (!compound_verb_lemma(preverbs,lemma,name,sizeof name)) {
+	if (listed && cur_lang() == LATIN) {
+		if (strlen(request) >= sizeof name)
+			return MORPHEUS_COMPOUND_OK;
+		strcpy(name,request);
+	} else if (!compound_verb_lemma(preverbs,lemma,name,sizeof name)) {
 		if (morpheus_runtime_context_error(context) ==
 		    MORPHEUS_RUNTIME_ERROR_NO_MEMORY)
 			return MORPHEUS_COMPOUND_NO_MEMORY;
@@ -337,8 +346,10 @@ add_candidate(decomposition_list *list, const char *request,
 		return MORPHEUS_COMPOUND_OK;
 	for (index = 0; index != list->count; index++) {
 		if (!strcmp(list->items[index].preverbs,preverbs) &&
-		    !strcmp(list->items[index].lemma,key))
+		    !strcmp(list->items[index].lemma,key)) {
+			list->items[index].listed |= listed;
 			return MORPHEUS_COMPOUND_OK;
+		}
 	}
 	if (list->count == list->capacity) {
 		size_t capacity = list->capacity ? list->capacity * 2 : 4;
@@ -353,6 +364,7 @@ add_candidate(decomposition_list *list, const char *request,
 	item = list->items + list->count++;
 	memcpy(item->preverbs,preverbs,strlen(preverbs) + 1);
 	memcpy(item->lemma,key,strlen(key) + 1);
+	item->listed = listed;
 	return MORPHEUS_COMPOUND_OK;
 }
 
@@ -383,7 +395,8 @@ add_listed(decomposition_list *list, const morpheus_compound_table *table,
 			preverbs[outer_length + 1] = 0;
 		}
 		strncat(preverbs,decomposition,inner_length);
-		status = add_candidate(list,request,preverbs,hyphen + 1);
+		status = add_candidate(list,request,preverbs,hyphen + 1,
+		                       !outer_length);
 		if (status != MORPHEUS_COMPOUND_OK)
 			return status;
 	}
@@ -405,16 +418,21 @@ add_hyphenated(decomposition_list *list, const morpheus_compound_table *table,
 		return MORPHEUS_COMPOUND_OK;
 	for (preverb = 0; preverb < table->preverb_count; preverb++) {
 		const char *candidate = table->preverbs[preverb];
-		size_t length = strlen(candidate);
+		/* The Latin table writes de_, and the request has lost its marks. */
+		char plain[MAXWORDSIZE];
+		size_t length = morpheus_compound_canonical(candidate,
+		                                            strlen(candidate),plain,
+		                                            sizeof plain)
+		                    ? strlen(plain) : 0;
 		char preverbs[MAXWORDSIZE];
 		const char *rest;
 		morpheus_compound_status status;
 		size_t simple;
 		int listed_source = 0;
 
-		if (!length || strncmp(request + at,candidate,length))
+		if (!length || strncmp(request + at,plain,length))
 			continue;
-		if ((outer ? strlen(outer) + 1 : 0) + length >= sizeof preverbs)
+		if ((outer ? strlen(outer) + 1 : 0) + strlen(candidate) >= sizeof preverbs)
 			continue;
 		preverbs[0] = 0;
 		if (outer) {
@@ -446,12 +464,12 @@ add_hyphenated(decomposition_list *list, const morpheus_compound_table *table,
 		     simple++) {
 			listed_source = 1;
 			status = add_candidate(list,request,preverbs,
-			                       table->simples[simple].source);
+			                       table->simples[simple].source,0);
 			if (status != MORPHEUS_COMPOUND_OK)
 				return status;
 		}
 		if (!listed_source) {
-			status = add_candidate(list,request,preverbs,rest);
+			status = add_candidate(list,request,preverbs,rest,0);
 			if (status != MORPHEUS_COMPOUND_OK)
 				return status;
 		}
@@ -510,11 +528,11 @@ morpheus_compound_names_lemma(morpheus_compound_table **table,
 	     simple++) {
 		listed_source = 1;
 		status = add_candidate(&list,canonical_lemma,preverbs,
-		                       (*table)->simples[simple].source);
+		                       (*table)->simples[simple].source,0);
 	}
 	if (status == MORPHEUS_COMPOUND_OK && !listed_source)
 		status = add_candidate(&list,canonical_lemma,preverbs,
-		                       canonical_lemma);
+		                       canonical_lemma,0);
 	*same = list.count != 0;
 	free(list.items);
 	return status;

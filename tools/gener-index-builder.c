@@ -12,6 +12,7 @@
 #define RECORD_ENTRY_SIZE 24u
 #define FORMAT_VERSION 1u
 #define LANGUAGE_GREEK 1u
+#define LANGUAGE_LATIN 2u
 #define LINE_CAPACITY 8192u
 
 typedef enum {
@@ -456,7 +457,7 @@ discard_empty_blocks(source_index *index)
 }
 
 static int
-write_index(source_index *index, const char *path)
+write_index(source_index *index, uint32_t language, const char *path)
 {
 	size_t lemma_count = 0;
 	size_t record_count = 0;
@@ -585,7 +586,7 @@ write_index(source_index *index, const char *path)
 		return 0;
 	}
 	put_u32(header + 8,FORMAT_VERSION);
-	put_u32(header + 12,LANGUAGE_GREEK);
+	put_u32(header + 12,language);
 	put_u64(header + 16,lemma_count);
 	put_u64(header + 24,index->block_count);
 	put_u64(header + 32,record_count);
@@ -626,18 +627,29 @@ int
 main(int argc, char **argv)
 {
 	source_index index = { 0 };
+	uint32_t language = LANGUAGE_GREEK;
+	int first = 1;
 	int input;
 	int result = EXIT_FAILURE;
 
-	if (argc < 3) {
-		fprintf(stderr,"usage: %s OUTPUT INPUT...\n",argv[0]);
+	if (argc > 2 && !strcmp(argv[1],"--language")) {
+		if (!strcmp(argv[2],"latin"))
+			language = LANGUAGE_LATIN;
+		else if (strcmp(argv[2],"greek"))
+			argc = 0;
+		first = 3;
+	}
+	if (argc - first < 2) {
+		fprintf(stderr,
+		        "usage: %s [--language greek|latin] OUTPUT INPUT...\n",
+		        argv[0]);
 		return EXIT_FAILURE;
 	}
-	for (input = 2; input != argc; input++) {
+	for (input = first + 1; input != argc; input++) {
 		if (!parse_source(&index,argv[input]))
 			goto finish;
 	}
-	if (!write_index(&index,argv[1]))
+	if (!write_index(&index,language,argv[first]))
 		goto finish;
 	result = EXIT_SUCCESS;
 

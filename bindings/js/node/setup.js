@@ -68,7 +68,6 @@ export function parseMorpheusSetupArgs(args) {
   if (dataset !== "alpheios" && dataset !== "perseids") {
     throw new TypeError(dataset === undefined ? "--dataset is required" : `unsupported dataset: ${dataset}`);
   }
-  if (withGener && dataset !== "alpheios") throw new TypeError("--with-gener is supported only with alpheios");
   return { dataset, nativeOutput, dataOutput, withGener, corrections, help };
 }
 

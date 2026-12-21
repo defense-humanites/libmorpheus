@@ -129,7 +129,7 @@ file(READ "${MORPHEUS_SOURCE_DIR}/Dockerfile" dockerfile)
 foreach(expected_container_value IN ITEMS
         "tools/prepare-runtime-data.sh /opt/morpheus-runtime-data"
         "/opt/morpheus-runtime-data"
-        "25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05")
+        "ddd173ed643060acb93cb21396944f602b8669cd8994786f797990e2e7bbe9c3")
   string(FIND "${dockerfile}${platform_workflow}"
               "${expected_container_value}" container_value_at)
   if(container_value_at EQUAL -1)

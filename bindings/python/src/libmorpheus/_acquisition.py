@@ -34,7 +34,7 @@ from ._manifest import (
     DATA_MANIFEST_FILE,
     DATA_RECEIPT_FILE,
     DATASETS,
-    GENER_INDEX_SHA256,
+    GENERATION_INDICES,
     LANGUAGE_DIRECTORIES,
     MORPHEUS_DATA_SCHEMA_VERSION,
     MORPHEUS_MANIFEST_SCHEMA_VERSION,
@@ -473,14 +473,18 @@ def _manifest_of(files: Mapping[str, bytes], receipt: Mapping[str, Any]) -> dict
     }
 
 
-def verify_gener_index(path: str | os.PathLike[str]) -> bytes:
+def verify_gener_index(path: str | os.PathLike[str], language: str = "grc") -> bytes:
     """Read a prepared experimental generation index and check that it is the
-    one derived from the pinned Alpheios and Perseids revisions."""
+    one of ``language`` (``grc`` or ``lat``) derived from the pinned Alpheios
+    and Perseids revisions."""
+    if language not in GENERATION_INDICES:
+        raise ValueError(f"no generation index for language {language}")
+    name, expected = GENERATION_INDICES[language]
     index = Path(path).read_bytes()
     actual = sha256(index)
-    if actual != GENER_INDEX_SHA256:
+    if actual != expected:
         raise AcquisitionError(
-            f"gener.index digest {actual} differs from the pinned {GENER_INDEX_SHA256}"
+            f"{name} digest {actual} differs from the pinned {expected}"
         )
     return index
 
@@ -504,8 +508,9 @@ def acquire_data(
     ``subset="runtime"`` writes only the files the libmorpheus runtime reads;
     ``languages`` keeps only those ISO 639-3 languages; ``manifest`` also
     writes ``stemlib-manifest.json``. ``gener_index`` installs a prepared
-    experimental Greek generation index after verifying its digest against
-    the pinned one; the Python package does not prepare the index itself.
+    experimental generation index, Greek with ``alpheios`` and Latin with
+    ``perseids``, after verifying its digest against the pinned one; the
+    Python package does not prepare the index itself.
     A few errors of the Alpheios data are corrected, and the receipt names the
     corrections; ``corrections=False`` writes the data exactly as their
     publisher has them.
@@ -521,9 +526,13 @@ def acquire_data(
     if gener_index is not None:
         if not definition.generation:
             raise ValueError(f"dataset {definition.name} does not support experimental generation")
-        if "grc" not in selected_languages:
-            raise ValueError("a generation index requires Greek among the selected languages")
-        index = verify_gener_index(gener_index)
+        language = definition.generation_language
+        if language not in selected_languages:
+            raise ValueError(
+                f"the generation index of {definition.name} requires "
+                f"{LANGUAGE_DIRECTORIES[language]} among the selected languages"
+            )
+        index = verify_gener_index(gener_index, language)
     destination = Path(output).resolve()
     _ensure_absent(destination)
     destination.mkdir()
@@ -537,9 +546,9 @@ def acquire_data(
         written = select_files(files, subset, selected_languages)
         support_source = None
         if index is not None:
-            written["gener.index"] = index
+            written[GENERATION_INDICES[definition.generation_language][0]] = index
             support = datasets.get("perseids")
-            support_source = None if support is None else {
+            support_source = None if support is None or support is definition else {
                 "repository": support.repository,
                 "revision": support.revision,
                 "archiveUrl": support.archive_url,
@@ -569,7 +578,8 @@ def acquire_data(
             "generation": {
                 "experimental": True,
                 "available": index is not None,
-                "indexSha256": None if index is None else GENER_INDEX_SHA256,
+                "language": None if index is None else definition.generation_language,
+                "indexSha256": None if index is None else sha256(index),
                 "supportSource": support_source,
             },
             "manifest": DATA_MANIFEST_FILE if manifest else None,
@@ -608,8 +618,6 @@ def setup_morpheus(
     directories; the native installation is removed if the data fails."""
     if dataset not in DATASETS:
         raise ValueError(f"unsupported dataset: {dataset}")
-    if gener_index is not None and dataset != "alpheios":
-        raise ValueError("a generation index is supported only with the Alpheios dataset")
     native_path = Path(native_output).resolve()
     data_path = Path(data_output).resolve()
     if _contains(native_path, data_path) or _contains(data_path, native_path):

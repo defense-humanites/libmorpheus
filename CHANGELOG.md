@@ -18,6 +18,34 @@ the corpus.
   acquire are corrected, as by `@libmorpheus/data` 0.4.0, which Node.js pins.
   The generation index changes (`25ec6c82…`); C ABI 2 does not.
 
+### Added
+
+- **Latin generation** (`docs/gener-latin.md`). `morpheus_generate()`, and
+  `generate()` in the bindings, take a Latin lemma in a Latin context, and return
+  the forms that the analyzer accepts for it: 5.4 million over the whole lexicon.
+  Before, the call was an invalid argument, as it still is for Italian. The C ABI
+  is unchanged.
+  - It reads an index of its own, `Latin/gener.index`, prepared from the sources of
+    Perseids: `@libmorpheus/data --dataset perseids --with-gener` prepares it, and
+    the Python command installs it with `--gener-index`. The receipt names the
+    language of the index (`generation.language`).
+  - The data number the homographs, and a name that only numbered lemmas have
+    returns them all: `dico` gives the forms of *dicare* (`dico#1`) and of *dicere* (`dico#2`).
+  - A compound has the forms that its name spells (*affert*) and, as preverb
+    variants, which a flag leaves out, the other spellings that the analyzer reads
+    (*adfert*).
+  - Like Greek generation, it is experimental, and not a paradigm to learn from.
+
+### Fixed
+
+- **The compounds of ἵημι** (ἀφίημι, συνίημι, καθίημι and 67 others) receive all
+  their forms from generation. The tool that prepares the generation index wrote
+  the stems of ἵημι that occur only in compounds under a damaged name, where
+  generation never found them. 70 lemmas gain 4,894 forms; no form is lost, and
+  no other lemma changes. The generation index changes (`ddd173ed…` instead of
+  `25ec6c82…`): prepare it again with `--with-gener`. The library still reads the
+  indexes prepared before; the Python command installs only the new one.
+
 ## [0.8.0] - 2026-12-19
 
 Target project version: **0.8.0**. C ABI: **2**. Shared-library SONAME: **1**.

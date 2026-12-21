@@ -18,6 +18,8 @@ typedef struct {
 	char preverbs[MAXWORDSIZE];
 	/* The simple verb's generation-index key: "di/dwmi". */
 	char lemma[MAXWORDSIZE];
+	/* Whether the name comes from the list (transeo), not from a hyphen. */
+	int listed;
 } morpheus_compound_decomposition;
 
 typedef enum {

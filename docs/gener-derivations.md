@@ -155,6 +155,11 @@ of the verb; compounds take only verb records, so they stay unused. 349
 lemmas keep no other record, such as δημέω and ἀγγίζω: generating them
 returns nothing, as analysis attributes nothing to them.
 
+Up to data 0.4.0 the reserved key of ἵημι was damaged (`-ei irr` in place of
+`-i(/hmi`), since the preparer read the name of the lemma after it had moved
+other lines over it. Its compounds, such as ἀφίημι, therefore lacked the forms
+of its compound-only stems. No other key was concerned.
+
 ### Measures
 
 Over the 49 corpus sources, the default preparation gives 177,672 records in

@@ -81,8 +81,9 @@ export function parseMorpheusDataArgs(args) {
       }
     }
   }
-  if (withGener && dataset !== "alpheios") {
-    throw new TypeError("--with-gener is supported only for alpheios");
+  const generationLanguage = MORPHEUS_DATASETS[dataset].generationLanguage;
+  if (withGener && languages !== undefined && !languages.includes(generationLanguage)) {
+    throw new TypeError(`--with-gener requires the language ${generationLanguage} with ${dataset}`);
   }
   return { dataset, output, subset, languages, withGener, corrections, manifest, help };
 }
@@ -96,12 +97,14 @@ function usage() {
     "Downloads a pinned upstream Morpheus stem dataset, verifies its tree and",
     "license, and writes it into a new directory with a provenance receipt",
     `(${RECEIPT_FILE}). Alpheios provides Greek analysis and experimental`,
-    "generation; Perseids provides Greek and Latin analysis. A few errors of the",
-    "Alpheios data are corrected; the receipt names the corrections.",
+    "generation; Perseids provides Greek and Latin analysis, and experimental",
+    "Latin generation. A few errors of the data are corrected; the receipt names",
+    "the corrections.",
     "",
     "  --subset runtime   write only the files the libmorpheus runtime reads",
     "  --languages        keep only these ISO 639-3 languages (default: all)",
-    "  --with-gener       build the experimental Greek generation index",
+    "  --with-gener       build the experimental generation index: Greek with",
+    "                     alpheios, Latin with perseids",
     "  --no-corrections   write the data exactly as their publisher has them",
     `  --manifest         also write ${MANIFEST_FILE} (paths, sizes, SHA-256)`,
   ].join("\n");
@@ -119,7 +122,7 @@ if (import.meta.main ?? isMainModule(import.meta.url)) {
       console.log(
         `Prepared ${receipt.dataset} data in ${options.output} ` +
           `(${receipt.subset.count} files, ${receipt.subset.name} subset, ${receipt.languages.join(", ")}` +
-          `${receipt.corrections ? ", corrected" : ""}${receipt.generation.available ? ", gener.index" : ""}${receipt.manifest ? `, ${receipt.manifest}` : ""}).`,
+          `${receipt.corrections ? ", corrected" : ""}${receipt.generation.available ? `, ${LANGUAGE_DIRECTORIES[receipt.generation.language]} generation index` : ""}${receipt.manifest ? `, ${receipt.manifest}` : ""}).`,
       );
     }
   } catch (error) {

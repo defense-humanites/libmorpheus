@@ -99,6 +99,9 @@ but an embedded NUL is invalid.
 
 ## Greek lemma generation
 
+Latin generation has the same functions and the same contract; what is proper to
+it is in [Latin lemma generation](#latin-lemma-generation) below.
+
 > [!CAUTION]
 > The generation implementation and its public generation functions are
 > experimental. Their interfaces are tested (differential, isolation,
@@ -348,12 +351,35 @@ also fail for the simple verb, from which the compound inherits them. The remain
   preverbs and verb, and 110 name a simple verb absent from the stem index;
   analysis reports none of them.
 
-Generation is currently Greek-only. The context loads and validates
-`<stemlib_path>/gener.index` on its first generation call and retains it for
+The context loads and validates `<stemlib_path>/gener.index` on its first generation call and retains it for
 warm lookups. The index is derived stem data and is not part of the installed
 C ABI package. Its absence does not affect analysis calls; generation reports
 `MORPHEUS_STEMLIB_ERROR` until a valid index is deployed, and also when
 `Greek/stemsrc/vbs.cmp.ml`, the list of compound verbs, is missing or empty.
+
+### Latin lemma generation
+
+A Latin context generates too, since native release 0.9.0; before, the call
+returned `MORPHEUS_INVALID_ARGUMENT`, as it still does for Italian. It reads
+`<stemlib_path>/Latin/gener.index`, so that one stem library can hold the index
+of each language, and `Latin/stemsrc/vbs.cmp.ml`. A library without this index
+gives `MORPHEUS_STEMLIB_ERROR`, and so does the index of the other language at
+its place.
+
+- The lemma is in Latin letters, with *v* and *j* as the data have them.
+- When no lemma has the name asked, but numbered homographs do, the result has
+  the forms of each, under its own lemma: `dico` gives those of `dico#1` and
+  `dico#2`.
+- A compound has the forms that join its preverb as its name does (*affert*,
+  *attulit*) and, as preverb variants, those of the other spellings that analysis
+  reads (*adfert*, *adtulit*). `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`
+  leaves the latter out.
+- Surfaces mark the quantities as the data do, with `_` and `^`.
+- Augments, movable ν, accents, and duals are Greek, and Latin has none of the
+  passes above.
+
+[Latin generation](gener-latin.md) gives the corpus, the rules, what is left out,
+and the measures.
 
 ## Normalized analysis values
 

@@ -7,7 +7,8 @@
 //   MORPHEUS_STEMLIB=stemlib node --test bindings/js/wasm/test/*.test.js
 //
 // MORPHEUS_GENER_STEMLIB may name a prepared Greek directory holding
-// gener.index to exercise generation as well.
+// gener.index to exercise generation as well, and
+// MORPHEUS_LATIN_GENER_STEMLIB a Latin one holding Latin/gener.index.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -35,6 +36,9 @@ const moduleUrl = pathToFileURL(
 const stemlibRoot = resolve(process.env.MORPHEUS_STEMLIB ?? "stemlib");
 const generationRoot = process.env.MORPHEUS_GENER_STEMLIB
   ? resolve(process.env.MORPHEUS_GENER_STEMLIB)
+  : null;
+const latinGenerationRoot = process.env.MORPHEUS_LATIN_GENER_STEMLIB
+  ? resolve(process.env.MORPHEUS_LATIN_GENER_STEMLIB)
   : null;
 
 function listFiles(directory) {
@@ -350,6 +354,32 @@ test("independent contexts in one module do not interfere", async () => {
   }
   assert.equal(greek.closed && latin.closed, true);
 });
+
+test(
+  "Latin generation from a prepared Latin/gener.index",
+  { skip: latinGenerationRoot ? false : "MORPHEUS_LATIN_GENER_STEMLIB is not set" },
+  async () => {
+    const morpheus = await createMorpheus({ moduleUrl });
+    const root = morpheus.mountDirectory(latinGenerationRoot);
+    const context = morpheus.open({ stemlib: root, language: MorpheusLanguage.Latin });
+    const letters = (form) => form.surface.replaceAll(/[-_^+]/g, "");
+    try {
+      const forms = context.generate("dico");
+      assert.deepEqual([...new Set(forms.map((form) => form.lemma))].sort(), ["dico#1", "dico#2"]);
+      for (const form of ["dicit", "dicat", "dixit", "dicavit"]) {
+        assert.equal(forms.some((item) => letters(item) === form), true, form);
+      }
+      assert.equal(context.generate("affero").some((item) => letters(item) === "adfert"), true);
+      assert.equal(
+        context.generate("affero", { excludePreverbVariants: true }).some((item) => letters(item) === "adfert"),
+        false,
+      );
+      assert.equal(context.generate("missing").length, 0);
+    } finally {
+      context.close();
+    }
+  },
+);
 
 test(
   "Greek generation from a prepared gener.index",

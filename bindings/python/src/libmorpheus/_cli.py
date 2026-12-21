@@ -54,8 +54,9 @@ def data_main(argv: Sequence[str] | None = None) -> int:
         description="Download a pinned upstream Morpheus stem dataset, verify its tree "
         "and license, and write it into a new directory with a provenance receipt "
         "(MORPHEUS-DATA.json). Alpheios provides Greek analysis and experimental "
-        "generation; Perseids provides Greek and Latin analysis. A few errors of the Alpheios "
-        "data and of the Perseids Latin data are corrected; the receipt names the corrections.",
+        "generation; Perseids provides Greek and Latin analysis, and experimental Latin "
+        "generation. A few errors of the Alpheios data and of the Perseids Latin data are "
+        "corrected; the receipt names the corrections.",
     )
     parser.add_argument("--dataset", required=True, choices=sorted(DATASETS))
     parser.add_argument("--output", required=True, help="directory to create")
@@ -74,8 +75,9 @@ def data_main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--manifest", action="store_true", help="also write stemlib-manifest.json (paths, sizes, SHA-256)")
     parser.add_argument(
         "--gener-index", metavar="PATH", default=None,
-        help="install this prepared experimental Greek generation index after verifying "
-        "its digest (prepare it with @libmorpheus/data --with-gener or a source checkout)",
+        help="install this prepared experimental generation index (Greek with alpheios, Latin "
+        "with perseids) after verifying its digest (prepare it with @libmorpheus/data "
+        "--with-gener or a source checkout)",
     )
 
     def action(arguments: argparse.Namespace) -> str:
@@ -103,7 +105,7 @@ def setup_main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--dataset", required=True, choices=sorted(DATASETS))
     parser.add_argument("--native-output", default="./morpheus-native", help="directory to create (default: ./morpheus-native)")
     parser.add_argument("--data-output", default="./morpheus-data", help="directory to create (default: ./morpheus-data)")
-    parser.add_argument("--gener-index", metavar="PATH", default=None, help="install this prepared generation index (Alpheios only)")
+    parser.add_argument("--gener-index", metavar="PATH", default=None, help="install this prepared generation index (Greek with alpheios, Latin with perseids)")
     parser.add_argument(
         "--no-corrections", dest="corrections", action="store_false",
         help="write the data exactly as their publisher has them",

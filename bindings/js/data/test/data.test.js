@@ -200,6 +200,9 @@ test("the runtime subset of a dataset is what the WebAssembly facade validates a
     assert.equal(isRuntimeFile(`Latin/${path}`, ["grc"]), false, path);
   }
   assert.equal(isRuntimeFile("gener.index", ["grc"]), true);
+  assert.equal(isRuntimeFile("Latin/gener.index", ["lat"]), true);
+  assert.equal(isRuntimeFile("Latin/gener.index", ["grc"]), false);
+  assert.equal(isRuntimeFile("Greek/gener.index", ["grc"]), false);
   for (const path of ["Greek/stemsrc/nom01", "Greek/makefile", "Greek/steminds/indexnoms", "Greek/stemsrc/lsj.nom", "README"]) {
     assert.equal(isRuntimeFile(path, ["grc", "lat"]), false, path);
   }
@@ -395,7 +398,18 @@ test("data CLI selects only pinned supported datasets and valid subsets", () => 
   assert.throws(() => parseMorpheusDataArgs(["--dataset", "perseids"]), /--output is required/);
   assert.throws(() => parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out", "--subset", "half"]), /unsupported subset/);
   assert.throws(() => parseMorpheusDataArgs(["--dataset", "alpheios", "--output", "out", "--languages", "lat"]), /not in the alpheios dataset/);
-  assert.throws(() => parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out", "--with-gener"]), /only for alpheios/);
+  // Each dataset has the generation index of one language.
+  assert.equal(parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out", "--with-gener"]).withGener, true);
+  assert.equal(
+    parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out", "--with-gener", "--languages", "lat"]).withGener,
+    true,
+  );
+  assert.throws(
+    () => parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out", "--with-gener", "--languages", "grc"]),
+    /requires the language lat with perseids/,
+  );
+  assert.equal(MORPHEUS_DATASETS.alpheios.generationLanguage, "grc");
+  assert.equal(MORPHEUS_DATASETS.perseids.generationLanguage, "lat");
   assert.throws(() => parseMorpheusDataArgs(["--dataset", "perseids", "--output", "out", "--bogus"]), /unknown argument/);
   assert.deepEqual(Object.keys(MORPHEUS_DATASETS).sort(), ["alpheios", "perseids"]);
   for (const definition of Object.values(MORPHEUS_DATASETS)) {

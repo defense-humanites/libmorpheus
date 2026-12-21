@@ -92,6 +92,7 @@ jobs:
           MORPHEUS_WASM_MODULE: build/wasm/wasm/morpheus.mjs
           MORPHEUS_STEMLIB: stemlib
           MORPHEUS_GENER_STEMLIB: build/wasm/test-public-generation/stemlib
+          MORPHEUS_LATIN_GENER_STEMLIB: build/wasm/test-latin-generation/stemlib
         run: node --test bindings/js/wasm/test/*.test.js
 
       - name: Verify both package manifests against the built module

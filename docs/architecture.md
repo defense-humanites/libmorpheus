@@ -40,9 +40,10 @@ formats are provided through an owned memory-buffer compatibility API and
 remain validated by both fixture suites.
 
 The inherited form generator is reached only through the normalized public
-generation API. A deterministic offline reverse index maps Greek lemmas to
+generation API. A deterministic offline reverse index maps Greek and Latin lemmas to
 call-local generator records; the MPL service and normalizer remain behind the
-AGPL ABI bridge. Each public context loads `<stemlib_path>/gener.index` lazily,
+AGPL ABI bridge. Each public context loads `<stemlib_path>/gener.index`, or
+`<stemlib_path>/Latin/gener.index` for Latin, lazily,
 owns its internal generation service, and releases both at close. The data
 flow, provenance, concurrency constraints, and staged qualification are
 recorded in the [`gener` integration audit](gener-audit.md).

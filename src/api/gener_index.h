@@ -24,6 +24,12 @@ typedef enum {
 	MORPHEUS_GENER_RECORD_IRREGULAR_VERB = 5
 } morpheus_gener_record_kind;
 
+/* The language identifiers of the index header. */
+typedef enum {
+	MORPHEUS_GENER_LANGUAGE_GREEK = 1,
+	MORPHEUS_GENER_LANGUAGE_LATIN = 2
+} morpheus_gener_language;
+
 typedef struct {
 	uint64_t first_block;
 	uint32_t block_count;
@@ -56,6 +62,8 @@ morpheus_gener_index_status morpheus_gener_index_record(
     const morpheus_gener_index *index, uint64_t record,
     morpheus_gener_record_view *view);
 
+morpheus_gener_language morpheus_gener_index_language(
+    const morpheus_gener_index *index);
 uint64_t morpheus_gener_index_lemma_count(const morpheus_gener_index *index);
 uint64_t morpheus_gener_index_block_count(const morpheus_gener_index *index);
 uint64_t morpheus_gener_index_record_count(const morpheus_gener_index *index);

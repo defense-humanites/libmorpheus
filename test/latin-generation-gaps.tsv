@@ -1,0 +1,143 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The forms of latin-generation-paradigms.tsv that the data do not give, or
+# give under another label. Analysis does not read them so either: they are
+# errors and gaps of the data (docs/gener-latin.md), not of the generator. The
+# test fails when one of them is generated, so that the list stays true.
+# lemma	features	form
+consul	voc sg masc	consul
+rex	voc sg masc	rex
+miles	voc sg masc	miles
+civis	voc sg masc	civis
+animal	abl sg neut	animali
+animal	nom pl neut	animalia
+animal	voc pl neut	animalia
+animal	gen pl neut	animalium
+animal	acc pl neut	animalia
+vis	voc sg fem	vis
+vis	abl sg fem	vi
+manus	voc sg fem	manus
+manus	dat sg fem	manu
+manus	voc pl fem	manus
+cornu	voc sg neut	cornu
+cornu	dat sg neut	cornu
+cornu	acc sg neut	cornu
+res	voc sg fem	res
+res	voc pl fem	res
+dies	voc sg masc	dies
+dies	voc pl masc	dies
+acer	nom sg fem	acris
+acer	voc sg fem	acris
+amo	imperat pass 2nd sg	amator
+amo	imperat pass 3rd sg	amator
+amo	imperat pass 3rd pl	amantor
+amo	supine acc sg	amatum
+amo	supine abl sg	amatu
+moneo	imperat pass 2nd sg	monetor
+moneo	imperat pass 3rd sg	monetor
+moneo	imperat pass 3rd pl	monentor
+moneo	supine acc sg	monitum
+moneo	supine abl sg	monitu
+tego	imperat pass 2nd sg	tegitor
+tego	imperat pass 3rd sg	tegitor
+tego	imperat pass 3rd pl	teguntor
+tego	supine acc sg	tectum
+tego	supine abl sg	tectu
+capio	imperat pass 2nd sg	capitor
+capio	imperat pass 3rd sg	capitor
+capio	imperat pass 3rd pl	capiuntor
+capio	supine acc sg	captum
+capio	supine abl sg	captu
+audio	pres ind pass 2nd sg	audire
+audio	imperat pass 2nd sg	auditor
+audio	imperat pass 2nd sg	audire
+audio	imperat pass 3rd sg	auditor
+audio	imperat pass 3rd pl	audiuntor
+audio	supine acc sg	auditum
+audio	supine abl sg	auditu
+miror	imperat dep 2nd sg	mirator
+miror	imperat dep 3rd sg	mirator
+miror	imperat dep 3rd pl	mirantor
+vereor	imperat dep 2nd sg	veretor
+vereor	imperat dep 3rd sg	veretor
+vereor	imperat dep 3rd pl	verentor
+sequor	imperat dep 2nd sg	sequitor
+sequor	imperat dep 3rd sg	sequitor
+sequor	imperat dep 3rd pl	sequuntor
+partior	pres ind dep 2nd sg	partire
+partior	imperat dep 2nd sg	partitor
+partior	imperat dep 2nd sg	partire
+partior	imperat dep 3rd sg	partitor
+partior	imperat dep 3rd pl	partiuntor
+fero	pres ind pass 2nd sg	ferre
+fero	imperf subj act 1st sg	ferrem
+fero	imperf subj act 2nd sg	ferres
+fero	imperf subj act 3rd sg	ferret
+fero	imperf subj act 1st pl	ferremus
+fero	imperf subj act 2nd pl	ferretis
+fero	imperf subj act 3rd pl	ferrent
+fero	imperf subj pass 1st sg	ferrer
+fero	imperf subj pass 2nd sg	ferreris
+fero	imperf subj pass 2nd sg	ferrere
+fero	imperf subj pass 3rd sg	ferretur
+fero	imperf subj pass 1st pl	ferremur
+fero	imperf subj pass 2nd pl	ferremini
+fero	imperf subj pass 3rd pl	ferrentur
+affero	pres ind pass 2nd sg	afferre
+affero	imperf subj act 1st sg	afferrem
+affero	imperf subj act 2nd sg	afferres
+affero	imperf subj act 3rd sg	afferret
+affero	imperf subj act 1st pl	afferremus
+affero	imperf subj act 2nd pl	afferretis
+affero	imperf subj act 3rd pl	afferrent
+affero	imperf subj pass 1st sg	afferrer
+affero	imperf subj pass 2nd sg	afferrere
+affero	imperf subj pass 2nd sg	afferreris
+affero	imperf subj pass 3rd sg	afferretur
+affero	imperf subj pass 1st pl	afferremur
+affero	imperf subj pass 2nd pl	afferremini
+affero	imperf subj pass 3rd pl	afferrentur
+eo	imperat act 2nd pl	ite
+transeo	imperat act 2nd pl	transite
+abeo	imperat act 2nd pl	abite
+circumeo	imperat act 2nd pl	circumite
+fio	imperf ind act 1st sg	fiebam
+fio	imperf ind act 2nd sg	fiebas
+fio	imperf ind act 3rd sg	fiebat
+fio	imperf ind act 1st pl	fiebamus
+fio	imperf ind act 2nd pl	fiebatis
+fio	imperf ind act 3rd pl	fiebant
+fio	imperf subj act 1st sg	fierem
+fio	imperf subj act 2nd sg	fieres
+fio	imperf subj act 3rd sg	fieret
+fio	imperf subj act 1st pl	fieremus
+fio	imperf subj act 2nd pl	fieretis
+fio	imperf subj act 3rd pl	fierent
+fio	pres inf act	fieri
+colloco	imperat pass 2nd sg	collocator
+colloco	imperat pass 3rd sg	collocator
+colloco	imperat pass 3rd pl	collocantor
+colloco	supine acc sg	collocatum
+colloco	supine abl sg	collocatu
+conficio	imperat pass 2nd sg	conficitor
+conficio	imperat pass 3rd sg	conficitor
+conficio	imperat pass 3rd pl	conficiuntor
+conficio	supine acc sg	confectum
+conficio	supine abl sg	confectu
+redigo	imperat pass 2nd sg	redigitor
+redigo	imperat pass 3rd sg	redigitor
+redigo	imperat pass 3rd pl	rediguntor
+redigo	supine acc sg	redactum
+redigo	supine abl sg	redactu
+aggredior	imperat dep 2nd sg	aggreditor
+aggredior	imperat dep 3rd sg	aggreditor
+aggredior	imperat dep 3rd pl	aggrediuntor
+duco	imperat pass 2nd sg	ducitor
+duco	imperat pass 3rd sg	ducitor
+duco	imperat pass 3rd pl	ducuntor
+duco	supine acc sg	ductum
+duco	supine abl sg	ductu
+dico	imperat pass 2nd sg	dicitor
+dico	imperat pass 3rd sg	dicitor
+dico	imperat pass 3rd pl	dicuntor
+dico	supine acc sg	dictum
+dico	supine abl sg	dictu

@@ -488,15 +488,18 @@ MORPHEUS_API morpheus_status morpheus_analyze(
     morpheus_options options, morpheus_result **result);
 
 /**
- * Generate Greek Beta Code forms for one lemma.
+ * Generate the forms of one Greek (Beta Code) or Latin lemma.
  *
  * @warning This generation surface is experimental pending sufficient
  * real-world validation in addition to its automated test coverage.
  *
  * Input need not be NUL-terminated and must not contain an embedded NUL.
  * options may be NULL for defaults. The generation index is loaded lazily
- * from <stemlib_path>/gener.index. On success, the caller owns *result,
- * including when the lemma is absent and the result contains zero records.
+ * from <stemlib_path>/gener.index for Greek, and from
+ * <stemlib_path>/Latin/gener.index for Latin, since 0.9.0. A context of another
+ * language returns MORPHEUS_INVALID_ARGUMENT. On success, the caller owns
+ * *result, including when the lemma is absent and the result contains zero
+ * records.
  * A source record that the engine cannot generate (for example, one whose
  * stem class has no ending table) is skipped rather than failing the request;
  * morpheus_generation_result_skipped_records() reports how many were. A data

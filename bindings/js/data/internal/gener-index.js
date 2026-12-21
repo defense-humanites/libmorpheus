@@ -117,7 +117,12 @@ function writeString(output, offset, value) {
     output[offset + bytes.length] = 0;
     return offset + bytes.length + 1;
 }
-export function buildGenerIndex(sources) {
+// The language identifiers of the index header (docs/gener-index-format.md).
+const languageIds = { grc: 1, lat: 2 };
+
+export function buildGenerIndex(sources, language = "grc") {
+    const languageId = languageIds[language];
+    if (languageId === undefined) throw new TypeError(`no generation index for ${language}`);
     const blocks = parseSources(sources);
     let lemmaCount = 0, recordCount = 0, stringSize = 0;
     for(let index = 0; index < blocks.length; index++){
@@ -180,7 +185,7 @@ export function buildGenerIndex(sources) {
     header.set(encoder.encode("MORPHGEN"));
     const headerView = new DataView(header.buffer);
     putU32(headerView, 8, 1);
-    putU32(headerView, 12, 1);
+    putU32(headerView, 12, languageId);
     putU64(headerView, 16, BigInt(lemmaCount));
     putU64(headerView, 24, BigInt(blocks.length));
     putU64(headerView, 32, BigInt(recordCount));

@@ -15,9 +15,9 @@ outputs, existing build chain and reproducibility blockers.
 | [perseids-tools/morpheus](https://github.com/perseids-tools/morpheus) | Ancient Greek, Latin | [`stemlib/`](https://github.com/defense-humanites/libmorpheus/tree/main/stemlib) | Bundled baseline used by the Greek and Latin legacy fixture suite. |
 
 Generation and analysis do not have identical data requirements. Analysis can
-read a compiled stemlib directly. The current generation implementation is
-Greek-only and additionally reads the validated `gener.index` built at the
-stemlib root.
+read a compiled stemlib directly. Generation, for Greek and
+Latin, additionally reads a validated index, `gener.index` at the stemlib root
+for Greek and `Latin/gener.index` for Latin.
 The [runtime-data guide](runtime-data.md) gives version-pinned acquisition
 paths for analysis and a local, reproducible preparation command for
 generation.

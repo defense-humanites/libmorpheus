@@ -125,7 +125,7 @@ Compared with the native suite:
 The facade's own tests (`bindings/js/wasm/test/`) load the module as an
 application would, mount or write the Perseids stemlib, and check Latin and
 Greek analysis, the compatibility text output, stemlib validation errors,
-context independence and Greek generation from a prepared `gener.index`.
+context independence and Greek and Latin generation from prepared indices.
 
 The `WebAssembly` workflow (`.github/workflows/wasm.yml`) runs the three steps
 above in the `emscripten/emsdk:4.0.15` container and uploads `morpheus.mjs`,
@@ -139,7 +139,8 @@ context is opened (`rule_files/*.table`, `steminds/{nomind,vbind}{,.lindex}`,
 Greek) and then reads lazily, by stem class and analysis path,
 `endtables/out/*.out`, `derivs/indices/derivind`, `stemsrc/vbs.cmp.ml`
 (compound verbs) and `stemsrc/lemlist` (dictionary entries), plus
-`gener.index` at the stemlib root for generation. A missing lazy file surfaces
+the index for generation, `gener.index` at the stemlib root for Greek and in
+`Latin/` for Latin. A missing lazy file surfaces
 as an internal error on the forms that need it. Generation fails with a
 stemlib error when `stemsrc/vbs.cmp.ml` or `gener.index` is missing, but only
 skips, and counts, the records whose ending table is. Applications therefore

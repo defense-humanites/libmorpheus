@@ -4,12 +4,18 @@
 // validates (the rule tables, the stem indices and their pre-index sidecars,
 // the ending and derivation indices) plus what analysis and generation read
 // lazily (the ending tables by stem class, the compound verb list, the
-// dictionary entries, and gener.index at the stemlib root). The historical
-// sources under stemsrc/, the index production scripts and the per-dataset
-// extras are not read at run time.
+// dictionary entries, and the generation indices). The historical sources
+// under stemsrc/, the index production scripts and the per-dataset extras are
+// not read at run time.
 
 /** Stemlib directory of each ISO 639-3 language code the datasets declare. */
 export const LANGUAGE_DIRECTORIES = Object.freeze({ grc: "Greek", lat: "Latin" });
+
+/**
+ * Path of the generation index of each language. The Greek one is at the
+ * stemlib root, where it was before there was another.
+ */
+export const GENERATION_INDICES = Object.freeze({ grc: "gener.index", lat: "Latin/gener.index" });
 
 const RUNTIME_FILE =
   /^(?:rule_files\/[^/]+|steminds\/(?:nomind|vbind)(?:\.lindex)?|endtables\/(?:indices|out)\/[^/]+|derivs\/indices\/derivind|stemsrc\/(?:vbs\.cmp\.ml|lemlist))$/;
@@ -35,7 +41,8 @@ export function isLanguageFile(path, languages) {
  * the runtime subset of one of `languages` (ISO 639-3 codes).
  */
 export function isRuntimeFile(path, languages) {
-  if (path === "gener.index") return true;
+  if (path === GENERATION_INDICES.grc) return true;
+  if (path === GENERATION_INDICES.lat) return languages.includes("lat");
   const language = languageOf(path);
   if (language === undefined || !languages.includes(language)) return false;
   return RUNTIME_FILE.test(path.slice(path.indexOf("/") + 1));
