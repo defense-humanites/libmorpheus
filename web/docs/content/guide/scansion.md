@@ -22,11 +22,11 @@ A text in Greek script is refused, as an invalid argument: [Greek text](/guide/g
 With a meter, the text is one verse: the hexameter, the pentameter, or the iambic trimeter. The result has the scansions that fit, the likeliest first, four at most unless you ask for more, and none when the verse does not fit. Here are the two likeliest of the first verse of the *Aeneid*:
 
 ```python
-from libmorpheus import Language, Meter, ScanOptions
+from libmorpheus import Language, Meter, ScansionOptions
 
 latin = library.context("latin-data", Language.LATIN)
 verse = "Arma virumque cano, Troiae qui primus ab oris"
-options = ScanOptions(meter=Meter.HEXAMETER, result_limit=2)
+options = ScansionOptions(meter=Meter.HEXAMETER, result_limit=2)
 for scansion in latin.scan(verse, options):
     print(scansion.pattern, scansion.penalty)
 # → -uu-uu-----uu-x 60
@@ -66,13 +66,13 @@ for (const scansion of latin.scan(verse, options)) {
 const char *path = "latin-data";
 morpheus_context *latin = NULL;
 const char *verse = "Arma virumque cano, Troiae qui primus ab oris";
-morpheus_scan_options options = {
-  .version = MORPHEUS_SCAN_OPTIONS_VERSION,
+morpheus_scansion_options options = {
+  .version = MORPHEUS_SCANSION_OPTIONS_VERSION,
   .struct_size = sizeof options,
   .meter = MORPHEUS_METER_HEXAMETER,
   .result_limit = 2,
 };
-morpheus_scan_result *result = NULL;
+morpheus_scansion_result *result = NULL;
 morpheus_scansion scansion;
 morpheus_syllable syllable;
 if (morpheus_open_path(MORPHEUS_ABI_VERSION, (const uint8_t *)path,
@@ -80,10 +80,10 @@ if (morpheus_open_path(MORPHEUS_ABI_VERSION, (const uint8_t *)path,
       == MORPHEUS_OK &&
     morpheus_scan(latin, (const uint8_t *)verse, strlen(verse), &options,
                   &result) == MORPHEUS_OK) {
-  for (size_t i = 0; i < morpheus_scan_result_count(result); i++) {
-    morpheus_scan_result_get(result, i, &scansion);
+  for (size_t i = 0; i < morpheus_scansion_result_count(result); i++) {
+    morpheus_scansion_result_get(result, i, &scansion);
     for (size_t j = 0; j < scansion.syllable_count; j++) {
-      morpheus_scan_result_syllable(result, i, j, &syllable);
+      morpheus_scansion_result_syllable(result, i, j, &syllable);
       if (syllable.flags & MORPHEUS_SYLLABLE_VERSE_END) putchar('x');
       else if (syllable.weight != MORPHEUS_WEIGHT_NONE)
         putchar(" u-?"[syllable.weight]);
@@ -91,7 +91,7 @@ if (morpheus_open_path(MORPHEUS_ABI_VERSION, (const uint8_t *)path,
     printf(" %u\n", scansion.penalty);
   }
 }
-morpheus_scan_result_free(result);
+morpheus_scansion_result_free(result);
 // → -uu-uu-----uu-x 60
 // → -uu-uu-uu---uu-x 580
 ```
@@ -111,10 +111,10 @@ The first scansion is **sure** when it costs 900 at most, and the next one, if t
 Each syllable gives its place in the text, the quantity of its vowel and what tells it, its weight, its foot, and what happens to it. Here are the syllables of the first two words of the *Iliad*:
 
 ```python
-from libmorpheus import Meter, ScanOptions
+from libmorpheus import Meter, ScansionOptions
 
 verse = r"mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os"
-options = ScanOptions(meter=Meter.HEXAMETER)
+options = ScansionOptions(meter=Meter.HEXAMETER)
 best = greek.scan(verse, options)[0]
 for syllable in best.syllables:
     if syllable.word < 2:
@@ -167,26 +167,26 @@ for (const syllable of best.syllables) {
 
 ```c
 const char *verse = "mh=nin a)/eide qea\\ *phlhi+a/dew *)axilh=os";
-morpheus_scan_options options = {
-  .version = MORPHEUS_SCAN_OPTIONS_VERSION,
+morpheus_scansion_options options = {
+  .version = MORPHEUS_SCANSION_OPTIONS_VERSION,
   .struct_size = sizeof options,
   .meter = MORPHEUS_METER_HEXAMETER,
 };
-morpheus_scan_result *result = NULL;
+morpheus_scansion_result *result = NULL;
 morpheus_scansion best;
 morpheus_syllable syllable;
 if (morpheus_scan(greek, (const uint8_t *)verse, strlen(verse), &options,
                   &result) == MORPHEUS_OK &&
-    morpheus_scan_result_get(result, 0, &best) == MORPHEUS_OK) {
+    morpheus_scansion_result_get(result, 0, &best) == MORPHEUS_OK) {
   for (size_t j = 0; j < best.syllable_count; j++) {
-    morpheus_scan_result_syllable(result, 0, j, &syllable);
+    morpheus_scansion_result_syllable(result, 0, j, &syllable);
     if (syllable.word < 2)
       printf("%.*s %u %u %u %u\n", (int)syllable.length,
              verse + syllable.offset, syllable.quantity,
              syllable.evidence, syllable.weight, syllable.foot);
   }
 }
-morpheus_scan_result_free(result);
+morpheus_scansion_result_free(result);
 // → h= 2 2 2 1
 // → i 1 3 1 1
 // → a)/ 1 5 1 1
@@ -263,17 +263,17 @@ for (const syllable of scansion.syllables) {
 
 ```c
 const char *text = "Gallia est omnis divisa";
-morpheus_scan_result *result = NULL;
+morpheus_scansion_result *result = NULL;
 morpheus_syllable syllable;
 if (morpheus_scan(latin, (const uint8_t *)text, strlen(text), NULL,
                   &result) == MORPHEUS_OK) {
   size_t j = 0;
-  while (morpheus_scan_result_syllable(result, 0, j++, &syllable)
+  while (morpheus_scansion_result_syllable(result, 0, j++, &syllable)
          == MORPHEUS_OK)
     printf("%.*s %u %u\n", (int)syllable.length, text + syllable.offset,
            syllable.weight, syllable.flags);
 }
-morpheus_scan_result_free(result);
+morpheus_scansion_result_free(result);
 // → a 2 32
 // → i 1 0
 // → a 2 32
@@ -285,7 +285,7 @@ morpheus_scan_result_free(result);
 // → a 3 0
 ```
 
-The last syllable of a text is judged like the others, since prose has no verse end. The option :n[spelling_only / spellingOnly / spellingOnly / MORPHEUS_SCAN_SPELLING_ONLY] judges without analyzing the words, from the spelling and the accent alone: it is faster, and in Latin far less often right.
+The last syllable of a text is judged like the others, since prose has no verse end. The option :n[spelling_only / spellingOnly / spellingOnly / MORPHEUS_SCANSION_SPELLING_ONLY] judges without analyzing the words, from the spelling and the accent alone: it is faster, and in Latin far less often right.
 
 ## Prepare the text
 

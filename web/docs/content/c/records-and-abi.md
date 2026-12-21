@@ -75,6 +75,6 @@ A text longer than its field is cut, and still ends in NUL. `morpheus_result_tru
 
 A program compiled against a release thus runs with a later one of the same ABI. `morpheus_open()` checks the version that the program gives, and fails with `MORPHEUS_ABI_MISMATCH` when it differs. The name of the shared library carries a number of its own, 1: `libmorpheus.so.1`.
 
-The structures that the program fills, `morpheus_config`, `morpheus_generation_options`, and `morpheus_scan_options`, begin with a version and a size: set both, with `sizeof`, and set the other fields that you do not use to zero, as a designated initializer does.
+The structures that the program fills, `morpheus_config`, `morpheus_generation_options`, and `morpheus_scansion_options`, begin with a version and a size: set both, with `sizeof`, and set the other fields that you do not use to zero, as a designated initializer does.
 
 An option that a release adds is unknown to the earlier ones, which refuse it: `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` needs 0.6.0. To run with an earlier release, do not give it.

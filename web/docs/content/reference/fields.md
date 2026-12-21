@@ -63,7 +63,7 @@ The raw records have the names of the C structure, in the singular, with the cod
 
 ## A scansion and its syllables {#scansion}
 
-[Scansion](/guide/scansion) introduces them.:in[python node]{ The values are names, which [Values and codes](/reference/values#scansion) gives with their codes.}:in[wasm c]{ The values are the codes of [Values and codes](/reference/values#scansion).}:in[c]{ In C, `morpheus_scan_result_get()` gives the scansion and `morpheus_scan_result_syllable()` each of its syllables.}
+[Scansion](/guide/scansion) introduces them.:in[python node]{ The values are names, which [Values and codes](/reference/values#scansion) gives with their codes.}:in[wasm c]{ The values are the codes of [Values and codes](/reference/values#scansion).}:in[c]{ In C, `morpheus_scansion_result_get()` gives the scansion and `morpheus_scansion_result_syllable()` each of its syllables.}
 
 | Field of a scansion | Holds |
 | --- | --- |
@@ -71,7 +71,7 @@ The raw records have the names of the C structure, in the singular, with the cod
 | `penalty` | What is unusual in the scansion, in hundredths of a natural logarithm; 0 without a meter. |
 | :n[word_count / wordCount / word_count] | The number of words of the text, those without a vowel too. |
 | `pattern` | The weights: `-` heavy, `u` light, `?` either, `x` the last syllable of a verse, the syllables that are not heard left out.:in[c]{ (Not in C: write it from the syllables.)} |
-| :n[syllables / syllables / syllable_count] | :in[python node wasm]{The syllables, in the order of the text.}:in[c]{The number of syllables, from 0 to give to `morpheus_scan_result_syllable()`.} |
+| :n[syllables / syllables / syllable_count] | :in[python node wasm]{The syllables, in the order of the text.}:in[c]{The number of syllables, from 0 to give to `morpheus_scansion_result_syllable()`.} |
 
 | Field of a syllable | Holds |
 | --- | --- |
