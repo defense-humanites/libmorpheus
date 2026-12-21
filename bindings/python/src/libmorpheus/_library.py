@@ -12,10 +12,14 @@ from typing import Callable, Self
 from ._abi import (
     ABI_VERSION,
     GENERATION_OPTIONS_VERSION,
+    SCANSION_OPTIONS_VERSION,
     AnalysisRecord,
     GenerationRecord,
     NativeGenerationOptions,
     NativeLibrary,
+    NativeScansionOptions,
+    ScansionRecord,
+    SyllableRecord,
     encoded_buffer,
 )
 from ._types import (
@@ -24,25 +28,35 @@ from ._types import (
     GenerationOptions,
     Generations,
     Language,
+    Meter,
     Option,
     RawAnalysis,
     RawGeneration,
+    ScansionOptions,
+    Scansion,
     Status,
+    Syllable,
     _case_names,
     _dialect_names,
     _exact,
     _gender_names,
     _generation_truncated_names,
     _morph_flag_names,
+    _pattern_sign,
+    _syllable_flag_names,
     _region_names,
     _truncated_names,
     _voice_names,
     DEGREE_NAMES,
+    EVIDENCE_NAMES,
+    METER_NAMES,
     MOOD_NAMES,
     NUMBER_NAMES,
     PART_OF_SPEECH_NAMES,
     PERSON_NAMES,
+    QUANTITY_NAMES,
     TENSE_NAMES,
+    WEIGHT_NAMES,
 )
 
 
@@ -275,6 +289,46 @@ def _generation_options(options: GenerationOptions) -> NativeGenerationOptions:
     )
 
 
+def _scansion_options(options: ScansionOptions) -> NativeScansionOptions:
+    if not isinstance(options.result_limit, int) or isinstance(
+        options.result_limit, bool
+    ) or not 0 <= options.result_limit <= 16:
+        raise ValueError("result_limit must be an integer from 0 to 16")
+    if not isinstance(options.meter, int) or isinstance(options.meter, bool):
+        raise ValueError(f"unknown meter: {options.meter!r}")
+    try:
+        meter = Meter(options.meter)
+    except ValueError as error:
+        raise ValueError(f"unknown meter: {options.meter!r}") from error
+    return NativeScansionOptions(
+        version=SCANSION_OPTIONS_VERSION,
+        struct_size=ctypes.sizeof(NativeScansionOptions),
+        meter=int(meter),
+        flags=1 if options.spelling_only else 0,
+        result_limit=options.result_limit,
+    )
+
+
+def _name(names: tuple[str, ...], value: int) -> str:
+    return names[value] if 0 <= value < len(names) else str(value)
+
+
+def _syllable(record: SyllableRecord, text: str) -> Syllable:
+    return Syllable(
+        word=record.word,
+        word_offset=record.word_offset,
+        word_length=record.word_length,
+        offset=record.offset,
+        length=record.length,
+        text=text[record.offset:record.offset + record.length],
+        quantity=_name(QUANTITY_NAMES, record.quantity),
+        evidence=_name(EVIDENCE_NAMES, record.evidence),
+        weight=_name(WEIGHT_NAMES, record.weight),
+        foot=record.foot,
+        flags=_syllable_flag_names(record.flags),
+    )
+
+
 class Library:
     """Owns one validated native library and creates stateful contexts."""
 
@@ -438,6 +492,73 @@ class Context:
                 )
             finally:
                 self._native.generation_result_free(result)
+
+    def scan(
+        self, text: str, options: ScansionOptions = ScansionOptions()
+    ) -> tuple[Scansion, ...]:
+        """Scan a text through the experimental native API (0.9.0 or later).
+
+        The text is Beta Code for Greek and ASCII for Latin. Without a meter
+        it may be verse or prose, and the result has one scansion; with one,
+        it is one verse, and the result has the scansions that fit, the
+        likeliest first, and none when the words do not fit.
+        """
+        functions = self._native.scansion
+        if functions is None:
+            raise RuntimeError(self._native.scansion_unavailable)
+        encoded, buffer = encoded_buffer(text, "text")
+        native_options = _scansion_options(options)
+        with self._lock:
+            pointer = self._require_open()
+            result = ctypes.c_void_p()
+            _check(
+                self._native,
+                functions.scan(
+                    pointer,
+                    buffer,
+                    len(encoded),
+                    ctypes.byref(native_options),
+                    ctypes.byref(result),
+                ),
+            )
+            try:
+                return self._scansions(functions, result, text)
+            finally:
+                functions.result_free(result)
+
+    def _scansions(self, functions, result, text: str) -> tuple[Scansion, ...]:
+        summary = ctypes.create_string_buffer(functions.scansion_size)
+        storage = ctypes.create_string_buffer(functions.syllable_size)
+        scansions = []
+        for index in range(functions.result_count(result)):
+            _check(
+                self._native,
+                functions.result_copy(result, index, summary, functions.scansion_size),
+            )
+            head = ScansionRecord.from_buffer_copy(summary.raw)
+            syllables = []
+            pattern = []
+            for at in range(head.syllable_count):
+                _check(
+                    self._native,
+                    functions.result_copy_syllable(
+                        result, index, at, storage, functions.syllable_size
+                    ),
+                )
+                record = SyllableRecord.from_buffer_copy(storage.raw)
+                syllables.append(_syllable(record, text))
+                pattern.append(_pattern_sign(record.weight, record.flags))
+            scansions.append(
+                Scansion(
+                    meter=METER_NAMES[head.meter]
+                    if head.meter < len(METER_NAMES) else str(head.meter),
+                    penalty=head.penalty,
+                    word_count=head.word_count,
+                    pattern="".join(pattern),
+                    syllables=tuple(syllables),
+                )
+            )
+        return tuple(scansions)
 
     def close(self) -> None:
         with self._lock:

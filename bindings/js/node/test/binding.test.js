@@ -8,6 +8,7 @@ import {
   MorpheusError,
   MorpheusLanguage,
   MorpheusLibrary,
+  MorpheusMeter,
   MorpheusNumber,
   MorpheusOption,
   hasMorpheusMorphFlag,
@@ -237,6 +238,62 @@ test("names the stemlib and the language a context fails to open", () => {
         /^opening \/nonexistent-morpheus-stemlib for Latin failed: /.test(error.message),
     );
   } finally {
+    library.close();
+  }
+});
+
+test("scans a verse and names its syllables", async () => {
+  const library = new MorpheusLibrary(nativeLibrary);
+  const latin = library.createContext(stemlib, MorpheusLanguage.Latin);
+  try {
+    const verse = "Arma virumque cano, Troiae qui primus ab oris";
+    const scansions = await latin.scan(verse, {
+      meter: MorpheusMeter.Hexameter,
+      resultLimit: 2,
+    });
+    assert.equal(scansions.length, 2);
+    assert.equal(scansions[0].meter, "hexameter");
+    assert.equal(scansions[0].pattern, "-uu-uu-----uu-x");
+    assert.ok(scansions[0].penalty < scansions[1].penalty);
+    assert.equal(scansions[0].wordCount, 8);
+    const [first] = scansions[0].syllables;
+    assert.deepEqual(
+      [first.word, first.offset, first.length, first.text, first.foot],
+      [0, 0, 1, "A", 1],
+    );
+    assert.equal(first.weight, "heavy");
+    assert.deepEqual(first.flags, ["closed"]);
+    assert.ok(Object.isFrozen(scansions[0].syllables));
+    const last = scansions[0].syllables.at(-1);
+    assert.ok(last.flags.includes("verse-end"));
+
+    const [prose] = await latin.scan("Gallia est omnis divisa in partes tres");
+    assert.equal(prose.meter, null);
+    assert.equal(prose.penalty, 0);
+    const elided = prose.syllables.find((syllable) => syllable.weight === "none");
+    assert.deepEqual(elided.flags, ["elided", "prodelision"]);
+  } finally {
+    await latin.close();
+    library.close();
+  }
+});
+
+test("scan() checks its options and its text", async () => {
+  const library = new MorpheusLibrary(nativeLibrary);
+  const greek = library.createContext(stemlib, MorpheusLanguage.Greek);
+  try {
+    for (const resultLimit of [-1, 17, 1.5]) {
+      assert.throws(() => greek.scan("mh=nin", { resultLimit }), RangeError);
+    }
+    assert.throws(() => greek.scan("mh=nin", { meter: "hexameter" }), {
+      name: "TypeError",
+      message: 'meter must be one of MorpheusMeter, not "hexameter"',
+    });
+    await assert.rejects(greek.scan("\u03bc\u1fc6\u03bd\u03b9\u03bd"), (error) =>
+      error instanceof MorpheusError && error.status === 1);
+    assert.deepEqual(await greek.scan("bbb"), []);
+  } finally {
+    await greek.close();
     library.close();
   }
 });

@@ -25,7 +25,10 @@ import {
   MorpheusCompatFlag,
   MorpheusError,
   MorpheusLanguage,
+  MorpheusMeter,
   MorpheusOption,
+  MorpheusSyllableFlag,
+  MorpheusWeight,
   MorpheusStatus,
   createMorpheus,
 } from "../index.mjs";
@@ -421,3 +424,33 @@ test(
     }
   },
 );
+
+test("scans a verse with the numeric codes of the ABI", async () => {
+  const morpheus = await createMorpheus({ moduleUrl });
+  const latin = morpheus.open({
+    stemlib: morpheus.mountDirectory(stemlibRoot),
+    language: MorpheusLanguage.Latin,
+  });
+  try {
+    const verse = "Arma virumque cano, Troiae qui primus ab oris";
+    const scansions = latin.scan(verse, { meter: MorpheusMeter.Hexameter, resultLimit: 2 });
+    assert.equal(scansions.length, 2);
+    assert.equal(scansions[0].meter, MorpheusMeter.Hexameter);
+    assert.equal(scansions[0].pattern, "-uu-uu-----uu-x");
+    assert.ok(scansions[0].penalty < scansions[1].penalty);
+    const [first] = scansions[0].syllables;
+    assert.equal(first.text, "A");
+    assert.equal(first.weight, MorpheusWeight.Heavy);
+    assert.equal(first.flags & MorpheusSyllableFlag.Closed, MorpheusSyllableFlag.Closed);
+    const [prose] = latin.scan("Gallia est omnis divisa in partes tres");
+    assert.equal(prose.meter, MorpheusMeter.None);
+    assert.ok(prose.syllables.some((syllable) =>
+      syllable.flags & MorpheusSyllableFlag.Prodelision));
+    assert.throws(() => latin.scan("arma", { resultLimit: 17 }), RangeError);
+    assert.throws(() => latin.scan("arma", { meter: "hexameter" }), TypeError);
+    assert.throws(() => latin.scan("\u00e2rma"), (error) =>
+      error instanceof MorpheusError && error.status === MorpheusStatus.InvalidArgument);
+  } finally {
+    latin.close();
+  }
+});

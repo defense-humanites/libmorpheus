@@ -34,7 +34,7 @@ Crane developed for the Perseus Project, made into a thread-safe library:
   accepts for it. It is experimental, and not a reference paradigm.
 - **Scansion**, for Ancient Greek and Latin: the quantity of each vowel and the
   weight of each syllable, and the meter of hexameters, pentameters and iambic
-  trimeters. It is experimental, and offered [from C](docs/scansion.md) only.
+  trimeters. It is experimental; [how it works](docs/scansion.md).
 
 The historical C programs kept their state in global variables, and printed
 their results. The library keeps their engine and their linguistic rules, behind

@@ -296,3 +296,125 @@ size_t morpheus_generation_result_skipped_records(
 void morpheus_generation_result_free(morpheus_generation_result *result) {
   free(result);
 }
+
+#ifndef MORPHEUS_FIXTURE_WITHOUT_SCAN
+/* Each vowel is a syllable: a light and short, o heavy and long, e either,
+ * i elided, u the last of a verse. A meter gives a second scansion. */
+struct morpheus_scansion_result {
+  size_t count;
+  morpheus_scansion scansions[2];
+  morpheus_syllable syllables[16];
+};
+
+size_t morpheus_scansion_size(void) { return sizeof(morpheus_scansion); }
+
+size_t morpheus_syllable_size(void) { return sizeof(morpheus_syllable); }
+
+morpheus_status morpheus_scan(morpheus_context *context, const uint8_t *text,
+                              size_t text_length,
+                              const morpheus_scansion_options *options,
+                              morpheus_scansion_result **result) {
+  uint32_t word = 0;
+  uint32_t word_offset = 0;
+  if (result != NULL) *result = NULL;
+  if (context == NULL || text == NULL || result == NULL || options == NULL)
+    return MORPHEUS_INVALID_ARGUMENT;
+  if (options->version != MORPHEUS_SCANSION_OPTIONS_VERSION ||
+      options->struct_size < sizeof(*options))
+    return MORPHEUS_ABI_MISMATCH;
+  morpheus_scansion_result *created = calloc(1u, sizeof(*created));
+  if (created == NULL) return MORPHEUS_NO_MEMORY;
+  for (size_t at = 0; at < text_length; at++) {
+    morpheus_syllable *syllable;
+    if (text[at] >= 0x80u) {
+      free(created);
+      return MORPHEUS_INVALID_ARGUMENT;
+    }
+    if (text[at] == ' ') {
+      word++;
+      word_offset = (uint32_t)at + 1u;
+      continue;
+    }
+    if (strchr("aeiou", text[at]) == NULL ||
+        created->scansions[0].syllable_count == 16u)
+      continue;
+    syllable = &created->syllables[created->scansions[0].syllable_count++];
+    syllable->struct_size = sizeof(*syllable);
+    syllable->word = word;
+    syllable->word_offset = word_offset;
+    syllable->offset = (uint32_t)at;
+    syllable->length = 1u;
+    syllable->evidence = MORPHEUS_EVIDENCE_SPELLING;
+    syllable->foot = options->meter != 0u ? 1u : 0u;
+    switch (text[at]) {
+      case 'a':
+        syllable->quantity = MORPHEUS_QUANTITY_SHORT;
+        syllable->weight = MORPHEUS_WEIGHT_LIGHT;
+        break;
+      case 'o':
+        syllable->quantity = MORPHEUS_QUANTITY_LONG;
+        syllable->weight = MORPHEUS_WEIGHT_HEAVY;
+        syllable->flags = MORPHEUS_SYLLABLE_CLOSED | MORPHEUS_SYLLABLE_LENGTHENED;
+        break;
+      case 'e':
+        syllable->weight = MORPHEUS_WEIGHT_EITHER;
+        syllable->evidence = MORPHEUS_EVIDENCE_READINGS;
+        break;
+      case 'i':
+        syllable->weight = MORPHEUS_WEIGHT_NONE;
+        syllable->flags = MORPHEUS_SYLLABLE_ELIDED;
+        syllable->foot = 0u;
+        break;
+      default:
+        syllable->weight = MORPHEUS_WEIGHT_EITHER;
+        syllable->flags = MORPHEUS_SYLLABLE_VERSE_END;
+    }
+  }
+  for (size_t index = 0; index < created->scansions[0].syllable_count; index++) {
+    morpheus_syllable *syllable = &created->syllables[index];
+    const uint32_t next = index + 1u < created->scansions[0].syllable_count
+                              ? created->syllables[index + 1u].word
+                              : word + 1u;
+    if (next != syllable->word) {
+      syllable->word_length = 0u;
+    }
+  }
+  created->count = options->meter != 0u ? 2u : 1u;
+  created->scansions[0].struct_size = sizeof(morpheus_scansion);
+  created->scansions[0].meter = options->meter;
+  created->scansions[0].penalty = options->meter != 0u ? 10u : 0u;
+  created->scansions[0].word_count = word + 1u;
+  created->scansions[1] = created->scansions[0];
+  created->scansions[1].penalty = 400u;
+  *result = created;
+  return MORPHEUS_OK;
+}
+
+size_t morpheus_scansion_result_count(const morpheus_scansion_result *result) {
+  return result == NULL ? 0u : result->count;
+}
+
+morpheus_status morpheus_scansion_result_copy(const morpheus_scansion_result *result,
+                                          size_t index, void *buffer,
+                                          size_t buffer_size) {
+  if (result == NULL || buffer == NULL) return MORPHEUS_INVALID_ARGUMENT;
+  if (index >= result->count) return MORPHEUS_OUT_OF_RANGE;
+  if (buffer_size < sizeof(morpheus_scansion)) return MORPHEUS_BUFFER_TOO_SMALL;
+  memcpy(buffer, &result->scansions[index], sizeof(morpheus_scansion));
+  return MORPHEUS_OK;
+}
+
+morpheus_status morpheus_scansion_result_copy_syllable(
+    const morpheus_scansion_result *result, size_t index, size_t syllable_index,
+    void *buffer, size_t buffer_size) {
+  if (result == NULL || buffer == NULL) return MORPHEUS_INVALID_ARGUMENT;
+  if (index >= result->count ||
+      syllable_index >= result->scansions[index].syllable_count)
+    return MORPHEUS_OUT_OF_RANGE;
+  if (buffer_size < sizeof(morpheus_syllable)) return MORPHEUS_BUFFER_TOO_SMALL;
+  memcpy(buffer, &result->syllables[syllable_index], sizeof(morpheus_syllable));
+  return MORPHEUS_OK;
+}
+
+void morpheus_scansion_result_free(morpheus_scansion_result *result) { free(result); }
+#endif

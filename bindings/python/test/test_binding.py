@@ -14,11 +14,15 @@ from libmorpheus import (
     Generations,
     Language,
     Library,
+    Meter,
     MorpheusError,
     Number,
     Option,
     PartOfSpeech,
+    ScansionOptions,
+    Scansion,
     Status,
+    Syllable,
     TruncatedField,
     has_morph_flag,
 )
@@ -39,7 +43,7 @@ class BindingTest(unittest.TestCase):
         )
         for path, definitions in (
             (cls.library_path, []),
-            (cls.earlier_library_path, ["-DMORPHEUS_FIXTURE_WITHOUT_SKIPPED_RECORDS"]),
+            (cls.earlier_library_path, ["-DMORPHEUS_FIXTURE_WITHOUT_SKIPPED_RECORDS", "-DMORPHEUS_FIXTURE_WITHOUT_SCAN"]),
         ):
             subprocess.run(
                 [
@@ -85,6 +89,56 @@ class BindingTest(unittest.TestCase):
         self.assertTrue(has_morph_flag(analyses, "rare"))
         self.assertFalse(has_morph_flag(analyses, "enclitic"))
         self.assertEqual(raw[1].truncated_fields, int(TruncatedField.LEMMA))
+
+    def test_scans_and_names_the_syllables(self) -> None:
+        with Library(self.library_path) as library:
+            with library.context("fixture-stemlib", Language.LATIN) as context:
+                plain = context.scan("ta to te ti tu")
+                verse = context.scan(
+                    "ta to", ScansionOptions(meter=Meter.HEXAMETER, result_limit=2)
+                )
+
+        self.assertEqual(len(plain), 1)
+        self.assertIsInstance(plain[0], Scansion)
+        self.assertIsNone(plain[0].meter)
+        self.assertEqual(plain[0].penalty, 0)
+        self.assertEqual(plain[0].word_count, 5)
+        self.assertEqual(plain[0].pattern, "u-?x")
+        first, second, third, fourth, fifth = plain[0].syllables
+        self.assertIsInstance(first, Syllable)
+        self.assertEqual(
+            (first.word, first.offset, first.length, first.text),
+            (0, 1, 1, "a"),
+        )
+        self.assertEqual((first.quantity, first.weight), ("short", "light"))
+        self.assertEqual(second.flags, ("closed", "lengthened"))
+        self.assertEqual((third.weight, third.evidence), ("either", "readings"))
+        self.assertEqual((fourth.weight, fourth.flags), ("none", ("elided",)))
+        self.assertEqual(fifth.flags, ("verse-end",))
+        self.assertEqual(fifth.word_offset, 12)
+        self.assertEqual([item.penalty for item in verse], [10, 400])
+        self.assertEqual(verse[0].meter, "hexameter")
+        self.assertEqual(verse[0].syllables[0].foot, 1)
+
+    def test_scan_checks_its_options_and_its_text(self) -> None:
+        with Library(self.library_path) as library:
+            with library.context("fixture-stemlib", Language.LATIN) as context:
+                for limit in (-1, 17, True, 1.0):
+                    with self.assertRaisesRegex(ValueError, "result_limit"):
+                        context.scan("ta", ScansionOptions(result_limit=limit))
+                for meter in (9, True, 1.0):
+                    with self.assertRaisesRegex(ValueError, "unknown meter"):
+                        context.scan("ta", ScansionOptions(meter=meter))
+                with self.assertRaises(MorpheusError) as caught:
+                    context.scan("μῆνιν")
+                self.assertEqual(caught.exception.status, Status.INVALID_ARGUMENT)
+
+    def test_scan_needs_a_library_that_can_scan(self) -> None:
+        with Library(self.earlier_library_path) as library:
+            with library.context("fixture-stemlib", Language.LATIN) as context:
+                self.assertIsInstance(context.analyze("ta"), tuple)
+                with self.assertRaisesRegex(RuntimeError, "0.9.0"):
+                    context.scan("ta")
 
     def test_reports_skipped_generation_records(self) -> None:
         with Library(self.library_path) as library:

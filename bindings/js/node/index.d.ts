@@ -324,6 +324,68 @@ export type MorpheusGenerations<T> = readonly T[] & {
   readonly skippedRecords: number;
 };
 
+export declare const MorpheusMeter: {
+  readonly None: 0; readonly Hexameter: 1; readonly Pentameter: 2;
+  readonly IambicTrimeter: 3;
+};
+export type MorpheusMeter = typeof MorpheusMeter[keyof typeof MorpheusMeter];
+export type MorpheusMeterName = "hexameter" | "pentameter" | "iambic-trimeter";
+export type MorpheusQuantityName = "unknown" | "short" | "long";
+export type MorpheusEvidenceName =
+  | "none" | "text" | "spelling" | "accent" | "marked" | "unmarked"
+  | "readings" | "meter";
+export type MorpheusWeightName = "none" | "light" | "heavy" | "either";
+export type MorpheusSyllableFlagName =
+  | "elided" | "prodelision" | "synizesis" | "correption" | "hiatus"
+  | "closed" | "stop-and-liquid" | "lengthened" | "shortened" | "verse-end";
+
+/**
+ * Options of `scan()` (experimental, libmorpheus 0.9.0 or later). Without a
+ * meter, the text may be verse or prose, and there is one scansion. With one,
+ * the text is one verse, and there are as many scansions as fit, up to
+ * `resultLimit` (0 for 4, at most 16).
+ */
+export interface MorpheusScansionOptions {
+  readonly meter?: MorpheusMeter;
+  readonly resultLimit?: number;
+  /** Judges without analyzing the words. */
+  readonly spellingOnly?: boolean;
+}
+
+/**
+ * One syllable of a scansion. `word` counts the words of the text from 0,
+ * those without a vowel too; offsets and lengths are those of the text, which
+ * is ASCII. `foot` counts from 1, the metron of a trimeter; it is 0 without a
+ * meter, and for a syllable that is not heard.
+ */
+export interface MorpheusSyllable {
+  readonly word: number;
+  readonly wordOffset: number;
+  readonly wordLength: number;
+  readonly offset: number;
+  readonly length: number;
+  /** The vowel or vowels of the syllable, with their marks. */
+  readonly text: string;
+  readonly quantity: MorpheusQuantityName;
+  readonly evidence: MorpheusEvidenceName;
+  readonly weight: MorpheusWeightName;
+  readonly foot: number;
+  readonly flags: readonly MorpheusSyllableFlagName[];
+}
+
+/**
+ * One way to scan a text. `pattern` writes its weights, the syllables that
+ * are not heard left out: `-` heavy, `u` light, `?` either, `x` the last
+ * syllable of a verse. `penalty` is 0 without a meter.
+ */
+export interface MorpheusScansion {
+  readonly meter: MorpheusMeterName | null;
+  readonly penalty: number;
+  readonly wordCount: number;
+  readonly pattern: string;
+  readonly syllables: readonly MorpheusSyllable[];
+}
+
 export declare class MorpheusContext {
   private constructor();
   analyze(betaCode: string, options?: bigint): Promise<readonly MorpheusAnalysis[]>;
@@ -339,6 +401,14 @@ export declare class MorpheusContext {
     lemma: string,
     options?: MorpheusGenerationOptions,
   ): Promise<MorpheusGenerations<MorpheusRawGeneration>>;
+  /**
+   * Scans a text, Beta Code for Greek and ASCII for Latin: the likeliest
+   * scansions first, none when a verse does not fit its meter.
+   */
+  scan(
+    text: string,
+    options?: MorpheusScansionOptions,
+  ): Promise<readonly MorpheusScansion[]>;
   close(): Promise<void>;
   [Symbol.asyncDispose](): Promise<void>;
 }
