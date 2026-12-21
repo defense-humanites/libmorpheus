@@ -77,7 +77,7 @@ standard error, as `cruncher` always printed them.
 | `morpheus_open_path()` | Creates a context from an explicit-length path. |
 | `morpheus_close()` | Destroys a context and its caches. |
 | `morpheus_analyze()` | Produces normalized structured analyses. |
-| `morpheus_generate()` | Produces normalized forms for one Greek lemma. |
+| `morpheus_generate()` | Produces normalized forms for one Greek or Latin lemma. |
 | `morpheus_result_count()` | Returns the count, or zero for `NULL`. |
 | `morpheus_result_copy()` | Copies a record into caller storage. |
 | `morpheus_result_get()` | Copies a record into `morpheus_analysis`. |
