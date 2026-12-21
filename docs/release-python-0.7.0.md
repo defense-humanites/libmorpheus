@@ -57,4 +57,30 @@ As for 0.6.0:
 
 ## Publication record
 
-Pending.
+- Tag: `python-v0.7.0`, created by the maintainer on 2026-12-21 on
+  `bf4c4e9fa116c35fc2583df20e8ab9a3ac61a594`, the merge of this decision,
+  together with `node-v0.7.0`.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50889593875),
+  with Python 3.11, 3.14 and 3.15. With each, the package's commands acquired the
+  native release and both datasets.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/50889593516).
+  `libmorpheus` 0.7.0 is on PyPI.
+
+  | File | SHA-256 |
+  | --- | --- |
+  | `libmorpheus-0.7.0-py3-none-any.whl` | `3e4490f4d35a33d1a0af199c2c9032181767b859415385f7e8a4aee96cb61c71` |
+  | `libmorpheus-0.7.0.tar.gz` | `37f2fe4054948c814fe455902e10969ef7e24a1281acfd01e9f2241d4c6edc03` |
+- GitHub release: [`python-v0.7.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/python-v0.7.0),
+  published at 20:31 UTC with the two distributions PyPI serves and
+  `SHA256SUMS`.
+- Published PyPI smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/50892434176).
+- Check from PyPI under CPython 3.13: the wheel installed in an empty
+  environment reports binding 0.7.0 and native 0.9.0, and
+  `libmorpheus-native` acquires the `v0.9.0` archive. `libmorpheus-data` was not
+  tried there, for the network of that machine refuses its downloads. Over
+  the data that `@libmorpheus/data` 0.5.0 prepares, with both indexes:
+  - δίδωμι generates 3,317 records, καταβάλλω 6,605 and λύω 2,233; an exhaustive
+    request gives 3,811, 11,655 and 2,305;
+  - `le/gw` gives the forms of `le/gw2`, and `dico` those of `dico#1` and `dico#2`;
+  - *ferrem* is under `fero`, and *redeunt* under `redeo`;
+  - the first verses of the Iliad and of the Aeneid are scanned rightly.
