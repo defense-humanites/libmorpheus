@@ -44,7 +44,8 @@ The command writes the data as published, and the receipt has `null`, with
 submodule: from `tools/prepare-runtime-data.sh`, and in the container image. The
 generation index always has its patches. With data as published, generation
 therefore gives a few forms that analysis reads otherwise: καυχός, whose forms are
-still read under χαλκός, the Attic νεῶν, ἔασι, ἄττα, and ἄσσα.
+still read under χαλκός, the Attic νεῶν, ἔασι, ἄττα, and ἄσσα. In Latin, the
+difference is larger ([Latin generation](gener-latin.md#where-the-data-are-wrong)).
 
 ## `undeclared-classes`
 
@@ -347,18 +348,152 @@ checks the record by its line and digest.
   in Thomas Aquinas, and 25 of *eo*. The other 14 are forms of *ens* that the
   annotators gave to *sum*. No word loses an analysis or its lemma.
 
+## `latin-ending-tables`
+
+The three corrections that follow were found by [Latin generation](gener-latin.md),
+whose forms were set against the paradigms of Allen and Greenough's *New Latin
+Grammar*.
+
+**The error.** The sources of the ending tables have wrong, misspelled, or
+missing endings, and analysis has had them since:
+
+| Error | Tables | Correction |
+| --- | --- | --- |
+| No future imperative of the passive: *amator*, *amantor* | `conj1` to `conj4`, `conj3_io` | added |
+| *audiere* for the passives *audire* | `conj4` | `i_re` |
+| *tegiotote*, *tegitunto*, beside the right forms | `conj3` | left out |
+| The supine is a nominative and a dative | `pp4` | an accusative (*amatum*) and an ablative (*amatu*) |
+| A misspelled tense, `plub`: *delessem* also had no tense | `evperf` | left out, since the pluperfect is there |
+| The nominative is not a vocative: *consul*, *manus*, *res* | 29 of the third, fourth, and fifth declensions | `nom/voc` |
+| *sanctissimus* is also a vocative, beside *sanctissime* | those with this superlative | `nom`, as *sanctissumus* |
+| The vocative in -*e* has no gender, so that *bellum* has *belle* | those that take the basic endings `decl2` | masculine and feminine |
+| *poema*, *cornu*, *rete* are no accusatives; *manu* is no dative | `ma_matis`, `us_us`, `is_is_C` | added |
+| The feminine of *acer* is *acis*; *acerrima* is masculine and neuter | `er_ris_re` | *acris*; the genders of *levissimus* |
+| *audax* has the plural *audaca*, and no *audaci*, *audacia*, *audacium* | `ax_adj`, `ix_adj`, `ox_adj` | the endings of the adjective |
+| No ablative in -*i*, or a misspelled one (`able`) | `0_adj3`, `ex_icis_adj` | added |
+
+**The correction** writes 56 tables, and the indices `nendind` and `vbendind`.
+
+**Evidence.** The sources, corrected in the same way and compiled by
+`buildend -L`, give tables with the same endings and the same morphology: 101
+tables, all that have a source. `os_i` and `us_i` differ by one record, which
+`buildend` writes twice.
+
+## `latin-wrong-records`
+
+**The error.** Records of `stemsrc/` whose labels, class, or text are wrong, as
+the indexer compiled them into `steminds/nomind` and `steminds/vbind`:
+
+| Error | Correction |
+| --- | --- |
+| *ferrem*, *auferrem*, *referrem* have no mood, *fiebam*, *fierem*, *inquiebat* no tense, and *ite* is singular | subjunctive, imperfect, plural |
+| *ferreretur*, under a stem `ferr-` of the third conjugation; no passive *ferre* | left out; added |
+| *retroeo*, *redeo*, *prodeo* and five other compounds of *eo* have all the endings of *audio* | only the imperfect *rediebam* and the future *rediam*, with the mark `late`; the other forms are those of *eo* |
+| The perfects *pepulsi* and *rapti* | left out |
+| *natus*, *gnatus* are a noun under *nascor* | its participle |
+| *quasin*, *sin* have the movable nu of Greek | left out |
+| *cubo*, *ingemisco*, *prosilio* have a stem `/ityp`, a mark of the dictionary | left out |
+| *dispergo*, *dispargo* are adverbs | left out: the dictionary has the verb only |
+| *prodero*, *proderis*... are whole words | forms of *prosum*, like its other tenses |
+| *eneco*, *explicui*, *necatum*, *silio*, *subreptum* have a misspelled class or tag | the class that the data use elsewhere |
+| *animal*, *vectigal*, *exemplar*: 41 neuters in -*al* and -*ar* have the nominative only | *animali*, *animalia*, *animalium*. *nectar* and three others decline otherwise, and are left as they are |
+| *vis* has no ablative *vi*, *pes* has *pedium* and no *pede*, *os* (*ossis*) has *ossia* and no *osse*, *idem* has the dative *eodem* | *vi*; *pedum*, *pede*; *ossa*, *osse*; *eidem*, and the ablative *iisdem* |
+| *os* (*oris*) has neither case nor number, and *utrum*, *alterutrum* are no accusatives | added |
+| `Cu&sect;rtius`, `L&auml;nivium`, `Philomu&sect;sus` | *Curtius*, *Lanivium*, *Philomusus* |
+
+It also adds fourteen words that analysis only knew as false compounds, named by
+the list that the next correction cleans: *aliquando* (`a-liquo`), *arena*
+(`a-reno`), *proceres* (`pro-cero`), *decies*, *deforis*, *ador*, *aliger*, *astriger*,
+*circuitor*, *conflator*, *devorsor*, *concolor*, *discolor*, and the spelling *coena*
+of *cena*. This is the one place where these corrections add vocabulary: without
+it, the words would lose a name that they had.
+
+The [generation patches](gener-latin.md#exceptions-and-patches)
+correct the same records, so that generation gives what analysis reads.
+
+## `latin-compound-verbs`
+
+**The error.** The engine looks by bisection for the name of a compound in
+`stemsrc/vbs.cmp.ml`, as in Greek ([`compound-verbs`](#compound-verbs)). The
+Latin list
+
+- is not in order, so that *effodit* was read as `ex-fodio`;
+- writes *redeo* `red-eo` and *prodeo* `prod-eo`, where the engine looks for
+  `re-eo` and `pro-eo`: *redeunt* was read as `re-eo#1`;
+- names 338 words that are no verbs and that only begin with the letters
+  of a preverb: *senator* as `se-nato`, *auris* as `a-uro`. Analysis read *senatat*
+  as a form of *senator*, and *reveretur* as one of *reverendus*.
+
+**The correction** writes the list again, in order: 593 entries out of 960. It
+keeps an entry when the verb index has a verb of that name, or, when no index has
+the name, when it ends as Latin verbs are cited; eighteen more, such as *aliquando*
+or *semet*, are listed as no verbs. Four entries that name a verb by another word
+are renamed (*desponsor* as *desponso*, *transitor* as *transito*, *peroptato* as
+*peropto*, *procitant* as *procito*), and *retroeo* is added. Where two names share a
+key, the list keeps one. *reverto* and *revorto* both stay: analysis gives the
+second, as before.
+
+## The three corrections together
+
+**Status**: confirmed by the engine (`latin_analysis_data_corrections`, in CTest).
+Perseids has not been told.
+
+**Effect**, over the 952,415 words of the six annotated corpora, after the four
+corrections above:
+
+| | Words |
+| --- | ---: |
+| gain the lemma that the annotators chose | 388 |
+| lose that lemma | 37 |
+| gain their first analysis | 66 |
+| lose every analysis | 75 |
+
+The gains are *animalia* and *animalium* (172), the forms of *redeo* and *prodeo*
+(71), *pedum* and *pede* (53), *nata* and *natae* (33), and *ossa* and *osse* (24).
+These corrections are the first that take readings away, and each loss was
+examined:
+
+- **The 75 words** are nearly all medieval spellings, read until then as the vocative of a
+  neuter that does not exist: *alie* (*aliae*) under *allium*, *iustitie*
+  (*iustitiae*) under *justitium*, *septe* (*septem*) under *saeptum*. Seven of the 75 had
+  the right lemma by that wrong reading (*euangelie*, *signe*). *reintroire* (2) was
+  read with the endings of *audio*, and *vase* (2) as the vocative of *vasum*.
+- **The other losses of a lemma** also had the right name for a wrong reason:
+  *sin* as *si* with a nu; *comice*, *oblique*, *avide* as verbs that the list
+  named by the adverb, and that are now read as the adverbs of *comicus*, *obliquus*,
+  *avidus*; *desponsata*, now under *desponso*.
+
+Some new readings are right for the form and wrong for the text: the rare passive
+imperative gives *amator* to *amo* too, and *avitator* (*habitator*, in the charters
+of Tuscia) to `a-vito`. Over the whole, the 69,845 different words have 172,274
+readings instead of 172,593.
+
+## What was left as it is
+
+- **`no_comp`.** The data mark *dedi* so, since *abdo* has *abdidi*, but the engine
+  reads the mark as "no comparison" and accepts *abdedit*. The charters do write
+  *tradedisse*: the reading is useful.
+- **The active perfect of deponents**, *iuravit* under *juror*. Late texts have
+  *causavi*, *testificaverunt*.
+  Generation, the inverse of analysis, gives these two kinds of perfect too.
+- ***fieri*** has the label of its ending, passive.
+- **Quantities and vocabulary.** A wrong vowel length does not stop an analysis,
+  and belongs with scansion. Words that are missing, such as *salem*,
+  *vase* (the data have only *vasum*), or *veneunt*, are no errors of the records that are there.
+
 ## Adding a correction
 
 1. Establish the error and its correction from the sources themselves, and measure
    the effect with `tools/compare-stemlib-revisions.py`. No word should lose the
-   lemma that the annotators chose.
+   lemma that the annotators chose, unless the reading that gave it was wrong.
 2. Write the rule in both languages. Pin the digests of the sources that it reads
    beside the dataset, and of all the files that the corrections write. If
    generation reads the same record, add a
    [patch](gener-data-patches.md#adding-a-patch) too.
 3. Give it a name, which the receipts will carry, and describe it here: the error,
    the correction, the evidence, and the effect.
-4. Extend `test/analysis-data-corrections.py` with words that it corrects.
+4. Extend `test/analysis-data-corrections.py`, or
+   `test/latin-analysis-data-corrections.py`, with words that it corrects.
 5. Add it to what is to be reported to the publisher of the data.
 
 When the pin moves, the digests no longer match, and each correction has to be

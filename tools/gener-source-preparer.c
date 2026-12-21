@@ -812,7 +812,10 @@ free_patches(patch_set *patches)
 	patches->count = 0;
 }
 
-/* path<TAB>line<TAB>SHA-256 of the trimmed source line<TAB>replacement */
+/*
+ * path<TAB>line<TAB>SHA-256 of the trimmed source line<TAB>replacement, whose
+ * lines, when it has several, are separated by " || ".
+ */
 static int
 load_patches(patch_set *patches, const char *path)
 {
@@ -1080,6 +1083,27 @@ rewrite_latin_perfect(char *content)
 	}
 }
 
+/* Between the lines of a replacement; no source has it. */
+static const char line_separator[] = " || ";
+
+/*
+ * Copy the next line of a replacement, and leave in *rest those that follow,
+ * or NULL.
+ */
+static int
+next_replacement(const char **rest, char *line, size_t size)
+{
+	const char *separator = strstr(*rest,line_separator);
+	size_t length = separator ? (size_t)(separator - *rest) : strlen(*rest);
+
+	if (length >= size)
+		return 0;
+	memcpy(line,*rest,length);
+	line[length] = 0;
+	*rest = separator ? separator + sizeof line_separator - 1 : NULL;
+	return 1;
+}
+
 static int
 prepare_file(prepare_state *state, exception_set *exceptions,
              patch_set *patches, const char *path)
@@ -1087,6 +1111,8 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 	FILE *input = fopen(path,"r");
 	char line[LINE_CAPACITY];
 	unsigned long long line_number = 0;
+	/* What is left of a replacement of several lines. */
+	const char *rest = NULL;
 	int result = 0;
 
 	if (!input) {
@@ -1102,11 +1128,18 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 	state->skip_invalid_derivation = 0;
 	state->group_count = 0;
 
-	while (fgets(line,sizeof line,input)) {
+	while (rest || fgets(line,sizeof line,input)) {
 		char *content;
 		size_t length;
 		int patched;
 
+		if (rest) {
+			if (!next_replacement(&rest,line,sizeof line))
+				goto write_error;
+			content = trim(line);
+			patched = 1;
+			goto parse;
+		}
 		line_number++;
 		length = strlen(line);
 		if (length == sizeof line - 1 && line[length - 1] != '\n') {
@@ -1144,12 +1177,14 @@ prepare_file(prepare_state *state, exception_set *exceptions,
 					}
 					superseded->seen = 1;
 				}
-				if (!copy_text(line,sizeof line,patch->replacement))
+				rest = patch->replacement;
+				if (!next_replacement(&rest,line,sizeof line))
 					goto write_error;
-				content = line;
+				content = trim(line);
 				patched = 1;
 			}
 		}
+parse:
 		if (!*content || *content == '#' || *content == '?')
 			continue;
 		if (state->skip_invalid_derivation &&

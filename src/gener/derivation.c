@@ -493,7 +493,12 @@ morpheus_gener_expand_derivation(FILE *output, const char *stem,
 		if (stemtype_of(&request.constraints) &&
 		    stemtype_of(&request.constraints) != stemtype_of(&rule))
 			continue;
+		/*
+		 * A Latin deponent has its perfect stem all the same: analysis
+		 * reads causavi under causor, and late texts write it.
+		 */
 		if ((stemtype_of(&rule) & PPARTMASK) == PP_PF &&
+		    cur_lang() != LATIN &&
 		    (voice_of(forminfo_of(&request.constraints)) & MEDIO_PASS))
 			continue;
 		if (!WantGkEnd(&request.constraints,&rule,NO,NO))

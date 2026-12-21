@@ -13,7 +13,7 @@ if(MORPHEUS_GENER_CORPUS_LANGUAGE STREQUAL "greek")
 elseif(MORPHEUS_GENER_CORPUS_LANGUAGE STREQUAL "latin")
   set(expected_counts 11 4)
   set(expected_exceptions "6;0;6;0;0;0;0")
-  set(expected_patches 77)
+  set(expected_patches 208)
 else()
   message(FATAL_ERROR
     "unknown generation-corpus language: ${MORPHEUS_GENER_CORPUS_LANGUAGE}")

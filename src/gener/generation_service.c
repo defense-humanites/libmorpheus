@@ -262,7 +262,8 @@ typedef struct {
 	int other_spelling;
 	/*
 	 * Whether the preverb is trans before eo. The engine writes tra before
-	 * any i, which is right of jacio (traicio) and gives trait, traitum here.
+	 * any i, which is right of jacio (traicio) and gives trait, traitum here:
+	 * analysis reads them, so that they come with the other spellings.
 	 */
 	int vocalic_trans;
 	morpheus_generation_visitor visitor;
@@ -758,7 +759,7 @@ latin_spelled_as_asked(const generation_pass *pass, const gk_word *form,
 		if (index >= count)
 			return 0;
 	}
-	if (pass->vocalic_trans &&
+	if (pass->vocalic_trans && !pass->other_spelling &&
 	    !begins_with_letters(workword_of(form),"trans"))
 		return 0;
 	if (!pass->spelled)
@@ -1141,13 +1142,14 @@ lemma_has_verbs(const morpheus_generation_service *service,
 }
 
 /*
- * Whether a Latin compound keeps a stem that the data mark no_comp. The mark
- * is on the stems that compounds change, beside those that they take
- * (caedo, but incido; dedi, but abdidi). The engine reads the key as "no
- * comparison", so that analysis accepts abdedit too; generation follows the
- * mark, but for the compounds that do not change the verb:
+ * Whether a Latin compound has a stem that the data mark no_comp in its first
+ * forms. The mark is on the stems that compounds change, beside those that
+ * they take (caedo, but incido; dedi, but abdidi). The engine reads the key as
+ * "no comparison", so that analysis accepts abdedit and incaedit too, and
+ * charters write tradedisse: they come with the other spellings of the
+ * compound. The compounds that do not change the verb have them first:
  * - those of a preverb of two syllables (circumdedi, circumsteti);
- * - those whose name keeps the simple verb (percaedo, supergradior), except
+ * - those whose name keeps the simple verb (percaedo, supergredior), except
  *   for a perfect, which they change all the same (credo, credidi).
  */
 static int
@@ -1217,7 +1219,8 @@ generate_key(const generation_pass *pass, const char *key)
 			    record.kind != MORPHEUS_GENER_RECORD_VERB_STEM &&
 			    record.kind != MORPHEUS_GENER_RECORD_IRREGULAR_VERB)
 				continue;
-			if (pass->latin_compound && has_key(record.keys,"no_comp") &&
+			if (pass->latin_compound && !pass->preverb_variants &&
+			    has_key(record.keys,"no_comp") &&
 			    !latin_keeps_simple_stem(pass,record.keys))
 				continue;
 			/*
@@ -1580,10 +1583,6 @@ generate_latin_compound(generation_pass *pass,
 			pass->named_spelling = LATIN_SPELLING_NONE;
 	}
 	for (other = 0; other <= pass->preverb_variants; other++) {
-		/* A verb named redeo or prodeo has no form in ree- or proe-. */
-		if (other && named &&
-		    (!strcmp(letters,"red") || !strcmp(letters,"prod")))
-			break;
 		for (item = 0; item != sizeof spellings / sizeof spellings[0] &&
 		               result == MORPHEUS_GENERATION_OK; item++) {
 			if (!named && other != (item != 0))

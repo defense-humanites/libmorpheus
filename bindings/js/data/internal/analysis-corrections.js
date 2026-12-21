@@ -677,6 +677,424 @@ function indexEmptyStem(files) {
 }
 
 /**
+ * Classes of the third, fourth and fifth declensions whose table has a
+ * nominative without the vocative, which is the same in Latin. The Greek
+ * declensions that have a vocative of their own are not here.
+ */
+const LATIN_VOCATIVES = new Set([
+  "0_is", "e_is", "en_inis", "eps_ipis", "eps_ipitis", "es_eLdis", "es_eLi", "es_ei", "es_is", "es_itis", "ex_icis",
+  "ex_icis_adj", "ex_igis", "is_eris", "is_idis", "is_is", "is_is_C", "ma_matis", "o_eLnis", "o_inis", "o_onis",
+  "s_dis", "s_nis", "s_tis", "s_tis_adj", "tas_tatis", "us_us", "x_cis", "x_gis",
+]);
+/**
+ * The other endings to leave out (`-`) and to add (`+`), by class, in the
+ * notation of `endtables/source`.
+ */
+const LATIN_ENDINGS = {
+  // The future imperative of the passive, which the tables do not have.
+  conj1: ["+a_tor fut imperat pass 2nd sg", "+a_tor fut imperat pass 3rd sg", "+antor fut imperat pass 3rd pl"],
+  conj2: ["+e_tor fut imperat pass 2nd sg", "+e_tor fut imperat pass 3rd sg", "+entor fut imperat pass 3rd pl"],
+  conj3: [
+    "+itor fut imperat pass 2nd sg", "+itor fut imperat pass 3rd sg", "+untor fut imperat pass 3rd pl",
+    // tegiotote, tegitunto: the table has the right forms, tegitote and tegunto, too.
+    "-io_to_te fut imperat act 2nd pl", "-itunto_ fut imperat act 3rd pl",
+  ],
+  conj3_io: ["+itor fut imperat pass 2nd sg", "+itor fut imperat pass 3rd sg", "+iuntor fut imperat pass 3rd pl"],
+  conj4: [
+    "+i_tor fut imperat pass 2nd sg", "+i_tor fut imperat pass 3rd sg", "+iuntor fut imperat pass 3rd pl",
+    // audire, not audiere.
+    "-iere pres ind pass 2nd sg", "+i_re pres ind pass 2nd sg",
+    "-iere pres imperat pass 2nd sg", "+i_re pres imperat pass 2nd sg",
+  ],
+  // A misspelled tense (plub); the same endings are there as pluperfects.
+  evperf: [
+    "-e_ssem subj act 1st sg", "-e_sse_s subj act 2nd sg", "-e_sset subj act 3rd sg",
+    "-e_sse_mus subj act 1st pl", "-e_sse_tis subj act 2nd pl", "-e_ssent subj act 3rd pl",
+  ],
+  // The supine is an accusative, and an ablative.
+  pp4: [
+    "-um supine neut nom sg", "+um supine neut acc sg", "-u_ supine neut dat sg", "+u_ supine neut abl sg",
+  ],
+  // The accusative of a neuter is its nominative: poema, cornu, rete.
+  ma_matis: ["-ma nom/voc sg", "+ma nom/voc/acc sg"],
+  is_is_C: ["-e neut nom/voc sg", "+e neut nom/voc/acc sg"],
+  // manu, cornu are datives too.
+  us_us: ["-u neut nom/voc sg", "+u neut nom/voc/acc sg", "+u_ dat sg"],
+  // acris, celebris, not acis, celebis.
+  er_ris_re: ["-is masc fem nom/voc sg", "+ris masc fem nom/voc sg"],
+  // Adjectives of one ending: audaci, audacia, audacium, not audaca.
+  ax_adj: ["-a_ca neut nom/voc/acc pl", "+a_cia neut nom/voc/acc pl", "+a_cium gen pl", "+a_ci_ abl sg", "+a_ci_s masc fem acc pl"],
+  ix_adj: ["-i_ca neut nom/voc/acc pl", "+i_cia neut nom/voc/acc pl", "+i_cium gen pl", "+i_ci_ abl sg", "+i_ci_s masc fem acc pl"],
+  ox_adj: ["-o_ca neut nom/voc/acc pl", "+o_cia neut nom/voc/acc pl", "+o_cium gen pl", "+o_ci_ abl sg", "+o_ci_s masc fem acc pl"],
+  "0_adj3": ["+i_ masc fem neut abl sg"],
+  // A misspelled case (able).
+  ex_icis_adj: ["-ice masc fem neut sg", "+ice masc fem neut abl sg", "+ici_ masc fem neut abl sg", "+ex neut acc sg"],
+};
+const LATIN_VOICES = { act: 1, pass: 4 };
+const LATIN_MOODS = { ind: 1, subj: 2, imperat: 4, supine: 8 };
+const LATIN_TENSES = { pres: 1, fut: 3 };
+const PERSONS = { "1st": 1, "2nd": 2, "3rd": 4 };
+const VOCATIVE_SINGULAR = (1 << 14) | (16 << 17);
+const CASE_MASK = 63 << 17;
+const DEGREE_MASK = 3 << 23;
+const SUPERLATIVE = 2 << 23;
+const GENDER_MASK = 15 << 25;
+const NEUTER = 4 << 25;
+/** Where the stem type ends, in the fields that follow the form of a record. */
+const STEM_TYPE_END = 10;
+
+/** The morphology of an ending record, as `buildend -L` encodes it. */
+const latinForm = (keys) =>
+  matchesOf(keys, LATIN_VOICES) | (matchesOf(keys, LATIN_MOODS) << 3) | (matchesOf(keys, LATIN_TENSES) << 7) |
+  (matchesOf(keys, PERSONS) << 11) | (matchesOf(keys, NUMBERS) << 14) | (matchesOf(keys, LATIN_CASES) << 17) |
+  (matchesOf(keys, GENDERS) << 25);
+
+/**
+ * The width of an ending table, and its records: the ending, its form and the
+ * other fields.
+ */
+function endingTable(content) {
+  const table = Buffer.from(content);
+  const width = table.readUInt32LE(4);
+  const size = width + RECORD_SIZE;
+  const records = [];
+  for (let at = 8; at < table.length; at += size) {
+    records.push([
+      decode(table.subarray(at, table.indexOf(0, at))),
+      table.readUInt32LE(at + width),
+      table.subarray(at + width + 4, at + size),
+    ]);
+  }
+  return [width, records];
+}
+
+/** The records of one ending table, corrected. */
+function correctLatinTable(name, published, superlatives) {
+  let records = published;
+  if (name === "er_ris_re") {
+    // acerrima was masculine and neuter, and acerrimus feminine: take the
+    // endings of the regular superlative, levissimus, with their genders.
+    const own = records[0][2].subarray(0, STEM_TYPE_END);
+    records = [
+      ...records.filter(([ending]) => !ending.startsWith("err")),
+      ...superlatives
+        .filter(([ending]) => /^iss[iu]m(?!e_)/.test(ending))
+        .map(([ending, form, rest]) => [`err${ending.slice(3)}`, form, Buffer.concat([own, rest.subarray(STEM_TYPE_END)])]),
+    ];
+  }
+  const corrected = [];
+  for (const [ending, published, rest] of records) {
+    let form = published;
+    if ((form & (CASE_MASK | (7 << 14))) === VOCATIVE_SINGULAR && ending.endsWith("e")) {
+      // The vocative in -e of the second declension is not of a neuter.
+      if ((form & GENDER_MASK) === NEUTER) continue;
+      if (!(form & GENDER_MASK)) {
+        form |= 3 << 25;
+        if (records.some((other) => other[0] === ending && other[1] === form && other[2].equals(rest))) continue;
+      }
+      form &= ~NEUTER;
+    } else if ((form & DEGREE_MASK) === SUPERLATIVE) {
+      // sanctissime, and not sanctissimus.
+      if (ending.endsWith("imus")) form &= ~(16 << 17);
+    } else if (LATIN_VOCATIVES.has(name) && (form & CASE_MASK) === 1 << 17) {
+      form |= 16 << 17;
+    }
+    corrected.push([ending, form, rest]);
+  }
+  for (const edit of LATIN_ENDINGS[name] ?? []) {
+    const [ending, ...keys] = edit.slice(1).split(" ");
+    const form = latinForm(keys);
+    if (edit.startsWith("+")) {
+      corrected.push([ending, form, corrected.map((record) => record[2]).reduce((least, rest) => (Buffer.compare(rest, least) < 0 ? rest : least))]);
+      continue;
+    }
+    const isWrong = (record) => record[0] === ending && record[1] === form;
+    if (!corrected.some(isWrong)) throw new Error(`the table of ${name} does not have the ending ${edit.slice(1)}`);
+    corrected.splice(0, corrected.length, ...corrected.filter((record) => !isWrong(record)));
+  }
+  return corrected;
+}
+
+/**
+ * The index of the endings, with the classes that each one has in the corrected
+ * tables. `changed` gives, by class, its endings before and after.
+ */
+function replaceEndings(text, changed) {
+  const index = new Map(text.split("\n").map(words).filter((line) => line.length > 0).map(([ending, ...names]) => [ending, new Set(names)]));
+  for (const [name, [before, after]] of changed) {
+    for (const ending of before) if (!after.has(ending)) index.get(ending).delete(name);
+    for (const ending of after) {
+      if (before.has(ending)) continue;
+      if (!index.has(ending)) index.set(ending, new Set());
+      index.get(ending).add(name);
+    }
+  }
+  return [...index.keys()].sort(compare).filter((ending) => index.get(ending).size > 0)
+    .map((ending) => `${[ending, ...[...index.get(ending)].sort(compare)].join(" ")}\n`).join("");
+}
+
+/**
+ * The Latin ending tables with the errors of their sources corrected, and the
+ * indices of their endings.
+ */
+function correctLatinEndings(files) {
+  const prefix = "endtables/out/";
+  const [, superlatives] = endingTable(files.get(`${prefix}is_e.out`));
+  const written = new Map();
+  const changed = { nendind: [], vbendind: [] };
+  for (const path of [...files.keys()].filter((path) => path.startsWith(prefix) && path.endsWith(".out")).sort(compare)) {
+    const name = path.slice(prefix.length, -".out".length);
+    const [published, records] = endingTable(files.get(path));
+    const corrected = correctLatinTable(name, records, superlatives);
+    if (
+      corrected.length === records.length &&
+      corrected.every(([ending, form, rest], at) => ending === records[at][0] && form === records[at][1] && rest.equals(records[at][2]))
+    ) continue;
+    corrected.sort((left, right) => compare(left[0], right[0]));
+    const width = Math.max(published, ...corrected.map(([ending]) => ending.length + 1));
+    const size = width + RECORD_SIZE;
+    const table = Buffer.alloc(8 + size * corrected.length);
+    table.writeUInt32LE(TABLE_MAGIC, 0);
+    table.writeUInt32LE(width, 4);
+    corrected.forEach(([ending, form, rest], at) => {
+      const start = 8 + at * size;
+      table.write(ending, start, "latin1");
+      table.writeUInt32LE(form, start + width);
+      rest.copy(table, start + width + 4);
+    });
+    written.set(path, table);
+    const kind = /^(?:conj\w+|\wvperf|perfstem|pp4)$/.test(name) ? "vbendind" : "nendind";
+    changed[kind].push([name, [records, corrected].map((side) => new Set(side.map(([ending]) => ending.replace(/[_^]/g, ""))))]);
+  }
+  for (const [kind, tables] of Object.entries(changed)) {
+    const path = `endtables/indices/${kind}`;
+    written.set(path, encode(replaceEndings(read(files, path), tables)));
+  }
+  return written;
+}
+
+/**
+ * Labels of the Latin verb index to correct wherever they are: the entries that
+ * have them, what is wrong, and what it should be.
+ */
+const LATIN_LABELS = [
+  // ferrem is a subjunctive, like amarem, and fiebam and inquiebat are
+  // imperfects, like amabam.
+  [/:(?:fero|aufero|refero):irreg_pp1:imperf:(?:act|pass):/, ":imperf:", ":imperf:subj:"],
+  [/:(?:fio|inquam):irreg_pp1:(?:ind|subj):act:/, ":irreg_pp1:", ":irreg_pp1:imperf:"],
+];
+/** Entries of the Latin stem indices that give forms that do not exist. */
+const LATIN_FALSE_ENTRIES = {
+  nomind: [
+    /:nu_movable/, // quasin: the nu of Greek
+    /^:dispergo:adverb$/, // a verb, whose article was misread
+    /^:nascor:us_i:/, // natus is its participle
+    /:tribunal:is_is:/, // replaced below
+  ],
+  vbind: [
+    /:nu_movable/,
+    /:(?:fero|aufero|refero):conj3:imperf:subj$/, // ferreretur
+    /^re_tro:retroeo:ire_vb$/, // retroivi, not retrovi
+    /\/ityp:/, // a mark of the dictionary in place of a stem
+    /:(?:rapio|pello):perfstem:no_comp$/, // rapti, pepulsi: the perfects are rapui and pepuli
+  ],
+};
+/**
+ * Other entries of the Latin stem indices: the index, the key of the line, the
+ * entry or null to add one, and what it should be.
+ */
+const LATIN_ENTRIES = [
+  ["vbind", "1ite", "i_te:eo#1:irreg_pp1:pres:imperat:act:2nd:sg", "i_te:eo#1:irreg_pp1:pres:imperat:act:2nd:pl"],
+  ["vbind", "1ferre", null, ":fero:irreg_pp1:pres:ind:pass:2nd:sg"],
+  ["vbind", "1auferre", null, ":aufero:irreg_pp1:pres:ind:pass:2nd:sg"],
+  ["vbind", "1referre", null, ":refero:irreg_pp1:pres:ind:pass:2nd:sg"],
+  // Records whose class the data misspell, or whose tag is wrong.
+  ["vbind", "enec", "e_nec:eneco:are_vb", null],
+  ["vbind", "3enec", null, "e_nec:eneco:are_vb"],
+  ["vbind", "explicu", null, ":explico:perfstem"],
+  ["vbind", "necat", "neca_t:neco:no_comp", "neca_t:neco:pp4:no_comp"],
+  ["vbind", "sil", ":salio#2:ire_vb:comp_only", null],
+  ["vbind", "3sil", null, ":salio#2:ire_vb:comp_only"],
+  ["vbind", "subrept", ":surripio", ":surripio:pp4:orth"],
+  ["vbind", "nat", null, "na_t:nascor:pp4"],
+  ["vbind", "gnat", null, "gna_t:nascor:pp4"],
+  // Words that only the list of compound verbs named (a-liquo, a-reno, pro-cero).
+  ["nomind", "2aliquando", null, "aliquando_:aliquando:adverb"],
+  ["nomind", "aren", null, "are_n:arena:a_ae:fem"],
+  ["nomind", "concolor", null, ":concolor:0_adj3"],
+  ["nomind", "discolor", null, ":discolor:0_adj3"],
+  ["nomind", "2decies", null, "decie_s:decies:adverb"],
+  ["nomind", "2deforis", null, "defori_s:deforis:adverb"],
+  ["nomind", "2ador", null, ":ador:irreg_nom3:neut:nom/voc/acc:sg"],
+  ["nomind", "alig", null, "a_lig:aliger:er_era_erum"],
+  ["nomind", "astrig", null, ":astriger:er_era_erum"],
+  ["nomind", "circuit", null, ":circuitor:or_oLris:masc"],
+  ["nomind", "conflat", null, "confla_t:conflator:or_oLris:masc"],
+  ["nomind", "devors", null, "de_vors:devorsor:or_oLris:masc"],
+  ["nomind", "procer", null, ":proceres:0_is:masc:pl"],
+  ["nomind", "coen", null, ":cena:a_ae:fem"],
+  ["nomind", "2vi", null, "vi_:vis:irreg_nom3:fem:abl:sg"],
+  ["nomind", "2vis", "vi_s:vis:irreg_nom3:fem:nom:sg", "vi_s:vis:irreg_nom3:fem:nom/voc:sg"],
+  ["nomind", "2pedium", ":pes:irreg_nom3:masc:gen:pl", null],
+  ["nomind", "2pedum", null, ":pes:irreg_nom3:masc:gen:pl"],
+  ["nomind", "2pede", null, ":pes:irreg_nom3:masc:abl:sg"],
+  ["nomind", "2os", "o_s:os#1:irreg_nom3:neut", "o_s:os#1:irreg_nom3:neut:nom/voc/acc:sg"],
+  ["nomind", "2ossia", ":os#2:irreg_nom3:neut:nom/voc/acc:pl", null],
+  ["nomind", "2ossa", null, ":os#2:irreg_nom3:neut:nom/voc/acc:pl"],
+  ["nomind", "2osse", null, ":os#2:irreg_nom3:neut:abl:sg"],
+  ["nomind", "2utrum", ":uter:irreg_adj1:neut:nom/voc:sg", ":uter:irreg_adj1:neut:nom/voc/acc:sg"],
+  ["nomind", "2alterutrum", ":alteruter:irreg_adj1:neut:nom/voc:sg", ":alteruter:irreg_adj1:neut:nom/voc/acc:sg"],
+  ["nomind", "2eidem", null, "ei_dem:idem:pron3:masc/fem/neut:dat:sg"],
+  ["nomind", "2eodem", "eo_dem:idem:pron3:masc/fem/neut:dat:sg", null],
+  ["nomind", "2iisdem", null, "ii_sdem:idem:pron3:masc/fem/neut:abl:pl"],
+  ["nomind", "2isdem", null, "i_sdem:idem:pron3:masc/fem/neut:abl:pl"],
+  // Names where an entity of the dictionary took the place of a letter.
+  ["nomind", "Cu&sect;rt", ":Cu&sect;rtius:ius_i:masc:pers_name", null],
+  ["nomind", "Curt", null, ":Curtius:ius_i:masc:pers_name"],
+  ["nomind", "L&auml;niv", ":Lanuvium:ius_i:neut", null],
+  ["nomind", "Laniv", null, "La_niv:Lanuvium:ius_i:neut"],
+  ["nomind", "Philome&sect;l", ":Philome&sect;lus:us_i:masc:pers_name", null],
+  ["nomind", "Philomu&sect;s", ":Philomu&sect;sus:us_i:masc:pers_name", null],
+  ["nomind", "Philomus", null, ":Philomusus:us_i:masc:pers_name"],
+];
+/**
+ * The compounds of eo that have the endings of audio in the index. Their forms
+ * are those of eo, which the list of compounds gives them; only the imperfect
+ * rediebam and the future rediam are those of audio, in late texts.
+ */
+const LATIN_EO = /^(\S*:(?:ante|inter|intro|prae|prod|red|retro|sub)eo:conj4)(?::ire_vb)?$/;
+/** prodero, proderis... are forms of prosum, and not whole words. */
+const LATIN_WHOLE_VERBS = /^(\S*:prosum):(fut:ind:act:)/;
+/** Neuters in -al and -ar that do not decline as animal, animalia. */
+const LATIN_SHORT_NEUTERS = new Set(["baccar", "hyphear", "laccar", "nectar"]);
+
+/** The Latin stem indices with the wrong records of the lists above corrected. */
+function correctLatinRecords(files) {
+  const written = new Map();
+  for (const name of ["nomind", "vbind"]) {
+    const text = read(files, `steminds/${name}`);
+    const index = new Map(text.split("\n").filter(Boolean).map((line) => {
+      const [key, ...entries] = line.split(" ");
+      return [key, entries];
+    }));
+    const add = (key, ...entries) => index.set(key, [...(index.get(key) ?? []), ...entries]);
+    for (const key of [...index.keys()]) {
+      const kept = [];
+      for (const published of index.get(key)) {
+        if (LATIN_FALSE_ENTRIES[name].some((pattern) => pattern.test(published))) continue;
+        let entry = published;
+        if (name === "vbind") {
+          for (const [pattern, error, correct] of LATIN_LABELS) {
+            if (pattern.test(entry)) entry = entry.replaceAll(error, correct);
+          }
+          if (LATIN_EO.test(entry)) {
+            const late = entry.replace(LATIN_EO, "$1");
+            kept.push(`${late}:imperf:ind:late`, `${late}:fut:ind:late`);
+            continue;
+          }
+          if (key.startsWith("2") && LATIN_WHOLE_VERBS.test(entry)) {
+            add(`1${key.slice(1)}`, entry.replace(LATIN_WHOLE_VERBS, "$1:irreg_pp1:$2"));
+            continue;
+          }
+        } else if (/a[lr]$/.test(key) && !LATIN_SHORT_NEUTERS.has(key) && entry.endsWith(":0_is:neut")) {
+          const [stem, lemma] = entry.split(":");
+          const long = (stem || key).replace(/a([lr])$/, "a_$1");
+          kept.push(`${entry}:nom/voc/acc:sg`, `${long}:${lemma}:e_is:neut:gen/dat/abl:sg`, `${long}:${lemma}:e_is:neut:pl`);
+          continue;
+        }
+        kept.push(entry);
+      }
+      index.set(key, kept);
+    }
+    for (const [, key, error, correct] of LATIN_ENTRIES.filter((entry) => entry[0] === name)) {
+      if (error !== null) {
+        const entries = index.get(key) ?? [];
+        if (entries.filter((entry) => entry === error).length !== 1) {
+          throw new Error(`${name} does not have the entry ${error} as expected`);
+        }
+        index.set(key, entries.filter((entry) => entry !== error));
+      }
+      if (correct !== null) {
+        if (index.get(key)?.includes(correct)) throw new Error(`${name} already has the entry ${correct}`);
+        add(key, correct);
+      }
+    }
+    const stems = [...index.keys()].sort(compare).filter((key) => index.get(key).length > 0)
+      .map((key) => [key, ...[...new Set(index.get(key))].sort(compare)].join(" ")).join("\n") +
+      text.slice(text.replace(/\n+$/, "").length);
+    written.set(`steminds/${name}`, encode(stems));
+    written.set(`steminds/${name}.lindex`, indexLines(stems));
+  }
+  return written;
+}
+
+/**
+ * Preverbs of the list of compound verbs that analysis does not look for: it
+ * takes red-, prod- and op- for re-, pro- and ob-.
+ */
+const LATIN_PREVERBS = { red: "re", prod: "pro", op: "ob" };
+/**
+ * Endings by which the dictionaries cite a verb (affero, affor, absum,
+ * distaedet, depotitur, perodi, exrogare).
+ */
+const LATIN_CITED = /(?:o|or|m|t|tur|i|re)(?:#[0-9])?$/;
+/** Names of the list with such an ending that are no verbs. */
+const LATIN_NOT_VERBS = new Set([
+  "ador", "aliquando", "autor", "circuitor", "concolor", "conflator", "devorsor", "discolor", "extremo", "immerito",
+  "imparentem", "improviso", "incomitem", "intercisi", "intestato", "permulto", "semet", "supervacuo",
+]);
+/** Verbs that the list names by a word of another kind, or by one of their forms. */
+const LATIN_VERB_NAMES = {
+  "de-sponso desponsor": "de-sponso desponso",
+  "per-opto peroptato": "per-opto peropto",
+  "pro-cito#2 procitant": "pro-cito#2 procito",
+  "trans-ito transitor": "trans-ito transito",
+};
+/**
+ * The one key that keeps two names, since both are in use: the search gives the
+ * first, as before, and generation knows the second.
+ */
+const LATIN_TWO_NAMES = ["re-verto reverto", "re-verto revorto"];
+/** Second names of a verb, of which the search would give one at random. */
+const LATIN_SECOND_NAMES = new Set([
+  "ad-nasco adnascor", "ad-nasco annascor", "ad-nascor adnascor", "ex-edo exesto", "per-taedeo pertaedeo",
+  "pro-cito#2 procitare", "se-pio sepio", "super-gradior supergradior",
+]);
+
+/**
+ * The Latin list of compound verbs: in order, as the binary search of the engine
+ * needs it, with the preverbs that the engine looks for, one name for each key,
+ * and without the names that are no verbs (senator as `se-nato`).
+ */
+function correctLatinCompounds(files) {
+  const plain = (name) => name.replace(/[_^-]/g, "");
+  const [nouns, verbs] = ["nomind", "vbind"].map((name) =>
+    new Set(read(files, `steminds/${name}`).split("\n").flatMap((line) =>
+      line.split(" ").slice(1).filter((entry) => entry.includes(":")).map((entry) => plain(entry.split(":")[1]))
+    ))
+  );
+  const path = "stemsrc/vbs.cmp.ml";
+  // retroeo was in the index with the endings of audio, and not in the list.
+  const kept = new Set(["retro-eo#1 retroeo"]);
+  for (const source of read(files, path).split("\n")) {
+    if (source.trim() === "" || source.startsWith("#")) continue;
+    const line = words(source).join(" ");
+    const [key, lemma] = line.split(" ");
+    if (Object.hasOwn(LATIN_VERB_NAMES, line)) {
+      kept.add(LATIN_VERB_NAMES[line]);
+      continue;
+    }
+    const name = plain(lemma);
+    const isCited = !nouns.has(name) && !LATIN_NOT_VERBS.has(name) && LATIN_CITED.test(name);
+    if (LATIN_SECOND_NAMES.has(line) || !(verbs.has(name) || isCited)) continue;
+    const [, preverb, rest] = key.match(/^([^-]*)(.*)$/);
+    kept.add(`${Object.hasOwn(LATIN_PREVERBS, preverb) ? LATIN_PREVERBS[preverb] : preverb}${rest} ${lemma}`);
+  }
+  const lines = `${[...kept].sort(compare).join("\n")}\n`;
+  return new Map([[path, encode(lines.replace(LATIN_TWO_NAMES.join("\n"), [...LATIN_TWO_NAMES].reverse().join("\n")))]]);
+}
+
+/**
  * The rules by the name that the receipts give them. A dataset applies those
  * that it names, in order; each one reads the files as the others left them, by
  * path relative to the stemlib of the language, and gives those that it changes
@@ -690,4 +1108,7 @@ export const RULES = {
   "latin-unknown-classes": correctLatinClasses,
   "latin-mislabeled-records": correctLatinLabels,
   "latin-empty-stem": indexEmptyStem,
+  "latin-ending-tables": correctLatinEndings,
+  "latin-wrong-records": correctLatinRecords,
+  "latin-compound-verbs": correctLatinCompounds,
 };

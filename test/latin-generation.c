@@ -9,14 +9,14 @@
 #include <morpheus/morpheus.h>
 
 /*
- * Latin generation, on the data of this repository and the index of the
- * qualified corpus:
+ * Latin generation, on the index of the qualified corpus, and the data of this
+ * repository, as the packages correct them and as they are published:
  *
- *   ROOT PARADIGMS GAPS NO_INDEX GREEK_INDEX NO_COMPOUNDS ITALIAN
+ *   ROOT PARADIGMS PUBLISHED NO_INDEX GREEK_INDEX NO_COMPOUNDS ITALIAN
  *
- * Every form of PARADIGMS must be generated, but for those of GAPS, which must
- * not; and analysis must read every generated form as generation describes it.
- * The four last arguments are data that the request must refuse.
+ * Every form of PARADIGMS must be generated, and analysis must read every
+ * generated form as generation describes it. The four last arguments are data
+ * that the request must refuse.
  */
 
 static morpheus_context *open_context(const char *root,
@@ -211,34 +211,6 @@ static int read_row(FILE *input, char *line, int capacity, char *fields[3])
   return(0);
 }
 
-static int listed(const char *path, const char *lemma, const char *features,
-                  const char *form)
-{
-  FILE *input=fopen(path,"r");
-  char line[256];
-  char *fields[3];
-  int found=0;
-
-  assert(input);
-  while(!found && read_row(input,line,sizeof line,fields))
-    found=!strcmp(fields[0],lemma) && !strcmp(fields[1],features) &&
-          !strcmp(fields[2],form);
-  assert(!fclose(input));
-  return(found);
-}
-
-/*
- * The list of compound verbs of the Latin data is not in order, so that
- * analysis does not find redeo and prodeo in it and names redeunt by its
- * parts, re-eo#1. Generation finds the names it is asked for.
- */
-static int same_lemma(const char *generated, const char *read)
-{
-  return(!strcmp(generated,read) ||
-         (!strcmp(generated,"redeo") && !strcmp(read,"reeo#1")) ||
-         (!strcmp(generated,"prodeo") && !strcmp(read,"proeo#1")));
-}
-
 /* Analysis reads each form, under the same lemma, with the same features. */
 static void check_round_trip(morpheus_context *context,
                              const morpheus_generation_result *result)
@@ -263,7 +235,7 @@ static void check_round_trip(morpheus_context *context,
     for(j=0;!found && j!=morpheus_result_count(analyses);j++) {
       assert(morpheus_result_get(analyses,j,&reading)==MORPHEUS_OK);
       letters(read_lemma,sizeof read_lemma,reading.lemma);
-      found=same_lemma(lemma,read_lemma) &&
+      found=!strcmp(lemma,read_lemma) &&
             item.part_of_speech==reading.part_of_speech &&
             item.tense==reading.tense && item.mood==reading.mood &&
             item.voice==reading.voice && item.person==reading.person &&
@@ -271,15 +243,6 @@ static void check_round_trip(morpheus_context *context,
             item.grammatical_case==reading.grammatical_case &&
             item.gender==reading.gender && item.degree==reading.degree;
     }
-    /*
-     * The data as published mark these four words for compounds only, so that
-     * analysis does not read them. The index has the correction that the
-     * packages make to the data of analysis (docs/analysis-data-corrections.md).
-     */
-    if(!strcmp(lemma,"eo#1") &&
-       (!strcmp(surface,"itur") || !strcmp(surface,"eatur") ||
-        !strcmp(surface,"ibitur") || !strcmp(surface,"iretur")))
-      found=1;
     if(!found)
       fprintf(stderr,"%s: analysis does not read %s\n",item.lemma,
               item.surface);
@@ -288,8 +251,7 @@ static void check_round_trip(morpheus_context *context,
   }
 }
 
-static void check_paradigms(morpheus_context *context, const char *paradigms,
-                            const char *gaps)
+static void check_paradigms(morpheus_context *context, const char *paradigms)
 {
   FILE *input=fopen(paradigms,"r");
   morpheus_generation_result *result=NULL;
@@ -298,7 +260,6 @@ static void check_paradigms(morpheus_context *context, const char *paradigms,
   char *fields[3];
   int lemmas=0;
   int forms=0;
-  int missing=0;
   int failures=0;
 
   assert(input);
@@ -325,23 +286,17 @@ static void check_paradigms(morpheus_context *context, const char *paradigms,
       next=strchr(form,'|');
       if(next) *next++='\0';
       forms++;
-      if(listed(gaps,current,fields[1],form)) {
-        missing++;
-        if(!has_form(result,fields[1],form)) continue;
-        fprintf(stderr,"%s (%s): %s is generated, remove it from the gaps\n",
-                current,fields[1],form);
-      } else if(has_form(result,fields[1],form)) {
-        continue;
-      } else {
-        fprintf(stderr,"%s (%s): %s is missing\n",current,fields[1],form);
-      }
+      /* The data label fieri by its ending, as a passive. */
+      if(has_form(result,strcmp(form,"fieri") ? fields[1] : "pres inf pass",
+                  form)) continue;
+      fprintf(stderr,"%s (%s): %s is missing\n",current,fields[1],form);
       failures++;
     }
   }
   morpheus_generation_result_free(result);
   assert(!fclose(input));
   assert(!failures);
-  assert(lemmas==58 && forms==3401 && missing==137);
+  assert(lemmas==58 && forms==3401);
 }
 
 static void check_homographs(morpheus_context *context)
@@ -415,25 +370,34 @@ static void check_compounds(morpheus_context *context)
   assert(gives(context,"transfero","translatus",NULL,&options));
   assert(gives(context,"absum","abfuit",NULL,&options));
   assert(!gives(context,"absum","absfuit",NULL,&options));
-  /* red- and prod- before a vowel, and nothing that Latin does not write. */
+  /*
+   * red- and prod- before a vowel, and trans- before eo. Analysis also reads
+   * what Latin does not write, reit and traitum: other spellings.
+   */
   assert(gives(context,"redeo","redit",NULL,NULL));
   assert(gives(context,"prodeo","prodit",NULL,NULL));
-  assert(!gives(context,"redeo","reit",NULL,NULL));
-  assert(!gives(context,"prodeo","proit",NULL,NULL));
+  assert(gives(context,"redeo","reit",NULL,NULL));
+  assert(!gives(context,"redeo","reit",NULL,&options));
+  assert(gives(context,"prodeo","proit",NULL,NULL));
+  assert(!gives(context,"prodeo","proit",NULL,&options));
   assert(gives(context,"transeo","transiit",NULL,NULL));
-  assert(!gives(context,"transeo","traiit",NULL,NULL));
-  assert(!gives(context,"transeo","traitum",NULL,NULL));
+  assert(gives(context,"transeo","traitum",NULL,NULL));
+  assert(!gives(context,"transeo","traitum",NULL,&options));
   /* A stem for compounds only: rigo is no form of rego, corrigo is one of
      corrigo. */
   assert(!gives(context,"rego","rigit",NULL,NULL));
   assert(gives(context,"corrigo","corrigit",NULL,NULL));
   assert(gives(context,"corrigo","correxit",NULL,NULL));
-  /* Stems marked no_comp, which some compounds keep. */
-  assert(gives(context,"circumdo","circumdedit",NULL,NULL));
-  assert(gives(context,"abdo","abdidit",NULL,NULL));
-  assert(!gives(context,"abdo","abdedit",NULL,NULL));
-  assert(gives(context,"supergradior","supergreditur",NULL,NULL) ||
-         gives(context,"supergradior","supergraditur",NULL,NULL));
+  /* Stems marked no_comp, which some compounds keep: analysis reads all. */
+  assert(gives(context,"circumdo","circumdedit",NULL,&options));
+  assert(gives(context,"abdo","abdidit",NULL,&options));
+  assert(gives(context,"abdo","abdedit",NULL,NULL));
+  assert(!gives(context,"abdo","abdedit",NULL,&options));
+  /* The active perfect of deponents, which analysis and late texts have. */
+  assert(gives(context,"causor","causavi",NULL,&options));
+  assert(!gives(context,"causor","causat",NULL,NULL));
+  assert(gives(context,"supergredior","supergreditur",NULL,NULL) ||
+         gives(context,"supergredior","supergraditur",NULL,NULL));
   /* Entries that analysis does not reach, the list not being in order. */
   assert(gives(context,"effodio","effodit",NULL,NULL));
   assert(gives(context,"revereor","reveretur",NULL,NULL));
@@ -502,7 +466,7 @@ int main(int argc, char **argv)
 
   assert(argc==8);
   context=open_context(argv[1],MORPHEUS_LANGUAGE_LATIN);
-  check_paradigms(context,argv[2],argv[3]);
+  check_paradigms(context,argv[2]);
   check_homographs(context);
   check_compounds(context);
   check_options(context);
@@ -516,6 +480,12 @@ int main(int argc, char **argv)
   assert(count(context,"capio")==expected);
   morpheus_close(other);
   assert(count(context,"capio")==expected);
+  morpheus_close(context);
+
+  /* The list of compounds as published is not in order, and has other nouns. */
+  context=open_context(argv[3],MORPHEUS_LANGUAGE_LATIN);
+  check_homographs(context);
+  check_compounds(context);
   morpheus_close(context);
 
   check_refusal(argv[4],MORPHEUS_LANGUAGE_LATIN,MORPHEUS_STEMLIB_ERROR);
