@@ -9,7 +9,7 @@ from C++.
 
 ## Versioning
 
-The current project version is 0.9.1, the SONAME major is 1, and
+The current project version is 0.10.0, the SONAME major is 1, and
 `MORPHEUS_ABI_VERSION` is 2. Version 0.4.0 adds opt-in, non-installed stemlib
 production and qualification infrastructure: the public C declarations and
 symbol set remain identical to 0.3.2. The generation surface remains
@@ -168,7 +168,7 @@ are those that its preverb, augment, stem and ending all allow, the parts that
 name no dialect aside; a form whose parts name none is dialect-neutral.
 
 The same reading may come in several records, some of them identical, others in
-other dialects: the unaugmented ἔγραψα is epic by one rule, and Homeric and Ionic
+other dialects: the unaugmented γράψα is epic by one rule, and Homeric and Ionic
 by another. A list for readers should unite them.
 
 A filter of dialect keeps the neutral forms. It is only as good as the labels of
