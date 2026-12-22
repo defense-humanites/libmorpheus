@@ -108,10 +108,10 @@ and benchmark evidence to the native GitHub release.
 
 The Node.js publication workflow runs only for `node-v*` tags or explicit
 recovery dispatches. A tag launches both Linux CI and the complete native
-platform workflow. The publication job waits for both workflows on the exact
-tagged commit, downloads their three qualified addon packages, verifies the
-coordinated package set, and tests installation from local tarballs before
-contacting npm. It publishes the platform packages first and the facade last.
+platform workflow. The first job waits for both workflows on the exact tagged
+commit, downloads their three qualified addon packages, verifies the coordinated
+package set, and tests installation from local tarballs. The publication job
+then sends the platform packages to npm first and the facade last.
 
 The Python publication workflow runs only for `python-v*` tags or explicit
 recovery dispatches. It waits for Linux CI on the exact commit, where Python
@@ -141,6 +141,14 @@ both workflow files:
 - Apple Silicon arm64;
 - Node.js and Python binding tests;
 - inherited Makefile compatibility.
+
+Every workflow names the commit of the actions that it uses, with their version
+in a comment; `release_metadata` checks it. To update one, take the commit of the
+new release's tag from the action's own repository. In the publication workflows
+of the bindings and of the data package, a first job builds and tests with read
+access only; a second publishes to the registry (`id-token: write`), and a third
+makes the GitHub release (`contents: write`). The built files that they need pass
+as artifacts of the run.
 
 Documentation-only work does not bypass the Linux documentation and release
 metadata checks. Do not broaden path exclusions without checking those
