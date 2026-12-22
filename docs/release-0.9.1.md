@@ -76,8 +76,10 @@ Those of [0.9.0](release-0.9.0.md#known-limits).
   preparation, `4247fc1d`
   ([run 51026397910](https://github.com/defense-humanites/libmorpheus/actions/runs/51026397910):
   macOS arm64, Linux x86-64 and aarch64, Alpine on both)
-- Tagged Linux CI: pending
-- Tagged platform run and release publication: pending
+- Tagged Linux CI: [passed on `189fefcb`](https://github.com/defense-humanites/libmorpheus/actions/runs/51031104715)
+- Tagged platform run and release publication: [passed on `189fefcb`](https://github.com/defense-humanites/libmorpheus/actions/runs/51031104644)
+- Release: [`v0.9.1`](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.9.1),
+  created on 2026-12-22 on `189fefcb0c68679647fea84bd1b6a7201d12bf68`
 
 ## Benchmark evidence
 
@@ -125,11 +127,36 @@ is not in it.
 This report replaces `benchmark-0.9.0.json` as the baseline of the next native
 release.
 
-## Remaining authorization
+## Publication record
 
-Before publication, a maintainer must:
+The tag was created by the maintainer on 2026-12-22 on `189fefcb`, the merge of
+the accepted benchmark evidence. That commit descends from the measured
+revision `4247fc1d` and differs from it only by that evidence, its
+documentation, and the checks that read it. Linux CI, the platform run and
+[WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/51031104641)
+passed at their first attempt.
 
-1. confirm the final tagged Linux CI and platform runs and record their links
-   above;
-2. explicitly authorize creation of `v0.9.1`, then of `wasm-v0.6.1` on the same
-   commit or a descendant with an unchanged runtime.
+| Asset | SHA-256 |
+|---|---|
+| `libmorpheus-0.9.1-Linux-x86_64-glibc.tar.gz` | `80dea579f26f3513b13131a679090267c53f795f35e84fd11de10c355f777a0b` |
+| `libmorpheus-0.9.1-Linux-aarch64-glibc.tar.gz` | `25babfd5a1380f9c44529e1e0906911155168be45b28796181cf2a0286f743ec` |
+| `libmorpheus-0.9.1-macOS-arm64.tar.gz` | `4ff79a4185cfd38b2d3bc403d84b91fa921be7f69d2720f9923fd58a112e27a3` |
+| `benchmark-0.9.1.json` | `f69dbfd374d1a7fbdda747c8a355cd0a288d2bf343d94d8b5d0fe82cc3b59419` |
+
+After publication, the three archives were downloaded and checked against their
+sidecars; none holds linguistic data. The Linux x86-64 one was exercised, against
+a 0.9.0 library built from `main`:
+
+- `cruncher -S -d` prints the same over 63,492 Greek and 27,409 Latin forms, and
+  the library gives the same records for 1,500 Greek and 12,860 Latin lemmas;
+- a made-up Latin word of 28 bytes takes 0.02 s;
+- `cruncher` returns 1 when its output cannot be written;
+- the library, `cruncher` and `scando` hold no instruction above the x86-64
+  baseline.
+
+The aarch64 and macOS archives were inspected, not run.
+
+WebAssembly binding 0.6.1 was tagged afterwards on the same commit
+([`release-wasm-0.6.1.md`](release-wasm-0.6.1.md)), then Node.js and Python 0.7.1
+on `96181d00` ([`release-node-0.7.1.md`](release-node-0.7.1.md),
+[`release-python-0.7.1.md`](release-python-0.7.1.md)).
