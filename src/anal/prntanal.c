@@ -494,7 +494,7 @@ void DumpEndingIndex(gk_word *Gkword, PrntFlags prntflags, gk_analysis *anal, FI
   AddParadigmInfo(tmp,sizeof tmp,forminfo_of(anal),".");
   AddPersNumInfo(tmp,sizeof tmp,forminfo_of(anal),".");
   AddAdjInfo(tmp,sizeof tmp,forminfo_of(anal),".");
-  /* The first field comes after a dot; an adverb has no field. */
+  /* The first field comes after a dot; an uninflected word has none. */
   fprintf(fout,"%s %s %d", tmp[0] ? tmp+1 : tmp, workword_of(anal), totanal_of(Gkword) );
   if( strcmp(workword_of(anal),rawword_of(anal)))
     fprintf(fout," %s", rawword_of(anal) );

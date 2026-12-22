@@ -251,7 +251,7 @@ ignore accents, `-d` for database format, `-e` for numeric feature indices,
 `-k` to retain Beta Code, `-l` for lemma-only output, and `-V` for verbs only.
 
 `cruncher` returns 1 when it cannot start, or when its output could not be
-written. A word without analysis, or that the library refuses, is reported on
+written, a closed standard output included. A word without analysis, or that the library refuses, is reported on
 standard error and does not change what it returns.
 
 ## `scando`

@@ -39,20 +39,26 @@ the corpus.
   `morpheus_scan()` reads each word of a verse in the same way. The limit that
   0.7.0 set (#142) was on the *i* read as *j* alone, while the other spellings
   still multiplied. No more than 1,000 spellings of a word are now tried. A word
-  that reaches the limit keeps the analyses found so far, usually none. No word
-  known to have an analysis needs more than 65, and the analyses of 27,409 Latin
-  forms, in seven ways of writing each, do not change. A service that
-  analyzes Latin words from anyone should upgrade.
-- A field of more than 79 bytes in an index of stems, `steminds/nomind` or
-  `vbind`, was written two bytes past its buffer. The distributed data have none
-  over 37 bytes: only damaged data, or a lexicon of one's own, could reach it.
+  that reaches the limit keeps the analyses found so far, usually none. The words
+  with an analysis that were tried need about a hundred at most, and the analyses
+  of 27,409 Latin forms, in seven ways of writing each, do not change. A service
+  that analyzes Latin words from anyone should upgrade, and still limit the length
+  of its texts: 4,096 bytes of such words, scanned without a meter, take half a
+  minute.
+- A field of 80 bytes or more in an index of stems, `steminds/nomind` or `vbind`,
+  was written past its buffer: by up to two bytes, or, in an irregular verb form,
+  by the whole of its length. The distributed data have none over 37 bytes: only
+  damaged data, or a lexicon of one's own, could reach it.
+- An irregular or indeclinable form whose record has a key that the tables of the
+  data do not know no longer leaks a kilobyte each time that it is analyzed.
 - `morpheus_compat_analyze()` returns `MORPHEUS_NO_MEMORY`, and no longer
   `MORPHEUS_OK` without a text, when memory fails at the very end.
 - `cruncher` returns 1, with a message, when its output could not be written: a
   full disk left a truncated file and a success. A word without analysis, or one
   that it cannot analyze, still does not change what it returns.
-- `cruncher -P -e` gives an adverb no longer the number, gender and case of the
-  word before it. The flag `MORPHEUS_COMPAT_ENDING_INDEX` had the same fault.
+- `cruncher -P -e` no longer gives a word without inflection, such as an adverb,
+  the number, gender and case of the word before it. The flag
+  `MORPHEUS_COMPAT_ENDING_INDEX` had the same fault.
 - The types of the Node.js package accept several values of a filter that is a
   mask, as the library does: `MorpheusGender.Masculine | MorpheusGender.Neuter`
   was a TypeScript error. The fields are `dialect`, `geographicRegion`, `gender`,
@@ -60,9 +66,9 @@ the corpus.
 - Values that no code can be are refused instead of being read as another one. In
   Python `tense=2**32` was no filter, `tense=1.9` was the present, and a language
   of `2**32` was Greek, as `NaN` was in Node.js; in WebAssembly the options
-  `1n << 64n`, or the flags `2 ** 32` of `analyzeCompat()`, were none. Python raises `TypeError` or `ValueError`, Node.js
-  `TypeError` and WebAssembly `RangeError`. In Python, a number given as a string
-  or a float is no longer accepted.
+  `1n << 64n`, or the flags `2 ** 32` of `analyzeCompat()`, were none. Python raises
+  `TypeError` or `ValueError`, Node.js `TypeError` and WebAssembly `RangeError`. In
+  Python, a number given as a string or a float is no longer accepted.
 - A download that stops halfway says so in Python, with `AcquisitionError`. It was
   a checksum mismatch, or `IncompleteRead`, which ended the commands with a
   traceback.
