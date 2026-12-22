@@ -8,7 +8,7 @@
 - Values that no code can be, such as `tense=2**32`, raise `TypeError` or `ValueError` instead of being ignored. A number given as a string or a float is refused.
 - A download that stops halfway raises `AcquisitionError`.
 
-Install: `pip install libmorpheus==0.7.1`, then acquire the native library again, in a new directory: `libmorpheus-setup --dataset alpheios`. Data already prepared for 0.7.0 stay valid.
+Install: `pip install libmorpheus==0.7.1`, then `libmorpheus-setup --dataset alpheios`. When you update, acquire the native library alone, in a new directory, and load that one: `libmorpheus-native --output morpheus-native-0.9.1`. The package opens the former library without a warning, and its faults stay. Data already prepared for 0.7.0 stay valid.
 
 Assets: the universal wheel, the source distribution and `SHA256SUMS`.
 

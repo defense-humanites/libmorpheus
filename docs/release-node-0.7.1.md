@@ -17,13 +17,13 @@ and, in its last section, the publication.
 - **The package carries the SHA-256 of the three native archives.** The commands
   compared an archive with the checksum published beside it, so that whoever could
   replace one in the GitHub release could replace both. The `.sha256` file is no
-  longer downloaded.
+  longer downloaded, and only the owner of an installed file may write to it.
 - **Types.** A filter that is a mask takes several values, as the library always
   did: `MorpheusGender.Masculine | MorpheusGender.Neuter` was a TypeScript error.
   The fields are `dialect`, `geographicRegion`, `gender`, `grammaticalCase` and
   `voice`.
-- `createContext()` throws a `TypeError` for a language that is not one: `NaN` was
-  read as Greek.
+- `createContext()` throws a `TypeError` for a language that no code can be: `NaN`
+  was read as Greek.
 
 The version is a patch: the analyses of real words and the generated forms are
 those of 0.7.0, and the functions are the same.
@@ -32,7 +32,8 @@ those of 0.7.0, and the functions are the same.
 
 Unchanged from [0.7.0](release-node-0.7.0.md), except for the points above. The
 data and the indexes prepared for 0.7.0 stay valid. The native library has to be
-acquired again, in a new directory: installing the package does not replace it.
+acquired again, in a new directory: installing the package does not replace it,
+and 0.7.1 opens native 0.9.0 without a warning, faults included.
 
 ## Qualification and publication
 

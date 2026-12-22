@@ -30,7 +30,8 @@ those of 0.7.0, and the functions are the same.
 Unchanged from [0.7.0](release-python-0.7.0.md), except for the points above. It
 is qualified on Python 3.11, 3.14 and 3.15. The data and the indexes prepared for
 0.7.0 stay valid. The native library has to be acquired again, in a new directory:
-installing the package does not replace it.
+installing the package does not replace it, and 0.7.1 opens native 0.9.0 without a
+warning, faults included.
 
 ## Qualification and publication
 
