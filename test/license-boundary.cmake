@@ -18,6 +18,7 @@ set(agpl_files
     test/cruncher.cmake
     .github/scripts/qualified-run.cjs
     test/latin-spelling-search.c
+    test/analysis-order.c
     test/qualified-run.test.mjs
     test/stem-fields.c
     test/unaspirated-preverb.c

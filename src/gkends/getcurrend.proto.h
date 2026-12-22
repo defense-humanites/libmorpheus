@@ -1,6 +1,5 @@
 
 /* getcurrend.c */
 gk_string *GetCurrentEndList(gk_string *, int *);
-gk_string *CheckEndCache(gk_string *);
-void cacheconsistent(void);
-void InsertEndCache(gk_string *);
+gk_string *CheckEndCache(gk_string *, int *);
+void InsertEndCache(gk_string *, int);

@@ -2378,6 +2378,13 @@ if(BUILD_TESTING)
       PRIVATE morpheus morpheus_build_options)
     add_test(NAME high_ambiguity_analysis
       COMMAND morpheus_high_ambiguity_analysis_test)
+    add_executable(morpheus_analysis_order_test test/analysis-order.c)
+    target_compile_definitions(morpheus_analysis_order_test PRIVATE
+      MORPHEUS_TEST_STEMLIB="${PROJECT_SOURCE_DIR}/stemlib"
+      MORPHEUS_TEST_GREEK_STEMLIB="${MORPHEUS_STEMLIB_DIR}")
+    target_link_libraries(morpheus_analysis_order_test
+      PRIVATE morpheus morpheus_build_options)
+    add_test(NAME analysis_order COMMAND morpheus_analysis_order_test)
     add_executable(morpheus_unaspirated_preverb_test
       test/unaspirated-preverb.c)
     target_compile_definitions(morpheus_unaspirated_preverb_test
