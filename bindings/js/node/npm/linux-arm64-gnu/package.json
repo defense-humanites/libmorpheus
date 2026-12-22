@@ -3,6 +3,7 @@
   "version": "0.7.1",
   "description": "Linux arm64 glibc Node-API addon for @libmorpheus/node",
   "license": "AGPL-3.0-or-later",
+  "author": "Antoine Boquet",
   "os": ["linux"],
   "cpu": ["arm64"],
   "libc": ["glibc"],
