@@ -9,6 +9,13 @@ the corpus.
 
 ## [Unreleased]
 
+### Changed
+
+- Node.js binding 0.7.1 (`docs/release-node-0.7.1.md`) and Python binding 0.7.1
+  (`docs/release-python-0.7.1.md`) declare native release 0.9.1 instead of 0.9.0,
+  and bring the changes announced for them under 0.9.1 below. C ABI 2 and
+  `@libmorpheus/data` 0.5.0 do not change.
+
 ## [0.9.1] - 2026-12-22
 
 Target project version: **0.9.1**. C ABI: **2**. Shared-library SONAME: **1**.
