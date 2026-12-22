@@ -85,9 +85,14 @@ Those of [0.9.0](release-0.9.0.md#known-limits), and:
 - SONAME major: **1**
 - Previous release tag: `v0.9.1`
 - Benchmark evidence: **accepted**
-- Pre-release platform qualification: pending
-- Tagged Linux CI: pending
-- Tagged platform run and release publication: pending
+- Pre-release platform qualification: **passed** on the merge of the
+  preparation, `1df6b882`
+  ([run 51104354993](https://github.com/defense-humanites/libmorpheus/actions/runs/51104354993):
+  macOS arm64, Linux x86-64 and aarch64, Alpine on both)
+- Tagged Linux CI: [passed on `1df6b882`](https://github.com/defense-humanites/libmorpheus/actions/runs/51110568905)
+- Tagged platform run and release publication: [passed on `1df6b882`](https://github.com/defense-humanites/libmorpheus/actions/runs/51110568888)
+- Release: [`v0.10.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.10.0),
+  created on 2026-12-22 on `1df6b882ed5a62e0f706f18bd08919dd3e394245`
 
 ## Benchmark evidence
 
@@ -135,12 +140,36 @@ the rows before.
 This report replaces `benchmark-0.9.1.json` as the baseline of the next native
 release.
 
-## Remaining authorization
+## Publication record
 
-Before publication, a maintainer must:
+The tag was created by the maintainer on 2026-12-22 on `1df6b882`, the merge of
+this preparation. Linux CI, the platform run and
+[WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/51110568893)
+passed at their first attempt. This release is the first whose tag built nothing:
+its platform run took the packages of run 51104354993, dispatched on the same
+commit before the tag.
 
-1. dispatch the platform workflow with `package_artifacts` on the merge of this
-   preparation, and record its link above;
-2. confirm the tagged Linux CI;
-3. explicitly authorize creation of `v0.10.0`, then of `wasm-v0.7.0` on the same
-   commit or a descendant with an unchanged runtime.
+| Asset | SHA-256 |
+|---|---|
+| `libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz` | `56a572e94c0488d65e2fb5f23230f90a3debe74928834683b3ca4f698b8e340e` |
+| `libmorpheus-0.10.0-Linux-aarch64-glibc.tar.gz` | `3ec44085d91a9c5cb2a7846083941367728548fc4311534c3019dd6f11cc0e0b` |
+| `libmorpheus-0.10.0-macOS-arm64.tar.gz` | `60307a2f9cd7141a7b7a7b5bd8bd06772bb3768a532b434b02ea8b9e5601d457` |
+| `benchmark-0.10.0.json` | `9a3452e52e17cd6337d1a3db50c9a53d39c4967d5a52b4d9919f1854649b4553` |
+
+After publication, the three archives were downloaded and checked against their
+sidecars; none holds linguistic data. The Linux x86-64 one was exercised, against
+the library that the comparisons above were made with:
+
+- it gives the same analyses of 63,492 Greek and 27,409 Latin forms, and the same
+  records for 1,500 Greek and 12,860 Latin names;
+- δίδωμι generates 3,322 records, καταβάλλω 6,673, λύω 2,233 and ἵημι 2,900; an
+  exhaustive request gives 3,816, 11,723, 2,305 and 2,941;
+- the library, `cruncher` and `scando` hold no instruction above the x86-64
+  baseline.
+
+The aarch64 and macOS archives were inspected, not run.
+
+WebAssembly binding 0.7.0 was tagged afterwards on the same commit
+([`release-wasm-0.7.0.md`](release-wasm-0.7.0.md)), then Python and Node.js 0.8.0
+on `7df87b22` ([`release-python-0.8.0.md`](release-python-0.8.0.md),
+[`release-node-0.8.0.md`](release-node-0.8.0.md)).
