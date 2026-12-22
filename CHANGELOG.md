@@ -152,6 +152,16 @@ which also bring the changes that concern them.
   Node.js pins, and the Python command installs the Latin index with
   `--gener-index`. C ABI 2 does not change.
 
+### Added
+
+- `@libmorpheus/wasm/names`, a new entry of the WebAssembly package:
+  `nameMorpheusAnalysis()`, `nameMorpheusGeneration()` and
+  `nameMorpheusScansion()` give a record the names of the Node.js binding in
+  place of its codes; `hasMorpheusMorphFlag()` tests a flag by name; and the
+  constants `MorpheusTense`, `MorpheusCase` and the others serve the filters of
+  `generate()`. The records of `analyze()`, `generate()` and `scan()` do not
+  change. It comes with the next version of the package.
+
 ## [0.9.0] - 2026-12-21
 
 Target project version: **0.9.0**. C ABI: **2**. Shared-library SONAME: **1**.

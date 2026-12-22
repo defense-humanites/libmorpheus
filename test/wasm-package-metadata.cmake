@@ -148,11 +148,15 @@ string(JSON npm_default_import GET "${npm_config}" exports . import)
 string(JSON npm_default_types GET "${npm_config}" exports . types)
 string(JSON npm_module_export GET "${npm_config}" exports ./module import)
 string(JSON npm_module_types GET "${npm_config}" exports ./module types)
+string(JSON npm_names_export GET "${npm_config}" exports ./names import)
+string(JSON npm_names_types GET "${npm_config}" exports ./names types)
 string(JSON npm_wasm_export GET "${npm_config}" exports ./morpheus.wasm)
 if(NOT npm_default_import STREQUAL "./index.mjs" OR
    NOT npm_default_types STREQUAL "./index.d.ts" OR
    NOT npm_module_export STREQUAL "./dist/morpheus.mjs" OR
    NOT npm_module_types STREQUAL "./module.d.ts" OR
+   NOT npm_names_export STREQUAL "./names.mjs" OR
+   NOT npm_names_types STREQUAL "./names.d.ts" OR
    NOT npm_wasm_export STREQUAL "./dist/morpheus.wasm")
   message(FATAL_ERROR "Unexpected npm package exports")
 endif()
@@ -161,7 +165,8 @@ endif()
 # two license texts the module needs.
 set(expected_npm_files
     LICENSE LICENSES NOTICE README.md dist/morpheus.mjs dist/morpheus.wasm
-    index.d.ts index.mjs internal/version.mjs module.d.ts)
+    index.d.ts index.mjs internal/version.mjs module.d.ts
+    names.d.ts names.mjs)
 string(JSON npm_files_count ERROR_VARIABLE json_error
        LENGTH "${npm_config}" files)
 if(json_error)
@@ -210,11 +215,15 @@ string(JSON jsr_default_export GET "${jsr_config}" exports .)
 if(NOT jsr_default_export STREQUAL "./index.mjs")
   message(FATAL_ERROR "Unexpected JSR package exports: ${jsr_default_export}")
 endif()
+string(JSON jsr_names_export GET "${jsr_config}" exports ./names)
+if(NOT jsr_names_export STREQUAL "./names.mjs")
+  message(FATAL_ERROR "Unexpected JSR package exports: ${jsr_names_export}")
+endif()
 
 set(expected_jsr_files
     LICENSE LICENSES/EMSCRIPTEN.txt LICENSES/MPL-2.0.txt NOTICE README.md
     dist/morpheus.mjs dist/morpheus.wasm index.d.ts index.mjs
-    internal/version.mjs)
+    internal/version.mjs names.d.ts names.mjs)
 string(JSON include_count ERROR_VARIABLE json_error
        LENGTH "${jsr_config}" publish include)
 if(json_error)
@@ -247,8 +256,9 @@ endif()
 foreach(required IN ITEMS
         LICENSE LICENSES/EMSCRIPTEN.txt LICENSES/MPL-2.0.txt NOTICE README.md
         index.d.ts index.mjs internal/version.mjs jsr.json jsr.json.license
-        module.d.ts package.json package.json.license tools/bootstrap-npm.mjs
-        test/bootstrap-npm.test.js test/rewrite-wasm-imports.py
+        module.d.ts names.d.ts names.mjs package.json package.json.license
+        tools/bootstrap-npm.mjs test/bootstrap-npm.test.js test/names.test.js
+        test/rewrite-wasm-imports.py
         test/wasm.test.js)
   if(NOT EXISTS "${binding_dir}/${required}")
     message(FATAL_ERROR "Missing WebAssembly package source: ${required}")
@@ -260,7 +270,7 @@ file(GLOB binding_root_files
      "${binding_dir}/*")
 set(expected_root_files
     LICENSE NOTICE README.md index.d.ts index.mjs jsr.json jsr.json.license
-    module.d.ts package.json package.json.license)
+    module.d.ts names.d.ts names.mjs package.json package.json.license)
 foreach(root_file IN LISTS binding_root_files)
   list(FIND expected_root_files "${root_file}" expected_at)
   if(expected_at EQUAL -1)
@@ -324,7 +334,7 @@ endforeach()
 # development files.
 foreach(packaged IN ITEMS LICENSE LICENSES NOTICE README.md dist/morpheus.mjs
         dist/morpheus.wasm index.d.ts index.mjs internal/version.mjs
-        module.d.ts)
+        module.d.ts names.d.ts names.mjs)
   if(packaged MATCHES "^(tools|test)/")
     message(FATAL_ERROR
       "WebAssembly package lists must not ship tools/ or test/: ${packaged}")
