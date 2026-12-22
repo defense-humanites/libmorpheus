@@ -7,6 +7,7 @@
 
 #include <gkstring.h>
 
+#include "../src/anal/checkirreg.proto.h"
 #include "../src/anal/checkstem.proto.h"
 #include "../src/morphlib/runtime_context.h"
 
@@ -31,6 +32,23 @@ check_field(size_t length)
 	assert(!strcmp(rest,length < MAXWORDSIZE ? "next word" : ""));
 }
 
+/* An irregular form is copied to a buffer of MAXWORDSIZE, as its lemma is. */
+static void
+check_irregular_form(size_t length)
+{
+	gk_word word = { 0 };
+	char form[LONGSTRING];
+	char entry[LONGSTRING] = { 0 };
+	size_t i;
+
+	memset(entry,'q',length);
+	strcpy(entry + length,":qqq:aor2_act");
+	memset(form,'#',sizeof form);
+	ChckIrrLemms(&word,form,entry);
+	assert(strlen(form) == (length < MAXWORDSIZE ? length : MAXWORDSIZE - 1));
+	for (i = MAXWORDSIZE; i < sizeof form; i++) assert(form[i] == '#');
+}
+
 int
 main(void)
 {
@@ -40,8 +58,11 @@ main(void)
 
 	assert(context);
 	previous = morpheus_runtime_context_activate(context);
-	morpheus_runtime_context_set_diagnostics(context,1);
+	morpheus_runtime_context_set_diagnostics(context,0);
 	for (length = 0; length <= 2 * MAXWORDSIZE; length++) check_field(length);
+	check_irregular_form(20);
+	check_irregular_form(MAXWORDSIZE);
+	check_irregular_form(300);
 	morpheus_runtime_context_activate(previous);
 	morpheus_runtime_context_destroy(context);
 	return 0;
