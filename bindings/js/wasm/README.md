@@ -103,8 +103,8 @@ the verse.
 
 Tense 4 is the aorist, and mood 4 the indicative: [Values and
 codes](https://libmorpheus.humanites.fr/reference/values?code=wasm) lists them.
-After 0.6.0, `@libmorpheus/wasm/names` gives the names instead, and the
-constants for the filters:
+`@libmorpheus/wasm/names` gives the names instead, and the constants for the
+filters:
 
 ```js
 import { MorpheusNumber, nameMorpheusAnalysis } from "@libmorpheus/wasm/names";
