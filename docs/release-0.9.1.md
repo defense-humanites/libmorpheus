@@ -71,7 +71,65 @@ Those of [0.9.0](release-0.9.0.md#known-limits).
 - C ABI: **2**
 - SONAME major: **1**
 - Previous release tag: `v0.9.0`
-- Benchmark evidence: **pending**
-- Pre-release platform qualification: pending
+- Benchmark evidence: **accepted**
+- Pre-release platform qualification: **passed** on the merge of the
+  preparation, `4247fc1d`
+  ([run 51026397910](https://github.com/defense-humanites/libmorpheus/actions/runs/51026397910):
+  macOS arm64, Linux x86-64 and aarch64, Alpine on both)
 - Tagged Linux CI: pending
 - Tagged platform run and release publication: pending
+
+## Benchmark evidence
+
+The schema 3 report from source revision
+`4247fc1d5221b6fc32dfb7a68a8e0faf410aaaa8` (the merge of the release
+preparation) uses the pinned Alpheios stemlib revision
+`4632415fe93c85e9fdca47a0c5a13f31385f0023` on the controlled Apple Silicon
+host, with the tree's Node.js binding, 0.7.0. It is retained as
+[`benchmark-0.9.1.json`](../bench/release-evidence/benchmark-0.9.1.json);
+its SHA-256 is
+`f69dbfd374d1a7fbdda747c8a355cd0a288d2bf343d94d8b5d0fe82cc3b59419`. The
+release validator passes with the recorded source revision and compiler, and
+the comparison with
+[`benchmark-0.9.0.json`](../bench/release-evidence/benchmark-0.9.0.json) has
+`complete` scope. The compiler, the system and Node.js (26.15.1) are those of
+the baseline.
+
+The result counts equal the baseline's: 740 analyses, 360, 720, 1,440 and 180
+records for `lo/gos`, and 58,980, 117,960, 235,920 and 29,490 for `i(/hmi`.
+
+| Row | 0.9.0 (µs) | 0.9.1 (µs) | Change |
+| --- | --- | --- | --- |
+| `node`, 1 context | 209 | 197 | −6.1 % |
+| `node`, 2 contexts | 125 | 124 | −1.0 % |
+| `node`, 4 contexts | 82 | 83 | +0.4 % |
+| `cruncher-persistent` | 195 | 191 | −2.4 % |
+| `cruncher-cold` | 2,734 | 2,739 | +0.2 % |
+| maximal generation, warm, 1 / 2 / 4 contexts | 6,143 / 3,203 / 1,735 | 6,104 / 3,128 / 1,716 | −0.6 / −2.3 / −1.1 % |
+| small generation, warm, 1 / 2 / 4 contexts | 51 / 30 / 13 | 49 / 28 / 13 | −4.7 / −6.6 / −3.6 % |
+| maximal / small generation, cold | 26,934 / 19,833 | 26,864 / 20,029 | −0.3 / +1.0 % |
+
+No row shows a regression, and none is more than 1 % slower. This release changes
+nothing that should make the engine faster: the lower figures are the variation
+of the measure.
+
+Peak RSS stays within 2.4 %, but for the generation row at four contexts and the
+two cold ones, which take 3.7 to 5.0 % more, some 5 to 7 MB. All the rows share one
+process, whose peak never goes down: the cold rows start from what the row at four
+contexts left. The report gives +171 % for the RSS growth of the cold maximal row,
+3.1 MB instead of 1.1; it was 3.0 MB with 0.8.0.
+
+The words of the benchmark are Greek. The limit on the spellings of a Latin word
+is not in it.
+
+This report replaces `benchmark-0.9.0.json` as the baseline of the next native
+release.
+
+## Remaining authorization
+
+Before publication, a maintainer must:
+
+1. confirm the final tagged Linux CI and platform runs and record their links
+   above;
+2. explicitly authorize creation of `v0.9.1`, then of `wasm-v0.6.1` on the same
+   commit or a descendant with an unchanged runtime.
