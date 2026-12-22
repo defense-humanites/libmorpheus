@@ -21,7 +21,8 @@ the corpus.
 - From WebAssembly binding 0.7.1, `createMorpheus()` finds `morpheus.wasm` in the
   production build of a bundler that renames it, such as Vite. It asked for the
   former name, and failed with HTTP 404 unless `moduleUrl` was given. The build no
-  longer holds a second copy of `morpheus.mjs` either.
+  longer holds a second copy of `morpheus.mjs` either. `moduleUrl` works with
+  webpack, which took it for a module of the bundle.
 - From Node.js binding 0.8.0, `libmorpheus-setup --dataset perseids --with-gener`,
   and `setupMorpheus()` with these options, prepare the Latin data with the index
   that generation needs. They refused it, though `@libmorpheus/data` has

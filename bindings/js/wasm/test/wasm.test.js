@@ -109,6 +109,19 @@ test("the default module is found when a bundler has renamed its files", async (
   }
 });
 
+test("a loader without an address of its own takes a compiled module", async () => {
+  const wasmModule = await WebAssembly.compile(
+    readFileSync(new URL("./morpheus.wasm", moduleUrl)),
+  );
+  // The loader itself would look for its directory, which a data: URL lacks.
+  const loader = `export { default } from ${JSON.stringify(moduleUrl.href)};`;
+  const morpheus = await createMorpheus({
+    moduleUrl: `data:text/javascript,${encodeURIComponent(loader)}`,
+    wasmModule,
+  });
+  assert.equal(morpheus.abiVersion, ABI_VERSION);
+});
+
 test("mounting a missing or an occupied directory says so", async () => {
   const morpheus = await createMorpheus({ moduleUrl });
   const failure = (reason) => (error) =>

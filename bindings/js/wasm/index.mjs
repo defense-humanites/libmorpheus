@@ -994,16 +994,18 @@ export async function createMorpheus(
     // The literal specifiers keep the default files analyzable by bundlers,
     // which may rename each of them, and by JSR's publish-time rewriting; an
     // explicit moduleUrl is loaded as an absolute URL, which JSR reports as
-    // unanalyzable and leaves as is.
-    const wasmUrl = moduleUrl === undefined
-      ? new URL("./dist/morpheus.wasm", import.meta.url)
-      : new URL("./morpheus.wasm", moduleUrl);
-    const imported = moduleUrl === undefined
+    // unanalyzable and leaves as is, and which bundlers must leave too.
+    const byDefault = moduleUrl === undefined || moduleUrl === null;
+    const imported = byDefault
       ? await import("./dist/morpheus.mjs")
-      : await import(/* @vite-ignore */ new URL(moduleUrl).href);
+      : await import(/* webpackIgnore: true */ /* @vite-ignore */ new URL(moduleUrl).href);
     create = imported.default;
-    if (!wasmModule && wasmUrl.protocol !== "file:" && !moduleOptions.wasmBinary) {
-      wasmModule = await compileRemoteModule(wasmUrl);
+    // Only where it is needed: nothing is beside a blob: or a data: module.
+    if (!wasmModule && !moduleOptions.wasmBinary) {
+      const wasmUrl = byDefault
+        ? new URL("./dist/morpheus.wasm", import.meta.url)
+        : new URL("./morpheus.wasm", moduleUrl);
+      if (wasmUrl.protocol !== "file:") wasmModule = await compileRemoteModule(wasmUrl);
     }
   }
   if (typeof create !== "function") {
