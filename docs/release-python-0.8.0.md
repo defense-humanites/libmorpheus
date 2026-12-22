@@ -50,4 +50,28 @@ As for 0.7.1:
 
 ## Publication record
 
-Pending.
+- Tag: `python-v0.8.0`, created by the maintainer on 2026-12-22 on
+  `7df87b22eb8bd6a877599ffb3fa461b9bd50ee32`, the merge of this decision. It was first
+  pushed on `1df6b882`, the commit of `v0.10.0`, where the package is still 0.7.1:
+  the publication workflow
+  [stopped at its version check](https://github.com/defense-humanites/libmorpheus/actions/runs/51119096759),
+  before it built anything. Nothing was published under that version, and the tag
+  was moved as [releasing.md](releasing.md) allows.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51121661251),
+  with Python 3.11, 3.14 and 3.15.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51121661231)
+  on that commit. `libmorpheus` 0.8.0 is on PyPI.
+
+  | File | SHA-256 |
+  | --- | --- |
+  | `libmorpheus-0.8.0-py3-none-any.whl` | `a1313dd6ed95dda42543e2be9f864957bb6280647107c1cd74bd0742f20ec179` |
+  | `libmorpheus-0.8.0.tar.gz` | `c31cb7d476248c419893838df6c488ab96f2597c4ed6809660c2a334659d4be8` |
+- GitHub release: [`python-v0.8.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/python-v0.8.0),
+  published at 17:33 UTC with the two distributions PyPI serves and
+  `SHA256SUMS`.
+- Published PyPI smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51124441359).
+- Check from PyPI under CPython 3.13: the wheel installed in an empty environment
+  reports binding 0.8.0 and names Antoine Boquet as its author, and
+  `libmorpheus-setup` acquires the `v0.10.0` archive and the Alpheios data. Over
+  the data of the check from npm, it gives the same counts
+  ([release-node-0.8.0.md](release-node-0.8.0.md#publication-record)).

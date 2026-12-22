@@ -58,4 +58,31 @@ As for 0.7.1, but for the first step:
 
 ## Publication record
 
-Pending.
+- Platform qualification: [passed on `7df87b22`](https://github.com/defense-humanites/libmorpheus/actions/runs/51119169408)
+  before the tag (Linux x86_64 and aarch64 glibc, macOS arm64, Alpine x86_64 and
+  aarch64).
+- Tag: `node-v0.8.0`, created by the maintainer on 2026-12-22 on
+  `7df87b22eb8bd6a877599ffb3fa461b9bd50ee32`, the merge of this decision.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51122129923).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51122129881),
+  with the addons of the platform run above.
+- Tarball integrities on npm:
+
+  | Package | Integrity |
+  | --- | --- |
+  | `@libmorpheus/node` | `sha512-SNk/OTgAes9IUbMEQ6srrIe7rI1uejlGqahQnEMYEUhEexN+Tr7X0Pq22gB/1fSJzYQdJ2Iuoe5VJV1X64gVAg==` |
+  | `node-darwin-arm64` | `sha512-biwGArTBZsIcpG9sYShpHkLTDDoknXlAyCXuDjTbghhfQww7LtNX4PwL2ZWrnDanOd7/b2Okc3rEaZ6FyZp8QQ==` |
+  | `node-linux-arm64-gnu` | `sha512-HVcBWhRUq9t++ezVMY+XXc1zDceXbQWJuuM7O8Hlkg9E1iW30qQqMWYDKSULTQmhciouSEnOVyi5FIaArPm0gw==` |
+  | `node-linux-x64-gnu` | `sha512-sKgIE+oWOwXDDdLA95Z/Px5qYsIWNBCGN/ldaMfSXjZoBdU9KwPUaVGQGxxfPiTdqgevvQM86ePafc/+DoXfzA==` |
+- GitHub release: [`node-v0.8.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/node-v0.8.0),
+  published at 17:42 UTC with the four tarballs npm serves and `SHA256SUMS`.
+  The repository's latest release stays `v0.10.0`.
+- Published npm smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51126301852).
+- Check from npm, under Node.js 22: `@libmorpheus/node@0.8.0` installs the Linux
+  x86-64 addon, which holds no instruction above the x86-64 baseline.
+  `libmorpheus-setup` acquires the `v0.10.0` archive, and both datasets with their
+  indexes (`b3e0f813…`, `a90c1f6f…`), Perseids with `--with-gener` too. Over them:
+  - δίδωμι generates 3,322 records, καταβάλλω 6,673, λύω 2,233 and ἵημι 2,900; an
+    exhaustive request gives 3,816, 11,723, 2,305 and 2,941;
+  - ἔχω has its Ionic ἔχον without augment;
+  - *redeunt* is under `redeo`, and *rosa* has 11 forms.
