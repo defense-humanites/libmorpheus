@@ -14,9 +14,9 @@
 
 /*
  * The most spellings of one word that are tried, each with the search of its
- * enclitics, its preverbs and its j's. Made-up words could have millions. Of
- * 27,000 Latin forms in eleven ways of writing each, one with an analysis
- * takes 65 at most, and one without, 299 (VNIVSCVIVSQVEN).
+ * enclitics, its preverbs and its j's. Made-up words could have millions. The
+ * forms of the treebanks that have an analysis take 96 at most, with an
+ * enclitic added (Conuiuendumcumque); those without one, some 300.
  */
 #define MORPHEUS_SPELLING_LIMIT 1000
 

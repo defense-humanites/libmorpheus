@@ -89,6 +89,7 @@ static int IndeclWorks(gk_word *Gkword, char *keys)
 	 */
 	gk_string word_flags = {0};
 	gk_string stem_flags = {0};
+	char *odd_keys = oddkeys_of(Gkword);
 
 	set_morphflags(&word_flags,morphflags_of(Gkword));
 	set_morphflags(&stem_flags,morphflags_of(stem_gstr_of(Gkword)));
@@ -104,6 +105,11 @@ printf("keys [%s] workword [%s]\n", keys, workword ); getchar();
 	} /* else
 		ErrorMess("Forms was null!"); 
 	*/
+	/* The keys that no table knows, which GenIrregForm() leaves to us. */
+	if( oddkeys_of(Gkword) != odd_keys ) {
+		free(oddkeys_of(Gkword));
+		oddkeys_of(Gkword) = odd_keys;
+	}
 	set_gwmorphflags(Gkword,morphflags_of(&word_flags));
 	set_morphflags(stem_gstr_of(Gkword),morphflags_of(&stem_flags));
 	return(rval);
