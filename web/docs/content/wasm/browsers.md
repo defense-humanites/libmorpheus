@@ -26,9 +26,9 @@ The programs below find the package by its name, as a bundler does. **Without a 
 
 ## With a bundler
 
-The bundler puts the module among its own files, under a name of its choice, and `createMorpheus()` finds it there. Each needs a setting:
+The bundler puts the module among its own files, under a name of its choice, and `createMorpheus()` finds it there. Most need a setting:
 
-- **Vite**: the worker must be an ES module. In `vite.config.js`:
+- **Vite**, before version 8, builds a worker as an ES module only when `vite.config.js` says so:
 
   ```js no-run
   export default { worker: { format: "es" } };
@@ -41,7 +41,7 @@ The bundler puts the module among its own files, under a name of its choice, and
   ```
 
 - **Rollup**: add the plugins `@rollup/plugin-node-resolve`, with `browser: true`, and `@web/rollup-plugin-import-meta-assets`. Rollup does not build workers: give yours as an entry of its own, and its address to the page as a text, `new Worker("/worker.js", { type: "module" })`.
-- **esbuild**: build with `--external:module`. It does not follow the address of the module either: copy the two files of `node_modules/@libmorpheus/wasm/dist` among the files to serve, and call `createMorpheus({ moduleUrl: new URL("/morpheus.mjs", location.href) })`.
+- **esbuild**: give it the page and the worker as two entries, and build with `--bundle --format=esm --external:module`. It does not follow the address of the module either: copy the two files of `node_modules/@libmorpheus/wasm/dist` among the files to serve, and call `createMorpheus({ moduleUrl: new URL("/morpheus.mjs", location.href) })`.
 
 ## The worker
 
