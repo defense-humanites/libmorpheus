@@ -37,7 +37,7 @@ console.log(morpheus.version, morpheus.abiVersion);
 // → 0.10.0 2
 ```
 
-The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 280 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
+The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 280 KiB together. The package finds them on a disk, at an address, in the JSR registry, or in what [a bundler](/wasm/browsers#with-a-bundler) makes of your program. Where this is not possible, give the module yourself:
 
 | Option of `createMorpheus()` | For |
 | --- | --- |

@@ -24,7 +24,7 @@ npx libmorpheus-native --output morpheus-native-0.10.0
 ```
 
 ```sh [wasm]
-npm install --save-exact @libmorpheus/wasm@0.7.0
+npm install --save-exact @libmorpheus/wasm@0.7.1
 ```
 
 ```sh [c]
@@ -47,6 +47,10 @@ Native 0.10.0 comes with Python 0.8.0, Node.js 0.8.0, and WebAssembly 0.7.0. The
 - **In Latin**, some forms of a few compounds, such as *eripio*, lose the flag `no-comparison`, which the variants of the preverb gave them by mistake. A request without these variants gives what it gave.
 
 :in[node]{`libmorpheus-setup --dataset perseids` takes `--with-gener`, for the index of Latin.}:in[wasm]{The package has the names of the codes, in [`@libmorpheus/wasm/names`](/wasm/module-and-data#names-for-the-codes). If you copied `names.mjs` from this site, import it from there.}
+
+::: for wasm
+WebAssembly 0.7.1 corrects the module for bundlers, and changes no result: `createMorpheus()` finds `morpheus.wasm` in the production build of Vite, webpack, or Rollup, where it failed with a 404. If you copied the module among your static files for this reason, you can remove it, and `moduleUrl` with it: see [Browsers](/wasm/browsers#with-a-bundler).
+:::
 
 ## From 0.9.0 to 0.9.1
 

@@ -69,7 +69,8 @@ This tells whether the word or the program is at fault: `lo/gos` in Greek, or `r
 :::
 
 ::: for wasm
-- **404 on `morpheus.wasm`**, or a page that waits: a bundler renamed the file. [Give `moduleUrl`](/wasm/browsers#the-files-to-serve).
+- **404 on `morpheus.wasm`**: before 0.7.1, the package did not find the file that a bundler had renamed: [upgrade](/guide/upgrading). With esbuild, [give `moduleUrl`](/wasm/browsers#with-a-bundler).
+- **“Can't resolve 'module'”**, or **“Could not resolve "module"”**, from webpack or esbuild: [each needs a setting](/wasm/browsers#with-a-bundler).
 - **“Identifier … has already been declared”**: an example was added twice, or after a program that already has these names. Begin again [from a copy](/guide/getting-started#analyze-a-form) of the first program.
 :::
 
