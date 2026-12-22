@@ -49,4 +49,30 @@ As for 0.7.0:
 
 ## Publication record
 
-Pending.
+- Tag: `python-v0.7.1`, created by the maintainer on 2026-12-22 on
+  `96181d00d6fcef7ce18ddaf055b16cf9f4f1841f`, the merge of this decision,
+  together with `node-v0.7.1`.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51040003279),
+  with Python 3.11, 3.14 and 3.15.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51040003123).
+  `libmorpheus` 0.7.1 is on PyPI.
+
+  | File | SHA-256 |
+  | --- | --- |
+  | `libmorpheus-0.7.1-py3-none-any.whl` | `ef985b0cab6a65a6be6d38b829cea28280bbbec0e0e8a473fe608004acc79798` |
+  | `libmorpheus-0.7.1.tar.gz` | `84aa79bfa625de2885b3b6491017c4f13ffe14ff4ff0af7e535448b757838d44` |
+- GitHub release: [`python-v0.7.1`](https://github.com/defense-humanites/libmorpheus/releases/tag/python-v0.7.1),
+  published at 11:10 UTC with the two distributions PyPI serves and
+  `SHA256SUMS`.
+- Published PyPI smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51042521014).
+- Check from PyPI under CPython 3.13: the wheel installed in an empty
+  environment reports binding 0.7.1, and `libmorpheus-native` acquires the
+  `v0.9.1` archive. `libmorpheus-data` was not tried there, for the network of that
+  machine refuses its downloads. Over the corrected data, with both indexes:
+  - δίδωμι generates 3,317 records, καταβάλλω 6,605 and λύω 2,233; an exhaustive
+    request gives 3,811, 11,655 and 2,305;
+  - `le/gw` gives the forms of `le/gw2`, and `dico` those of `dico#1` and `dico#2`;
+  - *ferrem* is under `fero`, and *redeunt* under `redeo`;
+  - the first verses of the Iliad and of the Aeneid are scanned rightly;
+  - a made-up Latin word of 28 bytes takes 0.02 s;
+  - `tense=2**32` raises `ValueError`.
