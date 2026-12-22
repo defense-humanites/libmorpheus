@@ -308,11 +308,12 @@ more of the preverb variants; and, on an exhaustive request, all the rest
 records instead of 180,521, under the same 106,590 keys; 18,735 of the prepared
 records have the key `other_rule`.
 
-Over the lemmas of the index, and the 18,962 other names of the list of compounds:
+Over the lemmas of the index, without its 509 reserved keys, and the 18,963 other
+names of the list of compounds:
 
 | Forms | Before | Default | Exhaustive |
 | --- | ---: | ---: | ---: |
-| Lemmas | 23.1 million | 28.0 million | 37.4 million |
+| Lemmas | 23.1 million | 26.6 million | 34.7 million |
 | Compounds | 56.4 million | 83.4 million | 150.6 million |
 
 No request for these names fails. The largest results are the compounds of

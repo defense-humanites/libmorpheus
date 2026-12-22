@@ -143,8 +143,8 @@ Generation has no text, and would return every form that analysis is ready to
 read: the exhaustive request gives ἀπδίδωμι and συμββάλλω, which no Greek wrote.
 It serves to invert analysis, as for a form-to-lemma table, and to test it.
 The exhaustive request has every form of the default, in each of its dialects, so
-that a filter never finds less with it. It also returns, and the default leaves
-out:
+that a filter never finds less with it: the default may lack a dialect that a form
+has only by what it leaves out. The exhaustive request also returns:
 
 - the forms of [mixed dialects](#mixed-dialects);
 - those made by a rule of derivation that may be another verb's: νομίξω beside
@@ -167,9 +167,9 @@ dialect and usage flags of the stem data, not attestations. A form's dialects
 are those that its preverb, augment, stem and ending all allow, the parts that
 name no dialect aside; a form whose parts name none is dialect-neutral.
 
-The same reading may come in several records, each with its own dialects: the
-unaugmented ἔγραψα is epic by one rule, and Homeric and Ionic by another. A list
-for readers should unite them.
+The same reading may come in several records, some of them identical, others in
+other dialects: the unaugmented ἔγραψα is epic by one rule, and Homeric and Ionic
+by another. A list for readers should unite them.
 
 A filter of dialect keeps the neutral forms. It is only as good as the labels of
 the data, where a form without a label is not always a common one: for Attic,

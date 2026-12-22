@@ -49,7 +49,7 @@ the corpus.
   paradigms of the 700 grow by 0.2 % in all.
 - A request for a dialect no longer misses a form that another variant gave first
   in other dialects. With `ionic`, there was no unaugmented ἔχον or ἔγραψα, which
-  came as epic alone. Without options, such a form now comes once more, with its
+  came as epic alone. Without options, such a form now comes again, with its
   other dialects, most often Homeric and Ionic: 0.05 % more records over the
   lemmas of the index, and 0.18 % over the listed compounds, of which 4,214 in
   18,963 change. None loses a record. καταβάλλω has 6,673 instead of 6,605, and

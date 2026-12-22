@@ -71,6 +71,9 @@ IN_IONIC = [
     ('gra/fw', 'gra^/ya', 'unaugmented'),
     ('ba/llw', 'beblh/kein', 'unaugmented'),
 ]
+# A verb whose variants give forms without a dialect after others with one, and
+# the same forms many times: a Doric form, and how many records come in all.
+NEUTRAL = ('a)norqo/w', 'h)nw/rqoun', 2075)
 # Spellings that analysis tolerates, and that no request returns.
 TOLERATED = {'tis': 'ti/na tou= tw=|', 'su=kon': 'cu=kon', 'proei=pon': 'prou)i=pon'}
 COMPOUNDS = 'a)podi/dwmi sumba/llw sunepiti/qhmi proba/llw'.split()
@@ -155,6 +158,12 @@ with m.Library(library_path) as library, library.context(root, m.Language.GREEK)
             check(any(form.surface == surface and flag in form.morph_flags
                       for form in context.generate(lemma, options)),
                   f'{lemma} does not give {surface} in Ionic (exhaustive: {request.exhaustive})')
+
+    lemma, surface, count = NEUTRAL
+    doric = context.generate(lemma, m.GenerationOptions(dialect=m.Dialect.DORIC))
+    check(any(form.surface == surface for form in doric), f'{lemma} does not give {surface} in Doric')
+    records = len(context.generate_raw(lemma))
+    check(records == count, f'{lemma} has {records} records, not {count}')
 
     names = []
     with open(source / 'stemlib/Greek/stemsrc/lemlist', encoding='latin-1') as lines:
