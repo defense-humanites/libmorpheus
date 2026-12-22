@@ -146,6 +146,67 @@ Node.js one in 0.10.0. From 0.1.0 to 0.10.0, the analyses of Thucydides 1 go fro
 
 This comparison is no release evidence, and no threshold depends on it.
 
+## Comparing the bindings
+
+The Python and WebAssembly rows of `compare.mjs`, described below, are optional, and
+the release reports do not have them.
+[`bench/compare-bindings.py`](../bench/compare-bindings.py) measures the three
+packages of one version together, on Linux or on an Apple Silicon Mac:
+
+```sh
+python3 bench/compare-bindings.py --rounds 5 --output bindings.json
+```
+
+It needs Node.js with npm, and Python 3.11 or later, the one that runs it being the
+one that is measured. From npm, it installs the packages of the versions that this
+tree declares, which acquire the native library and the corrected Alpheios data; it
+then runs `compare.mjs` on the 24 words, a hundred times over, and on the distinct
+forms of Thucydides, once after a warm-up. The JavaScript and Python sources of the
+bindings are those of this tree: run it from a commit where they are the published
+ones. The report has the median of the rounds, and every sample.
+
+**It stops if one engine returns more records than another**, since they would not do
+the same work. This happened: the harness asks for `StrictCase` in Node.js and Python,
+and left the default in WebAssembly, which was the same until version 0.4.0 of the
+package. Capitalized words were then read once more in WebAssembly alone. The harness
+now asks for it everywhere. No retained report is concerned, since those with
+WebAssembly rows are of 0.4.5 and 0.4.6, whose counts are equal.
+
+The report of 0.10.0 is retained at
+[`bench/comparisons/bindings-0.10.0-linux-x86_64.json`](../bench/comparisons/bindings-0.10.0-linux-x86_64.json):
+native 0.10.0, Node.js and Python 0.8.0, WebAssembly 0.7.0, on 2026-12-22, on a
+virtual Linux server with two processors.
+
+| 24 words of the test corpus, words a second | 1 context | 2 contexts |
+| --- | ---: | ---: |
+| Node.js | 6,117 | 8,733 |
+| Python | 7,184 | 11,125 |
+| WebAssembly, data in memory | 3,589 | 6,240 |
+| WebAssembly, mounted directory | 3,519 | 5,849 |
+| `cruncher` | 9,005 |  |
+
+| Generation of `lo/gos`, ms | 1 context | 2 contexts |
+| --- | ---: | ---: |
+| Node.js | 0.10 | 0.06 |
+| Python | 0.15 | 0.13 |
+| WebAssembly, data in memory | 0.30 | 0.13 |
+| WebAssembly, mounted directory | 0.20 | 0.13 |
+
+| Generation of `i(/hmi`, ms | 1 context | 2 contexts |
+| --- | ---: | ---: |
+| Node.js | 8.26 | 5.21 |
+| Python | 19.37 | 15.00 |
+| WebAssembly, data in memory | 19.07 | 10.90 |
+| WebAssembly, mounted directory | 17.09 | 10.73 |
+
+| Thucydides, each distinct form once, words a second | 1 context | 2 contexts |
+| --- | ---: | ---: |
+| Node.js | 3,865 | 5,747 |
+| Python | 4,592 | 8,395 |
+| WebAssembly, data in memory | 2,837 | 5,505 |
+| WebAssembly, mounted directory | 2,709 | 5,282 |
+| `cruncher` | 5,334 |  |
+
 ## Python binding rows
 
 Setting `MORPHEUS_PYTHON` to a Python 3.11 or later interpreter adds the

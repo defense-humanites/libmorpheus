@@ -828,6 +828,9 @@ if(BUILD_TESTING AND MORPHEUS_BUILD_STEMLIB_TOOLS)
   add_test(NAME compare_releases
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/compare-releases.py)
+  add_test(NAME compare_bindings
+    COMMAND ${Python3_EXECUTABLE}
+      ${PROJECT_SOURCE_DIR}/test/compare-bindings.py)
   add_test(NAME diagnose_latin_coverage_gaps
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/diagnose-latin-coverage-gaps.py)

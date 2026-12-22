@@ -667,7 +667,7 @@ async function benchmarkWasmCold(shared, dataMode, words, samples) {
       });
       const context = morpheus.open({ stemlib: root, language: MorpheusLanguage.Greek });
       try {
-        results += context.analyze(words[sample % words.length]).length;
+        results += context.analyze(words[sample % words.length], { strictCase: true }).length;
       } finally {
         context.close();
       }
