@@ -29,20 +29,25 @@ concurrency:
 
 jobs:
   published-npm-smoke:
+    # A pull request from a fork can bring a workflow of the same name, and this
+    # job runs scripts of that commit: accept only the runs of this repository,
+    # and none of a pull request.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     name: Install runtime and data from public endpoints
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Check out smoke-test source
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
 

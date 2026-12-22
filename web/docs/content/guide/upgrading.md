@@ -14,28 +14,37 @@ A new version may correct an analysis, and so change your results without an err
 Ask for an exact version, so that your results change only when you decide it.:in[python node]{ Then acquire the native library that this version declares:}:in[c]{ Extract its archive in a new directory:}
 
 ```sh [python]
-pip install libmorpheus==0.7.0
-libmorpheus-native --output morpheus-native-0.9.0
+pip install libmorpheus==0.7.1
+libmorpheus-native --output morpheus-native-0.9.1
 ```
 
 ```sh [node]
-npm install --save-exact @libmorpheus/node@0.7.0
-npx libmorpheus-native --output morpheus-native-0.9.0
+npm install --save-exact @libmorpheus/node@0.7.1
+npx libmorpheus-native --output morpheus-native-0.9.1
 ```
 
 ```sh [wasm]
-npm install --save-exact @libmorpheus/wasm@0.6.0
+npm install --save-exact @libmorpheus/wasm@0.6.1
 ```
 
 ```sh [c]
 # As in Getting started, with the archive of the new release
-mkdir morpheus-native-0.9.0
-tar -xzf libmorpheus-0.9.0-Linux-x86_64-glibc.tar.gz \
-  --strip-components=1 -C morpheus-native-0.9.0
+mkdir morpheus-native-0.9.1
+tar -xzf libmorpheus-0.9.1-Linux-x86_64-glibc.tar.gz \
+  --strip-components=1 -C morpheus-native-0.9.1
 ```
 
 - **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library works with the new one without being compiled again, as long as the ABI is the same. But one linked with `-rpath`, as [Install and link](/c/install-and-link#with-pkg-config) does, looks in the directory that it was given: put the new library there, in place of the old one, or link the program again.}
-- **The data.** Those that you have still work, but **acquire them again** to have their [corrections](/guide/stem-data#corrections), which are new in this version, in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
+- **The data.** Those that you have still work, but if you acquired them before 0.9.0, **acquire them again** to have their [corrections](/guide/stem-data#corrections), in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
+
+## From 0.9.0 to 0.9.1
+
+Native 0.9.1 comes with Python 0.7.1, Node.js 0.7.1, and WebAssembly 0.6.1. The analyses of real words and the generated forms do not change, nor do the data. **Upgrade if you analyze Latin words from anyone**, or on an x86-64 computer without AVX2:
+
+- **A short made-up Latin word** could keep the analyzer busy for seconds, or minutes. The library now tries 1,000 spellings of a word at most, and gives the analyses that it has found by then, usually none. Still limit the length of the texts that you scan: 4,096 bytes of such words take about half a minute.
+- **The Linux x86-64 library** runs on every x86-64 processor again. From 0.4.4 to 0.9.0, it stopped with an illegal instruction on those without AVX2.
+- **The Python and Node.js packages** know the native archives that they install by their SHA-256, and no longer trust the checksum published beside them.
+- **Values that no code can be**, as `2**32` for a tense in Python, or flags of `1n << 64n` in WebAssembly, are refused. They were ignored, or read as another value.
 
 ## From 0.8.0 to 0.9.0
 
