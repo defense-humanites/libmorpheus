@@ -11,6 +11,8 @@ the corpus.
 
 ### Changed
 
+- WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
+  bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
   (`docs/release-python-0.8.0.md`) declare native release 0.10.0 instead of 0.9.1,
   and so are faster and have its corrections of dialects and paradigms. C ABI 2 and
