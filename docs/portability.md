@@ -41,6 +41,15 @@ extracted, and consumed through both its installed CMake package and its
 dependencies. macOS qualification checks the Mach-O architecture, install
 name, absence of workspace paths, and the macOS 11.0 deployment target.
 
+The Linux x86-64 binaries target the x86-64 baseline, not a later level such as
+x86-64-v3, which needs AVX2. The compiler decides it, and that of a recent
+Ubuntu may target x86-64-v3 by default: the package job therefore names its
+runner, and `test/x86-64-baseline.sh` refuses a library, a program, or an addon
+that holds later instructions or is marked as needing them. It then runs the
+packaged `cruncher` and `scando` under `qemu-user`, on a processor that has the
+baseline alone, and requires the output of the runner's own processor. The
+releases 0.4.4 to 0.9.0 were built for x86-64-v3.
+
 ## Stemlib binary contract
 
 The compiled stemlib is a versioned data dependency, not a native executable.

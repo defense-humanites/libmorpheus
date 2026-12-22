@@ -189,15 +189,8 @@ for lemma in "dico", "affero":
 # → affe^rt affero False
 ```
 
-```js [node]
-import {
-  MorpheusLanguage,
-  MorpheusMood,
-  MorpheusNumber,
-  MorpheusPerson,
-  MorpheusTense,
-  MorpheusVoice,
-} from "@libmorpheus/node";
+```js [node] goes-on
+import { MorpheusNumber, MorpheusPerson } from "@libmorpheus/node";
 
 const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 const third = {
@@ -220,8 +213,6 @@ for (const lemma of ["dico", "affero"]) {
 ```
 
 ```js [wasm]
-import { MorpheusLanguage } from "@libmorpheus/wasm";
-
 const latin = morpheus.open({
   stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
   language: MorpheusLanguage.Latin,
@@ -365,7 +356,7 @@ No request returns what analysis only tolerates in a text: a crasis, an iota ads
 
 ## All that analysis recognizes
 
-Analysis reads more than generation gives by default, since a text has chosen the form for it. :n[exhaustive / exhaustive / exhaustive / MORPHEUS_GENERATION_EXHAUSTIVE] asks for all that analysis recognizes of a Greek lemma by a preverb, a stem, and an ending. It adds:
+Analysis reads more than generation gives by default, since a text has chosen the form for it. :n[exhaustive / exhaustive / exhaustive / MORPHEUS_GENERATION_EXHAUSTIVE] asks for all that analysis recognizes of a Greek lemma by a preverb, a stem, and an ending, but for [one kind of compound forms](#known-limits). It adds:
 
 - the forms of **mixed dialects**, whose parts name dialects with nothing in common;
 - those of a rule that may be another verb's: νομίξω beside νομίσω, after στηρίξω;
@@ -395,15 +386,7 @@ for form in greek.generate("lu/w", everything):
 # → lu^/omes doric epic True
 ```
 
-```js [node]
-import {
-  MorpheusMood,
-  MorpheusNumber,
-  MorpheusPerson,
-  MorpheusTense,
-  MorpheusVoice,
-} from "@libmorpheus/node";
-
+```js [node] goes-on
 const everything = {
   person: MorpheusPerson.First,
   number: MorpheusNumber.Plural,
@@ -422,10 +405,8 @@ for (const form of await greek.generate("lu/w", everything)) {
 // → lu^/omes doric epic true
 ```
 
-```js [wasm]
+```js [wasm] goes-on
 const MIXED_DIALECTS = 84;
-const hasFlag = ({ morphFlags }, flag) =>
-  (morphFlags[flag >> 3] & (1 << (flag & 7))) !== 0;
 
 // First person, plural, present, indicative, active
 const everything = {
@@ -481,5 +462,7 @@ The default gives the first three. The last joins a stem that the data give to e
 Of the words of the Perseus treebank (AGDT 2.1) whose lemma generation knows, 98.7 % are among the forms that it gives that lemma by default, and 98.8 % with an exhaustive request. Most of the others are another word for the data, as εἶπον, which is no form of λέγω, or a crasis, as κἀγώ. In the other direction, 99.9 % of the forms of 1,500 lemmas, and 97.6 % of those of 120 compounds, analyze back to their lemma with the same tense and mood.
 
 In Latin, generation gives every reading that analysis gives the words of seven annotated corpora, but for 7 of 233,718, and analysis reads back 99.97 % of the 5.4 million forms of the lexicon.
+
+**The forms of ἀμφι- elided before the augment are never given**, even by an exhaustive request: ἀμφικαλύπτω gives ἀμφιεκάλυψε, and not ἀμφεκάλυψε, which Homer has and analysis reads. [Compound verbs](/guide/compound-verbs#variants-of-the-preverb) has the other cases.
 
 The verbal adjective in -τός is a lemma of its own, and is not among the forms of its verb. The contract of generation describes every case, for [Greek](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#greek-lemma-generation) and for [Latin](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#latin-lemma-generation), and the measurements, for [Greek](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#measures) and for [Latin](https://github.com/defense-humanites/libmorpheus/blob/main/docs/gener-latin.md#measures), say how these figures were obtained.

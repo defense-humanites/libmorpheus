@@ -60,10 +60,10 @@ Test the status, not the message, whose words may change. An unknown form or lem
 
 | Status | Meaning, and what to do |
 | --- | --- |
-| :n[Status.INVALID_ARGUMENT / MorpheusStatus.InvalidArgument / MORPHEUS_INVALID_ARGUMENT] | An empty form, a NUL character, an unknown option, or an option that the language does not have, such as a Greek dialect for Latin. A generation asked of an Italian context also gives this status, as does one that asks for the dual while leaving the duals out. |
+| :n[Status.INVALID_ARGUMENT / MorpheusStatus.InvalidArgument / MORPHEUS_INVALID_ARGUMENT] | An empty form, a NUL character, an unknown option, or an option that the language does not have, such as a Greek dialect for Latin. A generation asked of an Italian context also gives this status, as does one that asks for the dual while leaving the duals out, and a scansion of a text in Greek script. |
 | :n[Status.ABI_MISMATCH / MorpheusStatus.AbiMismatch / MORPHEUS_ABI_MISMATCH] | The program and the native library do not have the same ABI: acquire the release that the package declares. In C, a structure given without its version or its size also gives this status. |
 | :n[Status.NO_MEMORY / MorpheusStatus.NoMemory / MORPHEUS_NO_MEMORY] | Memory is exhausted. |
-| :n[Status.INPUT_TOO_LONG / MorpheusStatus.InputTooLong / MORPHEUS_INPUT_TOO_LONG] | The form or the lemma is longer than 59 bytes, or the path of the stem library than 511. A text was perhaps given whole: give one word at a time. |
+| :n[Status.INPUT_TOO_LONG / MorpheusStatus.InputTooLong / MORPHEUS_INPUT_TOO_LONG] | The form or the lemma is longer than 59 bytes, or the path of the stem library than 511. A text was perhaps given whole: give one word at a time. A scansion takes a whole text, of 4,096 bytes at most. |
 | :n[Status.OUT_OF_RANGE / MorpheusStatus.OutOfRange / MORPHEUS_OUT_OF_RANGE] | A result has no record at this index. Only a C program can meet it. |
 | :n[Status.INTERNAL_ERROR / MorpheusStatus.InternalError / MORPHEUS_INTERNAL_ERROR] | The engine failed. A missing file of the data is the first cause to look for, when the files were copied by hand or are loaded in WebAssembly: give the library [the whole set](/wasm/module-and-data#the-files). Otherwise, [report it](https://github.com/defense-humanites/libmorpheus/issues) with the form. |
 | :n[Status.BUFFER_TOO_SMALL / MorpheusStatus.BufferTooSmall / MORPHEUS_BUFFER_TOO_SMALL] | The memory given for a record is too small. Only a C program can meet it. |

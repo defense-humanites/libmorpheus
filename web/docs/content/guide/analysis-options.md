@@ -82,9 +82,7 @@ print([a.lemma for a in loose])
 # → ['lo/gos']
 ```
 
-```js [node]
-import { MorpheusOption } from "@libmorpheus/node";
-
+```js [node] goes-on
 console.log((await greek.analyze("logos")).length);
 const loose = await greek.analyze("logos", MorpheusOption.IgnoreAccents);
 console.log(loose.map((a) => a.lemma));

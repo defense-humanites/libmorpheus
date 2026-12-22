@@ -6,7 +6,7 @@ description: "How Morpheus names a compound verb, listed or not, how to generate
 
 # Compound verbs
 
-The stem library holds simple verbs, with few compounds. Analysis removes the preverb from the form, analyzes the rest, then names the compound; generation starts from that name. This page explains the names, and the variants of the preverbs.
+The stem library holds simple verbs, with few compounds. Analysis removes the [preverb](/guide/glossary#preverb) from the form, analyzes the rest, then names the compound; generation starts from that name. This page explains the names, and the variants of the preverbs.
 
 ## The name of a compound
 
@@ -138,4 +138,4 @@ In a compound of several preverbs, ἐς, ξυν-, ποτι-, and the like may s
 
 The [exhaustive option](/guide/generation#all-that-analysis-recognizes) adds the variants that analysis finds whatever the verb: ἀπ- cut before any consonant (ἀπδίδωμι), the preverb kept whole (συνβάλλω, flagged `raw-preverb`), and a consonant doubled after it (συμββάλλω, `doubled-consonant`). Homer has some of these forms, as ἐπιήνδανε; most are in no text.
 
-Two variants that analysis reads are not generated: the dissimilated ἀμπ-, as in ἀμπέχω, and the elided ἀμφ-, ἀντ-, περ-, and προτ- where the engine would keep the vowel. ἀμφέλυσε is thus analyzed, but not generated: its lemma gives ἀμφιέλυσε. The ordinary elision, as in ἀπέδωκε, is generated. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.
+Two variants that analysis reads are not generated: the dissimilated ἀμπ-, as in ἀμπέχω, and the elided ἀμφ-, ἀντ-, περ-, and προτ- where the engine would keep the vowel. This leaves out common forms of the verbs in ἀμφι-: ἀμφεκάλυψε, which Homer has, is analyzed under ἀμφικαλύπτω, but not generated, and its lemma gives ἀμφιεκάλυψε, [an error to correct](https://github.com/defense-humanites/libmorpheus/issues/243). The ordinary elision, as in ἀπέδωκε, is generated. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.
