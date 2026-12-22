@@ -55,8 +55,8 @@ downloads what it does not contain, the native library and the stems and endings
 that it reads, verifies them, and writes them to `morpheus-native` and
 `morpheus-data`. `--with-gener` prepares the index that generation needs.
 
-`alpheios` is for Greek. For Latin alone, from version 0.8.0, write `perseids` in
-its place, and open `morpheus-data` as Latin. For both languages, acquire the other dataset beside the
+`alpheios` is for Greek. For Latin alone, write `perseids` in its place, and open
+`morpheus-data` as Latin. For both languages, acquire the other dataset beside the
 first, with its index:
 
 ```sh
@@ -64,8 +64,8 @@ npx libmorpheus-data --dataset perseids --languages lat --with-gener \
   --output ./latin-data
 ```
 
-Binding `0.7.1` currently
-acquires native runtime `0.9.1`, which is published for Linux (x86-64 and
+Binding `0.8.0` currently
+acquires native runtime `0.10.0`, which is published for Linux (x86-64 and
 aarch64, with glibc) and macOS on Apple Silicon.
 
 ## Examples

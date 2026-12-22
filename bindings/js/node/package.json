@@ -1,6 +1,6 @@
 {
   "name": "@libmorpheus/node",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Node.js binding for the libmorpheus morphological analyzer",
   "type": "module",
   "types": "./index.d.ts",
@@ -62,9 +62,9 @@
     "@libmorpheus/data": "0.5.0"
   },
   "optionalDependencies": {
-    "@libmorpheus/node-darwin-arm64": "0.7.1",
-    "@libmorpheus/node-linux-arm64-gnu": "0.7.1",
-    "@libmorpheus/node-linux-x64-gnu": "0.7.1"
+    "@libmorpheus/node-darwin-arm64": "0.8.0",
+    "@libmorpheus/node-linux-arm64-gnu": "0.8.0",
+    "@libmorpheus/node-linux-x64-gnu": "0.8.0"
   },
   "scripts": {
     "test": "node --test test/*.test.js"
