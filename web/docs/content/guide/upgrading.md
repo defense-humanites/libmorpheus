@@ -11,20 +11,20 @@ A new version may correct an analysis, and so change your results without an err
 
 ## Go to a new version
 
-Ask for an exact version, so that your results change only when you decide it.:in[python node]{ Then acquire the native library that this version declares:}:in[c]{ Extract its archive in a new directory:}
+**A minor version may change your results, and a patch version is not meant to**. From 0.8.0, for example, go to 0.8.1 as soon as it is out, and to 0.9.0 when you can compare your results.:in[python node wasm]{ These commands install the last patch of a minor version.}:in[python node]{ Then acquire the native library that the package declares:}:in[c]{ Extract the archive in a new directory:}
 
 ```sh [python]
-pip install libmorpheus==0.8.0
+pip install --upgrade "libmorpheus~=0.8.0"
 libmorpheus-native --output morpheus-native-0.10.0
 ```
 
 ```sh [node]
-npm install --save-exact @libmorpheus/node@0.8.0
+npm install @libmorpheus/node@0.8
 npx libmorpheus-native --output morpheus-native-0.10.0
 ```
 
 ```sh [wasm]
-npm install --save-exact @libmorpheus/wasm@0.7.1
+npm install @libmorpheus/wasm@0.7
 ```
 
 ```sh [c]
@@ -34,8 +34,14 @@ tar -xzf libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz \
   --strip-components=1 -C morpheus-native-0.10.0
 ```
 
-- **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library works with the new one without being compiled again, as long as the ABI is the same. But one linked with `-rpath`, as [Install and link](/c/install-and-link#with-pkg-config) does, looks in the directory that it was given: put the new library there, in place of the old one, or link the program again.}
+::: for node wasm
+npm writes `^0.8.0`, for example, in `package.json`. Before 1.0.0, this stands for the patches of 0.8 alone, which `npm update` then installs: you need no option to stay clear of 0.9.0.
+:::
+
+- **The library.**:in[python node]{ Upgrading the package, even to a patch, does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library works with the new one without being compiled again, as long as the ABI is the same. But one linked with `-rpath`, as [Install and link](/c/install-and-link#with-pkg-config) does, looks in the directory that it was given: put the new library there, in place of the old one, or link the program again.}
 - **The data.** Those that you have still work, but if you acquired them before 0.9.0, **acquire them again** to have their [corrections](/guide/stem-data#corrections), in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
+
+**To obtain the same results again**, for a publication or a test, keep the exact versions, patches included:in[python]{: `pip freeze` lists them for a `requirements.txt`}:in[node wasm]{: `package-lock.json` has them, and `npm ci` installs them}, with [the receipts](/guide/publish-your-results) of the library and of the data.
 
 ## From 0.9.1 to 0.10.0
 
