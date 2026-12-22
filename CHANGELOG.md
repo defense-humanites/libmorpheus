@@ -9,31 +9,26 @@ the corpus.
 
 ## [Unreleased]
 
-### Fixed
+## [0.9.1] - 2026-12-22
 
-- The Linux x86-64 library, `cruncher`, `scando`, and the Node.js addon run on
-  every x86-64 processor again. From 0.4.4 to 0.9.0, they were built by a
-  compiler that targets x86-64-v3 unless told otherwise, and stopped with an
-  illegal instruction, or did not start, on a processor without AVX2 (#242).
-  They are now built on a runner whose compiler targets the baseline, and the
-  release is refused if one of them needs more. Results and speed are unchanged.
+Target project version: **0.9.1**. C ABI: **2**. Shared-library SONAME: **1**.
 
-### Changed
-
-- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
-  0.7.0 (`docs/release-python-0.7.0.md`) declare native release 0.9.0
-  instead of 0.8.0, and add `scan()` and the option `exhaustive` (see 0.9.0
-  below). Their commands acquire the Latin data with the corrections of
-  `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
-  the Latin index with `--gener-index`. C ABI 2 does not change.
+This native release corrects 0.9.0. A short Latin word can no longer keep the
+analyzer busy for minutes, and the Linux x86-64 package runs again on processors
+without AVX2. The analyses of real words do not change, nor do the C ABI and the
+data. It is the release WebAssembly binding 0.6.1 is compiled from and declares.
+The binding releases published since 0.9.0 (Node.js 0.7.0 and Python 0.7.0) are
+listed below; both bindings declare this release in their next versions, 0.7.1,
+which also bring the changes that concern them.
 
 ### Security
 
-- The Node.js and Python packages carry the SHA-256 of the native archives that
-  they install. They compared an archive with the checksum published beside it,
-  so that whoever could replace one in the GitHub release could replace both. The
-  `.sha256` file is no longer downloaded. Whatever the archive says, only the
-  owner of an installed file may write to it.
+- From their next versions, 0.7.1, the Node.js and Python packages carry the
+  SHA-256 of the native archives that they install. Up to 0.7.0, they compare an
+  archive with the checksum published beside it, so that whoever could replace one
+  in the GitHub release could replace both. The `.sha256` file is no longer
+  downloaded. Whatever the archive says, only the owner of an installed file may
+  write to it.
 - `fetchStemlib()` and `writeStemlib()` in WebAssembly refuse a path that leaves
   the root of the data (`..`, a backslash), and `fetchStemlib()` one that leaves
   the given address (`https://…`, `//…`, `/…`). A query in that address is left
@@ -43,17 +38,24 @@ the corpus.
 ### Fixed
 
 - **A short made-up Latin word no longer keeps the analyzer busy for seconds, or
-  minutes.** `iuiuiuiuiuiuiuiunnnnnnnnnnnn`, 28 bytes, took 3 seconds, and one
-  of 59 bytes several minutes, during which nothing could stop it;
-  `morpheus_scan()` reads each word of a verse in the same way. The limit that
-  0.7.0 set (#142) was on the *i* read as *j* alone, while the other spellings
-  still multiplied. No more than 1,000 spellings of a word are now tried. A word
-  that reaches the limit keeps the analyses found so far, usually none. The words
-  with an analysis that were tried need about a hundred at most, and the analyses
-  of 27,409 Latin forms, in seven ways of writing each, do not change. A service
-  that analyzes Latin words from anyone should upgrade, and still limit the length
-  of its texts: 4,096 bytes of such words, scanned without a meter, take half a
+  minutes.** `iuiuiuiuiuiuiuiunnnnnnnnnnnn`, 28 bytes, took 3 seconds, and one of
+  59 bytes several minutes, during which nothing could stop it; `morpheus_scan()`
+  reads each word of a verse in the same way. The limit that 0.7.0 set (#142) was
+  on the *i* read as *j* alone, while the other spellings still multiplied. No
+  more than 1,000 spellings of a word are now tried. A word that reaches the limit
+  keeps the analyses found so far, usually none. The words with an analysis that
+  were tried need about a hundred at most, and the analyses of 27,409 Latin forms
+  do not change, in capitals or with *que* or *cumque* either. A service that
+  analyzes Latin words from anyone should upgrade, and still limit the length of
+  its texts: 4,096 bytes of such words, scanned without a meter, take half a
   minute.
+- The Linux x86-64 library, `cruncher` and `scando` run on every x86-64 processor
+  again, as will the Node.js addon from 0.7.1. From 0.4.4 to 0.9.0, they were
+  built by a compiler that targets x86-64-v3 unless told otherwise, and stopped
+  with an illegal instruction, or did not start, on a processor without AVX2
+  (#242). They are now built on a runner whose compiler targets the baseline, and
+  the release is refused if one of them needs more. Results and speed are
+  unchanged.
 - A field of 80 bytes or more in an index of stems, `steminds/nomind` or `vbind`,
   was written past its buffer: by up to two bytes, or, in an irregular verb form,
   by the whole of its length. The distributed data have none over 37 bytes: only
@@ -68,19 +70,29 @@ the corpus.
 - `cruncher -P -e` no longer gives a word without inflection, such as an adverb,
   the number, gender and case of the word before it. The flag
   `MORPHEUS_COMPAT_ENDING_INDEX` had the same fault.
-- The types of the Node.js package accept several values of a filter that is a
-  mask, as the library does: `MorpheusGender.Masculine | MorpheusGender.Neuter`
-  was a TypeScript error. The fields are `dialect`, `geographicRegion`, `gender`,
-  `grammaticalCase` and `voice`.
-- Values that no code can be are refused instead of being read as another one. In
-  Python `tense=2**32` was no filter, `tense=1.9` was the present, and a language
-  of `2**32` was Greek, as `NaN` was in Node.js; in WebAssembly the options
-  `1n << 64n`, or the flags `2 ** 32` of `analyzeCompat()`, were none. Python raises
-  `TypeError` or `ValueError`, Node.js `TypeError` and WebAssembly `RangeError`. In
-  Python, a number given as a string or a float is no longer accepted.
-- A download that stops halfway says so in Python, with `AcquisitionError`. It was
-  a checksum mismatch, or `IncompleteRead`, which ended the commands with a
-  traceback.
+- From 0.7.1, the types of the Node.js package accept several values of a filter
+  that is a mask, as the library does: `MorpheusGender.Masculine |
+  MorpheusGender.Neuter` was a TypeScript error. The fields are `dialect`,
+  `geographicRegion`, `gender`, `grammaticalCase` and `voice`.
+- Values that no code can be are refused instead of being read as another one, in
+  WebAssembly 0.6.1, and in Node.js and Python from 0.7.1. In Python `tense=2**32`
+  was no filter, `tense=1.9` was the present, and a language of `2**32` was Greek,
+  as `NaN` was in Node.js; in WebAssembly the options `1n << 64n`, or the flags `2
+  ** 32` of `analyzeCompat()`, were none. Python raises `TypeError` or
+  `ValueError`, Node.js `TypeError` and WebAssembly `RangeError`. In Python, a
+  number given as a string or a float is no longer accepted.
+- A download that stops halfway says so in Python from 0.7.1, with
+  `AcquisitionError`. It was a checksum mismatch, or `IncompleteRead`, which ended
+  the commands with a traceback.
+
+### Changed
+
+- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding 0.7.0
+  (`docs/release-python-0.7.0.md`) declare native release 0.9.0 instead of 0.8.0,
+  and add `scan()` and the option `exhaustive` (see 0.9.0 below). Their commands
+  acquire the Latin data with the corrections of `@libmorpheus/data` 0.5.0, which
+  Node.js pins, and the Python command installs the Latin index with
+  `--gener-index`. C ABI 2 does not change.
 
 ## [0.9.0] - 2026-12-21
 
