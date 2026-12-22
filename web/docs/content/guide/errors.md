@@ -73,15 +73,15 @@ Test the status, not the message, whose words may change. An unknown form or lem
 ## Other errors
 
 ::: for python
-A context or a library used after it is closed raises `RuntimeError`. A form that contains a NUL character, or a limit out of range, raises `ValueError`, and a form that is not a string `AttributeError`. The commands raise `AcquisitionError` when a download or a verification fails, and remove what they had written.
+A context or a library used after it is closed raises `RuntimeError`. A form that contains a NUL character, or a limit or a value out of range, as `tense=2**32`, raises `ValueError`, and a form that is not a string `AttributeError`. A value that is not a whole number, as `tense=1.9`, raises `TypeError`. The commands raise `AcquisitionError` when a download or a verification fails, and remove what they had written.
 :::
 
 ::: for node
-A context used after it is closed rejects with an `Error`, as does a form that is not a string. Filters of the wrong type give a `TypeError`, and a limit out of range a `RangeError`.
+A context used after it is closed rejects with an `Error`, as does a form that is not a string. Filters of the wrong type give a `TypeError`, as does a language such as `NaN`, and a limit out of range a `RangeError`.
 :::
 
 ::: for wasm
-A context used after it is closed throws a `MorpheusError`. An argument of the wrong type throws a `TypeError`, and a limit out of range a `RangeError`.
+A context used after it is closed throws a `MorpheusError`. An argument of the wrong type throws a `TypeError`, and a limit or flags out of range a `RangeError`. A path of the data that leaves their root throws an `Error`.
 :::
 
 ::: for c
