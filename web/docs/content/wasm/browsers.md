@@ -15,6 +15,7 @@ To serve a stem library is to redistribute it. Read [Licensing](/reference/licen
 ## The files to serve
 
 ```sh
+mkdir -p public
 npx @libmorpheus/data --dataset perseids --languages lat \
   --subset runtime --manifest --output ./public/latin
 cp node_modules/@libmorpheus/wasm/dist/morpheus.* ./public/
@@ -50,9 +51,12 @@ const ready = (async () => {
 })();
 
 addEventListener("message", async ({ data: { id, form } }) => {
-  const latin = await ready;
-  const analyses = latin.analyze(form);
-  postMessage({ id, analyses });
+  try {
+    const latin = await ready;
+    postMessage({ id, analyses: latin.analyze(form) });
+  } catch (error) {
+    postMessage({ id, error: error.message });
+  }
 });
 ```
 
@@ -65,23 +69,30 @@ const worker = new Worker(new URL("./worker.js", import.meta.url), {
 const pending = new Map();
 let last = 0;
 
-worker.addEventListener("message", ({ data: { id, analyses } }) => {
-  pending.get(id)(analyses);
-  pending.delete(id);
+worker.addEventListener("message", ({ data }) => {
+  const { resolve, reject } = pending.get(data.id);
+  pending.delete(data.id);
+  if (data.error === undefined) resolve(data.analyses);
+  else reject(new Error(data.error));
 });
 
 function analyze(form) {
-  const { promise, resolve } = Promise.withResolvers();
-  pending.set(++last, resolve);
+  const { promise, resolve, reject } = Promise.withResolvers();
+  pending.set(++last, { resolve, reject });
   worker.postMessage({ id: last, form });
   return promise;
 }
 
-analyze("rosarum").then((analyses) => console.log(analyses));
+analyze("rosarum").then(
+  (analyses) => console.log(analyses),
+  (error) => console.error(error),
+);
 ```
+
+The worker sends its errors back, so that the page never waits for an answer that will not come: a form that is empty or too long, or a file of the data that did not load.
 
 ## What the reader downloads
 
-Latin is 3 MiB of data, Greek 7 MiB, and the generation indexes 6 and 16 MiB more, before compression. Serve them compressed, at an address that changes with their version, and let the browser keep them: `Cache-Control: max-age=31536000, immutable`. Load the data when the reader first needs them, not with the page.
+Latin is 3 MiB of data, Greek 7 MiB, and the generation indexes 6 and 16 MiB more. Compressed with gzip, Latin is about 0.6 MB, Greek 1.5 MB, and their indexes 1.3 and 3.1 MB. Each file is a request, 121 of them for Latin and 161 for Greek: `fetchStemlib()` makes a few at a time, which its option `concurrency` sets, and HTTP/2 or later carries them on one connection. Serve them compressed, at an address that changes with their version, and let the browser keep them: `Cache-Control: max-age=31536000, immutable`. Load the data when the reader first needs them, not with the page.
 
 The module uses neither threads nor shared memory, and so needs none of the headers that isolate a page.

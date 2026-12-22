@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: "Writing a binding"
 description: "Call the C library from a language that has no package yet: the functions made for it, the order of the calls, and what to check."
+keywords: "FFI, Rust, Go, Java, C#, .NET, Ruby, PHP, Julia, R, Perl, Lua, wrapper"
 ---
 
 # Writing a binding
@@ -105,7 +106,9 @@ To filter a generation, fill a `morpheus_generation_options`, of 64 bytes, all z
 | `geographic_region` | 28 | `degree` | 60 |
 | `person` | 32 | | |
 
-The mask of the truncated fields is on 32 bits, and the options of an analysis on 64.
+To scan, fill a `morpheus_scansion_options`, of 24 bytes: `version`, 1, at 0; `struct_size`, 24, at 4; `meter` at 8; `flags` at 12; and `result_limit`, on 64 bits, at 16. The records of a scansion have 32-bit fields alone, one after the other: in `morpheus_scansion`, `struct_size`, `meter`, `penalty`, `syllable_count`, and `word_count`; in `morpheus_syllable`, `struct_size`, `word`, `word_offset`, `word_length`, `offset`, `length`, `quantity`, `evidence`, `weight`, `foot`, and `flags`.
+
+The mask of the truncated fields is on 32 bits, and the options of an analysis on 64: [Values and codes](/reference/values#options) gives the bit of each option and of each flag.
 
 ## What a binding should keep
 

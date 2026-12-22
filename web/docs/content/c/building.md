@@ -52,6 +52,10 @@ A recursive checkout has both stem libraries, which a context can open as they a
 sh tools/prepare-runtime-data.sh "$PWD/morpheus-data"
 ```
 
+::: warning Without the corrections
+These are the data as their publishers have them, with or without the index. They serve to develop and to test the library. An application takes those that the [data tool](/packages/data) writes, with their [corrections](/guide/stem-data#corrections): without them, Ἀπόλλων is read only under ἀπολάω, and ἐξέδειρε under `e)k-de/rw`.
+:::
+
 ## Build the other parts
 
 - **The Node.js addon**: configure with `-DMORPHEUS_BUILD_NODE_BINDING=ON`, and build `libmorpheus_node`. `MORPHEUS_NODE_ADDON` gives the package the path of the result.
