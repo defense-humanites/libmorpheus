@@ -168,7 +168,7 @@ are those that its preverb, augment, stem and ending all allow, the parts that
 name no dialect aside; a form whose parts name none is dialect-neutral.
 
 The same reading may come in several records, some of them identical, others in
-other dialects: the unaugmented ἔγραψα is epic by one rule, and Homeric and Ionic
+other dialects: the unaugmented γράψα is epic by one rule, and Homeric and Ionic
 by another. A list for readers should unite them.
 
 A filter of dialect keeps the neutral forms. It is only as good as the labels of

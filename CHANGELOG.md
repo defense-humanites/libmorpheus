@@ -14,7 +14,7 @@ the corpus.
 Target project version: **0.10.0**. C ABI: **2**. Shared-library SONAME: **1**.
 
 This native release is faster: about three times for the analysis of Greek, and
-twice for that of Latin and for generation. It also corrects labels of dialect:
+nearly twice or a little more for that of Latin and for most paradigms. It also corrects labels of dialect:
 a request for one no longer misses forms of its own, and no reading is labelled of
 all nine at once. No analysis is added or lost without an option of dialect, and
 the C ABI and the data do not change. It is the release WebAssembly binding 0.7.0 is
@@ -31,7 +31,7 @@ their next versions, 0.8.0.
   endings of a stem are no longer sorted by copying them all, and a context
   remembers the verb stems, the preverbs and the keys that it looked for last,
   since a Greek word is read two or three times. A context takes some 50 KB more.
-- Generation takes a little less than half the time (14,610 Greek lemmas, six
+- Generation takes a little less than half the time (14,609 Greek lemmas, six
   million forms, in 9 seconds instead of 22; παρίστημι, 21,197 forms, in 87 ms
   instead of 205). The records are the same, in the same order.
 
@@ -61,7 +61,7 @@ their next versions, 0.8.0.
   which the default gave. Of 700 lemmas, 32 lacked such forms; the exhaustive
   paradigms of the 700 grow by 0.2 % in all.
 - A request for a dialect no longer misses a form that another variant gave first
-  in other dialects. With `ionic`, there was no unaugmented ἔχον or ἔγραψα, which
+  in other dialects. With `ionic`, there was no unaugmented ἔχον or γράψα, which
   came as epic alone. Without options, such a form now comes again, with its
   other dialects, most often Homeric and Ionic: 0.05 % more records over the
   lemmas of the index, and 0.18 % over the listed compounds, of which 4,214 in

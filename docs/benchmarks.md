@@ -420,9 +420,9 @@ with its companion SHA-256 file. It was produced on 2026-12-22 on the same
 host, through the tree's Node.js binding 0.7.1, from
 `924bbee874461c24498aa2fb26e54c66f6e4f0c1`, the commit that the 0.10.0
 preparation starts from, with the compiler, the system and the Node.js of the
-baseline. Compared with `benchmark-0.9.1.json` (`complete` scope), nine result
+baseline. Compared with `benchmark-0.9.1.json` (`complete` scope), seven result
 counts are identical. The four maximal generation rows change as expected, since
-ἵημι returns 2,959 records instead of 2,949. Analysis takes 60 to 69 % less time,
+ἵημι returns 2,959 records instead of 2,949. Warm analysis takes 60 to 68 % less time,
 and the maximal paradigm 33 to 36 % less. The
 [0.10.0 release decision](release-0.10.0.md#benchmark-evidence) reads it.
 **This report is the baseline of the next native release.**
