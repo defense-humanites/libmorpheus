@@ -305,6 +305,9 @@ jobs:
         working-directory: bindings/js/node
         run: npm test
 
+      - name: Test the search for an earlier qualification
+        run: node --test test/qualified-run.test.mjs
+
       - name: Test the benchmark harness
         run: |
           sh -n bench/release.sh
