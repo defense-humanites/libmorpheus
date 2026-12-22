@@ -9,7 +9,7 @@ keywords: "recall, unknown words, unrecognized, missing, vocabulary, accuracy, c
 
 Over 1.2 million words of Greek, from Homer to the fifteenth century, the analyzer leaves five words in a thousand without analysis; over 270,000 words of Latin, eleven. This page gives the figures by genre and by work, and says what the missing words are.
 
-They were measured with the native library 0.8.0, its default options, and the stem libraries that the packages acquire, [with their corrections](/guide/stem-data#corrections): Alpheios for Greek, Perseids for Latin.
+They were measured with the native library 0.8.0, its default options, and the stem libraries that the data tool 0.4.0 acquires, with its corrections: Alpheios for Greek, Perseids for Latin. The [corrections](/guide/stem-data#corrections) added since read a few more Latin words, and analysis is otherwise the same in 0.9.0.
 
 ## By genre
 
@@ -140,6 +140,6 @@ The numbers are those of the books or chapters that the treebanks give; some are
 
 The texts are those of four treebanks, corpora whose words were annotated one by one: the [Ancient Greek and Latin Dependency Treebank](https://github.com/PerseusDL/treebank_data), the [trees of Vanessa Gorman](https://github.com/perseids-publications/gorman-trees), [Pedalion](https://github.com/perseids-publications/pedalion-trees), and the [PROIEL treebank](https://github.com/proiel/proiel-treebank). Only their words were read, not their annotations, and a text that several of them have was read in one.
 
-The words were put back as they are printed, where the annotators had divided them (*virum* and *-que*). Damaged words, numbers, abbreviations, single letters, Greek words in Latin texts, and crases that the annotators had undone were left out: 4,420 words in all. Greek was converted to Beta Code with [greek-conversion](/guide/greek-text#convert-a-text).
+The words were put back as they are printed, where the annotators had divided them (*virum* and *-que*). Damaged words, numbers, abbreviations, single letters, Greek words in Latin texts, and crases that the annotators had undone were left out: 4,420 words in all. Greek was converted to Beta Code with [greek-conversion](/guide/greek-text#convert-a-text). Latin was read without its accents and diaereses, and with its ligatures undone, as [Latin](/guide/latin#how-latin-is-written) advises: *poëta* was read *poeta*.
 
 [Coverage of annotated corpora](https://github.com/defense-humanites/libmorpheus/blob/main/docs/corpus-coverage.md), in the repository, gives the rules, the revisions, and the program, which measures the same texts again with another version.

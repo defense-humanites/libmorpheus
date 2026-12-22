@@ -26,7 +26,7 @@ The forms without analysis, and the counts, go to the standard error.
 
 | Option | Effect |
 | --- | --- |
-| `-L` | Latin |
+| `-L`, `-I` | Latin, Italian |
 | `-S` | Does not require the capitalization given |
 | `-n` | Ignores the accents |
 | `-V` | Verbs only |
@@ -34,6 +34,12 @@ The forms without analysis, and the counts, go to the standard error.
 | `-d` | Database format, with a line for each part of the form |
 | `-e` | Traits as numeric indices |
 | `-k` | Keeps the Beta Code |
+| `-P` | Leaves the `<NL>` format, for that of one of these options: `-i`, all the parts with their traits; `-p`, the same, shorter; `-x`, one line for each analysis. Alone, it prints the format of the first versions, in Beta Code only with `-k` |
+| `-o NAME` | Writes to `NAME`, and the rest to `NAME.failed` and `NAME.stats` |
+| `-T` | Leaves out the times |
+| `-a`, `-b`, `-c`, `-m`, `-s` | Accepted, without effect on their own |
+
+With a name, `cruncher text` reads `text.words`, and writes `text.morph`, `text.failed`, and `text.stats`. A line that begins with `#` is copied as it is, and only the first word of the others is read.
 
 ## The compatibility API
 

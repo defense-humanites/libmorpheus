@@ -10,7 +10,7 @@ description: "What @libmorpheus/wasm contains, where it runs, how to load the mo
 
 ## When to use it
 
-- **In a browser**, in a web worker, under Deno and Bun, and on edge runtimes, it is the only choice.
+- **In a browser**, in a web worker, under Deno, and on edge runtimes, it is the only choice. Under Bun, it is the one that is tested.
 - **In Node.js on Windows, on an Intel Mac, or on Alpine Linux**, for which no native library is published.
 - **In Node.js elsewhere**, take [`@libmorpheus/node`](/packages/node): it is faster, takes less memory, and names the values.
 
@@ -37,7 +37,7 @@ console.log(morpheus.version, morpheus.abiVersion);
 // → 0.9.1 2
 ```
 
-The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 240 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
+The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 280 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
 
 | Option of `createMorpheus()` | For |
 | --- | --- |

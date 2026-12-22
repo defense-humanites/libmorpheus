@@ -79,7 +79,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
 ```
 
 ::: for python
-The command also acquires the native library, which the package does not contain either. It writes two directories, `morpheus-native` and `morpheus-data`. Generation also needs an index: [its page](/guide/generation#the-index) shows how to prepare it.
+The command also acquires the native library, which the package does not contain either. It writes two directories, `morpheus-native` and `morpheus-data`. To generate forms, you will also need an index, which a tool for Node.js, Bun, or Deno prepares, once: [Generation](/guide/generation#the-index) says how. Analysis and scansion do without it.
 :::
 
 ::: for node
@@ -98,7 +98,7 @@ To analyze Latin, get the other dataset: see [Latin](/guide/latin). [Stem data](
 
 ## Analyze a form
 
-Open a context on the stem library for one language, then analyze a form. Greek is written in [Beta Code](/guide/greek-text): `e)/lusa` is ἔλυσα.:in[python]{ Save this program as `first.py`, beside the two directories that the command wrote, and run `python first.py`:}:in[node]{ Save this program as `first.mjs`, beside the two directories that the command wrote, and run `node first.mjs`:}:in[wasm]{ Save this program as `first.mjs`, beside the directory that the command wrote, and run `node first.mjs`:}:in[c]{ Save this program as `analyze.c`, beside the directories of the library and of the data:}
+Open a context on the stem library for one language, then analyze a form. Greek is written in [Beta Code](/guide/greek-text), its transcription in ASCII: `e)/lusa` is ἔλυσα. You do not have to write it yourself, since [the next page](/guide/greek-text#convert-a-text) converts Greek script. But a word in Greek script has no analysis, and no error says so.:in[python]{ Save this program as `first.py`, beside the two directories that the command wrote, and run `python first.py`:}:in[node]{ Save this program as `first.mjs`, beside the two directories that the command wrote, and run `node first.mjs`:}:in[wasm]{ Save this program as `first.mjs`, beside the directory that the command wrote, and run `node first.mjs`:}:in[c]{ Save this program as `analyze.c`, beside the directories of the library and of the data:}
 
 ```python
 import json
@@ -197,7 +197,7 @@ cc analyze.c -o analyze \
 `mountDirectory()` reads the data from the disk, in Node.js, Deno, and Bun: it suits a first try or a script, and [a server](/wasm/servers) or [a browser](/wasm/browsers) loads the files in memory.
 :::
 
-**The other examples go on from this program**, on this page and on the next ones: they use `greek`, the context that it opens.:in[python node wasm]{ Add them at its end, but before the lines that [close the context](#close-the-context), which come last.}:in[c]{ Put them in `main()`, after `morpheus_open_path()` and before `morpheus_close()`, in place of the analysis of ἔλυσα.}
+**The other examples go on from this program**, on this page and on the next ones: they use `greek`, the context that it opens.:in[python node wasm]{ For each page, take a copy of it, and add the examples of the page at its end, one after the other, but before the lines that [close the context](#close-the-context), which come last.}:in[node wasm]{ An example imports only the names that the program does not have yet.}:in[c]{ Put them in `main()`, after `morpheus_open_path()` and before `morpheus_close()`, in place of the analysis of ἔλυσα, each in a block of its own, `{ … }`, since they use the same names. An example that goes on from another goes in its block.}
 
 ## One form, several analyses
 
@@ -276,9 +276,23 @@ The program closes its context at the end, with `morpheus_close()`, after it has
 
 ## Next steps
 
-- [How it works](/guide/how-it-works) presents the library, its contexts, and its data.
+- [Greek text and Beta Code](/guide/greek-text) converts Greek script to Beta Code, which the analyzer reads, and back. [Latin](/guide/latin) says how Latin is written.
+- [Lemmatize a text](/guide/recipes/lemmatize-a-text) finds the lemmas of each of its words, and [Annotate a text](/guide/recipes/annotate-a-text) makes a table of them, with their grammar.
 - [Reading an analysis](/guide/reading-an-analysis) goes through the fields of a result.
-- [Greek text and Beta Code](/guide/greek-text) converts Greek script to Beta Code, which the analyzer reads, and back.
-- [Generation](/guide/generation) goes the other way, from a lemma to its forms.
-- [Lemmatize a text](/guide/recipes/lemmatize-a-text) puts these together, and [Annotate a text](/guide/recipes/annotate-a-text) makes a table of its words, with their grammar.
-- The [Glossary](/guide/glossary) explains the words that this documentation uses.
+- [Generation](/guide/generation) goes the other way, from a lemma to its forms, and [Scansion](/guide/scansion) scans verse.
+
+::: for python
+- [The Python package](/packages/python) has the commands, the types, and the raw records.
+:::
+
+::: for node
+- [The Node.js package](/packages/node) has the commands, the promises, and the platforms.
+:::
+
+::: for wasm
+- [Browsers](/wasm/browsers) analyzes words in a web page, [Servers](/wasm/servers) in a service, and [Cloudflare Workers](/wasm/cloudflare-workers) on the edge.
+:::
+
+::: for c
+- [Install and link](/c/install-and-link) begins the section on C, with CMake, the ownership of the results, and the bindings.
+:::
