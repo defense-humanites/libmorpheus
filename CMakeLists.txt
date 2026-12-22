@@ -2367,7 +2367,7 @@ if(BUILD_TESTING)
   add_test(
     NAME latin_spelling_search COMMAND morpheus_latin_spelling_search_test
   )
-  # A minute under the sanitizers; without a limit to the search, hours.
+  # Seconds under the sanitizers; without a limit to the search, hours.
   set_tests_properties(latin_spelling_search PROPERTIES TIMEOUT 300)
   if(EXISTS "${MORPHEUS_STEMLIB_DIR}/Greek")
     add_executable(morpheus_high_ambiguity_analysis_test
