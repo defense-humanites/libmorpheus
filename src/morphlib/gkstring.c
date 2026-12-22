@@ -1,5 +1,8 @@
 #include "morphlib_internal.h"
 #include <gkstring.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
 
 static size_t
 bounded_string_length(const char *text, size_t capacity)
@@ -140,6 +143,28 @@ printf("creat gword %d\n", num * (sizeof * tmpgword) );
 	return( tmpgword );
 }
 
+/*
+ * Room for num words that the caller fills from the first one on, and ends
+ * with an empty one. Only the first is cleared, so that it can be freed.
+ */
+gk_word *
+CreatGkwordRoom(int num)
+{
+	gk_word *room;
+
+	if (num <= 0 || (size_t)num > SIZE_MAX / sizeof *room) {
+		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
+		return(NULL);
+	}
+	room = malloc((size_t)num * sizeof *room);
+	if (!room) {
+		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);
+		return(NULL);
+	}
+	memset(room,0,sizeof *room);
+	return(room);
+}
+
 void ClearGkstring(gk_string *gstr)
 {
 	if (!gstr) {
@@ -193,6 +218,26 @@ void CpGkAnal(gk_word *Gkword1, gk_word *Gkword2)
 }
 
 /*
+ * CompGkString() is called for each pair that a sort compares, hundreds of
+ * thousands of times for a long paradigm: these two are has_morphflag() for a
+ * flag known to be valid, and low_bit_of() for the few bits of a case, a
+ * gender or a number.
+ */
+static inline int
+flag_bit(const void *gstr, int flag)
+{
+	const MorphFlags *flags = morphflags_of((const gk_string *)gstr);
+
+	return(flags[(flag-1)/8] & 1 << (flag-1)%8);
+}
+
+static inline int
+lowest_bit(unsigned bits)
+{
+	return((int)(bits & (0u - bits)));
+}
+
+/*
  * compare two Greek strings.
  *
  * this routine *ignores* the actual character strings,
@@ -232,11 +277,11 @@ void CpGkAnal(gk_word *Gkword1, gk_word *Gkword2)
 		goto finish;
 	}
 	
-	if( has_morphflag(morphflags_of((gk_string *)gstr1),ITERATIVE) !=
-		has_morphflag(morphflags_of((gk_string *)gstr2),ITERATIVE) ) {
+	if( flag_bit(gstr1,ITERATIVE) !=
+		flag_bit(gstr2,ITERATIVE) ) {
 		
-		rval = has_morphflag(morphflags_of((gk_string *)gstr1),ITERATIVE) -
-			has_morphflag(morphflags_of((gk_string *)gstr2),ITERATIVE);
+		rval = flag_bit(gstr1,ITERATIVE) -
+			flag_bit(gstr2,ITERATIVE);
 		goto finish;
 	}
 	
@@ -264,11 +309,11 @@ void CpGkAnal(gk_word *Gkword1, gk_word *Gkword2)
 		int c1, c2;
 
 		c1 = (1000 * number_of(f1)) + 
-			(10 * (low_bit_of(case_of(f1)))) + 
-			(low_bit_of(gender_of(f1)));
+			(10 * (lowest_bit(case_of(f1)))) +
+			(lowest_bit(gender_of(f1)));
 		c2 = (1000 * number_of(f2)) + 
-			(10 * (low_bit_of(case_of(f2)))) + 
-			low_bit_of(gender_of(f2));
+			(10 * (lowest_bit(case_of(f2)))) +
+			lowest_bit(gender_of(f2));
 		if( c1 != c2 ) {
 			rval = c1 - c2 ;
 			goto finish;
@@ -276,17 +321,17 @@ void CpGkAnal(gk_word *Gkword1, gk_word *Gkword2)
 	}
 
 	if( gender_of(f1) && gender_of(f2) ) {
-		if( low_bit_of(gender_of( f1 )) != low_bit_of(gender_of( f2  )) ) {
-				rval= low_bit_of(gender_of( f1 )) - low_bit_of(gender_of( f2  ));
+		if( lowest_bit(gender_of( f1 )) != lowest_bit(gender_of( f2  )) ) {
+				rval= lowest_bit(gender_of( f1 )) - lowest_bit(gender_of( f2  ));
 				goto finish;
 		}
 	}
 		
-	if( has_morphflag(morphflags_of((gk_string *)gstr1),UNAUGMENTED) !=
-		has_morphflag(morphflags_of((gk_string *)gstr2),UNAUGMENTED) ) {
+	if( flag_bit(gstr1,UNAUGMENTED) !=
+		flag_bit(gstr2,UNAUGMENTED) ) {
 		
-		rval = has_morphflag(morphflags_of((gk_string *)gstr1),UNAUGMENTED) -
-			has_morphflag(morphflags_of((gk_string *)gstr2),UNAUGMENTED);
+		rval = flag_bit(gstr1,UNAUGMENTED) -
+			flag_bit(gstr2,UNAUGMENTED);
 		goto finish;
 	}
 		
@@ -299,12 +344,12 @@ void CpGkAnal(gk_word *Gkword1, gk_word *Gkword2)
 		}
 	}
 	
-	n1 = low_bit_of(number_of(f1));
-	n2 = low_bit_of(number_of(f2));
+	n1 = lowest_bit(number_of(f1));
+	n2 = lowest_bit(number_of(f2));
 	
 	if( number_of(f1) && number_of(f2)) {
-		n1 = low_bit_of(number_of(f1));
-		n2 = low_bit_of(number_of(f2));
+		n1 = lowest_bit(number_of(f1));
+		n2 = lowest_bit(number_of(f2));
 		if( n1 != n2 ) {
 			rval = n2-n1;
 			goto finish;

@@ -890,6 +890,35 @@ respelled_form(gk_word *form, int spelling)
 }
 
 /*
+ * The two functions below write one reading for each form, tens of thousands
+ * of them for a long paradigm: they do without snprintf().
+ */
+static size_t
+append_text(char *text, size_t length, size_t size, const char *added)
+{
+	while (*added && length + 1 < size)
+		text[length++] = *added++;
+	text[length] = 0;
+	return length;
+}
+
+/* A bar and a number, in hexadecimal. */
+static size_t
+append_field(char *text, size_t length, size_t size, unsigned long value)
+{
+	char digits[2 + 2 * sizeof value];
+	size_t first = sizeof digits - 1;
+
+	digits[first] = 0;
+	do {
+		digits[--first] = "0123456789abcdef"[value & 15];
+		value >>= 4;
+	} while (value);
+	digits[--first] = '|';
+	return append_text(text,length,size,digits + first);
+}
+
+/*
  * A raw form and its reading, as the passes compare them: a variant or an
  * unaugmented form that the flags leave unchanged repeats an earlier form
  * and its reading, while one that only shares its surface is another
@@ -901,14 +930,19 @@ static void
 form_reading(const gk_word *form, char *reading, size_t size)
 {
 	word_form info = forminfo_of(form);
+	const unsigned long fields[] = {
+		(unsigned long)tense_of(info), (unsigned long)mood_of(info),
+		(unsigned long)voice_of(info), (unsigned long)person_of(info),
+		(unsigned long)number_of(info), (unsigned long)case_of(info),
+		(unsigned long)gender_of(info), (unsigned long)degree_of(info),
+		mood_of(info) || case_of(info) ? 0ul
+		                               : (unsigned long)stemtype_of(form)
+	};
+	size_t length = append_text(reading,0,size,workword_of(form));
+	size_t field;
 
-	snprintf(reading,size,"%s|%x|%x|%x|%x|%x|%x|%x|%x|%lx",workword_of(form),
-	         (unsigned)tense_of(info),(unsigned)mood_of(info),
-	         (unsigned)voice_of(info),(unsigned)person_of(info),
-	         (unsigned)number_of(info),(unsigned)case_of(info),
-	         (unsigned)gender_of(info),(unsigned)degree_of(info),
-	         mood_of(info) || case_of(info) ? 0ul
-	                                        : (unsigned long)stemtype_of(form));
+	for (field = 0; field != sizeof fields / sizeof *fields; field++)
+		length = append_field(reading,length,size,fields[field]);
 }
 
 /*
@@ -926,16 +960,17 @@ exact_reading(const gk_word *form, const char *reading, char *exact,
 	size_t part;
 	size_t byte;
 
-	length = (size_t)snprintf(exact,size,"=%s|%lx|%x",reading,
-	                          (unsigned long)stemtype_of(form),
-	                          (unsigned)dialect_of(form));
-	for (byte = 0; byte != MORPHFLAG_STORAGE_BYTES && length + 3 < size;
-	     byte++) {
+	length = append_text(exact,0,size,"=");
+	length = append_text(exact,length,size,reading);
+	length = append_field(exact,length,size,(unsigned long)stemtype_of(form));
+	length = append_field(exact,length,size,
+	                      (unsigned long)(unsigned)dialect_of(form));
+	for (byte = 0; byte != MORPHFLAG_STORAGE_BYTES; byte++) {
 		unsigned flags = morphflags_of(form)[byte];
 
 		for (part = 0; part != sizeof parts / sizeof parts[0]; part++)
 			flags |= morphflags_of(parts[part])[byte];
-		length += (size_t)snprintf(exact + length,size - length,"%02x",flags);
+		length = append_field(exact,length,size,(unsigned long)flags);
 	}
 }
 
@@ -1234,7 +1269,7 @@ generate_record(const generation_pass *pass,
 
 			form_reading(forms + form,reading,sizeof reading);
 			if (pass->distinct) {
-				char exact[MAXWORDSIZE + 128];
+				char exact[MAXWORDSIZE + 160];
 
 				/*
 				 * A record of the lemma itself repeats a form when all

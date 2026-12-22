@@ -80,6 +80,12 @@ measuring the same records as the retained baselines, and a change of data
 does not pass for a change of speed. Adopting the complete index in the
 benchmark takes a new baseline.
 
+The release reports keep a noun and a simple verb (`lo/gos`, `i(/hmi`), so that
+they stay comparable. A compound costs far more, for the variants of its
+preverb. To measure one, on the index that applications use, run
+`bench/compare.mjs` with
+`--generation-small 'lo/gos' --generation-maximal 'pari/sthmi'`.
+
 ## Python binding rows
 
 Setting `MORPHEUS_PYTHON` to a Python 3.11 or later interpreter adds the
