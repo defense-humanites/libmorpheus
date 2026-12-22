@@ -9,23 +9,17 @@ the corpus.
 
 ## [Unreleased]
 
-### Fixed
+## [0.9.1] - 2026-12-22
 
-- The Linux x86-64 library, `cruncher`, `scando`, and the Node.js addon run on
-  every x86-64 processor again. From 0.4.4 to 0.9.0, they were built by a
-  compiler that targets x86-64-v3 unless told otherwise, and stopped with an
-  illegal instruction, or did not start, on a processor without AVX2 (#242).
-  They are now built on a runner whose compiler targets the baseline, and the
-  release is refused if one of them needs more. Results and speed are unchanged.
+Target project version: **0.9.1**. C ABI: **2**. Shared-library SONAME: **1**.
 
-### Changed
-
-- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
-  0.7.0 (`docs/release-python-0.7.0.md`) declare native release 0.9.0
-  instead of 0.8.0, and add `scan()` and the option `exhaustive` (see 0.9.0
-  below). Their commands acquire the Latin data with the corrections of
-  `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
-  the Latin index with `--gener-index`. C ABI 2 does not change.
+This native release corrects 0.9.0. A short Latin word can no longer keep the
+analyzer busy for minutes, and the Linux x86-64 package runs again on processors
+without AVX2. The analyses of real words do not change, nor do the C ABI and the
+data. It is the release WebAssembly binding 0.6.1 is compiled from and declares.
+The binding releases published since 0.9.0 (Node.js 0.7.0 and Python 0.7.0) are
+listed below; both bindings declare this release in their next versions, 0.7.1,
+which also bring the changes that concern them.
 
 ### Security
 
@@ -54,6 +48,12 @@ the corpus.
   that analyzes Latin words from anyone should upgrade, and still limit the length
   of its texts: 4,096 bytes of such words, scanned without a meter, take half a
   minute.
+- The Linux x86-64 library, `cruncher`, `scando`, and the Node.js addon run on
+  every x86-64 processor again. From 0.4.4 to 0.9.0, they were built by a
+  compiler that targets x86-64-v3 unless told otherwise, and stopped with an
+  illegal instruction, or did not start, on a processor without AVX2 (#242).
+  They are now built on a runner whose compiler targets the baseline, and the
+  release is refused if one of them needs more. Results and speed are unchanged.
 - A field of 80 bytes or more in an index of stems, `steminds/nomind` or `vbind`,
   was written past its buffer: by up to two bytes, or, in an irregular verb form,
   by the whole of its length. The distributed data have none over 37 bytes: only
@@ -81,6 +81,15 @@ the corpus.
 - A download that stops halfway says so in Python, with `AcquisitionError`. It was
   a checksum mismatch, or `IncompleteRead`, which ended the commands with a
   traceback.
+
+### Changed
+
+- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
+  0.7.0 (`docs/release-python-0.7.0.md`) declare native release 0.9.0
+  instead of 0.8.0, and add `scan()` and the option `exhaustive` (see 0.9.0
+  below). Their commands acquire the Latin data with the corrections of
+  `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
+  the Latin index with `--gener-index`. C ABI 2 does not change.
 
 ## [0.9.0] - 2026-12-21
 
