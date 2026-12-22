@@ -15,6 +15,7 @@ on:
       - 'test/test-installed-package.cmake'
       - 'test/test-installed-pkgconfig.cmake'
       - 'test/test-release-package.cmake'
+      - 'test/x86-64-baseline.sh'
       - 'bindings/js/node/**'
       - 'tools/prepare-runtime-data.sh'
   push:
@@ -106,7 +107,9 @@ jobs:
   linux-x86_64-package:
     needs: activity
     if: needs.activity.outputs.package-artifacts == 'true'
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: its compiler targets x86-64-v3, and the library would
+    # stop on a processor without AVX2.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Check out sources and stemlib
@@ -150,6 +153,14 @@ jobs:
             exit 1
           fi
 
+      - name: Verify the x86-64 baseline
+        run: >-
+          test/x86-64-baseline.sh scan
+          "$(readlink -f build/release/libmorpheus.so)"
+          build/release/cruncher
+          build/release/scando
+          build/release/node/libmorpheus_node.node
+
       - name: Package optimized release
         run: >-
           cpack --config build/release/CPackConfig.cmake
@@ -161,6 +172,16 @@ jobs:
           -DMORPHEUS_BUILD_DIR=${{ github.workspace }}/build/release
           -DMORPHEUS_PACKAGE_DIR=${{ github.workspace }}/build/release/packages
           -P test/test-release-package.cmake
+
+      - name: Run the packaged programs on a baseline processor
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends qemu-user
+          mkdir build/baseline
+          tar -xzf build/release/packages/libmorpheus-*.tar.gz \
+            --strip-components=1 -C build/baseline
+          test/x86-64-baseline.sh run \
+            build/baseline stemlib test/scan-verses.tsv
 
       - name: Smoke-test generation qualification
         env:

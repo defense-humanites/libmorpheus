@@ -21,6 +21,7 @@ set(agpl_files
     test/stem-fields.c
     test/unaspirated-preverb.c
     test/wsl-smoke.sh
+    test/x86-64-baseline.sh
     tools/registry-release-assets.py
     tools/pin-native-archives.py
     tools/backfill-binding-releases.sh

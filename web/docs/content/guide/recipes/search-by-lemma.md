@@ -9,7 +9,7 @@ keywords: "full-text search, search engine, concordance, lemma index, query"
 
 This recipe finds a word in a text under all its forms: ἤνεγκαν and οἴσει under φέρω, though they look nothing like it. It analyzes each word of the text once, and keeps its place under each of its lemmas. A search then analyzes the query too, and looks up its lemmas.
 
-It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text), but not the generation index.:in[c]{ There is no such library in C: on a text in Beta Code, the steps are the same.}
+It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text), but not the generation index.:in[c]{ **Its programs are not written in C**, which has no such library: they show in Python. On a text in Beta Code, the steps are the same.}
 
 ```python
 import re
@@ -18,7 +18,7 @@ import unicodedata
 from greek_conversion import convert
 from libmorpheus import Option
 
-WORD = re.compile(r"\w+[’᾽']?")
+WORD = re.compile(r"\w+[’᾽᾿']?")
 
 
 def lemmas(word):
@@ -61,7 +61,7 @@ for query in "φέρω", "λέγω", "φερω":
 import { convert } from "@humanities/greek-conversion";
 import { MorpheusOption } from "@libmorpheus/node";
 
-const WORD = /[\p{L}\p{M}]+[’᾽']?/gu;
+const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 
 async function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
@@ -105,7 +105,7 @@ for (const query of ["φέρω", "λέγω", "φερω"]) {
 ```js [wasm]
 import { convert } from "@humanities/greek-conversion";
 
-const WORD = /[\p{L}\p{M}]+[’᾽']?/gu;
+const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 
 function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
@@ -175,8 +175,6 @@ for query in "vir", "fero", "Troia":
 ```
 
 ```js [node] goes-on
-import { MorpheusLanguage } from "@libmorpheus/node";
-
 const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 
 async function latinLemmas(word) {
@@ -196,8 +194,6 @@ for (const query of ["vir", "fero", "Troia"]) {
 ```
 
 ```js [wasm] goes-on
-import { MorpheusLanguage } from "@libmorpheus/wasm";
-
 const latin = morpheus.open({
   stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
   language: MorpheusLanguage.Latin,
@@ -236,38 +232,36 @@ def plain(form):
 generated = greek.generate(convert("φέρω", "greek", "beta-code"))
 forms = {plain(form.surface) for form in generated}
 # The lemmas of the forms, which homographs make several
-lemmas = {form.lemma for form in generated}
+names = {form.lemma for form in generated}
 
 text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν"
 for word in re.findall(r"\w+", text):
     # Running text writes a grave accent where a form alone has an acute
     form = convert(word, "greek", "beta-code").replace("\\", "/")
     if form in forms:
-        readings = [a for a in greek.analyze(form) if a.lemma in lemmas]
+        readings = [a for a in greek.analyze(form) if a.lemma in names]
         print(word, *{a.tense: None for a in readings})
 # → ἤνεγκαν aorist
 # → οἴσει aorist future
 # → φέρων present
 ```
 
-```js [node]
-import { convert } from "@humanities/greek-conversion";
-
+```js [node] goes-on
 const plain = (form) => form.replace(/[_^]/g, "");
 
 const lemma = convert("φέρω", "greek", "beta-code");
 const generated = await greek.generate(lemma);
 const forms = new Set(generated.map((form) => plain(form.surface)));
 // The lemmas of the forms, which homographs make several
-const lemmas = new Set(generated.map((form) => form.lemma));
+const names = new Set(generated.map((form) => form.lemma));
 
-const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν";
-for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
+const line = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν";
+for (const [word] of line.matchAll(/[\p{L}\p{M}]+/gu)) {
   // Running text writes a grave accent where a form alone has an acute
   const form = convert(word, "greek", "beta-code").replaceAll("\\", "/");
   if (!forms.has(form)) continue;
   const readings = (await greek.analyze(form))
-    .filter((a) => lemmas.has(a.lemma));
+    .filter((a) => names.has(a.lemma));
   console.log(word, ...new Set(readings.map((a) => a.tense)));
 }
 // → ἤνεγκαν aorist
@@ -275,22 +269,20 @@ for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
 // → φέρων present
 ```
 
-```js [wasm]
-import { convert } from "@humanities/greek-conversion";
-
+```js [wasm] goes-on
 const plain = (form) => form.replace(/[_^]/g, "");
 
 const generated = greek.generate(convert("φέρω", "greek", "beta-code"));
 const forms = new Set(generated.map((form) => plain(form.surface)));
 // The lemmas of the forms, which homographs make several
-const lemmas = new Set(generated.map((form) => form.lemma));
+const names = new Set(generated.map((form) => form.lemma));
 
-const text = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν";
-for (const [word] of text.matchAll(/[\p{L}\p{M}]+/gu)) {
+const line = "οἱ δὲ ἤνεγκαν δῶρα, ὁ δὲ οἴσει αὐτὰ καὶ φέρων ἄπεισιν";
+for (const [word] of line.matchAll(/[\p{L}\p{M}]+/gu)) {
   // Running text writes a grave accent where a form alone has an acute
   const form = convert(word, "greek", "beta-code").replaceAll("\\", "/");
   if (!forms.has(form)) continue;
-  const readings = greek.analyze(form).filter((a) => lemmas.has(a.lemma));
+  const readings = greek.analyze(form).filter((a) => names.has(a.lemma));
   console.log(word, ...new Set(readings.map((a) => a.tense)));
 }
 // → ἤνεγκαν 4
@@ -305,7 +297,7 @@ This way finds less. It looks for the form as it is by itself, and so misses Φ�
 - remove the **diaeresis** on both sides, which editions and the stem library do not write alike;
 - put a word at the head of a sentence in **lowercase**.
 
-No table has elisions or crases: analyze the words that end in an apostrophe, and those that you suspect.
+The forms of ἀμφι- before the augment are missing too: ἀμφεκάλυψε is not among the forms of ἀμφικαλύπτω ([Known limits](/guide/generation#known-limits)). No table has elisions or crases: analyze the words that end in an apostrophe, and those that you suspect.
 
 ### A name and its homographs
 
@@ -349,4 +341,4 @@ console.log(...new Set(amicus.map((form) => form.lemma).sort()));
 
 The name of a lemma is sometimes one of these homographs, and not always the commoner: `w(/ra` has the Ionic forms of ὥρα, `w(/ra2` the Attic ones, and `amicus` is the noun, `amicus#1` the adjective. To keep the forms of one word, keep those of its lemma, as the program above does with the lemmas of an analysis, or ask for its number. Where the library holds one word twice, as `capio` and `capio#1`, both *capere*, its forms come twice, under each lemma, as analysis gives both.
 
-**Confirm each match by an analysis**, as the program does, since a form of one lemma is often a form of another: the Doric aorist ἄγγελον, of ἀγγέλλω, is written as the accusative of ἄγγελος.
+**Confirm each match by an analysis**, as the program does, since a form of one lemma is often a form of another: the Doric aorist ἄγγελον, of ἀγγέλλω, is written as the accusative of ἄγγελος. Generation writes the name of a compound without its hyphen, `a)mfi/lu/w` for `a)mfi/-lu/w`: remove the hyphen from the lemmas of the analysis before you compare them.

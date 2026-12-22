@@ -7,7 +7,7 @@ keywords: "scansion, scan, meter, metre, prosody, quantity, long and short sylla
 
 # Scansion
 
-Scansion tells the weight of each syllable of a Greek or Latin text, and the quantity of its vowels, from their spelling and from the stem library. Given a meter, it also finds how a verse scans. Use it to find the weights of a text, and the quantities it can tell, to scan verse in bulk, or to find the verses that do not scan.
+Scansion tells the [weight](/guide/glossary#syllable-weight) of each syllable of a Greek or Latin text, and the [quantity](/guide/glossary#quantity) of its vowels, from their spelling and from the stem library. Given a meter, it also finds how a verse scans. Use it to find the weights of a text, and the quantities it can tell, to scan verse in bulk, or to find the verses that do not scan.
 
 ::: warning Experimental
 Scansion needs libmorpheus 0.9.0. Its interface is tested, but its judgements may change from one version to the next. [What it cannot do](#what-it-cannot-do) is below.
@@ -34,7 +34,7 @@ for scansion in latin.scan(verse, options):
 ```
 
 ```js [node]
-import { MorpheusLanguage, MorpheusMeter } from "@libmorpheus/node";
+import { MorpheusMeter } from "@libmorpheus/node";
 
 const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 const verse = "Arma virumque cano, Troiae qui primus ab oris";
@@ -47,7 +47,7 @@ for (const scansion of await latin.scan(verse, options)) {
 ```
 
 ```js [wasm]
-import { MorpheusLanguage, MorpheusMeter } from "@libmorpheus/wasm";
+import { MorpheusMeter } from "@libmorpheus/wasm";
 
 const latin = morpheus.open({
   stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
@@ -104,7 +104,7 @@ The **penalty** adds up what is unusual in a scansion, in hundredths of a natura
 
 ### Sure or not
 
-The first scansion is **sure** when it costs 900 at most, and the next one, if there is one, at least 300 more: with a limit of 1, you cannot tell. The first above is sure. Of the verses that the library calls sure, it scans about 99 in 100 as the published scansions do. Above 900, the verse is irregular, its text is damaged, or it is of another meter.
+The first scansion is **sure** when it costs 900 at most, and the next one, if there is one, at least 300 more: with a limit of 1, you cannot tell. The first above is sure. Of the verses that the library calls sure, it scans about 99 in 100 as the published scansions do. Above 900, the verse is irregular, its text is damaged, or it is of another meter. But a line that scans is not always a verse: with its words shuffled, a third of the Latin hexameters still find a scansion, and one in twelve a sure one. Do not look for verse in prose with it.
 
 ## Read the syllables
 
@@ -127,12 +127,11 @@ for syllable in best.syllables:
 # → e short spelling light 2
 ```
 
-```js [node]
-import { MorpheusMeter } from "@libmorpheus/node";
-
-const verse = String.raw`mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os`;
-const options = { meter: MorpheusMeter.Hexameter };
-const [best] = await greek.scan(verse, options);
+```js [node] goes-on
+const iliad = String.raw`mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os`;
+const [best] = await greek.scan(iliad, {
+  meter: MorpheusMeter.Hexameter,
+});
 for (const syllable of best.syllables) {
   if (syllable.word < 2) {
     console.log(syllable.text, syllable.quantity, syllable.evidence,
@@ -146,12 +145,11 @@ for (const syllable of best.syllables) {
 // → e short spelling light 2
 ```
 
-```js [wasm]
-import { MorpheusMeter } from "@libmorpheus/wasm";
-
-const verse = String.raw`mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os`;
-const options = { meter: MorpheusMeter.Hexameter };
-const [best] = greek.scan(verse, options);
+```js [wasm] goes-on
+const iliad = String.raw`mh=nin a)/eide qea\ *phlhi+a/dew *)axilh=os`;
+const [best] = greek.scan(iliad, {
+  meter: MorpheusMeter.Hexameter,
+});
 for (const syllable of best.syllables) {
   if (syllable.word < 2) {
     console.log(syllable.text, syllable.quantity, syllable.evidence,
@@ -296,10 +294,14 @@ Proper names are in the stem library with their capital: *Troia* is known, *troi
 - **Meters.** The hexameter, the elegiac pentameter, and the iambic trimeter of Greek tragedy. No lyric meter, no trochees or anapaests, no Roman comedy. Comedy is freer, and Latin trimeters are scanned but were not measured.
 - **The sense is not weighed.** *uoluit* is from *uolo* or *uoluo*, and *aere* is bronze or air: the meter chooses, and it can be wrong.
 - **Names** are the first cause of error in Latin: an *I* that is a vowel (*Iasonis*), *-eia* (*Rhoeteia*), *-eus* (*Nereus*).
-- **The stem library has errors** of quantity: it leaves unmarked the long vowels of *si*, *uocis*, or κῆρυξ, and marks as long the short one of *dabat*. The evidence `unmarked` is the weakest for that reason.
+- **The stem library has errors** of quantity: it leaves unmarked the long vowels of *si*, *uocis*, or κήρυκος, and marks as long the short one of *dabat*. The evidence `unmarked` is the weakest for that reason.
 - **Hypermetric verses**, whose last vowel is lost before the next verse, have a syllable too many and are refused.
 
-On texts that the rules were not written from, the library scans 99.2 % of Latin hexameters and 99.1 % of Greek ones as their published scansions do, and 91.5 % of the trimeters of Lycophron, where these scansions are often the ones at fault. [How scansion works and how good it is](https://github.com/defense-humanites/libmorpheus/blob/main/docs/scansion.md) gives the rules, the measures, and the other limits. SEDES, a second reference for Greek, agrees with it on 98.2 to 99.8 % of the hexameters of six texts. Johan Winge's Latin Macronizer, which does not aim at scansion, scans 94.9 % of the same Latin hexameters as Pedecerto does, against 99.2 % for the library.
+### How good it is
+
+The scansions of the library were compared with published ones, over texts from which its rules were not written: those of [Hypotactic](https://hypotactic.com/), by David Chamberlain, for Greek, and those of [Pedecerto](https://www.pedecerto.eu/), itself a program, for Latin. It scans 99.2 % of the Latin hexameters and 99.1 % of the Greek ones as they do, and 91.5 % of the trimeters of Lycophron.
+
+Where the two differ, the library is not always the one at fault. 200 of these verses were judged one by one, though only by a language model, from memory and without a dictionary: it sided with the library for most of those of Lycophron and Theocritus, and with Pedecerto for most of the Latin ones. [How scansion works and how good it is](https://github.com/defense-humanites/libmorpheus/blob/main/docs/scansion.md) gives the rules, the measures, and the other limits. [SEDES](https://github.com/sasansom/sedes), a second reference for Greek and mostly a program too, agrees with it on 98.2 to 99.8 % of the hexameters of six texts. Johan Winge's Latin Macronizer, which does not aim at scansion, scans 94.9 % of the same Latin hexameters as Pedecerto does; it ran without the tagger with which it chooses between the readings of a word, and would do better with it.
 
 ## From the command line
 

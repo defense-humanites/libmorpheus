@@ -15,8 +15,9 @@ The code contains no vocabulary: the lemmas, stems, and endings are in a stem li
 | Published by | [Alpheios](https://github.com/alpheios-project/morpheus) | [Perseids](https://github.com/perseids-tools/morpheus) |
 | Ancient Greek | yes | yes |
 | Latin | no | yes |
-| Generation | yes, with the index | no |
-| Files that the runtime reads | 20 MiB, 14 of them for the index | 10 MiB, 3 of them for Latin |
+| Generation, with the index | yes | Latin only |
+| Files that the runtime reads | 7 MiB | 3 MiB for Latin, 7 MiB for Greek |
+| Generation index | 16 MiB | 6 MiB |
 
 **For Greek, take `alpheios`**, the reference of this project: it is the one that is still maintained. **For Latin, take `perseids`.** An application for both acquires both, each in its directory, and opens a context on each.
 
@@ -62,7 +63,7 @@ They add words, repair names, and remove a few wrong readings; the rest of the d
 
 ## The generation index
 
-`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the dataset, Alpheios for Greek and Perseids for Latin, whose index is `Latin/gener.index`, and is published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. It always has its corrections, even with `--no-corrections`. Use the index that the same version of the packages prepared: the Python command refuses another.
+`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the dataset, Alpheios for Greek and Perseids for Latin, whose index is `Latin/gener.index`. The Greek one also needs the derivation rules of Perseids, which Alpheios does not have: the receipt names their revision, under `supportSource`. The indexes are published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. It always has its corrections, even with `--no-corrections`. Use the index that the same version of the packages prepared: the Python command refuses another.
 
 ## Open a directory
 
@@ -79,8 +80,6 @@ except MorpheusError as error:
 ```
 
 ```js [node]
-import { MorpheusLanguage } from "@libmorpheus/node";
-
 try {
   library.createContext("morpheus-data", MorpheusLanguage.Latin);
 } catch (error) {
@@ -90,8 +89,6 @@ try {
 ```
 
 ```js [wasm]
-import { MorpheusLanguage } from "@libmorpheus/wasm";
-
 const stemlib = morpheus.mountDirectory("morpheus-data", "/greek-data");
 try {
   morpheus.open({ stemlib, language: MorpheusLanguage.Latin });

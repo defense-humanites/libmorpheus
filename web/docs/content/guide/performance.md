@@ -7,7 +7,7 @@ keywords: "speed, benchmark, fast, throughput, latency"
 
 # Performance
 
-One context analyzes about 4,500 Greek words a second, and four contexts about 12,000, on a recent computer. The Python and Node.js packages analyze at the speed of the C library. This page gives the measurements, and what to do with them.
+One context analyzes about 4,500 Greek words a second, and four contexts about 12,000, on a recent computer. This page gives the measurements, and what to do with them.
 
 ## Analysis
 
@@ -19,7 +19,7 @@ Words a second, warm, on the same computer with an Apple Silicon processor of 12
 | Python, native library 0.4.6 | 4,675 | 7,606 | 10,988 |
 | WebAssembly, module of 0.4.6 | 3,798 | 6,693 | 10,949 |
 
-The measurements come from different runs, and the differences of a few percent between the rows are noise.
+**The rows are of different versions, and do not compare the languages.** Even between two runs of one version, a few percent are noise. On a small Linux server, one context analyzes about 2,000 distinct forms of the *Iliad* a second.
 
 ## Generation
 

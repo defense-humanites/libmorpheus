@@ -18,7 +18,7 @@ import unicodedata
 from greek_conversion import convert
 from libmorpheus import Option
 
-WORD = re.compile(r"\w+[’᾽']?")
+WORD = re.compile(r"\w+[’᾽᾿']?")
 
 
 def lemmas(word):
@@ -48,7 +48,7 @@ for word in WORD.findall(text):
 import { convert } from "@humanities/greek-conversion";
 import { MorpheusOption } from "@libmorpheus/node";
 
-const WORD = /[\p{L}\p{M}]+[’᾽']?/gu;
+const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 
 async function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
@@ -77,7 +77,7 @@ for (const [word] of text.matchAll(WORD)) {
 ```js [wasm]
 import { convert } from "@humanities/greek-conversion";
 
-const WORD = /[\p{L}\p{M}]+[’᾽']?/gu;
+const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 
 function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
@@ -107,7 +107,7 @@ for (const [word] of text.matchAll(WORD)) {
 
 Most words of this verse have one lemma, but many words have several. ἄλγε’ may come from ἄλγος or from ἀλγέω, and ἄνδρα has two lemmas beside ἀνήρ, since the engine also takes its first letters for the preverb ἀνά: ἀναδράω, and a compound of διδράσκω. The analyzer does not read the sentence, and gives them all.
 
-Some can be left out at once, when the form has other analyses: the compounds that the engine made up by itself, whose lemma has a hyphen, and, in Attic prose, the past tenses without augment. Do it before the conversion, which writes the hyphen otherwise:
+Some can be left out at once, when the form has other analyses: the compounds that the engine made up by itself, whose lemma has a hyphen, and, in Attic prose, the past tenses without [augment](/guide/glossary#augment). Do it before the conversion, which writes the hyphen otherwise:
 
 ```python
 from libmorpheus import has_morph_flag
@@ -179,7 +179,7 @@ Keep a list of the words without analysis: they are mostly proper nouns and rare
 
 ## A long text
 
-The same words come back often in a text: keep the lemmas of those already analyzed, in a dictionary. A word takes about 0.2 ms, so that a text of 100,000 words, with a quarter of them distinct, takes about five seconds in one context. [Contexts and threads](/guide/contexts) shows how to divide the work.
+The same words come back often in a text: keep the lemmas of those already analyzed, in a dictionary. A word takes 0.2 to 0.5 ms, according to the computer, so that a text of 100,000 words, with a quarter of them distinct, takes five to fifteen seconds in one context. [Contexts and threads](/guide/contexts) shows how to divide the work.
 
 ## Latin
 
@@ -214,8 +214,6 @@ for word in re.findall(r"\w+", text):
 ```
 
 ```js [node]
-import { MorpheusLanguage } from "@libmorpheus/node";
-
 const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 
 async function latinLemmas(word) {
@@ -241,8 +239,6 @@ for (const [word] of latinText.matchAll(/[\p{L}\p{M}]+/gu)) {
 ```
 
 ```js [wasm]
-import { MorpheusLanguage } from "@libmorpheus/wasm";
-
 const latin = morpheus.open({
   stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
   language: MorpheusLanguage.Latin,

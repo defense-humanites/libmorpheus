@@ -394,7 +394,18 @@ preparation, with the compiler, the system and the Node.js of the baseline.
 Compared with `benchmark-0.8.0.json` (`complete` scope), the thirteen result
 counts are identical. Every row is within 5 %, but for the small paradigm at
 two contexts, 8 µs slower, which the lookup of the numbered homographs explains.
-The [0.9.0 release decision](release-0.9.0.md#benchmark-evidence) reads it.
+The [0.9.0 release decision](release-0.9.0.md#benchmark-evidence) reads it. It
+was the baseline of 0.9.1.
+
+The accepted 0.9.1 report is retained at
+[`bench/release-evidence/benchmark-0.9.1.json`](../bench/release-evidence/benchmark-0.9.1.json)
+with its companion SHA-256 file. It was produced on 2026-12-22 on the same
+host, through the tree's Node.js binding 0.7.0, from
+`4247fc1d5221b6fc32dfb7a68a8e0faf410aaaa8`, the merge of the 0.9.1
+preparation, with the compiler, the system and the Node.js of the baseline.
+Compared with `benchmark-0.9.0.json` (`complete` scope), the result counts are
+identical. No row is more than 1 % slower. The
+[0.9.1 release decision](release-0.9.1.md#benchmark-evidence) reads it.
 **This report is the baseline of the next native release.**
 
 The wrapper refuses a dirty tracked worktree or submodule, an uninitialized or

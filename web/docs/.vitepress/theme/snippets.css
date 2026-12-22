@@ -154,7 +154,7 @@ html[data-code="wasm"] .codes tr > :last-child {
   display: none;
 }
 @media (max-width: 767px) {
-  .VPDoc:has(:is(.name, .in, .only, .codes)):not(:has(.snippet)) .language-select.in-page {
+  .VPDoc:has(.vp-doc :is(.name, .in, .only, .codes)):not(:has(.snippet)) .language-select.in-page {
     display: flex;
     margin: 0 0 24px;
   }

@@ -15,7 +15,7 @@ analysis
 : One reading of a form: its lemma, its parts, and its morphology. A form has none, one, or several.
 
 apocope
-: The loss of the last vowel of a preverb before a consonant: κάββαλε, for κατέβαλε.
+: The loss of the last vowel of a preverb before a consonant: κάββαλε, for κατάβαλε, the Homeric form without augment.
 
 augment
 : The ε- or the lengthened vowel that marks the past in the Greek indicative: ἔ-λυσα. Homer and the Ionic writers may leave it out.
