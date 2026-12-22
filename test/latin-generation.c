@@ -398,6 +398,36 @@ static void check_variants_only_add(morpheus_context *context)
   }
 }
 
+/*
+ * A form comes again when its flags alone differ, as facilem does, with and
+ * without no-comparison: two records of the data say so.
+ */
+static void check_flags_distinguish(morpheus_context *context)
+{
+  morpheus_generation_result *result=generate(context,"facilis",NULL);
+  const size_t total=morpheus_generation_result_count(result);
+  size_t pairs=0;
+  size_t i;
+  size_t j;
+
+  for(i=0;i<total;i++) {
+    morpheus_generation first;
+
+    assert(morpheus_generation_result_get(result,i,&first)==MORPHEUS_OK);
+    for(j=i+1;j<total;j++) {
+      morpheus_generation second;
+
+      assert(morpheus_generation_result_get(result,j,&second)==MORPHEUS_OK);
+      if(!memcmp(first.morph_flags,second.morph_flags,
+                 sizeof first.morph_flags)) continue;
+      memcpy(second.morph_flags,first.morph_flags,sizeof first.morph_flags);
+      if(!memcmp(&first,&second,sizeof first)) pairs++;
+    }
+  }
+  assert(pairs);
+  morpheus_generation_result_free(result);
+}
+
 static void check_compounds(morpheus_context *context)
 {
   morpheus_generation_options options=default_options();
@@ -524,6 +554,7 @@ int main(int argc, char **argv)
   check_homographs(context);
   check_compounds(context);
   check_variants_only_add(context);
+  check_flags_distinguish(context);
   check_options(context);
   assert(!count(context,"nullumverbum"));
 
