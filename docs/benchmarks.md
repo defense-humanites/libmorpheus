@@ -71,6 +71,11 @@ The wrapper uses a checksummed complete index produced by the `gener_corpus`
 CTest and exposes it through a temporary stemlib root. It never writes
 `gener.index` into the tracked stemlib or the pinned Alpheios submodule.
 
+The lemmas of the release reports are simple verbs, so that reports stay
+comparable. A compound costs far more, for the variants of its preverb: to
+measure one, give `bench/compare.mjs` another lemma, on the full index, such as
+`--generation-maximal pari/sthmi`.
+
 That index is the historical one (`historical.mgi`, SHA-256 `5aa76d8c…`):
 the source prepared with `--historical`, without the changes that the
 default preparation makes: default principal parts, compound-only records

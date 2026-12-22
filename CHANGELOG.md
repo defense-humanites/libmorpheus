@@ -18,6 +18,9 @@ the corpus.
   endings of a stem are no longer sorted by copying them all, and a context
   remembers the verb stems, the preverbs and the keys that it looked for last,
   since a Greek word is read two or three times. A context takes some 50 KB more.
+- Generation takes a little less than half the time (14,610 Greek lemmas, six
+  million forms, in 9 seconds instead of 22; παρίστημι, 21,197 forms, in 87 ms
+  instead of 205). The records are the same, in the same order.
 
 ### Changed labels of Greek analyses
 

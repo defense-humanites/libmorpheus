@@ -218,15 +218,11 @@ uint32_t morpheus_public_degree(
   return(MORPHEUS_DEGREE_NONE);
 }
 
-typedef struct {
-  int legacy;
-  morpheus_morph_flag public_index;
-} morph_flag_mapping;
-
+/* 1 plus the public index of each legacy flag, or 0. */
 #define MORPH_FLAG(legacy_name,public_name) \
-  {legacy_name,MORPHEUS_MORPH_FLAG_##public_name}
+  [legacy_name]=MORPHEUS_MORPH_FLAG_##public_name+1u
 
-static const morph_flag_mapping morph_flag_mappings[]={
+static const uint8_t public_flag_of[MORPHFLAG_STORAGE_BYTES*8+1]={
   MORPH_FLAG(ACCENT_OPTIONAL,ACCENT_OPTIONAL),
   MORPH_FLAG(A_COPUL,ALPHA_COPULATIVE),
   MORPH_FLAG(A_PRIV,ALPHA_PRIVATIVE),
@@ -319,10 +315,15 @@ void morpheus_public_morph_flags(
 {
   size_t i;
   memset(destination,0,MORPHEUS_MORPH_FLAG_CAPACITY);
-  for(i=0;i<sizeof morph_flag_mappings/sizeof morph_flag_mappings[0];i++) {
-    const morpheus_morph_flag index=morph_flag_mappings[i].public_index;
-    if(legacy_flag_is_set(legacy_flags,morph_flag_mappings[i].legacy))
-      destination[index/8u]|=(uint8_t)(UINT8_C(1)<<(index%8u));
+  /* A form has a few flags: look at those of the bytes that are not zero. */
+  for(i=0;i<MORPHFLAG_STORAGE_BYTES;i++) {
+    int flag;
+    if(!legacy_flags[i]) continue;
+    for(flag=(int)i*8+1;flag<=(int)i*8+8;flag++) {
+      const unsigned index=public_flag_of[flag];
+      if(index && legacy_flag_is_set(legacy_flags,flag))
+        destination[(index-1u)/8u]|=(uint8_t)(UINT8_C(1)<<((index-1u)%8u));
+    }
   }
 }
 

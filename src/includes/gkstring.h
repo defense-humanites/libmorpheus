@@ -226,6 +226,7 @@ static inline int *gk_analysis_capacity_slot(gk_word *word)
 
 gk_string *CreatGkString(int);
 gk_word *CreatGkword(int);
+gk_word *CreatGkwordRoom(int);
 gk_analysis *CreatGkAnal(int);
 FILE *getlemmstart(char *, char *, long *);
 FILE * MorphFopen(char *, char *);
