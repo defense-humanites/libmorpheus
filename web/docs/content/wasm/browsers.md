@@ -6,7 +6,7 @@ description: "Serve the module and the data as static files, load them in a web 
 
 # Browsers
 
-A page can analyze forms by itself, without a server, once it has loaded the module and the data of a language. Serve both as static files, and run them in a web worker, so that the page never waits.
+A page can analyze forms by itself, without a server, once it has loaded the module and the data of a language. Serve the data as static files, and run the module in a web worker, so that the page never waits.
 
 ::: warning Before you publish the data
 To serve a stem library is to redistribute it. Read [Licensing](/reference/licensing#the-stem-data) first.
@@ -18,18 +18,30 @@ To serve a stem library is to redistribute it. Read [Licensing](/reference/licen
 mkdir -p public
 npx @libmorpheus/data --dataset perseids --languages lat \
   --subset runtime --manifest --output ./public/latin
-cp node_modules/@libmorpheus/wasm/dist/morpheus.* ./public/
 ```
 
 For Greek, take `--dataset alpheios` without `--languages`, and open the context with `MorpheusLanguage.Greek`. Serve `morpheus.wasm` with the type `application/wasm`, so that the browser compiles it while it arrives.
 
-The programs below are for a bundler, which finds the package by its name. Keep the two files of the module in `public`, and `moduleUrl`, which gives their address: a bundler may rename `morpheus.wasm`, and the module would not find it. With Vite, the worker must be an ES module, so `vite.config.js` needs:
+The programs below find the package by its name, as a bundler does. **Without a bundler**, copy the whole package among the files to serve, with `cp -r node_modules/@libmorpheus/wasm ./public/wasm`, and import it in the worker from `"/wasm/index.mjs"`.
 
-```js no-run
-export default { worker: { format: "es" } };
-```
+## With a bundler
 
-**Without a bundler**, copy the whole package instead, with `cp -r node_modules/@libmorpheus/wasm ./public/wasm`. Import it in the worker from `"/wasm/index.mjs"`, and leave out `moduleUrl`.
+The bundler puts the module among its own files, under a name of its choice, and `createMorpheus()` finds it there. Most need a setting:
+
+- **Vite**, before version 8, builds a worker as an ES module only when `vite.config.js` says so:
+
+  ```js no-run
+  export default { worker: { format: "es" } };
+  ```
+
+- **webpack**: the loader of the module imports `module`, which only Node.js has. In the configuration:
+
+  ```js no-run
+  resolve: { fallback: { module: false } }
+  ```
+
+- **Rollup**: add the plugins `@rollup/plugin-node-resolve`, with `browser: true`, and `@web/rollup-plugin-import-meta-assets`. Rollup does not build workers: give yours as an entry of its own, and its address to the page as a text, `new Worker("/worker.js", { type: "module" })`.
+- **esbuild**: give it the page and the worker as two entries, and build with `--bundle --format=esm --external:module`. It does not follow the address of the module either: copy the two files of `node_modules/@libmorpheus/wasm/dist` among the files to serve, and call `createMorpheus({ moduleUrl: new URL("/morpheus.mjs", location.href) })`.
 
 ## The worker
 
@@ -38,9 +50,7 @@ export default { worker: { format: "es" } };
 import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
 
 const ready = (async () => {
-  const morpheus = await createMorpheus({
-    moduleUrl: new URL("/morpheus.mjs", location.href),
-  });
+  const morpheus = await createMorpheus();
   const manifest = await fetch("/latin/stemlib-manifest.json");
   const { files } = await manifest.json();
   const stemlib = await morpheus.fetchStemlib(

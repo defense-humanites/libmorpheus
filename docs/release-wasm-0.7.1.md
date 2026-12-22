@@ -50,4 +50,27 @@ As for 0.7.0, with these steps:
 
 ## Publication record
 
-Pending.
+- Tag: `wasm-v0.7.1`, created by the maintainer on 2026-12-22 on
+  `7cdc51533e8d296dd8b48c7cd6e8afec198e4056`, the merge of this decision.
+- Tagged qualification: [Linux CI](https://github.com/defense-humanites/libmorpheus/actions/runs/51167059894)
+  and [WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/51167059792),
+  both passed at their first attempt.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51167059694).
+  - The rebuilt module reproduced the qualified artifact byte for byte.
+  - npm accepted the version: `latest` is now `0.7.1`, with tarball
+    integrity
+    `sha512-5ejA6O6eXRaDhDPDz1xSQBVI8XqX4oQ+c0m8t/2sCG29E0SQ9+CP/pzojyLY5+SIGBJrJeILboVJW2Qk3htyZQ==`.
+  - JSR accepted the version.
+  - The [`wasm-v0.7.1` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/wasm-v0.7.1)
+    carries the module files.
+- Module digests (`SHA256SUMS`), those of 0.7.0:
+  `210d7da2e53ceffadb7d3cfd41d7f094ed0f056813ff1a4a862f54fdfa06dc77`
+  (`morpheus.mjs`),
+  `0b7edde641193ba095696a270fbb9903cc967063176d52b0d93cef96857122e4`
+  (`morpheus.wasm`). The npm package holds the same two files.
+- npm check: `@libmorpheus/wasm@0.7.1` installed from npm reports
+  WebAssembly 0.7.1 and native 0.10.0, and gives the counts of 0.7.0. The programs
+  of the site's page “Browsers”, built with it by Vite 8, webpack 5, Rollup and
+  esbuild, analyze *rosarum* in Chrome.
+- JSR end-to-end check: to be done by the maintainer, from
+  `@libmorpheus/wasm@0.7.1` as JSR serves it, and recorded here.

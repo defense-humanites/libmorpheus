@@ -23,7 +23,7 @@
     "@humanities/greek-conversion": "1.0.0",
     "@libmorpheus/data": "0.5.0",
     "@libmorpheus/node": "0.8.0",
-    "@libmorpheus/wasm": "0.7.0",
+    "@libmorpheus/wasm": "0.7.1",
     "markdown-it-container": "4.0.0",
     "markdown-it-deflist": "3.0.0",
     "vitepress": "1.6.4",
