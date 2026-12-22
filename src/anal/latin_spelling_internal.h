@@ -12,6 +12,14 @@
  */
 #define MORPHEUS_LATIN_J_LIMIT 2
 
+/*
+ * The most spellings of one word that are tried, each with the search of its
+ * enclitics, its preverbs and its j's. Made-up words could have millions. The
+ * forms of the treebanks that have an analysis take 96 at most, with an
+ * enclitic added (Conuiuendumcumque); those without one, some 300.
+ */
+#define MORPHEUS_SPELLING_LIMIT 1000
+
 /* Only an interior i followed by a vowel can take this historical retry. */
 static inline int
 morpheus_latin_can_retry_j(const char *position)

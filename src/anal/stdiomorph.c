@@ -14,6 +14,7 @@
 #define ARGS "ILalmnbckidsxSVpPeTo:"
 #define PATH_SEP '/'
 
+static int finish_output(FILE *stream);
 static void trim_line(char *line);
 static void trim_digits(char *line);
 
@@ -40,6 +41,7 @@ main(int argc, char **argv)
   int time_enabled=1;
   int option;
   int last_count=0;
+  int written;
   clock_t start_time=0;
   clock_t longest_time=0;
   char longest_word[BUFSIZ*4]={0};
@@ -221,10 +223,23 @@ main(int argc, char **argv)
 
   morpheus_close(context);
   if(input != stdin) fclose(input);
-  if(output != stdout) fclose(output);
-  if(failed != stderr) fclose(failed);
-  if(stats != stderr) fclose(stats);
+  /* All three, whatever happens to one. A closed standard error is no failure. */
+  written=finish_output(output);
+  if(failed != stderr && !finish_output(failed)) written=0;
+  if(stats != stderr && !finish_output(stats)) written=0;
+  if(!written) {
+    fprintf(stderr,"cannot write the output\n");
+    return(1);
+  }
   return(0);
+}
+
+/* Whether all that was written to a stream has reached its file. */
+static int
+finish_output(FILE *stream)
+{
+  const int failed=ferror(stream);
+  return(!fclose(stream) && !failed);
 }
 
 static void
