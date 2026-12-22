@@ -509,10 +509,12 @@ jobs:
         # The data that the step above has prepared, with the corrections of
         # the tree. See docs/stemlib-data-check.md when it fails.
         run: |
+          failed=0
           python3 tools/check-stemlib-data.py --language greek \
-            build/data-runtime-gener-acquired
+            build/data-runtime-gener-acquired || failed=1
           python3 tools/check-stemlib-data.py --language latin \
-            build/data-runtime-latin-acquired
+            build/data-runtime-latin-acquired || failed=1
+          exit "$failed"
 
       - name: Verify npm package contents
         working-directory: bindings/js/node

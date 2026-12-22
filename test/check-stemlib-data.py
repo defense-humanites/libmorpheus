@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Break a small stem library in each way that check-stemlib-data.py knows."""
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
 from io import StringIO
 from pathlib import Path
@@ -21,10 +21,10 @@ FILES = {
                                   "irreg_decl3 077 noun3\nindecl_noun 073 indecl3\n",
     "rule_files/derivtypes.table": "ew_denom 01 reg_deriv\n",
     "rule_files/domainlist.table": "*hdt. 13 prose\n",
-    "steminds/nomind": "2nau=s nau=s:nau=s:irreg_decl3:fem:nom:sg\n"
+    "steminds/nomind": "2naus nau=s:nau=s:irreg_decl3:fem:nom:sg\n"
                        "lab| la_b|:la/bion:os_ou:neut:stem_acc\n"
                        "log :lo/gos:os_ou:masc:*hdt.\n",
-    "steminds/vbind": "1fhmi/ :fhmi/:w_stem:pres:ind:act:1st:sg:enclitic\n"
+    "steminds/vbind": "1fhmi fhmi/:fhmi/:w_stem:pres:ind:act:1st:sg:enclitic\n"
                       "3fil :file/w:ew_denom\n"
                       "lu :lu/w:w_stem:mid:pass\n",
     "derivs/indices/derivind": "a :w_stem:ew_denom\nh :w_stem\n",
@@ -88,8 +88,8 @@ class CheckTest(unittest.TestCase):
         nomind, vbind = "steminds/nomind", "steminds/vbind"
         stemtypes, derivind = "rule_files/stemtypes.table", "derivs/indices/derivind"
         for name, old, new, rules in (
-            (nomind, "2nau=s ", "2nαu=s ", ["not-ascii"]),
-            (nomind, "2nau=s ", "nau=s ", ["order", "whole-form"]),
+            (nomind, "2naus ", "2nαus ", ["not-ascii", "wrong-key"]),
+            (nomind, "2naus ", "naus ", ["order", "whole-form", "wrong-key"]),
             (nomind, "log :", "log :lo/gos:os_ou:masc\nlog :", ["key-twice"]),
             (nomind, "log :", "3log :", ["no-class", "order", "wrong-index"]),
             (nomind, "log :", "log ::", ["incomplete", "not-in-analysis"]),
@@ -98,7 +98,13 @@ class CheckTest(unittest.TestCase):
             (nomind, "masc", "mascc", ["different", "unknown-label"]),
             (nomind, ":neut", ":fem", ["different"]),
             (nomind, "log :lo/gos", "log lig:lo/gos",
-             ["not-in-analysis", "not-in-generation"]),
+             ["not-in-analysis", "not-in-generation", "wrong-key"]),
+            (nomind, "log :", "2log :", ["order", "wrong-key"]),
+            (nomind, "log :", "lo^g :", ["wrong-key"]),
+            (nomind, "log :", "lga log:", ["wrong-key"]),
+            (nomind, ":os_ou:masc", ":os_ou:hs_es:masc", ["two-values"]),
+            (nomind, ":masc", ":masc:not:doric", ["two-values"]),
+            (nomind, "2naus ", "2naus\t", ["incomplete"]),
             (vbind, "mid:pass", "act:pass", ["two-values"]),
             (vbind, "1st:sg", "1st:sg:pl", ["two-values"]),
             (vbind, "1st:sg", "1st:2nd:sg", ["two-values"]),
@@ -107,6 +113,7 @@ class CheckTest(unittest.TestCase):
             (vbind, "lu :", "r)r(u :", ["double-rho"]),
             (derivind, "h :w_stem", "h :ew_denom", ["no-class"]),
             (derivind, "h :w_stem", "A :w_stem", ["order"]),
+            (derivind, "h :w_stem", "a :w_stem", ["key-twice"]),
             ("stemsrc/vbs.cmp.ml", "a)po/-lu/w ", "a)na/-lu/w ", ["key-twice"]),
             ("stemsrc/vbs.cmp.ml", "a)po/-lu/w ", "a)/-lu/w ", ["order"]),
             (stemtypes, "hs_es 01 adj3", "os_ou 05 adj3", ["declared-twice"]),
@@ -128,6 +135,7 @@ class CheckTest(unittest.TestCase):
              ["not-ascii", "not-in-analysis", "not-in-generation"]),
             (("lo/gos", 1, "log", "os_oy masc"), ["no-class", "not-in-generation",
                                                   "unknown-label"]),
+            (("lo/gos", 4, "log", "os_ou masc"), ["wrong-key"]),
             (("lo/gos", 1, "log", "hs_es masc"), ["not-in-analysis", "not-in-generation"]),
         ):
             with self.subTest(record=record):
@@ -142,11 +150,11 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(self.rules(), [])
 
     def test_nu_movable_and_proclitics(self):
-        self.edit("steminds/nomind", "2nau=s ",
-                  "2e)k e)/k:e)k:indecl_noun:proclitic\n"
-                  "2nausi/n :nau=s:irreg_decl3:fem:dat:pl:nu_movable\n2nau=s ")
+        self.edit("steminds/nomind", "2naus ", "2e)k e)/k:e)k:indecl_noun:proclitic\n2naus ")
+        self.edit("steminds/nomind", "lab| ",
+                  "2nausin nausi/n:nau=s:irreg_decl3:fem:dat:pl:nu_movable\nlab| ")
         self.generate([("e)k", 4, "e)k", "indecl_noun proclitic"), *RECORDS])
-        self.assertEqual(self.rules(), ["order"])       # nau=s after nausi/n
+        self.assertEqual(self.rules(), [])
 
     def test_exceptions(self):
         exceptions = self.root / "exceptions.tsv"
@@ -171,7 +179,7 @@ class CheckTest(unittest.TestCase):
             run()
         exceptions.write_text(exceptions.read_text("utf-8").replace("\t?\n", "\t#1\n"), "utf-8")
         self.assertEqual(run()[0], 0)
-        self.edit("steminds/nomind", "2nau=s ", "2a a:a:indecl_noun\n2nau=s ")
+        self.edit("steminds/nomind", "2naus ", "2a a:a:indecl_noun\n2naus ")
         self.assertEqual(run()[0], 1)
         self.edit("steminds/nomind", "2a a:a:indecl_noun\n", "")
         self.assertEqual(run()[0], 0)
@@ -187,6 +195,14 @@ class CheckTest(unittest.TestCase):
         (self.root / "gener.index").write_bytes(generation_index(RECORDS, 2))
         with self.assertRaises(SystemExit):
             self.rules()
+
+    def test_unusable_arguments(self):
+        exceptions = self.root / "exceptions.tsv"
+        exceptions.write_text("greekk\torder\tnomind\tb after c\t#1\n", "utf-8")
+        with self.assertRaises(SystemExit):
+            check.read_exceptions(exceptions)
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            check.main(["--language", "latin", str(self.root)])
 
 
 if __name__ == "__main__":

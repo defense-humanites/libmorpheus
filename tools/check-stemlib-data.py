@@ -79,6 +79,11 @@ def bare(text):
     return re.sub(r"[\^_+-]", "", text).replace("|", "i")
 
 
+def search_key(stem):
+    """The key under which the engine looks for a stem or a form."""
+    return re.sub(r"[\^_+/\\=-]", "", stem).replace("|", "i")
+
+
 def generation_records(path, language):
     """Yield (lemma, kind, stem, labels) from a generation index."""
     data = path.read_bytes()
@@ -126,7 +131,8 @@ class Check:
         # Classes of whole forms, which take no ending.
         self.whole = {label for label, value in self.classes.items()
                       if label.startswith("irreg") or "INDECL" in value}
-        # (lemma, stem): [(classes, values, entry, file, line, can be compared)]
+        # (lemma, stem): [(classes, values, entry, file, line, digit, not only
+        # with a movable nu)]
         self.analysis = defaultdict(list)
         self.tables({"stemtypes.table": stems, "derivtypes.table": derivations})
 
@@ -171,7 +177,8 @@ class Check:
             elif label.startswith(("end:", "pb:", "rpb:")):
                 pass
             elif label == "not":
-                break                   # what follows excludes endings
+                double.add("not")       # what follows excludes endings, and too many
+                break
             elif label in self.classes:
                 classes.append(label)
             elif label in self.labels:
@@ -209,6 +216,8 @@ class Check:
                 self.add("wrong-index", file, line, number)
             if "r)r(" in key:
                 self.add("double-rho", file, line, number)
+            if not line.startswith(key + " "):
+                self.add("incomplete", file, f"no space after {key}", number)
             for entry in entries:
                 self.entry(file, number, key, digit, entry)
 
@@ -230,12 +239,17 @@ class Check:
             self.add("unknown-label", file, label, number)
         for name in sorted(double):
             self.add("two-values", file, f"{name}: {where}", number)
-        stem = bare(stem or key[len(digit):])
+        if len(classes) > 1:
+            self.add("two-values", file, f"class: {where}", number)
+        stem = stem or key[len(digit):]
+        if search_key(stem) != key[len(digit):].replace("|", "i"):
+            self.add("wrong-key", file, where, number)
+        stem = bare(stem)
         if "proclitic" in labels:
             stem = stem.replace("/", "")    # the index gives them an accent
         self.analysis[bare(lemma), stem].append(
             ({self.classes[one] for one in classes}, values, where, file, number,
-             digit != "3" and "nu_movable" not in labels))
+             digit, "nu_movable" not in labels))
 
     def derivation_index(self):
         file = "derivind"       # searched by halves, as the compounds are
@@ -245,7 +259,9 @@ class Check:
             if not line.strip():
                 continue
             key, *entries = line.split()
-            if previous is not None and collation(key + " ") < collation(previous + " "):
+            if key == previous:
+                self.add("key-twice", file, key, number)
+            elif previous is not None and collation(key + " ") < collation(previous + " "):
                 self.add("order", file, f"{key} after {previous}", number)
             previous = key
             for entry in entries:
@@ -299,6 +315,9 @@ class Check:
             same = [one for one in self.analysis.get(key, ()) if one[0] & numbers]
             if not same:
                 self.add("not-in-analysis", file, where)
+            # A record :wd: is a whole form, under a key that begins with 2.
+            elif not any((one[5] == "2") == (kind == 4) for one in same):
+                self.add("wrong-key", file, f"{where} | analysis {same[0][2]}")
             # One record can be several entries, one for each case.
             elif set().union(*(one[1] for one in same if one[1] <= values)) != values:
                 closest = min(same, key=lambda one: (len(one[1] ^ values), one[2]))
@@ -307,8 +326,8 @@ class Check:
                 self.add("different", file,
                          f"{where} | analysis {' '.join(lost + more).lower()}: {closest[2]}")
         for key, entries in self.analysis.items():
-            for classes, values, where, index, number, comparable in entries:
-                if index != "nomind" or not comparable or not classes:
+            for classes, values, where, index, number, digit, comparable in entries:
+                if index != "nomind" or digit == "3" or not comparable or not classes:
                     continue
                 same = [one[1] for one in generated.get(key, ()) if one[0] & classes]
                 if not same:
@@ -327,6 +346,8 @@ def read_exceptions(path, unfinished=False):
         fields = line.split("\t")
         if len(fields) != 5 or not fields[4].strip() or fields[4] == "?" and not unfinished:
             raise SystemExit(f"{path}:{number}: five columns expected, the last one filled in")
+        if fields[0] not in LANGUAGES:
+            raise SystemExit(f"{path}:{number}: unknown language {fields[0]}")
         rows[tuple(fields[:4])] = fields[4]
     return rows
 
@@ -338,6 +359,11 @@ def main(arguments=None):
     parser.add_argument("--exceptions", type=Path, default=EXCEPTIONS)
     parser.add_argument("--write", action="store_true", help="update the exceptions")
     options = parser.parse_args(arguments)
+
+    name, generation, _ = LANGUAGES[options.language]
+    for needed in (options.directory / name / "steminds/nomind", options.directory / generation):
+        if not needed.is_file():
+            parser.error(f"{needed} not found: prepare the data with their generation index")
 
     found = {(options.language, *defect): lines
              for defect, lines in Check(options.directory, options.language).run().items()}
