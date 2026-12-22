@@ -19,9 +19,10 @@ npx libmorpheus-setup --dataset perseids     # Node.js binding
 libmorpheus-setup --dataset perseids         # Python binding
 ```
 
-Use `--dataset alpheios` for the Greek-only reference dataset (the Node.js
-command also takes `--with-gener` for experimental generation; the Python one
-installs a prepared index with `--gener-index`). The commands verify the release
+Use `--dataset alpheios` for the Greek-only reference dataset. For experimental
+generation, the Node.js command also takes `--with-gener`, with either dataset
+from 0.8.0, and the Python one installs a prepared index with `--gener-index`.
+The commands verify the release
 and dataset, write both receipts, and remove the new native directory if data
 acquisition fails. The two outputs must be absent and non-overlapping. Separate
 `libmorpheus-native` and `libmorpheus-data` commands remain available for

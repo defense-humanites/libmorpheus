@@ -5,6 +5,7 @@ import type { MorpheusNativeReceipt } from "./native.js";
 
 export interface MorpheusSetupOptions {
   readonly dataset: MorpheusDatasetName;
+  /** Prepares the generation index: Greek with `alpheios`, Latin with `perseids`. */
   readonly withGener?: boolean;
   /** `false` keeps the data exactly as their publisher has them (default: `true`). */
   readonly corrections?: boolean;

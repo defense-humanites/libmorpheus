@@ -9,6 +9,13 @@ the corpus.
 
 ## [Unreleased]
 
+### Fixed
+
+- From Node.js binding 0.8.0, `libmorpheus-setup --dataset perseids --with-gener`,
+  and `setupMorpheus()` with these options, prepare the Latin data with the index
+  that generation needs. They refused it, though `@libmorpheus/data` has
+  prepared it since 0.5.0 (#240).
+
 ## [0.10.0] - 2026-12-22
 
 Target project version: **0.10.0**. C ABI: **2**. Shared-library SONAME: **1**.
