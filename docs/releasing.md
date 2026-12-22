@@ -99,19 +99,32 @@ except for immutable version-tag runs.
 The expensive native architecture workflow in `.github/workflows/platform.yml`
 runs weekly, on explicit manual dispatch, and for every native `v*` or Node.js
 `node-v*` tag. It covers native Linux aarch64, Alpine x86-64/aarch64, and Apple
-Silicon. Manual dispatches can request all three native release-candidate
-packages; version tags always build the artifacts needed by their release
-track. Packages and checksums are retained as short-lived CI artifacts on
-non-tag runs. After a native version tag passes the full platform matrix and
-separate Linux CI, the tag workflow publishes only the verified native assets
-and benchmark evidence to the native GitHub release.
+Silicon. Manual dispatches can request the three native release-candidate
+packages and the three Node.js addons, which are kept for 14 days.
+
+**A release is built once, before its tag.** Hosted macOS arm64 runners have been
+short since November 2026, and a tag that waits for one leaves a release half
+published. A version tag therefore looks for a platform run that has its packages
+(`.github/scripts/qualified-run.cjs`), and publishes them as they are. The run must
+have passed as a whole, on an ancestor of the tag, and between the two commits
+only the paths that the script lists may differ: records, notes, the metadata
+that Linux CI checks on the tag, and the versions of the bindings. Any other
+change, or packages that have expired, and the tag builds and qualifies everything
+itself, as it did up to 0.9.1. The summary of the tag's run names the run and the
+commit that the packages come from; write them in the release decision.
+
+After that, and once the separate Linux CI of the tag has passed, the tag workflow
+publishes only the verified native assets and benchmark evidence to the native
+GitHub release.
 
 The Node.js publication workflow runs only for `node-v*` tags or explicit
-recovery dispatches. A tag launches both Linux CI and the complete native
-platform workflow. The first job waits for both workflows on the exact tagged
-commit, downloads their three qualified addon packages, verifies the coordinated
-package set, and tests installation from local tarballs. The publication job
-then sends the platform packages to npm first and the facade last.
+recovery dispatches. A tag launches both Linux CI and the platform workflow. The
+first job looks for the same earlier platform run as above, usually the one of the
+native release that the binding declares; without one, it waits for the platform
+run of the tag. It waits for Linux CI on the exact tagged commit in both cases. It
+puts the three qualified addons in platform packages of the tag's version, verifies
+the coordinated package set, and tests installation from local tarballs. The
+publication job then sends the platform packages to npm first and the facade last.
 
 The Python publication workflow runs only for `python-v*` tags or explicit
 recovery dispatches. It waits for Linux CI on the exact commit, where Python
@@ -130,9 +143,10 @@ when shared package-generation or extracted-consumer scripts change.
 
 Before tagging, manually dispatch the architecture workflow for the exact
 candidate commit with `package_artifacts` enabled. Inspect the resulting Linux
-x86-64 glibc, Linux aarch64 glibc, and macOS arm64 archives and checksums. The
-tagged commit must then rebuild those packages and pass every job triggered by
-both workflow files:
+x86-64 glibc, Linux aarch64 glibc, and macOS arm64 archives and checksums. If the
+macOS job gets no runner, run it again until it does: nothing is published yet.
+Tag within 14 days, or the tag builds again. Between the dispatch and the tag, the
+jobs of both workflow files must pass, those of `test.yml` on the tagged commit:
 
 - native CMake build and CTest;
 - ASan/UBSan and ThreadSanitizer;
@@ -164,9 +178,8 @@ dispatch, three times in a row), is a different case: re-run the failed jobs
 of the same run (`gh run rerun <id> --failed`) rather than retagging. The
 successful jobs keep their results and artifacts, the re-run job repeats its
 whole build and test, and the publication job then runs on the same
-attempt. The tag never moves. A tagged run queues independently of a
-dispatch and may obtain a runner first; the publication job still waits for
-every qualification job of its own run.
+attempt. The tag never moves. When a tag builds its own packages, its
+publication job waits for every qualification job of its own run.
 
 A run that ends at once with no job, or with only some of its jobs created and
 no failed step (GitHub Actions did not create jobs for at least half an hour
