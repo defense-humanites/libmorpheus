@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-12-22T15:12:47.101Z",
+  "label": "release-candidate",
+  "platform": {
+    "os": "darwin",
+    "arch": "arm64",
+    "release": "27.3.0"
+  },
+  "runtime": {
+    "node": "26.15.1",
+    "v8": "14.6.202.34-node.59",
+    "uv": "1.53.0",
+    "uvThreadpoolSize": 4
+  },
+  "binding": {
+    "package": "@libmorpheus/node",
+    "version": "0.7.1"
+  },
+  "hardwareConcurrency": 12,
+  "sourceRevision": "924bbee874461c24498aa2fb26e54c66f6e4f0c1",
+  "stemlibRevision": "4632415fe93c85e9fdca47a0c5a13f31385f0023",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "corpus": "test/fixture.json",
+  "corpusSha256": "cc6f0eb3a2e52b0c6d6c3784d95d01ab3e7c1c824df7e38b6b9b96adcd1539c2",
+  "uniqueWords": 24,
+  "iterations": 20,
+  "warmupIterations": 2,
+  "generationSmallLemma": "lo/gos",
+  "generationMaximalLemma": "i(/hmi",
+  "generationIndexSha256": "5aa76d8c86c54af5121a3cce506ecaa57d14c6667ac0f091efd164ddfa9822d6",
+  "wasmModule": null,
+  "wasmModuleSha256": null,
+  "wasmRuntimeBytes": null,
+  "wasmResultDelivery": null,
+  "python": null,
+  "measurements": [
+    {
+      "engine": "node",
+      "workload": "analysis",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 480,
+      "durationMs": 37.63999999999999,
+      "operationsPerSecond": 12752.391073326251,
+      "meanMicroseconds": 78.41666666666666,
+      "startupMs": 1.2784169999999975,
+      "results": 740,
+      "peakRssBytes": 24742888,
+      "rssGrowthBytes": 7537216
+    },
+    {
+      "engine": "node",
+      "workload": "analysis",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 480,
+      "durationMs": 22.723292,
+      "operationsPerSecond": 21123.699858277578,
+      "meanMicroseconds": 47.34019166666667,
+      "startupMs": 0.505541000000008,
+      "results": 740,
+      "peakRssBytes": 27003904,
+      "rssGrowthBytes": 2261016
+    },
+    {
+      "engine": "node",
+      "workload": "analysis",
+      "lemma": null,
+      "contexts": 4,
+      "operations": 480,
+      "durationMs": 12.516832999999991,
+      "operationsPerSecond": 38348.358566420146,
+      "meanMicroseconds": 26.076735416666647,
+      "startupMs": 0.7520000000000095,
+      "results": 740,
+      "peakRssBytes": 30444544,
+      "rssGrowthBytes": 3440640
+    },
+    {
+      "engine": "cruncher-persistent",
+      "workload": "analysis",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 480,
+      "durationMs": 31.761124999999993,
+      "operationsPerSecond": 15112.814801113,
+      "meanMicroseconds": 66.16901041666665,
+      "startupMs": null,
+      "results": null,
+      "peakRssBytes": null,
+      "rssGrowthBytes": null
+    },
+    {
+      "engine": "cruncher-cold",
+      "workload": "analysis",
+      "lemma": null,
+      "contexts": 0,
+      "operations": 10,
+      "durationMs": 26.737791999999985,
+      "operationsPerSecond": 374.0024606369892,
+      "meanMicroseconds": 2673.779199999998,
+      "startupMs": 2.6737791999999985,
+      "results": null,
+      "peakRssBytes": null,
+      "rssGrowthBytes": null
+    },
+    {
+      "engine": "generation-small-warm",
+      "workload": "generation",
+      "lemma": "lo/gos",
+      "contexts": 1,
+      "operations": 20,
+      "durationMs": 1.021792000000005,
+      "operationsPerSecond": 19573.455262910556,
+      "meanMicroseconds": 51.089600000000246,
+      "startupMs": 0.28016599999997993,
+      "results": 360,
+      "peakRssBytes": 43994112,
+      "rssGrowthBytes": 13271040
+    },
+    {
+      "engine": "generation-maximal-warm",
+      "workload": "generation",
+      "lemma": "i(/hmi",
+      "contexts": 1,
+      "operations": 20,
+      "durationMs": 79.31270799999999,
+      "operationsPerSecond": 252.16639936187784,
+      "meanMicroseconds": 3965.635399999999,
+      "startupMs": 0.2736659999999915,
+      "results": 59180,
+      "peakRssBytes": 61789224,
+      "rssGrowthBytes": 17795112
+    },
+    {
+      "engine": "generation-small-warm",
+      "workload": "generation",
+      "lemma": "lo/gos",
+      "contexts": 2,
+      "operations": 40,
+      "durationMs": 0.9278749999999718,
+      "operationsPerSecond": 43109.25501818803,
+      "meanMicroseconds": 23.196874999999295,
+      "startupMs": 0.5028749999999604,
+      "results": 720,
+      "peakRssBytes": 75093032,
+      "rssGrowthBytes": 13303808
+    },
+    {
+      "engine": "generation-maximal-warm",
+      "workload": "generation",
+      "lemma": "i(/hmi",
+      "contexts": 2,
+      "operations": 40,
+      "durationMs": 79.56429099999997,
+      "operationsPerSecond": 502.73809390194924,
+      "meanMicroseconds": 1989.1072749999992,
+      "startupMs": 0.4550839999999994,
+      "results": 118360,
+      "peakRssBytes": 81384776,
+      "rssGrowthBytes": 6291744
+    },
+    {
+      "engine": "generation-small-warm",
+      "workload": "generation",
+      "lemma": "lo/gos",
+      "contexts": 4,
+      "operations": 80,
+      "durationMs": 1.1425419999999917,
+      "operationsPerSecond": 70019.30782413301,
+      "meanMicroseconds": 14.281774999999897,
+      "startupMs": 0.827624999999955,
+      "results": 1440,
+      "peakRssBytes": 109122912,
+      "rssGrowthBytes": 27738136
+    },
+    {
+      "engine": "generation-maximal-warm",
+      "workload": "generation",
+      "lemma": "i(/hmi",
+      "contexts": 4,
+      "operations": 80,
+      "durationMs": 92.30999999999995,
+      "operationsPerSecond": 866.6450005416536,
+      "meanMicroseconds": 1153.8749999999993,
+      "startupMs": 0.7725839999999948,
+      "results": 236720,
+      "peakRssBytes": 140828256,
+      "rssGrowthBytes": 31705344
+    },
+    {
+      "engine": "generation-small-cold",
+      "workload": "generation",
+      "lemma": "lo/gos",
+      "contexts": 0,
+      "operations": 10,
+      "durationMs": 196.1310830000001,
+      "operationsPerSecond": 50.98630898805568,
+      "meanMicroseconds": 19613.10830000001,
+      "startupMs": 19.61310830000001,
+      "results": 180,
+      "peakRssBytes": 142089848,
+      "rssGrowthBytes": 1261592
+    },
+    {
+      "engine": "generation-maximal-cold",
+      "workload": "generation",
+      "lemma": "i(/hmi",
+      "contexts": 0,
+      "operations": 10,
+      "durationMs": 243.53870899999993,
+      "operationsPerSecond": 41.06123433544194,
+      "meanMicroseconds": 24353.87089999999,
+      "startupMs": 24.353870899999993,
+      "results": 29590,
+      "peakRssBytes": 145809592,
+      "rssGrowthBytes": 3719744
+    }
+  ],
+  "comparisonBaselineSchemaVersion": 3,
+  "comparisonScope": "complete",
+  "comparison": [
+    {
+      "engine": "node",
+      "contexts": 1,
+      "throughputChangePercent": 150.6120483528162,
+      "meanLatencyChangePercent": -60.09768857592266,
+      "peakRssChangePercent": 0.5993296329244169,
+      "rssGrowthChangePercent": -2.54218353042428
+    },
+    {
+      "engine": "node",
+      "contexts": 2,
+      "throughputChangePercent": 162.51624984619303,
+      "meanLatencyChangePercent": -61.90712001310795,
+      "peakRssChangePercent": 0.6102508067030499,
+      "rssGrowthChangePercent": 1.4705723958913008
+    },
+    {
+      "engine": "node",
+      "contexts": 4,
+      "throughputChangePercent": 216.99911631001245,
+      "meanLatencyChangePercent": -68.45417073585655,
+      "peakRssChangePercent": 0.2155695687186654,
+      "rssGrowthChangePercent": -2.777777777777779
+    },
+    {
+      "engine": "cruncher-persistent",
+      "contexts": 1,
+      "throughputChangePercent": 188.35014502792342,
+      "meanLatencyChangePercent": -65.31994114644328,
+      "peakRssChangePercent": null,
+      "rssGrowthChangePercent": null
+    },
+    {
+      "engine": "cruncher-cold",
+      "contexts": 0,
+      "throughputChangePercent": 2.447689023835653,
+      "meanLatencyChangePercent": -2.389208626527606,
+      "peakRssChangePercent": null,
+      "rssGrowthChangePercent": null
+    },
+    {
+      "engine": "generation-small-warm",
+      "contexts": 1,
+      "throughputChangePercent": -4.6895062791684206,
+      "meanLatencyChangePercent": 4.920241304073181,
+      "peakRssChangePercent": -0.07453620202617639,
+      "rssGrowthChangePercent": -0.36900369003689537
+    },
+    {
+      "engine": "generation-maximal-warm",
+      "contexts": 1,
+      "throughputChangePercent": 53.934873841402606,
+      "meanLatencyChangePercent": -35.03746259406502,
+      "peakRssChangePercent": 5.511891590540285,
+      "rssGrowthChangePercent": 22.43397344902347
+    },
+    {
+      "engine": "generation-small-warm",
+      "contexts": 2,
+      "throughputChangePercent": 18.963545736229804,
+      "meanLatencyChangePercent": -15.940635947651094,
+      "peakRssChangePercent": 4.467703935706702,
+      "rssGrowthChangePercent": 0
+    },
+    {
+      "engine": "generation-maximal-warm",
+      "contexts": 2,
+      "throughputChangePercent": 57.25820393472745,
+      "meanLatencyChangePercent": -36.410312786284514,
+      "peakRssChangePercent": -0.6002328588089245,
+      "rssGrowthChangePercent": -37.048868554450344
+    },
+    {
+      "engine": "generation-small-warm",
+      "contexts": 4,
+      "throughputChangePercent": -9.853729665958022,
+      "meanLatencyChangePercent": 10.93082345996621,
+      "peakRssChangePercent": 0.5890719379243459,
+      "rssGrowthChangePercent": 4.24876464053181
+    },
+    {
+      "engine": "generation-maximal-warm",
+      "contexts": 4,
+      "throughputChangePercent": 48.74368107463989,
+      "meanLatencyChangePercent": -32.77025331259633,
+      "peakRssChangePercent": -3.708781884254375,
+      "rssGrowthChangePercent": -16.05364205417753
+    },
+    {
+      "engine": "generation-small-cold",
+      "contexts": 0,
+      "throughputChangePercent": 2.119139881565779,
+      "meanLatencyChangePercent": -2.0751642483705646,
+      "peakRssChangePercent": -2.867931800732715,
+      "rssGrowthChangePercent": 7600.146484375
+    },
+    {
+      "engine": "generation-maximal-cold",
+      "contexts": 0,
+      "throughputChangePercent": 10.306403488408144,
+      "meanLatencyChangePercent": -9.343431716084583,
+      "peakRssChangePercent": -2.370199206328627,
+      "rssGrowthChangePercent": 21.39110729362743
+    }
+  ]
+}

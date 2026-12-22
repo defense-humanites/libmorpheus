@@ -9,6 +9,19 @@ the corpus.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-22
+
+Target project version: **0.10.0**. C ABI: **2**. Shared-library SONAME: **1**.
+
+This native release is faster: about three times for the analysis of Greek, and
+twice for that of Latin and for generation. It also corrects labels of dialect:
+a request for one no longer misses forms of its own, and no reading is labelled of
+all nine at once. No analysis is added or lost without an option of dialect, and
+the C ABI and the data do not change. It is the release WebAssembly binding 0.7.0 is
+compiled from and declares. The binding releases published since 0.9.1 (Node.js
+0.7.1 and Python 0.7.1) are listed below; both bindings declare this release in
+their next versions, 0.8.0.
+
 ### Faster
 
 - Greek words are analyzed about three times as fast, and Latin ones nearly twice
@@ -55,10 +68,20 @@ the corpus.
   18,963 change. None loses a record. καταβάλλω has 6,673 instead of 6,605, and
   ἵημι 2,900 instead of 2,890.
 - In Latin, the variants of a preverb no longer change the other forms of a
-  compound. *erapienda* and other forms of 21 compounds had the flag
+  compound. *erapienda* and other forms of 24 compounds had the flag
   `no-comparison` or not, depending on
   `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`: comparing the two requests, as
   `docs/gener-latin.md` advises, took them for variants.
+
+### Added
+
+- `@libmorpheus/wasm/names`, a new entry of the WebAssembly package:
+  `nameMorpheusAnalysis()`, `nameMorpheusGeneration()` and
+  `nameMorpheusScansion()` give a record the names of the Node.js binding in
+  place of its codes; `hasMorpheusMorphFlag()` tests a flag by name; and the
+  constants `MorpheusTense`, `MorpheusCase` and the others serve the filters of
+  `generate()`. The records of `analyze()`, `generate()` and `scan()` do not
+  change. It comes with WebAssembly binding 0.7.0.
 
 ### Changed
 
@@ -151,16 +174,6 @@ which also bring the changes that concern them.
   acquire the Latin data with the corrections of `@libmorpheus/data` 0.5.0, which
   Node.js pins, and the Python command installs the Latin index with
   `--gener-index`. C ABI 2 does not change.
-
-### Added
-
-- `@libmorpheus/wasm/names`, a new entry of the WebAssembly package:
-  `nameMorpheusAnalysis()`, `nameMorpheusGeneration()` and
-  `nameMorpheusScansion()` give a record the names of the Node.js binding in
-  place of its codes; `hasMorpheusMorphFlag()` tests a flag by name; and the
-  constants `MorpheusTense`, `MorpheusCase` and the others serve the filters of
-  `generate()`. The records of `analyze()`, `generate()` and `scan()` do not
-  change. It comes with the next version of the package.
 
 ## [0.9.0] - 2026-12-21
 

@@ -1,6 +1,6 @@
 {
   "name": "@libmorpheus/wasm",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "WebAssembly build of the libmorpheus morphological analyzer for browsers and JavaScript runtimes",
   "keywords": [
     "morpheus",
