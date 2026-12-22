@@ -8,6 +8,7 @@ int EnsureGkAnalStorage(gk_word *);
 void ReleaseGkAnalStorage(gk_word *);
 void DetachGkAnalStorage(gk_word *);
 gk_word *CreatGkword(int);
+gk_word *CreatGkwordRoom(int);
 void ClearGkstring(gk_string *);
 void FreeGkword(gk_word *);
 void CpGkAnal(gk_word *, gk_word *);

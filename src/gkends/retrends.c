@@ -1,4 +1,6 @@
 #include <gkstring.h>
+#include <stdlib.h>
+#include <string.h>
 #include "gkends_internal.h"
 #include "../morphlib/runtime_context_internal.h"
 #include <modes.h>
@@ -7,7 +9,22 @@
 #include "retrends.proto.h"
 static gk_string *RetrCompEnds(gk_string *, gk_string *, int *, Dialect);
 static int NoWantGkEnd(gk_string *, gk_string *, int);
-static void AddNewEnd(gk_string *, gk_string *, int);
+
+/*
+ * The endings kept so far, in the order they were found, and their order in
+ * the paradigm. rank holds the fields CompGkString() compares first, those it
+ * compares whatever their values, so that two ranks compare as it does.
+ */
+typedef struct {
+	gk_string *kept;
+	int *order;
+	unsigned long long *rank;
+	int count;
+	int capacity;
+} ending_list;
+
+static int AddNewEnd(ending_list *, gk_string *);
+static gk_string *SortedEnds(ending_list *);
 
 gk_string *
  chckendings(char *endstr, char *restricts, char *stemstr, char *prevbstr, Dialect dial, int *nends)
@@ -95,9 +112,74 @@ printf("AvoidEnd:"); PrntAGstr(&AvoidEnd,stdout); printf("\n");
 	return(gstring);
 }
 
+/* The place of two sets of keys, or NULL: it is only slower without. */
+static morpheus_compat_memo *
+compat_memo_place(const char *keys1, const char *keys2, int derived)
+{
+	morpheus_runtime_context *context = morpheus_runtime_context_current();
+	unsigned hash = derived ? 2166136261u : 2166136260u;
+	size_t i;
+
+	if (context->compat_memo && context->compat_memo_language != cur_lang()) {
+		for (i = 0; i < MORPHEUS_COMPAT_MEMO_SIZE; i++)
+			free(context->compat_memo[i].keys);
+		free(context->compat_memo);
+		context->compat_memo = NULL;
+	}
+	if (!context->compat_memo) {
+		context->compat_memo = calloc(MORPHEUS_COMPAT_MEMO_SIZE,
+			sizeof *context->compat_memo);
+		if (!context->compat_memo) return(NULL);
+		context->compat_memo_language = cur_lang();
+	}
+	for (; *keys1; keys1++) hash = (hash ^ (unsigned char)*keys1) * 16777619u;
+	hash = (hash ^ '\n') * 16777619u;
+	for (; *keys2; keys2++) hash = (hash ^ (unsigned char)*keys2) * 16777619u;
+	hash ^= hash >> 15;
+	return(context->compat_memo + hash % MORPHEUS_COMPAT_MEMO_SIZE);
+}
+
+static int
+is_compat_memo(const morpheus_compat_memo *memo, const char *keys1,
+               const char *keys2, int derived)
+{
+	const size_t length = strlen(keys1);
+
+	return(memo->keys && memo->derived == derived &&
+	       memo->first_length == length &&
+	       ! strncmp(memo->keys,keys1,length) && memo->keys[length] == '\n' &&
+	       ! strcmp(memo->keys+length+1,keys2));
+}
+
+static void
+remember_compat(morpheus_compat_memo *memo, const char *keys1,
+                const char *keys2, int derived, const gk_string *result,
+                int compatible)
+{
+	const size_t length = strlen(keys1);
+	const size_t size = strlen(keys2) + 1;
+	char *keys = malloc(length + 1 + size);
+
+	if (!keys) return;
+	memcpy(keys,keys1,length);
+	keys[length] = '\n';
+	memcpy(keys+length+1,keys2,size);
+	free(memo->keys);
+	memo->keys = keys;
+	memo->first_length = length;
+	memo->result = *result;
+	memo->derived = derived;
+	memo->compatible = compatible;
+}
+
+/*
+ * The result depends on nothing but the keys and IS_DERIV in gstr. The same
+ * few pairs come back for every word: those last seen are kept.
+ */
 int
  CompatKeys(char *keys1, char *keys2, gk_string *gstr)
 {
+	morpheus_compat_memo *memo;
 	gk_string  Gstr = { 0 };
 	gk_string  Gstr2 = { 0 };
 	gk_word * BlnkGkword;
@@ -110,12 +192,17 @@ int
 		return(0);
 	}
 	original = *gstr;
+	is_deriv = has_morphflag(morphflags_of(gstr),IS_DERIV) != 0;
+	memo = compat_memo_place(keys1,keys2,is_deriv);
+	if( memo && is_compat_memo(memo,keys1,keys2,is_deriv) ) {
+		*gstr = memo->result;
+		return(memo->compatible);
+	}
 	
 	BlnkGkword = CreatGkword(1);
 	if (!BlnkGkword)
 		return(0);
 	
-	is_deriv = has_morphflag(morphflags_of(gstr),IS_DERIV);
 	*gstr = (gk_string){ 0 };
 	if( is_deriv ) add_morphflag(morphflags_of(gstr),IS_DERIV);
 	ScanAsciiKeys(keys1,BlnkGkword,gstr,NULL);
@@ -142,6 +229,10 @@ int
 		if( mood_of(forminfo_of(&Gstr2)) ) set_mood(forminfo_of(gstr),mood_of(forminfo_of(&Gstr2)));
 		if( voice_of(forminfo_of(&Gstr2)) ) set_voice(forminfo_of(gstr),voice_of(forminfo_of(&Gstr2)));
 	}
+	if( memo && morpheus_runtime_context_error(
+	    morpheus_runtime_context_current()) ==
+	    MORPHEUS_RUNTIME_ERROR_NONE )
+		remember_compat(memo,keys1,keys2,is_deriv,gstr,rval);
 
  	return(rval);
 }
@@ -240,16 +331,53 @@ LPrntGstr(&Cur_gkend,stdout);
 	return( good );
 }
 
+/*
+ * Whether an ending of the sorted list comes before the one asked for: then
+ * WantGkEnd() refuses it, whatever the grammatical fields. Comparing the
+ * letters first spares it the greater part of the list.
+ */
+static int
+ending_before(char *wendstr, char *hendstr)
+{
+	char tmp[MAXWORDSIZE];
+
+	if( dictstrcmp(wendstr,hendstr) <= 0 ) return(0);
+	if( ! strchr(hendstr,HARDLONG) && ! strchr(wendstr,HARDLONG) )
+		return(1);
+	/* An ending may have a long mark that was not asked for. */
+	Xstrncpy(tmp,hendstr,MAXWORDSIZE);
+	stripquantacc(tmp);
+	return(dictstrcmp(wendstr,tmp) != 0);
+}
+
+static int
+Is_blank_end(gk_string *gstr)
+{
+	return( ! dialect_of(gstr) &&
+		! gkstring_of(gstr)[0] &&
+		! mood_of(forminfo_of(gstr)) &&
+		! tense_of(forminfo_of(gstr)) &&
+		! voice_of(forminfo_of(gstr)) &&
+		! number_of(forminfo_of(gstr)) &&
+		! person_of(forminfo_of(gstr)) &&
+		! gender_of(forminfo_of(gstr)) &&
+		! case_of(forminfo_of(gstr)) &&
+		! stemtype_of(gstr) &&
+		no_morphflags(gstr));
+}
+
 static gk_string *
  RetrCompEnds(gk_string *wantgkend, gk_string *avoidgkend, int *nends, Dialect OrDialect)
 {
-	gk_string * ListOfEnds;
+	ending_list list = { NULL, NULL, NULL, 0, 0 };
 	gk_string *CurrentList;
 	int rval, avoidrval;
 	int lno = 0;
 	int maxend = 0;
 	char fname[BUFSIZ];
 	int i;
+	int compare_first;
+	char wendstr[MAXWORDSIZE];
 	gk_string Cur_gkend;
 
 	*nends = 0;
@@ -270,20 +398,21 @@ static gk_string *
 	lno = get_endheader(f,&maxend);
 	while((rval=ReadEnding(f,&Cur_gkend,maxend)) > 0 ) {
 */
-	ListOfEnds = (gk_string *) CreatGkString( lno + 2 );
-
-	if( ! ListOfEnds ) {
-		morpheus_runtime_diagnostic("Could not find space to store %d greek endings for stem %s\n", lno + 2 , 
-		NameOfStemtype(stemtype_of(wantgkend)) );
-		return(NULL);
-	}
-
 /*
 printf("want %s:", gkstring_of(wantgkend) ); PrntGkFlags(wantgkend,stdout); printf("\n");
 printf("avoid %s:", gkstring_of(wantgkend) ); PrntGkFlags(avoidgkend,stdout); printf("\n");
 */
 
+	compare_first = Is_blank_end(avoidgkend);
+	if( compare_first ) {
+		setwendstr(wendstr,gkstring_of(wantgkend));
+		compare_first = *wendstr &&
+			! morpheus_runtime_context_current()->ending_start_match;
+	}
+
 	for(i=0;i<lno;i++) {
+		if( compare_first && ending_before(wendstr,gkstring_of(CurrentList+i)) )
+			continue;
 		/*
 		 * EuphEnd() clears R_E_I_ALPHA from the stem once an ending in
 		 * -h has taken the Ionic and epic dialects it has after r, e or
@@ -325,8 +454,10 @@ PrntAGstr(&Cur_gkend,stdout); putchar('\n');
 		if( Is_group_name(morphflags_of(wantgkend)) )
 			add_morphflag(morphflags_of(&Cur_gkend),GROUP_NAME);
 
-		    AddNewEnd(ListOfEnds,&Cur_gkend,*nends);
-	            (*nends)++;
+		    if( ! AddNewEnd(&list,&Cur_gkend) ) {
+			*nends = 0;
+			return(NULL);
+		    }
 		}
 /*
 else if( !strcmp( gkstring_of(&Cur_gkend),gkstring_of(wantgkend)) ) {
@@ -340,13 +471,10 @@ printf("Cur_gkend:"); PrntGkFlags(&Cur_gkend,stdout); printf("\n\n");
 	}
 
 
-	if( ! *nends ) {
-		FreeGkString(ListOfEnds);
-		ListOfEnds = NULL;
+	*nends = list.count;
+	if( ! list.count )
 		return(NULL);
-	}
-	
-	return(ListOfEnds);
+	return(SortedEnds(&list));
 }
 
 static int
@@ -708,38 +836,98 @@ int
 }
 
 static void
- AddNewEnd(gk_string *gstrings, gk_string *newgstr, int sofar)
+FreeEndingList(ending_list *list)
 {
-	int i, rval;
+	free(list->kept);
+	free(list->order);
+	free(list->rank);
+}
 
-	
-	set_gkstring( gstrings + sofar + 1 , "" );
+static unsigned long long
+EndingRank(gk_string *gstr)
+{
+	const word_form info = forminfo_of(gstr);
+	const int iterative = has_morphflag(morphflags_of(gstr),ITERATIVE);
 
-	if( sofar == 0 ) {
-		*gstrings = *newgstr;
-		return;
-	}
+	return((unsigned long long)(stemtype_of(gstr) & STEMTYPE) << 32 |
+	       (unsigned long long)iterative << 16 |
+	       (unsigned long long)tense_of(info) << 12 |
+	       (unsigned long long)voice_of(info) << 8 |
+	       (unsigned long long)mood_of(info) << 4 |
+	       (unsigned long long)degree_of(info));
+}
 
-/* 
- * this is computationally inefficient as you are copying whole data
- * structures rather than just pointers, but for now it will do.
- *
- */
 /*
-printf("starting with: "); PrntGkFlags(newgstr,stdout); printf("\n", rval );
-*/
-	for(i=sofar;i>=1;i--) {
+ * Put an ending in its place, after those that CompGkString() puts before it
+ * and before its equals. CompGkString() is no total order (it compares a case
+ * or a person only where both have one), so that the place depends on the
+ * search: from the last ending back to the first that stays before. The
+ * endings of a lower rank are passed over without comparing them.
+ */
+static int
+ AddNewEnd(ending_list *list, gk_string *newgstr)
+{
+	const unsigned long long rank = EndingRank(newgstr);
+	int low = 0;
+	int high = list->count;
+	int place;
 
-		rval = CompGkString( gstrings+i-1 , newgstr );
+	if( list->count == list->capacity ) {
+		const int capacity = list->capacity ? list->capacity * 2 : 8;
+		void *grown;
 
-		if( rval > 0 ) {
-			*(gstrings+i) = *newgstr;
-			return;
+		grown = realloc(list->kept,(size_t)capacity * sizeof *list->kept);
+		if( grown ) {
+			list->kept = grown;
+			grown = realloc(list->order,(size_t)capacity * sizeof *list->order);
 		}
-		*(gstrings+i) = *(gstrings+i-1);
+		if( grown ) {
+			list->order = grown;
+			grown = realloc(list->rank,(size_t)capacity * sizeof *list->rank);
+		}
+		if( ! grown ) {
+			morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);
+			FreeEndingList(list);
+			return(0);
+		}
+		list->rank = grown;
+		list->capacity = capacity;
 	}
-	*gstrings = *newgstr;
+	while( low < high ) {
+		const int mid = low + (high - low) / 2;
 
+		if( list->rank[mid] < rank ) high = mid;
+		else low = mid + 1;
+	}
+	for( place = low; place > 0 && list->rank[place-1] == rank; place-- )
+		if( CompGkString(list->kept+list->order[place-1],newgstr) > 0 ) break;
+
+	memmove(list->order+place+1,list->order+place,
+		(size_t)(list->count-place) * sizeof *list->order);
+	memmove(list->rank+place+1,list->rank+place,
+		(size_t)(list->count-place) * sizeof *list->rank);
+	list->kept[list->count] = *newgstr;
+	list->order[place] = list->count++;
+	list->rank[place] = rank;
+	return(1);
+}
+
+/* The endings in order, then an empty one. Releases the list. */
+static gk_string *
+ SortedEnds(ending_list *list)
+{
+	gk_string *sorted = malloc(((size_t)list->count + 1) * sizeof *sorted);
+	int i;
+
+	if( ! sorted ) {
+		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);
+	} else {
+		for(i=0;i<list->count;i++)
+			sorted[i] = list->kept[list->order[i]];
+		sorted[i] = (gk_string){ 0 };
+	}
+	FreeEndingList(list);
+	return(sorted);
 }
 
 

@@ -5,6 +5,7 @@ name: Platform and release qualification
 on:
   pull_request:
     paths:
+      - '.github/scripts/qualified-run.cjs'
       - '.github/workflows/node-release.yml'
       - '.github/workflows/platform.yml'
       - 'CMakeLists.txt'
@@ -15,6 +16,7 @@ on:
       - 'test/test-installed-package.cmake'
       - 'test/test-installed-pkgconfig.cmake'
       - 'test/test-release-package.cmake'
+      - 'test/x86-64-baseline.sh'
       - 'bindings/js/node/**'
       - 'tools/prepare-runtime-data.sh'
   push:
@@ -26,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       package_artifacts:
-        description: Build and verify the three native release-candidate packages
+        description: Build and keep the packages of a release, native and Node.js
         required: true
         default: true
         type: boolean
@@ -46,12 +48,45 @@ jobs:
     outputs:
       package-artifacts: ${{ steps.activity.outputs.package-artifacts }}
       run-platforms: ${{ steps.activity.outputs.run-platforms }}
+      qualified-run: ${{ steps.activity.outputs.qualified-run }}
     steps:
+      - name: Check out the search for an earlier qualification
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
       - name: Decide whether platform qualification is required
         id: activity
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
+            // A release tag publishes what an earlier run built and tested, as
+            // long as nothing that it contains has changed since. When the
+            // search fails, the tag builds. A dispatch makes the same search
+            // and builds whatever it finds, but fails with it: a fault must
+            // show before the tag.
+            const tagged = context.ref.startsWith('refs/tags/')
+            if (tagged || context.eventName === 'workflow_dispatch') {
+              const sha = context.sha
+              let run
+              try {
+                const find = require('./.github/scripts/qualified-run.cjs')
+                run = await find({ github, context, core, sha })
+                if (tagged && run !== undefined) {
+                  await find.announce({ core, run, sha })
+                }
+              } catch (error) {
+                if (!tagged) throw error
+                core.warning(`No earlier run can be used: ${error.message}`)
+                run = undefined
+              }
+              if (tagged && run !== undefined) {
+                core.setOutput('qualified-run', String(run.id))
+                core.setOutput('package-artifacts', 'false')
+                core.setOutput('run-platforms', 'false')
+                return
+              }
+            }
+
             const packageArtifacts = context.eventName === 'pull_request' ||
               context.ref.startsWith('refs/tags/') ||
               (context.eventName === 'workflow_dispatch' &&
@@ -106,16 +141,18 @@ jobs:
   linux-x86_64-package:
     needs: activity
     if: needs.activity.outputs.package-artifacts == 'true'
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: its compiler targets x86-64-v3, and the library would
+    # stop on a processor without AVX2.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Check out sources and stemlib
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           submodules: recursive
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
 
@@ -150,6 +187,14 @@ jobs:
             exit 1
           fi
 
+      - name: Verify the x86-64 baseline
+        run: >-
+          test/x86-64-baseline.sh scan
+          "$(readlink -f build/release/libmorpheus.so)"
+          build/release/cruncher
+          build/release/scando
+          build/release/node/libmorpheus_node.node
+
       - name: Package optimized release
         run: >-
           cpack --config build/release/CPackConfig.cmake
@@ -161,6 +206,16 @@ jobs:
           -DMORPHEUS_BUILD_DIR=${{ github.workspace }}/build/release
           -DMORPHEUS_PACKAGE_DIR=${{ github.workspace }}/build/release/packages
           -P test/test-release-package.cmake
+
+      - name: Run the packaged programs on a baseline processor
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends qemu-user
+          mkdir build/baseline
+          tar -xzf build/release/packages/libmorpheus-*.tar.gz \
+            --strip-components=1 -C build/baseline
+          test/x86-64-baseline.sh run \
+            build/baseline stemlib test/scan-verses.tsv
 
       - name: Smoke-test generation qualification
         env:
@@ -208,7 +263,7 @@ jobs:
           npm pack --dry-run --ignore-scripts ./bindings/js/node
 
       - name: Preserve native package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: libmorpheus-native-linux-x86_64
           path: build/release/packages/libmorpheus-[0-9]*.tar.gz*
@@ -217,7 +272,7 @@ jobs:
 
       - name: Preserve Node.js platform package
         if: needs.activity.outputs.package-artifacts == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: libmorpheus-node-linux-x64-gnu
           path: build/release/npm-node-linux-x64-gnu
@@ -231,7 +286,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Check out sources and stemlib
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           submodules: recursive
 
@@ -239,7 +294,7 @@ jobs:
         run: test "$(uname -m)" = aarch64
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
 
@@ -332,7 +387,7 @@ jobs:
 
       - name: Preserve native release-candidate package
         if: needs.activity.outputs.package-artifacts == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: libmorpheus-native-linux-aarch64-glibc
           path: build/release/packages/libmorpheus-*.tar.gz*
@@ -341,7 +396,7 @@ jobs:
 
       - name: Preserve Node.js platform package
         if: needs.activity.outputs.package-artifacts == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: libmorpheus-node-linux-arm64-gnu
           path: build/release/npm-node-linux-arm64-gnu
@@ -363,7 +418,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Check out sources and stemlib
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           submodules: recursive
 
@@ -387,7 +442,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Check out sources and stemlib
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           submodules: recursive
 
@@ -395,7 +450,7 @@ jobs:
         run: test "$(uname -m)" = arm64
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
 
@@ -503,7 +558,7 @@ jobs:
 
       - name: Preserve native release-candidate package
         if: needs.activity.outputs.package-artifacts == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: libmorpheus-native-macos-arm64
           path: build/release/packages/libmorpheus-*.tar.gz*
@@ -512,7 +567,7 @@ jobs:
 
       - name: Preserve Node.js platform package
         if: needs.activity.outputs.package-artifacts == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: libmorpheus-node-darwin-arm64
           path: build/release/npm-node-darwin-arm64
@@ -521,7 +576,16 @@ jobs:
 
   publish-release:
     name: Publish GitHub release assets
-    if: startsWith(github.ref, 'refs/tags/v')
+    # The jobs that build are skipped when an earlier run has the packages. A job
+    # that no runner took is cancelled, not failed: every result is compared.
+    if: >-
+      ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') &&
+      needs.activity.result == 'success' &&
+      (needs.activity.outputs.qualified-run != '' ||
+      (needs.linux-x86_64-package.result == 'success' &&
+      needs.linux-aarch64.result == 'success' &&
+      needs.alpine.result == 'success' &&
+      needs.apple-silicon.result == 'success')) }}
     needs:
       - activity
       - linux-x86_64-package
@@ -535,7 +599,7 @@ jobs:
       contents: write
     steps:
       - name: Wait for tagged Linux qualification
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
             const deadline = Date.now() + 10 * 60 * 1000
@@ -570,14 +634,16 @@ jobs:
             throw new Error('Timed out waiting for tagged Linux CI')
 
       - name: Check out the qualified tag
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Download native packages
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           pattern: libmorpheus-native-*
           path: release-assets
           merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.activity.outputs.qualified-run || github.run_id }}
 
       - name: Verify the release asset set
         run: |
@@ -600,7 +666,7 @@ jobs:
           (cd release-assets && sha256sum -c -- *.sha256)
 
       - name: Publish qualified GitHub release
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
             const fs = require('fs')

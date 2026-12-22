@@ -18,7 +18,6 @@ clear_ending_cache(morpheus_runtime_context *context)
 		}
 	}
 	context->ending_cache_current = 0;
-	context->ending_cache_size = 0;
 }
 
 static morpheus_runtime_context *
@@ -56,15 +55,8 @@ GetCurrentEndList(gk_string *gstr, int *lnump)
 	}
 	*lnump = 0;
 	
-	CurEndList = CheckEndCache(gstr);
-
-	if( CurEndList) {
-		for(i=0;;i++) {
-			if( ! gkstring_of(CurEndList+i)[0] ) break;
-		}
-		*lnump = i;
-		return(CurEndList);
-	}
+	CurEndList = CheckEndCache(gstr,lnump);
+	if( CurEndList ) return(CurEndList);
 
 	stemtype_name = NameOfStemtype(stemtype_of(gstr));
 	if (!stemtype_name || !stemtype_name[0]) {
@@ -133,53 +125,28 @@ morpheus_runtime_diagnostic("about to close %s\n", NameOfStemtype(stemtype_of(gs
 	f = NULL;
 
 	*lnump = lno;
-	InsertEndCache(CurEndList);
+	InsertEndCache(CurEndList,lno);
 	return(CurEndList);
 }
 
 gk_string *
-CheckEndCache(gk_string *gstr)
+CheckEndCache(gk_string *gstr, int *count)
 {
 	morpheus_runtime_context *context = current_ending_cache();
 	int i;
-	
-	
-cacheconsistent();
 
 	for(i=0;i<MORPHEUS_END_CACHE_SIZE;i++) {
 		if(! context->ending_cache[i] ) break;
-		if( stemtype_of(context->ending_cache[i]) == stemtype_of(gstr))
+		if( stemtype_of(context->ending_cache[i]) == stemtype_of(gstr)) {
+			*count = context->ending_cache_counts[i];
 			return(context->ending_cache[i]);
+		}
 	}
 	return(NULL);
 }
 
 void
-cacheconsistent(void)
-{
-	morpheus_runtime_context *context = current_ending_cache();
-	int i;
-	
-	for(i=0;i<MORPHEUS_END_CACHE_SIZE;i++) {
-		if( ! context->ending_cache[i] ) break;
-		if( ! NameOfStemtype(stemtype_of(context->ending_cache[i])) ) {
-			if( i > 1 ) 
-				morpheus_runtime_diagnostic("%d) prev type %s\n", i, 
-					NameOfStemtype(stemtype_of(context->ending_cache[i-1])) );
-			else
-				morpheus_runtime_diagnostic("first stemtype has been zapped!\n");
-			break;
-		}
-	}
-	if( i < context->ending_cache_size ) {
-		morpheus_runtime_diagnostic("saw only %d of %d ending tables\n", i,
-			context->ending_cache_size);
-	} else
-		context->ending_cache_size = i;
-	
-}
-void
-InsertEndCache(gk_string *gstr)
+InsertEndCache(gk_string *gstr, int count)
 {
 	morpheus_runtime_context *context = current_ending_cache();
 	int current = context->ending_cache_current;
@@ -194,6 +161,7 @@ NameOfStemtype(stemtype_of(context->ending_cache[current])), current);
 	}
 
 	context->ending_cache[current] = gstr;
+	context->ending_cache_counts[current] = count;
 
 	if( ++context->ending_cache_current >= MORPHEUS_END_CACHE_SIZE )
 		context->ending_cache_current = 0;

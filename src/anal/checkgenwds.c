@@ -391,13 +391,15 @@ printf("lemam now [%s]\n", lemma_of(curanal) );
 			add_morphflag(morphflags_of(curanal),POETIC);
 	}
 	
+	/*
+	 * An unaspirated preverb is Ionic, whatever the other parts name: the
+	 * infinitive katelei=n has an ending that the tables call Attic.
+	 */
 	if( Has_unasp_preverb(morphflags_of(prvb_gstr_of(gkform)))&& 
 		getbreath(stem_of(gkform)) == ROUGHBR ) {
-			Dialect d;
-			 if ((d=AndDialect(dialect_of(prvb_gstr_of(gkform)),(Dialect)IONIC)) < 0) 
+			 if (AndDialect(dialect_of(prvb_gstr_of(gkform)),(Dialect)IONIC) < 0)
 			 	return(0);
-			 d = AndDialect(dialect_of(curanal),(Dialect)IONIC);
-			 set_dialect(curanal,d);
+			 set_dialect(curanal,(Dialect)IONIC);
 	}
 /*
 	if( ((has_morphflag(morphflags_of(prvb_gstr_of(gkform)),POETIC) ) 

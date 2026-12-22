@@ -29,6 +29,7 @@ check_word_once(char *string, PrntFlags prntflags)
 {
   gk_word *Gkword;
   if(is_blank(string) || strlen(string) >= MAXWORDSIZE) return(NULL);
+  morpheus_runtime_context_current()->analysis_spellings_tried=0;
   Gkword=CreatGkword(1);
   if(!Gkword) return(NULL);
   if(!EnsureGkAnalStorage(Gkword)) {
@@ -573,6 +574,11 @@ int checkstring3(gk_word *Gkword)
  * than MORPHEUS_LATIN_J_LIMIT of them. Without that, a word made of i's kept
  * the analyzer busy for hours (#142).
  *
+ * The other retries multiply too: a final n is read as s and as nothing, an
+ * enclitic is taken off, a u is read as a v, and each result starts over. No
+ * more than MORPHEUS_SPELLING_LIMIT spellings of a word are tried in all; what
+ * they found stands.
+ *
  * nested is set on these calls. Only the first one ends with the lowercase
  * spelling of a capitalized word.
  */
@@ -588,7 +594,11 @@ static int check_spellings(gk_word *Gkword, int first_j, int changed, int nested
   int idx;
 
   const enclitic_word *EnclitArr;
-  
+
+  if( morpheus_runtime_context_current()->analysis_spellings_tried++ >=
+      MORPHEUS_SPELLING_LIMIT )
+    return(0);
+
   switch (cur_lang()) {
     
   case LATIN:

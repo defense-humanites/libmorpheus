@@ -9,7 +9,7 @@ from C++.
 
 ## Versioning
 
-The current project version is 0.9.0, the SONAME major is 1, and
+The current project version is 0.9.1, the SONAME major is 1, and
 `MORPHEUS_ABI_VERSION` is 2. Version 0.4.0 adds opt-in, non-installed stemlib
 production and qualification infrastructure: the public C declarations and
 symbol set remain identical to 0.3.2. The generation surface remains
@@ -108,6 +108,13 @@ standard error, as `cruncher` always printed them.
 Analysis inputs are explicit-length byte sequences. They need not end in NUL,
 but an embedded NUL is invalid.
 
+A Latin word is read in several spellings: *u* as *v*, *i* as *j*, without its
+enclitic. No more than 1,000 are tried, and a word that reaches this limit keeps
+the analyses found so far, usually none, with `MORPHEUS_OK`: nothing tells it
+from an unknown word. The real words tried that have an analysis stay ten times
+below it. It bounds the time that a made-up word can take, to less than a second;
+a text of such words for `morpheus_scan()` can still take half a minute.
+
 ## Greek lemma generation
 
 Latin generation has the same functions and the same contract; what is proper to
@@ -135,7 +142,9 @@ Analysis can be permissive, since the text in front of it has chosen the form.
 Generation has no text, and would return every form that analysis is ready to
 read: the exhaustive request gives ἀπδίδωμι and συμββάλλω, which no Greek wrote.
 It serves to invert analysis, as for a form-to-lemma table, and to test it.
-The default leaves out, and the exhaustive request returns:
+The exhaustive request has every form of the default, in each of its dialects, so
+that a filter never finds less with it: the default may lack a dialect that a form
+has only by what it leaves out. The exhaustive request also returns:
 
 - the forms of [mixed dialects](#mixed-dialects);
 - those made by a rule of derivation that may be another verb's: νομίξω beside
@@ -158,6 +167,10 @@ dialect and usage flags of the stem data, not attestations. A form's dialects
 are those that its preverb, augment, stem and ending all allow, the parts that
 name no dialect aside; a form whose parts name none is dialect-neutral.
 
+The same reading may come in several records, some of them identical, others in
+other dialects: the unaugmented ἔγραψα is epic by one rule, and Homeric and Ionic
+by another. A list for readers should unite them.
+
 A filter of dialect keeps the neutral forms. It is only as good as the labels of
 the data, where a form without a label is not always a common one: for Attic,
 it still lets through the Aeolic τίμημι, which the data do not label, and the
@@ -174,6 +187,10 @@ and Doric, and is neither Attic nor Doric. The flag `mixed-dialects`
 (`MORPHEUS_MORPH_FLAG_MIXED_DIALECTS`) marks them, and a request that also names a
 dialect leaves them out. Code that filters the records of an exhaustive request by
 their dialects has to look at the flag.
+
+A form whose parts have nothing in common because its preverb is unaspirated
+before a rough breathing is labelled Ionic alone: Herodotus' κατελεῖν has an
+ending that the tables call Attic.
 
 #### The records of a lemma
 

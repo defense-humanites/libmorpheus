@@ -8,7 +8,7 @@ set(python_dir "${MORPHEUS_SOURCE_DIR}/bindings/python")
 file(READ "${python_dir}/pyproject.toml" pyproject)
 string(REGEX MATCH "\nversion = \"([0-9.]+)\"" _ "${pyproject}")
 set(python_version "${CMAKE_MATCH_1}")
-if(NOT python_version STREQUAL "0.7.0")
+if(NOT python_version STREQUAL "0.7.1")
   message(FATAL_ERROR "Unexpected Python package version: ${python_version}")
 endif()
 foreach(required IN ITEMS
@@ -30,7 +30,7 @@ endforeach()
 file(READ "${python_dir}/src/libmorpheus/_version.py" version_module)
 foreach(required IN ITEMS
     "MORPHEUS_PYTHON_VERSION = \"${python_version}\""
-    "MORPHEUS_NATIVE_VERSION = \"0.9.0\""
+    "MORPHEUS_NATIVE_VERSION = \"0.9.1\""
     "MORPHEUS_NATIVE_ABI_VERSION = 2")
   string(FIND "${version_module}" "${required}" required_at)
   if(required_at EQUAL -1)
@@ -39,7 +39,7 @@ foreach(required IN ITEMS
 endforeach()
 
 file(READ "${python_dir}/README.md" python_readme)
-if(NOT python_readme MATCHES "Python binding `${python_version}` targets\nnative runtime `0.9.0`")
+if(NOT python_readme MATCHES "Python binding `${python_version}` targets\nnative runtime `0.9.1`")
   message(FATAL_ERROR "Python README disagrees with the declared versions")
 endif()
 
@@ -71,7 +71,7 @@ endforeach()
 file(READ "${MORPHEUS_SOURCE_DIR}/.github/workflows/python-release.yml"
   release_workflow)
 foreach(required IN ITEMS
-    "python-v*" "pypa/gh-action-pypi-publish@release/v1"
+    "python-v*" "pypa/gh-action-pypi-publish@"
     "environment:" "name: pypi" "id-token: write")
   string(FIND "${release_workflow}" "${required}" required_at)
   if(required_at EQUAL -1)
@@ -95,6 +95,30 @@ foreach(forbidden IN ITEMS
   file(GLOB_RECURSE embedded "${python_dir}/*${forbidden}*")
   if(embedded)
     message(FATAL_ERROR "Python package embeds forbidden runtime data: ${embedded}")
+  endif()
+endforeach()
+
+# Both bindings carry the same digests of the native archives, those of the
+# release that they declare (tools/pin-native-archives.py).
+file(READ "${python_dir}/src/libmorpheus/_manifest.py" python_manifest)
+file(READ "${MORPHEUS_SOURCE_DIR}/bindings/js/node/internal/native-manifest.js" node_manifest)
+foreach(native_archive IN ITEMS Linux-x86_64-glibc Linux-aarch64-glibc macOS-arm64)
+  # The digest is the first string of the kind after the name of its archive.
+  foreach(manifest IN ITEMS node python)
+    string(FIND "${${manifest}_manifest}" "${native_archive}" native_archive_at)
+    if(native_archive_at EQUAL -1)
+      message(FATAL_ERROR "The ${manifest} binding does not name ${native_archive}")
+    endif()
+    string(SUBSTRING "${${manifest}_manifest}" ${native_archive_at} -1 after_native_archive)
+    string(REGEX MATCH "\"[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]+\""
+      ${manifest}_native_digest "${after_native_archive}")
+  endforeach()
+  string(LENGTH "${node_native_digest}" native_digest_length)
+  if(NOT native_digest_length EQUAL 66 OR
+     NOT node_native_digest STREQUAL python_native_digest)
+    message(FATAL_ERROR
+      "The bindings name different ${native_archive} archives: "
+      "${node_native_digest}, ${python_native_digest}")
   endif()
 endforeach()
 

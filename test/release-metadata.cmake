@@ -82,7 +82,7 @@ file(READ "${MORPHEUS_SOURCE_DIR}/.github/workflows/platform.yml"
      platform_workflow)
 foreach(expected_workflow_value IN ITEMS
         "publish-release:"
-        "actions/download-artifact@v5"
+        "actions/download-artifact@"
         "contents: write"
         "bench/release-evidence/benchmark-"
         "workflow_id: 'test.yml'"
@@ -94,6 +94,24 @@ foreach(expected_workflow_value IN ITEMS
       "platform workflow is missing: ${expected_workflow_value}")
   endif()
 endforeach()
+
+# A tag of an action can be moved to other code; a commit cannot.
+file(GLOB workflows
+  "${MORPHEUS_SOURCE_DIR}/.github/workflows/*.yml"
+  "${MORPHEUS_SOURCE_DIR}/.github/workflows/*.yaml")
+foreach(workflow IN LISTS workflows)
+  file(STRINGS "${workflow}" used_actions REGEX "^[^#]*[ {\"']uses[\"']? *:")
+  foreach(used_action IN LISTS used_actions)
+    string(REGEX MATCH "@([0-9a-f]+) # v[0-9.]+$" _ "${used_action}")
+    string(LENGTH "${CMAKE_MATCH_1}" commit_length)
+    if(NOT commit_length EQUAL 40)
+      message(FATAL_ERROR
+        "${workflow} uses an action without its commit and version: "
+        "${used_action}")
+    endif()
+  endforeach()
+endforeach()
+
 string(FIND "${platform_workflow}" "publish-jsr:" coupled_jsr_at)
 if(NOT coupled_jsr_at EQUAL -1)
   message(FATAL_ERROR "native platform workflow still publishes JSR")
@@ -652,5 +670,38 @@ if(MORPHEUS_PROJECT_VERSION STREQUAL "0.9.0")
      NOT recorded_benchmark_checksum MATCHES
        "^${benchmark_checksum}  benchmark-0.9.0.json")
     message(FATAL_ERROR "Accepted 0.9.0 benchmark digest differs")
+  endif()
+endif()
+
+if(MORPHEUS_PROJECT_VERSION STREQUAL "0.9.1")
+  foreach(expected_minor_release_value IN ITEMS
+          "Previous release tag: `v0.9.0`"
+          "Benchmark evidence: **accepted**"
+          "4247fc1d5221b6fc32dfb7a68a8e0faf410aaaa8"
+          "f69dbfd374d1a7fbdda747c8a355cd0a288d2bf343d94d8b5d0fe82cc3b59419"
+          "This native release corrects 0.9.0.")
+    string(FIND "${release_decision}" "${expected_minor_release_value}"
+                minor_release_value_at)
+    if(minor_release_value_at EQUAL -1)
+      message(FATAL_ERROR
+        "release-0.9.1.md is missing: ${expected_minor_release_value}")
+    endif()
+  endforeach()
+  # The schema 3 report measured through the Node.js binding on the release
+  # candidate; it is the baseline of the next native release.
+  set(benchmark_path
+      "${MORPHEUS_SOURCE_DIR}/bench/release-evidence/benchmark-0.9.1.json")
+  set(benchmark_checksum
+      "f69dbfd374d1a7fbdda747c8a355cd0a288d2bf343d94d8b5d0fe82cc3b59419")
+  if(NOT EXISTS "${benchmark_path}" OR
+     NOT EXISTS "${benchmark_path}.sha256")
+    message(FATAL_ERROR "Accepted 0.9.1 benchmark evidence is missing")
+  endif()
+  file(SHA256 "${benchmark_path}" actual_benchmark_checksum)
+  file(READ "${benchmark_path}.sha256" recorded_benchmark_checksum)
+  if(NOT actual_benchmark_checksum STREQUAL benchmark_checksum OR
+     NOT recorded_benchmark_checksum MATCHES
+       "^${benchmark_checksum}  benchmark-0.9.1.json")
+    message(FATAL_ERROR "Accepted 0.9.1 benchmark digest differs")
   endif()
 endif()

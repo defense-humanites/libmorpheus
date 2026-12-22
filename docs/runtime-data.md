@@ -27,8 +27,10 @@ acquisition fails. The two outputs must be absent and non-overlapping. Separate
 `libmorpheus-native` and `libmorpheus-data` commands remain available for
 independent acquisition.
 
-The native installer verifies the release SHA-256 sidecar and extracts only
-safe archive entries. Its receipt records both the binding version and the
+The native installer accepts only the archives whose SHA-256 the binding package
+carries, and extracts only safe archive entries. Bindings up to 0.7.0 compared the
+archive with the `.sha256` file published beside it, which whoever replaced one
+could replace too. Its receipt records both the binding version and the
 installed native version, and names the shared library to load. It supports
 Linux x86-64 glibc, Linux aarch64 glibc, and macOS arm64.
 

@@ -217,7 +217,7 @@ printf("gstring null with stem [%s] stemkeys [%s]  ending [%s] &tmpGkword dial %
 		return(discard_scanned_keys(&tmpGkword,Gkword));
 	}
 	maxforms = (nends * 2) + 2;
-	gkforms = CreatGkword(maxforms);
+	gkforms = CreatGkwordRoom(maxforms);
 /*
 if( maxforms > 12 ) {
 printf("stemkeys [%s]\n", stemkeys );
@@ -450,7 +450,7 @@ AddWdEndings(gk_word *Gkword, gk_string *Endings, gk_word *Forms, int maxforms)
 	gk_word * CurBuf;
 	gk_string CurEnd;
 	
-	CurBuf = CreatGkword(MAX_FORM_VARIANTS+1);
+	CurBuf = CreatGkwordRoom(MAX_FORM_VARIANTS+1);
 	if( ! CurBuf) {
 		morpheus_runtime_diagnostic("no memory for CurBuf in AddWdEndings: raww [%s]\n", rawword_of(Gkword) );
 		morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);

@@ -323,6 +323,20 @@ class BindingTest(unittest.TestCase):
                                 "lo/gos", GenerationOptions(result_limit=value)
                             )
 
+    def test_refuses_codes_that_ctypes_would_change(self) -> None:
+        # 2**32 would be 0, no filter or Greek, and 1.9 would be 1.
+        with Library(self.library_path) as library:
+            for value, error in ((2**32, ValueError), (-1, ValueError), (1.9, TypeError), ("1", TypeError), (None, TypeError)):
+                with self.subTest(value), self.assertRaisesRegex(error, "language must be one of its values"):
+                    library.context("fixture-stemlib", value)
+            with library.context("fixture-stemlib", Language.GREEK) as context:
+                for value, error in ((2**32, ValueError), (-1, ValueError), (1.9, TypeError), ("1", TypeError)):
+                    with self.subTest(value), self.assertRaisesRegex(error, "tense must be one of its values"):
+                        context.generate("lo/gos", GenerationOptions(tense=value))
+                for value in (1.5, "1", None):
+                    with self.subTest(value), self.assertRaisesRegex(TypeError, "options must be"):
+                        context.analyze("bi/ou", value)
+
 
 if __name__ == "__main__":
     unittest.main()

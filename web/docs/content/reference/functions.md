@@ -229,15 +229,15 @@ interface MorpheusGenerationOptions {
   excludePreverbVariants?: boolean;
   exhaustive?: boolean; // libmorpheus 0.9.0
   partOfSpeech?: MorpheusPartOfSpeech;
-  dialect?: MorpheusDialect;
-  geographicRegion?: MorpheusGeographicRegion;
+  dialect?: number; // MorpheusDialect, one or more
+  geographicRegion?: number; // MorpheusGeographicRegion, one or more
   person?: MorpheusPerson;
   number?: MorpheusNumber;
-  gender?: MorpheusGender;
-  grammaticalCase?: MorpheusCase;
+  gender?: number; // MorpheusGender, one or more
+  grammaticalCase?: number; // MorpheusCase, one or more
   tense?: MorpheusTense;
   mood?: MorpheusMood;
-  voice?: MorpheusVoice;
+  voice?: number; // MorpheusVoice, one or more
   degree?: MorpheusDegree;
 }
 ```

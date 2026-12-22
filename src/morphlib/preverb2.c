@@ -431,8 +431,39 @@ int CombPbStemG(char *curpb, char *restofs, Dialect dial, MorphFlags *pbflags)
   return(YES);
 }
 
+/* The dialect of a preverb that has none of its own, below. No table has it. */
+#define NO_PREVERB_DIALECT ((Dialect)-1)
+
+/* The place of a raw preverb, or NULL: it is only slower without. */
+static morpheus_preverb_memo *preverb_memo_place(const char *rawpb)
+{
+  morpheus_runtime_context *context = morpheus_runtime_context_current();
+  unsigned hash = 2166136261u;
+
+  if (strlen(rawpb) >= MAXWORDSIZE) return(NULL);
+  if (context->preverb_memo && context->preverb_memo_language != cur_lang()) {
+    free(context->preverb_memo);
+    context->preverb_memo = NULL;
+  }
+  if (!context->preverb_memo) {
+    context->preverb_memo =
+      calloc(MORPHEUS_PREVERB_MEMO_SIZE,sizeof *context->preverb_memo);
+    if (!context->preverb_memo) return(NULL);
+    context->preverb_memo_language = cur_lang();
+  }
+  for (; *rawpb; rawpb++) hash = (hash ^ (unsigned char)*rawpb) * 16777619u;
+  hash ^= hash >> 15;
+  return(context->preverb_memo + hash % MORPHEUS_PREVERB_MEMO_SIZE);
+}
+
+/*
+ * The search is the same for each ending that a word may have, and for each
+ * time that the word is read: keep what it found last.
+ */
 int is_preverb(char *rawpb, char *fullpb, gk_string *gstr)
 {
+  morpheus_preverb_memo *memo;
+  Dialect dialect;
   int rval;
   
   /*	char tmpfullpb[MAXWORDSIZE];*/
@@ -444,8 +475,27 @@ int is_preverb(char *rawpb, char *fullpb, gk_string *gstr)
   if( ! * rawpb ) return(0);
   *fullpb = 0;
   
+  memo = preverb_memo_place(rawpb);
+  if( memo && ! strcmp(memo->raw,rawpb) ) {
+    Xstrncpy(fullpb,memo->full,MAXWORDSIZE);
+    set_morphflags(gstr,memo->flags);
+    if( memo->dialect != NO_PREVERB_DIALECT ) set_dialect(gstr,memo->dialect);
+    return(memo->found);
+  }
+
+  dialect = dialect_of(gstr);
+  set_dialect(gstr,NO_PREVERB_DIALECT);
   set_morphflag(morphflags_of(gstr),0);
   rval=exp_preverb(rawpb,fullpb,gstr);
+  if( memo && morpheus_runtime_context_error(
+        morpheus_runtime_context_current()) == MORPHEUS_RUNTIME_ERROR_NONE ) {
+    strcpy(memo->raw,rawpb);
+    Xstrncpy(memo->full,fullpb,MAXWORDSIZE);
+    memcpy(memo->flags,morphflags_of(gstr),sizeof memo->flags);
+    memo->dialect = dialect_of(gstr);
+    memo->found = rval;
+  }
+  if( dialect_of(gstr) == NO_PREVERB_DIALECT ) set_dialect(gstr,dialect);
   return(rval);
 }
 
@@ -540,6 +590,7 @@ int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
   
   for(i = 0;;i++) {
     int rval;
+    int before_smooth;
 
     rval = nextpreverb(str,preverb,pblemma,gstr); 
 
@@ -564,9 +615,17 @@ int exp_prevb2(char *str, char *fullpb, gk_string *gstr)
       return(0);
     }
     
+    /*
+     * CombPbStem() calls a preverb unaspirated before any vowel, until the
+     * breathing is known. checkhalf1() then goes by that of the stem, which
+     * says nothing of a preverb that another one follows: that one has a
+     * smooth breathing (e)pani/stamai), unless it is u(po/ or u(pe/r.
+     */
+    before_smooth = *str && *str != 'u';
     rval = exp_prevb2(str,fullpb,gstr);
     if(rval) {
-      if( has_morphflag(morphflags_of(&Gstr),UNASP_PREVERB ) ) 
+      if( !before_smooth &&
+	  has_morphflag(morphflags_of(&Gstr),UNASP_PREVERB ) )
 	add_morphflag(morphflags_of(gstr),UNASP_PREVERB );
       return(rval);
     } 

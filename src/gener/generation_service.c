@@ -116,10 +116,20 @@ record_keys(const char *source, const char *preverbs, const char *variant)
  * is cut).
  */
 typedef struct {
-	char **slots;
+	/* NULL when the slot is free. */
+	char *text;
+	/* The dialects of the forms given with this reading, or ANY_DIALECT. */
+	unsigned dialects;
+} surface_slot;
+
+typedef struct {
+	surface_slot *slots;
 	size_t capacity;
 	size_t count;
 } surface_set;
+
+/* Above the dialects, which have sixteen bits: a form of no dialect is of all. */
+#define ANY_DIALECT (1u << 16)
 
 static size_t
 surface_hash(const char *text)
@@ -137,31 +147,42 @@ surface_set_free(surface_set *set)
 	size_t slot;
 
 	for (slot = 0; slot != set->capacity; slot++)
-		free(set->slots[slot]);
+		free(set->slots[slot].text);
 	free(set->slots);
 	set->slots = NULL;
 	set->capacity = set->count = 0;
 }
 
-static int
-surface_set_has(const surface_set *set, const char *text)
+/* The slot of a text, or the free one where it would go. */
+static surface_slot *
+surface_set_slot(const surface_set *set, const char *text)
 {
 	size_t slot;
 
-	if (!set->capacity)
-		return 0;
-	for (slot = surface_hash(text) & (set->capacity - 1); set->slots[slot];
-	     slot = (slot + 1) & (set->capacity - 1))
-		if (!strcmp(set->slots[slot],text))
-			return 1;
-	return 0;
+	for (slot = surface_hash(text) & (set->capacity - 1);
+	     set->slots[slot].text; slot = (slot + 1) & (set->capacity - 1))
+		if (!strcmp(set->slots[slot].text,text))
+			break;
+	return set->slots + slot;
 }
 
-/* Returns 0 when out of memory. */
-static int
-surface_set_add(surface_set *set, const char *text)
+/* What the set has of a text; NULL when it does not have it. */
+static const surface_slot *
+surface_set_find(const surface_set *set, const char *text)
 {
-	size_t slot;
+	const surface_slot *slot;
+
+	if (!set->capacity)
+		return NULL;
+	slot = surface_set_slot(set,text);
+	return slot->text ? slot : NULL;
+}
+
+/* Adds a text, or dialects to one. Returns 0 when out of memory. */
+static int
+surface_set_add(surface_set *set, const char *text, unsigned dialects)
+{
+	surface_slot *slot;
 	size_t length;
 
 	if ((set->count + 1) * 2 > set->capacity) {
@@ -172,30 +193,24 @@ surface_set_add(surface_set *set, const char *text)
 		grown.slots = calloc(grown.capacity,sizeof *grown.slots);
 		if (!grown.slots)
 			return 0;
-		for (old = 0; old != set->capacity; old++) {
-			char *moved = set->slots[old];
-
-			if (!moved)
-				continue;
-			for (slot = surface_hash(moved) & (grown.capacity - 1);
-			     grown.slots[slot]; slot = (slot + 1) & (grown.capacity - 1))
-				;
-			grown.slots[slot] = moved;
-		}
+		for (old = 0; old != set->capacity; old++)
+			if (set->slots[old].text)
+				*surface_set_slot(&grown,set->slots[old].text) =
+					set->slots[old];
 		grown.count = set->count;
 		free(set->slots);
 		*set = grown;
 	}
-	for (slot = surface_hash(text) & (set->capacity - 1); set->slots[slot];
-	     slot = (slot + 1) & (set->capacity - 1))
-		if (!strcmp(set->slots[slot],text))
-			return 1;
-	length = strlen(text);
-	set->slots[slot] = malloc(length + 1);
-	if (!set->slots[slot])
-		return 0;
-	memcpy(set->slots[slot],text,length + 1);
-	set->count++;
+	slot = surface_set_slot(set,text);
+	if (!slot->text) {
+		length = strlen(text);
+		slot->text = malloc(length + 1);
+		if (!slot->text)
+			return 0;
+		memcpy(slot->text,text,length + 1);
+		set->count++;
+	}
+	slot->dialects |= dialects;
 	return 1;
 }
 
@@ -206,7 +221,9 @@ surface_set_merge(surface_set *set, const surface_set *from)
 	size_t slot;
 
 	for (slot = 0; slot != from->capacity; slot++)
-		if (from->slots[slot] && !surface_set_add(set,from->slots[slot]))
+		if (from->slots[slot].text &&
+		    !surface_set_add(set,from->slots[slot].text,
+		                     from->slots[slot].dialects))
 			return 0;
 	return 1;
 }
@@ -262,6 +279,14 @@ typedef struct {
 	int distinct;
 	/* A Latin compound, and how its preverb is joined to the stem. */
 	int latin_compound;
+	/*
+	 * Whether the pass is of the stems that the compound changes, and those
+	 * alone (latin_keeps_simple_stem()). They come after the others, whose
+	 * records say better what a form of both is.
+	 */
+	int changed_stems;
+	/* Whether an earlier pass has read the same records, and counted them. */
+	int read_again;
 	latin_spelling spelling;
 	/*
 	 * The preverb as the name of the compound spells it (af in affero), and
@@ -302,9 +327,8 @@ allow_dialects(gk_word *form, Dialect allowed)
 
 /*
  * The dialects of a form whose parts name some with nothing in common: all
- * those they name, as analysis labels it (checkgenwds.c). An unaspirated
- * preverb keeps Ionic alone, or, when the parts exclude it, has every dialect:
- * AndDialect() returns -1 there.
+ * those they name, as analysis labels it (checkgenwds.c). A form with an
+ * unaspirated preverb is Ionic, even when its parts exclude it.
  */
 static unsigned
 mixed_dialects(gk_word *form)
@@ -317,7 +341,7 @@ mixed_dialects(gk_word *form)
 
 	if (has_morphflag(morphflags_of(prvb_gstr_of(form)),UNASP_PREVERB) &&
 	    getbreath(stem_of(form)) == ROUGHBR)
-		return named & IONIC ? IONIC : (unsigned short)-1;
+		return IONIC;
 	return named;
 }
 
@@ -883,6 +907,35 @@ respelled_form(gk_word *form, int spelling)
 }
 
 /*
+ * The two functions below write one reading for each form, tens of thousands
+ * of them for a long paradigm: they do without snprintf().
+ */
+static size_t
+append_text(char *text, size_t length, size_t size, const char *added)
+{
+	while (*added && length + 1 < size)
+		text[length++] = *added++;
+	text[length] = 0;
+	return length;
+}
+
+/* A bar and a number, in hexadecimal. */
+static size_t
+append_field(char *text, size_t length, size_t size, unsigned long value)
+{
+	char digits[2 + 2 * sizeof value];
+	size_t first = sizeof digits - 1;
+
+	digits[first] = 0;
+	do {
+		digits[--first] = "0123456789abcdef"[value & 15];
+		value >>= 4;
+	} while (value);
+	digits[--first] = '|';
+	return append_text(text,length,size,digits + first);
+}
+
+/*
  * A raw form and its reading, as the passes compare them: a variant or an
  * unaugmented form that the flags leave unchanged repeats an earlier form
  * and its reading, while one that only shares its surface is another
@@ -894,14 +947,19 @@ static void
 form_reading(const gk_word *form, char *reading, size_t size)
 {
 	word_form info = forminfo_of(form);
+	const unsigned long fields[] = {
+		(unsigned long)tense_of(info), (unsigned long)mood_of(info),
+		(unsigned long)voice_of(info), (unsigned long)person_of(info),
+		(unsigned long)number_of(info), (unsigned long)case_of(info),
+		(unsigned long)gender_of(info), (unsigned long)degree_of(info),
+		mood_of(info) || case_of(info) ? 0ul
+		                               : (unsigned long)stemtype_of(form)
+	};
+	size_t length = append_text(reading,0,size,workword_of(form));
+	size_t field;
 
-	snprintf(reading,size,"%s|%x|%x|%x|%x|%x|%x|%x|%x|%lx",workword_of(form),
-	         (unsigned)tense_of(info),(unsigned)mood_of(info),
-	         (unsigned)voice_of(info),(unsigned)person_of(info),
-	         (unsigned)number_of(info),(unsigned)case_of(info),
-	         (unsigned)gender_of(info),(unsigned)degree_of(info),
-	         mood_of(info) || case_of(info) ? 0ul
-	                                        : (unsigned long)stemtype_of(form));
+	for (field = 0; field != sizeof fields / sizeof *fields; field++)
+		length = append_field(reading,length,size,fields[field]);
 }
 
 /*
@@ -919,17 +977,53 @@ exact_reading(const gk_word *form, const char *reading, char *exact,
 	size_t part;
 	size_t byte;
 
-	length = (size_t)snprintf(exact,size,"=%s|%lx|%x",reading,
-	                          (unsigned long)stemtype_of(form),
-	                          (unsigned)dialect_of(form));
-	for (byte = 0; byte != MORPHFLAG_STORAGE_BYTES && length + 3 < size;
-	     byte++) {
+	length = append_text(exact,0,size,"=");
+	length = append_text(exact,length,size,reading);
+	length = append_field(exact,length,size,(unsigned long)stemtype_of(form));
+	length = append_field(exact,length,size,
+	                      (unsigned long)(unsigned)dialect_of(form));
+	for (byte = 0; byte != MORPHFLAG_STORAGE_BYTES; byte++) {
 		unsigned flags = morphflags_of(form)[byte];
 
 		for (part = 0; part != sizeof parts / sizeof parts[0]; part++)
 			flags |= morphflags_of(parts[part])[byte];
-		length += (size_t)snprintf(exact + length,size - length,"%02x",flags);
+		length = append_field(exact,length,size,(unsigned long)flags);
 	}
+}
+
+/*
+ * Whether a pass has given a form with this reading, as far as a request for
+ * a dialect can tell: the forms given must have each dialect of this one, or
+ * one of them no dialect. Unaugmented gra/ya, which one variant gives as epic,
+ * comes again as Homeric and Ionic from another. A mixed form, which such a
+ * request leaves out, stands for no other, and any other stands for it.
+ */
+static int
+reading_given(const generation_pass *pass, const gk_word *form,
+              const char *reading)
+{
+	const surface_slot *given = surface_set_find(pass->seen,reading);
+	unsigned dialect;
+
+	if (!given)
+		return 0;
+	if (!morpheus_generation_form_dialect(form,&dialect) ||
+	    (given->dialects & ANY_DIALECT))
+		return 1;
+	return dialect && !(dialect & ~given->dialects);
+}
+
+/* Keeps the reading of a form for reading_given(). Returns 0 out of memory. */
+static int
+keep_reading(surface_set *set, const gk_word *form, const char *reading)
+{
+	unsigned dialect;
+
+	if (!morpheus_generation_form_dialect(form,&dialect))
+		dialect = 0;
+	else if (!dialect)
+		dialect = ANY_DIALECT;
+	return surface_set_add(set,reading,dialect);
 }
 
 /* The letters of a stem, without its marks; 0 when they do not fit. */
@@ -1159,7 +1253,7 @@ generate_record(const generation_pass *pass,
 
 			form_reading(forms + form,reading,sizeof reading);
 			if (pass->distinct) {
-				char exact[MAXWORDSIZE + 128];
+				char exact[MAXWORDSIZE + 160];
 
 				/*
 				 * A record of the lemma itself repeats a form when all
@@ -1167,19 +1261,19 @@ generate_record(const generation_pass *pass,
 				 * adjective, is not); a compound, when the reading is.
 				 */
 				exact_reading(forms + form,reading,exact,sizeof exact);
-				if (surface_set_has(pass->seen,pass->preverbs ? reading
-				                                              : exact))
+				if (surface_set_find(pass->seen,pass->preverbs ? reading
+				                                               : exact))
 					continue;
-				if (!surface_set_add(pass->seen,exact)) {
+				if (!surface_set_add(pass->seen,exact,0)) {
 					release_forms(forms);
 					release_input(&input);
 					return MORPHEUS_GENERATION_NO_MEMORY;
 				}
 			}
-			if (pass->variant && surface_set_has(pass->seen,reading))
+			if (pass->variant && reading_given(pass,forms + form,reading))
 				continue;
-			if (!surface_set_add(pass->variant ? pass->added : pass->seen,
-			                     reading)) {
+			if (!keep_reading(pass->variant ? pass->added : pass->seen,
+			                  forms + form,reading)) {
 				release_forms(forms);
 				release_input(&input);
 				return MORPHEUS_GENERATION_NO_MEMORY;
@@ -1500,9 +1594,10 @@ generate_key(const generation_pass *pass, const char *key)
 			    record.kind != MORPHEUS_GENER_RECORD_VERB_STEM &&
 			    record.kind != MORPHEUS_GENER_RECORD_IRREGULAR_VERB)
 				continue;
-			if (pass->latin_compound && !pass->preverb_variants &&
-			    has_key(record.keys,"no_comp") &&
-			    !latin_keeps_simple_stem(pass,record.keys))
+			if (pass->latin_compound &&
+			    pass->changed_stems !=
+			        (has_key(record.keys,"no_comp") &&
+			         !latin_keeps_simple_stem(pass,record.keys)))
 				continue;
 			/*
 			 * Only a stem takes or leaves the augment: an irregular
@@ -1540,7 +1635,7 @@ generate_key(const generation_pass *pass, const char *key)
 				/* A record the engine cannot generate leaves the others usable. */
 				morpheus_runtime_context_clear_error(service->context);
 				/* A variant pass reads records the plain pass counted. */
-				if (!pass->variant)
+				if (!pass->variant && !pass->read_again)
 					(*pass->skipped_records)++;
 				result = MORPHEUS_GENERATION_OK;
 				continue;
@@ -1964,18 +2059,30 @@ generate_latin_compound(generation_pass *pass,
 		    strcmp(letters,decomposition->preverbs))
 			pass->named_spelling = LATIN_SPELLING_NONE;
 	}
+	/*
+	 * First what a request without preverb variants returns, so that the
+	 * variants add to it and change nothing of it.
+	 */
 	for (other = 0; other <= pass->preverb_variants; other++) {
-		for (item = 0; item != sizeof spellings / sizeof spellings[0] &&
-		               result == MORPHEUS_GENERATION_OK; item++) {
-			if (!named && other != (item != 0))
-				continue;
-			pass->spelling = spellings[item];
-			pass->spelled = named ? letters : NULL;
-			pass->other_spelling = other;
-			result = generate_decomposition(pass,decomposition);
+		for (pass->changed_stems = 0;
+		     pass->changed_stems <= pass->preverb_variants;
+		     pass->changed_stems++) {
+			pass->read_again = other;
+			for (item = 0; item != sizeof spellings / sizeof spellings[0] &&
+			               result == MORPHEUS_GENERATION_OK; item++) {
+				if (!named && other != (item != 0))
+					continue;
+				pass->spelling = spellings[item];
+				pass->spelled = named ? letters : NULL;
+				pass->other_spelling = other;
+				result = generate_decomposition(pass,decomposition);
+				pass->read_again = 1;
+			}
 		}
 	}
 	pass->latin_compound = 0;
+	pass->changed_stems = 0;
+	pass->read_again = 0;
 	pass->spelling = LATIN_SPELLING_RULE;
 	pass->spelled = NULL;
 	pass->named_spelling = LATIN_SPELLING_RULE;

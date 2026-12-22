@@ -108,6 +108,11 @@ morpheus_compat_analyze(
     morpheus_compat_output_free(owned);
     return(MORPHEUS_INTERNAL_ERROR);
   }
+  /* glibc closes a stream that it has no memory for without an error. */
+  if(!owned->data) {
+    morpheus_compat_output_free(owned);
+    return(MORPHEUS_NO_MEMORY);
+  }
   *output=owned;
   return(MORPHEUS_OK);
 }

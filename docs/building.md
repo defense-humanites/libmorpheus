@@ -250,6 +250,10 @@ Retained options include `-L` for Latin, `-S` for non-strict case, `-n` to
 ignore accents, `-d` for database format, `-e` for numeric feature indices,
 `-k` to retain Beta Code, `-l` for lemma-only output, and `-V` for verbs only.
 
+`cruncher` returns 1 when it cannot start, or when its output could not be
+written, a closed standard output included. A word without analysis, or that the library refuses, is reported on
+standard error and does not change what it returns.
+
 ## `scando`
 
 `scando` scans one verse on each line, as [`scansion.md`](scansion.md) explains:

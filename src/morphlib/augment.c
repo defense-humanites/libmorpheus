@@ -324,6 +324,7 @@ int unaugment(char *s, gk_string *possibs[], gk_string *qpossibs[], int maxstems
 	char augnoquant[MAXWORDSIZE];
 	Dialect d;
 	int slot;
+	char first;		/* as morphstrncmp() compares it */
 
 	if (!valid_augment_argument(s) ||
 	    !valid_augment_argument(possibs) ||
@@ -372,7 +373,9 @@ int unaugment(char *s, gk_string *possibs[], gk_string *qpossibs[], int maxstems
 		return(rval);
 	}
 	
+	first = *s == '|' ? 'i' : *s;
 	for(i=0;TempAugments[i].noaug[0] && rval<maxstems;i++) {
+		if( TempAugments[i].withaug[0] != first ) continue;
 		Xstrncpy(augnoquant,TempAugments[i].withaug,MAXWORDSIZE);
 		stripquant(augnoquant);
 		compval = morphstrncmp( augnoquant , s , strlen(augnoquant) );
@@ -405,6 +408,7 @@ int unaugment(char *s, gk_string *possibs[], gk_string *qpossibs[], int maxstems
 	if( ! wantsyllaugs ) return(rval);
 	
 	for(i=0;SyllAugments[i].noaug[0] && rval<maxstems;i++) {
+		if( SyllAugments[i].withaug[0] != first ) continue;
 		Xstrncpy(augnoquant,SyllAugments[i].withaug,MAXWORDSIZE);
 		stripquant(augnoquant);
 		compval = morphstrncmp( augnoquant , s , strlen(augnoquant) );
@@ -559,35 +563,10 @@ int add_augment(gk_word *gkform, MorphFlags *mf, int maxaugs)
 	return(rval);
 }
 
-int needs_augment(gk_string *gstr)
+/* Whether an ending, whose stem may have flags, takes an augment. */
+static int takes_augment(word_form v_form, MorphFlags *flags, int first)
 {
-	gk_word * TmpGkword;
-	int rval;
-
-	if (!valid_augment_argument(gstr)) return(0);
-	TmpGkword = CreatGkword(2);
-	if( ! TmpGkword ) {
-		morpheus_runtime_diagnostic("no memory for TmpGkword in needs_augment\n");
-		return(0);
-	}
-	*(stem_gstr_of(TmpGkword)) = * gstr;
-
-	forminfo_of(TmpGkword) = forminfo_of(gstr);
-	rval = needs_augment2(TmpGkword,"");
-	FreeGkword(TmpGkword);
-	return(rval);
-}
-
-int needs_augment2(gk_word *gkform, char *stem)
-{
-	word_form v_form;
-
-	if (!valid_augment_argument(gkform) ||
-	    !valid_augment_argument(stem))
-		return(0);
-	v_form = forminfo_of(gkform);
-	
-	if( Has_augment(morphflags_of(stem_gstr_of(gkform))) ) 
+	if( Has_augment(flags) ) 
 		return(0);
 		
 	if(mood_of(v_form) != INDICATIVE) {
@@ -606,7 +585,7 @@ int needs_augment2(gk_word *gkform, char *stem)
 		 * Smyth 444a
 		 *  if you have the attic_redupl, then you almost always augment the pluperf
 		 */
-		if( has_morphflag(morphflags_of(stem_gstr_of(gkform)),ATTIC_REDUPL)) 
+		if( has_morphflag(flags,ATTIC_REDUPL)) 
 		 	return(1);
 		/*
 		 * Smyth 444
@@ -614,7 +593,7 @@ int needs_augment2(gk_word *gkform, char *stem)
 		 * e)/stalka, e)/stalkh
 		 * h)go/reuka, h)goreu/kh
 		 */
-		if( *stem == 'e' || * stem == 'h' )
+		if( first == 'e' || first == 'h' )
 			return(0);
 		return(1);
 	default:
@@ -622,6 +601,21 @@ int needs_augment2(gk_word *gkform, char *stem)
 	}	/* switch */
 }
 
+
+int needs_augment(gk_string *gstr)
+{
+	if (!valid_augment_argument(gstr)) return(0);
+	return(takes_augment(forminfo_of(gstr),morphflags_of(gstr),0));
+}
+
+int needs_augment2(gk_word *gkform, char *stem)
+{
+	if (!valid_augment_argument(gkform) ||
+	    !valid_augment_argument(stem))
+		return(0);
+	return(takes_augment(forminfo_of(gkform),
+	                     morphflags_of(stem_gstr_of(gkform)),*stem));
+}
 
  
 void simpleaugment(char *s, bool syllabic)

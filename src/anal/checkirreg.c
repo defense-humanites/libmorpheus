@@ -238,7 +238,7 @@ int ChckIrrLemms(gk_word *Gkword, char *irrform, char *irrkey)
 	register char * sp;
 	char stemkeys[LONGSTRING];
 	char curlemma[LONGSTRING];
-	char tmpword[LONGSTRING];
+	char tmpword[MAXWORDSIZE];
 	char * curkeys;
 	gk_word TmpGkword;
 	int rval = 0;
@@ -255,16 +255,16 @@ int ChckIrrLemms(gk_word *Gkword, char *irrform, char *irrkey)
 		TmpGkword = * Gkword;
 
 
-		sp = parsefield(sp,tmpword,':',LONGSTRING);
+		sp = parsefield(sp,tmpword,':',MAXWORDSIZE);
 		if( tmpword[0] ) {
-			Xstrncpy(irrform,tmpword,LONGSTRING);
+			Xstrncpy(irrform,tmpword,MAXWORDSIZE);
 		} else {
 			Xstrncpy(irrform,stem_of(Gkword),MAXWORDSIZE);
 			stripacc(irrform);
 			stripquant(irrform);
 			stripdiaer(irrform);
 		}
-		sp = parsefield(sp,lemma_of(&TmpGkword),':',LONGSTRING);
+		sp = parsefield(sp,lemma_of(&TmpGkword),':',MAXWORDSIZE);
 		sp = parsefield(sp,stemkeys,' ',LONGSTRING);
 		subchar(stemkeys,':',' ');
 
@@ -324,6 +324,9 @@ int CheckIrregForm(gk_word *Gkword, char *stem, char *stemkeys)
 		rval = CheckGenWords(Gkword,Forms);
 		FreeGkString((gk_string *)Forms);
 	}
+	/* The keys that no table knows, which GenIrregForm() leaves to us. */
+	if( oddkeys_of(&StemForms) != oddkeys_of(Gkword) )
+		free(oddkeys_of(&StemForms));
 	set_gwmorphflags(Gkword,morphflags_of(&Gstr));
 	return(rval);
 }

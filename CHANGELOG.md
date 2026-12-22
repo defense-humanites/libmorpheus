@@ -9,14 +9,148 @@ the corpus.
 
 ## [Unreleased]
 
+### Faster
+
+- Greek words are analyzed about three times as fast, and Latin ones nearly twice
+  (63,492 Greek forms in 8 seconds instead of 24, 27,409 Latin ones in 0.9 instead
+  of 1.6, with `cruncher`), and scansion with them. The analyses are the same, in
+  the same order. An ending is compared by its letters before its grammar, the
+  endings of a stem are no longer sorted by copying them all, and a context
+  remembers the verb stems, the preverbs and the keys that it looked for last,
+  since a Greek word is read two or three times. A context takes some 50 KB more.
+- Generation takes a little less than half the time (14,610 Greek lemmas, six
+  million forms, in 9 seconds instead of 22; παρίστημι, 21,197 forms, in 87 ms
+  instead of 205). The records are the same, in the same order.
+
+### Changed labels of Greek analyses
+
+- **A compound of several preverbs is no longer called Ionic for the breathing
+  of its verb.** ἐπανίσταται, μετανίσταται and ἀπανίστασθαι were labelled `ionic`
+  alone, with the flag `unaspirated-preverb`, as if ἐπί had to become ἐφ- before
+  ἀν-. The flag stays on a preverb before ὑπό and ὑπέρ (κατυπέρκειται). Generation
+  already had these labels right.
+- **No reading is of every dialect any more.** A reading with an unaspirated
+  preverb whose parts exclude Ionic had all nine dialects, `paradigm` and `prose`
+  included, and so passed any filter: κατελεῖν under καθαιρέω, ἐπαίρει under
+  ἐφαιρέω. It is `ionic`, as ἀπίκετο is. An exhaustive generation request labels
+  these forms in the same way, which may change the order of its records.
+- Of 63,492 Greek forms of the treebanks, 440 change (851 of 392,025 words), in
+  their dialects or in this flag only. Without an option of dialect, none gains or
+  loses a reading. With one that excludes Ionic and Aeolic, about twenty lose a
+  reading that was labelled Ionic or of every dialect: ἀπαντήσει under ἀπό, ἀντί
+  and ἵημι, with `attic`.
+
+### Fixed in generation
+
+- An exhaustive request has every form of the default. It left out a form that
+  came after one of the same reading in mixed dialects, or in other ones, and a
+  filter then found nothing: φέρω had no Ionic ἐνεικέατο and ἄγω no epic ἄχθεν,
+  which the default gave. Of 700 lemmas, 32 lacked such forms; the exhaustive
+  paradigms of the 700 grow by 0.2 % in all.
+- A request for a dialect no longer misses a form that another variant gave first
+  in other dialects. With `ionic`, there was no unaugmented ἔχον or ἔγραψα, which
+  came as epic alone. Without options, such a form now comes again, with its
+  other dialects, most often Homeric and Ionic: 0.05 % more records over the
+  lemmas of the index, and 0.18 % over the listed compounds, of which 4,214 in
+  18,963 change. None loses a record. καταβάλλω has 6,673 instead of 6,605, and
+  ἵημι 2,900 instead of 2,890.
+- In Latin, the variants of a preverb no longer change the other forms of a
+  compound. *erapienda* and other forms of 21 compounds had the flag
+  `no-comparison` or not, depending on
+  `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`: comparing the two requests, as
+  `docs/gener-latin.md` advises, took them for variants.
+
 ### Changed
 
-- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
-  0.7.0 (`docs/release-python-0.7.0.md`) declare native release 0.9.0
-  instead of 0.8.0, and add `scan()` and the option `exhaustive` (see 0.9.0
-  below). Their commands acquire the Latin data with the corrections of
-  `@libmorpheus/data` 0.5.0, which Node.js pins, and the Python command installs
-  the Latin index with `--gener-index`. C ABI 2 does not change.
+- Node.js binding 0.7.1 (`docs/release-node-0.7.1.md`) and Python binding 0.7.1
+  (`docs/release-python-0.7.1.md`) declare native release 0.9.1 instead of 0.9.0,
+  and bring the changes announced for them under 0.9.1 below. C ABI 2 and
+  `@libmorpheus/data` 0.5.0 do not change.
+
+## [0.9.1] - 2026-12-22
+
+Target project version: **0.9.1**. C ABI: **2**. Shared-library SONAME: **1**.
+
+This native release corrects 0.9.0. A short Latin word can no longer keep the
+analyzer busy for minutes, and the Linux x86-64 package runs again on processors
+without AVX2. The analyses of real words do not change, nor do the C ABI and the
+data. It is the release WebAssembly binding 0.6.1 is compiled from and declares.
+The binding releases published since 0.9.0 (Node.js 0.7.0 and Python 0.7.0) are
+listed below; both bindings declare this release in their next versions, 0.7.1,
+which also bring the changes that concern them.
+
+### Security
+
+- From their next versions, 0.7.1, the Node.js and Python packages carry the
+  SHA-256 of the native archives that they install. Up to 0.7.0, they compare an
+  archive with the checksum published beside it, so that whoever could replace one
+  in the GitHub release could replace both. The `.sha256` file is no longer
+  downloaded. Whatever the archive says, only the owner of an installed file may
+  write to it.
+- `fetchStemlib()` and `writeStemlib()` in WebAssembly refuse a path that leaves
+  the root of the data (`..`, a backslash), and `fetchStemlib()` one that leaves
+  the given address (`https://…`, `//…`, `/…`). A query in that address is left
+  out: it was taken for a part of the path. A hostile list of files could
+  overwrite a file in a directory mounted with `mountDirectory()`.
+
+### Fixed
+
+- **A short made-up Latin word no longer keeps the analyzer busy for seconds, or
+  minutes.** `iuiuiuiuiuiuiuiunnnnnnnnnnnn`, 28 bytes, took 3 seconds, and one of
+  59 bytes several minutes, during which nothing could stop it; `morpheus_scan()`
+  reads each word of a verse in the same way. The limit that 0.7.0 set (#142) was
+  on the *i* read as *j* alone, while the other spellings still multiplied. No
+  more than 1,000 spellings of a word are now tried. A word that reaches the limit
+  keeps the analyses found so far, usually none. The words with an analysis that
+  were tried need about a hundred at most, and the analyses of 27,409 Latin forms
+  do not change, in capitals or with *que* or *cumque* either. A service that
+  analyzes Latin words from anyone should upgrade, and still limit the length of
+  its texts: 4,096 bytes of such words, scanned without a meter, take half a
+  minute.
+- The Linux x86-64 library, `cruncher` and `scando` run on every x86-64 processor
+  again, as will the Node.js addon from 0.7.1. From 0.4.4 to 0.9.0, they were
+  built by a compiler that targets x86-64-v3 unless told otherwise, and stopped
+  with an illegal instruction, or did not start, on a processor without AVX2
+  (#242). They are now built on a runner whose compiler targets the baseline, and
+  the release is refused if one of them needs more. Results and speed are
+  unchanged.
+- A field of 80 bytes or more in an index of stems, `steminds/nomind` or `vbind`,
+  was written past its buffer: by up to two bytes, or, in an irregular verb form,
+  by the whole of its length. The distributed data have none over 37 bytes: only
+  damaged data, or a lexicon of one's own, could reach it.
+- An irregular or indeclinable form whose record has a key that the tables of the
+  data do not know no longer leaks a kilobyte each time that it is analyzed.
+- `morpheus_compat_analyze()` returns `MORPHEUS_NO_MEMORY`, and no longer
+  `MORPHEUS_OK` without a text, when memory fails at the very end.
+- `cruncher` returns 1, with a message, when its output could not be written: a
+  full disk left a truncated file and a success. A word without analysis, or one
+  that it cannot analyze, still does not change what it returns.
+- `cruncher -P -e` no longer gives a word without inflection, such as an adverb,
+  the number, gender and case of the word before it. The flag
+  `MORPHEUS_COMPAT_ENDING_INDEX` had the same fault.
+- From 0.7.1, the types of the Node.js package accept several values of a filter
+  that is a mask, as the library does: `MorpheusGender.Masculine |
+  MorpheusGender.Neuter` was a TypeScript error. The fields are `dialect`,
+  `geographicRegion`, `gender`, `grammaticalCase` and `voice`.
+- Values that no code can be are refused instead of being read as another one, in
+  WebAssembly 0.6.1, and in Node.js and Python from 0.7.1. In Python `tense=2**32`
+  was no filter, `tense=1.9` was the present, and a language of `2**32` was Greek,
+  as `NaN` was in Node.js; in WebAssembly the options `1n << 64n`, or the flags `2
+  ** 32` of `analyzeCompat()`, were none. Python raises `TypeError` or
+  `ValueError`, Node.js `TypeError` and WebAssembly `RangeError`. In Python, a
+  number given as a string or a float is no longer accepted.
+- A download that stops halfway says so in Python from 0.7.1, with
+  `AcquisitionError`. It was a checksum mismatch, or `IncompleteRead`, which ended
+  the commands with a traceback.
+
+### Changed
+
+- Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding 0.7.0
+  (`docs/release-python-0.7.0.md`) declare native release 0.9.0 instead of 0.8.0,
+  and add `scan()` and the option `exhaustive` (see 0.9.0 below). Their commands
+  acquire the Latin data with the corrections of `@libmorpheus/data` 0.5.0, which
+  Node.js pins, and the Python command installs the Latin index with
+  `--gener-index`. C ABI 2 does not change.
 
 ### Added
 
