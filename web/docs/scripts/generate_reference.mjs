@@ -372,7 +372,7 @@ For Morpheus itself, cite Gregory Crane, “Generating and Parsing Classical Gre
 ## What a version may change
 
 - **The C ABI.** Within ABI ${VERSIONS.abi}, functions and constants may be added; none is removed or given another meaning, and the records keep their layout. Any other change makes a new ABI.
-- **Before 1.0.0.** A minor version may change results or the interface of a package. A patch version keeps the interface, and changes a result only to correct it. The [changelog](https://github.com/defense-humanites/libmorpheus/blob/main/CHANGELOG.md) lists the changes of the native library, and the [releases](https://github.com/defense-humanites/libmorpheus/releases) those of each package. [Upgrading](/guide/upgrading) says what the last one changes, and how to compare your results.
+- **Before 1.0.0.** A minor version may change results or the interface of a package. A patch version corrects a defect, and is not meant to change either. The [changelog](https://github.com/defense-humanites/libmorpheus/blob/main/CHANGELOG.md) lists the changes of the native library, and the [releases](https://github.com/defense-humanites/libmorpheus/releases) those of each package. [Upgrading](/guide/upgrading) says what the last one changes, and how to compare your results.
 - **Generation** is experimental: what it returns for a lemma may still change from one minor version to the next.
 - **The stem libraries** are pinned to a revision, which a new version of a package may move, and corrected as they are acquired: the analyses then change with the data, not with the code. The receipt that each acquisition writes gives the revision and the corrections.
 `,
