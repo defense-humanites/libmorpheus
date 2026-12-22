@@ -16,6 +16,7 @@ set(agpl_files
     .github/workflows/release-notes.yml
     .github/workflows/windows-wsl.yml
     test/wsl-smoke.sh
+    test/x86-64-baseline.sh
     tools/registry-release-assets.py
     tools/backfill-binding-releases.sh
     CHANGELOG.md

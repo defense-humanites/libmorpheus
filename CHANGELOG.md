@@ -9,6 +9,15 @@ the corpus.
 
 ## [Unreleased]
 
+### Fixed
+
+- The Linux x86-64 library, `cruncher`, `scando`, and the Node.js addon run on
+  every x86-64 processor again. From 0.4.4 to 0.9.0, they were built by a
+  compiler that targets x86-64-v3 unless told otherwise, and stopped with an
+  illegal instruction, or did not start, on a processor without AVX2 (#242).
+  They are now built on a runner whose compiler targets the baseline, and the
+  release is refused if one of them needs more. Results and speed are unchanged.
+
 ### Changed
 
 - Node.js binding 0.7.0 (`docs/release-node-0.7.0.md`) and Python binding
