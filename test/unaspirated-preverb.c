@@ -30,8 +30,11 @@ int main(void)
     { "e)pani/statai", "e)pani/sthmi", 0, 0 },
     { "metani/statai", "metani/sthmi", 0, 0 },
     { "e)panafe/rw", "e)panafe/rw", 0, 0 },
-    /* u(po/ has a rough breathing of its own */
-    { "e)pufai/nw", "e)pi/-u(fai/nw", MORPHEUS_DIALECT_IONIC, 1 }
+    { "e)pufai/nw", "e)pi/-u(fai/nw", MORPHEUS_DIALECT_IONIC, 1 },
+    /* u(pe/r and u(po/ have a rough breathing of their own; without the flag
+       these forms would have no reading. The label goes by the stem alone */
+    { "katupe/rkeitai", "kaqupe/rkeimai", 0, 1 },
+    { "a)ntupokri/nesqai", "a)nqupokri/nomai", 0, 1 }
   };
   morpheus_config config = {
     MORPHEUS_ABI_VERSION, sizeof config, MORPHEUS_TEST_STEMLIB,
