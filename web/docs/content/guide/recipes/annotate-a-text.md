@@ -9,7 +9,7 @@ keywords: "annotation, annotate, tagging, tagger, POS tagging, part of speech, t
 
 This recipe makes a table of the words of a text, with their lemmas and their grammar, which a spreadsheet, R, or pandas can read. It then chooses a lemma for some of the words that have several.
 
-It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text). [Lemmatize a text](/guide/recipes/lemmatize-a-text) explains its first steps, and how to read the text from a file.:in[c]{ There is no such library in C: on a text in Beta Code, the steps are the same.}
+It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text). [Lemmatize a text](/guide/recipes/lemmatize-a-text) explains its first steps, and how to read the text from a file.:in[c]{ **Its programs are not written in C**, which has no such library: they show in Python. On a text in Beta Code, the steps are the same, and [Lemmatize a text](/guide/recipes/lemmatize-a-text) has the loop for Latin.}
 
 ## The table
 

@@ -66,7 +66,7 @@ A lemma may end in a number, which tells homographs apart, such as `ce/nos1` and
 
 ## Quantities
 
-The stems, the endings, the workword, and the generated forms carry the quantity of some vowels: `_` after a long one, `^` after a short one. Remove these two signs before you compare a form with a text, or convert it:
+The stems, the endings, the generated forms, and the [workword](/guide/glossary#workword), which is the form as the engine understood it, carry the quantity of some vowels: `_` after a long one, `^` after a short one. Remove these two signs before you compare a form with a text, or convert it:
 
 ```python
 from greek_conversion import convert

@@ -83,40 +83,50 @@ await Promise.all(contexts.map((context) => context.close()));
 ```c
 #include <morpheus/morpheus.h>
 #include <pthread.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <string.h>
 
-/* Each thread opens a context of its own, and shares none. */
+enum { FORMS = 4, THREADS = 2 };
+static const char *forms[FORMS] = {
+  "a)/nqrwpos", "lu/omen", "e)/lusa", "a)pe/dwke",
+};
+static size_t counts[FORMS];
+static atomic_int next_form;
+
+/* Each thread keeps a context of its own, and takes the forms in turn. */
 static void *analyze(void *argument) {
-  const char *form = argument, *path = "morpheus-data";
+  (void)argument;
+  const char *path = "morpheus-data";
   morpheus_context *greek = NULL;
-  morpheus_result *result = NULL;
-  size_t count = 0;
   if (morpheus_open_path(MORPHEUS_ABI_VERSION, (const uint8_t *)path,
                          strlen(path), MORPHEUS_LANGUAGE_GREEK, &greek)
-        == MORPHEUS_OK &&
-      morpheus_analyze(greek, (const uint8_t *)form, strlen(form), 0,
-                       &result) == MORPHEUS_OK)
-    count = morpheus_result_count(result);
-  morpheus_result_free(result);
+      != MORPHEUS_OK)
+    return NULL;
+  for (int i; (i = atomic_fetch_add(&next_form, 1)) < FORMS;) {
+    morpheus_result *result = NULL;
+    if (morpheus_analyze(greek, (const uint8_t *)forms[i],
+                         strlen(forms[i]), 0, &result) == MORPHEUS_OK)
+      counts[i] = morpheus_result_count(result);
+    morpheus_result_free(result);
+  }
   morpheus_close(greek);
-  return (void *)count;
+  return NULL;
 }
 
 int main(void) {
-  char *forms[] = {"a)/nqrwpos", "lu/omen"};
-  pthread_t threads[2];
-  for (int i = 0; i < 2; i++)
-    pthread_create(&threads[i], NULL, analyze, forms[i]);
-  for (int i = 0; i < 2; i++) {
-    void *count;
-    pthread_join(threads[i], &count);
-    printf("%s %zu\n", forms[i], (size_t)count);
-  }
+  pthread_t threads[THREADS];
+  for (int t = 0; t < THREADS; t++)
+    pthread_create(&threads[t], NULL, analyze, NULL);
+  for (int t = 0; t < THREADS; t++) pthread_join(threads[t], NULL);
+  for (int i = 0; i < FORMS; i++)
+    printf("%s %zu\n", forms[i], counts[i]);
   return 0;
 }
 // → a)/nqrwpos 1
 // → lu/omen 4
+// → e)/lusa 1
+// → a)pe/dwke 1
 ```
 :::
 

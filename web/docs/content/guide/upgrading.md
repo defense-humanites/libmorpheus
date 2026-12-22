@@ -76,7 +76,7 @@ The [changelog](https://github.com/defense-humanites/libmorpheus/blob/main/CHANG
 
 ## Compare your results
 
-Before you upgrade, save the analyses of words that matter to you, some hundreds taken from your texts, with the results that you have checked by hand. Compare sets of readings, and not lists: the order of the analyses, and how many differ by a quantity alone, mean nothing.
+Before you upgrade, save the analyses of words that matter to you, some hundreds taken from your texts, with the results that you have checked by hand. :in[c]{The programs below are in Python: in C, write the readings to a file, one on each line, sort it, and compare the two files with `diff`. }Compare sets of readings, and not lists: the order of the analyses, and how many differ by a quantity alone, mean nothing.
 
 ```python
 import json
