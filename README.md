@@ -115,25 +115,36 @@ prepared with the data.
 
 ## Performance
 
-The figures below come from the release benchmark
-([`bench/compare.mjs`](docs/benchmarks.md)), run on the same 12-core Apple
-Silicon host for every release with the pinned Alpheios stem library. Analysis
-times cover the 24 Greek words of the test corpus. They give orders of
-magnitude, not guarantees: the reports are retained in
-[`bench/release-evidence/`](bench/release-evidence/).
+Greek is analyzed eight to eleven times as fast as by the first release on an
+Apple Silicon computer, and five to six times as fast on a small Linux server.
 
-**Since the first release.** Analysis time per word, warm:
+**On the same computer for every release**, with 12 Apple Silicon cores, over the
+24 Greek words of the test corpus. Words per second, warm:
 
-| | 0.1.0 (August 2026) | 0.4.6 (November 2026) |
-| --- | ---: | ---: |
-| `cruncher`, one process | 668 µs | 202 µs |
-| Library, one context | 662 µs | 215 µs |
-| Library, four contexts in parallel | 284 µs | 88 µs |
+| | 0.1.0 (August 2026) | 0.10.0 (December 2026) | Gain |
+| --- | ---: | ---: | ---: |
+| `cruncher`, one process | 1,498 | 15,113 | × 10.1 |
+| Library, one context | 1,510 | 12,752 | × 8.4 |
+| Library, four contexts in parallel | 3,522 | 38,348 | × 10.9 |
 
-Four contexts thus analyze about 11,000 words per second, where a single
-`cruncher` process of the first release analyzed 1,500. Most of the gain comes
-from 0.4.6, which removed thread-local reads and repeated file opening from the
-search for candidate stems ([release notes](docs/release-0.4.6.md)).
+**On whole texts**, with the published libraries, on a Linux server with two
+processors:
+
+| | 0.1.0 | 0.10.0 | Gain |
+| --- | ---: | ---: | ---: |
+| Thucydides, book 1, one context | 1,019 | 5,908 | × 5.8 |
+| Thucydides, book 1, two contexts in parallel | 1,829 | 11,208 | × 6.1 |
+| *Iliad*, book 1, one context | 783 | 4,463 | × 5.7 |
+
+The 22,581 distinct forms of Thucydides took 28 seconds, and now take 5. Most of
+the gain comes from two releases: 0.4.6, which removed thread-local reads and
+repeated file opening ([release notes](docs/release-0.4.6.md)), and 0.10.0, which
+no longer looks for the same stems several times
+([release notes](docs/release-0.10.0.md)).
+
+These are orders of magnitude, not guarantees: the server is shared, and its
+speed changes from one run to the next. [Runtime benchmarks](docs/benchmarks.md) says how both
+measures are made, and how to make them again.
 
 [Performance](https://libmorpheus.humanites.fr/guide/performance) gives the
 speed of each distribution.

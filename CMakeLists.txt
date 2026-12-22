@@ -825,6 +825,9 @@ if(BUILD_TESTING AND MORPHEUS_BUILD_STEMLIB_TOOLS)
   add_test(NAME measure_corpus_coverage
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/measure-corpus-coverage.py)
+  add_test(NAME compare_releases
+    COMMAND ${Python3_EXECUTABLE}
+      ${PROJECT_SOURCE_DIR}/test/compare-releases.py)
   add_test(NAME diagnose_latin_coverage_gaps
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/diagnose-latin-coverage-gaps.py)
