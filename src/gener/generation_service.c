@@ -116,10 +116,20 @@ record_keys(const char *source, const char *preverbs, const char *variant)
  * is cut).
  */
 typedef struct {
-	char **slots;
+	/* NULL when the slot is free. */
+	char *text;
+	/* The dialects of the forms given with this reading, or ANY_DIALECT. */
+	unsigned dialects;
+} surface_slot;
+
+typedef struct {
+	surface_slot *slots;
 	size_t capacity;
 	size_t count;
 } surface_set;
+
+/* Above the dialects, which have sixteen bits: a form of no dialect is of all. */
+#define ANY_DIALECT (1u << 16)
 
 static size_t
 surface_hash(const char *text)
@@ -137,31 +147,42 @@ surface_set_free(surface_set *set)
 	size_t slot;
 
 	for (slot = 0; slot != set->capacity; slot++)
-		free(set->slots[slot]);
+		free(set->slots[slot].text);
 	free(set->slots);
 	set->slots = NULL;
 	set->capacity = set->count = 0;
 }
 
-static int
-surface_set_has(const surface_set *set, const char *text)
+/* The slot of a text, or the free one where it would go. */
+static surface_slot *
+surface_set_slot(const surface_set *set, const char *text)
 {
 	size_t slot;
 
-	if (!set->capacity)
-		return 0;
-	for (slot = surface_hash(text) & (set->capacity - 1); set->slots[slot];
-	     slot = (slot + 1) & (set->capacity - 1))
-		if (!strcmp(set->slots[slot],text))
-			return 1;
-	return 0;
+	for (slot = surface_hash(text) & (set->capacity - 1);
+	     set->slots[slot].text; slot = (slot + 1) & (set->capacity - 1))
+		if (!strcmp(set->slots[slot].text,text))
+			break;
+	return set->slots + slot;
 }
 
-/* Returns 0 when out of memory. */
-static int
-surface_set_add(surface_set *set, const char *text)
+/* What the set has of a text; NULL when it does not have it. */
+static const surface_slot *
+surface_set_find(const surface_set *set, const char *text)
 {
-	size_t slot;
+	const surface_slot *slot;
+
+	if (!set->capacity)
+		return NULL;
+	slot = surface_set_slot(set,text);
+	return slot->text ? slot : NULL;
+}
+
+/* Adds a text, or dialects to one. Returns 0 when out of memory. */
+static int
+surface_set_add(surface_set *set, const char *text, unsigned dialects)
+{
+	surface_slot *slot;
 	size_t length;
 
 	if ((set->count + 1) * 2 > set->capacity) {
@@ -172,30 +193,24 @@ surface_set_add(surface_set *set, const char *text)
 		grown.slots = calloc(grown.capacity,sizeof *grown.slots);
 		if (!grown.slots)
 			return 0;
-		for (old = 0; old != set->capacity; old++) {
-			char *moved = set->slots[old];
-
-			if (!moved)
-				continue;
-			for (slot = surface_hash(moved) & (grown.capacity - 1);
-			     grown.slots[slot]; slot = (slot + 1) & (grown.capacity - 1))
-				;
-			grown.slots[slot] = moved;
-		}
+		for (old = 0; old != set->capacity; old++)
+			if (set->slots[old].text)
+				*surface_set_slot(&grown,set->slots[old].text) =
+					set->slots[old];
 		grown.count = set->count;
 		free(set->slots);
 		*set = grown;
 	}
-	for (slot = surface_hash(text) & (set->capacity - 1); set->slots[slot];
-	     slot = (slot + 1) & (set->capacity - 1))
-		if (!strcmp(set->slots[slot],text))
-			return 1;
-	length = strlen(text);
-	set->slots[slot] = malloc(length + 1);
-	if (!set->slots[slot])
-		return 0;
-	memcpy(set->slots[slot],text,length + 1);
-	set->count++;
+	slot = surface_set_slot(set,text);
+	if (!slot->text) {
+		length = strlen(text);
+		slot->text = malloc(length + 1);
+		if (!slot->text)
+			return 0;
+		memcpy(slot->text,text,length + 1);
+		set->count++;
+	}
+	slot->dialects |= dialects;
 	return 1;
 }
 
@@ -206,7 +221,9 @@ surface_set_merge(surface_set *set, const surface_set *from)
 	size_t slot;
 
 	for (slot = 0; slot != from->capacity; slot++)
-		if (from->slots[slot] && !surface_set_add(set,from->slots[slot]))
+		if (from->slots[slot].text &&
+		    !surface_set_add(set,from->slots[slot].text,
+		                     from->slots[slot].dialects))
 			return 0;
 	return 1;
 }
@@ -974,72 +991,39 @@ exact_reading(const gk_word *form, const char *reading, char *exact,
 	}
 }
 
-/* The key of a reading in one dialect, or, with none, in all of them. */
-static void
-dialect_reading(const char *reading, unsigned dialect, char *own, size_t size)
-{
-	snprintf(own,size,"%s|%x",reading,dialect);
-}
-
 /*
- * Whether a pass has given a form with this reading. An exhaustive request
- * must not lose a form to a mixed one, which a request for a dialect leaves
- * out, nor to one of another dialect: the forms given must have each dialect
- * of this one, or one of them no dialect. By default, one form is enough,
- * whatever its dialects: gra/ya, unaugmented, is given as epic, and not as
- * the Homeric and Ionic one that comes after.
+ * Whether a pass has given a form with this reading, as far as a request for
+ * a dialect can tell: the forms given must have each dialect of this one, or
+ * one of them no dialect. Unaugmented gra/ya, which one variant gives as epic,
+ * comes again as Homeric and Ionic from another. A mixed form, which such a
+ * request leaves out, stands for no other, and any other stands for it.
  */
 static int
 reading_given(const generation_pass *pass, const gk_word *form,
               const char *reading)
 {
-	char own[MAXWORDSIZE + 80];
+	const surface_slot *given = surface_set_find(pass->seen,reading);
 	unsigned dialect;
-	unsigned bit;
 
-	if (!surface_set_has(pass->seen,reading))
+	if (!given)
 		return 0;
-	/* A mixed form is no more than any other of its reading. */
-	if (!pass->exhaustive || !morpheus_generation_form_dialect(form,&dialect))
+	if (!morpheus_generation_form_dialect(form,&dialect) ||
+	    (given->dialects & ANY_DIALECT))
 		return 1;
-	dialect_reading(reading,0,own,sizeof own);
-	if (surface_set_has(pass->seen,own))
-		return 1;
-	for (bit = 1; bit <= dialect; bit <<= 1) {
-		if (!(dialect & bit))
-			continue;
-		dialect_reading(reading,bit,own,sizeof own);
-		if (!surface_set_has(pass->seen,own))
-			return 0;
-	}
-	return dialect != 0;
+	return dialect && !(dialect & ~given->dialects);
 }
 
 /* Keeps the reading of a form for reading_given(). Returns 0 out of memory. */
 static int
-keep_reading(surface_set *set, const generation_pass *pass,
-             const gk_word *form, const char *reading)
+keep_reading(surface_set *set, const gk_word *form, const char *reading)
 {
-	char own[MAXWORDSIZE + 80];
 	unsigned dialect;
-	unsigned bit;
 
-	if (!surface_set_add(set,reading))
-		return 0;
-	if (!pass->exhaustive || !morpheus_generation_form_dialect(form,&dialect))
-		return 1;
-	if (!dialect) {
-		dialect_reading(reading,0,own,sizeof own);
-		return surface_set_add(set,own);
-	}
-	for (bit = 1; bit <= dialect; bit <<= 1) {
-		if (!(dialect & bit))
-			continue;
-		dialect_reading(reading,bit,own,sizeof own);
-		if (!surface_set_add(set,own))
-			return 0;
-	}
-	return 1;
+	if (!morpheus_generation_form_dialect(form,&dialect))
+		dialect = 0;
+	else if (!dialect)
+		dialect = ANY_DIALECT;
+	return surface_set_add(set,reading,dialect);
 }
 
 /* The letters of a stem, without its marks; 0 when they do not fit. */
@@ -1277,10 +1261,10 @@ generate_record(const generation_pass *pass,
 				 * adjective, is not); a compound, when the reading is.
 				 */
 				exact_reading(forms + form,reading,exact,sizeof exact);
-				if (surface_set_has(pass->seen,pass->preverbs ? reading
-				                                              : exact))
+				if (surface_set_find(pass->seen,pass->preverbs ? reading
+				                                               : exact))
 					continue;
-				if (!surface_set_add(pass->seen,exact)) {
+				if (!surface_set_add(pass->seen,exact,0)) {
 					release_forms(forms);
 					release_input(&input);
 					return MORPHEUS_GENERATION_NO_MEMORY;
@@ -1288,7 +1272,7 @@ generate_record(const generation_pass *pass,
 			}
 			if (pass->variant && reading_given(pass,forms + form,reading))
 				continue;
-			if (!keep_reading(pass->variant ? pass->added : pass->seen,pass,
+			if (!keep_reading(pass->variant ? pass->added : pass->seen,
 			                  forms + form,reading)) {
 				release_forms(forms);
 				release_input(&input);
