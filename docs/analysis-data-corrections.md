@@ -494,7 +494,10 @@ readings instead of 172,593.
    the correction, the evidence, and the effect.
 4. Extend `test/analysis-data-corrections.py`, or
    `test/latin-analysis-data-corrections.py`, with words that it corrects.
-5. Add it to what is to be reported to the publisher of the data.
+5. Take the defects that it corrects out of the
+   [exceptions of the data check](stemlib-data-check.md). The CI fails until this is
+   done, and if the correction leaves the other index as it was.
+6. Add it to what is to be reported to the publisher of the data.
 
 When the pin moves, the digests no longer match, and each correction has to be
 reviewed. Drop it if the publisher has made it.

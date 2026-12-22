@@ -505,6 +505,15 @@ jobs:
             library.close();
           '
 
+      - name: Check the corrected data for entries that the engine skips
+        # The data that the step above has prepared, with the corrections of
+        # the tree. See docs/stemlib-data-check.md when it fails.
+        run: |
+          python3 tools/check-stemlib-data.py --language greek \
+            build/data-runtime-gener-acquired
+          python3 tools/check-stemlib-data.py --language latin \
+            build/data-runtime-latin-acquired
+
       - name: Verify npm package contents
         working-directory: bindings/js/node
         run: |
