@@ -353,6 +353,51 @@ static void check_homographs(morpheus_context *context)
   assert(!count(context,"amo#1"));
 }
 
+/* Whether a result has a record, to the byte. */
+static int has_record(const morpheus_generation_result *result,
+                      const morpheus_generation *wanted)
+{
+  morpheus_generation item;
+  size_t i;
+
+  for(i=0;i<morpheus_generation_result_count(result);i++) {
+    assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
+    if(!memcmp(&item,wanted,sizeof item)) return(1);
+  }
+  return(0);
+}
+
+/*
+ * The variants of the preverb add records, and change none: a form of two
+ * records of one stem, only one of which has no_comp (e_rapienda), is
+ * described in the same way with and without them.
+ */
+static void check_variants_only_add(morpheus_context *context)
+{
+  static const char *const lemmas[]={
+    "eripio","adicio","aggredior","afficio","affero","abdo","circumdo"
+  };
+  morpheus_generation_options options=default_options();
+  size_t lemma;
+  size_t i;
+
+  options.flags=MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS;
+  for(lemma=0;lemma<sizeof lemmas/sizeof *lemmas;lemma++) {
+    morpheus_generation_result *all=generate(context,lemmas[lemma],NULL);
+    morpheus_generation_result *own=generate(context,lemmas[lemma],&options);
+
+    assert(morpheus_generation_result_count(own));
+    for(i=0;i<morpheus_generation_result_count(own);i++) {
+      morpheus_generation item;
+
+      assert(morpheus_generation_result_get(own,i,&item)==MORPHEUS_OK);
+      assert(has_record(all,&item));
+    }
+    morpheus_generation_result_free(own);
+    morpheus_generation_result_free(all);
+  }
+}
+
 static void check_compounds(morpheus_context *context)
 {
   morpheus_generation_options options=default_options();
@@ -478,6 +523,7 @@ int main(int argc, char **argv)
   check_paradigms(context,argv[2]);
   check_homographs(context);
   check_compounds(context);
+  check_variants_only_add(context);
   check_options(context);
   assert(!count(context,"nullumverbum"));
 
