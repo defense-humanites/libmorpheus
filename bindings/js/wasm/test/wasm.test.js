@@ -12,7 +12,8 @@
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -70,6 +71,55 @@ test("a module that cannot be instantiated rejects the promise", { timeout: 10_0
     0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 2, 7, 1, 1, 120, 1, 121, 0, 0,
   ]));
   await assert.rejects(createMorpheus({ moduleUrl, wasmModule }));
+});
+
+test("the default module is found when a bundler has renamed its files", async () => {
+  // What a bundler makes of the facade: the address of the page's script, and
+  // the names that it gives to the files that it finds in literal addresses.
+  const directory = mkdtempSync(join(tmpdir(), "libmorpheus-wasm-bundle-"));
+  const requests = [];
+  const server = createServer((request, response) => {
+    requests.push(request.url);
+    if (request.url === "/assets/morpheus-1a2b3c.wasm") {
+      response.writeHead(200, { "content-type": "application/wasm" });
+      response.end(readFileSync(new URL("./morpheus.wasm", moduleUrl)));
+    } else {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+  try {
+    const script = `http://127.0.0.1:${server.address().port}/assets/index-4d5e6f.js`;
+    const facade = readFileSync(new URL("../index.mjs", import.meta.url), "utf8")
+      .replace("./internal/version.mjs", new URL("../internal/version.mjs", import.meta.url).href)
+      .replace(/new URL\(\s*"\.\/dist\/morpheus\.(\w+)",\s*import\.meta\.url,?\s*\)/g,
+        (_, extension) => `new URL("/assets/morpheus-1a2b3c.${extension}", import.meta.url)`)
+      .replace('import("./dist/morpheus.mjs")', `import(${JSON.stringify(moduleUrl.href)})`)
+      .replaceAll("import.meta.url", JSON.stringify(script));
+    const bundled = join(directory, "index.mjs");
+    writeFileSync(bundled, facade);
+    const { createMorpheus: createBundled } = await import(pathToFileURL(bundled).href);
+    const morpheus = await createBundled();
+    assert.equal(morpheus.abiVersion, ABI_VERSION);
+    assert.deepEqual(requests, ["/assets/morpheus-1a2b3c.wasm"]);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((closed) => server.close(closed));
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("a loader without an address of its own takes a compiled module", async () => {
+  const wasmModule = await WebAssembly.compile(
+    readFileSync(new URL("./morpheus.wasm", moduleUrl)),
+  );
+  // The loader itself would look for its directory, which a data: URL lacks.
+  const loader = `export { default } from ${JSON.stringify(moduleUrl.href)};`;
+  const morpheus = await createMorpheus({
+    moduleUrl: `data:text/javascript,${encodeURIComponent(loader)}`,
+    wasmModule,
+  });
+  assert.equal(morpheus.abiVersion, ABI_VERSION);
 });
 
 test("mounting a missing or an occupied directory says so", async () => {

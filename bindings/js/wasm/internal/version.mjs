@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /** Version of the WebAssembly binding and of its npm and JSR packages. */
-export const MORPHEUS_WASM_VERSION = "0.7.0";
+export const MORPHEUS_WASM_VERSION = "0.7.1";
 
 /**
  * libmorpheus release whose runtime sources are compiled into the packaged
