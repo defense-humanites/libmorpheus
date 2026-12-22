@@ -946,14 +946,16 @@ int main(int argc, char **argv)
     assert(flagged && prefixed);
     /*
      * e(ry reg_fut doric end:w= forces its ending, so its forms keep the
-     * union of their parts' dialects. With an unaspirated preverb, which is
-     * Ionic, the Doric future has every dialect, as in analysis, and a
-     * request for one leaves it out.
+     * union of their parts' dialects. With an unaspirated preverb, the Doric
+     * future is called Ionic, as in analysis, and a request for a dialect,
+     * Doric or Ionic, leaves it out.
      */
     assert(dialect_records(context,"a)fe/rpw","a)peryw=",0,&dialect,NULL));
-    assert(dialect==MORPHEUS_DIALECT_KNOWN_MASK);
+    assert(dialect==MORPHEUS_DIALECT_IONIC);
     assert(!dialect_records(context,"a)fe/rpw","a)peryw=",
                             MORPHEUS_DIALECT_DORIC,NULL,NULL));
+    assert(!dialect_records(context,"a)fe/rpw","a)peryw=",
+                            MORPHEUS_DIALECT_IONIC,NULL,NULL));
     all=flagged_records(context,"katalu/w",0,MORPHEUS_MORPH_FLAG_APOCOPE,
                         "ka",&flagged,&prefixed,NULL);
     assert(flagged);

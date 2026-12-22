@@ -20,6 +20,7 @@ set(agpl_files
     test/latin-spelling-search.c
     test/qualified-run.test.mjs
     test/stem-fields.c
+    test/unaspirated-preverb.c
     test/wsl-smoke.sh
     test/x86-64-baseline.sh
     tools/registry-release-assets.py

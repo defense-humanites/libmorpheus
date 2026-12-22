@@ -9,6 +9,24 @@ the corpus.
 
 ## [Unreleased]
 
+### Changed labels of Greek analyses
+
+- **A compound of several preverbs is no longer called Ionic for the breathing
+  of its verb.** ἐπανίσταται, μετανίσταται and ἀπανίστασθαι were labelled `ionic`
+  alone, with the flag `unaspirated-preverb`, as if ἐπί had to become ἐφ- before
+  ἀν-. The flag stays on a preverb before ὑπό and ὑπέρ (κατυπέρκειται). Generation
+  already had these labels right.
+- **No reading is of every dialect any more.** A reading with an unaspirated
+  preverb whose parts exclude Ionic had all nine dialects, `paradigm` and `prose`
+  included, and so passed any filter: κατελεῖν under καθαιρέω, ἐπαίρει under
+  ἐφαιρέω. It is `ionic`, as ἀπίκετο is. An exhaustive generation request labels
+  these forms in the same way, which may change the order of its records.
+- Of 63,492 Greek forms of the treebanks, 440 change (851 of 392,025 words), in
+  their dialects or in this flag only. Without an option of dialect, none gains or
+  loses a reading. With one that excludes Ionic and Aeolic, about twenty lose a
+  reading that was labelled Ionic or of every dialect: ἀπαντήσει under ἀπό, ἀντί
+  and ἵημι, with `attic`.
+
 ### Changed
 
 - Node.js binding 0.7.1 (`docs/release-node-0.7.1.md`) and Python binding 0.7.1

@@ -182,6 +182,10 @@ and Doric, and is neither Attic nor Doric. The flag `mixed-dialects`
 dialect leaves them out. Code that filters the records of an exhaustive request by
 their dialects has to look at the flag.
 
+A form whose parts have nothing in common because its preverb is unaspirated
+before a rough breathing is labelled Ionic alone: Herodotus' κατελεῖν has an
+ending that the tables call Attic.
+
 #### The records of a lemma
 
 A verb's own records may list its verbal adjective in -τός (`:aj:fert os_on
