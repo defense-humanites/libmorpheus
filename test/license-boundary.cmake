@@ -16,8 +16,10 @@ set(agpl_files
     .github/workflows/release-notes.yml
     .github/workflows/windows-wsl.yml
     test/cruncher.cmake
+    .github/scripts/qualified-run.cjs
     test/latin-spelling-search.c
     test/analysis-order.c
+    test/qualified-run.test.mjs
     test/stem-fields.c
     test/unaspirated-preverb.c
     test/wsl-smoke.sh

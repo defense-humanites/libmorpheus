@@ -71,7 +71,7 @@ endforeach()
 file(READ "${MORPHEUS_SOURCE_DIR}/.github/workflows/python-release.yml"
   release_workflow)
 foreach(required IN ITEMS
-    "python-v*" "pypa/gh-action-pypi-publish@release/v1"
+    "python-v*" "pypa/gh-action-pypi-publish@"
     "environment:" "name: pypi" "id-token: write")
   string(FIND "${release_workflow}" "${required}" required_at)
   if(required_at EQUAL -1)
