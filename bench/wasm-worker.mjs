@@ -40,7 +40,8 @@ parentPort.on("message", async (/** @type {import("./wasm-pool.mjs").WorkerReque
       }
       case "analyze": {
         if (!context) throw new Error("worker is not initialized");
-        reply({ type: "results", results: context.analyze(request.word) });
+        // The option of the native rows: without it, capitalized words are read twice.
+        reply({ type: "results", results: context.analyze(request.word, { strictCase: true }) });
         break;
       }
       case "generate": {

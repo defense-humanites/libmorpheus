@@ -1,0 +1,660 @@
+{
+  "generatedAt": "2026-12-22T20:12:40+00:00",
+  "platform": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "release": "6.18.44-fc-v4990",
+    "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "processors": 2
+  },
+  "packages": {
+    "node": "0.8.0",
+    "wasm": "0.7.0",
+    "data": "0.5.0"
+  },
+  "runtime": {
+    "node": "22.24.0",
+    "v8": "12.4.254.21-node.57",
+    "uv": "1.51.0",
+    "uvThreadpoolSize": 4
+  },
+  "python": {
+    "version": "3.13.18",
+    "implementation": "CPython",
+    "binding": "0.8.0"
+  },
+  "librarySha256": "385e091958d40fe8fd5b602a3758cb233c9662b27ef4b42a3f3aaeab6228b3e5",
+  "wasmModuleSha256": "0b7edde641193ba095696a270fbb9903cc967063176d52b0d93cef96857122e4",
+  "stemlibGreekSha256": "e89130ff663757fc6bc8004d3d861560d9fdacab0ac9f245e4f48e372fdf26b1",
+  "workloads": [
+    {
+      "name": "test-corpus",
+      "title": "24 words of the test corpus",
+      "corpusSha256": "cc6f0eb3a2e52b0c6d6c3784d95d01ab3e7c1c824df7e38b6b9b96adcd1539c2"
+    },
+    {
+      "name": "thucydides-forms",
+      "title": "Thucydides, each distinct form once",
+      "corpusSha256": "7f264da4904543d2bd37b299b608e1744c83c1d51e5c7f8b7bb4aab215396093"
+    }
+  ],
+  "contexts": [
+    1,
+    2
+  ],
+  "rounds": 5,
+  "measurements": [
+    {
+      "workload": "test-corpus",
+      "engine": "node",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 6116.887839100669,
+      "minOperationsPerSecond": 5664.5610643506325,
+      "maxOperationsPerSecond": 6279.382374810819,
+      "samples": [
+        6116.887839100669,
+        5664.5610643506325,
+        6064.1349124074495,
+        6279.382374810819,
+        6130.965892190112
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "node",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 8732.758296724396,
+      "minOperationsPerSecond": 7944.330948275264,
+      "maxOperationsPerSecond": 9089.53402344762,
+      "samples": [
+        9089.53402344762,
+        7944.330948275264,
+        8732.758296724396,
+        8513.837085343499,
+        8978.706178989587
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "cruncher-persistent",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 2400,
+      "results": null,
+      "operationsPerSecond": 9005.35727578667,
+      "minOperationsPerSecond": 8166.055902960933,
+      "maxOperationsPerSecond": 9165.269806353317,
+      "samples": [
+        8755.206388358918,
+        8166.055902960933,
+        9069.079884332652,
+        9165.269806353317,
+        9005.35727578667
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "node",
+      "lemma": "lo/gos",
+      "contexts": 1,
+      "operations": 100,
+      "results": 1800,
+      "operationsPerSecond": 9597.66216305964,
+      "minOperationsPerSecond": 6748.713931329681,
+      "maxOperationsPerSecond": 10133.090031086429,
+      "samples": [
+        9680.21412633652,
+        6748.713931329681,
+        9597.66216305964,
+        8507.309948609818,
+        10133.090031086429
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "node",
+      "lemma": "i(/hmi",
+      "contexts": 1,
+      "operations": 100,
+      "results": 290000,
+      "operationsPerSecond": 121.01250426563028,
+      "minOperationsPerSecond": 114.00701625171614,
+      "maxOperationsPerSecond": 132.09917058840924,
+      "samples": [
+        121.01250426563028,
+        114.00701625171614,
+        125.59059842343986,
+        132.09917058840924,
+        120.50132856992545
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "node",
+      "lemma": "lo/gos",
+      "contexts": 2,
+      "operations": 200,
+      "results": 3600,
+      "operationsPerSecond": 15598.96922011404,
+      "minOperationsPerSecond": 14443.084066404143,
+      "maxOperationsPerSecond": 17754.695095958057,
+      "samples": [
+        14443.084066404143,
+        14453.89881996193,
+        15979.329139824593,
+        17754.695095958057,
+        15598.96922011404
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "node",
+      "lemma": "i(/hmi",
+      "contexts": 2,
+      "operations": 200,
+      "results": 580000,
+      "operationsPerSecond": 192.12172494358194,
+      "minOperationsPerSecond": 184.75704272900055,
+      "maxOperationsPerSecond": 202.46829974836928,
+      "samples": [
+        194.5353699521344,
+        184.75704272900055,
+        192.12172494358194,
+        202.46829974836928,
+        191.83253602775682
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-memfs",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 3589.180449631801,
+      "minOperationsPerSecond": 3362.4991795326873,
+      "maxOperationsPerSecond": 3714.667159747459,
+      "samples": [
+        3637.315731311729,
+        3362.4991795326873,
+        3589.180449631801,
+        3714.667159747459,
+        3438.4104203411766
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-memfs",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 6240.058384482262,
+      "minOperationsPerSecond": 5961.180361301629,
+      "maxOperationsPerSecond": 6499.403946434277,
+      "samples": [
+        6108.956056662755,
+        5961.180361301629,
+        6288.218877304345,
+        6499.403946434277,
+        6240.058384482262
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-memfs",
+      "lemma": "lo/gos",
+      "contexts": 1,
+      "operations": 100,
+      "results": 1800,
+      "operationsPerSecond": 3364.789290333282,
+      "minOperationsPerSecond": 2351.0972523854953,
+      "maxOperationsPerSecond": 6015.086076483223,
+      "samples": [
+        3065.7749757956694,
+        2351.0972523854953,
+        3364.789290333282,
+        6015.086076483223,
+        3868.88488407726
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-memfs",
+      "lemma": "i(/hmi",
+      "contexts": 1,
+      "operations": 100,
+      "results": 290000,
+      "operationsPerSecond": 52.447890974848725,
+      "minOperationsPerSecond": 49.45979930535996,
+      "maxOperationsPerSecond": 55.91237059913522,
+      "samples": [
+        53.94400679309111,
+        49.45979930535996,
+        51.25756239018596,
+        55.91237059913522,
+        52.447890974848725
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-memfs",
+      "lemma": "lo/gos",
+      "contexts": 2,
+      "operations": 200,
+      "results": 3600,
+      "operationsPerSecond": 7724.0806982599115,
+      "minOperationsPerSecond": 7326.370424145787,
+      "maxOperationsPerSecond": 9015.12630011658,
+      "samples": [
+        7326.370424145787,
+        7335.167956641628,
+        8440.288315184793,
+        9015.12630011658,
+        7724.0806982599115
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-memfs",
+      "lemma": "i(/hmi",
+      "contexts": 2,
+      "operations": 200,
+      "results": 580000,
+      "operationsPerSecond": 91.70287798198508,
+      "minOperationsPerSecond": 89.26645939087038,
+      "maxOperationsPerSecond": 95.15592537779081,
+      "samples": [
+        92.09070825174852,
+        90.48456464167894,
+        91.70287798198508,
+        95.15592537779081,
+        89.26645939087038
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-nodefs",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 3518.9485438054253,
+      "minOperationsPerSecond": 3342.44468434748,
+      "maxOperationsPerSecond": 3860.921350580409,
+      "samples": [
+        3509.7811201780823,
+        3342.44468434748,
+        3518.9485438054253,
+        3860.921350580409,
+        3578.1185349268394
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-nodefs",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 5848.529305061294,
+      "minOperationsPerSecond": 5575.800486892844,
+      "maxOperationsPerSecond": 6684.985569762273,
+      "samples": [
+        5822.137893837885,
+        5848.529305061294,
+        6318.616655567048,
+        6684.985569762273,
+        5575.800486892844
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-nodefs",
+      "lemma": "lo/gos",
+      "contexts": 1,
+      "operations": 100,
+      "results": 1800,
+      "operationsPerSecond": 5064.692071533382,
+      "minOperationsPerSecond": 4195.942632568818,
+      "maxOperationsPerSecond": 5785.091933788666,
+      "samples": [
+        5191.303424676587,
+        4195.942632568818,
+        5785.091933788666,
+        5064.692071533382,
+        4712.4098722160215
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-nodefs",
+      "lemma": "i(/hmi",
+      "contexts": 1,
+      "operations": 100,
+      "results": 290000,
+      "operationsPerSecond": 58.5175776577337,
+      "minOperationsPerSecond": 52.34008675658298,
+      "maxOperationsPerSecond": 60.853311297943634,
+      "samples": [
+        60.19749651241444,
+        52.34008675658298,
+        58.5175776577337,
+        60.853311297943634,
+        57.78815738610905
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-nodefs",
+      "lemma": "lo/gos",
+      "contexts": 2,
+      "operations": 200,
+      "results": 3600,
+      "operationsPerSecond": 7839.4099997322155,
+      "minOperationsPerSecond": 6082.281098703517,
+      "maxOperationsPerSecond": 8648.200625109263,
+      "samples": [
+        7566.002591053414,
+        6082.281098703517,
+        7839.4099997322155,
+        8555.032728988703,
+        8648.200625109263
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "wasm-nodefs",
+      "lemma": "i(/hmi",
+      "contexts": 2,
+      "operations": 200,
+      "results": 580000,
+      "operationsPerSecond": 93.15619694284436,
+      "minOperationsPerSecond": 85.6163273041645,
+      "maxOperationsPerSecond": 98.07981750947447,
+      "samples": [
+        98.07981750947447,
+        85.6163273041645,
+        93.15619694284436,
+        97.44666843354042,
+        90.21272453637032
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "python",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 7183.816334480735,
+      "minOperationsPerSecond": 7062.3077812701085,
+      "maxOperationsPerSecond": 7992.534945719871,
+      "samples": [
+        7992.534945719871,
+        7062.3077812701085,
+        7183.816334480735,
+        7165.804865174561,
+        7513.358869466623
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "python",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 2400,
+      "results": 3700,
+      "operationsPerSecond": 11125.030584558079,
+      "minOperationsPerSecond": 11080.710514917222,
+      "maxOperationsPerSecond": 12347.006315522844,
+      "samples": [
+        12347.006315522844,
+        11080.710514917222,
+        11660.476597394114,
+        11125.030584558079,
+        11115.408245603683
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "python",
+      "lemma": "lo/gos",
+      "contexts": 1,
+      "operations": 100,
+      "results": 1800,
+      "operationsPerSecond": 6860.983910396774,
+      "minOperationsPerSecond": 6673.086620854032,
+      "maxOperationsPerSecond": 8404.735059625613,
+      "samples": [
+        8404.735059625613,
+        6842.482427987019,
+        6673.086620854032,
+        6860.983910396774,
+        8026.0957266010155
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "python",
+      "lemma": "i(/hmi",
+      "contexts": 1,
+      "operations": 100,
+      "results": 290000,
+      "operationsPerSecond": 51.62145629497847,
+      "minOperationsPerSecond": 48.586325353949675,
+      "maxOperationsPerSecond": 53.0244307312627,
+      "samples": [
+        53.0244307312627,
+        48.586325353949675,
+        50.82969889337793,
+        52.06483198681897,
+        51.62145629497847
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "python",
+      "lemma": "lo/gos",
+      "contexts": 2,
+      "operations": 200,
+      "results": 3600,
+      "operationsPerSecond": 7923.831064552931,
+      "minOperationsPerSecond": 6716.656276554882,
+      "maxOperationsPerSecond": 8256.50040466857,
+      "samples": [
+        7861.718967202352,
+        6716.656276554882,
+        7923.831064552931,
+        8145.732033504621,
+        8256.50040466857
+      ]
+    },
+    {
+      "workload": "test-corpus",
+      "engine": "python",
+      "lemma": "i(/hmi",
+      "contexts": 2,
+      "operations": 200,
+      "results": 580000,
+      "operationsPerSecond": 66.65270294761511,
+      "minOperationsPerSecond": 57.854975255201296,
+      "maxOperationsPerSecond": 70.82601104520363,
+      "samples": [
+        70.82601104520363,
+        57.854975255201296,
+        66.65270294761511,
+        65.06347221812983,
+        67.19735477451606
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "node",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 3865.434063548224,
+      "minOperationsPerSecond": 3734.961361921471,
+      "maxOperationsPerSecond": 4214.828566296957,
+      "samples": [
+        3996.3317125942044,
+        3734.961361921471,
+        4214.828566296957,
+        3796.3760815774326,
+        3865.434063548224
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "node",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 5746.731555525962,
+      "minOperationsPerSecond": 5592.662856685467,
+      "maxOperationsPerSecond": 5964.005823192852,
+      "samples": [
+        5964.005823192852,
+        5592.662856685467,
+        5808.325454462422,
+        5673.349622701533,
+        5746.731555525962
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "cruncher-persistent",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 22581,
+      "results": null,
+      "operationsPerSecond": 5333.838436644841,
+      "minOperationsPerSecond": 5219.6907879725795,
+      "maxOperationsPerSecond": 5757.145310617638,
+      "samples": [
+        5757.145310617638,
+        5275.205790038964,
+        5514.983295701509,
+        5333.838436644841,
+        5219.6907879725795
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "wasm-memfs",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 2836.784854151268,
+      "minOperationsPerSecond": 2678.4912600835505,
+      "maxOperationsPerSecond": 2872.949728510373,
+      "samples": [
+        2872.949728510373,
+        2692.4118012269782,
+        2849.8686420311187,
+        2678.4912600835505,
+        2836.784854151268
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "wasm-memfs",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 5504.588146254168,
+      "minOperationsPerSecond": 5364.094321858277,
+      "maxOperationsPerSecond": 5625.887547385372,
+      "samples": [
+        5625.887547385372,
+        5364.094321858277,
+        5458.040633546965,
+        5532.239960742927,
+        5504.588146254168
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "wasm-nodefs",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 2708.9929456279724,
+      "minOperationsPerSecond": 2549.970827818791,
+      "maxOperationsPerSecond": 2868.876413390174,
+      "samples": [
+        2549.970827818791,
+        2635.805455355511,
+        2708.9929456279724,
+        2868.876413390174,
+        2767.5286484081284
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "wasm-nodefs",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 5281.850438275785,
+      "minOperationsPerSecond": 4879.458937432576,
+      "maxOperationsPerSecond": 5655.176694237713,
+      "samples": [
+        4879.458937432576,
+        5281.850438275785,
+        5336.492582316792,
+        5655.176694237713,
+        4943.509464762416
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "python",
+      "lemma": null,
+      "contexts": 1,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 4592.1342311540075,
+      "minOperationsPerSecond": 4352.446983569155,
+      "maxOperationsPerSecond": 4734.685649673396,
+      "samples": [
+        4352.446983569155,
+        4734.685649673396,
+        4592.1342311540075,
+        4629.707292973873,
+        4462.693625282773
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "python",
+      "lemma": null,
+      "contexts": 2,
+      "operations": 22581,
+      "results": 38784,
+      "operationsPerSecond": 8395.194423856257,
+      "minOperationsPerSecond": 8087.060477610358,
+      "maxOperationsPerSecond": 8511.396374148175,
+      "samples": [
+        8111.0119103092575,
+        8511.396374148175,
+        8395.194423856257,
+        8457.150185506676,
+        8087.060477610358
+      ]
+    }
+  ]
+}
