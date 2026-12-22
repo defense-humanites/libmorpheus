@@ -9,7 +9,7 @@ keywords: "annotation, annotate, tagging, tagger, POS tagging, part of speech, t
 
 This recipe makes a table of the words of a text, with their lemmas and their grammar, which a spreadsheet, R, or pandas can read. It then chooses a lemma for some of the words that have several.
 
-It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text). [Lemmatize a text](/guide/recipes/lemmatize-a-text) explains its first steps, and how to read the text from a file.:in[c]{ **Its programs are not written in C**, which has no such library: they show in Python. On a text in Beta Code, the steps are the same, and [Lemmatize a text](/guide/recipes/lemmatize-a-text) has the loop for Latin.}
+It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text). [Lemmatize a text](/guide/recipes/lemmatize-a-text) explains its first steps, and how to read the text from a file.:in[wasm]{ The names come from `names.mjs`, [a file to put beside the program](/wasm/module-and-data#names-for-the-codes).}:in[c]{ **Its programs are not written in C**, which has no such library: they show in Python. On a text in Beta Code, the steps are the same, and [Lemmatize a text](/guide/recipes/lemmatize-a-text) has the loop for Latin.}
 
 ## The table
 
@@ -152,6 +152,7 @@ console.log(shown.replace("\uFEFF", ""));
 ```js [wasm]
 import { readFile, writeFile } from "node:fs/promises";
 import { convert } from "@humanities/greek-conversion";
+import { nameMorpheusAnalysis } from "./names.mjs";
 
 const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 const COLUMNS = [
@@ -166,10 +167,12 @@ function read(word) {
     analyses = greek.analyze(form, { ignoreAccents: true });
   }
   const likely = analyses.filter((a) => !a.lemma.includes("-"));
-  const rows = (likely.length > 0 ? likely : analyses).map((a) => [
+  const named = (likely.length > 0 ? likely : analyses)
+    .map(nameMorpheusAnalysis);
+  const rows = named.map((a) => [
     convert(a.lemma.replace(/#?\d+$/, ""), "beta-code", "greek"),
-    a.partOfSpeech, a.person, a.number, a.gender, a.grammaticalCase,
-    a.tense, a.mood, a.voice,
+    a.partOfSpeech, a.person, a.grammaticalNumber, a.genders.join("/"),
+    a.grammaticalCases.join("/"), a.tense, a.mood, a.voices.join("/"),
   ]);
   // A word without analysis keeps a row, empty
   if (rows.length === 0) rows.push(Array(9).fill(""));
@@ -206,19 +209,15 @@ const lines = (await readFile("anabasis.csv", "utf8")).split("\r\n");
 const shown = [...lines.slice(0, 4), ...lines.slice(13, 18)].join("\n");
 console.log(shown.replace("\uFEFF", ""));
 // → n,word,lemma,pos,person,number,gender,case,tense,mood,voice
-// → 1,Δαρείου,Δαρεῖος,1,0,1,4,8,0,0,0
-// → 2,καὶ,καί,9,0,0,0,0,0,0,0
-// → 3,Παρυσάτιδος,Παρύσατις,1,0,1,2,8,0,0,0
-// → 12,Κῦρος,Κῦρος,1,0,1,4,16,0,0,0
-// → 12,Κῦρος,κῦρος,1,0,1,8,50,0,0,0
-// → 13,ἐπεὶ,ἐπεί,9,0,0,0,0,0,0,0
-// → 14,δὲ,δέ,10,0,0,0,0,0,0,0
-// → 15,ἠσθένει,ἀσθενέω,2,3,1,0,0,2,4,1
+// → 1,Δαρείου,Δαρεῖος,noun,,singular,masculine,genitive,,,
+// → 2,καὶ,καί,conjunction,,,,,,,
+// → 3,Παρυσάτιδος,Παρύσατις,noun,,singular,feminine,genitive,,,
+// → 12,Κῦρος,Κῦρος,noun,,singular,masculine,nominative,,,
+// → 12,Κῦρος,κῦρος,noun,,singular,neuter,accusative/nominative/vocative,,,
+// → 13,ἐπεὶ,ἐπεί,conjunction,,,,,,,
+// → 14,δὲ,δέ,particle,,,,,,,
+// → 15,ἠσθένει,ἀσθενέω,verb,third,singular,,,imperfect,indicative,active
 ```
-
-::: for wasm
-The WebAssembly package returns codes, and the table has them: [Values and codes](/reference/values) lists them.
-:::
 
 The file begins with a byte order mark, without which Excel would misread the Greek. Keep the rows of a word together when you count: 59 rows here are 42 words.
 
@@ -348,8 +347,9 @@ for (const word of words) {
   }
 }
 
-// Adverb, preposition, conjunction, particle, interjection
-const INVARIABLE = [4, 8, 9, 10, 11];
+const INVARIABLE = [
+  "adverb", "preposition", "conjunction", "particle", "interjection",
+];
 
 function choose(word) {
   const [first, ...others] = lemmas(word)
@@ -408,4 +408,131 @@ A choice at random would be right a little less than half the time. The table th
 
 ## Latin
 
-For Latin, `readings()` needs no conversion: take the steps of [Lemmatize a text](/guide/recipes/lemmatize-a-text#latin), and the rest does not change.
+A Latin text needs [no conversion](/guide/latin), but its macrons, diaereses, and ligatures must go. `latin` is the context that the page on [Latin](/guide/latin#acquire-the-latin-data) opens, and the rest is the same table:
+
+```python goes-on
+LIGATURES = {"æ": "ae", "œ": "oe", "Æ": "Ae", "Œ": "Oe"}
+
+
+def clean(word):
+    letters = unicodedata.normalize("NFD", word)
+    letters = "".join(c for c in letters if not unicodedata.combining(c))
+    return "".join(LIGATURES.get(c, c) for c in letters)
+
+
+@cache
+def latin_readings(word):
+    analyses = latin.analyze(clean(word))
+    likely = [a for a in analyses if "-" not in a.lemma] or analyses
+    rows = dict.fromkeys(
+        (
+            a.lemma.rstrip("0123456789#"), a.part_of_speech, a.person,
+            a.grammatical_number, "/".join(a.genders),
+            "/".join(a.grammatical_cases), a.tense, a.mood,
+            "/".join(a.voices),
+        )
+        for a in likely
+    )
+    return list(rows) or [("",) * 9]
+
+
+caesar = (
+    "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae"
+)
+with open("gallia.csv", "w", encoding="utf-8-sig", newline="") as file:
+    table = csv.writer(file)
+    table.writerow(COLUMNS)
+    for n, word in enumerate(re.findall(r"\w+", caesar), 1):
+        for reading in latin_readings(word):
+            table.writerow([n, word, *reading])
+
+lines = Path("gallia.csv").read_text(encoding="utf-8-sig").splitlines()
+print(*lines[:3], *lines[6:8], sep="\n")
+# → n,word,lemma,pos,person,number,gender,case,tense,mood,voice
+# → 1,Gallia,Gallia,noun,,singular,feminine,ablative,,,
+# → 1,Gallia,Gallia,noun,,singular,feminine,nominative/vocative,,,
+# → 2,est,edo,verb,third,singular,,,present,indicative,active
+# → 2,est,sum,verb,third,singular,,,present,indicative,active
+```
+
+```js [node] goes-on
+const LIGATURES = { æ: "ae", œ: "oe", Æ: "Ae", Œ: "Oe" };
+const clean = (word) =>
+  word.normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[æœÆŒ]/g, (ligature) => LIGATURES[ligature]);
+
+async function readLatin(word) {
+  const analyses = await latin.analyze(clean(word));
+  const likely = analyses.filter((a) => !a.lemma.includes("-"));
+  const rows = (likely.length > 0 ? likely : analyses).map((a) => [
+    a.lemma.replace(/#?\d+$/, ""), a.partOfSpeech, a.person,
+    a.grammaticalNumber, a.genders.join("/"), a.grammaticalCases.join("/"),
+    a.tense, a.mood, a.voices.join("/"),
+  ]);
+  if (rows.length === 0) rows.push(Array(9).fill(""));
+  return [...new Map(rows.map((row) => [row.join(), row])).values()];
+}
+
+const caesar =
+  "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae";
+const latinRows = [COLUMNS];
+const latinWords = caesar.match(/[\p{L}\p{M}]+/gu);
+for (const [index, word] of latinWords.entries()) {
+  for (const reading of await readLatin(word)) {
+    latinRows.push([index + 1, word, ...reading]);
+  }
+}
+const gallia = latinRows.map((row) => row.join());
+await writeFile("gallia.csv", `\uFEFF${gallia.join("\r\n")}\r\n`);
+console.log([...gallia.slice(0, 3), ...gallia.slice(6, 8)].join("\n"));
+// → n,word,lemma,pos,person,number,gender,case,tense,mood,voice
+// → 1,Gallia,Gallia,noun,,singular,feminine,ablative,,,
+// → 1,Gallia,Gallia,noun,,singular,feminine,nominative/vocative,,,
+// → 2,est,edo,verb,third,singular,,,present,indicative,active
+// → 2,est,sum,verb,third,singular,,,present,indicative,active
+```
+
+```js [wasm] goes-on
+const LIGATURES = { æ: "ae", œ: "oe", Æ: "Ae", Œ: "Oe" };
+const clean = (word) =>
+  word.normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[æœÆŒ]/g, (ligature) => LIGATURES[ligature]);
+
+function readLatin(word) {
+  const analyses = latin.analyze(clean(word));
+  const likely = analyses.filter((a) => !a.lemma.includes("-"));
+  const named = (likely.length > 0 ? likely : analyses)
+    .map(nameMorpheusAnalysis);
+  const rows = named.map((a) => [
+    a.lemma.replace(/#?\d+$/, ""), a.partOfSpeech, a.person,
+    a.grammaticalNumber, a.genders.join("/"), a.grammaticalCases.join("/"),
+    a.tense, a.mood, a.voices.join("/"),
+  ]);
+  if (rows.length === 0) rows.push(Array(9).fill(""));
+  return [...new Map(rows.map((row) => [row.join(), row])).values()];
+}
+
+const caesar =
+  "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae";
+const latinRows = [COLUMNS];
+const latinWords = caesar.match(/[\p{L}\p{M}]+/gu);
+for (const [index, word] of latinWords.entries()) {
+  for (const reading of readLatin(word)) {
+    latinRows.push([index + 1, word, ...reading]);
+  }
+}
+const gallia = latinRows.map((row) => row.join());
+await writeFile("gallia.csv", `\uFEFF${gallia.join("\r\n")}\r\n`);
+console.log([...gallia.slice(0, 3), ...gallia.slice(6, 8)].join("\n"));
+// → n,word,lemma,pos,person,number,gender,case,tense,mood,voice
+// → 1,Gallia,Gallia,noun,,singular,feminine,ablative,,,
+// → 1,Gallia,Gallia,noun,,singular,feminine,nominative/vocative,,,
+// → 2,est,edo,verb,third,singular,,,present,indicative,active
+// → 2,est,sum,verb,third,singular,,,present,indicative,active
+```
+
+::: for c
+[Lemmatize a text](/guide/recipes/lemmatize-a-text#latin) has the loop over the words of a Latin text in C: print the fields that you want in place of the lemma.
+:::
+
+A Latin word has more readings than a Greek one, two or three lines on average, since its endings serve for more cases. To choose a lemma, take the program above, with the Latin function in place of `readings()`. It leaves more words open than in Greek: *in*, *quam*, or *ita* may be invariable.

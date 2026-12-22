@@ -164,14 +164,12 @@ The surfaces carry [quantities](/guide/greek-text#quantities), to remove before 
 
 ## Latin
 
-A Latin context, open on [the Latin data](/guide/latin#acquire-the-latin-data) with their index, generates with the same calls and the same filters, from the lemma as these data spell it, with *v* and *j*. Here is the third person singular of the present indicative active of two verbs:
+`latin`, the context that [Latin](/guide/latin#acquire-the-latin-data) opens, generates, once its data have their index, with the same calls and the same filters, from the lemma as these data spell it, with *v* and *j*. Here is the third person singular of the present indicative active of two verbs:
 
 ```python
 from libmorpheus import (
-    GenerationOptions, Language, Mood, Number, Person, Tense, Voice,
+    GenerationOptions, Mood, Number, Person, Tense, Voice,
 )
-
-latin = library.context("latin-data", Language.LATIN)
 
 third = GenerationOptions(
     person=Person.THIRD,
@@ -192,7 +190,6 @@ for lemma in "dico", "affero":
 ```js [node] goes-on
 import { MorpheusNumber, MorpheusPerson } from "@libmorpheus/node";
 
-const latin = library.createContext("latin-data", MorpheusLanguage.Latin);
 const third = {
   person: MorpheusPerson.Third,
   number: MorpheusNumber.Singular,
@@ -213,10 +210,6 @@ for (const lemma of ["dico", "affero"]) {
 ```
 
 ```js [wasm]
-const latin = morpheus.open({
-  stemlib: morpheus.mountDirectory("latin-data", "/latin-data"),
-  language: MorpheusLanguage.Latin,
-});
 const RAW_PREVERB = 62;
 const hasFlag = ({ morphFlags }, flag) =>
   (morphFlags[flag >> 3] & (1 << (flag & 7))) !== 0;

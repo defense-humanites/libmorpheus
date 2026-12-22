@@ -79,6 +79,57 @@ console.log(greek.analyze("lo/gos")[0].lemma);
 // → lo/gos
 ```
 
+## Names for the codes
+
+The records hold the codes of the C library. [`names.mjs`](https://libmorpheus.humanites.fr/names.mjs) gives them the names, and the fields, of the Node.js package, with constants for the filters. The next version of the package will have it, as `@libmorpheus/wasm/names`. Until then, put it beside your program, with its types if you use TypeScript:
+
+```sh
+curl -O https://libmorpheus.humanites.fr/names.mjs
+curl -O https://libmorpheus.humanites.fr/names.d.mts
+```
+
+```js [wasm] goes-on
+import {
+  hasMorpheusMorphFlag,
+  MorpheusNumber,
+  nameMorpheusAnalysis,
+} from "./names.mjs";
+
+const [strong] = greek.analyze("a)pe/dwke").map(nameMorpheusAnalysis);
+console.log(strong.lemma, strong.tense, strong.mood, strong.voices);
+console.log(hasMorpheusMorphFlag(strong, "has-preverb"));
+// → a)podi/dwmi aorist indicative [ 'active' ]
+// → true
+
+const dual = { number: MorpheusNumber.Dual };
+console.log(greek.generate("lo/gos", dual).map((form) => form.surface));
+// → [ 'lo/goin', 'lo/goii+n', 'lo/gw' ]
+```
+
+`nameMorpheusGeneration()` and `nameMorpheusScansion()` do the same for a generated form and for a scansion. [Fields](/reference/fields) describes the named records under the Node.js tab.
+
+## Two languages
+
+An instance can hold several stem libraries, each in a directory of its own, `root` or `mountPoint`: the default one, `/stemlib`, is for one alone.
+
+```js [wasm]
+import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
+
+const morpheus = await createMorpheus();
+const greek = morpheus.open({
+  stemlib: morpheus.mountDirectory("morpheus-data", "/greek"),
+  language: MorpheusLanguage.Greek,
+});
+const latin = morpheus.open({
+  stemlib: morpheus.mountDirectory("latin-data", "/latin"),
+  language: MorpheusLanguage.Latin,
+});
+console.log(greek.analyze("lo/gos").length, latin.analyze("rosam").length);
+// → 1 2
+```
+
+`fetchStemlib()` and `writeStemlib()` take it too: `{ root: "/latin" }` for the first, and `"/latin"`, after the entries, for the second.
+
 ## The files
 
 Acquire them with `--subset runtime`, which leaves out what the library does not read, and `--manifest`, which lists the rest:

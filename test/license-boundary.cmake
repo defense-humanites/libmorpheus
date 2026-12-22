@@ -126,6 +126,7 @@ set(agpl_files
     src/scan/prosody.h
     src/scan/verse.c
     src/scan/verse.h
+    tools/measure-lemma-recall.py
     tools/measure-scansion.py
     tools/prepare-runtime-data.sh
     tools/assemble-stemlib-qualification.py

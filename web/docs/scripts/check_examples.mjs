@@ -35,7 +35,7 @@
  * the pages whose path has one of them.
  */
 import { execFile } from "node:child_process";
-import { access, mkdir, rm, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FLAGS } from "./flags.mjs";
@@ -129,9 +129,9 @@ function expected(code) {
 async function execute(variant, code, name, { alone = true, head = "" } = {}) {
   const base = join(DIRECTORY, "run", name);
   const whole = isWhole(variant, code);
-  // `latin` is open for an example that uses it without opening it. A page
-  // opens its own before it uses it.
-  const latin = alone && /\blatin\b/.test(code) && !/(^|const |\*)latin = /m.test(code);
+  // `latin` is open, as the page on Latin opens it, for what uses it without
+  // opening it.
+  const latin = /\blatin\b/.test(code) && !/(^|const |\*)latin = /m.test(code);
   const prelude = (text) => latin ? text : text.replace(/^.*\blatin = .*\n/m, "");
   if (variant === "python") {
     await writeFile(`${base}.py`, `${whole ? "" : prelude(PRELUDES.python)}${code}\n`);
@@ -162,6 +162,11 @@ await access(join(DIRECTORY, "morpheus-data")).catch(() => {
 });
 await rm(join(DIRECTORY, "run"), { recursive: true, force: true });
 await mkdir(join(DIRECTORY, "run"));
+// The names of the codes, which the site gives beside the examples.
+await copyFile(
+  new URL("../../../bindings/js/wasm/names.mjs", import.meta.url),
+  join(DIRECTORY, "run", "names.mjs"),
+);
 
 const words = process.argv.slice(2);
 const failures = [];

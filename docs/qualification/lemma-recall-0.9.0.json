@@ -1,0 +1,37 @@
+{
+ "corpora": {
+  "PerseusDL/treebank_data": "bf4334f0af5e13d16b04c1cccd6237e683ac6f5f",
+  "perseids-publications/gorman-trees": "83d93a554a46ff6e9a34a15a9e0be2dff270a612",
+  "perseids-publications/pedalion-trees": "5f941b4d2f327fa535445ed742ed625f6dd20625",
+  "proiel/proiel-treebank": "8e388967a1335ed12335ddc655fe46993ee7d57a"
+ },
+ "library_sha256": "0234ff8ee95baa1886e2b91034266a0f99cee5da973740a823f9747b692c2947",
+ "greek_files_sha256": "e89130ff663757fc6bc8004d3d861560d9fdacab0ac9f245e4f48e372fdf26b1",
+ "latin_files_sha256": "f1210c074bb63e7203ec0b983556d6259fb0150c1e44e5644dafb4451bbe25f5",
+ "options": "default",
+ "rows": [
+  {"language": "greek", "group": "Epic", "corpus": "AGDT and LDT", "words": 218164, "found": 212589, "other_marks": 1408, "other_lemma": 4057, "unanalyzed": 110, "lemmas_proposed": 282063, "one_lemma": 168918, "without_lemma": 202},
+  {"language": "greek", "group": "Epic", "corpus": "Pedalion", "words": 1885, "found": 1815, "other_marks": 29, "other_lemma": 32, "unanalyzed": 9, "lemmas_proposed": 2380, "one_lemma": 1490, "without_lemma": 0},
+  {"language": "greek", "group": "Tragedy", "corpus": "AGDT and LDT", "words": 79707, "found": 78131, "other_marks": 524, "other_lemma": 975, "unanalyzed": 77, "lemmas_proposed": 107050, "one_lemma": 59528, "without_lemma": 44},
+  {"language": "greek", "group": "Tragedy", "corpus": "Pedalion", "words": 9548, "found": 9308, "other_marks": 55, "other_lemma": 155, "unanalyzed": 30, "lemmas_proposed": 12613, "one_lemma": 7167, "without_lemma": 0},
+  {"language": "greek", "group": "Comedy", "corpus": "Pedalion", "words": 20496, "found": 19692, "other_marks": 141, "other_lemma": 397, "unanalyzed": 266, "lemmas_proposed": 27065, "one_lemma": 15139, "without_lemma": 1},
+  {"language": "greek", "group": "Classical prose", "corpus": "PROIEL", "words": 83770, "found": 79912, "other_marks": 960, "other_lemma": 2742, "unanalyzed": 156, "lemmas_proposed": 107451, "one_lemma": 65829, "without_lemma": 0},
+  {"language": "greek", "group": "Classical prose", "corpus": "Gorman", "words": 197495, "found": 193268, "other_marks": 579, "other_lemma": 3451, "unanalyzed": 197, "lemmas_proposed": 254448, "one_lemma": 154151, "without_lemma": 7},
+  {"language": "greek", "group": "Classical prose", "corpus": "AGDT and LDT", "words": 27463, "found": 27128, "other_marks": 86, "other_lemma": 244, "unanalyzed": 5, "lemmas_proposed": 35478, "one_lemma": 21489, "without_lemma": 13},
+  {"language": "greek", "group": "Classical prose", "corpus": "Pedalion", "words": 43919, "found": 42853, "other_marks": 120, "other_lemma": 919, "unanalyzed": 27, "lemmas_proposed": 56503, "one_lemma": 34417, "without_lemma": 3},
+  {"language": "greek", "group": "Hellenistic and imperial prose", "corpus": "Pedalion", "words": 69105, "found": 67176, "other_marks": 364, "other_lemma": 1271, "unanalyzed": 294, "lemmas_proposed": 87765, "one_lemma": 54589, "without_lemma": 3},
+  {"language": "greek", "group": "Hellenistic and imperial prose", "corpus": "Gorman", "words": 153861, "found": 150379, "other_marks": 613, "other_lemma": 2289, "unanalyzed": 580, "lemmas_proposed": 193111, "one_lemma": 123296, "without_lemma": 10},
+  {"language": "greek", "group": "Hellenistic and imperial prose", "corpus": "AGDT and LDT", "words": 113019, "found": 110760, "other_marks": 597, "other_lemma": 1277, "unanalyzed": 385, "lemmas_proposed": 143316, "one_lemma": 89503, "without_lemma": 56},
+  {"language": "greek", "group": "Greek Bible", "corpus": "Pedalion", "words": 16766, "found": 15178, "other_marks": 70, "other_lemma": 461, "unanalyzed": 1057, "lemmas_proposed": 20736, "one_lemma": 12019, "without_lemma": 0},
+  {"language": "greek", "group": "Greek Bible", "corpus": "PROIEL", "words": 132384, "found": 124578, "other_marks": 1183, "other_lemma": 5900, "unanalyzed": 723, "lemmas_proposed": 172422, "one_lemma": 100391, "without_lemma": 0},
+  {"language": "greek", "group": "Late antique and Byzantine prose", "corpus": "Pedalion", "words": 33024, "found": 31702, "other_marks": 226, "other_lemma": 654, "unanalyzed": 442, "lemmas_proposed": 42040, "one_lemma": 25446, "without_lemma": 0},
+  {"language": "greek", "group": "Late antique and Byzantine prose", "corpus": "PROIEL", "words": 23983, "found": 20934, "other_marks": 418, "other_lemma": 1000, "unanalyzed": 1631, "lemmas_proposed": 29369, "one_lemma": 17176, "without_lemma": 0},
+  {"language": "greek", "group": "Sappho", "corpus": "Pedalion", "words": 2288, "found": 1558, "other_marks": 33, "other_lemma": 162, "unanalyzed": 535, "lemmas_proposed": 2273, "one_lemma": 1364, "without_lemma": 16},
+  {"language": "greek", "group": "Elegy, iambus, and bucolic", "corpus": "Pedalion", "words": 1055, "found": 1015, "other_marks": 5, "other_lemma": 22, "unanalyzed": 13, "lemmas_proposed": 1313, "one_lemma": 826, "without_lemma": 0},
+  {"language": "latin", "group": "Classical prose", "corpus": "PROIEL", "words": 76834, "found": 71926, "other_marks": 98, "other_lemma": 4610, "unanalyzed": 200, "lemmas_proposed": 112027, "one_lemma": 50310, "without_lemma": 0},
+  {"language": "latin", "group": "Classical prose", "corpus": "AGDT and LDT", "words": 39478, "found": 38113, "other_marks": 146, "other_lemma": 831, "unanalyzed": 388, "lemmas_proposed": 57172, "one_lemma": 25671, "without_lemma": 70},
+  {"language": "latin", "group": "Verse", "corpus": "AGDT and LDT", "words": 15959, "found": 15539, "other_marks": 64, "other_lemma": 267, "unanalyzed": 89, "lemmas_proposed": 23707, "one_lemma": 10117, "without_lemma": 0},
+  {"language": "latin", "group": "Vulgate", "corpus": "PROIEL", "words": 110230, "found": 104513, "other_marks": 149, "other_lemma": 4240, "unanalyzed": 1328, "lemmas_proposed": 149831, "one_lemma": 77524, "without_lemma": 0},
+  {"language": "latin", "group": "Late prose", "corpus": "PROIEL", "words": 29458, "found": 26894, "other_marks": 65, "other_lemma": 1389, "unanalyzed": 1110, "lemmas_proposed": 40945, "one_lemma": 18901, "without_lemma": 0}
+ ]
+}

@@ -115,7 +115,7 @@ class Measure(unittest.TestCase):
 
     def test_the_page_of_the_site_gives_the_figures_of_the_report(self):
         root = SCRIPT.parents[1]
-        works = json.loads((root / 'docs/qualification/corpus-coverage-0.8.0.json').read_text(encoding='utf-8'))['works']
+        works = json.loads((root / 'docs/qualification/corpus-coverage-0.9.0.json').read_text(encoding='utf-8'))['works']
         self.assertEqual([(row['language'], row['group'], row['work']) for row in works],
                          [(language, group, work) for language, group, rows in m.WORKS for work, *_ in rows])
         page = (root / 'web/docs/content/guide/coverage.md').read_text(encoding='utf-8')
@@ -128,6 +128,32 @@ class Measure(unittest.TestCase):
         for (_, group), counts in groups.items():
             self.assertIn(f"| {group} | {counts['words']:,} | {100 * counts['unanalyzed'] / counts['words']:.2f} % | "
                           f"{100 * counts['unanalyzed_capitalized'] / counts['unanalyzed']:.0f} % |\n", page)
+
+    def test_the_page_of_the_site_gives_the_lemma_report(self):
+        root = Path(__file__).resolve().parents[1]
+        rows = json.loads((root / 'docs/qualification/lemma-recall-0.9.0.json').read_text(encoding='utf-8'))['rows']
+        page = (root / 'web/docs/content/guide/coverage.md').read_text(encoding='utf-8')
+        groups = {}
+        for row in rows:
+            self.assertEqual(row['words'], row['found'] + row['other_marks'] + row['other_lemma'] + row['unanalyzed'])
+            for group in (row['group'], 'All'):
+                groups.setdefault((row['language'], group), Counter()).update(
+                    {key: row[key] for key in ('words', 'found', 'lemmas_proposed', 'one_lemma')})
+        for (_, group), counts in groups.items():
+            self.assertIn(f"| {group} | {100 * counts['found'] / counts['words']:.1f} % | "
+                          f"{100 * counts['one_lemma'] / counts['words']:.0f} % | "
+                          f"{counts['lemmas_proposed'] / counts['words']:.2f} |\n", page)
+
+
+class Lemmas(unittest.TestCase):
+    def test_lemmas_are_compared_without_numbers_and_quantities(self):
+        script = Path(__file__).resolve().parents[1] / 'tools/measure-lemma-recall.py'
+        spec = importlib.util.spec_from_file_location('r', script)
+        r = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(r)
+        self.assertEqual([r.key(lemma, 'greek') for lemma in ('le/gw2', 'lu_/w', 'kai\\')], ['le/gw', 'lu/w', 'kai/'])
+        self.assertEqual([r.key(lemma, 'latin') for lemma in ('sum#1', 'virtus', 'jam', 'quod1')], ['sum', 'uirtus', 'iam', 'quod'])
+        self.assertEqual(r.letters('*(ellhniko/s'), r.letters('e(llhniko/s'))
 
 
 if __name__ == '__main__':

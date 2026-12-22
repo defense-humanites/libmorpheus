@@ -3,7 +3,7 @@
 # Coverage of annotated corpora
 
 `tools/measure-corpus-coverage.py` counts the words of four public treebanks
-that the analyzer leaves without analysis. The [report](qualification/corpus-coverage-0.8.0.json)
+that the analyzer leaves without analysis. The [report](qualification/corpus-coverage-0.9.0.json)
 gives the counts for each work, with the digests of the library and of the
 data, and the [Coverage](https://libmorpheus.humanites.fr/guide/coverage) page
 of the site presents them. This document gives the rules of the measure.
@@ -82,6 +82,33 @@ Words that the annotators supplied, for an ellipsis, are not read.
   with `MORPHEUS_OPTION_IGNORE_ACCENTS`, tried for Greek only. The option also
   tries the other breathing.
 
-The annotations play no part: the measure does not say whether an analysis is
-the right one. These treebanks could not serve to measure that without
-precaution, since the Perseus ones were annotated with the help of Morpheus.
+The annotations play no part in this measure.
+
+## Lemmas
+
+`tools/measure-lemma-recall.py` takes the same options, reads the same words
+by the same rules, and looks for the lemma that the annotators chose among
+those of the analyses. Its [report](qualification/lemma-recall-0.9.0.json)
+gives, for each group and each corpus:
+
+- `found`: the lemma is among those proposed;
+- `other_marks`: one of them has the same letters, but not the same accents,
+  breathing, capital, or hyphen;
+- `other_lemma`: all of them are other words;
+- `unanalyzed`: the word has no analysis;
+- `lemmas_proposed`, `one_lemma`: the lemmas proposed in all, and the words
+  for which there is one;
+- `without_lemma`: the words whose lemma is not annotated, which are not
+  counted.
+
+Lemmas are compared as strings, without the numbers of homographs and the
+quantities; in Latin, without diacritics, and with one letter for *u* and *v*,
+and for *i* and *j*. A word that was put back (*virumque*) has the lemma of its
+main part. No table brings the conventions together: οὐδέ is under οὐ in the
+Perseus trees, εἶπον under λέγω in Pedalion and PROIEL, ὑμῖν under ὑμεῖς in
+PROIEL. The figures are thus a lower bound.
+
+They are not independent of Morpheus either, since the Perseus treebanks were
+annotated with its help. The report keeps the corpora apart for that reason:
+PROIEL is another project, with conventions of its own. `--missing` writes the
+words and their lemmas, for a private reading.

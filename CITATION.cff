@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Cite the version that you used: the releases give their numbers and dates.
+cff-version: 1.2.0
+message: "If you use libmorpheus in a publication, cite it with its version, and cite Crane 1991 for Morpheus."
+type: software
+title: libmorpheus
+abstract: >-
+  A modernization of the Morpheus morphological analyzer for Ancient Greek and
+  Latin, as a thread-safe library for C, Python, Node.js, and WebAssembly.
+authors:
+  - family-names: Boquet
+    given-names: Antoine
+url: "https://libmorpheus.humanites.fr"
+repository-code: "https://github.com/defense-humanites/libmorpheus"
+license:
+  - AGPL-3.0-or-later
+  - MPL-2.0
+keywords:
+  - Ancient Greek
+  - Latin
+  - morphological analysis
+  - lemmatization
+references:
+  - type: article
+    title: "Generating and Parsing Classical Greek"
+    authors:
+      - family-names: Crane
+        given-names: Gregory
+    journal: "Literary and Linguistic Computing"
+    volume: 6
+    issue: 4
+    year: 1991
+    start: 243
+    end: 245

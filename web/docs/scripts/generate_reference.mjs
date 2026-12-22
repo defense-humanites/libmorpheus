@@ -141,7 +141,7 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
 :::
 
 ::: for wasm
-\`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusOption\`, but no constants for the values of an analysis: write the codes below.
+\`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusOption\`, but no constants for the values of an analysis: write the codes below, or take [the names](/wasm/module-and-data#names-for-the-codes), a file that has both the constants and the names.
 :::
 `);
   for (const group of GROUPS) {
@@ -363,7 +363,7 @@ A package may load another native release of the same ABI, but an option that a 
 
 ## Cite and report
 
-In a publication, give what another reader needs to obtain the same analyses: the version of the native library, the dataset, its revision and its [corrections](/guide/stem-data#corrections), and the options. The commands write the first in \`MORPHEUS-NATIVE.json\`, beside the library, and the others in \`MORPHEUS-DATA.json\`, beside the data. For example:
+[Publish your results](/guide/publish-your-results) covers this in full, with the references to cite. In a publication, give what another reader needs to obtain the same analyses: the version of the native library, the dataset, its revision and its [corrections](/guide/stem-data#corrections), and the options. The commands write the first in \`MORPHEUS-NATIVE.json\`, beside the library, and the others in \`MORPHEUS-DATA.json\`, beside the data. For example:
 
 > libmorpheus ${VERSIONS.native}, with the Alpheios stem library at revision 4632415, with the corrections undeclared-classes, compound-verbs, and mislabeled-records of libmorpheus; accents ignored when a form had no analysis.
 

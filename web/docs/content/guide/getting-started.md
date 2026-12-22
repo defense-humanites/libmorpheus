@@ -58,7 +58,7 @@ The packages are under the AGPL-3.0-or-later, a license that also covers use ove
 
 ## Acquire the data
 
-The analyzer reads a **stem library**: the stems, endings, and rules of a language, compiled in a directory of binary files. No package contains one. A command downloads a given version from its publisher, verifies it, and writes it to a new directory. For Greek, take the Alpheios stem library:
+The analyzer reads a **stem library**: the stems, endings, and rules of a language, compiled in a directory of binary files. No package contains one. **If you work on Latin alone**, [Latin](/guide/latin#for-latin-alone) has the commands and the first program: go there now. A command downloads a given version from its publisher, verifies it, and writes it to a new directory. For Greek, take the Alpheios stem library:
 
 ```sh [python]
 libmorpheus-setup --dataset alpheios
@@ -94,7 +94,7 @@ The command writes `morpheus-data`. `--with-gener` adds the index that [generati
 The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js, Bun, or [Deno](/packages/data) where you prepare the data; your program does not. The `libmorpheus-data` command of the [Python package](/packages/python) does the same without them, except for the index.
 :::
 
-To analyze Latin, get the other dataset: see [Latin](/guide/latin). [Stem data](/guide/stem-data) describes both.
+Latin has data of its own, which [Latin](/guide/latin) acquires. [Stem data](/guide/stem-data) describes both.
 
 ## Analyze a form
 
@@ -277,8 +277,9 @@ The program closes its context at the end, with `morpheus_close()`, after it has
 ## Next steps
 
 - [Greek text and Beta Code](/guide/greek-text) converts Greek script to Beta Code, which the analyzer reads, and back. [Latin](/guide/latin) says how Latin is written.
-- [Lemmatize a text](/guide/recipes/lemmatize-a-text) finds the lemmas of each of its words, and [Annotate a text](/guide/recipes/annotate-a-text) makes a table of them, with their grammar.
+- [Lemmatize a text](/guide/recipes/lemmatize-a-text) finds the lemmas of each of its words, and [Annotate a text](/guide/recipes/annotate-a-text) makes a table of them, with their grammar. [Analyze a corpus](/guide/recipes/analyze-a-corpus) does it for a directory of texts.
 - [Reading an analysis](/guide/reading-an-analysis) goes through the fields of a result.
+- [Troubleshooting](/guide/troubleshooting) says what to look at when a word has no analysis, or when a program fails.
 - [Generation](/guide/generation) goes the other way, from a lemma to its forms, and [Scansion](/guide/scansion) scans verse.
 
 ::: for python

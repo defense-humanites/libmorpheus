@@ -37,6 +37,7 @@ export const GROUPS: readonly Group[] = [
       "guide/recipes/lemmatize-a-text",
       "guide/recipes/annotate-a-text",
       "guide/recipes/search-by-lemma",
+      "guide/recipes/analyze-a-corpus",
     ],
   },
   {
@@ -45,6 +46,7 @@ export const GROUPS: readonly Group[] = [
       "guide/reading-an-analysis",
       "guide/analysis-options",
       "guide/coverage",
+      "guide/publish-your-results",
     ],
   },
   {
@@ -74,6 +76,7 @@ export const GROUPS: readonly Group[] = [
   {
     label: "Going further",
     pages: [
+      "guide/troubleshooting",
       "guide/contexts",
       "guide/errors",
       "guide/performance",

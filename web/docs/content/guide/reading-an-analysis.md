@@ -134,7 +134,7 @@ Each trait has a field, which holds names: part of speech, person, number, gende
 :::
 
 ::: for wasm c
-Each trait has a field: part of speech, person, number, gender, case, tense, mood, voice, and degree. It holds a code, which [Values and codes](/reference/values) explains, or 0 where the trait does not apply. The gender, the case, the voice, and the dialect are masks: test each value with `&`.
+Each trait has a field: part of speech, person, number, gender, case, tense, mood, voice, and degree. It holds a code, which [Values and codes](/reference/values) explains, or 0 where the trait does not apply.:in[wasm]{ [A file to copy](/wasm/module-and-data#names-for-the-codes) turns the codes into names, and tests the flags by name.} The gender, the case, the voice, and the dialect are masks: test each value with `&`.
 
 The voice needs one more precaution. The medio-passive, 6, has the bits of the middle, 4, and of the passive, 2; the deponent, 5, those of the middle and of the active. Compare the voice with 6 and 5 before you test its bits.
 :::
