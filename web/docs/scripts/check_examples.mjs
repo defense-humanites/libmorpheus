@@ -35,7 +35,7 @@
  * the pages whose path has one of them.
  */
 import { execFile } from "node:child_process";
-import { access, copyFile, mkdir, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FLAGS } from "./flags.mjs";
@@ -162,11 +162,6 @@ await access(join(DIRECTORY, "morpheus-data")).catch(() => {
 });
 await rm(join(DIRECTORY, "run"), { recursive: true, force: true });
 await mkdir(join(DIRECTORY, "run"));
-// The names of the codes, which the site gives beside the examples.
-await copyFile(
-  new URL("../../../bindings/js/wasm/names.mjs", import.meta.url),
-  join(DIRECTORY, "run", "names.mjs"),
-);
 
 const words = process.argv.slice(2);
 const failures = [];

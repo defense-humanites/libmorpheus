@@ -141,7 +141,7 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
 :::
 
 ::: for wasm
-\`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusOption\`, but no constants for the values of an analysis: write the codes below, or take [the names](/wasm/module-and-data#names-for-the-codes), a file that has both the constants and the names.
+\`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusOption\`, and [\`@libmorpheus/wasm/names\`](/wasm/module-and-data#names-for-the-codes) the constants for the values of an analysis, with their names. Without it, write the codes below.
 :::
 `);
   for (const group of GROUPS) {

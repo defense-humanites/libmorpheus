@@ -79,7 +79,7 @@ This tells whether the word or the program is at fault: `lo/gos` in Greek, or `r
 :::
 
 ::: for python node c
-- **“Illegal instruction”**, on Linux x86-64: the processor has no AVX2, which the library needs from 0.4.4 to 0.9.0: take 0.9.1. See [Platforms](/reference/platforms).
+- **“Illegal instruction”**, on Linux x86-64: the processor has no AVX2, which the library needs from 0.4.4 to 0.9.0: take a later one. See [Platforms](/reference/platforms).
 - **The commands refuse the platform**: there is no library for it. [Platforms](/reference/platforms) says what to do on each.
 :::
 

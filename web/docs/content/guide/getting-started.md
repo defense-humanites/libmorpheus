@@ -31,8 +31,8 @@ deno add jsr:@libmorpheus/wasm     # Deno
 ```sh [c]
 # Linux x86-64; the releases page has the other archives
 release=https://github.com/defense-humanites/libmorpheus/releases/download
-archive=libmorpheus-0.9.1-Linux-x86_64-glibc.tar.gz
-curl -LO "$release/v0.9.1/$archive" -LO "$release/v0.9.1/$archive.sha256"
+archive=libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz
+curl -LO "$release/v0.10.0/$archive" -LO "$release/v0.10.0/$archive.sha256"
 sha256sum --check "$archive.sha256"
 mkdir morpheus-native
 tar -xzf "$archive" --strip-components=1 -C morpheus-native

@@ -86,7 +86,7 @@ morpheus_result_free(result);
 
 ### For Latin alone
 
-If you do not work on Greek, [install the package](/guide/getting-started#install), run the command above:in[python node]{, and acquire the native library}:in[c]{, take the native library as Getting started does}.
+If you do not work on Greek, [install the package](/guide/getting-started#install), run the command above:in[python node]{, and acquire the native library}:in[c]{, take the native library as Getting started does}.:in[node]{ `npx libmorpheus-setup --dataset perseids --with-gener --data-output latin-data` does both at once, with the whole dataset.}
 
 ::: for python node
 ```sh [python]

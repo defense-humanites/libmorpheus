@@ -52,7 +52,7 @@ Give the lemma as analysis writes it, hyphen included. A name that analysis neve
 ```python
 for lemma in "a)podi/dwmi", "a)mfi/-lu/w", "a)po/-di/dwmi":
     print(lemma, len(greek.generate(lemma)))
-# → a)podi/dwmi 3592
+# → a)podi/dwmi 3597
 # → a)mfi/-lu/w 2374
 # → a)po/-di/dwmi 0
 ```
@@ -61,7 +61,7 @@ for lemma in "a)podi/dwmi", "a)mfi/-lu/w", "a)po/-di/dwmi":
 for (const lemma of ["a)podi/dwmi", "a)mfi/-lu/w", "a)po/-di/dwmi"]) {
   console.log(lemma, (await greek.generate(lemma)).length);
 }
-// → a)podi/dwmi 3592
+// → a)podi/dwmi 3597
 // → a)mfi/-lu/w 2374
 // → a)po/-di/dwmi 0
 ```
@@ -76,7 +76,7 @@ for (int i = 0; i < 3; i++) {
            morpheus_generation_result_count(forms));
   morpheus_generation_result_free(forms);
 }
-// → a)podi/dwmi 3592
+// → a)podi/dwmi 3597
 // → a)mfi/-lu/w 2374
 // → a)po/-di/dwmi 0
 ```
@@ -104,16 +104,16 @@ from libmorpheus import GenerationOptions
 plain = GenerationOptions(exclude_preverb_variants=True)
 print(len(greek.generate("kataba/llw")))
 print(len(greek.generate("kataba/llw", plain)))
-# → 6605
-# → 3460
+# → 6673
+# → 3494
 ```
 
 ```js
 const plain = { excludePreverbVariants: true };
 console.log((await greek.generate("kataba/llw")).length);
 console.log((await greek.generate("kataba/llw", plain)).length);
-// → 6605
-// → 3460
+// → 6673
+// → 3494
 ```
 
 ```c
@@ -130,8 +130,8 @@ for (int i = 0; i < 2; i++) {
     printf("%zu\n", morpheus_generation_result_count(forms));
   morpheus_generation_result_free(forms);
 }
-// → 6605
-// → 3460
+// → 6673
+// → 3494
 ```
 
 In a compound of several preverbs, ἐς, ξυν-, ποτι-, and the like may stand on any preverb (ξυνεπέθετο), and the variants that depend on the sounds that follow are those of the last one. The nouns and adjectives of σύν have their forms in ξυ- too (ξύμμαχος), flagged `sigma-to-ci`.

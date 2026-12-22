@@ -34,7 +34,7 @@ import { createMorpheus } from "@libmorpheus/wasm";
 
 const morpheus = await createMorpheus();
 console.log(morpheus.version, morpheus.abiVersion);
-// → 0.9.1 2
+// → 0.10.0 2
 ```
 
 The module is two files, `morpheus.mjs` and `morpheus.wasm`, of about 280 KiB together. The first finds the second beside it, on a disk, at an address, or in the JSR registry. Where this is not possible, give the module yourself:
@@ -81,19 +81,14 @@ console.log(greek.analyze("lo/gos")[0].lemma);
 
 ## Names for the codes
 
-The records hold the codes of the C library. [`names.mjs`](https://libmorpheus.humanites.fr/names.mjs) gives them the names, and the fields, of the Node.js package, with constants for the filters. The next version of the package will have it, as `@libmorpheus/wasm/names`. Until then, put it beside your program, with its types if you use TypeScript:
-
-```sh
-curl -O https://libmorpheus.humanites.fr/names.mjs
-curl -O https://libmorpheus.humanites.fr/names.d.mts
-```
+The records hold the codes of the C library. `@libmorpheus/wasm/names`, an entry of the package, gives them the names, and the fields, of the Node.js package, with constants for the filters. It imports nothing: a program that keeps the codes does not load it.
 
 ```js [wasm] goes-on
 import {
   hasMorpheusMorphFlag,
   MorpheusNumber,
   nameMorpheusAnalysis,
-} from "./names.mjs";
+} from "@libmorpheus/wasm/names";
 
 const [strong] = greek.analyze("a)pe/dwke").map(nameMorpheusAnalysis);
 console.log(strong.lemma, strong.tense, strong.mood, strong.voices);
