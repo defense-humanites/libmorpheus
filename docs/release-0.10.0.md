@@ -88,7 +88,8 @@ Those of [0.9.0](release-0.9.0.md#known-limits), and:
 - Pre-release platform qualification: **passed** on the merge of the
   preparation, `1df6b882`
   ([run 51104354993](https://github.com/defense-humanites/libmorpheus/actions/runs/51104354993):
-  macOS arm64, Linux x86-64 and aarch64, Alpine on both)
+  macOS arm64, Linux x86-64 and aarch64, Alpine on both), at the second attempt:
+  the macOS job had found no runner at the first
 - Tagged Linux CI: [passed on `1df6b882`](https://github.com/defense-humanites/libmorpheus/actions/runs/51110568905)
 - Tagged platform run and release publication: [passed on `1df6b882`](https://github.com/defense-humanites/libmorpheus/actions/runs/51110568888)
 - Release: [`v0.10.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.10.0),

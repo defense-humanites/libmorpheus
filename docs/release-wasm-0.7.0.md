@@ -59,7 +59,7 @@ an unchanged runtime.
   - npm accepted the version: `latest` is now `0.7.0`, with tarball
     integrity
     `sha512-cqKSptpplwZvnAQrKiF9jhpLutXyjh2KQ4j8tNd4SnAy0+1uYPee5To2ya40qsCtB/fUNSlJ30/XKDIK/X1bHQ==`.
-    It served the version about a minute after the workflow had ended.
+    It served the version about a minute and a half after the workflow had ended.
   - JSR accepted the version.
   - The [`wasm-v0.7.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/wasm-v0.7.0)
     carries the module files.
