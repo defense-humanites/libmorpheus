@@ -11,6 +11,8 @@ the corpus.
 
 ### Changed
 
+- WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
+  bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
   (`docs/release-python-0.8.0.md`) declare native release 0.10.0 instead of 0.9.1,
   and so are faster and have its corrections of dialects and paradigms. C ABI 2 and
@@ -18,6 +20,11 @@ the corpus.
 
 ### Fixed
 
+- From WebAssembly binding 0.7.1, `createMorpheus()` finds `morpheus.wasm` in the
+  production build of a bundler that renames it, such as Vite. It asked for the
+  former name, and failed with HTTP 404 unless `moduleUrl` was given. The build no
+  longer holds a second copy of `morpheus.mjs` either. `moduleUrl` works with
+  webpack, which took it for a module of the bundle.
 - From Node.js binding 0.8.0, `libmorpheus-setup --dataset perseids --with-gener`,
   and `setupMorpheus()` with these options, prepare the Latin data with the index
   that generation needs. They refused it, though `@libmorpheus/data` has
