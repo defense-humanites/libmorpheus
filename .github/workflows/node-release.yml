@@ -96,10 +96,12 @@ jobs:
         with:
           script: |
             const find = require('./.github/scripts/qualified-run.cjs')
-            const run = await find({
-              github, context, core, sha: process.env.RELEASE_SHA,
-            })
-            if (run !== undefined) core.setOutput('run-id', String(run.id))
+            const sha = process.env.RELEASE_SHA
+            const run = await find({ github, context, core, sha })
+            if (run !== undefined) {
+              await find.announce({ core, run, sha })
+              core.setOutput('run-id', String(run.id))
+            }
 
       - name: Wait for tagged qualification
         id: qualification
@@ -168,6 +170,12 @@ jobs:
         run: |
           mkdir "$PLATFORM_ROOT"
           for target in darwin-arm64 linux-arm64-gnu linux-x64-gnu; do
+            if ! test -d "$QUALIFIED_ROOT/libmorpheus-node-$target"; then
+              echo "::error::No addon for $target: the packages of the earlier run" \
+                "have expired. Dispatch platform.yml on this tag, then run this" \
+                "publication again (docs/releasing.md)."
+              exit 1
+            fi
             node bindings/js/node/package-platform.mjs "$target" \
               "$QUALIFIED_ROOT/libmorpheus-node-$target/libmorpheus_node.node" \
               "$PLATFORM_ROOT/libmorpheus-node-$target"

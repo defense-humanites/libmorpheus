@@ -111,7 +111,10 @@ only the paths that the script lists may differ: records, notes, the metadata
 that Linux CI checks on the tag, and the versions of the bindings. Any other
 change, or packages that have expired, and the tag builds and qualifies everything
 itself, as it did up to 0.9.1. The summary of the tag's run names the run and the
-commit that the packages come from; write them in the release decision.
+commit that the packages come from; write them in the release decision. The npm
+provenance of an addon names the commit of the tag, and not that one. If the
+packages expire between the search and the download, re-run **all** the jobs of the
+tag's platform run: with `--failed`, it would keep the run that it had found.
 
 After that, and once the separate Linux CI of the tag has passed, the tag workflow
 publishes only the verified native assets and benchmark evidence to the native
@@ -135,8 +138,8 @@ PyPI.
 Scheduled runs first compare the current default-branch SHA with the last
 completed weekly run. The architecture jobs are skipped when the SHA is
 unchanged and the previous run succeeded. A changed SHA, a previous failure,
-the first scheduled run, a manual dispatch, or a version tag always runs the
-matrix. Pull requests changing the architecture workflow execute only this
+the first scheduled run, or a manual dispatch always runs the matrix; a version
+tag does when no earlier run has its packages. Pull requests changing the architecture workflow execute only this
 inexpensive decision job and the Linux x86-64 package qualification. Native
 ARM, Alpine, and Apple Silicon remain skipped. The same targeted check runs
 when shared package-generation or extracted-consumer scripts change.
@@ -186,7 +189,8 @@ no failed step (GitHub Actions did not create jobs for at least half an hour
 around the `v0.4.6` tag), has qualified nothing: wait until GitHub creates
 jobs again, re-run all jobs of each of the tag's runs, and check that every
 run lists all its jobs before reading its result. Nothing is published until
-the platform run's own qualification jobs pass, so the tag stays where it is.
+the packages are qualified, by the tag's own run or by the earlier one that it
+names, so the tag stays where it is.
 
 A tag created on a commit that does not declare the tag's version is a third
 case, and the only one where the tag moves. Each binding and data
@@ -294,7 +298,8 @@ never moves, and a wrong publication is corrected by a new version.
   it happened, running the job again does not help, and the tag must not move.
   A binding tag not pushed yet goes on the new `main`, if the runtime and the
   packages are unchanged there. For a native tag already pushed, download the
-  run's `libmorpheus-native-*` artifacts, add the benchmark evidence of the
+  `libmorpheus-native-*` artifacts of the run that built them (the tag's summary
+  names it, if it is an earlier one), add the benchmark evidence of the
   tag, check the digests of the eight files, and create the release from a
   maintainer's machine with `gh release create <tag> --verify-tag --latest`
   (`workflow` scope). Then re-run the failed job, which accepts a complete
@@ -305,7 +310,8 @@ never moves, and a wrong publication is corrected by a new version.
 - Verify after the merge that the former branch tip is an ancestor of `main`
   with `git merge-base --is-ancestor <release-tip> main`.
 - For a native release, tag the exact fully qualified commit as `v<version>`.
-  The platform workflow rebuilds all three native archives, adds the accepted
+  The platform workflow takes the three native archives of an earlier qualified
+  run, or builds them if there is none, adds the accepted
   benchmark evidence, and publishes eight files after the separate tagged Linux
   workflow passes. It does not publish or version any binding.
 - Install a produced native package into a fresh prefix and repeat one CMake and
@@ -347,7 +353,9 @@ never moves, and a wrong publication is corrected by a new version.
 - If npm publication stops after only some packages were accepted, do not move
   the tag or change package contents. Manually dispatch `Publish Node.js
   binding` with the existing `node-v<version>` tag while its qualified platform
-  artifacts are retained. The workflow skips exact versions already present
+  artifacts are retained: 14 days from the run that built them, which may be
+  earlier than the tag. After that, first dispatch the platform workflow on the tag
+  itself, with `package_artifacts` enabled. The workflow skips exact versions already present
   and resumes in dependency-first order.
 - Before the first Python publication, create the PyPI pending trusted publisher
   for project `libmorpheus`, GitHub owner `defense-humanites`, repository

@@ -12,6 +12,7 @@
 // Called from actions/github-script:
 //   const find = require('./.github/scripts/qualified-run.cjs')
 //   const run = await find({ github, context, core, sha })
+//   if (run !== undefined) await find.announce({ core, run, sha })
 
 const ARTIFACTS = [
   'libmorpheus-native-linux-aarch64-glibc',
@@ -46,16 +47,27 @@ const FILES_LISTED = 300
 
 const exempt = (path) => EXEMPT.some((pattern) => pattern.test(path))
 
+// The runs of pull requests have no packages, and would fill the list in two
+// days: ask for each event that can have some.
+async function candidates(github, owner, repo) {
+  const runs = []
+  for (const event of ['workflow_dispatch', 'push']) {
+    const listed = await github.rest.actions.listWorkflowRuns({
+      owner,
+      repo,
+      workflow_id: 'platform.yml',
+      event,
+      status: 'success',
+      per_page: 100,
+    })
+    runs.push(...listed.data.workflow_runs)
+  }
+  return runs.sort((a, b) => b.created_at.localeCompare(a.created_at))
+}
+
 module.exports = async function findQualifiedRun({ github, context, core, sha }) {
   const { owner, repo } = context.repo
-  const runs = await github.rest.actions.listWorkflowRuns({
-    owner,
-    repo,
-    workflow_id: 'platform.yml',
-    status: 'success',
-    per_page: 50,
-  })
-  for (const run of runs.data.workflow_runs) {
+  for (const run of await candidates(github, owner, repo)) {
     if (run.conclusion !== 'success' ||
         !['push', 'workflow_dispatch'].includes(run.event) ||
         run.head_repository?.full_name !== `${owner}/${repo}`) continue
@@ -77,10 +89,10 @@ module.exports = async function findQualifiedRun({ github, context, core, sha })
       basehead: `${run.head_sha}...${sha}`,
       per_page: 100,
     })
-    const { status, files = [] } = comparison.data
+    const { status, files } = comparison.data
     if (status !== 'identical' && status !== 'ahead') continue
-    if (files.length >= FILES_LISTED) {
-      core.info(`${run.html_url}: too many files changed since.`)
+    if (!Array.isArray(files) || files.length >= FILES_LISTED) {
+      core.info(`${run.html_url}: the files changed since are not all listed.`)
       continue
     }
     const changed = files
@@ -92,16 +104,18 @@ module.exports = async function findQualifiedRun({ github, context, core, sha })
     }
 
     core.info(`Packages of ${run.html_url}, built from ${run.head_sha}.`)
-    await core.summary
-      .addRaw('The packages were built and tested by ')
-      .addLink(`run ${run.id}`, run.html_url)
-      .addRaw(` from ${run.head_sha}. Nothing that they contain changed until ${sha}.`)
-      .write()
     return { id: run.id, sha: run.head_sha, url: run.html_url }
   }
   core.info('No earlier run has the packages of this commit: build them.')
   return undefined
 }
 
+// Said only where the packages are used: a release decision copies it.
+module.exports.announce = async function announce({ core, run, sha }) {
+  await core.summary
+    .addRaw('The packages were built and tested by ')
+    .addLink(`run ${run.id}`, run.url)
+    .addRaw(` from ${run.sha}. Nothing that they contain changed until ${sha}.`)
+    .write()
+}
 module.exports.ARTIFACTS = ARTIFACTS
-module.exports.exempt = exempt

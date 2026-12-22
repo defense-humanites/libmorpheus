@@ -28,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       package_artifacts:
-        description: Build and verify the three native release-candidate packages
+        description: Build and keep the packages of a release, native and Node.js
         required: true
         default: true
         type: boolean
@@ -60,13 +60,25 @@ jobs:
         with:
           script: |
             // A release tag publishes what an earlier run built and tested, as
-            // long as nothing that it contains has changed since. A dispatch makes
-            // the same search and builds whatever it finds: a fault of the search
-            // must show before the tag.
+            // long as nothing that it contains has changed since. When the
+            // search fails, the tag builds. A dispatch makes the same search
+            // and builds whatever it finds, but fails with it: a fault must
+            // show before the tag.
             const tagged = context.ref.startsWith('refs/tags/')
             if (tagged || context.eventName === 'workflow_dispatch') {
-              const find = require('./.github/scripts/qualified-run.cjs')
-              const run = await find({ github, context, core, sha: context.sha })
+              const sha = context.sha
+              let run
+              try {
+                const find = require('./.github/scripts/qualified-run.cjs')
+                run = await find({ github, context, core, sha })
+                if (tagged && run !== undefined) {
+                  await find.announce({ core, run, sha })
+                }
+              } catch (error) {
+                if (!tagged) throw error
+                core.warning(`No earlier run can be used: ${error.message}`)
+                run = undefined
+              }
               if (tagged && run !== undefined) {
                 core.setOutput('qualified-run', String(run.id))
                 core.setOutput('package-artifacts', 'false')

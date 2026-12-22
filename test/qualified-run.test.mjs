@@ -14,21 +14,30 @@ const run = (id, changes = {}) => ({
   head_sha: String(id).repeat(40).slice(0, 40),
   head_repository: { full_name: "owner/repo" },
   html_url: `run-${id}`,
+  created_at: `2026-12-${String(10 + id)}T00:00:00Z`,
   ...changes,
 });
 
 /** What the search returns, for runs, their artifacts, and their differences. */
 async function search(runs, { files = {}, status = {}, artifacts = {} } = {}) {
   const compared = [];
-  const summary = { addRaw: () => summary, addLink: () => summary, write: async () => {} };
+  const asked = [];
   const id = (sha) => runs.find((entry) => entry.head_sha === sha).id;
   const found = await find({
     context: { repo: { owner: "owner", repo: "repo" } },
-    core: { info: () => {}, summary },
+    core: { info: () => {} },
     sha: TAG,
     github: { rest: {
       actions: {
-        listWorkflowRuns: async () => ({ data: { workflow_runs: runs } }),
+        listWorkflowRuns: async ({ event, ...options }) => {
+          assert.deepEqual(options, {
+            owner: "owner", repo: "repo", workflow_id: "platform.yml",
+            status: "success", per_page: 100,
+          });
+          asked.push(event);
+          return { data: { workflow_runs: runs.filter((entry) =>
+            entry.event === event || !["push", "workflow_dispatch"].includes(entry.event)) } };
+        },
         listWorkflowRunArtifacts: async ({ run_id }) => ({ data: {
           artifacts: artifacts[run_id] ??
             find.ARTIFACTS.map((name) => ({ name, expired: false })),
@@ -40,12 +49,14 @@ async function search(runs, { files = {}, status = {}, artifacts = {} } = {}) {
         compared.push(id(base));
         return { data: {
           status: status[id(base)] ?? "ahead",
-          files: (files[id(base)] ?? []).map((file) =>
-            typeof file === "string" ? { filename: file } : file),
+          files: files[id(base)] === null ? undefined
+            : (files[id(base)] ?? []).map((file) =>
+              typeof file === "string" ? { filename: file } : file),
         } };
       } },
     } },
   });
+  assert.deepEqual(asked.sort(), ["push", "workflow_dispatch"]);
   return { id: found?.id, compared };
 }
 
@@ -102,6 +113,10 @@ test("a change of what is built, tested or packaged means a new build", async ()
     "stemlib",
     "vendor/alpheios-morpheus",
     "a-new-file",
+    "bench/compare.mjs",
+    "bench/release-evidence/README.md",
+    "bindings/js/node/npm/darwin-arm64/new.js",
+    "bindings/js/node/npm/new.json",
     "docs/release-notes/../../src/x.c",
   ]) {
     assert.equal((await search([run(1)], { files: { 1: [...NODE, path] } })).id,
@@ -140,11 +155,12 @@ test("the run is of an ancestor, and the comparison is whole", async () => {
   const many = Array.from({ length: 300 }, (_, i) => `web/docs/content/${i}.md`);
   assert.equal((await search([run(1)], { files: { 1: many } })).id, undefined);
   assert.equal((await search([run(1)], { files: { 1: many.slice(1) } })).id, 1);
+  assert.equal((await search([run(1)], { files: { 1: null } })).id, undefined);
 });
 
 test("the latest run that fits is taken", async () => {
-  const { id, compared } = await search([run(3), run(2), run(1)],
-    { files: { 3: ["src/x.c"] } });
+  const { id, compared } = await search(
+    [run(1), run(3), run(2, { event: "push" })], { files: { 3: ["src/x.c"] } });
   assert.equal(id, 2);
   assert.deepEqual(compared, [3, 2]);
 });
