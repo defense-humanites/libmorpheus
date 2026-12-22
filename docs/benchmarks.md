@@ -172,10 +172,42 @@ package. Capitalized words were then read once more in WebAssembly alone. The ha
 now asks for it everywhere. No retained report is concerned, since those with
 WebAssembly rows are of 0.4.5 and 0.4.6, whose counts are equal.
 
-The report of 0.10.0 is retained at
+Two reports of 0.10.0 are retained, both of 2026-12-22, with native 0.10.0, Node.js and
+Python 0.8.0, and WebAssembly 0.7.0. On the controlled Apple Silicon host,
+[`bench/comparisons/bindings-0.10.0-macos-arm64.json`](../bench/comparisons/bindings-0.10.0-macos-arm64.json):
+
+| 24 words of the test corpus, words a second | 1 context | 2 contexts | 4 contexts |
+| --- | ---: | ---: | ---: |
+| Node.js | 13,546 | 22,311 | 39,485 |
+| Python | 14,235 | 23,943 | 38,969 |
+| WebAssembly, data in memory | 9,872 | 17,394 | 31,400 |
+| WebAssembly, mounted directory | 9,593 | 15,672 | 28,355 |
+| `cruncher` | 16,248 |  |  |
+
+| Generation of `lo/gos`, ms | 1 context | 2 contexts | 4 contexts |
+| --- | ---: | ---: | ---: |
+| Node.js | 0.04 | 0.02 | 0.01 |
+| Python | 0.07 | 0.06 | 0.06 |
+| WebAssembly, data in memory | 0.09 | 0.05 | 0.02 |
+| WebAssembly, mounted directory | 0.08 | 0.04 | 0.02 |
+
+| Generation of `i(/hmi`, ms | 1 context | 2 contexts | 4 contexts |
+| --- | ---: | ---: | ---: |
+| Node.js | 3.97 | 2.03 | 1.06 |
+| Python | 10.62 | 7.75 | 7.78 |
+| WebAssembly, data in memory | 8.56 | 4.39 | 2.39 |
+| WebAssembly, mounted directory | 8.53 | 4.40 | 2.37 |
+
+| Thucydides, each distinct form once, words a second | 1 context | 2 contexts | 4 contexts |
+| --- | ---: | ---: | ---: |
+| Node.js | 8,902 | 16,226 | 30,883 |
+| Python | 8,889 | 16,657 | 29,909 |
+| WebAssembly, data in memory | 7,516 | 14,189 | 27,488 |
+| WebAssembly, mounted directory | 7,128 | 13,426 | 25,982 |
+| `cruncher` | 9,994 |  |  |
+
+On a virtual Linux server with two processors,
 [`bench/comparisons/bindings-0.10.0-linux-x86_64.json`](../bench/comparisons/bindings-0.10.0-linux-x86_64.json):
-native 0.10.0, Node.js and Python 0.8.0, WebAssembly 0.7.0, on 2026-12-22, on a
-virtual Linux server with two processors.
 
 | 24 words of the test corpus, words a second | 1 context | 2 contexts |
 | --- | ---: | ---: |
