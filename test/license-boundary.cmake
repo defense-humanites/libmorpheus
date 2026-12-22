@@ -17,6 +17,7 @@ set(agpl_files
     .github/workflows/windows-wsl.yml
     test/cruncher.cmake
     test/latin-spelling-search.c
+    test/analysis-order.c
     test/stem-fields.c
     test/unaspirated-preverb.c
     test/wsl-smoke.sh

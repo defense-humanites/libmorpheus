@@ -38,10 +38,12 @@ morpheus_runtime_context_destroy(morpheus_runtime_context *context)
 	if (!context || !context->heap_allocated) return;
 	if (active_context == context) active_context = NULL;
 	free(context->stemlib_path);
+	free(context->preverb_memo);
 	free(context->hidden_morphflag_table);
 	free(context->preverb_morphflag_table);
 	if (context->raw_preverb_table)
 		FreeGkString(context->raw_preverb_table);
+	free(context->raw_preverb_next);
 	if (context->vowel_contraction_table)
 		FreeGkString(context->vowel_contraction_table);
 	if (context->consonant_euphony_table)
@@ -76,6 +78,11 @@ morpheus_runtime_context_destroy(morpheus_runtime_context *context)
 	}
 	for (i = 0; i < MORPHEUS_DERIVATION_CACHE_SIZE; i++)
 		free(context->derivation_cache_keys[i]);
+	if (context->stem_memo) {
+		for (i = 0; i < MORPHEUS_STEM_MEMO_SIZE; i++)
+			free(context->stem_memo[i].keys);
+		free(context->stem_memo);
+	}
 	for (i = 0; i < (size_t)context->compound_head_count; i++)
 		free(context->compound_head_table[i]);
 	free(context->compound_head_table);
@@ -103,6 +110,11 @@ morpheus_runtime_context_destroy(morpheus_runtime_context *context)
 	free(context->morph_key_table);
 	free(context->stem_type_arguments);
 	free(context->derivation_type_arguments);
+	if (context->compat_memo) {
+		for (i = 0; i < MORPHEUS_COMPAT_MEMO_SIZE; i++)
+			free(context->compat_memo[i].keys);
+		free(context->compat_memo);
+	}
 	free(context->domain_arguments);
 	free(context);
 }

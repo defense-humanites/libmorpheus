@@ -9,6 +9,16 @@ the corpus.
 
 ## [Unreleased]
 
+### Faster
+
+- Greek words are analyzed about three times as fast, and Latin ones nearly twice
+  (63,492 Greek forms in 8 seconds instead of 24, 27,409 Latin ones in 0.9 instead
+  of 1.6, with `cruncher`), and scansion with them. The analyses are the same, in
+  the same order. An ending is compared by its letters before its grammar, the
+  endings of a stem are no longer sorted by copying them all, and a context
+  remembers the verb stems, the preverbs and the keys that it looked for last,
+  since a Greek word is read two or three times. A context takes some 50 KB more.
+
 ### Changed labels of Greek analyses
 
 - **A compound of several preverbs is no longer called Ionic for the breathing

@@ -1,5 +1,7 @@
 #include "gkdict_internal.h"
 #include "../morphlib/runtime_context_internal.h"
+#include <stdlib.h>
+#include <string.h>
 static int append_dictionary_keys(char *, const char *);
 #define DICT_CONTEXT (morpheus_runtime_context_current())
 #define VbTags (DICT_CONTEXT->verb_dictionary_tags)
@@ -181,6 +183,69 @@ printf("startoff [%ld]\n", startoff );
 }
 
 
+/*
+ * The verb stems looked for last, found or not. A Greek word is read two or
+ * three times, with and without an augment, each time with the same stems.
+ */
+static void
+clear_stem_memo(morpheus_runtime_context *context)
+{
+	int i;
+
+	if (!context->stem_memo) return;
+	for (i = 0; i < MORPHEUS_STEM_MEMO_SIZE; i++)
+		free(context->stem_memo[i].keys);
+	free(context->stem_memo);
+	context->stem_memo = NULL;
+}
+
+/* The place of a stem, or NULL: it is only slower without. */
+static morpheus_stem_memo *
+stem_memo_place(morpheus_runtime_context *context, const char *stem)
+{
+	const unsigned char *letter;
+	unsigned hash = 2166136261u;
+
+	if (strlen(stem) >= MAXWORDSIZE) return(NULL);
+	if (context->stem_memo &&
+	    (context->stem_memo_language != cur_lang() ||
+	     context->stem_memo_hq_mode != context->dictionary_hq_mode))
+		clear_stem_memo(context);
+	if (!context->stem_memo) {
+		context->stem_memo =
+			calloc(MORPHEUS_STEM_MEMO_SIZE,sizeof *context->stem_memo);
+		if (!context->stem_memo) return(NULL);
+		context->stem_memo_language = cur_lang();
+		context->stem_memo_hq_mode = context->dictionary_hq_mode;
+	}
+	for (letter = (const unsigned char *)stem; *letter; letter++)
+		hash = (hash ^ *letter) * 16777619u;
+	hash ^= hash >> 15;
+	return(context->stem_memo + hash % MORPHEUS_STEM_MEMO_SIZE);
+}
+
+static void
+remember_stem(morpheus_stem_memo *place, const char *stem, const char *keys,
+              int found)
+{
+	char *kept = NULL;
+
+	if (morpheus_runtime_context_error(morpheus_runtime_context_current()) !=
+	    MORPHEUS_RUNTIME_ERROR_NONE) return;
+	if (*keys) {
+		size_t size = strlen(keys) + 1;
+
+		kept = malloc(size);
+		if (!kept) return;
+		memcpy(kept,keys,size);
+	}
+	free(place->keys);
+	place->keys = kept;
+	strcpy(place->stem,stem);
+	place->found = found;
+	place->used = 1;
+}
+
 int
  chckstem(char *stemstr, char *stemkeys, int is_nom)
 {
@@ -209,11 +274,18 @@ int
 */
 		indfile = nomindex;
 	} else {
+		morpheus_stem_memo *memo = stem_memo_place(DICT_CONTEXT,stemstr);
+
+		if( memo && memo->used && ! strcmp(memo->stem,stemstr) ) {
+			Xstrncpy(stemkeys,memo->keys ? memo->keys : "",LONGSTRING);
+			return(memo->found);
+		}
 		rval = chckvstem(stemstr,stemkeys);
 		rval2 = checkforderiv(stemstr,tmpkeys);
 		if( rval2 ) {
 			if (!append_dictionary_keys(stemkeys,tmpkeys)) return(rval);
 		}
+		if( memo ) remember_stem(memo,stemstr,stemkeys,rval+rval2);
 	
 		return(rval+rval2);
 

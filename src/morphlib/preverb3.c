@@ -26,6 +26,44 @@ static int drop_repeated_preverbs(gk_string *table, int count)
   return(kept);
 }
 
+/*
+ * nextpreverb() tries the raw preverbs against every beginning of every word:
+ * chain those with the same first letter, in table order. No raw preverb is
+ * empty: load_euph_tab() refuses such a line.
+ */
+static int chain_preverbs(morpheus_runtime_context *context)
+{
+  int *next;
+  int i;
+
+  memset(context->raw_preverb_first,0,sizeof context->raw_preverb_first);
+  next = calloc((size_t)context->raw_preverb_count + 1,sizeof *next);
+  if (!next) {
+    morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);
+    return(0);
+  }
+  for (i = context->raw_preverb_count - 1; i >= 0; i--) {
+    unsigned char first =
+      (unsigned char)gkstring_of(context->raw_preverb_table+i)[0];
+
+    next[i] = context->raw_preverb_first[first];
+    context->raw_preverb_first[first] = i + 1;
+  }
+  free(context->raw_preverb_next);
+  context->raw_preverb_next = next;
+  return(1);
+}
+
+static int find_raw_preverb(const morpheus_runtime_context *context,
+                            const char *raw)
+{
+  int i = context->raw_preverb_first[(unsigned char)*raw];
+
+  while (i && strcmp(raw,gkstring_of(context->raw_preverb_table+i-1)))
+    i = context->raw_preverb_next[i-1];
+  return(i);
+}
+
 static int ensure_preverb_table(void)
 {
   morpheus_runtime_context *context = morpheus_runtime_context_current();
@@ -49,6 +87,12 @@ static int ensure_preverb_table(void)
   context->raw_preverb_count =
     drop_repeated_preverbs(context->raw_preverb_table,
                            context->raw_preverb_count);
+  if (!chain_preverbs(context)) {
+    FreeGkString(context->raw_preverb_table);
+    context->raw_preverb_table = NULL;
+    context->raw_preverb_count = 0;
+    return(0);
+  }
   context->raw_preverb_language = cur_lang();
   return(1);
 }
@@ -64,8 +108,8 @@ int nextpreverb(char *word, char *oldprevb, char *pblemma, gk_string *gstr)
 {
   morpheus_runtime_context *context = morpheus_runtime_context_current();
   gk_string *prevb_table;
-  int numprevb;
-  int i = 0;
+  int previous;		/* 1 plus the place of oldprevb, or 0 */
+  int next;
 
   if (!valid_preverb_argument(word) ||
       !valid_preverb_argument(oldprevb) ||
@@ -74,23 +118,19 @@ int nextpreverb(char *word, char *oldprevb, char *pblemma, gk_string *gstr)
     return(0);
   if (!ensure_preverb_table()) return(0);
   prevb_table = context->raw_preverb_table;
-  numprevb = context->raw_preverb_count;
 
   /*
    * Go on after oldprevb itself: not after a shorter preverb that begins it,
    * or a table that gives "pro" before "prod" would return "prod" forever.
    */
-  for ( i = 0; i < numprevb; i++) {
-    if ( !*oldprevb )
-      break;
-    if ( !strcmp(oldprevb, gkstring_of(prevb_table+i)) ) {
-      i++;
-      break;
-    }
-  }
-  
-  
-  for (; i < numprevb ; i++) {
+  previous = *oldprevb ? find_raw_preverb(context,oldprevb) : 0;
+  if (*oldprevb && !previous) return(0);
+
+  for (next = context->raw_preverb_first[(unsigned char)*word]; next;
+       next = context->raw_preverb_next[next-1]) {
+    int i = next - 1;
+
+    if (next <= previous) continue;
     /*
        if (! Xstrncmp(prevbtab[i].rawstring,word,Xstrlen(prevbtab[i].rawstring))) {
        */
@@ -116,8 +156,10 @@ int nextpreverb(char *word, char *oldprevb, char *pblemma, gk_string *gstr)
       
       if( ! no_morphflag(morphflags_of(gstr)) &&  
 	 overlap_morphflags(morphflags_of(gstr) ,morphflags_of(prevb_table+i))
-	 &&  has_morphflag(morphflags_of(gstr),RAW_PREVERB) )
-	continue;
+	 &&  has_morphflag(morphflags_of(gstr),RAW_PREVERB) ) {
+	/* The word has lost that preverb: go down the chain of its new letter. */
+	return(nextpreverb(word,oldprevb,pblemma,gstr));
+      }
       
       add_morphflags(gstr,morphflags_of(prevb_table+i));
       if( dialect_of(prevb_table+i) ) {
@@ -160,15 +202,10 @@ int has_rawpreverb(char *curpb, gk_string *pbentry)
 int is_rawpreverb(char *s)
 {
 	morpheus_runtime_context *context = morpheus_runtime_context_current();
-	int i;
 
 	if (!valid_preverb_argument(s)) return(0);
 	if (!ensure_preverb_table()) return(0);
-	for ( i = 0; i < context->raw_preverb_count; i++) {
-		if(!strcmp(s,gkstring_of(context->raw_preverb_table+i)))
-			return(1);
-	}
-	return(0);
+	return(find_raw_preverb(context,s) != 0);
 }
 
 /*

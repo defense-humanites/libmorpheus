@@ -11,14 +11,43 @@
 #include "runtime_context.h"
 
 #define MORPHEUS_END_CACHE_SIZE 45
+/* What is_preverb() found of the beginning of a word. */
+#define MORPHEUS_PREVERB_MEMO_SIZE 128
+typedef struct {
+	char raw[MAXWORDSIZE];		/* empty: none */
+	char full[MAXWORDSIZE];
+	MorphFlags flags[MORPHFLAG_STORAGE_BYTES];
+	Dialect dialect;
+	int found;
+} morpheus_preverb_memo;
+
 /* Stem index files kept open per context by ChckFullIndex(). */
 #define MORPHEUS_INDEX_FILE_CACHE_SIZE 4
 #define MORPHEUS_DERIVATION_BUFFER_COUNT 4
 #define MORPHEUS_DERIVATION_CACHE_SIZE 12
+/* What CompatKeys() made of the keys of a stem and those of a suffix. */
+#define MORPHEUS_COMPAT_MEMO_SIZE 64
+typedef struct {
+	char *keys;			/* the two together; NULL: none */
+	size_t first_length;
+	gk_string result;
+	int derived;
+	int compatible;
+} morpheus_compat_memo;
+
 #define MORPHEUS_AUGMENT_STEM_COUNT 12
 #define MORPHEUS_POSSIBLE_STEM_COUNT 10
 #define MORPHEUS_IRREGULAR_FORM_COUNT 3
 #define MORPHEUS_BYTE_TABLE_SIZE 256
+
+/* What chckstem() found of a verb stem; */
+#define MORPHEUS_STEM_MEMO_SIZE 128
+typedef struct {
+	char stem[MAXWORDSIZE];
+	char *keys;		/* NULL: none */
+	int found;
+	int used;
+} morpheus_stem_memo;
 
 struct morpheus_runtime_context {
 	int language;
@@ -29,11 +58,19 @@ struct morpheus_runtime_context {
 	void (*public_generation_cleanup)(struct morpheus_runtime_context *);
 	unsigned char beta_table[MORPHEUS_BYTE_TABLE_SIZE];
 	int beta_table_initialized;
+	morpheus_preverb_memo *preverb_memo;
+	int preverb_memo_language;
 	char *hidden_morphflag_table;
 	char *preverb_morphflag_table;
 	gk_string *raw_preverb_table;
 	int raw_preverb_count;
 	int raw_preverb_language;
+	/*
+	 * The raw preverbs by first letter: 1 plus the place of the first one with
+	 * it, then of the next one after each; 0 ends the chain.
+	 */
+	int raw_preverb_first[MORPHEUS_BYTE_TABLE_SIZE];
+	int *raw_preverb_next;
 	gk_string *vowel_contraction_table;
 	int vowel_contraction_count;
 	int vowel_contraction_language;
@@ -42,7 +79,8 @@ struct morpheus_runtime_context {
 	int consonant_euphony_language;
 	gk_string *ending_cache[MORPHEUS_END_CACHE_SIZE];
 	int ending_cache_current;
-	int ending_cache_size;
+	/* The number of endings in each cached table. */
+	int ending_cache_counts[MORPHEUS_END_CACHE_SIZE];
 	int ending_cache_language;
 	int ending_cache_initialized;
 	int ending_start_match;
@@ -80,8 +118,13 @@ struct morpheus_runtime_context {
 		[MAXWORDSIZE+1];
 	char *derivation_cache_keys[MORPHEUS_DERIVATION_CACHE_SIZE];
 	int derivation_cache_index;
+	morpheus_stem_memo *stem_memo;
+	int stem_memo_language;
+	int stem_memo_hq_mode;
 	int derivation_cache_language;
 	int derivation_cache_initialized;
+	morpheus_compat_memo *compat_memo;
+	int compat_memo_language;
 	int derivation_checked_suffixes;
 	int derivation_checked_stems;
 	int derivation_real_stems;
