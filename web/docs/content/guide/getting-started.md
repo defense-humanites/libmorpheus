@@ -197,7 +197,7 @@ cc analyze.c -o analyze \
 `mountDirectory()` reads the data from the disk, in Node.js, Deno, and Bun: it suits a first try or a script, and [a server](/wasm/servers) or [a browser](/wasm/browsers) loads the files in memory.
 :::
 
-**The other examples go on from this program**, on this page and on the next ones: they use `greek`, the context that it opens.:in[python node wasm]{ Add them at its end, but before the lines that [close the context](#close-the-context), which come last.}:in[c]{ Put them in `main()`, after `morpheus_open_path()` and before `morpheus_close()`, in place of the analysis of ἔλυσα.}
+**The other examples go on from this program**, on this page and on the next ones: they use `greek`, the context that it opens.:in[python node wasm]{ For each page, take a copy of it, and add the examples of the page at its end, one after the other, but before the lines that [close the context](#close-the-context), which come last.}:in[node wasm]{ An example imports only the names that the program does not have yet.}:in[c]{ Put them in `main()`, after `morpheus_open_path()` and before `morpheus_close()`, in place of the analysis of ἔλυσα, each in a block of its own, `{ … }`, since they use the same names. An example that goes on from another goes in its block.}
 
 ## One form, several analyses
 

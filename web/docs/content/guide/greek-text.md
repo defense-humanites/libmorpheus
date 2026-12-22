@@ -77,9 +77,7 @@ print(workword, plain, convert(plain, "beta-code", "greek"))
 # → e)/lu_sa e)/lusa ἔλυσα
 ```
 
-```js
-import { convert } from "@humanities/greek-conversion";
-
+```js goes-on
 const [{ workword }] = await greek.analyze("e)/lusa");
 const plain = workword.replace(/[_^]/g, "");
 console.log(workword, plain, convert(plain, "beta-code", "greek"));

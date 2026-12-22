@@ -56,7 +56,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
 cmake_minimum_required(VERSION 3.25)
 project(analyze C)
 
-find_package(Morpheus 0.6 CONFIG REQUIRED)
+find_package(Morpheus 0.9 CONFIG REQUIRED)
 add_executable(analyze analyze.c)
 target_link_libraries(analyze PRIVATE Morpheus::morpheus)
 ```

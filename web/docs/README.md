@@ -41,7 +41,7 @@ npm run check                   # names, then examples
 npm run check:examples -- latin # the examples of some pages alone
 ```
 
-Every Python, JavaScript, and C example is run, and what it prints is compared with the comments that begin with an arrow (`# →`, `// →`). The examples of a page are then run one after the other, in one program, as a reader who follows the page runs them: an example that closes what the next one uses fails. `scripts/check_examples.mjs` says how to write one. An example that cannot run there, as one for a browser, has `no-run` after its language: try it by hand. One that needs what the one before it on the page defines has `goes-on`. The build fails on a dead link.
+Every Python, JavaScript, and C example is run, and what it prints is compared with the comments that begin with an arrow (`# →`, `// →`). The examples of a page are then run one after the other, in one program, as a reader who follows the page runs them: an example that closes what the next one uses fails. In JavaScript, a name imported or declared twice fails too, so an example imports only what neither the program of Getting started nor the page has imported before it. `scripts/check_examples.mjs` says how to write one. An example that cannot run there, as one for a browser, has `no-run` after its language: try it by hand. One that needs what the one before it on the page defines has `goes-on`. The build fails on a dead link.
 
 ## Versions
 

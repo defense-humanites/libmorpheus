@@ -62,8 +62,6 @@ for context in contexts:
 ```
 
 ```js [node]
-import { MorpheusLanguage } from "@libmorpheus/node";
-
 const forms = ["a)/nqrwpos", "lu/omen", "e)/lusa", "a)pe/dwke"];
 const contexts = [0, 1].map(() =>
   library.createContext("morpheus-data", MorpheusLanguage.Greek)
