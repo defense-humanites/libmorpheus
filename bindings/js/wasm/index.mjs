@@ -373,8 +373,13 @@ function encodeInput(text, label) {
 
 function normalizeAnalyzeOptions(options) {
   if (options === undefined) return 0n;
-  if (typeof options === "bigint") return options;
-  if (typeof options === "number") return BigInt(options);
+  if (typeof options === "bigint" || typeof options === "number") {
+    const flags = BigInt(options);
+    if (flags !== BigInt.asUintN(64, flags)) {
+      throw new RangeError("analyze options exceed uint64");
+    }
+    return flags;
+  }
   if (typeof options !== "object" || options === null) {
     throw new TypeError("analyze options must be a bigint, number, or object");
   }
@@ -391,6 +396,15 @@ function normalizeAnalyzeOptions(options) {
     flags |= flag;
   }
   return flags;
+}
+
+/** The path of a stemlib file, which must stay under the stemlib's root. */
+function stemlibPath(path) {
+  const text = String(path);
+  if (/[\\\0]/.test(text) || text.split("/").includes("..")) {
+    throw new Error(`unsafe stemlib path: ${text}`);
+  }
+  return text;
 }
 
 /** Scoped native allocations released together. */
@@ -512,6 +526,9 @@ export class MorpheusContext {
     const context = this.#require();
     const module = this.#module;
     const input = encodeInput(betaCode, "betaCode");
+    if (!Number.isInteger(flags) || flags !== (flags | 0) && flags !== flags >>> 0) {
+      throw new RangeError(`flags must be a mask of MorpheusCompatFlag, not ${String(flags)}`);
+    }
     return withArena(module, (arena) => {
       const inputPointer = arena.bytes(input);
       const outputSlot = arena.alloc(POINTER_SIZE);
@@ -815,7 +832,7 @@ export class Morpheus {
       : Object.entries(entries);
     const directories = new Set();
     for (const [relativePath, data] of iterable) {
-      const fullPath = `${root}/${relativePath}`.replace(/\/+/g, "/");
+      const fullPath = `${root}/${stemlibPath(relativePath)}`.replace(/\/+/g, "/");
       const directory = fullPath.slice(0, fullPath.lastIndexOf("/"));
       if (!directories.has(directory)) {
         this.#ensureDirectory(directory);
@@ -844,15 +861,22 @@ export class Morpheus {
    */
   async fetchStemlib(baseUrl, paths, { root = "/stemlib", fetch: fetcher = globalThis.fetch, concurrency = 8 } = {}) {
     if (typeof fetcher !== "function") throw new Error("fetch is unavailable; pass options.fetch");
-    const directory = String(baseUrl).endsWith("/") ? String(baseUrl) : `${baseUrl}/`;
     // In a page or a worker, a relative address starts from its own.
-    const base = new URL(directory, globalThis.location?.href);
+    const base = new URL(baseUrl, globalThis.location?.href);
+    base.search = "";
+    base.hash = "";
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
     const queue = [...paths];
     const entries = [];
     const worker = async () => {
       while (queue.length) {
         const relativePath = queue.shift();
-        const response = await fetcher(new URL(relativePath, base));
+        const address = new URL(stemlibPath(relativePath), base);
+        // An absolute address, or one from the root of the site.
+        if (!address.href.startsWith(base.href)) {
+          throw new Error(`unsafe stemlib path: ${relativePath}`);
+        }
+        const response = await fetcher(address);
         if (!response.ok) {
           throw new MorpheusError(
             MorpheusStatus.StemlibError,

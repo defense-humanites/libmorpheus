@@ -727,6 +727,11 @@ export class MorpheusLibrary {
 
   createContext(stemlibPath, language) {
     if (this.#closed) throw new Error("Morpheus library is closed");
+    // The addon would read NaN as 0, Greek, and 1.9 as Latin.
+    if (!Number.isInteger(language) || language < 0 || language > 0xffff_ffff) {
+      const given = typeof language === "string" ? JSON.stringify(language) : String(language);
+      throw new TypeError(`language must be one of MorpheusLanguage, not ${given}`);
+    }
     try {
       const native = addon.openContext(this.#native, stemlibPath, language);
       this.#contexts++;
