@@ -13,30 +13,34 @@ on:
         required: true
         type: string
 
+# The first job builds and tests with read access only. The jobs that publish
+# come after it, build and test nothing, and have only the right they need.
 permissions:
   actions: read
-  contents: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: data-release-${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
   cancel-in-progress: false
 
 jobs:
-  publish-data:
-    name: Test, then publish to npm and JSR
+  qualify-data:
+    name: Test the package
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      package-version: ${{ steps.metadata.outputs.package-version }}
+      tarball: ${{ steps.tarball.outputs.name }}
     steps:
       - name: Check out the package tag
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
           submodules: recursive
           ref: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -78,17 +82,11 @@ jobs:
           cmake -DMORPHEUS_SOURCE_DIR="$GITHUB_WORKSPACE" \
             -P test/data-package-metadata.cmake
 
-          npm_version="$(npm --version)"
-          node -e '
-            const [major, minor, patch] = process.argv[1].split(".").map(Number);
-            if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) process.exit(1);
-          ' "$npm_version"
-
           echo "release-sha=$release_sha" >> "$GITHUB_OUTPUT"
           echo "package-version=$package_version" >> "$GITHUB_OUTPUT"
 
       - name: Wait for tagged Linux CI
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         env:
           RELEASE_SHA: ${{ steps.metadata.outputs.release-sha }}
         with:
@@ -159,19 +157,55 @@ jobs:
           '
 
       - name: Record the tarball digest
+        id: tarball
         run: |
           mkdir -p "$RUNNER_TEMP/data-release"
           cp "$TARBALL" "$RUNNER_TEMP/data-release/"
           cd "$RUNNER_TEMP/data-release"
           sha256sum "$(basename "$TARBALL")" | tee SHA256SUMS
-          echo "RELEASE_DIR=$RUNNER_TEMP/data-release" >> "$GITHUB_ENV"
-          echo "TARBALL_NAME=$(basename "$TARBALL")" >> "$GITHUB_ENV"
+          echo "name=$(basename "$TARBALL")" >> "$GITHUB_OUTPUT"
+
+      - name: Hand on the tarball that was tested
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: data-release-package
+          path: ${{ runner.temp }}/data-release/
+          if-no-files-found: error
+
+  publish-data:
+    name: Publish to npm and JSR
+    needs: qualify-data
+    runs-on: ubuntu-latest
+    # JSR may queue a publication for long, and its command waits.
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Require an npm that can publish without a token
+        run: |
+          npm_version="$(npm --version)"
+          node -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number);
+            if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) process.exit(1);
+          ' "$npm_version"
 
       - name: Publish npm package
         # Trusted publishing: npm exchanges the job's OIDC token for the
         # publish grant configured on the package, as the other tracks do.
         env:
-          PACKAGE_VERSION: ${{ steps.metadata.outputs.package-version }}
+          PACKAGE_VERSION: ${{ needs.qualify-data.outputs.package-version }}
         run: |
           published="$(npm view "@libmorpheus/data@$PACKAGE_VERSION" version \
             2>/dev/null || true)"
@@ -187,7 +221,7 @@ jobs:
         # recovery dispatch after a timed-out run reaches the release step.
         working-directory: bindings/js/data
         env:
-          PACKAGE_VERSION: ${{ steps.metadata.outputs.package-version }}
+          PACKAGE_VERSION: ${{ needs.qualify-data.outputs.package-version }}
         run: |
           status="$(curl -sS -o /dev/null -w '%{http_code}' \
             "https://jsr.io/@libmorpheus/data/${PACKAGE_VERSION}_meta.json" || echo 000)"
@@ -204,10 +238,34 @@ jobs:
               ;;
           esac
 
+  github-release:
+    name: Publish the GitHub release
+    needs: [qualify-data, publish-data]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
+
+      - name: Download the tarball that was tested
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: data-release-package
+          path: ${{ runner.temp }}/data-release
+
+      - name: Check the digests of the files
+        run: cd "$RUNNER_TEMP/data-release" && sha256sum --check --strict SHA256SUMS
+
       - name: Publish package release with the tarball and its digest
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         env:
-          PACKAGE_VERSION: ${{ steps.metadata.outputs.package-version }}
+          PACKAGE_VERSION: ${{ needs.qualify-data.outputs.package-version }}
+          TARBALL_NAME: ${{ needs.qualify-data.outputs.tarball }}
+          RELEASE_DIR: ${{ runner.temp }}/data-release
         with:
           script: |
             const fs = require('fs')
