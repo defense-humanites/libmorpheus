@@ -16,6 +16,9 @@ section, the publication.
   - A generation request for a dialect no longer misses forms: with `ionic`, there
     was no unaugmented ἔχον. Such a form now comes again, in its other dialects,
     by default too.
+  - An exhaustive request has every form of the default again. In Latin, leaving out
+    the variants of a preverb no longer changes the flag `no-comparison` of the
+    other forms, and 24 compounds change this flag by default.
   - Some Greek analyses change their dialects or the flag `unaspirated-preverb`
     (ἐπανίσταται, κατελεῖν). Without an option of dialect, none is added or lost.
   - `libmorpheus-native` and `libmorpheus-setup` acquire the `v0.10.0` archives.
