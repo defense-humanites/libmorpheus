@@ -5,6 +5,7 @@
   "type": "module",
   "types": "./data.d.ts",
   "license": "AGPL-3.0-or-later",
+  "author": "Antoine Boquet",
   "homepage": "https://libmorpheus.humanites.fr/packages/data",
   "bugs": {
     "url": "https://github.com/defense-humanites/libmorpheus/issues"
