@@ -369,8 +369,8 @@ static int has_record(const morpheus_generation_result *result,
 
 /*
  * The variants of the preverb add records, and change none: a form of two
- * stems, one of which compounds change (e_ripienda, of rapio and of ripio),
- * is described in the same way with and without them.
+ * records of one stem, only one of which has no_comp (e_rapienda), is
+ * described in the same way with and without them.
  */
 static void check_variants_only_add(morpheus_context *context)
 {
