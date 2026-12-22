@@ -7,23 +7,30 @@ keywords: "speed, benchmark, fast, throughput, latency"
 
 # Performance
 
-One context analyzes about 12,500 Greek words a second, and four contexts about 38,000, on a recent computer. This page gives the measurements, and what to do with them.
+One context analyzes about 12,800 Greek words a second, and four contexts about 38,000, on a recent computer, through Node.js. This page compares the languages, gives the other measurements, and says what to do with them.
 
 ## Analysis
 
-Words a second, warm, on the same computer with an Apple Silicon processor of 12 cores, over the 24 Greek words of the test corpus and the Alpheios stem library:
+Words a second, warm, with the native library 0.10.0 and the WebAssembly module of the same version, on a small Linux server with 2 processors, over the 22,581 distinct forms of Thucydides and the Alpheios stem library:
 
-| | 1 context | 2 contexts | 4 contexts |
-| --- | ---: | ---: | ---: |
-| Node.js, native library 0.10.0 | 12,752 | 21,124 | 38,348 |
-| Python, native library 0.4.6 | 4,675 | 7,606 | 10,988 |
-| WebAssembly, module of 0.4.6 | 3,798 | 6,693 | 10,949 |
+| | 1 context | 2 contexts |
+| --- | ---: | ---: |
+| Python | 4,592 | 8,395 |
+| Node.js | 3,865 | 5,747 |
+| WebAssembly, data in memory | 2,837 | 5,505 |
+| WebAssembly, mounted directory | 2,709 | 5,282 |
 
-**The rows are of different versions, and do not compare the languages.** The last two were measured before 0.10.0, which made the analysis of Greek about three times as fast, in every package. Even between two runs of one version, a few percent are noise. On a small Linux server, one context analyzes about 5,000 distinct forms of Greek texts a second.
+**The three packages do the same work here, and return the same number of analyses.** What differs is the way to the engine:
+
+- **Python** calls the library directly.
+- **Node.js** sends each word to another thread, so as not to block the program, and waits for it. The cost is the same for a short word and for a long one.
+- **WebAssembly** runs the engine itself more slowly. Each instance has its own worker thread here, and the time to send the word and the analyses is included.
+
+These are medians of five runs, which differ by up to 16 % on this server: a small difference between two rows may be noise. A faster computer changes the figures, and may change the distance between the rows.
 
 ## Since the first release
 
-Native 0.10.0 analyzes Greek eight to eleven times as fast as 0.1.0, of August 2026, on the computer above, and five to six times as fast on a small Linux server. Words a second:
+Native 0.10.0 analyzes Greek eight to eleven times as fast as 0.1.0, of August 2026, on a computer with an Apple Silicon processor of 12 cores, and five to six times as fast on a small Linux server. Words a second: on the first, through the JavaScript package of each version, over the 24 Greek words of the test corpus; on the second, through the C interface.
 
 | | 0.1.0 | 0.10.0 | Gain |
 | --- | ---: | ---: | ---: |
@@ -36,14 +43,14 @@ The 22,581 distinct forms of Thucydides took 28 seconds on this server, and now 
 
 ## Generation
 
-The whole paradigm of two lemmas, with the native library 0.10.0 through Node.js, on the same computer:
+The whole paradigm of two lemmas, with the native library 0.10.0 through Node.js, on the Apple Silicon computer:
 
 | | Forms | 1 context | 4 contexts |
 | --- | ---: | ---: | ---: |
 | λόγος | 18 | 0.05 ms | 0.01 ms |
 | ἵημι, the largest of the corpus | about 2,900 | 4.0 ms | 1.2 ms |
 
-The time of four contexts is the mean time for each request. Python takes longer for a large paradigm, since it makes an object for each form. Filters reduce the number of forms returned, and so the time taken to make them.
+The time of four contexts is the mean time for each request. Python and WebAssembly take about twice as long for a large paradigm: on the Linux server, ἵημι takes 8 ms through Node.js, and 17 to 19 ms through the two others, with one context. Python makes an object for each form, one context at a time, and so gains little from a second one: 15 ms, against 5 ms for Node.js and 11 ms for WebAssembly. Filters reduce the number of forms returned, and so the time taken to make them.
 
 ## What the first call costs
 
@@ -67,8 +74,8 @@ A context that stays open pays this once. Its memory, measured on Linux with the
 - **Do not analyze the same form twice**: a text repeats its words, and a dictionary of those already seen spares most of the work.
 - **Open several contexts** for a corpus, up to the number of cores: [Contexts and threads](/guide/contexts).
 - **On a server, choose the native package** where it exists: it is faster than WebAssembly, and takes less memory.
-- **In WebAssembly, choose between speed and memory**: with several instances, `writeStemlib()`, which keeps the data in memory, is 6 to 8 % faster than a mounted directory, which takes 20 MiB less.
+- **In WebAssembly, choose between speed and memory**: with several instances, `writeStemlib()`, which keeps the data in memory, is 4 to 8 % faster than a mounted directory, which takes 20 MiB less.
 
 ## Measure
 
-The [benchmarks](https://github.com/defense-humanites/libmorpheus/blob/main/docs/benchmarks.md) of the repository made these figures, and say how to run them on your machine, and how to compare two versions on whole texts. Their reports are kept, for each release, in [`bench/release-evidence`](https://github.com/defense-humanites/libmorpheus/tree/main/bench/release-evidence).
+The [benchmarks](https://github.com/defense-humanites/libmorpheus/blob/main/docs/benchmarks.md) of the repository made these figures, and say how to run them on your machine, and how to compare two versions, or the languages, on whole texts. Their reports are kept, for each release, in [`bench/release-evidence`](https://github.com/defense-humanites/libmorpheus/tree/main/bench/release-evidence).
