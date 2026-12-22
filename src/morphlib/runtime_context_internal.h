@@ -40,7 +40,7 @@ typedef struct {
 #define MORPHEUS_IRREGULAR_FORM_COUNT 3
 #define MORPHEUS_BYTE_TABLE_SIZE 256
 
-/* What chckstem() found of a verb stem; */
+/* What chckstem() found of a verb stem. */
 #define MORPHEUS_STEM_MEMO_SIZE 128
 typedef struct {
 	char stem[MAXWORDSIZE];

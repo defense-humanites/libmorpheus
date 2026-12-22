@@ -123,8 +123,38 @@ check(const char *root, morpheus_language language, const request *asked,
   free(expected);
 }
 
+/*
+ * Even the first reading of a word in a new context may take a preverb from
+ * the memory, since a word is read several times: poti-, for pro/s, keeps the
+ * dialects of its table there.
+ */
+static void
+check_preverb_dialects(void)
+{
+  static const request asked = { "potamw=|", 0 };
+  morpheus_context *context = open_context(MORPHEUS_TEST_GREEK_STEMLIB,
+                                           MORPHEUS_LANGUAGE_GREEK);
+  morpheus_result *result = analyze(context,&asked);
+  size_t found = 0;
+  size_t i;
+
+  for (i = 0; i < morpheus_result_count(result); i++) {
+    morpheus_analysis analysis;
+
+    assert(morpheus_result_get(result,i,&analysis) == MORPHEUS_OK);
+    if (strcmp(analysis.lemma,"prosama/w")) continue;
+    found++;
+    assert(analysis.dialect ==
+           (MORPHEUS_DIALECT_EPIC | MORPHEUS_DIALECT_DORIC));
+  }
+  assert(found);
+  morpheus_result_free(result);
+  morpheus_close(context);
+}
+
 int main(void)
 {
+  check_preverb_dialects();
   check(MORPHEUS_TEST_GREEK_STEMLIB,MORPHEUS_LANGUAGE_GREEK,greek,
         sizeof greek / sizeof *greek);
   check(MORPHEUS_TEST_STEMLIB,MORPHEUS_LANGUAGE_GREEK,greek,
