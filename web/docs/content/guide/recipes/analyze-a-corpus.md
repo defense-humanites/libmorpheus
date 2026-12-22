@@ -247,7 +247,7 @@ console.log(count, "without analysis:", ...list.map(([word]) => word));
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { convert } from "@humanities/greek-conversion";
 import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
-import { nameMorpheusAnalysis } from "./names.mjs";
+import { nameMorpheusAnalysis } from "@libmorpheus/wasm/names";
 
 const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 const COLUMNS = [

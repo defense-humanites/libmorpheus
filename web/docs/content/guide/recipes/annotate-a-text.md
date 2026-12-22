@@ -9,7 +9,7 @@ keywords: "annotation, annotate, tagging, tagger, POS tagging, part of speech, t
 
 This recipe makes a table of the words of a text, with their lemmas and their grammar, which a spreadsheet, R, or pandas can read. It then chooses a lemma for some of the words that have several.
 
-It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text). [Lemmatize a text](/guide/recipes/lemmatize-a-text) explains its first steps, and how to read the text from a file.:in[wasm]{ The names come from `names.mjs`, [a file to put beside the program](/wasm/module-and-data#names-for-the-codes).}:in[c]{ **Its programs are not written in C**, which has no such library: they show in Python. On a text in Beta Code, the steps are the same, and [Lemmatize a text](/guide/recipes/lemmatize-a-text) has the loop for Latin.}
+It goes on from the program of [Getting started](/guide/getting-started#analyze-a-form), which opens `greek`, and needs [greek-conversion](/guide/greek-text#convert-a-text). [Lemmatize a text](/guide/recipes/lemmatize-a-text) explains its first steps, and how to read the text from a file.:in[wasm]{ The names come from [`@libmorpheus/wasm/names`](/wasm/module-and-data#names-for-the-codes).}:in[c]{ **Its programs are not written in C**, which has no such library: they show in Python. On a text in Beta Code, the steps are the same, and [Lemmatize a text](/guide/recipes/lemmatize-a-text) has the loop for Latin.}
 
 ## The table
 
@@ -152,7 +152,7 @@ console.log(shown.replace("\uFEFF", ""));
 ```js [wasm]
 import { readFile, writeFile } from "node:fs/promises";
 import { convert } from "@humanities/greek-conversion";
-import { nameMorpheusAnalysis } from "./names.mjs";
+import { nameMorpheusAnalysis } from "@libmorpheus/wasm/names";
 
 const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 const COLUMNS = [

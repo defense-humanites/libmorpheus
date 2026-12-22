@@ -33,7 +33,7 @@ If you use the grammar, do the same for it: a genitive or an aorist that you cou
 
 Give the versions, the data with their revision and their corrections, the options, and what you did with several readings. The receipts beside the library and the data have the first ones:
 
-> The texts were analyzed with libmorpheus 0.9.1 and the Alpheios stem library (revision 4632415, with the corrections undeclared-classes, compound-verbs, and mislabeled-records of libmorpheus). Greek was converted to Beta Code with greek-conversion 1.0.0. A form without analysis was analyzed again without its accents. Lemmas with a hyphen were left out when a form had others. Of the 48,210 words, 312 had no analysis. When a word had several lemmas, […]. On a sample of 400 words drawn at random, […].
+> The texts were analyzed with libmorpheus 0.10.0 and the Alpheios stem library (revision 4632415, with the corrections undeclared-classes, compound-verbs, and mislabeled-records of libmorpheus). Greek was converted to Beta Code with greek-conversion 1.0.0. A form without analysis was analyzed again without its accents. Lemmas with a hyphen were left out when a form had others. Of the 48,210 words, 312 had no analysis. When a word had several lemmas, […]. On a sample of 400 words drawn at random, […].
 
 The figures and the sample here are examples: put yours. If you generated forms, add the digest of the index, which `MORPHEUS-DATA.json` gives, and the filters and options of the request.
 
@@ -41,13 +41,13 @@ The figures and the sample here are examples: put yours. If you generated forms,
 
 **The software.** Give the version that you used:
 
-> Boquet, Antoine. *libmorpheus*. Version 0.9.1, 2026. https://github.com/defense-humanites/libmorpheus.
+> Boquet, Antoine. *libmorpheus*. Version 0.10.0, 2026. https://github.com/defense-humanites/libmorpheus.
 
 ```bibtex
 @software{libmorpheus,
   author  = {Boquet, Antoine},
   title   = {libmorpheus},
-  version = {0.9.1},
+  version = {0.10.0},
   date    = {2026-12-22},
   url     = {https://github.com/defense-humanites/libmorpheus},
 }

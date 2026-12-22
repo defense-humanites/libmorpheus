@@ -156,7 +156,7 @@ morpheus_generation_result_free(forms);
 
 - A **dialect filter** keeps the forms of the dialect, and those that belong to none in particular, which are most of them. Latin forms belong to none, and a dialect filter keeps them all.
 - A **gender, case, voice, dialect, or region** is a mask, and a form matches when it shares one of its values: the middle also returns the medio-passive forms, and the medio-passive returns the middle and the passive ones too.
-- A form that several readings share comes once for each.
+- A form that several readings share comes once for each. The same reading may also come several times, in other dialects or in the same ones: γράψα, without augment, is epic by one rule, and Homeric and Ionic by another. To list a paradigm, unite them.
 - The duals come with the rest, unless you leave them out or filter by number. Asking for the dual while leaving the duals out is an invalid argument.
 - An unknown lemma gives an empty result, as does a request whose filters match no form.
 

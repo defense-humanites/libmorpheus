@@ -14,28 +14,39 @@ A new version may correct an analysis, and so change your results without an err
 Ask for an exact version, so that your results change only when you decide it.:in[python node]{ Then acquire the native library that this version declares:}:in[c]{ Extract its archive in a new directory:}
 
 ```sh [python]
-pip install libmorpheus==0.7.1
-libmorpheus-native --output morpheus-native-0.9.1
+pip install libmorpheus==0.8.0
+libmorpheus-native --output morpheus-native-0.10.0
 ```
 
 ```sh [node]
-npm install --save-exact @libmorpheus/node@0.7.1
-npx libmorpheus-native --output morpheus-native-0.9.1
+npm install --save-exact @libmorpheus/node@0.8.0
+npx libmorpheus-native --output morpheus-native-0.10.0
 ```
 
 ```sh [wasm]
-npm install --save-exact @libmorpheus/wasm@0.6.1
+npm install --save-exact @libmorpheus/wasm@0.7.0
 ```
 
 ```sh [c]
 # As in Getting started, with the archive of the new release
-mkdir morpheus-native-0.9.1
-tar -xzf libmorpheus-0.9.1-Linux-x86_64-glibc.tar.gz \
-  --strip-components=1 -C morpheus-native-0.9.1
+mkdir morpheus-native-0.10.0
+tar -xzf libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz \
+  --strip-components=1 -C morpheus-native-0.10.0
 ```
 
 - **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library works with the new one without being compiled again, as long as the ABI is the same. But one linked with `-rpath`, as [Install and link](/c/install-and-link#with-pkg-config) does, looks in the directory that it was given: put the new library there, in place of the old one, or link the program again.}
 - **The data.** Those that you have still work, but if you acquired them before 0.9.0, **acquire them again** to have their [corrections](/guide/stem-data#corrections), in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
+
+## From 0.9.1 to 0.10.0
+
+Native 0.10.0 comes with Python 0.8.0, Node.js 0.8.0, and WebAssembly 0.7.0. The data do not change. Greek is analyzed about three times as fast, Latin nearly twice, and generating the paradigms of many Greek lemmas takes a little less than half the time. The results change where dialects count:
+
+- **Generation by dialect** no longer misses forms. With Ionic, there was no ἔχον or γράψα without augment, which came as epic alone. Such a form now comes again, in its other dialects, without a filter too: καταβάλλω had 6,605 records, and has 6,673. If you count or list the forms of a lemma, unite those that differ by their dialects alone. No form disappears.
+- **The exhaustive option** gives every form of the default again. It had lost some, as the Ionic ἐνεικέατο of φέρω.
+- **The dialects of some Greek analyses** are corrected: ἐπανίσταται and other compounds of several preverbs are no longer Ionic, and κατελεῖν, under καθαιρέω, is Ionic where it was of every dialect. Of 63,492 forms of the treebanks, 440 change, in their dialects or in the flag `unaspirated-preverb`. No analysis is added or lost, unless you give an option of dialect: `attic` no longer lets a few Ionic readings through, as one of ἀπαντήσει.
+- **In Latin**, leaving out the variants of a preverb no longer changes the flag `no-comparison` of the other forms.
+
+:in[node]{`libmorpheus-setup --dataset perseids` takes `--with-gener`, for the index of Latin.}:in[wasm]{The package has the names of the codes, in [`@libmorpheus/wasm/names`](/wasm/module-and-data#names-for-the-codes). If you copied `names.mjs` from this site, import it from there.}
 
 ## From 0.9.0 to 0.9.1
 

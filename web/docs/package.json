@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "documents": {
-    "native": "0.9.1",
+    "native": "0.10.0",
     "abi": 2,
-    "python": "0.7.1"
+    "python": "0.8.0"
   },
   "scripts": {
     "sync": "node scripts/sync.mjs",
@@ -22,8 +22,8 @@
     "@fontsource/instrument-serif": "5.3.1",
     "@humanities/greek-conversion": "1.0.0",
     "@libmorpheus/data": "0.5.0",
-    "@libmorpheus/node": "0.7.1",
-    "@libmorpheus/wasm": "0.6.1",
+    "@libmorpheus/node": "0.8.0",
+    "@libmorpheus/wasm": "0.7.0",
     "markdown-it-container": "4.0.0",
     "markdown-it-deflist": "3.0.0",
     "vitepress": "1.6.4",

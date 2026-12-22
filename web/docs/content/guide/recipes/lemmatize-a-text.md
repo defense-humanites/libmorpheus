@@ -179,7 +179,7 @@ Keep a list of the words without analysis: they are mostly proper nouns and rare
 
 ## A long text
 
-The same words come back often in a text: keep the lemmas of those already analyzed, in a dictionary. A word takes 0.2 to 0.5 ms, according to the computer, so that a text of 100,000 words, with a quarter of them distinct, takes five to fifteen seconds in one context. [Contexts and threads](/guide/contexts) shows how to divide the work.
+The same words come back often in a text: keep the lemmas of those already analyzed, in a dictionary. A word takes 0.1 to 0.2 ms, according to the computer, so that a text of 100,000 words, with a quarter of them distinct, takes two to five seconds in one context. [Contexts and threads](/guide/contexts) shows how to divide the work.
 
 ## Latin
 
