@@ -35,7 +35,7 @@ the corpus.
 
 - **A short made-up Latin word no longer keeps the analyzer busy for seconds, or
   minutes.** `iuiuiuiuiuiuiuiunnnnnnnnnnnn`, 28 bytes, took 3 seconds, and one
-  of 59 bytes more than eight minutes, during which nothing could stop it;
+  of 59 bytes several minutes, during which nothing could stop it;
   `morpheus_scan()` reads each word of a verse in the same way. The limit that
   0.7.0 set (#142) was on the *i* read as *j* alone, while the other spellings
   still multiplied. No more than 1,000 spellings of a word are now tried. A word
