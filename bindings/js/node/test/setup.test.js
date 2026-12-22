@@ -43,6 +43,28 @@ test("combined setup returns resolved runtime paths", async () => {
   });
 });
 
+test("combined setup prepares the Latin index of Perseids", async () => {
+  let acquired;
+  await setupMorpheusWithDependencies(
+    { ...parseMorpheusSetupArgs(["--dataset", "perseids", "--with-gener"]), dataOutput: "fixture-data" },
+    {
+      pathExists: async () => false,
+      remove: async () => assert.fail("unexpected rollback"),
+      acquireNative: async () => nativeReceipt(),
+      acquireData: async (options) => {
+        acquired = options;
+        return { dataset: "perseids" };
+      },
+    },
+  );
+  assert.deepEqual(acquired, {
+    dataset: "perseids",
+    output: resolve("fixture-data"),
+    withGener: true,
+    corrections: true,
+  });
+});
+
 test("combined setup rolls back native acquisition when data fails", async () => {
   const removed = [];
   await assert.rejects(

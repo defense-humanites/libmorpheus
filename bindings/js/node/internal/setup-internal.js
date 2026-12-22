@@ -16,9 +16,6 @@ export async function setupMorpheusWithDependencies(options, dependencies) {
   if (options.dataset !== "alpheios" && options.dataset !== "perseids") {
     throw new TypeError(`unsupported dataset: ${options.dataset}`);
   }
-  if (options.withGener && options.dataset !== "alpheios") {
-    throw new TypeError("--with-gener is supported only with the Alpheios dataset");
-  }
   const nativeOutput = nonEmptyPath(options.nativeOutput ?? "./morpheus-native", "nativeOutput");
   const dataOutput = nonEmptyPath(options.dataOutput ?? "./morpheus-data", "dataOutput");
   if (containsPath(nativeOutput, dataOutput) || containsPath(dataOutput, nativeOutput)) {
