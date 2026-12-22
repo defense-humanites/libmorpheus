@@ -31,6 +31,10 @@ On Alpine, the library is built and tested at each release, but not published. [
 
 The files compiled for Linux x86-64 need the GNU C library (glibc): 2.14 or later for the shared library, and 2.34 or later for the addon of the Node.js package and for `cruncher`, so that Debian 12, Ubuntu 22.04, and later systems run everything.
 
+::: warning Linux x86-64: a processor with AVX2
+The library published for Linux x86-64, up to 0.9.0, stops with an “Illegal instruction” on a processor without AVX2: those of Intel before 2013, some later Pentium and Celeron, and some virtual machines. `grep -c avx2 /proc/cpuinfo` prints 0 there. [Build it from source](/c/building) on the machine, or take the WebAssembly package, until [the next release](https://github.com/defense-humanites/libmorpheus/issues/242).
+:::
+
 ## Windows
 
 There is no native library for Windows. The one for Linux works in the [Windows Subsystem for Linux](https://learn.microsoft.com/windows/wsl/) (WSL 2), and the Python and Node.js packages with it. Follow [Getting started](/guide/getting-started) in a Linux terminal, with two precautions:

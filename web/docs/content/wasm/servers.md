@@ -25,7 +25,11 @@ deno run -A jsr:@libmorpheus/data --dataset alpheios --subset runtime \
 ```js [wasm] no-run
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
+import {
+  createMorpheus,
+  MorpheusLanguage,
+  MorpheusStatus,
+} from "@libmorpheus/wasm";
 
 const root = new URL("./greek-data/", import.meta.url);
 const read = (path) => readFile(new URL(path, root));
@@ -38,23 +42,27 @@ const entries = await Promise.all(
 const stemlib = morpheus.writeStemlib(entries);
 const greek = morpheus.open({ stemlib, language: MorpheusLanguage.Greek });
 
+// What is wrong in the request, and not in the service
+const { InvalidArgument, InputTooLong } = MorpheusStatus;
+
 createServer((request, response) => {
-  const { searchParams } = new URL(request.url, "http://localhost");
+  const query = new URLSearchParams(request.url.split("?")[1]);
   response.setHeader("Content-Type", "application/json");
   try {
-    const analyses = greek.analyze(searchParams.get("form") ?? "");
+    const analyses = greek.analyze(query.get("form") ?? "");
     // JSON writes a Uint8Array as an object: give the flags as an array
     response.end(JSON.stringify(
       analyses.map((a) => ({ ...a, morphFlags: [...a.morphFlags] })),
     ));
   } catch (error) {
-    response.statusCode = 400;
+    const refused = [InvalidArgument, InputTooLong].includes(error.status);
+    response.statusCode = refused ? 400 : 500;
     response.end(JSON.stringify({ error: error.message }));
   }
 }).listen(8000);
 ```
 
-A call is synchronous: two requests cannot meet inside a context, and no queue is needed. The service returns the codes of the analyses: [Values and codes](/reference/values) lists them, and [Morphology flags](/reference/morphology-flags) says how the flags are stored. In an address, encode the form with `encodeURIComponent()`: the `+` of a diaeresis would otherwise become a space.
+A form that is empty or too long is refused, with the code 400; anything else that fails is an error of the service, 500. A call is synchronous: two requests cannot meet inside a context, and no queue is needed. The service returns the codes of the analyses: [Values and codes](/reference/values) lists them, and [Morphology flags](/reference/morphology-flags) says how the flags are stored. In an address, encode the form with `encodeURIComponent()`: the `+` of a diaeresis would otherwise become a space.
 
 ## Several cores
 
@@ -98,12 +106,16 @@ const stemlib = morpheus.writeStemlib(
 const greek = morpheus.open({ stemlib, language: MorpheusLanguage.Greek });
 
 parentPort.on("message", ({ id, form }) => {
-  const analyses = greek.analyze(form);
-  parentPort.postMessage({ id, analyses });
+  try {
+    parentPort.postMessage({ id, analyses: greek.analyze(form) });
+  } catch (error) {
+    // Left alone, it would end the worker, and the program with it
+    parentPort.postMessage({ id, error: error.message });
+  }
 });
 ```
 
-Give each worker its share of the forms, with `workers[i].postMessage({ id, form })`, and hear its answers with `workers[i].on("message", …)`. [Performance](/guide/performance#what-the-first-call-costs) gives the memory that each instance takes.
+Give each worker its share of the forms, with `workers[i].postMessage({ id, form })`, and hear its answers with `workers[i].on("message", …)`: each has the `id` of its form, and its `analyses`, or an `error`. [Performance](/guide/performance#what-the-first-call-costs) gives the memory that each instance takes.
 
 ## Deno
 

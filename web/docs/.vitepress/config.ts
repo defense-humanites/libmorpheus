@@ -7,7 +7,7 @@ import { defineConfig, type DefaultTheme, type HeadConfig } from "vitepress";
 import { CODE_THEMES } from "./code-theme.ts";
 import { VARIANTS } from "./languages.ts";
 import { readPage, writeLlms } from "./llms.ts";
-import { GROUPS, PROJECT, REPOSITORY } from "./sidebar.ts";
+import { GROUPS, LANGUAGES_LABEL, PROJECT, REPOSITORY } from "./sidebar.ts";
 import { snippets, withoutC } from "./snippets.ts";
 import { VERSIONS } from "../scripts/versions.mjs";
 
@@ -91,16 +91,25 @@ async function writeSections(outDir: string): Promise<void> {
   }
 }
 
+const entry = async (path: string): Promise<DefaultTheme.SidebarItem> => ({
+  text: (await readPage(SRC, path)).title,
+  link: `/${path}`,
+});
+
 async function sidebar(): Promise<DefaultTheme.SidebarItem[]> {
-  const groups = await Promise.all(GROUPS.map(async ({ label, collapsed, pages }) => ({
-    text: label,
-    collapsed: collapsed ?? false,
-    items: await Promise.all(pages.map(async (path) => ({
-      text: (await readPage(SRC, path)).title,
-      link: `/${path}`,
-    }))),
-  })));
-  return [...groups, {
+  const items: DefaultTheme.SidebarItem[] = [];
+  const languages: DefaultTheme.SidebarItem[] = [];
+  for (const { label, pages, variant } of GROUPS) {
+    const entries = await Promise.all(pages.map(entry));
+    if (variant === undefined) {
+      items.push({ text: label, collapsed: false, items: entries });
+      continue;
+    }
+    if (languages.length === 0) items.push({ text: LANGUAGES_LABEL, collapsed: false, items: languages });
+    // A language with one page is this page; the others open on theirs.
+    languages.push(...entries.length === 1 ? entries : [{ text: label, collapsed: true, items: entries }]);
+  }
+  return [...items, {
     text: "Project",
     collapsed: true,
     items: PROJECT.map(([text, path]) => ({
@@ -110,6 +119,12 @@ async function sidebar(): Promise<DefaultTheme.SidebarItem[]> {
       rel: "noopener",
     })),
   }];
+}
+
+/** The titles of the pages, for the links to the previous and the next. */
+async function titles(): Promise<Record<string, string>> {
+  const pages = GROUPS.flatMap(({ pages }) => pages);
+  return Object.fromEntries(await Promise.all(pages.map(async (path) => [path, (await readPage(SRC, path)).title])));
 }
 
 export default async () =>
@@ -196,8 +211,16 @@ export default async () =>
       siteTitle: false,
       nav: [
         { text: "Guide", link: "/guide/getting-started", activeMatch: "^/guide/" },
-        { text: "C library", link: "/c/install-and-link", activeMatch: "^/c/" },
-        { text: "WebAssembly", link: "/wasm/module-and-data", activeMatch: "^/wasm/" },
+        {
+          text: "Languages",
+          activeMatch: "^/(c|wasm|packages)/",
+          items: [
+            { text: "Python", link: "/packages/python" },
+            { text: "Node.js", link: "/packages/node" },
+            { text: "WebAssembly", link: "/wasm/module-and-data", activeMatch: "^/wasm/" },
+            { text: "C library", link: "/c/install-and-link", activeMatch: "^/c/" },
+          ],
+        },
         { text: "Reference", link: "/reference/functions", activeMatch: "^/reference/" },
         {
           text: VERSIONS.native,
@@ -210,7 +233,9 @@ export default async () =>
       ],
       sidebar: await sidebar(),
       outline: { level: [2, 3], label: "On this page" },
-      docFooter: { prev: "Previous", next: "Next" },
+      // `Pager.vue` has the links to the previous and the next pages.
+      docFooter: { prev: false, next: false },
+      titles: await titles(),
       socialLinks: [
         { icon: "github", link: REPOSITORY, ariaLabel: "Source on GitHub" },
         { icon: "pypi", link: "https://pypi.org/project/libmorpheus/", ariaLabel: "PyPI" },
@@ -220,7 +245,8 @@ export default async () =>
         provider: "local",
         options: {
           _render: (source, env, md) => {
-            const inC = env.relativePath.startsWith("c/");
+            // The table of the values gives the constants of C beside the others.
+            const inC = env.relativePath.startsWith("c/") || env.relativePath === "reference/values.md";
             const html = md.render(inC ? source : withoutC(source), env);
             if (env.frontmatter?.search === false) return "";
             // The words of readers that the page does not use, for the search
