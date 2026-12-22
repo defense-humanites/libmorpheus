@@ -9,6 +9,13 @@ the corpus.
 
 ## [Unreleased]
 
+### Changed
+
+- Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
+  (`docs/release-python-0.8.0.md`) declare native release 0.10.0 instead of 0.9.1,
+  and so are faster and have its corrections of dialects and paradigms. C ABI 2 and
+  `@libmorpheus/data` 0.5.0 do not change.
+
 ### Fixed
 
 - From Node.js binding 0.8.0, `libmorpheus-setup --dataset perseids --with-gener`,
