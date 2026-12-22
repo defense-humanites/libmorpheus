@@ -51,7 +51,7 @@ jobs:
       qualified-run: ${{ steps.activity.outputs.qualified-run }}
     steps:
       - name: Check out the search for an earlier qualification
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Decide whether platform qualification is required
@@ -60,11 +60,14 @@ jobs:
         with:
           script: |
             // A release tag publishes what an earlier run built and tested, as
-            // long as nothing that it contains has changed since.
-            if (context.ref.startsWith('refs/tags/')) {
+            // long as nothing that it contains has changed since. A dispatch makes
+            // the same search and builds whatever it finds: a fault of the search
+            // must show before the tag.
+            const tagged = context.ref.startsWith('refs/tags/')
+            if (tagged || context.eventName === 'workflow_dispatch') {
               const find = require('./.github/scripts/qualified-run.cjs')
               const run = await find({ github, context, core, sha: context.sha })
-              if (run !== undefined) {
+              if (tagged && run !== undefined) {
                 core.setOutput('qualified-run', String(run.id))
                 core.setOutput('package-artifacts', 'false')
                 core.setOutput('run-platforms', 'false')
