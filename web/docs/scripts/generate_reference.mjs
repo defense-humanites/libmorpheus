@@ -93,7 +93,7 @@ const GROUPS = [
     "A mask: the two combined values have a name of their own, which replaces those of their parts. `deponent` is not the mark of a deponent verb: *loquitur* is `passive`, and γίγνομαι `medio-passive`. A few Latin forms have it, such as the perfect participle *hortatus*.", ["voices", "voices"]],
   ["Degree", "DEGREE", "Degree", "MorpheusDegree", "One value, for adjectives and adverbs.", ["degree", "degree"]],
   ["Dialect", "DIALECT", "Dialect", "MorpheusDialect",
-    "A mask. No dialect means no restriction, not an unknown one. `epic` is `homeric` and `non-homeric-epic` together, and replaces them.", ["dialects", "dialects"]],
+    "A mask. No dialect means no restriction, not an unknown one. `epic` is `homeric` and `non-homeric-epic` together, and replaces them. `lesbian`, the Aeolic of Lesbos, is on very few words of the data: look for `aeolic` too. Two values are no dialects: `paradigm` marks a form that the tables give for the sake of a paradigm, such as the uncontracted τιμάω, and `prose` a few stems and endings of prose alone.", ["dialects", "dialects"]],
   ["Region", "REGION", "GeographicRegion", "MorpheusGeographicRegion",
     "A mask, for the few forms that the stem library assigns to a region.", ["geographic_regions", "geographicRegions"]],
 ];
@@ -169,12 +169,34 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
     HQ_DICTIONARY: "Uses the optional HQ dictionary, which no acquired dataset holds",
   };
   const optionKeys = keysOf("OPTION").filter((key) => !/^DIALECT_(SHIFT|MASK)$/.test(key));
-  page.push(`## Analysis options {#options}\n\nBits that combine with \`|\`, described in [Analysis options](/guide/analysis-options).\n\n| Effect | Constant |\n| --- | --- |\n${
+  page.push(`## Analysis options {#options}\n\nBits that combine with \`|\`, described in [Analysis options](/guide/analysis-options).\n\n| Effect | Code | Constant |\n| --- | ---: | --- |\n${
     optionKeys.map((key) => {
-      const { python, node, name } = constantCell(values, enums, declarations, options, key, "OPTION");
+      const { value, python, node, name } = constantCell(values, enums, declarations, options, key, "OPTION");
       const effect = effects[key] ?? `Restricts to the \`${dashed(key.slice(8))}\` dialect`;
       if (effect.includes("undefined")) throw new Error(key);
-      return `| ${effect} | :n[${python} / ${node} / ${node} / ${name}] |`;
+      return `| ${effect} | ${value} | :n[${python} / ${node} / ${node} / ${name}] |`;
+    }).join("\n")
+  }\n`);
+
+  // The flags of generation are fields of its options, but bits in C.
+  const generationFlags = {
+    EXCLUDE_DUALS: "Leaves out the duals",
+    EXCLUDE_PREVERB_VARIANTS: "Leaves out the variants of the preverb of a compound",
+    EXHAUSTIVE: "Returns all that analysis recognizes",
+  };
+  const generationKeys = [...values.keys()].filter((name) =>
+    /^MORPHEUS_GENERATION_E/.test(name)
+  ).map((name) => name.slice("MORPHEUS_GENERATION_".length));
+  const wasmTypes = await read("bindings/js/wasm/index.d.ts");
+  page.push(`## Generation options {#generation-options}\n\nFields of the options of [generation](/guide/generation), beside its filters; in C, bits of the field \`flags\`.\n\n| Effect | Code in C | Name |\n| --- | ---: | --- |\n${
+    generationKeys.map((key) => {
+      const python = key.toLowerCase();
+      const js = camel(key);
+      if (generationFlags[key] === undefined) throw new Error(`no effect for ${key}`);
+      if (!types.includes(`    ${python}: bool`)) throw new Error(`Python: no ${python}`);
+      if (!declarations.includes(`${js}?: boolean`)) throw new Error(`Node.js: no ${js}`);
+      if (!wasmTypes.includes(`${js}?: boolean`)) throw new Error(`WebAssembly: no ${js}`);
+      return `| ${generationFlags[key]} | ${values.get(`MORPHEUS_GENERATION_${key}`)} | :n[${python} / ${js} / MORPHEUS_GENERATION_${key}] |`;
     }).join("\n")
   }\n`);
 
@@ -445,12 +467,20 @@ ${
   }
 \`\`\`
 
-The macros of the truncated fields begin with \`MORPHEUS_TRUNCATED_\`, and those of the generation flags are \`MORPHEUS_GENERATION_EXCLUDE_DUALS\` and \`MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS\`.
+## Truncated fields
+
+The bits of the mask that the \`…_truncated_fields()\` functions return:
+
+\`\`\`c
+${[...constants(header)].filter(([name]) => name.startsWith("MORPHEUS_TRUNCATED_")).map(([name, value]) => `#define ${name} ${value}u`).join("\n")}
+\`\`\`
+
+The flags of generation are in [Values and codes](/reference/values#generation-options).
 `);
   const scansion = (name) => header.match(new RegExp(`typedef enum \\{\\n(?:(?!\\n\\})[\\s\\S])*\\n\\} ${name};`))[0];
   out.push(`## Constants of scansion
 
-These belong to \`morpheus_scan()\`, which only the C library has for now.
+These belong to \`morpheus_scan()\`, which [Scansion](/guide/scansion) presents.
 
 \`\`\`c
 ${

@@ -106,6 +106,8 @@ struct morpheus_runtime_context {
 	int analysis_irregular_buffers_initialized;
 	int analysis_crasis_disabled;
 	int analysis_quick_enabled;
+	/* The spellings tried so far of the word being analyzed. */
+	int analysis_spellings_tried;
 	Dialect analysis_wanted_dialects;
 	int analysis_wanted_dialects_initialized;
 	int analysis_total_analyses;

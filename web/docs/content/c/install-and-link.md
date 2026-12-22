@@ -8,6 +8,8 @@ description: "Install the C library from a release archive, link a program with 
 
 The C library is what every package calls: a shared library with a small interface, `<morpheus/morpheus.h>`, which hides the rest. This section is for the programs that call it directly, in C, in C++, or in a language that has no package yet, for which [Writing a binding](/c/writing-a-binding) goes further.
 
+If you followed [Getting started](/guide/getting-started), you have the library and the data: go to [the program](#a-complete-program).
+
 ## Release archives
 
 Each native release has an archive for three platforms, with its SHA-256 digest beside it:
@@ -50,35 +52,9 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
   --output ./morpheus-data
 ```
 
-## With CMake
-
-```cmake
-cmake_minimum_required(VERSION 3.25)
-project(analyze C)
-
-find_package(Morpheus 0.6 CONFIG REQUIRED)
-add_executable(analyze analyze.c)
-target_link_libraries(analyze PRIVATE Morpheus::morpheus)
-```
-
-```sh
-cmake -B build -DCMAKE_PREFIX_PATH="$PWD/morpheus-native"
-cmake --build build
-```
-
-## With pkg-config
-
-```sh
-export PKG_CONFIG_PATH="$PWD/morpheus-native/lib/pkgconfig"
-cc analyze.c -o analyze $(pkg-config --cflags --libs libmorpheus) \
-  -Wl,-rpath,"$PWD/morpheus-native/lib"
-```
-
-`-rpath` tells the program where the library is when it runs. Without it, the system must find it, through `LD_LIBRARY_PATH` on Linux or an installation in a standard directory.
-
 ## A complete program
 
-This program analyzes the forms given on its command line, or ἄνθρωπος, and shows the errors:
+Save this program as `forms.c`, beside `morpheus-native` and `morpheus-data`. It analyzes the forms given on its command line, or ἄνθρωπος, and shows the errors:
 
 ```c
 #include <morpheus/morpheus.h>
@@ -128,4 +104,40 @@ int main(int argc, char **argv) {
 // → a)/nqrwpos: a)/nqrwpos (a)nqrwp-os)
 ```
 
-The next pages explain what it relies on: [who frees what](/c/memory-and-ownership), and [the records](/c/records-and-abi). The [C API](/c/api) has every function. From C++, include the same header: its functions have C linkage.
+It opens the context with `morpheus_open()`, which takes a structure. `morpheus_open_path()`, as in Getting started, does the same from a path and its length: take either.
+
+## With CMake
+
+```cmake
+cmake_minimum_required(VERSION 3.25)
+project(forms C)
+
+find_package(Morpheus 0.9 CONFIG REQUIRED)
+add_executable(forms forms.c)
+target_link_libraries(forms PRIVATE Morpheus::morpheus)
+```
+
+```sh
+cmake -B build -DCMAKE_PREFIX_PATH="$PWD/morpheus-native"
+cmake --build build
+./build/forms
+```
+
+## With pkg-config
+
+```sh
+export PKG_CONFIG_PATH="$PWD/morpheus-native/lib/pkgconfig"
+cc forms.c -o forms $(pkg-config --cflags --libs libmorpheus) \
+  -Wl,-rpath,"$PWD/morpheus-native/lib"
+./forms 'lu/w' 'e)/lusa'
+```
+
+`-rpath` tells the program where the library is when it runs. Without it, the system must find it, through `LD_LIBRARY_PATH` on Linux or an installation in a standard directory.
+
+## Where the program finds its data
+
+The path of the stem library, `morpheus-data` here, is relative to the directory from which the program is run, and not to that of the program: from elsewhere, `morpheus_open()` gives `MORPHEUS_STEMLIB_ERROR`, “stemlib is unavailable or incomplete”. An application gives an absolute path, from its configuration. The library resolves the path once, as it opens: a program can change its directory afterwards.
+
+## Going on
+
+The next pages explain what the program relies on: [who frees what](/c/memory-and-ownership), and [the records](/c/records-and-abi). The [C API](/c/api) has every function. From C++, include the same header: its functions have C linkage.

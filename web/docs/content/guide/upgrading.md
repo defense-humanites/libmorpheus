@@ -34,7 +34,7 @@ tar -xzf libmorpheus-0.9.0-Linux-x86_64-glibc.tar.gz \
   --strip-components=1 -C morpheus-native-0.9.0
 ```
 
-- **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library takes the new one without being compiled again, as long as the ABI is the same.}
+- **The library.**:in[python node]{ Upgrading the package does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library works with the new one without being compiled again, as long as the ABI is the same. But one linked with `-rpath`, as [Install and link](/c/install-and-link#with-pkg-config) does, looks in the directory that it was given: put the new library there, in place of the old one, or link the program again.}
 - **The data.** Those that you have still work, but **acquire them again** to have their [corrections](/guide/stem-data#corrections), which are new in this version, in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
 
 ## From 0.8.0 to 0.9.0
@@ -76,7 +76,7 @@ The [changelog](https://github.com/defense-humanites/libmorpheus/blob/main/CHANG
 
 ## Compare your results
 
-Before you upgrade, save the analyses of words that matter to you, some hundreds taken from your texts, with the results that you have checked by hand. Compare sets of readings, and not lists: the order of the analyses, and how many differ by a quantity alone, mean nothing.
+Before you upgrade, save the analyses of words that matter to you, some hundreds taken from your texts, with the results that you have checked by hand. :in[c]{The programs below are in Python: in C, write the readings to a file, one on each line, sort it, and compare the two files with `diff`. }Compare sets of readings, and not lists: the order of the analyses, and how many differ by a quantity alone, mean nothing.
 
 ```python
 import json

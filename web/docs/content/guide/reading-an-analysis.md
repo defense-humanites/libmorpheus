@@ -195,7 +195,7 @@ Read them with two reservations. They come from the marks that the stem library 
 
 ## Flags
 
-The flags tell the rest: that the form has its augment or lacks it, that its preverb is elided, that it ends in a movable ν. They matter most when you filter analyses: in Attic prose, an analysis that is `unaugmented` is seldom the right one.
+The flags tell the rest: that the form has its augment or lacks it, that its preverb is elided, that it ends in a [movable ν](/guide/glossary#movable-nu). They matter most when you filter analyses: in Attic prose, an analysis that is `unaugmented` is seldom the right one.
 
 ```python
 from libmorpheus import has_morph_flag

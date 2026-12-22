@@ -9,7 +9,7 @@ from C++.
 
 ## Versioning
 
-The current project version is 0.9.0, the SONAME major is 1, and
+The current project version is 0.9.1, the SONAME major is 1, and
 `MORPHEUS_ABI_VERSION` is 2. Version 0.4.0 adds opt-in, non-installed stemlib
 production and qualification infrastructure: the public C declarations and
 symbol set remain identical to 0.3.2. The generation surface remains
@@ -107,6 +107,13 @@ standard error, as `cruncher` always printed them.
 
 Analysis inputs are explicit-length byte sequences. They need not end in NUL,
 but an embedded NUL is invalid.
+
+A Latin word is read in several spellings: *u* as *v*, *i* as *j*, without its
+enclitic. No more than 1,000 are tried, and a word that reaches this limit keeps
+the analyses found so far, usually none, with `MORPHEUS_OK`: nothing tells it
+from an unknown word. The real words tried that have an analysis stay ten times
+below it. It bounds the time that a made-up word can take, to less than a second;
+a text of such words for `morpheus_scan()` can still take half a minute.
 
 ## Greek lemma generation
 

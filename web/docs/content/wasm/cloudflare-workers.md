@@ -40,8 +40,15 @@ node make-stemlib.mjs
 // src/worker.mjs
 import factory from "@libmorpheus/wasm/module";
 import wasmModule from "@libmorpheus/wasm/morpheus.wasm";
-import { createMorpheus, MorpheusLanguage } from "@libmorpheus/wasm";
+import {
+  createMorpheus,
+  MorpheusLanguage,
+  MorpheusStatus,
+} from "@libmorpheus/wasm";
 import { entries } from "./stemlib.mjs"; // [[path, ArrayBuffer], …]
+
+// What is wrong in the request, and not in the service
+const { InvalidArgument, InputTooLong } = MorpheusStatus;
 
 let ready;
 
@@ -58,7 +65,20 @@ export default {
     ready ??= open();
     const latin = await ready;
     const form = new URL(request.url).searchParams.get("form") ?? "";
-    return Response.json(latin.analyze(form));
+    try {
+      const analyses = latin.analyze(form);
+      // JSON writes a Uint8Array as an object: give the flags as an array
+      return Response.json(
+        analyses.map((a) => ({ ...a, morphFlags: [...a.morphFlags] })),
+      );
+    } catch (error) {
+      const refused = [InvalidArgument, InputTooLong]
+        .includes(error.status);
+      return Response.json(
+        { error: error.message },
+        { status: refused ? 400 : 500 },
+      );
+    }
   },
 };
 ```
