@@ -308,15 +308,16 @@ more of the preverb variants; and, on an exhaustive request, all the rest
 records instead of 180,521, under the same 106,590 keys; 18,735 of the prepared
 records have the key `other_rule`.
 
-Over the lemmas of the index, and the 18,962 other names of the list of compounds:
+Over the lemmas of the index, without its 509 reserved keys, and the 18,963 other
+names of the list of compounds:
 
 | Forms | Before | Default | Exhaustive |
 | --- | ---: | ---: | ---: |
-| Lemmas | 23.1 million | 28.0 million | 37.4 million |
-| Compounds | 56.4 million | 83.2 million | 150.6 million |
+| Lemmas | 23.1 million | 26.6 million | 34.7 million |
+| Compounds | 56.4 million | 83.4 million | 150.6 million |
 
 No request for these names fails. The largest results are the compounds of
-κρεμάννυμι: 50,003 records by default, and 61,233 at most, under the limit of
+κρεμάννυμι: 50,039 records by default, and 61,233 at most, under the limit of
 65,536. A few rarer sets of preverbs go over it by an exhaustive request (πρός and
 ἐν with κρεμάννυμι). In one session, a lemma takes 0.07 ms by default at the
 median and 16 ms at the 99th percentile, and a compound 27 ms and 157 ms. On the

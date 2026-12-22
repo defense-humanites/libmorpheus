@@ -64,6 +64,16 @@ EXHAUSTIVE = {
 # Verbs with a form of agreeing dialects beside a mixed one, or one of other
 # dialects, of the same reading: e)neike/ato, a)/xqen, gra^ye/ato.
 SEVERAL_DIALECTS = 'fe/rw a)/gw gra/fw au)da/zomai dakru/w kaqi/hmi katade/w'.split()
+# Forms that two variants give in different dialects, the first of them epic,
+# and that a request for Ionic must find: lemma, form, a flag of the form.
+IN_IONIC = [
+    ('e)/xw', 'e)/xon', 'unaugmented'),
+    ('gra/fw', 'gra^/ya', 'unaugmented'),
+    ('ba/llw', 'beblh/kein', 'unaugmented'),
+]
+# A verb whose variants give forms without a dialect after others with one, and
+# the same forms many times: a Doric form, and how many records come in all.
+NEUTRAL = ('a)norqo/w', 'h)nw/rqoun', 2075)
 # Spellings that analysis tolerates, and that no request returns.
 TOLERATED = {'tis': 'ti/na tou= tw=|', 'su=kon': 'cu=kon', 'proei=pon': 'prou)i=pon'}
 COMPOUNDS = 'a)podi/dwmi sumba/llw sunepiti/qhmi proba/llw'.split()
@@ -141,6 +151,19 @@ with m.Library(library_path) as library, library.context(root, m.Language.GREEK)
             for dialect in given.get(reading(form), ()):
                 wanted &= ~dialect
             check(not wanted, f'the exhaustive {lemma} lacks {form.surface} in the dialects {wanted:#x}')
+
+    for lemma, surface, flag in IN_IONIC:
+        for request in m.GenerationOptions(), EVERYTHING:
+            options = m.GenerationOptions(dialect=m.Dialect.IONIC, exhaustive=request.exhaustive)
+            check(any(form.surface == surface and flag in form.morph_flags
+                      for form in context.generate(lemma, options)),
+                  f'{lemma} does not give {surface} in Ionic (exhaustive: {request.exhaustive})')
+
+    lemma, surface, count = NEUTRAL
+    doric = context.generate(lemma, m.GenerationOptions(dialect=m.Dialect.DORIC))
+    check(any(form.surface == surface for form in doric), f'{lemma} does not give {surface} in Doric')
+    records = len(context.generate_raw(lemma))
+    check(records == count, f'{lemma} has {records} records, not {count}')
 
     names = []
     with open(source / 'stemlib/Greek/stemsrc/lemlist', encoding='latin-1') as lines:
