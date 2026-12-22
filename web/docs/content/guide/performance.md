@@ -21,6 +21,19 @@ Words a second, warm, on the same computer with an Apple Silicon processor of 12
 
 **The rows are of different versions, and do not compare the languages.** The last two were measured before 0.10.0, which made the analysis of Greek about three times as fast, in every package. Even between two runs of one version, a few percent are noise. On a small Linux server, one context analyzes about 5,000 distinct forms of Greek texts a second.
 
+## Since the first release
+
+Native 0.10.0 analyzes Greek eight to eleven times as fast as 0.1.0, of August 2026, on the computer above, and five to six times as fast on a small Linux server. Words a second:
+
+| | 0.1.0 | 0.10.0 | Gain |
+| --- | ---: | ---: | ---: |
+| Apple Silicon, the 24 words, 1 context | 1,510 | 12,752 | × 8.4 |
+| Apple Silicon, the 24 words, 4 contexts | 3,522 | 38,348 | × 10.9 |
+| Linux server with 2 processors, Thucydides 1, 1 context | 1,019 | 5,908 | × 5.8 |
+| Linux server with 2 processors, Thucydides 1, 2 contexts | 1,829 | 11,208 | × 6.1 |
+
+The 22,581 distinct forms of Thucydides took 28 seconds on this server, and now take 5. Most of the gain comes from two versions, 0.4.6 and 0.10.0: to go from an older one, see [Upgrading](/guide/upgrading). The speed costs no analysis: with the same data, both versions leave the same number of these forms without one, 21.
+
 ## Generation
 
 The whole paradigm of two lemmas, with the native library 0.10.0 through Node.js, on the same computer:
@@ -58,4 +71,4 @@ A context that stays open pays this once. Its memory, measured on Linux with the
 
 ## Measure
 
-The [benchmarks](https://github.com/defense-humanites/libmorpheus/blob/main/docs/benchmarks.md) of the repository made these figures, and say how to run them on your machine. Their reports are kept, for each release, in [`bench/release-evidence`](https://github.com/defense-humanites/libmorpheus/tree/main/bench/release-evidence).
+The [benchmarks](https://github.com/defense-humanites/libmorpheus/blob/main/docs/benchmarks.md) of the repository made these figures, and say how to run them on your machine, and how to compare two versions on whole texts. Their reports are kept, for each release, in [`bench/release-evidence`](https://github.com/defense-humanites/libmorpheus/tree/main/bench/release-evidence).

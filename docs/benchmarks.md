@@ -86,6 +86,66 @@ preverb. To measure one, on the index that applications use, run
 `bench/compare.mjs` with
 `--generation-small 'lo/gos' --generation-maximal 'pari/sthmi'`.
 
+## Comparing releases on whole texts
+
+`compare.mjs` measures the build of its tree, on 24 words. To know what a user
+gains from one release to another, [`bench/compare-releases.py`](../bench/compare-releases.py)
+measures the published libraries, on the first books of the *Iliad* (4,519 words)
+and of Thucydides (22,307), and on the 22,581 distinct forms of all Thucydides:
+
+```sh
+npx --package @libmorpheus/data libmorpheus-data --dataset alpheios \
+  --output morpheus-data
+python3 bench/compare-releases.py --stemlib morpheus-data \
+  --releases 0.1.0,0.4.6,0.10.0 --rounds 5 --output comparison.json
+```
+
+It needs Python 3.11 or later, and nothing else. It downloads the archives of the
+releases for this Linux machine and checks them against their SHA-256 files; it
+downloads the texts from the Perseus Digital Library (CC BY-SA 4.0) at a pinned
+revision, and checks them against the digests that it holds. On macOS, or for a
+build that is not published, name an installation prefix:
+`--releases 0.10.0=/path/to/prefix`.
+
+- **Every release has the same words, the same stem library and the same calls.**
+  The script calls the C interface through `ctypes`: the functions that it uses
+  have not changed since 0.1.0, so no binding comes between. It reads the analyses
+  of no word, and only counts them. The words are converted to Beta Code before
+  the clock starts, and each context analyzes 300 of them first.
+- **Each measure has its own process, and the releases alternate**, so that a
+  slower moment of the machine touches them all. A row is the median of the
+  rounds; the report keeps every sample.
+- `cruncher -T` is timed as a whole, with its start.
+- `analyses` and `unanalyzed` tell whether the releases do the same work.
+
+The report from 0.1.0 to 0.10.0 is retained at
+[`bench/comparisons/comparison-0.1.0-0.10.0-linux-x86_64.json`](../bench/comparisons/comparison-0.1.0-0.10.0-linux-x86_64.json).
+It was made on 2026-12-22 on a virtual Linux server with two processors, five
+rounds, with the corrected Alpheios data of `@libmorpheus/data` 0.5.0. Words per second:
+
+| | 0.1.0 | 0.4.6 | 0.10.0 | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| Iliad 1, running text, 1 context | 783 | 1,331 | 4,463 | 5.7 |
+| Iliad 1, running text, 2 contexts | 1,876 | 2,986 | 9,146 | 4.9 |
+| Iliad 1, running text, cruncher | 1,006 | 1,999 | 4,926 | 4.9 |
+| Thucydides 1, running text, 1 context | 1,019 | 2,067 | 5,908 | 5.8 |
+| Thucydides 1, running text, 2 contexts | 1,829 | 3,872 | 11,208 | 6.1 |
+| Thucydides 1, running text, cruncher | 1,065 | 2,271 | 6,082 | 5.7 |
+| Thucydides, each distinct form once, 1 context | 820 | 1,448 | 4,586 | 5.6 |
+| Thucydides, each distinct form once, 2 contexts | 1,729 | 3,159 | 8,816 | 5.1 |
+| Thucydides, each distinct form once, cruncher | 980 | 1,589 | 4,833 | 4.9 |
+
+The server is shared, and the slowest round of a row takes up to 1.9 times as
+long as the fastest: read the gain as five to six times, and not to the decimal.
+The same comparison over the 24 words of the controlled Apple Silicon host, from `benchmark-0.1.0.json` to
+`benchmark-0.10.0.json`, gives 10.1 times for `cruncher-persistent`, which both
+harnesses time in the same way. It gives 8.4, 9.1 and 10.9 times for the library
+with one, two and four contexts, but through the Deno binding in 0.1.0 and the
+Node.js one in 0.10.0. From 0.1.0 to 0.10.0, the analyses of Thucydides 1 go from
+38,012 to 38,150, and the words without analysis stay the same number.
+
+This comparison is no release evidence, and no threshold depends on it.
+
 ## Python binding rows
 
 Setting `MORPHEUS_PYTHON` to a Python 3.11 or later interpreter adds the

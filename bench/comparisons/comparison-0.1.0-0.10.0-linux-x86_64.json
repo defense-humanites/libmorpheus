@@ -1,0 +1,548 @@
+{
+  "generatedAt": "2026-12-22T18:10:38+00:00",
+  "platform": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "release": "6.18.44-fc-v4990",
+    "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "processors": 2
+  },
+  "python": "3.13.18",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "librarySha256": "b24e7b4b9678b1809c57a61c1da0430f187bf112bb331e01c7de708a08ae12e2"
+    },
+    {
+      "version": "0.4.6",
+      "librarySha256": "713557cb6caddd112ccdbfeca19695d4aeeabc3320afbfd9f0583fd024c58501"
+    },
+    {
+      "version": "0.10.0",
+      "librarySha256": "385e091958d40fe8fd5b602a3758cb233c9662b27ef4b42a3f3aaeab6228b3e5"
+    }
+  ],
+  "stemlibGreekSha256": "e89130ff663757fc6bc8004d3d861560d9fdacab0ac9f245e4f48e372fdf26b1",
+  "texts": {
+    "repository": "PerseusDL/canonical-greekLit",
+    "revision": "7d430e754771db61a4ae6dc3e79965bf937623e9"
+  },
+  "workloads": [
+    {
+      "name": "iliad-1",
+      "title": "Iliad 1, running text",
+      "words": 4519,
+      "wordsSha256": "99e80bcaf176d26d50eb5f809a1b1568ef93ad7922380dd6a6391230062be867"
+    },
+    {
+      "name": "thucydides-1",
+      "title": "Thucydides 1, running text",
+      "words": 22307,
+      "wordsSha256": "cf8c86300c0541e52d3e0156c535280309054fa62c4c9b86979a57dc293836fb"
+    },
+    {
+      "name": "thucydides-forms",
+      "title": "Thucydides, each distinct form once",
+      "words": 22581,
+      "wordsSha256": "7f90918563ab47b64fdeae17fb57dfc83825ce6762162ee7bb633ae8f78fc964"
+    }
+  ],
+  "rounds": 5,
+  "measurements": [
+    {
+      "workload": "iliad-1",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.1.0",
+      "seconds": 5.7730123029998595,
+      "minSeconds": 4.420723542999895,
+      "maxSeconds": 6.085164790000022,
+      "wordsPerSecond": 782.78024761038,
+      "samples": [
+        5.822296474999973,
+        6.085164790000022,
+        4.539412525999978,
+        5.7730123029998595,
+        4.420723542999895
+      ],
+      "analyses": 7873,
+      "unanalyzed": 0
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.4.6",
+      "seconds": 3.395969703999981,
+      "minSeconds": 2.3104566110000633,
+      "maxSeconds": 3.5861799729999575,
+      "wordsPerSecond": 1330.6950278965226,
+      "samples": [
+        3.395969703999981,
+        3.5861799729999575,
+        2.3451369980000436,
+        3.4603427080000984,
+        2.3104566110000633
+      ],
+      "analyses": 7873,
+      "unanalyzed": 0
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.10.0",
+      "seconds": 1.0125577649999968,
+      "minSeconds": 0.8872595689999798,
+      "maxSeconds": 1.4433850059999713,
+      "wordsPerSecond": 4462.955256681098,
+      "samples": [
+        1.0125577649999968,
+        1.4433850059999713,
+        0.894181058000072,
+        1.2609072719999403,
+        0.8872595689999798
+      ],
+      "analyses": 7884,
+      "unanalyzed": 0
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.1.0",
+      "seconds": 2.409176245000026,
+      "minSeconds": 2.26420621200009,
+      "maxSeconds": 3.9217745079999986,
+      "wordsPerSecond": 1875.74487727026,
+      "samples": [
+        2.409176245000026,
+        3.9217745079999986,
+        2.312030955999944,
+        2.682080102999862,
+        2.26420621200009
+      ],
+      "analyses": 7873,
+      "unanalyzed": 0
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.4.6",
+      "seconds": 1.5134777239999835,
+      "minSeconds": 1.1777467460000253,
+      "maxSeconds": 2.003076331999978,
+      "wordsPerSecond": 2985.8384621986343,
+      "samples": [
+        1.5134777239999835,
+        2.003076331999978,
+        1.1777467460000253,
+        1.5771896209998886,
+        1.1869181469999148
+      ],
+      "analyses": 7873,
+      "unanalyzed": 0
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.10.0",
+      "seconds": 0.4940912179999941,
+      "minSeconds": 0.4473580399999264,
+      "maxSeconds": 0.8290178639999795,
+      "wordsPerSecond": 9146.084438197915,
+      "samples": [
+        0.5946009239999626,
+        0.8290178639999795,
+        0.4680783710000469,
+        0.4940912179999941,
+        0.4473580399999264
+      ],
+      "analyses": 7884,
+      "unanalyzed": 0
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.1.0",
+      "seconds": 4.491150874000027,
+      "minSeconds": 4.276784118000023,
+      "maxSeconds": 5.220526714000016,
+      "wordsPerSecond": 1006.2008885431117,
+      "samples": [
+        4.605987599000002,
+        5.220526714000016,
+        4.491150874000027,
+        4.384582589000047,
+        4.276784118000023
+      ]
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.4.6",
+      "seconds": 2.2611182039999562,
+      "minSeconds": 2.1242163210001763,
+      "maxSeconds": 3.1024327659999926,
+      "wordsPerSecond": 1998.568669256571,
+      "samples": [
+        2.2611182039999562,
+        3.1024327659999926,
+        2.1752681729999495,
+        2.35516886299979,
+        2.1242163210001763
+      ]
+    },
+    {
+      "workload": "iliad-1",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.10.0",
+      "seconds": 0.9174071720000256,
+      "minSeconds": 0.792907292000109,
+      "maxSeconds": 0.931290252999986,
+      "wordsPerSecond": 4925.838970877234,
+      "samples": [
+        0.931290252999986,
+        0.9212197300000753,
+        0.9174071720000256,
+        0.8565092880000975,
+        0.792907292000109
+      ]
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.1.0",
+      "seconds": 21.896721823000007,
+      "minSeconds": 20.260663571999885,
+      "maxSeconds": 22.18103600300003,
+      "wordsPerSecond": 1018.7369680409897,
+      "samples": [
+        22.02337785200001,
+        22.18103600300003,
+        21.461112019999973,
+        21.896721823000007,
+        20.260663571999885
+      ],
+      "analyses": 38012,
+      "unanalyzed": 1
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.4.6",
+      "seconds": 10.792868340000041,
+      "minSeconds": 9.913742391999904,
+      "maxSeconds": 12.86951310400002,
+      "wordsPerSecond": 2066.827769715934,
+      "samples": [
+        12.86951310400002,
+        12.70991466099997,
+        10.497972775999983,
+        10.792868340000041,
+        9.913742391999904
+      ],
+      "analyses": 38012,
+      "unanalyzed": 1
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.10.0",
+      "seconds": 3.7759203849998357,
+      "minSeconds": 3.5696520470000905,
+      "maxSeconds": 5.262598475999994,
+      "wordsPerSecond": 5907.698713303504,
+      "samples": [
+        5.262598475999994,
+        4.08595919000004,
+        3.735811938999973,
+        3.7759203849998357,
+        3.5696520470000905
+      ],
+      "analyses": 38150,
+      "unanalyzed": 1
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.1.0",
+      "seconds": 12.198107656999923,
+      "minSeconds": 9.524637804999884,
+      "maxSeconds": 13.127190616000007,
+      "wordsPerSecond": 1828.7262768335265,
+      "samples": [
+        13.127190616000007,
+        12.198107656999923,
+        12.626101597999991,
+        10.503812393999851,
+        9.524637804999884
+      ],
+      "analyses": 38012,
+      "unanalyzed": 1
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.4.6",
+      "seconds": 5.761008078000032,
+      "minSeconds": 4.913918463000073,
+      "maxSeconds": 6.713653362000002,
+      "wordsPerSecond": 3872.065391677772,
+      "samples": [
+        6.713653362000002,
+        5.93684505300007,
+        5.761008078000032,
+        5.651334015999964,
+        4.913918463000073
+      ],
+      "analyses": 38012,
+      "unanalyzed": 1
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.10.0",
+      "seconds": 1.990209699999923,
+      "minSeconds": 1.8106110579999495,
+      "maxSeconds": 2.678618164999989,
+      "wordsPerSecond": 11208.366635938344,
+      "samples": [
+        2.1895541860000094,
+        1.990209699999923,
+        2.678618164999989,
+        1.9864005780000298,
+        1.8106110579999495
+      ],
+      "analyses": 38150,
+      "unanalyzed": 1
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.1.0",
+      "seconds": 20.939411602000064,
+      "minSeconds": 17.37277404700012,
+      "maxSeconds": 24.975203834000013,
+      "wordsPerSecond": 1065.3116918466471,
+      "samples": [
+        24.975203834000013,
+        23.868820943999935,
+        20.939411602000064,
+        19.00996162399997,
+        17.37277404700012
+      ]
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.4.6",
+      "seconds": 9.821400348999987,
+      "minSeconds": 9.097396731000117,
+      "maxSeconds": 11.701814673000001,
+      "wordsPerSecond": 2271.2647084253413,
+      "samples": [
+        11.701814673000001,
+        9.821400348999987,
+        11.191122812999993,
+        9.661032302999956,
+        9.097396731000117
+      ]
+    },
+    {
+      "workload": "thucydides-1",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.10.0",
+      "seconds": 3.6674609599999712,
+      "minSeconds": 3.276869341000065,
+      "maxSeconds": 4.589611420999972,
+      "wordsPerSecond": 6082.409667968265,
+      "samples": [
+        4.589611420999972,
+        3.6674609599999712,
+        3.7317255680000017,
+        3.425980309000124,
+        3.276869341000065
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.1.0",
+      "seconds": 27.536838270000032,
+      "minSeconds": 21.616267350000044,
+      "maxSeconds": 28.25498836099996,
+      "wordsPerSecond": 820.0287839363474,
+      "samples": [
+        27.536838270000032,
+        28.25498836099996,
+        28.11905333300001,
+        22.40174383899989,
+        21.616267350000044
+      ],
+      "analyses": 39902,
+      "unanalyzed": 21
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.4.6",
+      "seconds": 15.594483570999955,
+      "minSeconds": 13.203808607999918,
+      "maxSeconds": 20.356555527000012,
+      "wordsPerSecond": 1448.0120420269905,
+      "samples": [
+        20.356555527000012,
+        15.68928327599997,
+        15.594483570999955,
+        13.51794496399998,
+        13.203808607999918
+      ],
+      "analyses": 39902,
+      "unanalyzed": 21
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "library",
+      "contexts": 1,
+      "version": "0.10.0",
+      "seconds": 4.92365518500003,
+      "minSeconds": 4.532041630000094,
+      "maxSeconds": 6.20236757400005,
+      "wordsPerSecond": 4586.22692929295,
+      "samples": [
+        4.9424862669999925,
+        6.20236757400005,
+        4.92365518500003,
+        4.576667792999842,
+        4.532041630000094
+      ],
+      "analyses": 39938,
+      "unanalyzed": 21
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.1.0",
+      "seconds": 13.062195255999995,
+      "minSeconds": 11.08645677000004,
+      "maxSeconds": 15.415020594999987,
+      "wordsPerSecond": 1728.729325924571,
+      "samples": [
+        14.604059355999993,
+        13.062195255999995,
+        15.415020594999987,
+        11.295693063000044,
+        11.08645677000004
+      ],
+      "analyses": 39902,
+      "unanalyzed": 21
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.4.6",
+      "seconds": 7.148973046999913,
+      "minSeconds": 6.629644886000051,
+      "maxSeconds": 9.972247521999975,
+      "wordsPerSecond": 3158.63549233497,
+      "samples": [
+        9.972247521999975,
+        7.873373908999952,
+        7.148973046999913,
+        6.629644886000051,
+        6.838902535999978
+      ],
+      "analyses": 39902,
+      "unanalyzed": 21
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "library",
+      "contexts": 2,
+      "version": "0.10.0",
+      "seconds": 2.561359830000015,
+      "minSeconds": 2.1961608229999,
+      "maxSeconds": 2.8515452199999345,
+      "wordsPerSecond": 8816.020199707695,
+      "samples": [
+        2.8515452199999345,
+        2.561359830000015,
+        2.686391912999966,
+        2.1961608229999,
+        2.354774629000076
+      ],
+      "analyses": 39938,
+      "unanalyzed": 21
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.1.0",
+      "seconds": 23.049506404,
+      "minSeconds": 20.721965015000023,
+      "maxSeconds": 24.613826892999896,
+      "wordsPerSecond": 979.6739072937937,
+      "samples": [
+        24.09593699300001,
+        23.049506404,
+        24.613826892999896,
+        20.721965015000023,
+        20.76208801200005
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.4.6",
+      "seconds": 14.20687935300009,
+      "minSeconds": 12.061326237999992,
+      "maxSeconds": 17.423550365999972,
+      "wordsPerSecond": 1589.441244549707,
+      "samples": [
+        14.20687935300009,
+        16.590882806999957,
+        17.423550365999972,
+        12.061326237999992,
+        12.27436556900011
+      ]
+    },
+    {
+      "workload": "thucydides-forms",
+      "engine": "cruncher",
+      "contexts": 1,
+      "version": "0.10.0",
+      "seconds": 4.672642267000015,
+      "minSeconds": 4.151459587999852,
+      "maxSeconds": 5.818751550999991,
+      "wordsPerSecond": 4832.597641697429,
+      "samples": [
+        4.672642267000015,
+        5.818751550999991,
+        4.797773919000065,
+        4.180834642000036,
+        4.151459587999852
+      ]
+    }
+  ]
+}
