@@ -16,6 +16,8 @@ contract and, in its last section, the publication.
   address is left out.
 - `analyze()` and `analyzeCompat()` throw a `RangeError` for flags out of range,
   such as `1n << 64n`, and no longer take them for none.
+- With `MorpheusCompatFlag.EndingIndex`, `analyzeCompat()` gives a word without
+  inflection no longer the features of the word before it.
 
 The version is a patch: the analyses of real words and the generated forms are
 those of 0.6.0, and the facade has the same functions. A program that passed such

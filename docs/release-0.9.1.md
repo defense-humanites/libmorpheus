@@ -41,11 +41,14 @@ compiler and over the same data:
 | Records generated from 14,610 Greek lemmas | 6,005,563 | 0 |
 | Records generated from 12,860 Latin lemmas | 1,457,774 | 0 |
 
+The options of `cruncher` were `-S`, `-n`, `-V` and `-d`. With `-P -e`, the words
+without inflection change, by the correction above.
+
 The Latin forms were also written in capitals, with *u* and *v* exchanged, and
 with *que* or *cumque* added. None of those that have an analysis needs more than
-about a hundred spellings. The slowest word found takes 0.7 s. A text of 4,096 bytes
-made of such words, scanned without a meter, still takes about half a minute: a
-public service must limit the texts that it accepts.
+about a hundred spellings. The slowest word found takes 0.7 s. A text of 4,096
+bytes made of such words, scanned without a meter, still takes about half a
+minute: a public service must limit the texts that it accepts.
 
 **ABI.** The C ABI stays **2** and the SONAME **1**. The header declares the same
 functions, types and constants. A program cannot tell a word that reached the
