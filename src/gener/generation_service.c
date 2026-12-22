@@ -947,11 +947,12 @@ dialect_reading(const char *reading, unsigned dialect, char *own, size_t size)
 }
 
 /*
- * Whether a pass has given a form with this reading. By default, all the
- * forms are those of parts that agree in dialect, and one is enough. An
- * exhaustive request must not lose any of them to a mixed form, which a
- * request for a dialect leaves out, nor to one of another dialect: the forms
- * given must have each dialect of this one, or one of them no dialect.
+ * Whether a pass has given a form with this reading. An exhaustive request
+ * must not lose a form to a mixed one, which a request for a dialect leaves
+ * out, nor to one of another dialect: the forms given must have each dialect
+ * of this one, or one of them no dialect. By default, one form is enough,
+ * whatever its dialects: gra/ya, unaugmented, is given as epic, and not as
+ * the Homeric and Ionic one that comes after.
  */
 static int
 reading_given(const generation_pass *pass, const gk_word *form,
