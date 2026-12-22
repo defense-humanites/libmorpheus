@@ -39,12 +39,12 @@ tar -xzf libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz \
 
 ## From 0.9.1 to 0.10.0
 
-Native 0.10.0 comes with Python 0.8.0, Node.js 0.8.0, and WebAssembly 0.7.0. The data do not change. Greek is analyzed about three times as fast, Latin nearly twice, and generating the paradigms of many Greek lemmas takes a little less than half the time. The results change where dialects count:
+Native 0.10.0 comes with Python 0.8.0, Node.js 0.8.0, and WebAssembly 0.7.0. The data do not change. Greek is analyzed about three times as fast, Latin nearly twice, and generating the paradigms of many Greek lemmas takes a little less than half the time. The results change in these cases:
 
-- **Generation by dialect** no longer misses forms. With Ionic, there was no ἔχον or γράψα without augment, which came as epic alone. Such a form now comes again, in its other dialects, without a filter too: καταβάλλω had 6,605 records, and has 6,673. If you count or list the forms of a lemma, unite those that differ by their dialects alone. No form disappears.
+- **Generation by dialect** no longer misses forms. With Ionic, there was no ἔχον or γράψα without augment, which came as epic alone. Such a form now comes again, in its other dialects, without a filter too: καταβάλλω had 6,605 records, and has 6,673. If you count or list the forms of a lemma, unite those that are the same, or that differ by their dialects alone. No form disappears.
 - **The exhaustive option** gives every form of the default again. It had lost some, as the Ionic ἐνεικέατο of φέρω.
 - **The dialects of some Greek analyses** are corrected: ἐπανίσταται and other compounds of several preverbs are no longer Ionic, and κατελεῖν, under καθαιρέω, is Ionic where it was of every dialect. Of 63,492 forms of the treebanks, 440 change, in their dialects or in the flag `unaspirated-preverb`. No analysis is added or lost, unless you give an option of dialect: `attic` no longer lets a few Ionic readings through, as one of ἀπαντήσει.
-- **In Latin**, leaving out the variants of a preverb no longer changes the flag `no-comparison` of the other forms.
+- **In Latin**, some forms of a few compounds, such as *eripio*, lose the flag `no-comparison`, which the variants of the preverb gave them by mistake. A request without these variants gives what it gave.
 
 :in[node]{`libmorpheus-setup --dataset perseids` takes `--with-gener`, for the index of Latin.}:in[wasm]{The package has the names of the codes, in [`@libmorpheus/wasm/names`](/wasm/module-and-data#names-for-the-codes). If you copied `names.mjs` from this site, import it from there.}
 
