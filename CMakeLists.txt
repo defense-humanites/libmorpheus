@@ -816,6 +816,9 @@ if(BUILD_TESTING AND MORPHEUS_BUILD_STEMLIB_TOOLS)
   add_test(NAME compare_stemlib_revisions
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/compare-stemlib-revisions.py)
+  add_test(NAME check_stemlib_data
+    COMMAND ${Python3_EXECUTABLE}
+      ${PROJECT_SOURCE_DIR}/test/check-stemlib-data.py)
   add_test(NAME measure_scansion
     COMMAND ${Python3_EXECUTABLE}
       ${PROJECT_SOURCE_DIR}/test/measure-scansion.py)
