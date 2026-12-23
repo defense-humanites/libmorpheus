@@ -51,7 +51,15 @@ historical index (`5aa76d8c…`).
 
 ## Current patches
 
-There are twelve patches. Five correct a record that analysis also reads wrongly,
+There are seventy patches. Fifty-five correct entries that analysis never found, as
+[`unread-entries`](analysis-data-corrections.md#unread-entries) does: a misspelled
+class, a stem cut in the wrong place, `:no:` for a whole form (`:wd:`), several numbers
+in one record, a Greek letter, a stray `:le:`, or the breathings of a double rho. Three
+more only tidy a record that already gave the right forms: `sg … pl` in ᾐδέατε
+(`stemsrc/vbs.irreg:1283`), `mid … act` in the future infinitive of οἶδα (`:1269`), and
+two records on one line for σῴζω (`stemsrc/vbs.simp.ml:22881`).
+
+Five correct a record that analysis also reads wrongly,
 and give it the correction that the
 [analysis data](analysis-data-corrections.md#mislabeled-records) have, with its
 evidence:
@@ -107,7 +115,7 @@ as better evidence turns up.
 
 ## Effect
 
-The five records above add one lemma, καυχός, whose forms were under χαλκός, and
+The five records of the first table add one lemma, καυχός, whose forms were under χαλκός, and
 no record. Over the whole Alpheios index, the other seven add 16 records, one lemma
 (βεβόλημαι) and 3,365 generated forms. They change nothing else and add no
 skipped record. The Ἀμμάτας block becomes identical to its correct twin and is
@@ -126,6 +134,11 @@ its single record is skipped there; the
 
 The corpus test now requires ἔχω to gain exactly its four present and
 imperfect records against the historical, unpatched preparation.
+
+The fifty-eight others give a paradigm to 36 lemmas that had none, such as ἀλάλυγξ or
+ἀγλαόπαις, and complete a few more, such as Ἀκτορίων, whose singular was missing. The
+index has two more records, and one lemma less, `:le:a(liei/a`. Analysis reads back
+every form that they add, but two of περαίνω that it did not read before.
 
 ## Upstream report
 
@@ -161,7 +174,7 @@ welcome but not required. The text below is ready for that, as an issue on
 > `docs/gener-data-patches.md`) and will drop each one once the upstream
 > source carries it.
 
-The five records of the analysis data are to be reported with the others of
+The records of the analysis data are to be reported with the others of
 [analysis-data-corrections.md](analysis-data-corrections.md).
 
 Upstream status: available in this repository; not reported to Alpheios or

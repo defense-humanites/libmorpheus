@@ -87,6 +87,72 @@ const COMPOUNDS_LEFT_OUT = new Set([
   "su/n-e)nqousia/zw sunenqousia/w",
 ]);
 
+/**
+ * Greek entries that analysis never finds, or that no ending joins, with what
+ * they should be. First, those whose class the source misspells, so that the
+ * indexer dropped it: the class that is meant, then the key and the lemma of
+ * each entry.
+ */
+const MISSPELLED_CLASSES = {
+  gc_gos: [
+    ["a)lalu", "a)la/lugc"], ["a)maru", "a)ma/rugc"], ["a)ndrosfi", "a)ndro/sfigc"],
+    ["a)stli", "a)/stligc"], ["baqusmhri", "baqusmh=rigc"], ["baqusphlu", "baqusph=lugc"],
+    ["bdellolaru", "bdellola/rugc"], ["e)risalpi", "e)risa/lpigc"], ["e)usmhri", "e)usmh=rigc"],
+    ["fausi", "fau=sigc"], ["fwti", "fw=tigc"], ["h(dufaru", "h(dufa/rugc"],
+    ["i)li", "i)=ligc"], ["kusti", "ku/stigc"], ["melirraqami", "melirraqa/migc"],
+    ["mhri", "mh=rigc"], ["o)stli", "o)/stligc"], ["pantofaru", "pantofa/rugc"],
+    ["polurraqami", "polurraqa/migc"], ["polustrofali", "polustro/faligc"], ["puli", "pu/ligc"],
+    ["smhri", "smh=rigc"], ["sphlu", "sph=lugc"], ["taxustrofali", "taxustrofa/ligc"],
+    ["yalti", "ya/ltigc"], ["yafi", "ya=figc"],
+  ],
+  hs_ou: [["*)ampelid", "*)ampeli/dhs"]],
+  s_dos: [["*)oresqa", "*)/oresqas"]],
+  as_antos: [["*glis", "*glisa=s"]],
+  hs_eos: [["*qumoxar", "*qumoxa/rhs"]],
+  wn_onos: [["*sill", "*si/llwn"]],
+  os_h_on: [["*skelmi", "*ske/lmios"], ["xalki", "xa/lkeos"]],
+  h_hs: [["metallourgi", "metallourgi/a"]],
+  ws_wn: [["monoker", "mono/kerws"]],
+};
+/**
+ * The other ones: the index, the key and the entry, or null to add one, then
+ * the key and the entry that take its place, or null to leave it out.
+ */
+const MOVED_ENTRIES = [
+  // A Greek alpha in the key, which also hid the five lines after it.
+  ["nomind", "2*xo\u00ce\u00b1s", "*xo\u00ce\u00b1=s:*xo/es:irreg_decl3:masc:acc:pl", "2*xoas", "*xoa=s:*xo/es:irreg_decl3:masc:acc:pl"],
+  // Classes whose stem meets the ending elsewhere, and a misspelled one of the verbs.
+  ["nomind", "*)anigri", ":*)anigria/des:fem:pl:pers_name", "*)anigria", ":*)anigria/des:s_dos:fem:pl:pers_name:stem_acc"],
+  ["nomind", "*fugamo", ":*fugamou/s:masc:suff_acc", "*fugam", ":*fugamou/s:oeis_oentos:masc:suff_acc"],
+  ["nomind", "*tuf", ":*tufw=n:masc", "*tufw", "*tufw=:*tufw=n:n_nos:masc"],
+  ["nomind", "a)glao", ":a)glao/pais", "a)glaopai", ":a)glao/pais:s_dos"],
+  ["nomind", "a)kanqi", ":a)kanqi/wn:masc", "a)kanqiw", ":a)kanqi/wn:n_nos:masc"],
+  ["nomind", "filobou", ":filobou/pais", "filoboupai", ":filobou/pais:s_dos"],
+  ["nomind", "o)brimo", ":o)brimo/pais", "o)brimopai", ":o)brimo/pais:s_dos"],
+  ["nomind", "mello", ":mello/pais:masc/fem", "mellopai", ":mello/pais:s_dos:masc/fem"],
+  ["nomind", "xqono", ":xqono/pais:masc/fem", "xqonopai", ":xqono/pais:s_dos:masc/fem"],
+  ["vbind", "peran", ":perai/nw:late", "peran", ":perai/nw:aor2:late"],
+  // Whole forms, whose key begins with 2.
+  ["nomind", "*(onwrem", "*(onw=rem:*(/onwr:irreg_decl3:masc:acc:sg", "2*(onwrem", "*(onw=rem:*(/onwr:irreg_decl3:masc:acc:sg"],
+  ["nomind", "*beqhl", "*beqh=l:*beqh/l:indecl_noun:neut:sg", "2*beqhl", "*beqh=l:*beqh/l:indecl_noun:neut:sg"],
+  ["nomind", "*beqhl", ":*beqh/l:indecl_noun:neut:sg", "2*beqhl", "*beqh/l:*beqh/l:indecl_noun:neut:sg"],
+  ["nomind", "*xaleb", "*xale/b:*xa/lebos:indecl_noun:masc:sg:pers_name", "2*xaleb", "*xale/b:*xa/lebos:indecl_noun:masc:sg:pers_name"],
+  // Of several numbers, only the last one counts: the singular was lost.
+  ["nomind", "*)aktoriw", null, "*)aktoriw", ":*)aktori/wn:n_nos:masc:sg:pers_name"],
+  // A stray mark in the lemma, and double rhos written with their breathings. The
+  // correct key of the last five is already there.
+  ["nomind", "a(lei", "::le:a(liei/a:h_hs:fem:stem_acc", "a(lei", ":a(liei/a:h_hs:fem:stem_acc"],
+  ["nomind", "*dor)r(axi", ":*durra/xion:os_ou:neut", "*dorraxi", ":*durra/xion:os_ou:neut"],
+  ["nomind", "*ser)r(aipol", ":*serrai/polis:is_ews:fem", "*ser)r(aipol", null],
+  ["nomind", "qar)r(ht", ":qarshte/on:verb_adj2:suff_acc", "qar)r(ht", null],
+  ["vbind", "3o)r)r(", ":o)ro/w:ow_denom:comp_only", "3o)r)r(", null],
+  ["vbind", "o)r)r(", ":o)ro/w:ow_pr:ow_denom:comp_only", "o)r)r(", null],
+  ["vbind", "e)r)r(", ":r(e/w:ew_pr:has_augment", "e)r)r(", null],
+];
+/** The class that the entry of the perfects in -λκα lacks, and a type declared twice. */
+const PERFECT_STEM = ["\nulk :ullw\n", "\nulk :perf_act:ullw\n"];
+const DECLARED_TWICE = "illw 037 reg_deriv\n";
+
 // Fields of a compiled ending record.
 const TABLE_MAGIC = 44440001;
 // After the ending: its form, its stem type, its flags, and its domains.
@@ -370,6 +436,73 @@ function correctLabels(files) {
   }
   const table = "endtables/out/aor2_pass.out";
   corrected.set(table, labelSubjunctives(files.get(table)));
+  return corrected;
+}
+
+/** `text` with `error`, which it has once, replaced. */
+function replaceOnce(path, text, error, correct) {
+  if (text.split(error).length !== 2) throw new Error(`${path} does not have ${JSON.stringify(error)} as expected`);
+  return text.replace(error, () => correct);
+}
+
+/** One stem index, with the entries that analysis did not find put in their place. */
+function moveEntries(name, text, declared) {
+  const ending = text.endsWith("\n") ? "\n" : "";
+  const lines = new Map(text.split("\n").filter(Boolean).map((line) => {
+    const [key, ...entries] = line.split(" ");
+    return [key, entries];
+  }));
+  const replace = (key, entry, newKey, newEntry) => {
+    if (entry !== null) {
+      const entries = lines.get(key) ?? [];
+      if (entries.filter((other) => other === entry).length !== 1) {
+        throw new Error(`${name} does not have the entry ${key} ${entry} as expected`);
+      }
+      if (entries.length === 1) lines.delete(key);
+      else lines.set(key, entries.filter((other) => other !== entry));
+    }
+    if (newEntry === null) return;
+    const entries = lines.get(newKey) ?? [];
+    if (entries.includes(newEntry)) throw new Error(`${name} already has the entry ${newKey} ${newEntry}`);
+    lines.set(newKey, [...entries, newEntry].sort(compare));
+  };
+  for (const [index, ...change] of MOVED_ENTRIES) if (index === name) replace(...change);
+  if (name === "nomind") {
+    for (const [type, records] of Object.entries(MISSPELLED_CLASSES)) {
+      for (const [key, lemma] of records) {
+        const found = (lines.get(key) ?? []).filter((entry) => {
+          const [, own, first] = entry.split(":");
+          return own === lemma && !declared.has(first);
+        });
+        if (found.length !== 1) throw new Error(`${name} has no single entry of ${lemma} without a class`);
+        const [stem, , ...keys] = found[0].split(":");
+        replace(key, found[0], key, [stem, lemma, type, ...keys].join(":"));
+      }
+    }
+  }
+  // The order of the engine, where an iota subscript is an iota. The sort is
+  // stable, and leaves the lines of the published index where they are.
+  const order = (key) => key.replaceAll("|", "i");
+  return [...lines.keys()].sort((left, right) => compare(order(left), order(right)))
+    .map((key) => [key, ...lines.get(key)].join(" ")).join("\n") + ending;
+}
+
+/** The Greek indices with the entries that analysis did not find. */
+function correctUnreadEntries(files) {
+  const corrected = new Map();
+  const declared = new Set(read(files, "rule_files/stemtypes.table").split("\n").map((line) => words(line)[0]).filter(Boolean));
+  for (const name of ["nomind", "vbind"]) {
+    const path = `steminds/${name}`;
+    const index = moveEntries(name, read(files, path), declared);
+    corrected.set(path, encode(index));
+    corrected.set(`${path}.lindex`, indexLines(index));
+  }
+  for (const [path, error, correct] of [
+    ["derivs/indices/derivind", ...PERFECT_STEM],
+    ["rule_files/derivtypes.table", DECLARED_TWICE, ""],
+  ]) {
+    corrected.set(path, encode(replaceOnce(path, read(files, path), error, correct)));
+  }
   return corrected;
 }
 
@@ -1104,6 +1237,7 @@ export const RULES = {
   "undeclared-classes": declareMissingClasses,
   "compound-verbs": correctCompoundVerbs,
   "mislabeled-records": correctLabels,
+  "unread-entries": correctUnreadEntries,
   "latin-classes-without-endings": completeLatinClasses,
   "latin-unknown-classes": correctLatinClasses,
   "latin-mislabeled-records": correctLatinLabels,

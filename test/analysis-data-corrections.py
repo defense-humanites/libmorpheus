@@ -47,6 +47,24 @@ RECORDS = (
     ('a)/tta', 'tis', (('epic',), True), (('attic',), False)),
     ('e)/asi', 'ei)mi/', (('epic',), True), (('epic',), False)),
 )
+# Entries that analysis never found: a form, and the lemma that it gains.
+UNREAD = (
+    # a Greek letter in a key, and the lines that it hid
+    ('*xoa=s', '*xo/es'), ('*xo/es', '*xo/es'), ('*xou=s', '*xo/es'), ('*xousi/n', '*xo/es'), ('*xow=n', '*xo/es'),
+    # misspelled classes, and stems cut in the wrong place
+    ('a)la/luggos', 'a)la/lugc'), ('fw/tiggi', 'fw=tigc'), ('metallourgi/as', 'metallourgi/a'), ('mono/kerw', 'mono/kerws'),
+    ('*)ampeli/dou', '*)ampeli/dhs'), ('xa/lkion', 'xa/lkeos'), ('a)glao/paida', 'a)glao/pais'), ('*tufw=n', '*tufw=n'),
+    ('*fugamou=ntos', '*fugamou/s'), ('e)pe/ranon', 'perai/nw'),
+    # whole forms
+    ('*(onw=rem', '*(/onwr'), ('*beqh/l', '*beqh/l'), ('*beqh=l', '*beqh/l'), ('*xale/b', '*xa/lebos'),
+    # several numbers, a stray mark, a double rho
+    ('*)aktori/wnos', '*)aktori/wn'), ('a(lei/as', 'a(liei/a'), ('*dorra/xion', '*durra/xion'),
+)
+# The perfect in -λκα of the verbs in -ύλλω, whose class was missing. Generation
+# reads the sources of the derivations, where it still is.
+PERFECT = ('e)/skulken', 'sku/llw')
+# Forms that lose nothing by the entries left out.
+SPARED = (('e)/rrei', 'r(e/w'), ('qarrhte/on', 'qarshte/on'), ('*)aktori/wne', '*)aktori/wn'), ('*xa/leb', '*xa/lebos'))
 UNCHANGED = ('*kai=sar', '*kai/saros')
 
 definition = DATASETS['alpheios']
@@ -95,6 +113,16 @@ with m.Library(library_path) as library:
                          for reading in context.analyze(form) if reading.lemma == lemma} for context in (before, after)]
             check(old is None or old in readings[0] - readings[1], f'{form} of {lemma}: {readings} should lose {old}')
             check(new is None or new in readings[1] - readings[0], f'{form} of {lemma}: {readings} should gain {new}')
+        for form, lemma in UNREAD:
+            check(lemma not in lemmas(before, form), f'{form} already had the lemma {lemma}')
+            check(lemma in lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}, not {lemma}')
+            generated = {generation.surface.replace('^', '').replace('_', '') for generation in after.generate(lemma, m.GenerationOptions(exhaustive=True))}
+            check(form in generated, f'{lemma} does not generate {form}')
+        form, lemma = PERFECT
+        check(not before.analyze(form) and lemmas(after, form) == {lemma}, f'{form} gives {sorted(lemmas(after, form))}')
+        for form, lemma in SPARED:
+            check(lemma in lemmas(after, form), f'{form} loses {lemma}')
+            check(len(after.analyze(form)) == len(before.analyze(form)), f'{form} has other readings')
         # An uncontracted subjunctive is a form of the dialects.
         for context, ordinary in ((before, True), (after, False)):
             readings = [reading for reading in context.analyze('fane/wsi') if reading.lemma == 'fai/nw']
@@ -105,4 +133,4 @@ with m.Library(library_path) as library:
 
 if failures:
     sys.exit('\n'.join(failures))
-print(f'{len(WORDS)} classes, {len(COMPOUNDS)} compound verbs, and {len(RECORDS)} records read as corrected')
+print(f'{len(WORDS)} classes, {len(COMPOUNDS)} compound verbs, {len(RECORDS)} records, and {len(UNREAD)} unread entries read as corrected')
