@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 title: libmorpheus
 titleTemplate: Morphological analysis of Ancient Greek and Latin
-description: "A modernization of the Morpheus morphological analyzer for Ancient Greek and Latin, as a thread-safe library for C, Python, Node.js, and WebAssembly."
+description: "A library for Python, Node.js, WebAssembly, and C that analyzes Ancient Greek and Latin word forms, generates the inflected forms of a lemma, and scans verse. It modernizes Morpheus, the morphological analyzer of the Perseus Digital Library."
 layout: page
 sidebar: false
 home: true

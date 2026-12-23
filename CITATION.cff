@@ -5,8 +5,9 @@ message: "If you use libmorpheus in a publication, cite it with its version, and
 type: software
 title: libmorpheus
 abstract: >-
-  A modernization of the Morpheus morphological analyzer for Ancient Greek and
-  Latin, as a thread-safe library for C, Python, Node.js, and WebAssembly.
+  A library for Python, Node.js, WebAssembly, and C that analyzes Ancient Greek and
+  Latin word forms, generates the inflected forms of a lemma, and scans verse. It
+  modernizes Morpheus, the morphological analyzer of the Perseus Digital Library.
 authors:
   - family-names: Boquet
     given-names: Antoine

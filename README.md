@@ -8,8 +8,9 @@
 </p>
 
 <p align="center">
-  <b>A modernization of the Morpheus morphological analyzer for Ancient Greek
-  and Latin, as a thread-safe library for C, Python, Node.js, and WebAssembly.</b>
+  <b>A library for Python, Node.js, WebAssembly, and C that analyzes Ancient Greek
+  and Latin word forms, generates the inflected forms of a lemma, and scans verse.</b><br>
+  It modernizes Morpheus, the morphological analyzer of the Perseus Digital Library.
 </p>
 
 <p align="center">
@@ -24,9 +25,8 @@
 
 <br>
 
-`libmorpheus` finds the lemma and the grammar of a Greek or Latin word. It is
-[Morpheus](https://github.com/PerseusDL/morpheus), the analyzer that Gregory
-Crane developed for the Perseus Project, made into a thread-safe library:
+`libmorpheus` turns [Morpheus](https://github.com/PerseusDL/morpheus), which
+Gregory Crane developed, into a thread-safe library with three operations:
 
 - **Analysis**, for Ancient Greek and Latin: from a form as a text writes it to
   its lemmas, with the stem, the ending, and the morphology of each reading.

@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <b>A command that acquires the stems and endings that libmorpheus reads,
-  to analyze Ancient Greek and Latin.</b>
+  <b>A command that downloads and verifies the stems and endings that libmorpheus
+  reads for Ancient Greek and Latin, and prepares the index that generation needs.</b>
 </p>
 
 <p align="center">
