@@ -1,7 +1,7 @@
 {
   "name": "@libmorpheus/wasm",
   "version": "0.7.1",
-  "description": "WebAssembly build of the libmorpheus morphological analyzer for browsers and JavaScript runtimes",
+  "description": "Morphological analysis, generation, and scansion for Ancient Greek and Latin, in WebAssembly, for browsers and JavaScript runtimes",
   "keywords": [
     "morpheus",
     "morphology",

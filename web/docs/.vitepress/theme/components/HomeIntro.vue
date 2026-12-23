@@ -16,8 +16,11 @@ import { withBase } from "vitepress";
       </picture>
     </h1>
     <p class="description">
-      A modernization of the Morpheus morphological analyzer for Ancient Greek and Latin,
-      as a thread&#8209;safe library for C, Python, Node.js, and WebAssembly.
+      A library for Python, Node.js, WebAssembly, and C that analyzes Ancient Greek and Latin
+      word forms, generates the inflected forms of a lemma, and scans verse.
+    </p>
+    <p class="description origin">
+      It modernizes Morpheus, the morphological analyzer of the Perseus Digital Library.
     </p>
     <div class="actions">
       <a class="action primary" :href="withBase('/guide/getting-started')">Get started</a>
@@ -51,6 +54,11 @@ h1 img {
   font-size: 22px;
   line-height: 30px;
   text-wrap: balance;
+}
+.origin {
+  margin-top: -12px;
+  font-size: 18px;
+  line-height: 26px;
 }
 .actions {
   display: flex;
@@ -90,6 +98,10 @@ h1 img {
     font-size: 18px;
     line-height: 26px;
   }
+  .origin {
+    font-size: 16px;
+    line-height: 24px;
+  }
 }
 /* On a wide screen, with the example in two columns: see style.css. */
 @media (min-width: 1920px) {
@@ -104,6 +116,10 @@ h1 img {
     max-width: 50rem;
     font-size: 25px;
     line-height: 35px;
+  }
+  .origin {
+    font-size: 20px;
+    line-height: 28px;
   }
 }
 </style>

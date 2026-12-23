@@ -1,7 +1,7 @@
 {
   "name": "@libmorpheus/node",
   "version": "0.8.0",
-  "description": "Node.js binding for the libmorpheus morphological analyzer",
+  "description": "Morphological analysis, generation, and scansion for Ancient Greek and Latin, in Node.js",
   "type": "module",
   "types": "./index.d.ts",
   "license": "AGPL-3.0-or-later",

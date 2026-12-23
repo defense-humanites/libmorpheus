@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <b>A WebAssembly build of libmorpheus, which analyzes the morphology of
-  Ancient Greek and Latin in browsers, Deno, Bun, edge runtimes, and Node.js.</b>
+  <b>A WebAssembly package that analyzes Ancient Greek and Latin word forms,
+  generates the inflected forms of a lemma, and scans verse.</b><br>
+  It modernizes Morpheus, the morphological analyzer of the Perseus Digital Library.
 </p>
 
 <p align="center">
@@ -27,10 +28,8 @@
 
 <br>
 
-`@libmorpheus/wasm` finds the lemma and the grammar of a Greek or Latin word,
-without a native library. It is
-[Morpheus](https://github.com/PerseusDL/morpheus), the analyzer that Gregory
-Crane developed for the Perseus Project, made into a thread-safe library:
+`libmorpheus` turns [Morpheus](https://github.com/PerseusDL/morpheus), which
+Gregory Crane developed, into a thread-safe library with three operations:
 
 - **Analysis**, for Ancient Greek and Latin: from a form as a text writes it to
   its lemmas, with the stem, the ending, and the morphology of each reading.
@@ -40,10 +39,12 @@ Crane developed for the Perseus Project, made into a thread-safe library:
   weight of each syllable, and the meter of hexameters, pentameters and iambic
   trimeters. It is [experimental](https://libmorpheus.humanites.fr/guide/scansion?code=wasm).
 
-The compiled module is in the package, behind a small typed facade. Calls are
-synchronous, and return the numeric codes of the C library. On a server where
-[`@libmorpheus/node`](https://www.npmjs.com/package/@libmorpheus/node) has a
-native library, prefer it: it returns names, and runs outside the main thread.
+The compiled module is in the package, behind a small typed facade. It needs no
+native library, and runs in browsers, Deno, Bun, edge runtimes, and Node.js.
+Calls are synchronous, and return the numeric codes of the C library. On a
+server where [`@libmorpheus/node`](https://www.npmjs.com/package/@libmorpheus/node)
+has a native library, prefer it: it returns names, and runs outside the main
+thread.
 
 ## Installation
 

@@ -14,7 +14,7 @@ import { VERSIONS } from "../scripts/versions.mjs";
 /** The site's own domain, which it holds alone, from its root. */
 const SITE = "https://libmorpheus.humanites.fr";
 const DESCRIPTION =
-  "A modernization of the Morpheus morphological analyzer for Ancient Greek and Latin, as a thread-safe library for C, Python, Node.js, and WebAssembly.";
+  "A library for Python, Node.js, WebAssembly, and C that analyzes Ancient Greek and Latin word forms, generates the inflected forms of a lemma, and scans verse. It modernizes Morpheus, the morphological analyzer of the Perseus Digital Library.";
 const SRC = fileURLToPath(new URL("../content/", import.meta.url));
 /** A preview served below a path, such as a pull request's, sets its base. */
 const BASE = process.env.DOCS_BASE ?? "/";
@@ -151,7 +151,7 @@ export default async () =>
       ["meta", {
         property: "og:image:alt",
         content:
-          "libmorpheus: a modernization of the Morpheus morphological analyzer for Ancient Greek and Latin. C, Python, Node.js, WebAssembly.",
+          "libmorpheus: morphological analysis, generation, and scansion for Ancient Greek and Latin. Python, Node.js, WebAssembly, C.",
       }],
       ["meta", { name: "twitter:card", content: "summary_large_image" }],
       ...ANALYTICS,
