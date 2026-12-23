@@ -21,7 +21,7 @@ the corpus.
 ### Fixed
 
 - The next `@libmorpheus/data`, and the Greek data that the Python package corrects,
-  have entries that analysis never found (`unread-entries`): 26 nouns in -γξ
+  have entries that analysis never found (`unread-entries`): 24 nouns in -γξ
   (ἀλάλυγξ), the compounds of παῖς (ἀγλαόπαις), the plural of Χόες, Βεθήλ, the singular
   of Ἀκτορίων, ἔσκυλκε… 36 lemmas have an analysis and a paradigm for the first time.
   The Greek generation index changes with them.

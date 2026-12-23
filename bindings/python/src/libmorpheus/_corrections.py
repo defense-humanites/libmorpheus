@@ -93,20 +93,17 @@ _COMPOUNDS_LEFT_OUT = frozenset({
 #: each entry.
 _MISSPELLED_CLASSES = {
     "gc_gos": (
-        ("a)lalu", "a)la/lugc"), ("a)maru", "a)ma/rugc"), ("a)ndrosfi", "a)ndro/sfigc"),
-        ("a)stli", "a)/stligc"), ("baqusmhri", "baqusmh=rigc"), ("baqusphlu", "baqusph=lugc"),
-        ("bdellolaru", "bdellola/rugc"), ("e)risalpi", "e)risa/lpigc"), ("e)usmhri", "e)usmh=rigc"),
-        ("fausi", "fau=sigc"), ("fwti", "fw=tigc"), ("h(dufaru", "h(dufa/rugc"),
-        ("i)li", "i)=ligc"), ("kusti", "ku/stigc"), ("melirraqami", "melirraqa/migc"),
-        ("mhri", "mh=rigc"), ("o)stli", "o)/stligc"), ("pantofaru", "pantofa/rugc"),
-        ("polurraqami", "polurraqa/migc"), ("polustrofali", "polustro/faligc"), ("puli", "pu/ligc"),
-        ("smhri", "smh=rigc"), ("sphlu", "sph=lugc"), ("taxustrofali", "taxustrofa/ligc"),
-        ("yalti", "ya/ltigc"), ("yafi", "ya=figc"),
+        ("a)lalu", "a)la/lugc"), ("a)maru", "a)ma/rugc"), ("a)stli", "a)/stligc"),
+        ("baqusmhri", "baqusmh=rigc"), ("baqusphlu", "baqusph=lugc"), ("bdellolaru", "bdellola/rugc"),
+        ("e)risalpi", "e)risa/lpigc"), ("e)usmhri", "e)usmh=rigc"), ("fausi", "fau=sigc"),
+        ("fwti", "fw=tigc"), ("h(dufaru", "h(dufa/rugc"), ("i)li", "i)=ligc"),
+        ("kusti", "ku/stigc"), ("melirraqami", "melirraqa/migc"), ("mhri", "mh=rigc"),
+        ("o)stli", "o)/stligc"), ("pantofaru", "pantofa/rugc"), ("polurraqami", "polurraqa/migc"),
+        ("polustrofali", "polustro/faligc"), ("puli", "pu/ligc"), ("smhri", "smh=rigc"),
+        ("taxustrofali", "taxustrofa/ligc"), ("yalti", "ya/ltigc"), ("yafi", "ya=figc"),
     ),
     "hs_ou": (("*)ampelid", "*)ampeli/dhs"),),
     "s_dos": (("*)oresqa", "*)/oresqas"),),
-    "as_antos": (("*glis", "*glisa=s"),),
-    "hs_eos": (("*qumoxar", "*qumoxa/rhs"),),
     "wn_onos": (("*sill", "*si/llwn"),),
     "os_h_on": (("*skelmi", "*ske/lmios"), ("xalki", "xa/lkeos"),),
     "h_hs": (("metallourgi", "metallourgi/a"),),
@@ -117,17 +114,17 @@ _MISSPELLED_CLASSES = {
 _MOVED_ENTRIES = (
     # A Greek alpha in the key, which also hid the five lines after it.
     ("nomind", "2*xo\u00ce\u00b1s", "*xo\u00ce\u00b1=s:*xo/es:irreg_decl3:masc:acc:pl", "2*xoas", "*xoa=s:*xo/es:irreg_decl3:masc:acc:pl"),
-    # Classes whose stem meets the ending elsewhere, and a misspelled one of the verbs.
+    # Classes whose stem meets the ending elsewhere. The other cases of Τυφῶν have
+    # an entry of their own.
     ("nomind", "*)anigri", ":*)anigria/des:fem:pl:pers_name", "*)anigria", ":*)anigria/des:s_dos:fem:pl:pers_name:stem_acc"),
     ("nomind", "*fugamo", ":*fugamou/s:masc:suff_acc", "*fugam", ":*fugamou/s:oeis_oentos:masc:suff_acc"),
-    ("nomind", "*tuf", ":*tufw=n:masc", "*tufw", "*tufw=:*tufw=n:n_nos:masc"),
+    ("nomind", "*tuf", ":*tufw=n:masc", "*tufw", "*tufw=:*tufw=n:n_nos:masc:nom/voc:sg"),
     ("nomind", "a)glao", ":a)glao/pais", "a)glaopai", ":a)glao/pais:s_dos"),
     ("nomind", "a)kanqi", ":a)kanqi/wn:masc", "a)kanqiw", ":a)kanqi/wn:n_nos:masc"),
     ("nomind", "filobou", ":filobou/pais", "filoboupai", ":filobou/pais:s_dos"),
     ("nomind", "o)brimo", ":o)brimo/pais", "o)brimopai", ":o)brimo/pais:s_dos"),
     ("nomind", "mello", ":mello/pais:masc/fem", "mellopai", ":mello/pais:s_dos:masc/fem"),
     ("nomind", "xqono", ":xqono/pais:masc/fem", "xqonopai", ":xqono/pais:s_dos:masc/fem"),
-    ("vbind", "peran", ":perai/nw:late", "peran", ":perai/nw:aor2:late"),
     # Whole forms, whose key begins with 2.
     ("nomind", "*(onwrem", "*(onw=rem:*(/onwr:irreg_decl3:masc:acc:sg", "2*(onwrem", "*(onw=rem:*(/onwr:irreg_decl3:masc:acc:sg"),
     ("nomind", "*beqhl", "*beqh=l:*beqh/l:indecl_noun:neut:sg", "2*beqhl", "*beqh=l:*beqh/l:indecl_noun:neut:sg"),

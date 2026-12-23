@@ -51,11 +51,12 @@ historical index (`5aa76d8c…`).
 
 ## Current patches
 
-There are seventy patches. Fifty-five correct entries that analysis never found, as
+There are sixty-five patches. Fifty correct entries that analysis never found, as
 [`unread-entries`](analysis-data-corrections.md#unread-entries) does: a misspelled
 class, a stem cut in the wrong place, `:no:` for a whole form (`:wd:`), several numbers
-in one record, a Greek letter, a stray `:le:`, or the breathings of a double rho. Three
-more only tidy a record that already gave the right forms: `sg … pl` in ᾐδέατε
+in one record, a Greek letter, a stray `:le:`, or the breathings of a double rho. Two of
+these take out a record that another one repeats with its right spelling. Three more only
+tidy a record that already gave the right forms: `sg … pl` in ᾐδέατε
 (`stemsrc/vbs.irreg:1283`), `mid … act` in the future infinitive of οἶδα (`:1269`), and
 two records on one line for σῴζω (`stemsrc/vbs.simp.ml:22881`).
 
@@ -135,10 +136,9 @@ its single record is skipped there; the
 The corpus test now requires ἔχω to gain exactly its four present and
 imperfect records against the historical, unpatched preparation.
 
-The fifty-eight others give a paradigm to 36 lemmas that had none, such as ἀλάλυγξ or
+The fifty-three others give a paradigm to 36 lemmas that had none, such as ἀλάλυγξ or
 ἀγλαόπαις, and complete a few more, such as Ἀκτορίων, whose singular was missing. The
-index has two more records, and one lemma less, `:le:a(liei/a`. Analysis reads back
-every form that they add, but two of περαίνω that it did not read before.
+index has one lemma less, `:le:a(liei/a`. Analysis reads back every form that they add.
 
 ## Upstream report
 

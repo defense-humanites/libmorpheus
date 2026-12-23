@@ -433,7 +433,7 @@ jobs:
           output="$(printf 'a)/nqrwpos\n' | docker run --rm -i morpheus:ci -S)"
           test -n "$output"
           docker run --rm --entrypoint sh morpheus:ci -c \
-            'echo "ce05b502f03f106a37b018c790cfcaa0d3d04ebc46aadde950adeb910c812f76  /opt/morpheus/share/morpheus/stemlib/gener.index" | sha256sum -c -'
+            'echo "4e0df64c8ba5f4e94b30c6e554c5a6fa7bfc9c3a24d9b07641728b9497f2d181  /opt/morpheus/share/morpheus/stemlib/gener.index" | sha256sum -c -'
 
   apple-silicon:
     needs: activity

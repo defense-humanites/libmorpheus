@@ -54,7 +54,7 @@ UNREAD = (
     # misspelled classes, and stems cut in the wrong place
     ('a)la/luggos', 'a)la/lugc'), ('fw/tiggi', 'fw=tigc'), ('metallourgi/as', 'metallourgi/a'), ('mono/kerw', 'mono/kerws'),
     ('*)ampeli/dou', '*)ampeli/dhs'), ('xa/lkion', 'xa/lkeos'), ('a)glao/paida', 'a)glao/pais'), ('*tufw=n', '*tufw=n'),
-    ('*fugamou=ntos', '*fugamou/s'), ('e)pe/ranon', 'perai/nw'),
+    ('*fugamou=ntos', '*fugamou/s'),
     # whole forms
     ('*(onw=rem', '*(/onwr'), ('*beqh/l', '*beqh/l'), ('*beqh=l', '*beqh/l'), ('*xale/b', '*xa/lebos'),
     # several numbers, a stray mark, a double rho
@@ -64,7 +64,9 @@ UNREAD = (
 # reads the sources of the derivations, where it still is.
 PERFECT = ('e)/skulken', 'sku/llw')
 # Forms that lose nothing by the entries left out.
-SPARED = (('e)/rrei', 'r(e/w'), ('qarrhte/on', 'qarshte/on'), ('*)aktori/wne', '*)aktori/wn'), ('*xa/leb', '*xa/lebos'))
+SPARED = (('e)/rrei', 'r(e/w'), ('qarrhte/on', 'qarshte/on'), ('*)aktori/wne', '*)aktori/wn'), ('*tufw=nos', '*tufw=n'), ('*xa/leb', '*xa/lebos'))
+# A form with a wrong accent, that the entry of the nominative must not bring.
+WRONG = '*tufw=nwn'
 UNCHANGED = ('*kai=sar', '*kai/saros')
 
 definition = DATASETS['alpheios']
@@ -120,6 +122,7 @@ with m.Library(library_path) as library:
             check(form in generated, f'{lemma} does not generate {form}')
         form, lemma = PERFECT
         check(not before.analyze(form) and lemmas(after, form) == {lemma}, f'{form} gives {sorted(lemmas(after, form))}')
+        check(not after.analyze(WRONG), f'{WRONG} has an analysis')
         for form, lemma in SPARED:
             check(lemma in lemmas(after, form), f'{form} loses {lemma}')
             check(len(after.analyze(form)) == len(before.analyze(form)), f'{form} has other readings')

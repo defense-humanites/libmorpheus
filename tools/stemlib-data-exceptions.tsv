@@ -170,31 +170,41 @@ greek	different	gener.index	sautou= :no:se-aut art_adj gen dat acc suff_acc | an
 greek	different	gener.index	sautou= :no:se-wt art_adj gen dat acc suff_acc ionic | analysis -accusative -dative -genitive: sewt :sautou=:art_adj:ionic:suff_acc	#289
 greek	different	gener.index	toiou=tos :wd:toioutousi/ art_adj masc acc dat iota_intens | analysis -accusative -dative: 2toioutousi toioutousi/:toiou=tos:art_adj:masc:iota_intens	#289
 greek	different	nomind	kefal :kefalh/:h_hs:fem:epic:suff_acc | analysis +epic	#289
-greek	no-class	gener.index	*)ameinokle/os :no:*)ameino kleos_klehs masc suff_acc	accepted: another record gives this lemma its forms (#277)
+greek	no-class	gener.index	*)ameinokle/os :no:*)ameino kleos_klehs masc suff_acc	accepted: *)ameinoklh=s has the forms (#277)
 greek	no-class	gener.index	*fru=nis :no:*fru_n is_ios masc pers_name	#287
+greek	no-class	gener.index	*glisa=s :no:*glis eas_eantos masc geog_name	accepted: *gli/sas has these forms, and another record those of this lemma (#277)
 greek	no-class	gener.index	*klh/mhs :no:*klhm hs_entos masc sg pers_name	#287
 greek	no-class	gener.index	*ma/nhs :no:*man hs_entos masc late	#287
 greek	no-class	gener.index	*ou)a/lhs :no:*bal hs_entos masc pers_name	#287
 greek	no-class	gener.index	*ou)a/lhs :no:*ou)al hs_entos masc stem_acc pers_name	#287
+greek	no-class	gener.index	*qumoxa/rhs :no:*qumoxar hs_eous masc pers_name	accepted: another record gives this lemma its forms (#277)
 greek	no-class	gener.index	*te/llis :no:*tell is_ios masc	#287
+greek	no-class	gener.index	a)ndro/sfigc :no:a)ndrosfi gc_ggos masc ant_acc	accepted: another record gives this lemma its forms (#277)
 greek	no-class	gener.index	bi/gla :no:bigl a_as fem late	accepted: another record gives this lemma its forms (#277)
 greek	no-class	gener.index	e)nqousia/zw :vs:e)neqous iaw_denom ind has_augment	accepted: a derivation would give false readings (#277)
-greek	no-class	gener.index	le/xomai :vs:lex reg_conj mp	accepted: a derivation would give false readings (#277)
-greek	no-class	gener.index	plinqo/omai :vs:plinq ow_denom mp	accepted: a derivation would give false readings (#277)
+greek	no-class	gener.index	le/xomai :vs:lex reg_conj mp	accepted: another record gives this lemma its forms (#277)
+greek	no-class	gener.index	perai/nw :vs:peran aor_2 late	accepted: the LSJ has no second aorist of this verb (#277)
+greek	no-class	gener.index	plinqo/omai :vs:plinq ow_denom mp	accepted: another record gives this lemma its forms (#277)
 greek	no-class	gener.index	profa/w :vs:prof aw_denom	accepted: a derivation would give false readings (#277)
 greek	no-class	gener.index	profa/w :vs:prof aw_denom end:h|si 3rd sg pres subj act epic	accepted: a derivation would give false readings (#277)
-greek	no-class	nomind	*)ameino :*)ameinokle/os:masc:suff_acc	accepted: another record gives this lemma its forms (#277)
+greek	no-class	gener.index	sph=lugc :no:sphlu gc_ggos fem	accepted: another record gives this lemma its forms (#277)
+greek	no-class	nomind	*)ameino :*)ameinokle/os:masc:suff_acc	accepted: *)ameinoklh=s has the forms (#277)
 greek	no-class	nomind	*bal :*ou)a/lhs:masc:pers_name	#287
 greek	no-class	nomind	*frun *fru_n:*fru=nis:masc:pers_name	#287
+greek	no-class	nomind	*glis :*glisa=s:masc:geog_name	accepted: *gli/sas has these forms, and another record those of this lemma (#277)
 greek	no-class	nomind	*klhm :*klh/mhs:masc:sg:pers_name	#287
 greek	no-class	nomind	*man :*ma/nhs:masc:late	#287
 greek	no-class	nomind	*ou)al :*ou)a/lhs:masc:stem_acc:pers_name	#287
+greek	no-class	nomind	*qumoxar :*qumoxa/rhs:masc:pers_name	accepted: another record gives this lemma its forms (#277)
 greek	no-class	nomind	*tell :*te/llis:masc	#287
 greek	no-class	nomind	3*)ammat :*)amma/tas:as_a:masc:stem_acc	accepted: another record gives this lemma its forms (#277)
+greek	no-class	nomind	a)ndrosfi :a)ndro/sfigc:masc:ant_acc	accepted: another record gives this lemma its forms (#277)
 greek	no-class	nomind	bigl :bi/gla:fem:late	accepted: another record gives this lemma its forms (#277)
+greek	no-class	nomind	sphlu :sph=lugc:fem	accepted: another record gives this lemma its forms (#277)
 greek	no-class	vbind	e)neqous :e)nqousia/zw:iaw_denom:ind:has_augment	accepted: a derivation would give false readings (#277)
-greek	no-class	vbind	lex :le/xomai:reg_conj:mp	accepted: a derivation would give false readings (#277)
-greek	no-class	vbind	plinq :plinqo/omai:ow_denom:mp	accepted: a derivation would give false readings (#277)
+greek	no-class	vbind	lex :le/xomai:reg_conj:mp	accepted: another record gives this lemma its forms (#277)
+greek	no-class	vbind	peran :perai/nw:late	accepted: the LSJ has no second aorist of this verb (#277)
+greek	no-class	vbind	plinq :plinqo/omai:ow_denom:mp	accepted: another record gives this lemma its forms (#277)
 greek	no-class	vbind	prof :profa/w:aw_denom	accepted: a derivation would give false readings (#277)
 greek	not-ascii	gener.index	ku/klios :aj:kukli os_on Εur.	#282
 greek	not-in-analysis	gener.index	-i)xnia/zw :aj:i)xniast os_on azw comp_only	#279
@@ -274,13 +284,14 @@ greek	unknown-label	gener.index	Theocr.	#282
 greek	unknown-label	gener.index	Theogn.	#282
 greek	unknown-label	gener.index	Thuc.	#282
 greek	unknown-label	gener.index	Xen.	#282
-greek	unknown-label	gener.index	a_as	#282
+greek	unknown-label	gener.index	a_as	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	adscript	#282
 greek	unknown-label	gener.index	aeoli	#282
 greek	unknown-label	gener.index	alcae.	#282
 greek	unknown-label	gener.index	amsc	#282
 greek	unknown-label	gener.index	anth	#282
 greek	unknown-label	gener.index	anth.	#282
+greek	unknown-label	gener.index	aor_2	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	arcadian	#282
 greek	unknown-label	gener.index	aristoph	#282
 greek	unknown-label	gener.index	augment	#282
@@ -297,11 +308,13 @@ greek	unknown-label	gener.index	cret	#282
 greek	unknown-label	gener.index	d	#282
 greek	unknown-label	gener.index	dimunitive	#282
 greek	unknown-label	gener.index	dus_pref	#282
+greek	unknown-label	gener.index	eas_eantos	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	error	#282
 greek	unknown-label	gener.index	etc.	#282
 greek	unknown-label	gener.index	ethnic	#282
 greek	unknown-label	gener.index	fem.	#282
 greek	unknown-label	gener.index	festival	#282
+greek	unknown-label	gener.index	gc_ggos	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	geog__name	#282
 greek	unknown-label	gener.index	geog_nae	#282
 greek	unknown-label	gener.index	geog_nameo	#282
@@ -317,6 +330,7 @@ greek	unknown-label	gener.index	hebr	#282
 greek	unknown-label	gener.index	heteroclitic	#282
 greek	unknown-label	gener.index	hom_hymn	#282
 greek	unknown-label	gener.index	hs_entos	#287
+greek	unknown-label	gener.index	hs_eous	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	i	#282
 greek	unknown-label	gener.index	imper	#282
 greek	unknown-label	gener.index	impf	#282
@@ -333,7 +347,7 @@ greek	unknown-label	gener.index	is_god	#282
 greek	unknown-label	gener.index	is_ios	#287
 greek	unknown-label	gener.index	is_month	#282
 greek	unknown-label	gener.index	is_title	#282
-greek	unknown-label	gener.index	kleos_klehs	#282
+greek	unknown-label	gener.index	kleos_klehs	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	koine	#282
 greek	unknown-label	gener.index	lac.	#282
 greek	unknown-label	gener.index	lacon	#282

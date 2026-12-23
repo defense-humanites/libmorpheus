@@ -175,14 +175,14 @@ accent. The table of endings serves analysis and generation alike.
 ## `unread-entries`
 
 **The error.** Some entries of the stem indices are never read, or have no class that
-gives them an ending. The [data check](stemlib-data-check.md) lists them. 54 are
+gives them an ending. The [data check](stemlib-data-check.md) lists them. 49 are
 corrected here:
 
 | Error | Entries | Correction |
 | --- | ---: | --- |
 | `2*xoαs`, the accusative plural Χοᾶς, has a Greek letter in its key. The search stops there, and misses the five lines after it: Χόες, Χοῦς, Χουσί, Χουσίν, Χοῶν | 1 | `2*xoas` |
-| The class is misspelled, and the indexer dropped it: `gc_ggos` for `gc_gos` (26 nouns in -γξ), `hs_ous` for `hs_ou` (Ἀμπελίδης), `s_dis`, `eas_eantos`, `hs_eous`, `wn_ons`, `os_h_no`, `os`, `hs_hs`, `w^s_w^n`, `aor_2` | 36 | The class that is meant |
-| The class does not exist, but another one gives the paradigm, with a longer or shorter stem: `pais_paidos` for the five compounds of παῖς (ἀγλαόπαις), `as_ados` (Ἀνιγριάδες), `wn_wnos` (ἀκανθίων), `wCn_wCnos` (Τυφῶν), `eis_entos` (Φυγαμοῦς) | 9 | `a)glaopai` in `s_dos`, and so on |
+| The class is misspelled, and the indexer dropped it: `gc_ggos` for `gc_gos` (24 nouns in -γξ), `hs_ous` for `hs_ou` (Ἀμπελίδης), `s_dis`, `wn_ons`, `os_h_no`, `os`, `hs_hs`, `w^s_w^n` | 31 | The class that is meant |
+| The class does not exist, but another one gives the paradigm, with a longer or shorter stem: `pais_paidos` for the five compounds of παῖς (ἀγλαόπαις), `as_ados` (Ἀνιγριάδες), `wn_wnos` (ἀκανθίων), `wCn_wCnos` (Τυφῶν), `eis_entos` (Φυγαμοῦς) | 9 | `a)glaopai` in `s_dos`, and so on. Of Τυφῶν, only the nominative: another entry has the other cases |
 | A whole form without the `2` of its key: Ὁνῶρεμ, Βεθήλ, Βεθῆλ, Χαλέβ | 4 | `2` before the key |
 | Ἀκτορίων has `sg dual pl`, of which the engine only keeps the last | 1 | One entry for each number |
 | `::le:a(liei/a`: a stray `le:` hides the lemma | 1 | `:a(liei/a` |
@@ -193,9 +193,10 @@ Five other keys with a double rho are left out, since the right key is already t
 and `illw` loses the first of its two declarations in `derivtypes.table`, which never
 counted.
 
-**Evidence.** For the misspelled classes, the source record still has the name, and one
-declared class whose name differs by a few letters has the paradigm that the lemma
-needs. The generation index keeps these names too.
+**Evidence.** For the misspelled classes, the source record still has the name, and
+so has the generation index. Only one declared class both resembles that name and has
+the paradigm that the lemma needs. For Σίλλων, whose genitive we have not found in a
+text, `wn_ons` was read as `wn_onos` from the name alone.
 
 **Effect.** 36 lemmas have an analysis for the first time, among them ἀλάλυγξ,
 ἀγλαόπαις, and Βεθήλ. These words are rare: of the 63,492 distinct forms of
@@ -206,8 +207,12 @@ which patches do not cover. ἔσκυλκε is thus analyzed, and not generated.
 
 **Left as they are**:
 
-- the four verbs that have a derivation without the `3` of its key, `prof` for προφάω
-  among them. With the `3`, they add false readings;
+- entries whose lemma has all its forms from another record, and would have each reading
+  twice: ἀνδρόσφιγξ, σφῆλυγξ, Θυμοχάρης, Γλισᾶς, `lex` for λέχομαι, `plinq` for
+  πλινθόομαι;
+- `prof` for προφάω and `e)neqous` for ἐνθουσιάζω, a derivation without the `3` of its
+  key. With the `3`, they add false readings;
+- `aor_2`, a second aorist of περαίνω that the LSJ does not have;
 - `hs_entos` (Κλήμης, Κλήμεντος) and `is_ios` (Φρῦνις, Τέλλις), which would be new
   classes ([#287](https://github.com/defense-humanites/libmorpheus/issues/287));
 - the optative of ἀνίημι, which `aor opt ind` loses. The stem of the record is `a)nies`,
