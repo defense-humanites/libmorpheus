@@ -47,13 +47,13 @@ each correction. A correction only establishes what the sources themselves say.
 - *revertit* is read under *reverto*, and no longer *revorto* (#275).
 
 **Generation.** The same records are corrected in both indexes. 39 Greek lemmas and four
-Latin ones have their singular again, such as Σάτυρος, Καῖσαρ, and *Cyclops* (#286).
+Latin ones now have their singular, such as Σάτυρος, Καῖσαρ, and *Cyclops* (#286).
 Three doubtful Greek patches are withdrawn: `dein-` under δινεύω, `melitt-` under
 μελιτόομαι, `sten-` under στείνω (#304).
 
 **The `runtime` subset** leaves out six files that the runtime never opens (#283), of which
 `Greek/stemsrc/lemlist` is the only large one. The Greek files of Alpheios take 399 KB
-less, 119 KB once compressed.
+less, about 120 KB once compressed.
 
 **Effect**, against data 0.5.0, with native 0.10.0:
 
@@ -81,7 +81,11 @@ analyses and some paradigms.
 - The data prepared by earlier versions stay valid. To get the corrections, acquire the
   data again, with `--with-gener` for generation. Keep the data and the index of one
   version together: they are corrected in the same way.
-- An application that stores Latin lemma names must rename *revorto* to *reverto*.
+- An application that stores lemma names must look some of them up again. *revorto* is now
+  *reverto*. 47 Greek names without their breathing, or with a misplaced one or a stray
+  sign, are corrected or taken out: `iso/domos` is now `i)so/domos`, and `*euripi/dhs` gives
+  way to `*eu)ripi/dhs`. Generation no longer knows the former Greek names. Nor does it know
+  `Arista.rete`, `L.junius`, and `Sex.aurelius` in Latin.
 - A program that reads `stemsrc/lemlist` itself must ask for the `full` subset.
 - The Node.js binding pins this package exactly, and picks it up in its next release.
   The Python package has its own implementation, with the same corrections, in its next
