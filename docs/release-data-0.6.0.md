@@ -5,8 +5,7 @@
 `@libmorpheus/data` 0.6.0 supersedes 0.5.0. It corrects more errors in the Greek
 and the Latin data, and prepares new generation indexes for both. Its `runtime`
 subset is lighter. The package still contains no linguistic data. This document
-records the intended contract; the publication is to be recorded in its last
-section.
+records the contract, and its last section the publication.
 
 ## Release record
 
@@ -105,4 +104,24 @@ As for 0.5.0, `data-release.yml` does the following:
 
 ## Publication record
 
-To be completed after the publication.
+- Tag: `data-v0.6.0`, created by the maintainer on 2026-12-25 on
+  `5e16821149065bb4b2cf040fc71e0f131c87862f`, the merge of #313.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51821231964).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51821232001).
+  - The package checks passed, and the command installed from the tarball
+    acquired a dataset.
+  - npm accepted the version, with tarball integrity
+    `sha512-fdMYstg1RHzMdJg80lgISt5dzlOTlVXXiagDll9AM93SnldvwLDl0eNqarnCgovLwsjB98ykdYwjypXqYwB4qw==`.
+  - JSR shows the version as its latest.
+  - The [`data-v0.6.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/data-v0.6.0)
+    carries `libmorpheus-data-0.6.0.tgz` and `SHA256SUMS`. The tarball's
+    SHA-256 is
+    `ccf09418b579f077b23bcb2a1e7ee9f3938fd0c468eca892edee2aa677074887`, and
+    npm serves the same file.
+- npm check, with downloads: the command of `@libmorpheus/data@0.6.0` installed
+  from npm acquired both datasets with `--subset runtime --with-gener`. The two
+  indexes have the digests given above, and the files are those with which the
+  effect was measured. The library of the `v0.10.0` archive analyzes and
+  generates with them.
+- JSR end-to-end check (with Deno): to be done by the maintainer, and recorded
+  here.
