@@ -43,6 +43,25 @@ npm writes `^0.8.0`, for example, in `package.json`. Before 1.0.0, this stands f
 
 **To obtain the same results again**, for a publication or a test, keep the exact versions, patches included:in[python]{: `pip freeze` lists them for a `requirements.txt`}:in[node wasm]{: `package-lock.json` has them, and `npm ci` installs them}, with [the receipts](/guide/publish-your-results) of the library and of the data.
 
+## The data of `@libmorpheus/data` 0.6.0
+
+This version of the data tool changes no code: the packages and the library stay the same. To have its [corrections](/guide/stem-data#corrections), acquire the data again:
+
+```sh
+npx @libmorpheus/data@0.6.0 --dataset alpheios --with-gener \
+  --output ./greek-data-0.6.0
+```
+
+Of 1,228,000 words of Greek, 1,713 change, and 184 of 272,000 in Latin:
+
+- **More words are read**: ἀλάλυγξ, ἀγλαόπαις, *Antagoras*, *progener*. They are rare.
+- **Some readings disappear**, which the sources of the data do not have: λιπεῖν is only a form of λείπω, and no longer of λιπάω; ὄμβρος is no longer read twice.
+- **ἑστήξουσα** and the like are participles, and no longer indicatives.
+- ***revertit*** is under `reverto`, and no longer `revorto`: if you store lemmas, [compare them](#compare-your-results).
+- **Generation** gives Σάτυρος, Καῖσαρ, and *Cyclops* their singular again, and no longer the forms of λιπάω that came from a wrong dialect.
+
+Keep the data and the index of the same version together.:in[python node]{ The commands of the Python and Node.js packages 0.8.0 still acquire the former data, those of 0.5.0.}:in[python]{ `--gener-index` refuses the new index: acquire both with the command above.} The subset `runtime` no longer has `Greek/stemsrc/lemlist`, which the library does not read: take the whole data if you read this file yourself.
+
 ## From 0.9.1 to 0.10.0
 
 Native 0.10.0 comes with Python 0.8.0, Node.js 0.8.0, and WebAssembly 0.7.0. The data do not change. Greek is analyzed about three times as fast, Latin nearly twice, and generating the paradigms of many Greek lemmas takes a little less than half the time. The results change in these cases:

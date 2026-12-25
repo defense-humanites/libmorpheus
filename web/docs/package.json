@@ -21,7 +21,7 @@
     "@fontsource-variable/noto-serif": "5.3.1",
     "@fontsource/instrument-serif": "5.3.1",
     "@humanities/greek-conversion": "1.0.0",
-    "@libmorpheus/data": "0.5.0",
+    "@libmorpheus/data": "0.6.0",
     "@libmorpheus/node": "0.8.0",
     "@libmorpheus/wasm": "0.7.1",
     "markdown-it-container": "4.0.0",

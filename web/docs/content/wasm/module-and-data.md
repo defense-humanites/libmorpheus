@@ -136,7 +136,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
 
 | Language | Dataset | Size |
 | --- | --- | ---: |
-| Greek | Alpheios | 7 MiB |
+| Greek | Alpheios | 6 MiB |
 | Generation index | Alpheios | 16 MiB |
 | Latin | Perseids | 3 MiB |
 | Generation index | Perseids | 6 MiB |
