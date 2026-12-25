@@ -46,6 +46,38 @@ check_word_once(char *string, PrntFlags prntflags)
   return(Gkword);
 }
 
+/* The breathing of a capital comes after the asterisk: *)aqh=nai. */
+static void
+add_missing_breath(char *word, int breath)
+{
+  if(word[0] == '*') cinsert(breath,word+1);
+  else addbreath(word,breath);
+}
+
+/*
+ * Add the readings of one word after those of another. Returns 0, with an
+ * error recorded, when there is no memory for them.
+ */
+static int
+take_analyses(gk_word *word, gk_word *other)
+{
+  const int kept=totanal_of(word);
+  const int added=totanal_of(other);
+  gk_analysis *all;
+
+  if(!added) return(1);
+  all=realloc(analysis_of(word),(size_t)(kept+added)*sizeof *all);
+  if(!all) {
+    morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);
+    return(0);
+  }
+  memcpy(all+kept,analysis_of(other),(size_t)added*sizeof *all);
+  analysis_of(word)=all;
+  anal_capacity_of(word)=kept+added;
+  set_totanal(word,kept+added);
+  return(1);
+}
+
 gk_word *
 morpheus_check_word(char *string, PrntFlags prntflags)
 {
@@ -54,7 +86,9 @@ morpheus_check_word(char *string, PrntFlags prntflags)
     return(NULL);
   }
   gk_word *word=check_word_once(string,prntflags);
+  gk_word *rough;
   char retry[MAXWORDSIZE];
+  int name;
 
   if(!word || totanal_of(word) || cur_lang() == LATIN ||
      !(prntflags & IGNORE_ACCENTS))
@@ -65,15 +99,33 @@ morpheus_check_word(char *string, PrntFlags prntflags)
   stripmarks(retry);
   stripbreath(retry);
   if(is_blank(retry)) return(word);
+  name=retry[0] == '*' && Is_vowel(retry[1]);
   FreeGkword(word);
-  addbreath(retry,')');
+  if(!strncmp(retry,"ui",2) && retry[2] != DIAERESIS) {
+    /* ui(o/s, where addbreath() has two vowels, as in u(i+ko/s. */
+    cinsert('(',retry+2);
+    word=check_word_once(retry,prntflags);
+    if(!word || totanal_of(word)) return(word);
+    FreeGkword(word);
+    stripbreath(retry);
+  }
+  add_missing_breath(retry,')');
   word=check_word_once(retry,prntflags);
-  if(!word || totanal_of(word)) return(word);
+  /*
+   * Ordinary words stop at the first breathing that is found. For a name,
+   * that would be the wrong word too often: *ellas is a form of e)llo/s.
+   */
+  if(!word || (totanal_of(word) && !name)) return(word);
 
-  FreeGkword(word);
   stripbreath(retry);
-  addbreath(retry,'(');
-  return(check_word_once(retry,prntflags));
+  add_missing_breath(retry,'(');
+  rough=check_word_once(retry,prntflags);
+  if(!rough || !totanal_of(word) || !take_analyses(word,rough)) {
+    FreeGkword(word);
+    return(rough);
+  }
+  FreeGkword(rough);
+  return(word);
 }
 
 int checkstring(char *string, PrntFlags prntflags, FILE *fout)

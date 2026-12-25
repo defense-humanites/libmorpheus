@@ -200,6 +200,24 @@ main(void)
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
   assert(analysis_count(context,"a(napinw",
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
+  /* A name without its breathing has the readings of both (issue #298). */
+  {
+    static const struct { const char *word; const char *lemma; } names[] = {
+      { "*aqhnai", "*)aqh=nai" }, { "*odusseus", "*)odusseu/s" },
+      { "*ellas", "*(ella/s" }, { "*ellas", "e)llo/s" },
+      { "*rodos", "*(ro/dos" }, { "uios", "ui(o/s" }, { "uikon", "u(iko/s" }
+    };
+    size_t i;
+
+    for(i=0;i<sizeof names/sizeof names[0];i++)
+      assert(lemma_voice_count(context,names[i].word,
+                               MORPHEUS_OPTION_IGNORE_ACCENTS,names[i].lemma,
+                               MORPHEUS_VOICE_NONE) > 0);
+    /* With its breathing, a name has the readings of that one alone. */
+    assert(lemma_voice_count(context,"*)ellas",MORPHEUS_OPTION_IGNORE_ACCENTS,
+                             "*(ella/s",MORPHEUS_VOICE_NONE) == 0);
+    assert(analysis_count(context,"*ellas",0) == 0);
+  }
   assert(part_of_speech_count(context,"du/o",strict,
                               MORPHEUS_PART_OF_SPEECH_NUMERAL) == 1);
   assert(part_of_speech_count(context,"tou=",strict,
