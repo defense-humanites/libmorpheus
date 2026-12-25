@@ -55,6 +55,19 @@ WORDS = {
     'compounds, redeo': ('redeo', ('redeo', 'redeunt')),
     'compounds, prodeo': ('prodeo', ('prodeunt',)),
     'compounds, revereor': ('revereor', ('reveretur',)),
+    'compounds, reverto': ('reverto', ('revertit', 'reverti')),
+    # Entries that analysis never found, or found under another headword.
+    'hs_ou, Antagoras': ('Antagoras', ('Antagoras', 'Antagorae', 'Antagoram')),
+    'hs_ou, Athyras': ('Athyras', ('Athyras', 'Athyrae')),
+    'ix_igis, Adiatorix': ('Adiatorix', ('Adiatorix', 'Adiatorigis')),
+    'es_eLtis_adj, Ilerges': ('Ilerges', ('Ilergetes', 'Ilergetum')),
+    'as_atis, Libertas': ('Libertas', ('Libertatis',)),
+    'er_i, progener': ('progener', ('progener', 'progeneri')),
+    'whole form, nostras': ('nostras', ('nostras',)),
+    'whole form, sion': ('sion#1', ('sion', 'sii', 'sio')),
+    'other index, licenter': ('licet', ('licenter',)),
+    'headword, Herbesus': ('Herbesus', ('Herbesus', 'Herbessum')),
+    'headword, Aristarete': ('Aristarete', ('Aristarete',)),
 }
 # Forms, with features that the published data do not give them.
 FEATURES = (
@@ -76,13 +89,16 @@ FEATURES = (
     ('vi', 'vis', 'ablative'),
     ('nata', 'nascor', 'participle'),
     ('proderis', 'prosum', 'future indicative'),
+    # Labels that the source gives, and that the index lacked.
+    ('compotis', 'compos', 'feminine neuter genitive'),
+    ('faxo', 'facio', 'future-perfect indicative'),
 )
 # Lemmas that the corrected data do not give any more: the neuter has no
 # vocative in -e, senator is no verb, and the others are not Latin.
 NO_MORE = (
     ('belle', 'bellum'), ('senatat', 'senator'), ('auret', 'auris'), ('audaca', 'audax'), ('tegiotote', 'tego'),
     ('tegitunto', 'tego'), ('ferreretur', 'fero'), ('sin', 'si'), ('pepulsi', 'pello'), ('redit', 're-eo#1'),
-    ('reveretur', 'reverendus'),
+    ('reveretur', 'reverendus'), ('Herbesum', 'Hegeas'),
 )
 # What two wrong entries of the index would give, and must not.
 LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi',
@@ -99,7 +115,8 @@ corrected, receipt = _correct_dataset(files, {}, definition.name, definition.cor
 assert receipt['count'] == len(definition.corrections.files), receipt
 assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-classes',
                             'latin-mislabeled-records', 'latin-empty-stem', 'latin-ending-tables',
-                            'latin-wrong-records', 'latin-compound-verbs'], receipt
+                            'latin-wrong-records', 'latin-compound-verbs',
+                            'latin-unread-entries', 'latin-lost-labels'], receipt
 
 shutil.rmtree(work, ignore_errors=True)
 for name, tree in (('published', files), ('corrected', corrected)):
@@ -141,6 +158,10 @@ with m.Library(library_path) as library:
             check(lemma not in lemmas(after, form), f'{form} still has the lemma {lemma}')
         for form in LEFT_OUT:
             check(not lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}')
+        # A gender that the source gives, by m or f.
+        for form, lemma, gender in (('litem', 'lis', 'feminine'), ('cancrum', 'cancer', 'masculine')):
+            genders = {reading.genders for reading in after.analyze(form) if reading.lemma == lemma}
+            check(genders == {(gender,)}, f'{form} of {lemma} is {genders}')
         # A second record of Anio, without its mark, would replace the right one.
         check(after.analyze('Anienem') == before.analyze('Anienem') != (), 'Anienem changes')
         for form in UNCHANGED:

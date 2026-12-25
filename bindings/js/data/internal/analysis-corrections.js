@@ -700,8 +700,8 @@ function correctUnreadEntries(files) {
   return corrected;
 }
 
-/** The Greek indices with the labels that the sources give, and that their entries lack. */
-function restoreLabels(files) {
+/** The stem indices with the labels that the sources give, and that their entries lack. */
+function restoreLabels(files, lost) {
   const corrected = new Map();
   for (const name of ["nomind", "vbind"]) {
     const path = `steminds/${name}`;
@@ -709,7 +709,7 @@ function restoreLabels(files) {
       const [key, ...entries] = line.split(" ");
       return [key, entries];
     }));
-    for (const [index, labels, records] of LOST_LABELS) {
+    for (const [index, labels, records] of lost) {
       if (index !== name) continue;
       for (const [key, entry] of records) {
         const entries = lines.get(key) ?? [];
@@ -726,13 +726,13 @@ function restoreLabels(files) {
   return corrected;
 }
 
-/** The Greek indices with the headwords that lacked their breathing. */
-function correctHeadwords(files) {
+/** The stem indices with `changes` made: for each one the index, then what replaceEntry() takes. */
+function changeEntries(files, changes) {
   const corrected = new Map();
   for (const name of ["nomind", "vbind"]) {
     const path = `steminds/${name}`;
     const lines = entriesOf(read(files, path));
-    for (const [index, ...change] of WRONG_HEADWORDS) if (index === name) replaceEntry(name, lines, ...change);
+    for (const [index, ...change] of changes) if (index === name) replaceEntry(name, lines, ...change);
     const text = indexText(lines);
     corrected.set(path, encode(text));
     corrected.set(`${path}.lindex`, indexLines(text));
@@ -1301,7 +1301,7 @@ const LATIN_ENTRIES = [
   ["vbind", "necat", "neca_t:neco:no_comp", "neca_t:neco:pp4:no_comp"],
   ["vbind", "sil", ":salio#2:ire_vb:comp_only", null],
   ["vbind", "3sil", null, ":salio#2:ire_vb:comp_only"],
-  ["vbind", "subrept", ":surripio", ":surripio:pp4:orth"],
+  ["vbind", "subrept", ":surripio", ":surripio:pp4"],
   ["vbind", "nat", null, "na_t:nascor:pp4"],
   ["vbind", "gnat", null, "gna_t:nascor:pp4"],
   // Words that only the list of compound verbs named (a-liquo, a-reno, pro-cero).
@@ -1385,7 +1385,7 @@ function correctLatinRecords(files) {
         } else if (/a[lr]$/.test(key) && !LATIN_SHORT_NEUTERS.has(key) && entry.endsWith(":0_is:neut")) {
           const [stem, lemma] = entry.split(":");
           const long = (stem || key).replace(/a([lr])$/, "a_$1");
-          kept.push(`${entry}:nom/voc/acc:sg`, `${long}:${lemma}:e_is:neut:gen/dat/abl:sg`, `${long}:${lemma}:e_is:neut:pl`);
+          kept.push(`${entry}:nom/voc/acc:sg`, `${long}:${lemma}:e_is:neut:gen:abl/dat:sg`, `${long}:${lemma}:e_is:neut:pl`);
           continue;
         }
         kept.push(entry);
@@ -1437,11 +1437,10 @@ const LATIN_VERB_NAMES = {
   "trans-ito transitor": "trans-ito transito",
 };
 /**
- * The one key that keeps two names, since both are in use: the search gives the
- * first, as before, and generation knows the second.
+ * Second names of a verb, of which the search would give one at random. `re-verto`
+ * keeps both of its names, since both are in use: the search gives the first, reverto,
+ * and generation knows revorto too.
  */
-const LATIN_TWO_NAMES = ["re-verto reverto", "re-verto revorto"];
-/** Second names of a verb, of which the search would give one at random. */
 const LATIN_SECOND_NAMES = new Set([
   "ad-nasco adnascor", "ad-nasco annascor", "ad-nascor adnascor", "ex-edo exesto", "per-taedeo pertaedeo",
   "pro-cito#2 procitare", "se-pio sepio", "super-gradior supergradior",
@@ -1477,7 +1476,86 @@ function correctLatinCompounds(files) {
     kept.add(`${Object.hasOwn(LATIN_PREVERBS, preverb) ? LATIN_PREVERBS[preverb] : preverb}${rest} ${lemma}`);
   }
   const lines = `${[...kept].sort(compare).join("\n")}\n`;
-  return new Map([[path, encode(lines.replace(LATIN_TWO_NAMES.join("\n"), [...LATIN_TWO_NAMES].reverse().join("\n")))]]);
+  return new Map([[path, encode(lines)]]);
+}
+
+/**
+ * Greek names in -as that the Latin source gives the Greek class `hs_ou`: they are
+ * declined as Protagoras, in `as_ae`. The stem of each one, for men, then for the others.
+ */
+const LATIN_NAMES_IN_AS = {
+  "masc:pers_name": [
+    "Amelesagor", "Antagor", "Aristagor", "Chrysolor", "Crinagor", "Damagor", "Demagor", "Evagor", "Gor",
+    "Gregor", "Harpocr", "Heragor", "Hippagor", "Isagor", "Ischagor", "Lagor", "Laogor", "Leogor", "Molpagor",
+    "Nicagor", "Orthagor", "Pausir", "Peithagor", "Pter", "Saur", "Scir", "Stesagor", "Syadr", "Themistagor",
+    "Timagor", "Zonar",
+  ],
+  masc: [
+    "Athyr", "Babr", "Baphyr", "Buphr", "Carcor", "Chabor", "Chrysocer", "Dar", "Dyr", "Evor", "Locr", "Macar",
+    "Magor", "Mysocar", "Ochr", "Oenobar", "Omir", "Ottorocorr", "Parachoatr", "Pr", "Pydar", "Saocor", "Scyr",
+    "Tamyr", "Tarsur", "Tharr",
+  ],
+};
+/**
+ * Other Latin entries that analysis never finds, or finds under another headword: the
+ * index, the key and the entry, or null to add one, then what they should be, or null.
+ */
+const LATIN_UNREAD = [
+  ["nomind", "Adiator", ":Adiatorix:masc", "Adiatori", ":Adiatorix:x_gis:masc"],
+  ["nomind", "Ilerg", ":Ilerges", "Ilerg", ":Ilerges:es_eLtis"],
+  ["nomind", "Libert", ":Libertas:fem", "Liber", ":Libertas:tas_tatis:fem"],
+  ["nomind", "progen", "pro_gen:progener:masc", "progener", "pro_gener:progener:0_i:masc"],
+  ["nomind", "nostras", ":nostras:irreg_adj3:masc/fem:nom:sg", "2nostras", ":nostras:irreg_adj3:masc/fem:nom:sg"],
+  ["nomind", "sii", ":sion#1:irreg_nom2:neut:gen:sg", "2sii", ":sion#1:irreg_nom2:neut:gen:sg"],
+  ["nomind", "sio", ":sion#1:irreg_nom2:neut:abl/dat:sg", "2sio", ":sion#1:irreg_nom2:neut:abl/dat:sg"],
+  ["nomind", "sion", ":sion#1:irreg_nom2:neut:nom/voc/acc:sg", "2sion", ":sion#1:irreg_nom2:neut:nom/voc/acc:sg"],
+  ["vbind", "2licenter", ":licet:adverb", "2licenter", null],
+  ["nomind", "2licenter", null, "2licenter", ":licet:adverb"],
+  ["vbind", "2quia", ":quia:conj", "2quia", null],
+  ["nomind", "Herbes", ":Hegeas:us_i:masc:geog_name", "Herbes", ":Herbesus:us_i:masc:geog_name"],
+  ["nomind", "Herbess", ":Hegeas:us_i:masc:geog_name", "Herbess", ":Herbesus:us_i:masc:geog_name"],
+  ["nomind", "Herbesus", ":Hegeas", "Herbesus", null],
+  ["nomind", "Arista.ret", ":Arista.rete:e_es:fem:pers_name", "Aristaret", ":Aristarete:e_es:fem:pers_name"],
+  ["nomind", "L.jun", ":L.junius:ius_i:masc:pers_name", "L.jun", null],
+  ["nomind", "Sex.aurel", ":Sex.aurelius:ius_i:masc:pers_name", "Sex.aurel", null],
+  ["vbind", "1faxo", ":facio:perfstem:perf:ind:act:1st:sg", "1faxo", ":facio:perfstem:futperf:ind:act:1st:sg"],
+];
+/** Latin entries that lack a label which their source gives them, as `LOST_LABELS`. */
+const LATIN_LOST_LABELS = [
+  ["nomind", "masc/fem/neut", [
+    ["compo", ":compos:s_tis"], ["inson", ":insons:s_tis"], ["son", ":sons:s_tis"], ["tru", ":trux:x_cis"],
+    ["perpe", ":perpes:s_tis"], ["inop", ":inops:s_is"], ["perno", ":pernox:x_ctis"], ["impar", ":impar:0_is"],
+    ["inpar", ":impar:0_is"], ["div", "di_v:dives:es_itis"], ["Priverna", "Pri_verna_:Privernates:s_tis"],
+    ["Priuerna", "Pri_uerna_:Privernates:s_tis"],
+  ]],
+  ["nomind", "masc", [
+    ["canc", ":cancer:er_ri"], ["Hercul", ":Hercules:es_is:nom"],
+  ]],
+  ["nomind", "fem", [
+    ["li", "li_:lis:s_tis"],
+  ]],
+  ["nomind", "fem:neut", [
+    ["2quaquam", "qua_quam:quisquam:indef:abl:sg"],
+  ]],
+  ["nomind", "pers_name", [
+    ["Euct", ":Euctus:us_i:masc"],
+  ]],
+  ["nomind", "poetic", [
+    ["2divom", "di_vom:deus:irreg_nom2:masc:gen:pl"],
+  ]],
+  ["vbind", "syncope", [
+    ["1isse", "i_sse:eo#1:irreg_pp2:perf:inf:act"],
+    ["1deperisse", "de_peri_sse:depereo:irreg_pp2:perf:inf:act"],
+    ["1disperisse", "disperi_sse:dispereo:irreg_pp2:perf:inf:act"],
+  ]],
+];
+
+/** The Latin indices with the entries that analysis did not find. */
+function correctLatinUnread(files) {
+  const names = Object.entries(LATIN_NAMES_IN_AS).flatMap(([keys, stems]) =>
+    stems.map((stem) => ["nomind", stem, `:${stem}as:${keys}`, stem, `:${stem}as:as_ae:${keys}`])
+  );
+  return changeEntries(files, [...names, ...LATIN_UNREAD]);
 }
 
 /**
@@ -1491,8 +1569,8 @@ export const RULES = {
   "compound-verbs": correctCompoundVerbs,
   "mislabeled-records": correctLabels,
   "unread-entries": correctUnreadEntries,
-  "lost-labels": restoreLabels,
-  "wrong-headwords": correctHeadwords,
+  "lost-labels": (files) => restoreLabels(files, LOST_LABELS),
+  "wrong-headwords": (files) => changeEntries(files, WRONG_HEADWORDS),
   "future-perfect-participles": correctFuturePerfect,
   "latin-classes-without-endings": completeLatinClasses,
   "latin-unknown-classes": correctLatinClasses,
@@ -1501,4 +1579,6 @@ export const RULES = {
   "latin-ending-tables": correctLatinEndings,
   "latin-wrong-records": correctLatinRecords,
   "latin-compound-verbs": correctLatinCompounds,
+  "latin-unread-entries": correctLatinUnread,
+  "latin-lost-labels": (files) => restoreLabels(files, LATIN_LOST_LABELS),
 };

@@ -31,7 +31,7 @@ DATA_MANIFEST_FILE = "stemlib-manifest.json"
 GENER_INDEX_SHA256 = "0970e4dbd8a1542940eb95ee174d01d4285447c37ac3ef896830bf3fbc1c7e9e"
 #: The same for the Latin index, prepared from the pinned Perseids revision
 #: (``Latin/gener.index``).
-LATIN_GENER_INDEX_SHA256 = "a90c1f6f88a50a4711a831b888c10178073328b0fcb422a67ede411f16c8aba1"
+LATIN_GENER_INDEX_SHA256 = "932b008df196269b294117a5a0a0b14b81f84ab65b3e2223f5454bea93103124"
 
 
 @dataclass(frozen=True)
@@ -202,6 +202,8 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
                 "latin-ending-tables",
                 "latin-wrong-records",
                 "latin-compound-verbs",
+                "latin-unread-entries",
+                "latin-lost-labels",
             ),
             source_prefix="stemlib/Latin/",
             target_prefix="Latin/",
@@ -210,11 +212,11 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
                 "rule_files/stemtypes.table": "18fce70165760d6dc565c833cb545ce546cde8e452f8c17dae311a528433253e",
                 "endtables/indices/nendind": "2c3c2d397e7935c9a20853a71bbc309dacb8e246b04e89fca3cbb28fbf7f9e88",
                 "endtables/indices/vbendind": "7f315ed8168c69b4f0eb9077bc36dc7c34cc4713cc4c874a3ed622ec00e90206",
-                "steminds/nomind": "806b753d6361e1fb8a8ca7066f92f6303ffd11ea1c99bbdae6ef60228091cc42",
-                "steminds/nomind.lindex": "373d7b0ca79d6e21dd118bc1bd4c6b3eb88b4c7df8e9fa80172121e106b74d76",
-                "steminds/vbind": "cce8c81a62dd7f50bf06a49df6f92637c32679dd6b44b1aaf7be7ef3b9aa41d8",
-                "steminds/vbind.lindex": "b7472f018ad2595bfaa3825d9b6bc72a041ec3bca685c601873347ed4b7f8c97",
-                "stemsrc/vbs.cmp.ml": "12f9446c0e192325fdcf38d96ce3e43602e4dae9205caebab94a8b095df8df2c",
+                "steminds/nomind": "c7c4e18688a174f7ae8f8ed53de8abd1ddb6e8fef46f3dde46432f139261e3be",
+                "steminds/nomind.lindex": "552856ebf61cea743275099a5763a43fd1bf9dbb91347b04965641300771f10e",
+                "steminds/vbind": "319a3eb3c8c4c3d962ff0c3a44df177ffa3eeacf0b4e67c2006aa2e9f5f3ac70",
+                "steminds/vbind.lindex": "52b14a364d24b10bef8bec824108562146d85c4addbd11d3e7ea2e89ec689c57",
+                "stemsrc/vbs.cmp.ml": "de8f6f4f15cbe4265737bffb33b7c8b2f05fccdc7cd1c4f70657fcccc25ebb48",
                 "endtables/out/0_a_um.out": "7999a5652ca8c3ed2c0babe87278dc89c136f776929e2b978854ddf2d48c27d8",
                 "endtables/out/0_adj3.out": "1d12d2aa2a9c303c4c7ffb2eaa4e4906993a96151bc182b4a5f70bda26a971ea",
                 "endtables/out/0_i.out": "62f87efe2e8b46d3d83a07f537acf7e2fb7ed4a0d7ddbd656b1065361199d2ad",

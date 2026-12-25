@@ -673,14 +673,13 @@ def _correct_unread_entries(files: Mapping[str, bytes], sources: Mapping[str, by
     return corrected
 
 
-def _restore_labels(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
-    """The Greek indices with the labels that the sources give, and that their entries lack."""
-    del sources
+def _restore_labels(files: Mapping[str, bytes], lost: Iterable[tuple]) -> dict[str, bytes]:
+    """The stem indices with the labels that the sources give, and that their entries lack."""
     corrected = {}
     for name in ("nomind", "vbind"):
         path = f"steminds/{name}"
         lines = {key: entries for key, *entries in (line.split(" ") for line in _read(files, path).split("\n"))}
-        for index, labels, records in _LOST_LABELS:
+        for index, labels, records in lost:
             if index != name:
                 continue
             for key, entry in records:
@@ -695,14 +694,13 @@ def _restore_labels(files: Mapping[str, bytes], sources: Mapping[str, bytes]) ->
     return corrected
 
 
-def _correct_headwords(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
-    """The Greek indices with the headwords that lacked their breathing."""
-    del sources
+def _change_entries(files: Mapping[str, bytes], changes: Iterable[tuple]) -> dict[str, bytes]:
+    """The stem indices with ``changes`` made: for each one the index, then what ``_replace_entry`` takes."""
     corrected = {}
     for name in ("nomind", "vbind"):
         path = f"steminds/{name}"
         lines = _entries_of(_read(files, path))
-        for index, *change in _WRONG_HEADWORDS:
+        for index, *change in changes:
             if index == name:
                 _replace_entry(name, lines, *change)
         text = _index_text(lines)
@@ -1215,7 +1213,7 @@ _LATIN_ENTRIES = (
     ("vbind", "necat", "neca_t:neco:no_comp", "neca_t:neco:pp4:no_comp"),
     ("vbind", "sil", ":salio#2:ire_vb:comp_only", None),
     ("vbind", "3sil", None, ":salio#2:ire_vb:comp_only"),
-    ("vbind", "subrept", ":surripio", ":surripio:pp4:orth"),
+    ("vbind", "subrept", ":surripio", ":surripio:pp4"),
     ("vbind", "nat", None, "na_t:nascor:pp4"),
     ("vbind", "gnat", None, "gna_t:nascor:pp4"),
     # Words that only the list of compound verbs named (a-liquo, a-reno, pro-cero).
@@ -1297,7 +1295,7 @@ def _correct_latin_records(files: Mapping[str, bytes], sources: Mapping[str, byt
                     stem, lemma, *_ = entry.split(":")
                     long = re.sub("a([lr])$", r"a_\1", stem or key)
                     kept.remove(entry)
-                    kept += [f"{entry}:nom/voc/acc:sg", f"{long}:{lemma}:e_is:neut:gen/dat/abl:sg", f"{long}:{lemma}:e_is:neut:pl"]
+                    kept += [f"{entry}:nom/voc/acc:sg", f"{long}:{lemma}:e_is:neut:gen:abl/dat:sg", f"{long}:{lemma}:e_is:neut:pl"]
             index[key] = kept
         for _, key, error, correct in (entry for entry in _LATIN_ENTRIES if entry[0] == name):
             entries = index.setdefault(key, [])
@@ -1334,10 +1332,9 @@ _LATIN_VERB_NAMES = {
     "pro-cito#2 procitant": "pro-cito#2 procito",
     "trans-ito transitor": "trans-ito transito",
 }
-#: The one key that keeps two names, since both are in use: the search gives the
-#: first, as before, and generation knows the second.
-_LATIN_TWO_NAMES = ("re-verto reverto", "re-verto revorto")
-#: Second names of a verb, of which the search would give one at random.
+#: Second names of a verb, of which the search would give one at random. ``re-verto``
+#: keeps both of its names, since both are in use: the search gives the first, reverto,
+#: and generation knows revorto too.
 _LATIN_SECOND_NAMES = frozenset({
     "ad-nasco adnascor", "ad-nasco annascor", "ad-nascor adnascor", "ex-edo exesto",
     "per-taedeo pertaedeo", "pro-cito#2 procitare", "se-pio sepio", "super-gradior supergradior",
@@ -1373,8 +1370,85 @@ def _correct_latin_compounds(files: Mapping[str, bytes], sources: Mapping[str, b
         preverb, hyphen, verb = key.partition("-")
         kept.add(f"{_LATIN_PREVERBS.get(preverb, preverb)}{hyphen}{verb} {name}")
     lines = "\n".join(sorted(kept)) + "\n"
-    lines = lines.replace("\n".join(_LATIN_TWO_NAMES), "\n".join(reversed(_LATIN_TWO_NAMES)))
     return {path: lines.encode("latin-1")}
+
+
+#: Greek names in -as that the Latin source gives the Greek class ``hs_ou``: they are
+#: declined as Protagoras, in ``as_ae``. The stem of each one, for men, then for the others.
+_LATIN_NAMES_IN_AS = {
+    "masc:pers_name": (
+        "Amelesagor", "Antagor", "Aristagor", "Chrysolor", "Crinagor", "Damagor", "Demagor", "Evagor", "Gor",
+        "Gregor", "Harpocr", "Heragor", "Hippagor", "Isagor", "Ischagor", "Lagor", "Laogor", "Leogor",
+        "Molpagor", "Nicagor", "Orthagor", "Pausir", "Peithagor", "Pter", "Saur", "Scir", "Stesagor", "Syadr",
+        "Themistagor", "Timagor", "Zonar",
+    ),
+    "masc": (
+        "Athyr", "Babr", "Baphyr", "Buphr", "Carcor", "Chabor", "Chrysocer", "Dar", "Dyr", "Evor", "Locr",
+        "Macar", "Magor", "Mysocar", "Ochr", "Oenobar", "Omir", "Ottorocorr", "Parachoatr", "Pr", "Pydar",
+        "Saocor", "Scyr", "Tamyr", "Tarsur", "Tharr",
+    ),
+}
+#: Other Latin entries that analysis never finds, or finds under another headword: the
+#: index, the key and the entry, or None to add one, then what they should be, or None.
+_LATIN_UNREAD = (
+    ("nomind", "Adiator", ":Adiatorix:masc", "Adiatori", ":Adiatorix:x_gis:masc"),
+    ("nomind", "Ilerg", ":Ilerges", "Ilerg", ":Ilerges:es_eLtis"),
+    ("nomind", "Libert", ":Libertas:fem", "Liber", ":Libertas:tas_tatis:fem"),
+    ("nomind", "progen", "pro_gen:progener:masc", "progener", "pro_gener:progener:0_i:masc"),
+    ("nomind", "nostras", ":nostras:irreg_adj3:masc/fem:nom:sg", "2nostras", ":nostras:irreg_adj3:masc/fem:nom:sg"),
+    ("nomind", "sii", ":sion#1:irreg_nom2:neut:gen:sg", "2sii", ":sion#1:irreg_nom2:neut:gen:sg"),
+    ("nomind", "sio", ":sion#1:irreg_nom2:neut:abl/dat:sg", "2sio", ":sion#1:irreg_nom2:neut:abl/dat:sg"),
+    ("nomind", "sion", ":sion#1:irreg_nom2:neut:nom/voc/acc:sg", "2sion", ":sion#1:irreg_nom2:neut:nom/voc/acc:sg"),
+    ("vbind", "2licenter", ":licet:adverb", "2licenter", None),
+    ("nomind", "2licenter", None, "2licenter", ":licet:adverb"),
+    ("vbind", "2quia", ":quia:conj", "2quia", None),
+    ("nomind", "Herbes", ":Hegeas:us_i:masc:geog_name", "Herbes", ":Herbesus:us_i:masc:geog_name"),
+    ("nomind", "Herbess", ":Hegeas:us_i:masc:geog_name", "Herbess", ":Herbesus:us_i:masc:geog_name"),
+    ("nomind", "Herbesus", ":Hegeas", "Herbesus", None),
+    ("nomind", "Arista.ret", ":Arista.rete:e_es:fem:pers_name", "Aristaret", ":Aristarete:e_es:fem:pers_name"),
+    ("nomind", "L.jun", ":L.junius:ius_i:masc:pers_name", "L.jun", None),
+    ("nomind", "Sex.aurel", ":Sex.aurelius:ius_i:masc:pers_name", "Sex.aurel", None),
+    ("vbind", "1faxo", ":facio:perfstem:perf:ind:act:1st:sg", "1faxo", ":facio:perfstem:futperf:ind:act:1st:sg"),
+)
+#: Latin entries that lack a label which their source gives them, as ``_LOST_LABELS``.
+_LATIN_LOST_LABELS = (
+    ("nomind", "masc/fem/neut", (
+        ("compo", ":compos:s_tis"), ("inson", ":insons:s_tis"), ("son", ":sons:s_tis"), ("tru", ":trux:x_cis"),
+        ("perpe", ":perpes:s_tis"), ("inop", ":inops:s_is"), ("perno", ":pernox:x_ctis"),
+        ("impar", ":impar:0_is"), ("inpar", ":impar:0_is"), ("div", "di_v:dives:es_itis"),
+        ("Priverna", "Pri_verna_:Privernates:s_tis"), ("Priuerna", "Pri_uerna_:Privernates:s_tis"),
+    )),
+    ("nomind", "masc", (
+        ("canc", ":cancer:er_ri"), ("Hercul", ":Hercules:es_is:nom"),
+    )),
+    ("nomind", "fem", (
+        ("li", "li_:lis:s_tis"),
+    )),
+    ("nomind", "fem:neut", (
+        ("2quaquam", "qua_quam:quisquam:indef:abl:sg"),
+    )),
+    ("nomind", "pers_name", (
+        ("Euct", ":Euctus:us_i:masc"),
+    )),
+    ("nomind", "poetic", (
+        ("2divom", "di_vom:deus:irreg_nom2:masc:gen:pl"),
+    )),
+    ("vbind", "syncope", (
+        ("1isse", "i_sse:eo#1:irreg_pp2:perf:inf:act"),
+        ("1deperisse", "de_peri_sse:depereo:irreg_pp2:perf:inf:act"),
+        ("1disperisse", "disperi_sse:dispereo:irreg_pp2:perf:inf:act"),
+    )),
+)
+
+
+def _correct_latin_unread(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Latin indices with the entries that analysis did not find."""
+    del sources
+    names = [
+        ("nomind", stem, f":{stem}as:{keys}", stem, f":{stem}as:as_ae:{keys}")
+        for keys, stems in _LATIN_NAMES_IN_AS.items() for stem in stems
+    ]
+    return _change_entries(files, [*names, *_LATIN_UNREAD])
 
 
 #: The rules by the name that the receipts give them. A dataset applies those
@@ -1386,8 +1460,8 @@ RULES = {
     "compound-verbs": _correct_compound_verbs,
     "mislabeled-records": _correct_labels,
     "unread-entries": _correct_unread_entries,
-    "lost-labels": _restore_labels,
-    "wrong-headwords": _correct_headwords,
+    "lost-labels": lambda files, sources: _restore_labels(files, _LOST_LABELS),
+    "wrong-headwords": lambda files, sources: _change_entries(files, _WRONG_HEADWORDS),
     "future-perfect-participles": _correct_future_perfect,
     "latin-classes-without-endings": _complete_latin_classes,
     "latin-unknown-classes": _correct_latin_classes,
@@ -1396,6 +1470,8 @@ RULES = {
     "latin-ending-tables": _correct_latin_endings,
     "latin-wrong-records": _correct_latin_records,
     "latin-compound-verbs": _correct_latin_compounds,
+    "latin-unread-entries": _correct_latin_unread,
+    "latin-lost-labels": lambda files, sources: _restore_labels(files, _LATIN_LOST_LABELS),
 }
 
 __all__ = ["RULES"]

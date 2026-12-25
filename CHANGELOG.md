@@ -37,6 +37,13 @@ the corpus.
   such as `*euripi/dhs`.
 - The active participles of the Greek future perfect are participles, and no longer
   indicatives (`future-perfect-participles`, #303). Their neuter has its accent: ἑστῆξον.
+- The next Latin data have 75 entries that analysis never found (`latin-unread-entries`):
+  57 names in *-as* (*Antagoras*), *Adiatorix*, *progener*, *licenter*, *sion*, and
+  *Herbesus*, which was read under *Hegeas* (#277, #278). 21 others take the label that
+  their source gives (`latin-lost-labels`): *lis* is feminine, *compos* has its genders (#280).
+  The Latin generation index changes with them, and gives *Cyclops* its singular (#286).
+- *revertit* and the other forms of the verb are read under *reverto*, no longer *revorto*.
+  Generation still accepts both (#275).
 - Generation no longer gives the forms of three doubtful patches: `dein-`
   under δινεύω, `melitt-` under μελιτόομαι, and `sten-` under στείνω (#304). Analysis never
   read them under these lemmas.
