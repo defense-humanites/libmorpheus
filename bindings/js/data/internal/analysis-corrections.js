@@ -155,17 +155,6 @@ const DECLARED_TWICE = "illw 037 reg_deriv\n";
  * labels, then the key and the entry of each one.
  */
 const LOST_LABELS = [
-  ["nomind", "masc", [
-    ["*)aid", "*)ai+d:*(/aidhs:hs_ou"], ["*)erexq", ":*)erexqeu/s:eus_ews"], ["*)ifitiw", ":*)ifiti/wn:n_nos"],
-    ["*)ifitiw", ":*)ifiti/wn:n_nos:sg"], ["*boukefal", ":*boukefa/las:hs_ou:gen:sg:doric:stem_acc"],
-    ["a)ristotexn", ":a)ristote/xnhs:hs_ou:voc:sg"], ["a)rxier", ":a)rxiereu/s:eus_ews:gen:sg:ionic:suff_acc"],
-    ["gel", ":ge/lws:aos_aou:acc:sg"], ["gel", ":ge/lws:aos_aou:dat:sg:epic"],
-    ["i(pparx", ":i(ppa/rxhs:hs_ou:gen:sg:ionic"], ["polu", ":polu/pous2:pous_podos:acc:pl"],
-    ["polu", ":polu/pous2:pous_podos:nom:pl"], ["stigmati", ":stigmati/as:hs_ou:ionic"],
-    ["xalk", ":xalkeu/s:eus_ews:acc:pl:epic:suff_acc"], ["xalk", ":xalkeu/s:eus_ews:nom:pl:attic:suff_acc"],
-    ["xalk", ":xalkeu/s:eus_ews:nom:pl:epic:suff_acc"], ["xalk", ":xalkeu/s:eus_ews:nom:pl:suff_acc"],
-    ["xalk", ":xalko/s:os_ou"],
-  ]],
   ["nomind", "fem", [
     ["*)wreiqui", ":*)wrei/quia:a_hs"], ["2naun", "nau=n:nau=s:irreg_decl3:acc:sg:attic"],
     ["2naus", "nau=s:nau=s:irreg_decl3:acc:pl:attic"], ["2naus", "nau=s:nau=s:irreg_decl3:nom:sg:attic"],
@@ -176,19 +165,28 @@ const LOST_LABELS = [
     ["2newn", "new=n:nau=s:irreg_decl3:gen:pl:attic"], ["2news", "new/s:nau=s:irreg_decl3:gen:sg:attic"],
     ["2nhes", "nh=es:nau=s:irreg_decl3:nom:pl:attic"], ["2nhi", "nhi/:nau=s:irreg_decl3:dat:sg:attic"],
     ["a)nqrwp", ":a)nqrwpe/h:eh_ehs:ionic"], ["a)pori", ":a)pori/a:h_hs:ionic"],
-    ["a)rthri", ":a)rthri/a:h_hs:ionic"], ["e)rin", ":*)erinu/s:uLs_uos"],
-    ["e)rin", ":*)erinu/s:uLs_uos:contr"], ["feid", ":feidw/:w_oos"], ["h(b", ":h(/bh:h_hs:doric"],
-    ["i)te", ":i)te/a:h_hs:ionic"], ["li", "li_:li/s2:s_tos:acc:sg"], ["mast", ":ma/stis:is_ews:acc:sg:*od."],
+    ["a)rthri", ":a)rthri/a:h_hs:ionic"], ["h(b", ":h(/bh:h_hs:doric"], ["i)te", ":i)te/a:h_hs:ionic"],
+    ["li", "li_:li/s2:s_tos:acc:sg"], ["mast", ":ma/stis:is_ews:acc:sg:*od."],
     ["mast", ":ma/stis:is_ews:dat:sg:*il."], ["nwxeli", ":nwxeli/a:h_hs:ionic"],
     ["swfrosun", ":swfrosu/nh:h_hs:doric"], ["u(peropli", ":u(peropli/a:h_hs:dat:pl:epic"],
   ]],
+  ["nomind", "masc", [
+    ["*)ifitiw", ":*)ifiti/wn:n_nos"], ["*)ifitiw", ":*)ifiti/wn:n_nos:sg"],
+    ["*boukefal", ":*boukefa/las:hs_ou:gen:sg:doric:stem_acc"],
+    ["a)ristotexn", ":a)ristote/xnhs:hs_ou:voc:sg"], ["a)rxier", ":a)rxiereu/s:eus_ews:gen:sg:ionic:suff_acc"],
+    ["gel", ":ge/lws:aos_aou:acc:sg"], ["gel", ":ge/lws:aos_aou:dat:sg:epic"],
+    ["i(pparx", ":i(ppa/rxhs:hs_ou:gen:sg:ionic"], ["polu", ":polu/pous2:pous_podos:acc:pl"],
+    ["polu", ":polu/pous2:pous_podos:nom:pl"], ["stigmati", ":stigmati/as:hs_ou:ionic"],
+    ["xalk", ":xalkeu/s:eus_ews:acc:pl:epic:suff_acc"], ["xalk", ":xalkeu/s:eus_ews:nom:pl:attic:suff_acc"],
+    ["xalk", ":xalkeu/s:eus_ews:nom:pl:epic:suff_acc"], ["xalk", ":xalkeu/s:eus_ews:nom:pl:suff_acc"],
+  ]],
   ["nomind", "neut", [
     ["e)pihr", ":e)pi/hra:os_ou:sg:poetic"], ["e)reb", ":e)/rebos:hs_eos:gen:ionic"],
-    ["kter", ":kte/rea:hs_eos"], ["qu", ":qu/os:hs_eos"], ["qu", ":qu/os:hs_eos:epic"],
-    ["qu", ":qu/os:hs_eos:epic:*hes."], ["thlikout", ":thlikou=tos:art_adj:dat"],
+    ["kter", ":kte/rea:hs_eos"], ["qu", ":qu/os:hs_eos:epic"], ["qu", ":qu/os:hs_eos:epic:*hes."],
+    ["thlikout", ":thlikou=tos:art_adj:dat"],
   ]],
   ["nomind", "masc/fem", [
-    ["eu)n", ":eu)=nis1:is_idos"], ["eu)n", ":eu)=nis1:is_idos:pl"],
+    ["eu)n", ":eu)=nis1:is_idos:pl"],
   ]],
   ["nomind", "masc/neut", [
     ["ple", ":ple/ws:ws_wn:dat:sg"],
@@ -204,24 +202,19 @@ const LOST_LABELS = [
   ["nomind", "pers_name", [
     ["*foufeti", ":*foufe/tios:os_ou:masc"], ["*pamul", ":*pamu/lhs:hs_ou:masc"],
   ]],
-  ["nomind", "stem_acc", [
-    ["*parauai", ":*parau/aios:os_h_on"], ["a)ntiper", ":a)ntipe/ra:h_hs:fem"],
-    ["a)ntiper", ":a)ntipe/ra:h_hs:fem:epic"], ["gowd", ":gow/dhs:hs_es"],
-    ["i(ppoxarm", ":i(ppoxa/rmhs:hs_ou:masc"],
-  ]],
   ["nomind", "irreg_superl", [
     ["a)fhlikestat", ":a)fh=lic:os_h_on"], ["e)leuqerikowtat", ":e)leuqeriko/s:os_h_on"],
     ["e)mmetrwtat", ":e)/mmetros:os_h_on"],
+  ]],
+  ["nomind", "stem_acc", [
+    ["a)ntiper", ":a)ntipe/ra:h_hs:fem"], ["a)ntiper", ":a)ntipe/ra:h_hs:fem:epic"],
+    ["gowd", ":gow/dhs:hs_es"], ["i(ppoxarm", ":i(ppoxa/rmhs:hs_ou:masc"],
   ]],
   ["nomind", "irreg_comp", [
     ["e)mmetrwter", ":e)/mmetros:os_h_on"],
   ]],
   ["nomind", "aeolic", [
     ["2e)ndoi", "e)/ndoi:e)/ndoi:adverb:doric"],
-  ]],
-  ["nomind", "unasp_preverb", [
-    ["2katoti", "kato/ti:kaqo/ti:adverb:ionic"], ["2katoti", "kato/ti:kato/ti:adverb:ionic"],
-    ["a)nthli", ":a)nth/lios:os_on"], ["kathgem", ":kaqhgemw/n:wn_onos:masc/fem:ionic:suff_acc"],
   ]],
   ["nomind", "ionic", [
     ["khlwnhi", ":kh/lwn:os_ou:neut"], ["koter", ":po/teros:os_h_on"],
@@ -233,57 +226,9 @@ const LOST_LABELS = [
   ["nomind", "poetic", [
     ["2speatessi", "spea/tessi:spe/os:hs_eos:neut:dat:pl"],
   ]],
-  ["nomind", "nom:gen", [
-    ["2*(hsau", "*(hsau=:*(hsau=s:irreg_decl3:sg:pers_name"],
-  ]],
-  ["nomind", "nom:gen:dat", [
-    ["2*(raxhl", "*(raxh/l:*(raxh/l:irreg_decl3:fem:sg:pers_name"],
-  ]],
-  ["nomind", "gen:acc", [
-    ["2*qeofanw", "*qeofanw=:*qeofanw/:w_oos:fem:sg:late"],
-  ]],
-  ["vbind", "dissimilation", [
-    ["tref", ":tre/fw:hs_es:reg_conj:comp_only"],
-  ]],
-  ["nomind", "apocope", [
-    ["2a)g", "a)/g:a)na/:prep:epic"], ["2a)m", "a)/m:a)na/:prep:epic"],
-    ["2a)mmiga", "a)/mmiga:a)na/miga:adverb:poetic"], ["2dai", "da/i+:da/i+s:s_tos:fem:dat:sg:epic:*il."],
-    ["2dain", "da/i+n:da/i+s:s_tos:fem:acc:sg:epic:*call."], ["2kad", "ka/d:kata/:prep:poetic"],
-    ["2kag", "ka/g:kata/:prep:poetic"], ["2kak", "ka/k:kata/:prep:poetic"], ["2kal", "ka/l:kata/:prep:poetic"],
-    ["2kam", "ka/m:kata/:prep:poetic"], ["2kan", "ka/n:ka/n:prep:poetic"], ["2kap", "ka/p:kata/:prep:poetic"],
-    ["2kar", "ka/r:kata/:prep:poetic"], ["2kat", "ka/t:kata/:prep:poetic"],
-    ["2w(ntinoun", "w(ntinou=n:o(/stis:relative:masc/fem/neut:gen:pl:late"],
-    ["a)gkris", ":a)na/krisis:is_ews:fem:poetic"], ["a)gkrous", ":a)na/krousis:is_ews:fem"],
-    ["a)mbat", ":a)nabato/s:os_on:epic"], ["a)mbat", ":a)nabato/s:os_on:epic:suff_acc"],
-    ["a)mboa", "a)mboa_:a)nabo/ama:ma_matos:neut"], ["a)mbol", ":a)nabolh/:h_hs:fem:suff_acc:poetic"],
-    ["a)mbola", ":a)mbola/s:s_dos:fem:stem_acc"], ["a)mfug", ":a)nafugh/:h_hs:fem:suff_acc:poetic"],
-    ["a)mpal", ":a)/mpalos:os_ou:masc"], ["a)mpausthri", ":a)napausth/rios:os_on:ionic"],
-    ["a)mpneu", ":a)na/pneuma:ma_matos:neut:poetic"], ["a)mpno", ":a)napnoh/:h_hs:fem:suff_acc:poetic"],
-    ["a)mptux", ":a)naptuxh/:h_hs:fem:suff_acc:poetic"], ["a)mpwt", ":a)/mpwtis:is_ews:fem"],
-    ["a)nde", ":a)nade/smh:ma_matos:neut:poetic"], ["a)ndh", ":a)na/dhma:ma_matos:neut"],
-    ["a)nqe", ":a)na/qema:ma_matos:neut:poetic"], ["a)nsxet", ":a)nasxeto/s:os_on:epic:suff_acc"],
-    ["a)ntit", ":a)/ntitos:os_on:poetic"], ["a)ntol", ":a)natolh/:h_hs:fem:suff_acc:poetic"],
-    ["a)ntoli", ":a)natolh/:h_hs:fem:suff_acc:poetic"], ["parbasi", ":para/basis:h_hs:fem:stem_acc:poetic"],
-    ["parbat", ":paraba/ths:hs_ou:masc:stem_acc"], ["parbat", ":parabato/s:os_on:suff_acc"],
-    ["parmon", ":para/monos:os_on"],
-  ]],
   ["nomind", "gen:dat:acc", [
     ["ai)gilo", ":ai)gi/lwy:y_pos:masc:ant_acc"], ["saut", ":sautou=:art_adj:suff_acc"],
     ["seaut", ":sautou=:art_adj:suff_acc"], ["sewt", ":sautou=:art_adj:ionic:suff_acc"],
-  ]],
-  ["nomind", "dissimilation", [
-    ["2trixa", "tri/xa:qri/c:c_xos:fem:acc:sg"], ["2trixas", "tri/xas:qri/c:c_xos:fem:acc:pl"],
-    ["2trixe", "tri/xe:qri/c:c_xos:fem:nom/voc/acc:dual"], ["2trixes", "tri/xes:qri/c:c_xos:fem:nom/voc:pl"],
-    ["2trixesi", "tri/xesi:qri/c:c_xos:fem:dat:pl:poetic"],
-    ["2trixesin", "tri/xesin:qri/c:c_xos:fem:dat:pl:nu_movable:poetic"],
-    ["2trixessi", "tri/xessi:qri/c:c_xos:fem:dat:pl:epic:aeolic"],
-    ["2trixessin", "tri/xessin:qri/c:c_xos:fem:dat:pl:epic:aeolic:nu_movable"],
-    ["2trixi", "trixi/:qri/c:c_xos:fem:dat:sg"], ["2trixoiin", "tri/xoii+n:qri/c:c_xos:fem:gen/dat:dual:epic"],
-    ["2trixoin", "trixoi=n:qri/c:c_xos:fem:gen/dat:dual"], ["2trixos", "trixo/s:qri/c:c_xos:fem:gen:sg"],
-    ["2trixwn", "trixw=n:qri/c:c_xos:fem:gen:pl"],
-  ]],
-  ["nomind", "dat:acc", [
-    ["2toioutousi", "toioutousi/:toiou=tos:art_adj:masc:iota_intens"],
   ]],
   ["vbind", "3rd:sg", [
     ["1doi", "doi=:di/dwmi:omi_aor:aor:opt:act:comp_only:late"],

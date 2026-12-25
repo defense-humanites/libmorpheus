@@ -220,14 +220,13 @@ which patches do not cover. ἔσκυλκε is thus analyzed, and not generated.
 
 ## `lost-labels`
 
-**The error.** 163 entries of the stem indices lack a label that their source gives them:
+**The error.** 92 entries of the stem indices lack a label that their source gives them:
 
 | Label | Entries | Why it is lost |
 | --- | ---: | --- |
-| A gender | 56 | A line `@` adds an ending or a dialect to the record before it, and inherits what a comma joins to its class, but not the gender when a space comes before it: `:no:xalk eus_ews suff_acc masc`, then `@ nom pl attic`. ναῦς has no gender in its Attic forms, whose lines do not give it |
-| `apocope`, `dissimilation`, `unasp_preverb` | 58 | The indexer of Alpheios did not know them. The engine does: κάδ, ἀμβολή, τριχός |
-| The cases of σαυτοῦ, αἰγίλωψ, τοιουτουσί, Ῥαχήλ, Ἡσαῦ, and Θεοφανῶ | 7 | Two or three cases are in the source, in a form that the indexer dropped |
-| Any other | 42 | The source misspells it: `ioni`, `dimunitive`, `geog__name`, `stem_accc`, `impf`, `3sg`, `super` for `irreg_superl` |
+| A gender | 48 | A line `@` adds an ending or a dialect to the record before it, and inherits what a comma joins to its class, but not the gender when a space comes before it: `:no:xalk eus_ews suff_acc masc`, then `@ nom pl attic`. ναῦς has no gender in its Attic forms, whose lines do not give it |
+| The cases of σαυτοῦ and αἰγίλωψ | 4 | The source has three, in a form that the indexer dropped |
+| Any other | 40 | The source misspells it: `ioni`, `dimunitive`, `geog__name`, `stem_accc`, `impf`, `3sg` |
 
 An entry without its gender has every gender of its class: χαλκῆς, the plural of χαλκεύς,
 was also feminine. Without its person, ἠμπέσχε had none.
@@ -235,32 +234,40 @@ was also feminine. Without its person, ἠμπέσχε had none.
 **The correction** adds the labels to the entry, and nothing else. An entry that has then
 become the same as another one is there once.
 
-**Evidence.** The labels are those of the source record, and for a misspelled one, the
-only label of the engine that resembles it and fits the word. For the gender of ναῦς,
-its other records in the same file.
+**Evidence.** The labels are those of the source record. A misspelled one is taken for
+the label of the engine that it resembles and that fits the word: `super` and `compar`,
+on a stem in -τατ- or -τερ-, are `irreg_superl` and `irreg_comp`, since `superl` and
+`comp` would add the suffix again. For the gender of ναῦς, the evidence is its other
+records in the same file.
 
-**Effect**, over the 63,492 distinct forms of the Greek treebanks: 105 change.
+**Effect**, over the 63,492 distinct forms of the Greek treebanks: 70 change.
 
-- No form gains a lemma, and none loses its last reading. 45 have fewer readings, most
-  often because two are now the same: νεῶν had one without a gender, and one with it.
+- No form gains a lemma, and none loses its last reading. 36 have fewer readings, most
+  often because one now covers the other: νεῶν had one without a gender, and one with it.
 - λιπεῖν and its compounds are no longer forms of λιπάω, but only of λείπω: the source
   has λιπάω `late Attic`, and this was an Ionic form.
-- The readings of ἀνάλωσαν, ἀναλῶσαι… as compounds of ἡλόω, "to nail", are now Doric,
-  as the source has `a(l`. Those of ἀναλίσκω are the same.
-- Five more syllables are scanned as in the references, and none less.
+- The readings of ἀναλῶσαι… as compounds of ἡλόω, "to nail", are now Doric, as the
+  source has `a(l`. Those of ἀναλίσκω are the same.
 
 The [generation patches](gener-data-patches.md#current-patches) correct the records
-themselves. Paradigms lose 1,884 forms: those of a dialect that the source excludes, and
-those that do not exist, such as ἀφηλικεστατώτατος, the superlative of a superlative.
+themselves. The forms that only came from the lost labels are gone from both, such as
+ἀφηλικεστατώτατος, the superlative of a superlative.
 
 **Left as they are**:
 
+- `apocope`, `dissimilation`, and `unasp_preverb`, which 58 entries lack (κάδ, ἀμβολή,
+  τριχός). The engine would also give them to the other readings of the word: τρίχα, "in
+  three", would have the dissimilation of θρίξ;
 - the lines `@` of μέγας (`dual`, `pl`, `voc`) and those of τέσσαρες and its compounds
   (`end:rsi dat pl`), which follow a masculine or a neuter, and are for the three genders;
-- the limits of ending (`end:`) of the lines `@`, which the index of analysis does not
-  keep either. Ἐρινύων is therefore still read in the entry of the contracted Ἐρινῦς;
-- names of authors, regions, or months, and notes (`rarely`, `needs_accent`), which are
-  not labels of the engine;
+- the lines `@` for one ending and nothing else, as `@ end:ew` of Ἀΐδης. The index of
+  analysis does not keep this limit, so the entry has the whole paradigm. With its gender, it
+  would hide the more precise readings;
+- the cases of Ῥαχήλ, Ἡσαῦ, Θεοφανῶ, and τοιουτουσί, where those of the source look
+  incomplete or wrong; Παραύαιος, whose headword and label disagree on the accent;
+- names of authors, regions, or months, and notes (`rarely`, `needs_accent`). A few
+  resemble a label of the engine (`laconian`, `boeotian`, and `laconia`, `boeotia`), and
+  are undecided;
 - three records with two voices (φθίω, ὀπίζομαι, τέρσομαι), and those on which the source
   and the index disagree without a clear error: κλαυστός, κεφαλή, ἱερῇς, κατωτέρω, ἐρινύω.
 

@@ -65,11 +65,11 @@ endforeach()
 file(SHA256 "${first_source}" source_sha256)
 file(SHA256 "${first_index}" index_sha256)
 if(NOT source_sha256 STREQUAL
-   "02678f387ac8ec0b06754ea743f8583219d2bddf3b791bd967de4f5feaa39424")
+   "ed02e1b8626140ccd5490f8c06d5e3393f8cbe9cf32f02892724c2f15f4a2e7c")
   message(FATAL_ERROR "complete prepared corpus changed: ${source_sha256}")
 endif()
 if(NOT index_sha256 STREQUAL
-   "276e11c69714fd6529a6c4d28caac472779f784773b5f4cc0a4f2f04ed46ecd0")
+   "d898345851964c3f764f65ee92e074d7eb0ec3112902a8c7326bd26fb59a0659")
   message(FATAL_ERROR "complete generation index changed: ${index_sha256}")
 endif()
 

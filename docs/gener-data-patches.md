@@ -51,10 +51,10 @@ historical index (`5aa76d8c…`).
 
 ## Current patches
 
-There are 172 patches. 107 give a record the labels that it lacks, as
+There are 170 patches. 105 give a record the labels that it lacks, as
 [`lost-labels`](analysis-data-corrections.md#lost-labels) does: 45 lines `@` that lose
 the gender of the record before them, ten forms of ναῦς without a gender, the two lines
-of κεφαλῆφιν, which the index of analysis has feminine and genitive, and 50 misspelled
+of κεφαλῆφιν, which the index of analysis has feminine and genitive, and 48 misspelled
 labels. Fifty others correct entries that analysis never found, as
 [`unread-entries`](analysis-data-corrections.md#unread-entries) does: a misspelled
 class, a stem cut in the wrong place, `:no:` for a whole form (`:wd:`), several numbers
@@ -144,13 +144,13 @@ The 53 patches of `unread-entries` give a paradigm to 36 lemmas that had none, s
 ἀγλαόπαις, and complete a few more, such as Ἀκτορίων, whose singular was missing. The
 index has one lemma less, `:le:a(liei/a`. Analysis reads back every form that they add.
 
-The 107 patches of `lost-labels` change the paradigms of 50 lemmas. They take out 1,884
-forms: those of λιπάω that are not Attic (1,443), the superlatives of superlatives (320),
-the masculines and feminines of κτέρεα or τηλικοῦτος, the wrong tenses of ἔχω and
-ἀμπέχω. They add 15, most of them with the accent of the others: Παραυαῖαι for Παραύαιαι,
-ἱπποχάρμαι for ἱππόχαρμαι. Analysis reads them all back but ἠμπέσχεν, since it knows this verb
-form only as the source writes it, without the final nu. The index has seven records less, the
-Doric, Aeolic, and Ionic derivations of λιπάω.
+The 105 patches of `lost-labels` change the paradigms of 49 lemmas. With the `exhaustive`
+option, they take out 1,877 forms: those of λιπάω that are not Attic (1,443), the
+superlatives of superlatives (320), the masculines and feminines of κτέρεα or τηλικοῦτος,
+the wrong tenses of ἔχω and ἀμπέχω. They add eight, most of them for the accent:
+ἱπποχάρμαι instead of ἱππόχαρμαι. Analysis reads them all back but ἠμπέσχεν, since it knows
+this verb form only as the source writes it, without the final nu. The index has seven
+records less, the Doric, Aeolic, and Ionic derivations of λιπάω.
 
 ## Upstream report
 

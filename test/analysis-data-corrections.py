@@ -79,9 +79,6 @@ LABELS = (
     ('h)mpe/sxe', 'a)mpe/xw', 'person', None, 'third'),
     ('u(poaktai/nonto', 'u(poaktai/nomai', 'tense', None, 'imperfect'),
     ('e)/reio', 'e)rw=', 'mood', None, 'imperative'),
-    # a label that the index of analysis dropped
-    ('a)mbato/s', 'a)nabato/s', 'morph_flags', ('suffix-accent',), ('apocope', 'suffix-accent')),
-    ('trixi/', 'qri/c', 'morph_flags', ('indeclinable-form', 'irregular-form'), ('dissimilation', 'indeclinable-form', 'irregular-form')),
 )
 # Forms that only came from the lost labels: a superlative of a superlative, a noun
 # in -ea with the plural of a feminine, λιπεῖν as an Ionic form of λιπάω.

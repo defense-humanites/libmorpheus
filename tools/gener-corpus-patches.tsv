@@ -62,7 +62,6 @@ stemsrc/nom.proper	4087	4b0bbcb43fae73bbcd9cd8d8a89c1865a0bec8194a605eb282e1dcf4
 stemsrc/nom.proper	4218	85438b7b6868285adb971f7cf6e75a3706e67077f12ee3c6f9352b00ad29dc7a	:no:*)aktoriw n_nos masc sg pers_name || :no:*)aktoriw n_nos masc pl pers_name
 stemsrc/nom.proper	7941	501496a92c6fe8e8b8de771d89fa808c94d485ffa5b4e2af1ab87c60879f5591	:no:*)ammat as_a masc stem_acc
 stemsrc/nom.proper	9771	d1205d6a6b68da4251a4de441da8890233da6dafa7d775223662d7e5824676e2	:no:*malaxi hs_ou masc stem_acc
-stemsrc/nom.proper	12028	0a61c69bca909ac210a9a27b01cc20e242510b2bea23a2aea4b66e6c192c56dd	:aj:*parauai os_h_on stem_acc
 stemsrc/nom.proper	14391	f5e17ff434f5818533bb38339f0b327ddd3c1ac7717791a7fb171f0dc5841612	:wd:*xale/b indecl_noun masc sg pers_name
 stemsrc/nom.proper	15219	75fb7c1099b260fccb93a9d30850d0089184eaa499738dd4c5824727650fe0e4	:no:*dorraxi os_ou neut
 stemsrc/nom.proper	18692	79abc00656526b6e4d92991c4497125b70c45d5b18f80672bfa1586d371b4fa9	:no:*tufw= n_nos masc nom voc sg
@@ -102,7 +101,6 @@ stemsrc/nom03	6315	da960411dc626820c4d38cc1c4ff5b1305ed1fb8b0112c1d3873ac67ef410
 stemsrc/nom03	6316	dbdc08534ea71e584096ad6dfaf2c976aabd757231e677b2cc77cccc4fbe25ab	@ end:h neut
 stemsrc/nom03	7372	22506ec6e6b01a5677a80efa02313a5892557989f9406019c77c2f2b7f98a597	@ end:ew^ ionic gen sg masc
 stemsrc/nom03	7922	e29ce7ac3f6bba9d52c836749a9005ad5e9e62969e0f63e9ae86e387a7ebc213	@ ionic fem
-stemsrc/nom03	8242	371ecb008373fd1e4054580b4d2ea69176c77cc17e6f64bb8d17a22a28df4574	:no:kat-hgem wn_onos suff_acc masc fem ionic unasp_preverb
 stemsrc/nom03	10979	dc329dab9ee9f90c29f697406afdce8395ed4ee11798e232d9178b54ed16b34f	@ end:hfi fem gen epic
 stemsrc/nom03	10980	17d0cdfbc688611cbe29001f17698cc67188ddbe10096cdc8bee10dbb3368e84	@ end:h|fi fem gen epic
 stemsrc/nom03	11092	2ac74f16b195f6f6f6d58432374bdcac547b045ac19f742694431f5e1754cf03	:no:khlwnhi os_ou neut ionic
