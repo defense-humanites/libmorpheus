@@ -59,7 +59,7 @@
     "setup.js"
   ],
   "dependencies": {
-    "@libmorpheus/data": "0.5.0"
+    "@libmorpheus/data": "0.6.0"
   },
   "optionalDependencies": {
     "@libmorpheus/node-darwin-arm64": "0.8.0",

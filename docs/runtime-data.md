@@ -123,7 +123,11 @@ is:
 daaeecf5eddb7dd09812db54d0e740c1ddd639ebed75fa8a8f72e2933edca18d
 ```
 
-Native 0.8.0 and `@libmorpheus/data` 0.4.0 prepare
+`@libmorpheus/data` 0.6.0 is the first to prepare it. Native 0.9.0 to 0.10.0, and
+`@libmorpheus/data` 0.5.0, prepare
+`b3e0f8130a0e9a11c46039417a312e9cb4f56a2a4fe612995d57f908a03b7f23`, without the
+latest [data patches](gener-data-patches.md#current-patches). Native 0.8.0 and
+`@libmorpheus/data` 0.4.0 prepare
 `25ec6c82622f9ae36bd73f308068102b7f9a98a9e7693b558872db1578f49f05`,
 where the compounds of ἵημι lack the stems that they alone have. Native
 releases 0.6.0 and 0.7.0, and `@libmorpheus/data` 0.3.0 and 0.3.1,
