@@ -51,7 +51,7 @@ historical index (`5aa76d8c…`).
 
 ## Current patches
 
-There are 170 patches. 105 give a record the labels that it lacks, as
+There are 211 patches. 105 give a record the labels that it lacks, as
 [`lost-labels`](analysis-data-corrections.md#lost-labels) does: 45 lines `@` that lose
 the gender of the record before them, ten forms of ναῦς without a gender, the two lines
 of κεφαλῆφιν, which the index of analysis has feminine and genitive, and 48 misspelled
@@ -63,6 +63,16 @@ these take out a record that another one repeats with its right spelling. Three 
 tidy a record that already gave the right forms: `sg … pl` in ᾐδέατε
 (`stemsrc/vbs.irreg:1283`), `mid … act` in the future infinitive of οἶδα (`:1269`), and
 two records on one line for σῴζω (`stemsrc/vbs.simp.ml:22881`).
+
+41 take the label `is_group` out of the records of 35 headwords. The source gives it to
+peoples, families, schools, and gods who come in number, and a record that has it and no
+number only gives the plural. But these headwords are singulars, as Σάτυρος, Στωϊκός, or
+Νεαπολίτης, and generation never gave them: the paradigm of Σάτυρος lacked Σάτυρος.
+Analysis reads their singular, since its index does not have this label. The rule is only
+this: the headword is a singular nominative that analysis reads, and that no record
+generates. The label stays on plural headwords (Νύμφαι, Ἡρακλεΐδαι, Διόσκουροι), on the
+lemmas whose singular another record gives (Καῖσαρ, Περσείδης), and on the records with
+a number of their own.
 
 Five correct a record that analysis also reads wrongly,
 and give it the correction that the
@@ -151,6 +161,9 @@ the wrong tenses of ἔχω and ἀμπέχω. They add eight, most of them for 
 ἱπποχάρμαι instead of ἱππόχαρμαι. Analysis reads them all back but ἠμπέσχεν, since it knows
 this verb form only as the source writes it, without the final nu. The index has seven
 records less, the Doric, Aeolic, and Ionic derivations of λιπάω.
+
+The 41 patches of `is_group` add 888 forms, with the `exhaustive` option, and take none
+out. Analysis reads them all back.
 
 ## Upstream report
 

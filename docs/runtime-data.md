@@ -119,7 +119,7 @@ the [compound-only stems](gener-derivations.md#compound-only-records) apart,
 is:
 
 ```text
-d898345851964c3f764f65ee92e074d7eb0ec3112902a8c7326bd26fb59a0659
+d458b6f6a7f471a3b139934dd06425098aad72ddffd947b79e8d6a5ddc2715f7
 ```
 
 Native 0.8.0 and `@libmorpheus/data` 0.4.0 prepare

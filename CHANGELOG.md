@@ -29,6 +29,9 @@ the corpus.
   them (`lost-labels`, #280): genders (χαλκῆς, from χαλκεύς, is no longer feminine),
   misspelled labels (ἠμπέσχε is a third person). λιπεῖν is only a form of λείπω, and
   paradigms lose wrong forms, such as ἀφηλικεστατώτατος.
+- With the next Greek generation index, 35 lemmas have their singular: Σάτυρος, Στωϊκός,
+  Ἀντιγονίδης, Γοργών… The source labels them as groups, and generation only gave the
+  plural (#286).
 - From WebAssembly binding 0.7.1, `createMorpheus()` finds `morpheus.wasm` in the
   production build of a bundler that renames it, such as Vite. It asked for the
   former name, and failed with HTTP 404 unless `moduleUrl` was given. The build no

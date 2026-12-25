@@ -85,6 +85,8 @@ LABELS = (
 ENDED = (('a)fhlikestatw/tata', 'a)fh=lic'), ('kte/reis', 'kte/rea'), ('lipei=n', 'lipa/w'))
 # The lines of a numeral are for its three genders, though they follow a neuter.
 GENDERS = ('triakontate/ssarsi', 'triakontate/ssares')
+# Names of groups: the headword is a singular, which generation gives, or a plural.
+GROUPS = (('*sa/turos', True), ('*stwiko/s', True), ('*neapoli/ths', True), ('*nu/mfai', False), ('*dio/skoroi', False))
 UNCHANGED = ('*kai=sar', '*kai/saros')
 
 definition = DATASETS['alpheios']
@@ -155,6 +157,9 @@ with m.Library(library_path) as library:
         form, lemma = GENDERS
         genders = {gender for reading in after.analyze(form) if reading.lemma == lemma for gender in reading.genders}
         check(genders == {'masculine', 'feminine', 'neuter'}, f'{form} is only {genders}')
+        for lemma, singular in GROUPS:
+            generated = {generation.surface.replace('^', '').replace('_', ''): generation.grammatical_number for generation in after.generate(lemma, m.GenerationOptions(exhaustive=True))}
+            check(lemma in generated and ('singular' in generated.values()) == singular, f'{lemma} generates {sorted(generated)}')
         # An uncontracted subjunctive is a form of the dialects.
         for context, ordinary in ((before, True), (after, False)):
             readings = [reading for reading in context.analyze('fane/wsi') if reading.lemma == 'fai/nw']

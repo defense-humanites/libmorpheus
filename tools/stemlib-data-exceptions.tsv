@@ -1,24 +1,15 @@
 # SPDX-License-Identifier: MPL-2.0
 # language	rule	file	defect	reference
-greek	different	gener.index	*(/ernic :no:*(erni c_kos masc is_group | analysis -group_name: *(erni :*(/ernic:c_kos:masc	#286
-greek	different	gener.index	*(hlia/dhs :no:*(hliad hs_ou masc stem_acc is_group | analysis -group_name: *(hliad :*(hlia/dhs:hs_ou:masc:stem_acc	#286
 greek	different	gener.index	*(hraklei/dai :no:*(hraklei+d hs_ou masc stem_acc is_group | analysis -group_name: *(hrakleid *(hraklei+d:*(hraklei/dai:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*(hraklei/dhs :no:*(hraklei+d hs_ou masc stem_acc is_group | analysis -group_name: *(hrakleid *(hraklei+d:*(hraklei/dhs:hs_ou:masc:stem_acc	#286
 greek	different	gener.index	*(hsau=s :wd:*(hsau= irreg_decl3 gen nom sg pers_name | analysis -genitive -nominative: 2*(hsau *(hsau=:*(hsau=s:irreg_decl3:sg:pers_name	#289
-greek	different	gener.index	*(ippoke/ntauros :no:*(ippokentaur os_ou masc is_group | analysis -group_name: *(ippokentaur :*(ippoke/ntauros:os_ou:masc	#286
-greek	different	gener.index	*(omhriko/s :aj:*(omhrik os_h_on suff_acc is_group | analysis -group_name: *(omhrik :*(omhriko/s:os_h_on:suff_acc	#286
 greek	different	gener.index	*(raxh/l :wd:*(raxh/l irreg_decl3 fem nom gen dat sg pers_name | analysis -dative -genitive -nominative: 2*(raxhl *(raxh/l:*(raxh/l:irreg_decl3:fem:sg:pers_name	#289
 greek	different	gener.index	*(rwmai=os :aj:*(rwmai os_h_on stem_acc is_group | analysis -group_name: *(rwmai *(rwmai_:*(rwmai=os:os_h_on:stem_acc	#286
-greek	different	gener.index	*(ulofa/gos :no:*(ulofag os_ou masc stem_acc is_group | analysis -group_name: *(ulofag :*(ulofa/gos:os_ou:masc:stem_acc	#286
 greek	different	gener.index	*)/erws :no:*)erw s_tos masc pl is_group | analysis -group_name: *)erw :*)/erws:s_tos:masc:pl	#286
 greek	different	gener.index	*)ada/m :wd:*)ada/m irreg_decl3 masc gen dat acc nom sg pers_name | analysis -accusative -dative -genitive -nominative: 2*)adam *)ada/m:*)ada/m:irreg_decl3:masc:sg:pers_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*)aktori/wn :no:*)aktoriw n_nos masc dual is_group | analysis -group_name: *)aktoriw :*)aktori/wn:n_nos:masc:dual	#286
 greek	different	gener.index	*)amnisia/des :no:*)amnisia s_dos fem stem_acc pl is_group | analysis -group_name: *)amnisia :*)amnisia/des:s_dos:fem:pl:stem_acc	#286
 greek	different	gener.index	*)antia/ths :no:*)antia_t hs_ou masc stem_acc is_group | analysis -group_name: *)antiat *)antia_t:*)antia/ths:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*)antigoni/dhs :no:*)antigonid hs_ou masc stem_acc is_group | analysis -group_name: *)antigonid :*)antigoni/dhs:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*)ara/dios :no:*)aradi os_ou masc is_group | analysis -group_name: *)aradi :*)ara/dios:os_ou:masc	#286
 greek	different	gener.index	*)ardea/ths :no:*)ardea_t hs_ou masc is_group stem_acc | analysis -group_name: *)ardeat *)ardea_t:*)ardea/ths:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*)arikhno/s :no:*)arikhn os_ou masc is_group suff_acc | analysis -group_name: *)arikhn :*)arikhno/s:os_ou:masc:suff_acc	#286
 greek	different	gener.index	*)atrei/dhs :no:*)atrei+d hs_ou masc stem_acc pl is_group | analysis -group_name: *)atreid *)atrei+d:*)atrei/dhs:hs_ou:masc:pl:stem_acc	#286
 greek	different	gener.index	*)atrei/dhs :no:*)atreid hs_ou masc stem_acc pl is_group | analysis -group_name: *)atreid *)atrei+d:*)atrei/dhs:hs_ou:masc:pl:stem_acc	#286
 greek	different	gener.index	*)atrei/wn :no:*)atrei+w n_nos masc pl is_group | analysis -group_name: *)atreiw *)atrei+w:*)atrei/+wn:n_nos:masc:pl	#286
@@ -32,40 +23,29 @@ greek	different	gener.index	*)isaa/k :wd:*)isaa/k irreg_decl3 masc nom voc acc g
 greek	different	gener.index	*)iwa/saf :wd:*)iwa/saf indecl neut nom voc gen dat acc sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*)iwasaf *)iwa/saf:*)iwa/saf:indecl:neut:sg:pers_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*)iwsh/f :wd:*)iwsh/f irreg_decl3 masc nom voc acc gen dat sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*)iwshf *)iwsh/f:*)iwsh/f:irreg_decl3:masc:sg:pers_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*)olei=ai :aj:*)olei os_h_on stem_acc is_group | analysis -group_name: *)olei :*)olei=ai:os_h_on:stem_acc	#286
-greek	different	gener.index	*)osirei=os :no:*)osirei os_h_on stem_acc is_group | analysis -group_name: *)osirei :*)osirei=os:os_h_on:stem_acc	#286
-greek	different	gener.index	*)osiriako/s :aj:*)osiriak os_h_on suff_acc is_group | analysis -group_name: *)osiriak :*)osiriako/s:os_h_on:suff_acc	#286
 greek	different	gener.index	*ai)/as :no:*ai) as_antos masc stem_acc dual is_group | analysis -group_name: *ai) :*ai)/as:as_antos:masc:dual:stem_acc	#286
 greek	different	gener.index	*ai)/as :no:*ai) as_antos masc stem_acc pl is_group | analysis -group_name: *ai) :*ai)/as:as_antos:masc:pl:stem_acc	#286
-greek	different	gener.index	*ai)gesteu/s :no:*ai)gest eus_ews masc suff_acc is_group | analysis -group_name: *ai)gest :*ai)gesteu/s:eus_ews:masc:suff_acc	#286
 greek	different	gener.index	*ai)gikorei=s :no:*ai)gi-kor eus_ews suff_acc masc is_group | analysis -group_name: *ai)gikor :*ai)gikorei=s:eus_ews:masc:suff_acc	#286
-greek	different	gener.index	*au)/gour :no:*au)gou r_ros masc is_group | analysis -group_name: *au)gou :*au)/gour:r_ros:masc	#286
 greek	different	gener.index	*au)/spic :no:*au)spi c_kos masc is_group | analysis -group_name: *au)spi :*au)/spic:c_kos:masc	#286
 greek	different	gener.index	*ba/kxeios :aj:*bakxi os_h_on is_group | analysis -group_name: *bakxi :*ba/kxeios:os_h_on	#286
 greek	different	gener.index	*ba/kxeios :no:*bakxei os_h_on masc is_group | analysis -group_name: *bakxei :*ba/kxeios:os_h_on:masc	#286
 greek	different	gener.index	*barlaa/m :wd:*barlaa/m indecl neut nom voc gen dat acc sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*barlaam *barlaa/m:*barlaa/m:indecl:neut:sg:pers_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*beniami/n :wd:*beniami/n irreg_decl3 masc nom voc acc gen dat sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*beniamin *beniami/n:*beniami/n:irreg_decl3:masc:sg:pers_name	accepted: an indeclinable form is read without a case
-greek	different	gener.index	*borea/dhs :no:*boread hs_ou masc stem_acc is_group | analysis -group_name: *boread :*borea/dhs:hs_ou:masc:stem_acc	#286
 greek	different	gener.index	*daui/dhs :wd:*dauei/d irreg_decl3 neut nom voc acc gen dat sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*daueid *dauei/d:*daui/dhs:irreg_decl3:neut:sg:pers_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*de/lta :wd:*de/lta indecl_noun neut nom gen dat acc sg geog_name | analysis -accusative -dative -genitive -nominative: 2*delta *de/lta:*de/lta:indecl_noun:neut:sg:geog_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*dio/skoroi :no:*dios-kor os_ou masc is_group | analysis -group_name: *dioskor :*dio/skoroi:os_ou:masc	#286
 greek	different	gener.index	*dio/skoroi :no:*dios-kour os_ou masc ionic is_group | analysis -group_name: *dioskour :*dio/skoroi:os_ou:masc:ionic	#286
 greek	different	gener.index	*dio/skoroi :no:dios-kor os_ou masc is_group | analysis -group_name: dioskor :*dio/skoroi:os_ou:masc	#286
 greek	different	gener.index	*dio/skoroi :no:dios-kour os_ou masc ionic is_group | analysis -group_name: dioskour :*dio/skoroi:os_ou:masc:ionic	#286
-greek	different	gener.index	*dionusiako/s :aj:*dionu_siak os_h_on suff_acc is_group | analysis -group_name: *dionusiak *dionu_siak:*dionusiako/s:os_h_on:suff_acc	#286
-greek	different	gener.index	*eu)rukle/hs :no:*eu)ru klehs_kleous masc is_group | analysis -group_name: *eu)ru :*eu)rukle/hs:klehs_kleous:masc	#286
 greek	different	gener.index	*fali/skos :no:*falisk os_ou masc is_group stem_acc | analysis -group_name: *falisk :*fali/skos:os_ou:masc:stem_acc	#286
 greek	different	gener.index	*fetialioi :no:*fhtial eus_ews masc is_group | analysis -group_name: *fhtial :*fetialioi:eus_ews:masc	#286
 greek	different	gener.index	*fetialioi :no:*fitial eus_ews masc suff_acc is_group | analysis -group_name: *fitial :*fetialioi:eus_ews:masc:suff_acc	#286
 greek	different	gener.index	*fhtia/lis :no:*fhtial is_ews masc is_group | analysis -group_name: *fhtial :*fhtia/lis:is_ews:masc	#286
-greek	different	gener.index	*finei/dhs :no:*fineid hs_ou masc is_group | analysis -group_name: *fineid :*finei/dhs:hs_ou:masc	#286
-greek	different	gener.index	*fusiko/s :aj:*fusik os_h_on suff_acc is_group | analysis -group_name: *fusik :*fusiko/s:os_h_on:suff_acc	#286
 greek	different	gener.index	*garizei/n :wd:*garizei/n irreg_decl3 neut nom voc acc gen dat sg geog_name | analysis -accusative -dative -genitive -nominative -vocative: 2*garizein *garizei/n:*garizei/n:irreg_decl3:neut:sg:geog_name	accepted: an indeclinable form is read without a case
-greek	different	gener.index	*gorgw/n :no:*gorg wn_onos fem suff_acc is_group | analysis -group_name: *gorg :*gorgw/n:wn_onos:fem:suff_acc	#286
 greek	different	gener.index	*gumnosofistai/ :no:*gumno-sofist hs_ou masc suff_acc pl is_group | analysis -group_name: *gumnosofist :*gumnosofistai/:hs_ou:masc:pl:suff_acc	#286
 greek	different	gener.index	*kafarnaou/m :wd:*kafarnaou/m irreg_decl3 masc nom voc acc gen dat sg geog_name | analysis -accusative -dative -genitive -nominative -vocative: 2*kafarnaoum *kafarnaou/m:*kafarnaou/m:irreg_decl3:masc:sg:geog_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*kai=sar :no:*kaisa r_ros masc is_group | analysis -group_name: *kaisa :*kai=sar:r_ros:masc	#286
 greek	different	gener.index	*kainini/ths :no:*kainini_t hs_ou masc stem_acc is_group | analysis -group_name: *kaininit *kainini_t:*kainini/ths:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*karua=tis :no:*karua_t is_idos fem stem_acc is_group | analysis -group_name: *karuat *karua_t:*karua=tis:is_idos:fem:stem_acc	#286
 greek	different	gener.index	*kh/rukes :no:*khru c_kos masc pl is_group | analysis -group_name: *khru :*kh/rukes:c_kos:masc:pl	#286
 greek	different	gener.index	*kourh=tes :no:*kourh s_tos fem stem_acc is_group | analysis -group_name: *kourh :*kourh=tes:s_tos:fem:stem_acc	#286
 greek	different	gener.index	*la/rhs :no:*larh s_tos masc is_group | analysis -group_name: *larh :*la/rhs:s_tos:masc	#286
@@ -73,40 +53,19 @@ greek	different	gener.index	*la/rhs :no:*larht hs_ou masc gen pl is_group | anal
 greek	different	gener.index	*leonti/s :no:*leont is_idos fem suff_acc is_group | analysis -group_name: *leont :*leonti/s:is_idos:fem:suff_acc	#286
 greek	different	gener.index	*limnai=os :aj:*limnai os_h_on stem_acc is_group | analysis -group_name: *limnai :*limnai=os:os_h_on:stem_acc	#286
 greek	different	gener.index	*maneqw/n :wd:*maneqw= irreg_decl3 nom acc gen dat sg masc | analysis -accusative -dative -genitive -nominative: 2*maneqw *maneqw=:*maneqw/n:irreg_decl3:masc:sg	accepted: an indeclinable form is read without a case
-greek	different	gener.index	*mani/a :no:*mani h_hs fem is_group | analysis -group_name: *mani :*mani/a:h_hs:fem	#286
 greek	different	gener.index	*melxisede/k :wd:*melxisede/k indecl masc nom gen voc acc dat sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*melxisedek *melxisede/k:*melxisede/k:indecl:masc:sg:pers_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*mo/rghtes :no:*morgh s_tos masc is_group | analysis -group_name: *morgh :*mo/rghtes:s_tos:masc	#286
 greek	different	gener.index	*naxw/r :wd:*naxw/r indecl neut nom voc gen dat acc sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*naxwr *naxw/r:*naxw/r:indecl:neut:sg:pers_name	accepted: an indeclinable form is read without a case
-greek	different	gener.index	*neapoli/ths :no:*neapoli_t hs_ou masc stem_acc is_group | analysis -group_name: *neapolit *neapoli_t:*neapoli/ths:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*nhrhi/s :no:*nhre is_idos suff_acc fem is_group | analysis -group_name: *nhre :*nhrhi/s:is_idos:fem:suff_acc	#286
-greek	different	gener.index	*nhrhi/s :no:*nhrh is_idos suff_acc fem is_group | analysis -group_name: *nhrh :*nhrhi/s:is_idos:fem:suff_acc	#286
-greek	different	gener.index	*nhrhi/s :no:*nhrh| s_dos stem_acc fem is_group | analysis -group_name: *nhrh| :*nhrhi/s:s_dos:fem:stem_acc	#286
 greek	different	gener.index	*nu/mfai :no:*numf h_hs fem is_group | analysis -group_name: *numf :*nu/mfai:h_hs:fem	#286
 greek	different	gener.index	*ou)rani/wnes :aj:*ou)ra^niw os_h_on,fem,pl,stem_acc is_group | analysis -group_name: *ou)raniw :*ou)rani/wnes:os_h_on:fem:pl:stem_acc	#286
 greek	different	gener.index	*ou)rani/wnes :no:*ou)ra^niw n_nos,masc,pl is_group | analysis -group_name: *ou)raniw :*ou)rani/wnes:n_nos:masc:pl	#286
 greek	different	gener.index	*pa=nes :no:*pa_ n_nos masc pl is_group | analysis -group_name: *pa *pa_:*pa=nes:n_nos:masc:pl	#286
-greek	different	gener.index	*peripathtiko/s :aj:*peripathtik os_h_on suff_acc is_group | analysis -group_name: *peripathtik :*peripathtiko/s:os_h_on:suff_acc	#286
 greek	different	gener.index	*persei/dhs :no:*perseid hs_ou,masc,stem_acc is_group | analysis -group_name: *perseid :*persei/dhs:hs_ou:masc:stem_acc	#286
 greek	different	gener.index	*persei/dhs :no:*pershiad hs_ou,masc,stem_acc epic is_group | analysis -group_name: *pershiad :*persei/dhs:hs_ou:masc:epic:stem_acc	#286
-greek	different	gener.index	*plouti/s :no:*plout is_idos fem suff_acc is_group | analysis -group_name: *plout :*plouti/s:is_idos:fem:suff_acc	#286
-greek	different	gener.index	*pra/sinos :no:*prasin os_ou masc is_group | analysis -group_name: *prasin :*pra/sinos:os_ou:masc	#286
-greek	different	gener.index	*prose/lhnos :aj:*proselhn os_ou masc is_group | analysis -group_name: *proselhn :*prose/lhnos:os_ou:masc	#286
 greek	different	gener.index	*qeofanw/ :wd:*qeofanw= w_oos fem gen acc sg late | analysis -accusative -genitive: 2*qeofanw *qeofanw=:*qeofanw/:w_oos:fem:sg:late	#289
 greek	different	gener.index	*qespia/dhs :no:*qespiad hs_ou masc is_group | analysis -group_name: *qespiad :*qespia/dhs:hs_ou:masc	#286
-greek	different	gener.index	*quia/s :no:*quia s_dos fem stem_acc is_group | analysis -group_name: *quia :*quia/s:s_dos:fem:stem_acc	#286
-greek	different	gener.index	*sa/turos :no:*satu^r os_ou masc is_group | analysis -group_name: *satur :*sa/turos:os_ou:masc	#286
-greek	different	gener.index	*sa/turos :no:*titu^r os_ou masc is_group | analysis -group_name: *titur :*sa/turos:os_ou:masc	#286
-greek	different	gener.index	*sa/turos :no:satu^r os_ou masc is_group | analysis -group_name: satur :*sa/turos:os_ou:masc	#286
 greek	different	gener.index	*satilai=os :no:*satilai os_h_on is_group | analysis -group_name: *satilai :*satilai=os:os_h_on	#286
 greek	different	gener.index	*sau/lios :wd:*saou/l irreg_decl3 masc nom voc acc gen dat sg geog_name | analysis -accusative -dative -genitive -nominative -vocative: 2*saoul *saou/l:*sau/lios:irreg_decl3:masc:sg:geog_name	accepted: an indeclinable form is read without a case
-greek	different	gener.index	*se/nwn :no:*senw n_nos masc is_group | analysis -group_name: *senw :*se/nwn:n_nos:masc	#286
-greek	different	gener.index	*stwiko/s :aj:*stwik os_h_on suff_acc is_group | analysis -group_name: *stwik :*stwiko/s:os_h_on:suff_acc	#286
-greek	different	gener.index	*stwiko/s :aj:*stw|k os_h_on suff_acc is_group | analysis -group_name: *stwik :*stwiko/s:os_h_on:suff_acc	#286
-greek	different	gener.index	*trwglodu/ths :no:*trwglodut hs_ou masc stem_acc is_group | analysis -group_name: *trwglodut :*trwglodu/ths:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*trwglodu/ths :no:trwglodut hs_ou masc stem_acc is_group | analysis -group_name: trwglodut :*trwglodu/ths:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*tufwnei=os :aj:*tufwnei os_h_on stem_acc is_group | analysis -group_name: *tufwnei :*tufwnei=os:os_h_on:stem_acc	#286
-greek	different	gener.index	*yolo/hs :aj:*yolo hs_es is_group | analysis -group_name: *yolo :*yolo/hs:hs_es	#286
-greek	different	gener.index	*zhlwth/s :no:*zhlwt hs_ou suff_acc masc is_group | analysis -group_name: *zhlwt :*zhlwth/s:hs_ou:masc:suff_acc	#286
 greek	different	gener.index	-tre/fw :aj:tref hs_es reg_conj comp_only dissimilation | analysis -dissimilation: tref :tre/fw:hs_es:reg_conj:comp_only	#289
 greek	different	gener.index	a)/mpalos :no:a)m-pal os_ou masc apocope | analysis -apocope: a)mpal :a)/mpalos:os_ou:masc	#289
 greek	different	gener.index	a)/mpwtis :no:a)m-pwt is_ews fem apocope | analysis -apocope: a)mpwt :a)/mpwtis:is_ews:fem	#289
