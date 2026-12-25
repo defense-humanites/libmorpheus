@@ -314,7 +314,9 @@ int CheckIrregForm(gk_word *Gkword, char *stem, char *stemkeys)
 		 * from the one that you assume here, don't bother going
 		 * any further.
 		 */
-		else if(Xstrncmp(pbptr+3,prevb,Xstrlen(prevb)))
+		else if(Xstrncmp(pbptr+3,prevb,Xstrlen(prevb)) ||
+			(pbptr[3+strlen(prevb)] &&
+			 ! isspace((unsigned char)pbptr[3+strlen(prevb)])))
 			return(0);
 	
 	}
