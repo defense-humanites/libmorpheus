@@ -20,6 +20,11 @@ the corpus.
 
 ### Fixed
 
+- The next `@libmorpheus/data`, and the Greek data that the Python package corrects,
+  have entries that analysis never found (`unread-entries`): 24 nouns in -γξ
+  (ἀλάλυγξ), the compounds of παῖς (ἀγλαόπαις), the plural of Χόες, Βεθήλ, the singular
+  of Ἀκτορίων, ἔσκυλκε… 36 lemmas have an analysis and a paradigm for the first time.
+  The Greek generation index changes with them.
 - From WebAssembly binding 0.7.1, `createMorpheus()` finds `morpheus.wasm` in the
   production build of a bundler that renames it, such as Vite. It asked for the
   former name, and failed with HTTP 404 unless `moduleUrl` was given. The build no
