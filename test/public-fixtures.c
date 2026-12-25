@@ -247,8 +247,12 @@ main(void)
                     MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB) > 0);
   assert(flag_count(context,"katupe/rkeitai",0,"kata/-u(pe/rkeimai",
                     MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB) > 0);
+  assert(flag_count(context,"katupe/reisi",0,"kata/,u(pe/r-ei)=mi",
+                    MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB) > 0);
   assert(flag_count(context,"ka/tqane",0,"kataqnh/skw",
                     MORPHEUS_MORPH_FLAG_POETIC) > 0);
+  assert(flag_count(context,"ka/tqesan",MORPHEUS_OPTION_DIALECT_HOMERIC,
+                    "katati/qhmi",MORPHEUS_MORPH_FLAG_POETIC) == 0);
   /* A word in a vowel without its breathing has the readings of both (issue
    * #298), even when it is found as it is. */
   {

@@ -468,7 +468,7 @@ int main(int argc, char **argv)
   morpheus_generation_result_free(result);
   result=NULL;
 
-  /* The future in -i/w is of Laconia: no form had a region (issue #301). */
+  /* The endings in -i/w are of Laconia: no form had a region (issue #301). */
   options=default_options();
   options.geographic_region=MORPHEUS_REGION_LACONIA;
   assert(morpheus_generate(context,(const uint8_t *)"lu/w",4,&options,

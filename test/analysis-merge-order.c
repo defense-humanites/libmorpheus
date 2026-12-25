@@ -178,6 +178,28 @@ static void check_joined_records(void)
 	}
 }
 
+/* The crasis of a reading that is joined to another does not stay behind. */
+static void check_joined_crasis(void)
+{
+	gk_word word = { 0 };
+	int i;
+
+	set_rawword(&word,"alpha");
+	for (i = 0; i < 3; i++) {
+		gk_word record = { 0 };
+
+		set_rawword(&record,"alpha");
+		set_workword(&record,"alpha");
+		set_lemma(&record,i < 2 ? "alpha" : "beta");
+		if (i < 2) set_crasis(&record,"w)=");
+		AddAnalysis(&word,&record);
+	}
+	assert(totanal_of(&word) == 2);
+	assert(!strcmp(crasis_of(analysis_of(&word)),"w)="));
+	assert(!crasis_of(analysis_of(&word)+1)[0]);
+	ReleaseGkAnalStorage(&word);
+}
+
 int main(void)
 {
 	morpheus_runtime_context *context = morpheus_runtime_context_create();
@@ -187,6 +209,7 @@ int main(void)
 	assert(context);
 	morpheus_runtime_context_activate(context);
 	check_joined_records();
+	check_joined_crasis();
 	for (count = 1; count <= RECORDS; count++) {
 		long total = 1;
 		long sequence;

@@ -445,8 +445,13 @@ printf("lemam now [%s]\n", lemma_of(curanal) );
 	add_morphflags((gk_string *)curanal,morphflags_of(prvb_gstr_of(gkform)));
 	add_morphflags((gk_string *)curanal,morphflags_of(stem_gstr_of(gkform)));
 	add_morphflags((gk_string *)curanal,morphflags_of(ends_gstr_of(gkform)));
+	/*
+	 * A preverb in apocope is poetic, unless Homer alone is asked for: the
+	 * dialect of the word itself changes during the search. An entry that has
+	 * the flag without a preverb, a)/mpwtis, says itself whether it is.
+	 */
 	if( Has_apocope(morphflags_of(prvb_gstr_of(gkform))) &&
-	    dialect_of(Gkword) != HOMERIC )
+	    preverb_of(gkform)[0] && GetWantDialect() != HOMERIC )
 		add_morphflag(morphflags_of(curanal),POETIC);
 /*
 printf("analysis [%s] [%o]", rawword_of(curanal), dialect_of(curanal) );
