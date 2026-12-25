@@ -29,14 +29,14 @@ the corpus.
   them (`lost-labels`, #280): genders (χαλκῆς, from χαλκεύς, is no longer feminine),
   misspelled labels (ἠμπέσχε is a third person). λιπεῖν is only a form of λείπω, and
   paradigms lose wrong forms, such as ἀφηλικεστατώτατος.
-- With the next Greek generation index, 35 lemmas have their singular: Σάτυρος, Στωϊκός,
+- With the next Greek generation index, 38 lemmas have their singular: Σάτυρος, Στωϊκός,
   Ἀντιγονίδης, Γοργών… The source labels them as groups, and generation only gave the
   plural (#286).
-- Greek headwords without their breathing are corrected (`wrong-headwords`, #291):
-  ἰσόδομος, ὑφαίμων, Ἱεραπολίτης… are analyzed. Those that repeated a right one are gone,
+- Greek headwords without their breathing, or with a misplaced one, are corrected (`wrong-headwords`, #291):
+  ἰσόδομος, Ἱεραπολίτης, Ἀττικίων… are analyzed. Those that repeated a right one are gone,
   such as `*euripi/dhs`.
 - The active participles of the Greek future perfect are participles, and no longer
-  indicatives (`future-perfect-participles`, #303).
+  indicatives (`future-perfect-participles`, #303). Their neuter has its accent: ἑστῆξον.
 - Generation no longer gives the forms of three doubtful patches: `dein-`
   under δινεύω, `melitt-` under μελιτόομαι, and `sten-` under στείνω (#304). Analysis never
   read them under these lemmas.

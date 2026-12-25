@@ -86,13 +86,13 @@ ENDED = (('a)fhlikestatw/tata', 'a)fh=lic'), ('kte/reis', 'kte/rea'), ('lipei=n'
 # The lines of a numeral are for its three genders, though they follow a neuter.
 GENDERS = ('triakontate/ssarsi', 'triakontate/ssares')
 # Headwords that lacked their breathing: a form, and the lemma that it gains.
-HEADWORDS = (('i)so/domon', 'i)so/domos'), ('i)sodromou/menoi', 'i)sodrome/w'), ('u(fai/mona', 'u(fai/mwn'), ('*(ierapoli=tai', '*(ierapoli/ths'), ('o)delo/s', 'o)belo/s'))
+HEADWORDS = (('i)so/domon', 'i)so/domos'), ('i)sodromou/menoi', 'i)sodrome/w'), ('u(fai/mona', 'u(fai/mwn'), ('*(ierapoli=tai', '*(ierapoli/ths'), ('o)delo/s', 'o)belo/s'), ('*)attiki/wn', '*)attiki/wn'))
 # Headwords that repeated a right one.
-REPEATED = ('*euripi/dhs', '*aqhnai=os', 'iso/dromos', 'o/)mbros')
+REPEATED = ('*euripi/dhs', '*aqhnai=os', 'iso/dromos', 'o/)mbros', '*o)lumpia/s')
 # Active participles of the future perfect, which were indicatives.
 PARTICIPLES = (('e(sth/cousan', 'i(/sthmi'), ('teqnh/contes', 'qnh/skw'))
 # Names of groups: the headword is a singular, which generation gives, or a plural.
-GROUPS = (('*sa/turos', True), ('*stwiko/s', True), ('*neapoli/ths', True), ('*nu/mfai', False), ('*dio/skoroi', False))
+GROUPS = (('*sa/turos', True), ('*stwiko/s', True), ('*kai=sar', True), ('*neapoli/ths', True), ('*nu/mfai', False), ('*dio/skoroi', False))
 UNCHANGED = ('*kai=sar', '*kai/saros')
 
 definition = DATASETS['alpheios']
@@ -172,6 +172,10 @@ with m.Library(library_path) as library:
         for form, lemma in PARTICIPLES:
             moods = [{str(reading.mood) for reading in context.analyze(form) if reading.lemma == lemma and str(reading.tense) == 'future-perfect'} for context in (before, after)]
             check(moods == [{'indicative'}, {'participle'}], f'{form} of {lemma}: {moods}')
+        # The accent of their neuter is that of the stem.
+        neuter = {generation.surface.replace('^', '').replace('_', '') for generation in after.generate('i(/sthmi', m.GenerationOptions(exhaustive=True))}
+        check('e(sth=con' in neuter and 'e(/sthcon' not in neuter, 'the neuter participle of the future perfect of i(/sthmi has the wrong accent')
+        check(after.analyze('e(sth=con') and not after.analyze('e(/sthcon'), 'e(sth=con is not read, or e(/sthcon is')
         for lemma, singular in GROUPS:
             generated = {generation.surface.replace('^', '').replace('_', ''): generation.grammatical_number for generation in after.generate(lemma, m.GenerationOptions(exhaustive=True))}
             check(lemma in generated and ('singular' in generated.values()) == singular, f'{lemma} generates {sorted(generated)}')

@@ -273,44 +273,59 @@ themselves. The forms that only came from the lost labels are gone from both, su
 
 ## `wrong-headwords`
 
-**The error.** Some Greek headwords have no breathing on their first vowel, or a stray
-grave accent. The right spelling of the word does
-not find them, and generation gives forms that are not Greek.
+**The error.** Some Greek headwords have no breathing on their first vowel, or have it after
+the capital, where the engine does not look (`*a)ttiki/wn`), or a stray grave accent. The
+right spelling of the word does not find them, and generation gives forms that are not Greek.
 
-**The correction**, of 45 entries:
+**The correction**, of 55 entries:
 
-- 16 headwords take their breathing, or its usual place: ἰσόδομος, ἰσόδουλος, ἰσοδρομέω,
-  ὑφαίμων, Ἑπτανομίς, Ἱεραπολίτης, Εὐωνυμῖται, Ἰαλύσσιος… So does ὀδελός, the Doric form
-  of ὀβελός;
-- 22 others are taken out, for another entry already has the right spelling: `*euripi/dhs`,
-  `*aqhnai=os`, `iso/dromos`, `o/)mbros`… So are five forms of ἀββᾶ, Ἰάποδες, ἐάω, and
+- 24 headwords take their breathing, or its usual place: ἰσόδομος, ἰσόδουλος, ἰσοδρομέω,
+  ὑφαίμων, Ἑπτανομίς, Ἱεραπολίτης, Ἰαλύσσιος, Ἀσσώριον, Ἀττικίων… So do ὀδελός, the Doric
+  form of ὀβελός, and the stem of Ἀραός;
+- 23 others are taken out, for another entry already has the right spelling: `*euripi/dhs`,
+  `*aqhnai=os`, `iso/dromos`, `*o)lumpia/s`… So are five forms of ἀββᾶ, Ἰάποδες, ἐάω, and
   μιμνῄσκω.
 
 **Evidence.** The breathing is that of the same word, or of its first element, in another
-record of the sources: ἰσο-, ἑπτα-, Ἱεράπολις, εὐώνυμος, Ἰάλυσος, ὕφαιμος, ὀβελός. Where
-none has it, the entry is left alone.
+record of the sources: ἰσο-, ἑπτα-, Ἱεράπολις, εὐώνυμος, Ἰάλυσος, Ἄσσωρος, ὕφαιμος, ὀβελός.
+Where none has it, the entry is left alone.
 
-**Effect**, over the 63,492 distinct forms: Ἐρωτικῷ and Ἐρωτικῶν gain the name
-Ἐρωτικός, five forms of ὄμβρος are no longer read twice, and Αἶνον has its lemma in the
-usual spelling. Nothing else changes. Ten headwords, all rare, have an analysis for the first time.
+**Effect**, over the 63,492 distinct forms, 19 of which change:
 
-**Left as they are**: 17 names of places and peoples whose breathing the sources do not establish
-(`*agi/sumba`, `*erbita`, `*orre/a`…), `*ullu/rioi`, `ikati/deios`, and the entries with
-another stray sign (`*fu/tai\on`, `*sab&gt;o/koi`, `*kaip/.wnos`).
+- 15, of ὄμβρος, Ὀλυμπιάς, and Ὀλυμπιακός, are no longer read twice;
+- Ἐρωτικῷ and Ἐρωτικῶν gain the name Ἐρωτικός, and Ἀννίβαν a reading without dialect;
+- Αἶνον has its lemma in the usual spelling. Fifteen headwords, all rare, have the first
+  analysis of their forms.
+
+Ἀμφοτερός and Ἴφικλος lose a plural, since the entry with the right spelling is only for the
+singular of the man.
+
+**Left as they are**:
+
+- 15 names of places and peoples whose breathing the sources do not establish
+  (`*agi/sumba`, `*orre/a`…). For `*erbita`, the source itself says that it varies;
+- `*ullu/rioi`, `ikati/deios`, and the entries with another stray sign (`*fu/tai\on`,
+  `*sab&gt;o/koi`, `*kaip/.wnos`);
+- four entries with the breathing after the capital, whose forms another entry gives:
+  Ἁλοσύδνη, Ἄϊδος, Ἱππῶναξ, and Ἄτλαν, which has no accent.
 
 ## `future-perfect-participles`
 
 **The error.** The fifth line of `endtables/source/fut_perf.end` is
 `@wn_ousa_on fut_perf futperf ind act`. These are the endings of a participle, but the line
-calls them indicatives, with a case and a gender.
+calls them indicatives, with a case and a gender. It also lacks `stem_acc`, which the present
+and the future have: ἑστήξων had the neuter ἕστηξον.
 
 **The correction** makes participles of the 59 endings of `fut_perf.out`, of 156, that are
-indicatives and have a case. **Evidence**: the last line of the same file has `part` for the
-middle participles, and an indicative has no case.
+indicatives and have a case, and those in -ων and -ον keep the accent of the stem.
+**Evidence**: the last line of the same file has `part` for the middle participles, and an
+indicative has no case. The accent is that of `w_stem.out`, whose 59 participles have the
+same endings.
 
-**Effect**, over the 63,492 distinct forms: 17 have a participle in place of this
-indicative, as κατάξοντες or κατηγορήσων. No spelling changes, in analysis or in
-generation, which uses the same table.
+**Effect**, over the 63,492 distinct forms: 15 have a participle in place of this
+indicative, as κατάξοντες or κατηγορήσων. Two imperatives, ἄθρησον and ὑπούργησον, lose this
+false reading. Generation, which uses the same table, gives ἑστῆξον and τεθνῆξον, and no
+longer ἕστηξον and τέθνηξον.
 
 ## All together
 

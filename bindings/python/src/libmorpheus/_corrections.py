@@ -261,6 +261,13 @@ _LOST_LABELS = (
 #: key and the entry, then what they should be, or None where the right entry is
 #: already there.
 _WRONG_HEADWORDS = (
+    ("nomind", "*)olumpia", ":*o)lumpia/s:s_dos:fem:stem_acc", "*)olumpia", None),
+    ("nomind", "*)olumpiak", ":*o)lumpiako/s:os_h_on:suff_acc", "*)olumpiak", None),
+    ("nomind", "*a)dou", "*a)dou_:*a)dou=oi:os_ou:masc:pl", "*)adou", "*)adou_:*)adou=oi:os_ou:masc:pl"),
+    ("nomind", "*a)gei", ":*a)/geion:os_ou:neut", "*)agei", ":*)/ageion:os_ou:neut"),
+    ("nomind", "*a)ra", ":*)arao/s:os_ou:masc:suff_acc:pers_name", "*)ara", ":*)arao/s:os_ou:masc:suff_acc:pers_name"),
+    ("nomind", "*a)reopagitik", ":*a)reopagitiko/s:os_h_on:suff_acc", "*a)reopagitik", None),
+    ("nomind", "*a)ttiki", ":*a)ttiki/wn:wn_onos:masc:stem_acc:diminutive", "*)attiki", ":*)attiki/wn:wn_onos:masc:stem_acc:diminutive"),
     ("nomind", "*ai)d", "*ai_)d:*ai=)dis:is_idos:fem", "*ai)d", "*ai_)d:*ai)=dis:is_idos:fem"),
     ("nomind", "*ai)n", "*ai_)n:*ai=)nos:os_ou:masc", "*ai)n", "*ai_)n:*ai)=nos:os_ou:masc"),
     ("nomind", "*aiginhtik", ":*aiginhtiko/s:os_h_on:suff_acc", "*aiginhtik", None),
@@ -268,8 +275,9 @@ _WRONG_HEADWORDS = (
     ("nomind", "*amfigen", ":*amfigeneu/s:eus_ews:masc:suff_acc", "*)amfigen", ":*)amfigeneu/s:eus_ews:masc:suff_acc"),
     ("nomind", "*amfoter", ":*amfotero/s:os_ou:masc:suff_acc:pers_name", "*amfoter", None),
     ("nomind", "*amuni", ":*amuni/as:hs_ou:masc:pers_name", "*amuni", None),
-    ("nomind", "*annib", ":*anni/bas:hs_ou:masc:stem_acc", "*annib", None),
+    ("nomind", "*annib", ":*anni/bas:hs_ou:masc:stem_acc", "*)annib", ":*)anni/bas:hs_ou:masc:stem_acc"),
     ("nomind", "*aqhnai", ":*aqhnai=os:os_h_on:stem_acc", "*aqhnai", None),
+    ("nomind", "*asswri", ":*assw/rion:os_ou:neut", "*)asswri", ":*)assw/rion:os_ou:neut"),
     ("nomind", "*eptanom", ":*eptanomi/s:is_idos:fem:suff_acc", "*(eptanom", ":*(eptanomi/s:is_idos:fem:suff_acc"),
     ("nomind", "*ermai", ":*ermai/a:a_hs:fem:stem_acc", "*(ermai", ":*(ermai/a:a_hs:fem:stem_acc"),
     ("nomind", "*erwtik", ":*erwtiko/s:os_h_on:suff_acc", "*)erwtik", ":*)erwtiko/s:os_h_on:suff_acc"),
@@ -277,6 +285,8 @@ _WRONG_HEADWORDS = (
     ("nomind", "*eudwr", "*eu\\dwr:*eu\\/dwros:os_ou:masc:sg:pers_name", "*eudwr", None),
     ("nomind", "*euripid", ":*euripi/dhs:hs_ou:masc:stem_acc", "*euripid", None),
     ("nomind", "*euwnumit", "*euwnumi_t:*euwnumi=tai:h_hs:fem:pl", "*eu)wnumit", "*eu)wnumi_t:*eu)wnumi=tai:h_hs:fem:pl"),
+    ("nomind", "*exin", "*exi_n:*exi=nos:os_ou:masc:stem_acc", "*)exin", "*)exi_n:*)exi=nos:os_ou:masc:stem_acc"),
+    ("nomind", "*i)ermanik", ":*i)ermaniko/s:os_ou:masc:suff_acc", "*)iermanik", ":*)iermaniko/s:os_ou:masc:suff_acc"),
     ("nomind", "*ia)", ":*)ia/podes:pous_podos:masc", "*ia)", None),
     ("nomind", "*ialussi", ":*ialu/ssios:os_ou:masc", "*)ialussi", ":*)ialu/ssios:os_ou:masc"),
     ("nomind", "*iapet", ":*iapeto/s:os_ou:masc:suff_acc", "*iapet", None),
@@ -289,7 +299,7 @@ _WRONG_HEADWORDS = (
     ("nomind", "*wrwp", ":*wrwpo/s:os_ou:masc:suff_acc", "*wrwp", None),
     ("nomind", "2*abba", ":a)bba=:indecl", "2*abba", None),
     ("nomind", "2*abba", ":a)bba=:indecl_noun:masc:sg", "2*abba", None),
-    ("nomind", "2*erebosde", "*erebo/sde:*erebo/sde:adverb", "2*erebosde", None),
+    ("nomind", "2*erebosde", "*erebo/sde:*erebo/sde:adverb", "2*)erebosde", "*)erebo/sde:*)erebo/sde:adverb"),
     ("nomind", "isodeci", ":isode/cios:os_on", "i)sodeci", ":i)sode/cios:os_on"),
     ("nomind", "isodendr", ":iso/dendros:os_on", "isodendr", None),
     ("nomind", "isodiait", ":isodi/aitos:os_on", "isodiait", None),
@@ -318,6 +328,8 @@ _MOOD_BITS = 0b1111 << 3
 _INDICATIVE = 1 << 3
 _PARTICIPLE = 6 << 3
 _CASE_BITS = 0xFF << 17
+#: Among its flags, the accent on the stem.
+_STEM_ACCENT = 1 << 5
 _NUMBERS = {"sg": 1, "dual": 2, "pl": 4}
 _CASES = {"nom": 1, "gen": 2, "dat": 4, "acc": 8, "voc": 16}
 _GENDERS = {"masc": 1, "fem": 2, "neut": 4}
@@ -620,7 +632,7 @@ def _index_text(lines: Mapping[str, list[str]]) -> str:
     """The text of a stem index, in the order of the engine, where an iota
     subscript is an iota. The sort is stable, and leaves the lines of the
     published index where they are."""
-    return "".join(" ".join([key, *lines[key]]) + "\n" for key in sorted(lines, key=lambda key: key.replace("|", "i")))
+    return "\n".join(" ".join([key, *lines[key]]) for key in sorted(lines, key=lambda key: key.replace("|", "i")))
 
 
 def _move_entries(name: str, text: str, declared: set[str]) -> str:
@@ -710,6 +722,10 @@ def _correct_future_perfect(files: Mapping[str, bytes], sources: Mapping[str, by
         # Only a participle has a case.
         if form & _CASE_BITS and form & _MOOD_BITS == _INDICATIVE:
             struct.pack_into("<I", table, at + width, form ^ _INDICATIVE | _PARTICIPLE)
+            # Those in -ων and -ον keep the accent of the stem, as in the other tables.
+            if table[at:table.index(0, at)] in (b"wn", b"on"):
+                flags = struct.unpack_from("<I", table, at + width + 18)[0]
+                struct.pack_into("<I", table, at + width + 18, flags | _STEM_ACCENT)
     return {path: bytes(table)}
 
 

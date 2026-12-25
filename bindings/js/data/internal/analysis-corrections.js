@@ -270,6 +270,13 @@ const LOST_LABELS = [
  * already there.
  */
 const WRONG_HEADWORDS = [
+  ["nomind", "*)olumpia", ":*o)lumpia/s:s_dos:fem:stem_acc", "*)olumpia", null],
+  ["nomind", "*)olumpiak", ":*o)lumpiako/s:os_h_on:suff_acc", "*)olumpiak", null],
+  ["nomind", "*a)dou", "*a)dou_:*a)dou=oi:os_ou:masc:pl", "*)adou", "*)adou_:*)adou=oi:os_ou:masc:pl"],
+  ["nomind", "*a)gei", ":*a)/geion:os_ou:neut", "*)agei", ":*)/ageion:os_ou:neut"],
+  ["nomind", "*a)ra", ":*)arao/s:os_ou:masc:suff_acc:pers_name", "*)ara", ":*)arao/s:os_ou:masc:suff_acc:pers_name"],
+  ["nomind", "*a)reopagitik", ":*a)reopagitiko/s:os_h_on:suff_acc", "*a)reopagitik", null],
+  ["nomind", "*a)ttiki", ":*a)ttiki/wn:wn_onos:masc:stem_acc:diminutive", "*)attiki", ":*)attiki/wn:wn_onos:masc:stem_acc:diminutive"],
   ["nomind", "*ai)d", "*ai_)d:*ai=)dis:is_idos:fem", "*ai)d", "*ai_)d:*ai)=dis:is_idos:fem"],
   ["nomind", "*ai)n", "*ai_)n:*ai=)nos:os_ou:masc", "*ai)n", "*ai_)n:*ai)=nos:os_ou:masc"],
   ["nomind", "*aiginhtik", ":*aiginhtiko/s:os_h_on:suff_acc", "*aiginhtik", null],
@@ -277,8 +284,9 @@ const WRONG_HEADWORDS = [
   ["nomind", "*amfigen", ":*amfigeneu/s:eus_ews:masc:suff_acc", "*)amfigen", ":*)amfigeneu/s:eus_ews:masc:suff_acc"],
   ["nomind", "*amfoter", ":*amfotero/s:os_ou:masc:suff_acc:pers_name", "*amfoter", null],
   ["nomind", "*amuni", ":*amuni/as:hs_ou:masc:pers_name", "*amuni", null],
-  ["nomind", "*annib", ":*anni/bas:hs_ou:masc:stem_acc", "*annib", null],
+  ["nomind", "*annib", ":*anni/bas:hs_ou:masc:stem_acc", "*)annib", ":*)anni/bas:hs_ou:masc:stem_acc"],
   ["nomind", "*aqhnai", ":*aqhnai=os:os_h_on:stem_acc", "*aqhnai", null],
+  ["nomind", "*asswri", ":*assw/rion:os_ou:neut", "*)asswri", ":*)assw/rion:os_ou:neut"],
   ["nomind", "*eptanom", ":*eptanomi/s:is_idos:fem:suff_acc", "*(eptanom", ":*(eptanomi/s:is_idos:fem:suff_acc"],
   ["nomind", "*ermai", ":*ermai/a:a_hs:fem:stem_acc", "*(ermai", ":*(ermai/a:a_hs:fem:stem_acc"],
   ["nomind", "*erwtik", ":*erwtiko/s:os_h_on:suff_acc", "*)erwtik", ":*)erwtiko/s:os_h_on:suff_acc"],
@@ -286,6 +294,8 @@ const WRONG_HEADWORDS = [
   ["nomind", "*eudwr", "*eu\\dwr:*eu\\/dwros:os_ou:masc:sg:pers_name", "*eudwr", null],
   ["nomind", "*euripid", ":*euripi/dhs:hs_ou:masc:stem_acc", "*euripid", null],
   ["nomind", "*euwnumit", "*euwnumi_t:*euwnumi=tai:h_hs:fem:pl", "*eu)wnumit", "*eu)wnumi_t:*eu)wnumi=tai:h_hs:fem:pl"],
+  ["nomind", "*exin", "*exi_n:*exi=nos:os_ou:masc:stem_acc", "*)exin", "*)exi_n:*)exi=nos:os_ou:masc:stem_acc"],
+  ["nomind", "*i)ermanik", ":*i)ermaniko/s:os_ou:masc:suff_acc", "*)iermanik", ":*)iermaniko/s:os_ou:masc:suff_acc"],
   ["nomind", "*ia)", ":*)ia/podes:pous_podos:masc", "*ia)", null],
   ["nomind", "*ialussi", ":*ialu/ssios:os_ou:masc", "*)ialussi", ":*)ialu/ssios:os_ou:masc"],
   ["nomind", "*iapet", ":*iapeto/s:os_ou:masc:suff_acc", "*iapet", null],
@@ -298,7 +308,7 @@ const WRONG_HEADWORDS = [
   ["nomind", "*wrwp", ":*wrwpo/s:os_ou:masc:suff_acc", "*wrwp", null],
   ["nomind", "2*abba", ":a)bba=:indecl", "2*abba", null],
   ["nomind", "2*abba", ":a)bba=:indecl_noun:masc:sg", "2*abba", null],
-  ["nomind", "2*erebosde", "*erebo/sde:*erebo/sde:adverb", "2*erebosde", null],
+  ["nomind", "2*erebosde", "*erebo/sde:*erebo/sde:adverb", "2*)erebosde", "*)erebo/sde:*)erebo/sde:adverb"],
   ["nomind", "isodeci", ":isode/cios:os_on", "i)sodeci", ":i)sode/cios:os_on"],
   ["nomind", "isodendr", ":iso/dendros:os_on", "isodendr", null],
   ["nomind", "isodiait", ":isodi/aitos:os_on", "isodiait", null],
@@ -327,6 +337,8 @@ const MOOD_BITS = 0b1111 << 3;
 const INDICATIVE = 1 << 3;
 const PARTICIPLE = 6 << 3;
 const CASE_BITS = 0xff << 17;
+// Among its flags, the accent on the stem.
+const STEM_ACCENT = 1 << 5;
 const NUMBERS = { sg: 1, dual: 2, pl: 4 };
 const CASES = { nom: 1, gen: 2, dat: 4, acc: 8, voc: 16 };
 const GENDERS = { masc: 1, fem: 2, neut: 4 };
@@ -646,7 +658,7 @@ function replaceEntry(name, lines, key, entry, newKey, newEntry) {
 function indexText(lines) {
   const order = (key) => key.replaceAll("|", "i");
   return [...lines.keys()].sort((left, right) => compare(order(left), order(right)))
-    .map((key) => `${[key, ...lines.get(key)].join(" ")}\n`).join("");
+    .map((key) => [key, ...lines.get(key)].join(" ")).join("\n");
 }
 
 /** One stem index, with the entries that analysis did not find put in their place. */
@@ -738,6 +750,10 @@ function correctFuturePerfect(files) {
     // Only a participle has a case.
     if (form & CASE_BITS && (form & MOOD_BITS) === INDICATIVE) {
       table.writeUInt32LE((form ^ INDICATIVE) | PARTICIPLE, at + width);
+      // Those in -ων and -ον keep the accent of the stem, as in the other tables.
+      if (["wn", "on"].includes(table.toString("latin1", at, table.indexOf(0, at)))) {
+        table.writeUInt32LE(table.readUInt32LE(at + width + 18) | STEM_ACCENT, at + width + 18);
+      }
     }
   }
   return new Map([[path, table]]);
