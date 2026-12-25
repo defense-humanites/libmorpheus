@@ -50,8 +50,8 @@ This version of the data tool changes no code: the packages and the library stay
 ```sh
 npx @libmorpheus/data@0.6.0 --dataset alpheios --with-gener \
   --output ./greek-data-0.6.0
-npx @libmorpheus/data@0.6.0 --dataset perseids --languages lat --with-gener \
-  --output ./latin-data-0.6.0
+npx @libmorpheus/data@0.6.0 --dataset perseids --languages lat \
+  --with-gener --output ./latin-data-0.6.0
 ```
 
 :in[wasm]{Add `--subset runtime --manifest` if you serve the files to a browser. }Of the 1,228,287 words of the Greek corpus that [Coverage](/guide/coverage) describes, 1,713 change, and 184 of the 272,029 Latin ones:
