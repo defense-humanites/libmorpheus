@@ -1267,12 +1267,12 @@ int main(int argc, char **argv)
   check_cut_file(argv[4],"rule_files/raw_preverbs.table","a)polu/w",2);
   check_cut_file(argv[4],"rule_files/stemtypes.table","a)polu/w",2);
 
-  /* No compound could be generated: the request says so. */
-  context=open_context(argv[3]);
-  assert(morpheus_generate(context,(const uint8_t *)"a)polu/w",8,NULL,
-                           &result)==MORPHEUS_STEMLIB_ERROR);
-  assert(!result);
-  morpheus_close(context);
+  /* Without the list of compound verbs, no context opens. */
+  context=NULL;
+  assert(morpheus_open_path(MORPHEUS_ABI_VERSION,(const uint8_t *)argv[3],
+                            strlen(argv[3]),MORPHEUS_LANGUAGE_GREEK,&context)==
+         MORPHEUS_STEMLIB_ERROR);
+  assert(!context);
   morpheus_generation_result_free(NULL);
   assert(!morpheus_generation_result_count(NULL));
   return(0);

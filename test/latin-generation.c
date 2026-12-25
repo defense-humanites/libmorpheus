@@ -542,6 +542,17 @@ static void check_refusal(const char *root, morpheus_language language,
   morpheus_close(context);
 }
 
+/* Without the list of compound verbs, no context opens. */
+static void check_incomplete(const char *root)
+{
+  morpheus_context *context=NULL;
+
+  assert(morpheus_open_path(MORPHEUS_ABI_VERSION,(const uint8_t *)root,
+                            strlen(root),MORPHEUS_LANGUAGE_LATIN,&context)==
+         MORPHEUS_STEMLIB_ERROR);
+  assert(!context);
+}
+
 int main(int argc, char **argv)
 {
   morpheus_context *context;
@@ -576,7 +587,7 @@ int main(int argc, char **argv)
 
   check_refusal(argv[4],MORPHEUS_LANGUAGE_LATIN,MORPHEUS_STEMLIB_ERROR);
   check_refusal(argv[5],MORPHEUS_LANGUAGE_LATIN,MORPHEUS_STEMLIB_ERROR);
-  check_refusal(argv[6],MORPHEUS_LANGUAGE_LATIN,MORPHEUS_STEMLIB_ERROR);
+  check_incomplete(argv[6]);
   check_refusal(argv[7],MORPHEUS_LANGUAGE_ITALIAN,MORPHEUS_INVALID_ARGUMENT);
   return(0);
 }

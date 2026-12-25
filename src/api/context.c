@@ -92,6 +92,7 @@ static morpheus_status validate_stemlib(const char *root, int language)
     NOMINDEX ".lindex",
     VBINDEX,
     VBINDEX ".lindex",
+    CMPVBLIST,
     NENDLIST,
     VENDLIST,
     DERENDLIST

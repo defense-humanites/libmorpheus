@@ -91,10 +91,9 @@ export const MorpheusCompatFlag = Object.freeze({
 
 /**
  * Files that `open()` requires under `<root>/<Language>/`. The analyzer also
- * reads lazily, by stem class and analysis path: `endtables/out/*.out`,
- * `derivs/indices/derivind`, and `stemsrc/vbs.cmp.ml` (compound verbs);
- * generation reads
- * `<root>/gener.index` for Greek and `<root>/Latin/gener.index` for Latin.
+ * reads `endtables/out/*.out` lazily, by stem class and analysis path;
+ * generation reads `<root>/gener.index` for Greek and
+ * `<root>/Latin/gener.index` for Latin.
  */
 export const REQUIRED_STEMLIB_FILES = Object.freeze({
   common: Object.freeze([
@@ -108,6 +107,7 @@ export const REQUIRED_STEMLIB_FILES = Object.freeze({
     "steminds/nomind.lindex",
     "steminds/vbind",
     "steminds/vbind.lindex",
+    "stemsrc/vbs.cmp.ml",
     "endtables/indices/nendind",
     "endtables/indices/vbendind",
     "derivs/indices/derivind",

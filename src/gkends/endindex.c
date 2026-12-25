@@ -422,7 +422,9 @@ morpheus_runtime_diagnostic("comparing [%s] and [%s]\n", curtag , *(pp+mid) );
 /*
 printf("A returning with curtag [%s] tagstring [%s]\n", curtag, *(pp+mid) );
 */
-			Xstrncpy(keys,*(pp+mid) + taglen,LONGSTRING);
+			if (!Xstrncpy(keys,*(pp+mid) + taglen,LONGSTRING))
+				morpheus_runtime_error_record(
+					MORPHEUS_RUNTIME_ERROR_INTERNAL);
 			return(1);
 		}
 	}

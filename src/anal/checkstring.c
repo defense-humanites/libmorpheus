@@ -1379,6 +1379,8 @@ int u2v(char *s) {
 	int nchanges = 0;
 	char half1[BUFSIZ], *t;
 
+	/* The first letter is copied before the end is looked for. */
+	if( ! *s ) return(0);
 	half1[0] = 0;
 	t = half1;
 	
