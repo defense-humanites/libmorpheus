@@ -351,7 +351,7 @@ The native library and each package have a version of their own. This page gives
 | --- | --- | --- |
 | Native library | ${VERSIONS.native} | C ABI ${VERSIONS.abi} |
 | \`libmorpheus\` on PyPI | ${VERSIONS.python} | Native ${VERSIONS.native}, C ABI ${VERSIONS.abi} |
-| \`@libmorpheus/node\` on npm | ${VERSIONS.node} | Native ${VERSIONS.native}, C ABI ${VERSIONS.abi}, data ${VERSIONS.data} |
+| \`@libmorpheus/node\` on npm | ${VERSIONS.node} | Native ${VERSIONS.native}, C ABI ${VERSIONS.abi}, data ${VERSIONS.nodeData} |
 | \`@libmorpheus/wasm\` on npm and JSR | ${VERSIONS.wasm} | Native ${VERSIONS.native}, compiled in, C ABI ${VERSIONS.abi} |
 | \`@libmorpheus/data\` on npm and JSR | ${VERSIONS.data} | Pinned revisions of both datasets |
 
@@ -365,7 +365,7 @@ A package may load another native release of the same ABI, but an option that a 
 
 [Publish your results](/guide/publish-your-results) covers this in full, with the references to cite. In a publication, give what another reader needs to obtain the same analyses: the version of the native library, the dataset, its revision and its [corrections](/guide/stem-data#corrections), and the options. The commands write the first in \`MORPHEUS-NATIVE.json\`, beside the library, and the others in \`MORPHEUS-DATA.json\`, beside the data. For example:
 
-> libmorpheus ${VERSIONS.native}, with the Alpheios stem library at revision 4632415, with the corrections undeclared-classes, compound-verbs, and mislabeled-records of libmorpheus; accents ignored when a form had no analysis.
+> libmorpheus ${VERSIONS.native}, with the Alpheios stem library at revision 4632415, with the corrections of @libmorpheus/data ${VERSIONS.data}; accents ignored when a form had no analysis.
 
 For Morpheus itself, cite Gregory Crane, “Generating and Parsing Classical Greek”, *Literary and Linguistic Computing* 6.4 (1991), pp. 243–245.
 
