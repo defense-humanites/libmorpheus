@@ -24,12 +24,13 @@ the corpus.
   more lemmas: 2.5 for a common word in a vowel, instead of 1.6. Without the option,
   nothing changes (#298).
 - **More Latin words have a reading** (#295). A *u* is tried as a *v* after a consonant
-  too, inside a word: `ceruical`, `conseruatio`, `uua`. *exs-* is tried for *ex-* in the
-  words that also have an *i* that may be a *j*, `expatiaveritis`, and before a vowel when
-  the word has no reading, `exultate`. The compounds of *edo* are in *com-*, `comedit`,
-  and no longer *con-*; their name is still `con-edo#1`. Of the 958,229 words of six
-  annotated corpora, 374 have their first analysis, 365 of them with the right lemma, and
-  none loses a lemma. Three epics have 25 more verses with a sure scansion.
+  too, inside a word: `ceruical`, `conseruatio`, `UUA`. *exs-* is tried for *ex-* in the
+  words that also have an *i* that may be a *j*, `expatiaveritis`, and before a vowel
+  when the word has no reading, `exultate`. The compounds of *edo* are in *com-*,
+  `comedit`, and no longer *con-*; their name is still `con-edo#1`. Of the 958,229 words
+  of six annotated corpora, 374 have their first analysis, 23 of them a wrong one, 365
+  gain the right lemma, and none loses a lemma. Three epics have 25 more verses with a
+  sure scansion.
 - **An apostrophe before a Latin word is a quotation mark**: `'rosa` is *rosa*. The rule of
   Greek aphaeresis put *e* before it, so that most of these words had no reading, and some
   a false one (#295).

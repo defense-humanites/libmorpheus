@@ -44,7 +44,8 @@ int main(void)
       { "ceruical", "cervical", 1 }, { "uua", "uva", 1 },
       { "animaduersuum", "animadversuum", 1 }, { "aqua", "aqua", 0 },
       { "uenio", "uenio", 0 }, { "seruaui", "servavi", 2 }, { "u", "u", 0 },
-      { "uu", "uu", 0 }, { "", "", 0 }
+      { "uu", "uu", 0 }, { "", "", 0 }, { "CERUICAL", "CERVICAL", 1 },
+      { "UUAE", "UVAE", 1 }, { "AQUA", "AQUA", 0 }
     };
     for (i = 0; i < sizeof inner/sizeof inner[0]; ++i) {
       strcpy(word,inner[i].u);

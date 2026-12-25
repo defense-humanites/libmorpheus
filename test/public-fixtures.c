@@ -408,6 +408,7 @@ main(void)
       { "comedit", "con-edo#1" }, { "comesse", "con-edo#1" },
       { "cones", "consum" }, { "reinuenit", "re-invenio" },
       { "ceruical", "cervical" }, { "Ceruicalque", "cervical" },
+      { "CERUICAL", "cervical" }, { "UUAE", "uva" },
       { "centumuiros", "centumviri" }, { "uua", "uva" },
       { "exculptionibus", "exsculptio" }, { "expatiatur", "exspatior" },
       { "expatiatur", "expatior" }, { "exultate", "exsulto" },

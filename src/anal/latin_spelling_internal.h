@@ -16,7 +16,7 @@
  * The most spellings of one word that are tried, each with the search of its
  * enclitics, its preverbs and its j's. Made-up words could have millions. The
  * forms of the treebanks that have an analysis take 96 at most, with an
- * enclitic added (Conuiuendumcumque); those without one, some 300.
+ * enclitic added (Expoliauicumque); those without one, some 300.
  */
 #define MORPHEUS_SPELLING_LIMIT 1000
 
@@ -55,8 +55,9 @@ morpheus_latin_expand_ex(char *word, size_t capacity, int vowels)
 }
 
 /*
- * Spell as v, in place, each u that a vowel follows, but after a q or before
- * another u: ceruical, centumuiros, uua. Returns how many there were.
+ * Spell as v, in place, each u that a vowel follows, but the first letter, one
+ * after a q, and one before another u: ceruical, centumuiros, uua, CERUICAL.
+ * Returns how many there were.
  */
 static inline int
 morpheus_latin_inner_u_to_v(char *word)
@@ -65,17 +66,13 @@ morpheus_latin_inner_u_to_v(char *word)
   size_t i;
 
   if (!word[0]) return 0;
-  if ((word[0] == 'u' || word[0] == 'U') && word[1] == 'u' && word[2] &&
-      strchr("aeio",word[2])) {
-    word[1] = 'v';
+  for (i = 1; word[i]; i++) {
+    if (!word[i+1] || !strchr("aeioAEIO",word[i+1]) || word[i-1] == 'q' ||
+        word[i-1] == 'Q' || (word[i] != 'u' && word[i] != 'U'))
+      continue;
+    word[i] = word[i] == 'u' ? 'v' : 'V';
     changes++;
   }
-  for (i = 1; word[i]; i++)
-    if (word[i] == 'u' && word[i-1] != 'q' && word[i-1] != 'Q' &&
-        word[i+1] && strchr("aeio",word[i+1])) {
-      word[i] = 'v';
-      changes++;
-    }
   return changes;
 }
 
