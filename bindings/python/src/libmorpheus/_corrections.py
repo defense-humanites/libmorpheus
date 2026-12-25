@@ -1392,8 +1392,8 @@ _LATIN_NAMES_IN_AS = {
 #: index, the key and the entry, or None to add one, then what they should be, or None.
 _LATIN_UNREAD = (
     ("nomind", "Adiator", ":Adiatorix:masc", "Adiatori", ":Adiatorix:x_gis:masc"),
-    ("nomind", "Ilerg", ":Ilerges", "Ilerg", ":Ilerges:es_eLtis"),
-    ("nomind", "Libert", ":Libertas:fem", "Liber", ":Libertas:tas_tatis:fem"),
+    ("nomind", "Ilerg", ":Ilerges", "Ilerg", ":Ilerges:es_eLtis:masc/fem/neut"),
+    ("nomind", "Libert", ":Libertas:fem", "Liber", "Li_ber:Libertas:tas_tatis:fem"),
     ("nomind", "progen", "pro_gen:progener:masc", "progener", "pro_gener:progener:0_i:masc"),
     ("nomind", "nostras", ":nostras:irreg_adj3:masc/fem:nom:sg", "2nostras", ":nostras:irreg_adj3:masc/fem:nom:sg"),
     ("nomind", "sii", ":sion#1:irreg_nom2:neut:gen:sg", "2sii", ":sion#1:irreg_nom2:neut:gen:sg"),
@@ -1417,6 +1417,7 @@ _LATIN_LOST_LABELS = (
         ("perpe", ":perpes:s_tis"), ("inop", ":inops:s_is"), ("perno", ":pernox:x_ctis"),
         ("impar", ":impar:0_is"), ("inpar", ":impar:0_is"), ("div", "di_v:dives:es_itis"),
         ("Priverna", "Pri_verna_:Privernates:s_tis"), ("Priuerna", "Pri_uerna_:Privernates:s_tis"),
+        ("anc", ":anceps:eps_ipitis"),
     )),
     ("nomind", "masc", (
         ("canc", ":cancer:er_ri"), ("Hercul", ":Hercules:es_is:nom"),

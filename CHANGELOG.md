@@ -29,7 +29,7 @@ the corpus.
   them (`lost-labels`, #280): genders (χαλκῆς, from χαλκεύς, is no longer feminine),
   misspelled labels (ἠμπέσχε is a third person). λιπεῖν is only a form of λείπω, and
   paradigms lose wrong forms, such as ἀφηλικεστατώτατος.
-- With the next Greek generation index, 38 lemmas have their singular: Σάτυρος, Στωϊκός,
+- With the next Greek generation index, 39 lemmas have their singular: Σάτυρος, Στωϊκός,
   Ἀντιγονίδης, Γοργών… The source labels them as groups, and generation only gave the
   plural (#286).
 - Greek headwords without their breathing, or with a misplaced one, are corrected (`wrong-headwords`, #291):
@@ -37,11 +37,11 @@ the corpus.
   such as `*euripi/dhs`.
 - The active participles of the Greek future perfect are participles, and no longer
   indicatives (`future-perfect-participles`, #303). Their neuter has its accent: ἑστῆξον.
-- The next Latin data have 75 entries that analysis never found (`latin-unread-entries`):
+- The next Latin data have entries that analysis never found (`latin-unread-entries`):
   57 names in *-as* (*Antagoras*), *Adiatorix*, *progener*, *licenter*, *sion*, and
-  *Herbesus*, which was read under *Hegeas* (#277, #278). 21 others take the label that
+  *Herbesus*, which was read under *Hegeas* (#277, #278). 22 others take the label that
   their source gives (`latin-lost-labels`): *lis* is feminine, *compos* has its genders (#280).
-  The Latin generation index changes with them, and gives *Cyclops* its singular (#286).
+  The Latin generation index changes with them, and gives *Cyclops* and *Academicus* their singular (#286).
 - *revertit* and the other forms of the verb are read under *reverto*, no longer *revorto*.
   Generation still accepts both (#275).
 - Generation no longer gives the forms of three doubtful patches: `dein-`

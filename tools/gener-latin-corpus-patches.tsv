@@ -101,6 +101,7 @@ stemsrc/ls.nom	191913	e48421baaa7d362241f8e7bb45b9882593c8254e474e182427a47ef614
 stemsrc/ls.nom	192069	34424c793ca7c03d72e5be805bdc71f8cbca040bbe06d5d0299196fc6cd177aa	:no:spint eLr_eLris neut
 stemsrc/ls.nom	192079	60a61c10ad3aa62c7b2d45037af577ae86a1eab7ec4540e1d2da79432b34885c	:no:Spinth eLr_eLris masc
 stemsrc/ls.nom	193127	8f3e6f0abc6559a44378dbfa5fec7a56a29c2c1a9ace4d4aa219ff41d0d390a1	:no:sta^t eLr_eLris masc
+stemsrc/ls.nom	194043	d4b9b8a03b578d6111e68d31e07581ee8fddefcafa0fdc81afbfa5560f9172ac	:aj:Sto_i^c us_a_um
 stemsrc/ls.nom	195903	0f469e5cf58fb466286d46eea24a4d8d03f98ff39af8ffd1fe726b6c32ae52ca	:no:subli^-gar 0_is neut nom/voc/acc sg || :no:subli^-ga_r e_is neut gen abl/dat sg || :no:subli^-ga_r e_is neut pl
 stemsrc/ls.nom	207192	d06c533f2d31268199a3905f5ab9c57358dabf27ab422dfe974a4188957402b7	:no:torcu^lar 0_is neut nom/voc/acc sg || :no:torcu^la_r e_is neut gen abl/dat sg || :no:torcu^la_r e_is neut pl
 stemsrc/ls.nom	208786	f8302c1d3eb88ab876db75f466c0724bc9ff7fc19932e8e6d163633c3921bdcc	:no:tri^bu_nal 0_is neut nom/voc/acc sg || :no:tri^bu_na_l e_is neut gen abl/dat sg || :no:tri^bu_na_l e_is neut pl
@@ -108,6 +109,7 @@ stemsrc/ls.nom	208787	8e92ea3f38e17f3b6db09f16f393e09c197454677720e4d50d82d9e88c
 stemsrc/ls.nom	210540	a6ca787333583789c75b79d98fbb295edcee475622bce8c849aa0b1e1780e6d9	:aj:tru x_cis masc fem neut
 stemsrc/ls.nom	212910	d4690b77520fded754a3eed3e1ef054494102d502504c41c2672738fc64b68f4	:aj:u_ni^-co^lor 0_adj3
 stemsrc/ls.nom	214874	62f10237e3e9a9295d9c5007a5a1360cf85c0462b4f9515ca168492474523b5a	:no:vecti_gal 0_is neut nom/voc/acc sg || :no:vecti_ga_l e_is neut gen abl/dat sg || :no:vecti_ga_l e_is neut pl
+stemsrc/ls.nom	216915	c35b001efeb8565f01c587d1972f86d32a7a3876a15072268a8ff516348773de	:aj:Vesta_l is_e
 stemsrc/ls.nom	221011	132fd36d471fa7941bb332616454bf07351a2945221bc870ca46e4fde5fc23e0	:no:zost eLr_eLris masc
 stemsrc/ls.nom	221016	e97cfa5617e13a8aec32aa9a341c70f8fef72960b7bc9e1a432d0fcec66a74f7	:no:Zost eLr_eLris masc
 stemsrc/nom.02	39	f439df332ff01f3c5cfaf901f1d0f8be121ed03902de915727200641cdfb0a2c	:aj:compo s_tis masc fem neut
@@ -130,6 +132,7 @@ stemsrc/nom.irreg	1161	0b4dfff5c37ae2e09a53c251ff1281e017541252dd858241d20aafdf9
 stemsrc/nom.irreg	1191	e066756b82da7d3cbe9d0176044a8e14865025f368228e6db193612ba2e20837	:wd:utrum irreg_adj1 neut nom/voc/acc sg
 stemsrc/nom.irreg	1238	152203529d22d9b53e8ca83b80e3d36fb3b2377273927b9a868f07621fbe0562	:wd:vi_s irreg_nom3 fem nom/voc sg
 stemsrc/nom.irreg	1240	ef44632043b8979bc412207950800116b2b6249574d6fbd63448eaaff5cab35f	:wd:vi_ irreg_nom3 fem dat sg || :wd:vi_ irreg_nom3 fem abl sg
+stemsrc/nom.latin.bas	302	4457f2a719c6698adb5a30b6f55bea983df5812e26eb88ef4f6db345b762342b	:aj:anc eps_ipitis masc fem neut
 stemsrc/nom.latin.bas	554	dccb0fff0fbc61cd48c69c8532ac211f4e8635cd9b23f6db1e47317f70dfc649	:wd:di_vom irreg_nom2 poetic gen masc pl
 stemsrc/nom.latin.bas	669	0b20720d627460028327c61edded99b409632510f199daac41aeb71df4e75398	:wd:paterfamilias irreg_nom3 nom masc sg
 stemsrc/nom.latin.bas	670	5a8caf0747556f4cc8186d342cc3874026e340a15ab60c9f31dd45447dfd2e24	:wd:patresfamilias irreg_nom3 nom masc pl
@@ -146,11 +149,11 @@ stemsrc/nom.latin.bas	1038	899d7a6099273eb5633914faa3e93ee0f43f52683a7d8b5587618
 stemsrc/nom.latin.bas	1435	5a7b8e8a65ae52ced9d9f6e186073c3a58d23fb08492da20a2144427831b6bb3	:aj:son s_tis masc fem neut
 stemsrc/nom.livy	9	475f1a55a65b6588a66b899c959f70cb6095f52cb9e6d054e487940c1d84b35a	:wd:Abel irreg_nom3 nom voc acc gen abl dat sg masc pers_name
 stemsrc/nom.livy	387	022408459639a0818be7227edbeab1a59c4fe7a5789fccdbbd18e050ff439627	:no:Boiori x_cis masc
-stemsrc/nom.livy	441	3f600cbf736604dde99fb857310e6b710b2877438dfbc7a43928a0fb6da89d3e	:no:Liber tas_tatis fem
+stemsrc/nom.livy	441	3f600cbf736604dde99fb857310e6b710b2877438dfbc7a43928a0fb6da89d3e	:no:Li_ber tas_tatis fem
 stemsrc/nom.livy	790	4589967b0dd7dc629cd391d4b280b3bbdc868a46e5a2c5b35e618bb12f49ab58	:no:Thrae x_cis masc fem group
 stemsrc/nom.livy	1100	4380c7461764dbbdcc4e25b2e7ee0d450ed3dbf2713cfb365d477ab78ef43d7c	:no:Euct us_i masc pers_name
 stemsrc/nom.livy	1388	9fc2245223a926339c5437edb51892147a057f2296a311af861b56112ef81798	:le:Herbesus
-stemsrc/nom.livy	1402	f869758ccdc3663e2f8a57882fe84e193feb8062f452ba915d686ee00ab350f3	:no:Ilerg es_eLtis
+stemsrc/nom.livy	1402	f869758ccdc3663e2f8a57882fe84e193feb8062f452ba915d686ee00ab350f3	:aj:Ilerg es_eLtis masc fem neut
 stemsrc/nom.livy	1460	6c500a0ab0a09d2dbca839a8488f921ad520d6577a32098dd0c3248274cf6d80	:no:Menig e_es fem geog_name
 stemsrc/nom.smithbio.latin	882	d5f9abb53475de39bbf8c0ab8fb198bdec8995b4128f3de0273b46df5c4920e6	:no:Amelesagor as_ae masc pers_name
 stemsrc/nom.smithbio.latin	1176	89e0e23495383303751bf7f1dd7b4f857a32b4faa258ea1d44db6079f9c3aca4	:no:Antagor as_ae masc pers_name

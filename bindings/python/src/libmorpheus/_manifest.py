@@ -28,10 +28,10 @@ DATA_MANIFEST_FILE = "stemlib-manifest.json"
 #: SHA-256 of the experimental Greek generation index prepared from the
 #: pinned Alpheios and Perseids revisions (``gener.index``). The Python package
 #: does not prepare the index itself; it verifies and installs one.
-GENER_INDEX_SHA256 = "0970e4dbd8a1542940eb95ee174d01d4285447c37ac3ef896830bf3fbc1c7e9e"
+GENER_INDEX_SHA256 = "daaeecf5eddb7dd09812db54d0e740c1ddd639ebed75fa8a8f72e2933edca18d"
 #: The same for the Latin index, prepared from the pinned Perseids revision
 #: (``Latin/gener.index``).
-LATIN_GENER_INDEX_SHA256 = "932b008df196269b294117a5a0a0b14b81f84ab65b3e2223f5454bea93103124"
+LATIN_GENER_INDEX_SHA256 = "d3c6a63f932c2a508e1f159f73b3e0f3fb9b95f2b8c04debc5af6c901714b4ec"
 
 
 @dataclass(frozen=True)
@@ -212,8 +212,8 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
                 "rule_files/stemtypes.table": "18fce70165760d6dc565c833cb545ce546cde8e452f8c17dae311a528433253e",
                 "endtables/indices/nendind": "2c3c2d397e7935c9a20853a71bbc309dacb8e246b04e89fca3cbb28fbf7f9e88",
                 "endtables/indices/vbendind": "7f315ed8168c69b4f0eb9077bc36dc7c34cc4713cc4c874a3ed622ec00e90206",
-                "steminds/nomind": "c7c4e18688a174f7ae8f8ed53de8abd1ddb6e8fef46f3dde46432f139261e3be",
-                "steminds/nomind.lindex": "552856ebf61cea743275099a5763a43fd1bf9dbb91347b04965641300771f10e",
+                "steminds/nomind": "05a14c25c7f133260130bdb5ed13fa017544f01502a51a9c8ed717a0bb991461",
+                "steminds/nomind.lindex": "35e56b69802bacb25159c4db0096d29ce7da38c341054c34d081bc6069a9870b",
                 "steminds/vbind": "319a3eb3c8c4c3d962ff0c3a44df177ffa3eeacf0b4e67c2006aa2e9f5f3ac70",
                 "steminds/vbind.lindex": "52b14a364d24b10bef8bec824108562146d85c4addbd11d3e7ea2e89ec689c57",
                 "stemsrc/vbs.cmp.ml": "de8f6f4f15cbe4265737bffb33b7c8b2f05fccdc7cd1c4f70657fcccc25ebb48",

@@ -635,36 +635,38 @@ readings instead of 172,593.
 ## `latin-unread-entries`
 
 **The error**, as in Greek ([`unread-entries`](#unread-entries)): entries that no ending can
-join, or that analysis looks for elsewhere. 75 are corrected:
+join, or that analysis looks for elsewhere, and a few that it finds under a wrong headword or
+with a wrong tense. The correction makes 75 changes:
 
-| Error | Entries | Correction |
+| Error | Changes | Correction |
 | --- | ---: | --- |
 | Greek names in *-as* have the Greek class `hs_ou`: *Antagoras*, *Athyras* | 57 | `as_ae`, that of *Protagoras* and *Pythagoras* in the same source |
-| The class is misspelled, or the stem is cut in the wrong place: *Adiatorix* (`ix_igis`), *Ilerges* (`es_eLtis_adj`), *Libertas* (`as_atis`), *progener* (`er_i`) | 4 | The class of *Ambiorix*, `es_eLtis`, and those of *libertas* and *gener* |
+| The class is misspelled, or the stem is cut in the wrong place: *Adiatorix* (`ix_igis`), *Ilerges* (`es_eLtis_adj`), *Libertas* (`as_atis`), *progener* (`er_i`) | 4 | The class of *Ambiorix*, `es_eLtis`, and those of *libertas*, with its quantity, and *gener*. *Ilerges*, an adjective of one ending, has the three genders |
 | A whole form without the `2` of its key: *nostras*, *sion*, *sii*, *sio* | 4 | `2` before the key |
 | *licenter* and *quia* are in the index of verbs. *quia* is in the other one too | 3 | Moved, or taken out |
 | *Herbesus* has no headword in `stemsrc/nom.livy`, and was read under *Hegeas* | 3 | Its own headword |
-| A point in the headword: `Arista.rete`, `L.junius`, `Sex.aurelius` | 3 | *Aristarete*; the two others are taken out, for *Junius* and *Aurelius* |
+| A point in the headword: `Arista.rete`, `L.junius`, `Sex.aurelius` | 3 | *Aristarete*; the two others are taken out, for *Iunius* and *Aurelius* |
 | *faxo* is a perfect: the source has `fut perf`, of which the engine keeps the second | 1 | `futperf` |
 
 **Effect**, over the 272,029 Latin words of the [coverage corpora](corpus-coverage.md): one
 word gains its first analysis, *progeneri*, and none loses it. *nostras*, "of our country", is
-also read where the text has the feminine of *noster* (15). Its record has no quantity, so that
-18 syllables of the *Aeneid*, the *Metamorphoses*, and Lucan are no longer determined; no verse
-is scanned otherwise. These names are rare.
+also read where the text has the feminine of *noster* (15), and *sion*, a plant, where it has
+Mount *Sion* (8). Its record has no quantity, so that
+three syllables of the *Aeneid* and the *Metamorphoses* are no longer determined; no verse is
+scanned otherwise. These names are rare.
 
 **Left as they are**: *Androgeos*, *Anio*, *caelebs*, *convenienter*, *Crus*, *idoleum*,
 *Moses*, *Nympho*, *Suffenas*, and *Thelyphron*, whose paradigm or stem the source does not
-settle, and 15 English headwords of Smith's dictionaries (*Bethany*, *Genseric*).
+settle, and 15 headwords as Smith's dictionaries spell them (*Bethany*, *Genseric*).
 
 ## `latin-lost-labels`
 
-**The error**, as in Greek ([`lost-labels`](#lost-labels)): 21 entries lack a label of their
+**The error**, as in Greek ([`lost-labels`](#lost-labels)): 22 entries lack a label of their
 source.
 
-- Twelve are of adjectives of one ending, `:aj:` in the source, without a gender: *compos*,
-  *insons*, *sons*, *trux*, *perpes*, *inops*, *pernox*, *impar*, *dives*, *Privernates*. They
-  take the three genders.
+- Thirteen are of adjectives of one ending, `:aj:` in the source, without a gender: *compos*,
+  *insons*, *sons*, *trux*, *perpes*, *inops*, *pernox*, *impar*, *dives*, *Privernates*, and one
+  record of *anceps*. They take the three genders, as the other record of *anceps* has them.
 - *cancer* and *lis* have `m` and `f`, which the engine does not know, and one record of
   *Hercules* has no gender, unlike the other. *quaquam* lost `fem neut`.
 - *divom* has `poet`, *Euctus* `pereson`, and *isse*, *deperisse*, and *disperisse* `syncop`.
@@ -674,14 +676,15 @@ lemma.
 
 **Left as they are**: *Maecenas*, *Aequus*, *Bergistanus*, *Aletrinas*, and *Anapis*, whose
 gender the source does not give, and *Ajax*, whose label `pname`, for `pers_name`, would take
-its plural from generation.
+its plural from generation. *Euctus*, one man, loses it.
 
 ### With *reverto*
 
 Over the coverage corpora, 106 words of *revertor* and *reverto* are now under *reverto*, and no
 longer *revorto*. Over the 958,229 words of the six [annotated
-corpora](latin-annotated-corpora.md), three words gain their first analysis, six the
-lemma that the annotators chose, and 46 lose it: the annotators of these have *revorto*.
+corpora](latin-annotated-corpora.md), one word gains its first right analysis, four the
+lemma that the annotators chose, and 46 lose it: the annotators of these have *revorto*. Two
+others are Mount *Sion* read as the plant.
 
 ## What was left as it is
 
