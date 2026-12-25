@@ -200,7 +200,8 @@ main(void)
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
   assert(analysis_count(context,"a(napinw",
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
-  /* A name without its breathing has the readings of both (issue #298). */
+  /* A word in a vowel without its breathing has the readings of both (issue
+   * #298), even when it is found as it is. */
   {
     static const struct { const char *word; const char *lemma; } names[] = {
       { "*aqhnai", "*)aqh=nai" }, { "*odusseus", "*)odusseu/s" },
@@ -209,7 +210,9 @@ main(void)
       /* The breathing of a diphthong is on its second vowel. */
       { "*aiantos", "*ai)/as" }, { "*eurwphs", "*eu)rw/ph" },
       { "*uiou", "ui(o/s" }, { "*oi", "o(" },
-      { "*aidou", "*(/aidhs" }, { "rhtwr", "r(h/twr" }
+      { "*aidou", "*(/aidhs" }, { "rhtwr", "r(h/twr" },
+      { "en", "e)n" }, { "en", "ei)mi/" }, { "ws", "w(s" }, { "oi", "o(" },
+      { "hu+te", "h)u/te" }
     };
     size_t i;
 
@@ -217,6 +220,8 @@ main(void)
       assert(lemma_voice_count(context,names[i].word,
                                MORPHEUS_OPTION_IGNORE_ACCENTS,names[i].lemma,
                                MORPHEUS_VOICE_NONE) > 0);
+    /* What the search finds with and without a breathing is given once. */
+    assert(analysis_count(context,"estin",MORPHEUS_OPTION_IGNORE_ACCENTS) == 1);
     /* With its breathing, a name has the readings of that one alone. */
     assert(lemma_voice_count(context,"*)ellas",MORPHEUS_OPTION_IGNORE_ACCENTS,
                              "*(ella/s",MORPHEUS_VOICE_NONE) == 0);

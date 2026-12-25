@@ -46,14 +46,24 @@ check_word_once(char *string, PrntFlags prntflags)
   return(Gkword);
 }
 
-/* Whether the word begins with a diphthong, whose breathing is on its second
- * vowel. */
 static int
-starts_with_diphthong(const char *word)
+has_breath(const char *word)
 {
-  if(!word[0] || !word[1] || word[2] == DIAERESIS) return(0);
-  if(word[1] == 'i') return(strchr("aeou",word[0]) != NULL);
-  return(word[1] == 'u' && strchr("aeohw",word[0]) != NULL);
+  for(;*word;word++)
+    if(Is_breath(*word)) return(1);
+  return(0);
+}
+
+/*
+ * How many letters come before the breathing of a word in a vowel: two when it
+ * begins with a diphthong.
+ */
+static size_t
+breath_place(const char *word)
+{
+  const char *first=word[1] == 'i' ? "aeou" : word[1] == 'u' ? "aeohw" : "";
+
+  return(word[0] && strchr(first,word[0]) && word[2] != DIAERESIS ? 2 : 1);
 }
 
 #define MAX_BREATH_TRIES 4
@@ -62,43 +72,77 @@ starts_with_diphthong(const char *word)
  * The spellings to try for a Greek word without its breathing, which is
  * shorter than MAXWORDSIZE-1. A capital has it after the asterisk
  * (*)aqh=nai) or, in a diphthong, after the second vowel (*ai)/as): the data
- * write names in both ways, as *(/aidhs.
+ * write names in both ways, as *(/aidhs. ui- may be a diphthong, as in ui(o/s,
+ * or two vowels, as in u(i+ko/s; the data have hu)/te for h)u/+te.
  */
 static int
 breath_tries(const char *word, char tries[MAX_BREATH_TRIES][MAXWORDSIZE])
 {
   static const char breaths[]={ ')', '(' };
   const int capital=word[0] == '*';
+  const size_t place=breath_place(word+capital);
+  size_t places[2]={ 0, 0 };
   int count=0;
-  size_t i;
+  int i;
+  int j;
 
-  /* ui(o/s, where addbreath() has two vowels, as in u(i+ko/s. */
-  if(!strncmp(word,"ui",2) && starts_with_diphthong(word)) {
-    strcpy(tries[count],word);
-    cinsert('(',tries[count++]+2);
-  }
-  for(i=0;i<sizeof breaths;i++) {
-    strcpy(tries[count],word);
-    if(capital || word[0] == 'r') cinsert(breaths[i],tries[count]+1);
-    else addbreath(tries[count],breaths[i]);
-    count++;
-    if(capital && starts_with_diphthong(word+1)) {
+  if(capital || word[0] == 'r') places[0]=1;
+  else if(Is_vowel(word[0])) places[0]=place;
+  if(capital && place == 2) places[1]=3;
+  else if(!strncmp(word,"ui",2) && place == 2) places[1]=1;
+  else if(!strncmp(word,"hu+",3)) places[1]=2;
+  for(i=0;i<2;i++)
+    for(j=0;j<2 && (!j || places[j]);j++) {
       strcpy(tries[count],word);
-      cinsert(breaths[i],tries[count++]+3);
+      cinsert(breaths[i],tries[count++]+places[j]);
     }
-  }
   return(count);
 }
 
+static int
+same_but_breath(const char *one, const char *other)
+{
+  for(;;one++,other++) {
+    while(Is_breath(*one)) one++;
+    while(Is_breath(*other)) other++;
+    if(*one != *other) return(0);
+    if(!*one) return(1);
+  }
+}
+
+/* Whether two searches found the same reading, whatever breathing they had. */
+static int
+same_reading(gk_analysis *one, gk_analysis *other)
+{
+  return(!strcmp(lemma_of(one),lemma_of(other)) &&
+         eq_forminfo(forminfo_of(one),forminfo_of(other)) &&
+         dialect_of(one) == dialect_of(other) &&
+         geogregion_of(one) == geogregion_of(other) &&
+         stemtype_of(one) == stemtype_of(other) &&
+         !memcmp(morphflags_of(one),morphflags_of(other),
+                 MORPHFLAG_STORAGE_BYTES) &&
+         same_but_breath(workword_of(one),workword_of(other)) &&
+         same_but_breath(preverb_of(one),preverb_of(other)) &&
+         same_but_breath(aug1_of(one),aug1_of(other)) &&
+         same_but_breath(stem_of(one),stem_of(other)) &&
+         same_but_breath(suffix_of(one),suffix_of(other)) &&
+         same_but_breath(endstring_of(one),endstring_of(other)) &&
+         same_but_breath(crasis_of(one),crasis_of(other)));
+}
+
 /*
- * Add the readings of one word after those of another. Returns 0, with an
- * error recorded, when there is no memory for them.
+ * Add the readings of one word that another does not have after those of the
+ * latter. A reading that both have is that of the search with a breathing.
+ * Returns 0, with an error recorded, when there is no memory for them.
  */
 static int
 take_analyses(gk_word *word, gk_word *other)
 {
   const int kept=totanal_of(word);
   const int added=totanal_of(other);
+  int count=kept;
+  int i;
+  int j;
   gk_analysis *all;
 
   if(!added) return(1);
@@ -107,13 +151,23 @@ take_analyses(gk_word *word, gk_word *other)
     morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_NO_MEMORY);
     return(0);
   }
-  memcpy(all+kept,analysis_of(other),(size_t)added*sizeof *all);
   analysis_of(word)=all;
   anal_capacity_of(word)=kept+added;
-  set_totanal(word,kept+added);
+  for(i=0;i<added;i++) {
+    for(j=0;j<kept && !same_reading(all+j,analysis_of(other)+i);j++) ;
+    if(j == kept) all[count++]=analysis_of(other)[i];
+    else if(!has_breath(rawword_of(all+j))) all[j]=analysis_of(other)[i];
+  }
+  set_totanal(word,count);
   return(1);
 }
 
+/*
+ * With IGNORE_ACCENTS, a Greek word that is not found is searched again with
+ * each breathing. One in a vowel that has no breathing is so even when it is
+ * found, and has the readings of all these searches: en is a form of ei)mi/
+ * before it is e)n, and *ellas a form of e)llo/s before it is *(ella/s.
+ */
 gk_word *
 morpheus_check_word(char *string, PrntFlags prntflags)
 {
@@ -129,21 +183,16 @@ morpheus_check_word(char *string, PrntFlags prntflags)
   int all;
   int i;
 
-  if(!word || totanal_of(word) || cur_lang() == LATIN ||
-     !(prntflags & IGNORE_ACCENTS))
+  if(!word || cur_lang() == LATIN || !(prntflags & IGNORE_ACCENTS) ||
+     (totanal_of(word) && has_breath(string)))
     return(word);
 
   Xstrncpy(bare,string,sizeof bare);
-  /* addbreath() looks for the breathing's place in the first letters. */
+  /* The place of the breathing is looked for in the first letters. */
   stripmarks(bare);
   stripbreath(bare);
   if(is_blank(bare) || strlen(bare)+1 >= sizeof bare) return(word);
-  /*
-   * Ordinary words stop at the first breathing that is found. For a name in a
-   * vowel, that would be the wrong word too often: *ellas is a form of
-   * e)llo/s.
-   */
-  all=bare[0] == '*' && Is_vowel(bare[1]);
+  all=cur_lang() == GREEK && Is_vowel(bare[bare[0] == '*']);
   count=breath_tries(bare,tries);
   for(i=0;i<count && (all || !totanal_of(word));i++) {
     next=check_word_once(tries[i],prntflags);
