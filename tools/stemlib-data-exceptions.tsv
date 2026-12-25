@@ -4,10 +4,8 @@ greek	different	gener.index	*(/ernic :no:*(erni c_kos masc is_group | analysis -
 greek	different	gener.index	*(hlia/dhs :no:*(hliad hs_ou masc stem_acc is_group | analysis -group_name: *(hliad :*(hlia/dhs:hs_ou:masc:stem_acc	#286
 greek	different	gener.index	*(hraklei/dai :no:*(hraklei+d hs_ou masc stem_acc is_group | analysis -group_name: *(hrakleid *(hraklei+d:*(hraklei/dai:hs_ou:masc:stem_acc	#286
 greek	different	gener.index	*(hraklei/dhs :no:*(hraklei+d hs_ou masc stem_acc is_group | analysis -group_name: *(hrakleid *(hraklei+d:*(hraklei/dhs:hs_ou:masc:stem_acc	#286
-greek	different	gener.index	*(hsau=s :wd:*(hsau= irreg_decl3 gen nom sg pers_name | analysis -genitive -nominative: 2*(hsau *(hsau=:*(hsau=s:irreg_decl3:sg:pers_name	#289
 greek	different	gener.index	*(ippoke/ntauros :no:*(ippokentaur os_ou masc is_group | analysis -group_name: *(ippokentaur :*(ippoke/ntauros:os_ou:masc	#286
 greek	different	gener.index	*(omhriko/s :aj:*(omhrik os_h_on suff_acc is_group | analysis -group_name: *(omhrik :*(omhriko/s:os_h_on:suff_acc	#286
-greek	different	gener.index	*(raxh/l :wd:*(raxh/l irreg_decl3 fem nom gen dat sg pers_name | analysis -dative -genitive -nominative: 2*(raxhl *(raxh/l:*(raxh/l:irreg_decl3:fem:sg:pers_name	#289
 greek	different	gener.index	*(rwmai=os :aj:*(rwmai os_h_on stem_acc is_group | analysis -group_name: *(rwmai *(rwmai_:*(rwmai=os:os_h_on:stem_acc	#286
 greek	different	gener.index	*(ulofa/gos :no:*(ulofag os_ou masc stem_acc is_group | analysis -group_name: *(ulofag :*(ulofa/gos:os_ou:masc:stem_acc	#286
 greek	different	gener.index	*)/erws :no:*)erw s_tos masc pl is_group | analysis -group_name: *)erw :*)/erws:s_tos:masc:pl	#286
@@ -30,7 +28,6 @@ greek	different	gener.index	*)iwsh/f :wd:*)iwsh/f irreg_decl3 masc nom voc acc g
 greek	different	gener.index	*)olei=ai :aj:*)olei os_h_on stem_acc is_group | analysis -group_name: *)olei :*)olei=ai:os_h_on:stem_acc	#286
 greek	different	gener.index	*)osirei=os :no:*)osirei os_h_on stem_acc is_group | analysis -group_name: *)osirei :*)osirei=os:os_h_on:stem_acc	#286
 greek	different	gener.index	*)osiriako/s :aj:*)osiriak os_h_on suff_acc is_group | analysis -group_name: *)osiriak :*)osiriako/s:os_h_on:suff_acc	#286
-greek	different	gener.index	*)wrei/quia :no:*)wreiqui a_hs fem | analysis -feminine: *)wreiqui :*)wrei/quia:a_hs	#289
 greek	different	gener.index	*ai)/as :no:*ai) as_antos masc stem_acc dual is_group | analysis -group_name: *ai) :*ai)/as:as_antos:masc:dual:stem_acc	#286
 greek	different	gener.index	*ai)/as :no:*ai) as_antos masc stem_acc pl is_group | analysis -group_name: *ai) :*ai)/as:as_antos:masc:pl:stem_acc	#286
 greek	different	gener.index	*ai)gesteu/s :no:*ai)gest eus_ews masc suff_acc is_group | analysis -group_name: *ai)gest :*ai)gesteu/s:eus_ews:masc:suff_acc	#286
@@ -88,7 +85,6 @@ greek	different	gener.index	*persei/dhs :no:*pershiad hs_ou,masc,stem_acc epic i
 greek	different	gener.index	*plouti/s :no:*plout is_idos fem suff_acc is_group | analysis -group_name: *plout :*plouti/s:is_idos:fem:suff_acc	#286
 greek	different	gener.index	*pra/sinos :no:*prasin os_ou masc is_group | analysis -group_name: *prasin :*pra/sinos:os_ou:masc	#286
 greek	different	gener.index	*prose/lhnos :aj:*proselhn os_ou masc is_group | analysis -group_name: *proselhn :*prose/lhnos:os_ou:masc	#286
-greek	different	gener.index	*qeofanw/ :wd:*qeofanw= w_oos fem gen acc sg late | analysis -accusative -genitive: 2*qeofanw *qeofanw=:*qeofanw/:w_oos:fem:sg:late	#289
 greek	different	gener.index	*qespia/dhs :no:*qespiad hs_ou masc is_group | analysis -group_name: *qespiad :*qespia/dhs:hs_ou:masc	#286
 greek	different	gener.index	*quia/s :no:*quia s_dos fem stem_acc is_group | analysis -group_name: *quia :*quia/s:s_dos:fem:stem_acc	#286
 greek	different	gener.index	*sa/turos :no:*satu^r os_ou masc is_group | analysis -group_name: *satur :*sa/turos:os_ou:masc	#286
@@ -104,71 +100,7 @@ greek	different	gener.index	*trwglodu/ths :no:trwglodut hs_ou masc stem_acc is_g
 greek	different	gener.index	*tufwnei=os :aj:*tufwnei os_h_on stem_acc is_group | analysis -group_name: *tufwnei :*tufwnei=os:os_h_on:stem_acc	#286
 greek	different	gener.index	*yolo/hs :aj:*yolo hs_es is_group | analysis -group_name: *yolo :*yolo/hs:hs_es	#286
 greek	different	gener.index	*zhlwth/s :no:*zhlwt hs_ou suff_acc masc is_group | analysis -group_name: *zhlwt :*zhlwth/s:hs_ou:masc:suff_acc	#286
-greek	different	gener.index	-tre/fw :aj:tref hs_es reg_conj comp_only dissimilation | analysis -dissimilation: tref :tre/fw:hs_es:reg_conj:comp_only	#289
-greek	different	gener.index	a)/mpalos :no:a)m-pal os_ou masc apocope | analysis -apocope: a)mpal :a)/mpalos:os_ou:masc	#289
-greek	different	gener.index	a)/mpwtis :no:a)m-pwt is_ews fem apocope | analysis -apocope: a)mpwt :a)/mpwtis:is_ews:fem	#289
-greek	different	gener.index	a)/ntitos :aj:a)n-ti^t os_on poetic apocope | analysis -apocope: a)ntit :a)/ntitos:os_on:poetic	#289
-greek	different	gener.index	a)mbola/s :no:a)m-bola s_dos stem_acc fem apocope | analysis -apocope: a)mbola :a)mbola/s:s_dos:fem:stem_acc	#289
-greek	different	gener.index	a)na/ :wd:a)/g prep apocope epic | analysis -apocope: 2a)g a)/g:a)na/:prep:epic	#289
-greek	different	gener.index	a)na/ :wd:a)/m prep apocope epic | analysis -apocope: 2a)m a)/m:a)na/:prep:epic	#289
-greek	different	gener.index	a)na/dhma :no:a)n-dh ma_matos neut apocope | analysis -apocope: a)ndh :a)na/dhma:ma_matos:neut	#289
-greek	different	gener.index	a)na/krisis :no:a)g-kris is_ews fem poetic apocope | analysis -apocope: a)gkris :a)na/krisis:is_ews:fem:poetic	#289
-greek	different	gener.index	a)na/krousis :no:a)gkrous is_ews fem apocope | analysis -apocope: a)gkrous :a)na/krousis:is_ews:fem	#289
-greek	different	gener.index	a)na/miga :wd:a)/mmiga adverb apocope poetic | analysis -apocope: 2a)mmiga a)/mmiga:a)na/miga:adverb:poetic	#289
-greek	different	gener.index	a)na/pneuma :no:a)m-pneu ma_matos neut poetic apocope | analysis -apocope: a)mpneu :a)na/pneuma:ma_matos:neut:poetic	#289
-greek	different	gener.index	a)na/qema :no:a)n-qe ma_matos neut apocope poetic | analysis -apocope: a)nqe :a)na/qema:ma_matos:neut:poetic	#289
-greek	different	gener.index	a)nabato/s :aj:a)m-ba^t os_on epic apocope | analysis -apocope: a)mbat :a)nabato/s:os_on:epic	#289
-greek	different	gener.index	a)nabato/s :aj:a)m-ba^t os_on epic suff_acc apocope | analysis -apocope: a)mbat :a)nabato/s:os_on:epic:suff_acc	#289
-greek	different	gener.index	a)nabo/ama :no:a)m-boa_ ma_matos neut apocope | analysis -apocope: a)mboa a)mboa_:a)nabo/ama:ma_matos:neut	#289
-greek	different	gener.index	a)nabolh/ :no:a)m-bol h_hs suff_acc fem poetic apocope | analysis -apocope: a)mbol :a)nabolh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)nade/smh :no:a)n-de ma_matos neut poetic apocope | analysis -apocope: a)nde :a)nade/smh:ma_matos:neut:poetic	#289
-greek	different	gener.index	a)nafugh/ :no:a)m-fu^g h_hs suff_acc fem poetic apocope | analysis -apocope: a)mfug :a)nafugh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)napausth/rios :aj:a)mpausthri os_on ionic apocope | analysis -apocope: a)mpausthri :a)napausth/rios:os_on:ionic	#289
-greek	different	gener.index	a)napnoh/ :no:a)m-pno h_hs fem suff_acc apocope poetic | analysis -apocope: a)mpno :a)napnoh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)naptuxh/ :no:a)m-ptu^x h_hs suff_acc fem poetic apocope | analysis -apocope: a)mptux :a)naptuxh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)nasxeto/s :aj:a)n-sxet os_on suff_acc epic apocope | analysis -apocope: a)nsxet :a)nasxeto/s:os_on:epic:suff_acc	#289
-greek	different	gener.index	a)natolh/ :no:a)n-tol h_hs suff_acc fem poetic apocope | analysis -apocope: a)ntol :a)natolh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)natolh/ :no:a)n-toli h_hs suff_acc fem poetic apocope | analysis -apocope: a)ntoli :a)natolh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)nth/lios :aj:a)nt-hli os_on unasp_preverb | analysis -unasp_preverb: a)nthli :a)nth/lios:os_on	#289
-greek	different	gener.index	ai)gi/lwy :no:ai)gilo y_pos masc ant_acc gen dat acc | analysis -accusative -dative -genitive: ai)gilo :ai)gi/lwy:y_pos:masc:ant_acc	#289
-greek	different	gener.index	da/is :wd:da/i+ s_tos,fem,epic,apocope, dat sg *il. | analysis -apocope: 2dai da/i+:da/i+s:s_tos:fem:dat:sg:epic:*il.	#289
-greek	different	gener.index	da/is :wd:da/i+n s_tos,fem,epic,apocope, acc sg *call. | analysis -apocope: 2dain da/i+n:da/i+s:s_tos:fem:acc:sg:epic:*call.	#289
-greek	different	gener.index	ka/n :wd:ka/n prep apocope poetic | analysis -apocope: 2kan ka/n:ka/n:prep:poetic	#289
-greek	different	gener.index	kaqo/ti :wd:kato/ti adverb ionic unasp_preverb | analysis -unasp_preverb: 2katoti kato/ti:kaqo/ti:adverb:ionic	#289
-greek	different	gener.index	kata/ :wd:ka/d prep apocope poetic | analysis -apocope: 2kad ka/d:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/g prep apocope poetic | analysis -apocope: 2kag ka/g:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/k prep apocope poetic | analysis -apocope: 2kak ka/k:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/l prep apocope poetic | analysis -apocope: 2kal ka/l:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/m prep apocope poetic | analysis -apocope: 2kam ka/m:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/p prep apocope poetic | analysis -apocope: 2kap ka/p:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/r prep apocope poetic | analysis -apocope: 2kar ka/r:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/t prep apocope poetic | analysis -apocope: 2kat ka/t:kata/:prep:poetic	#289
-greek	different	gener.index	kato/ti :wd:kat-o/ti adverb ionic unasp_preverb | analysis -unasp_preverb: 2katoti kato/ti:kato/ti:adverb:ionic	#289
-greek	different	gener.index	kefalh/ :wd:kefalh=fin h_hs end:hfi epic | analysis +feminine +genitive: 2kefalhfin kefalh=fin:kefalh/:h_hs:fem:gen:epic	#289
-greek	different	gener.index	kefalh/ :wd:kefalh=fin h_hs end:h|fi epic | analysis +feminine +genitive: 2kefalhfin kefalh=fin:kefalh/:h_hs:fem:gen:epic	#289
 greek	different	gener.index	klai/w :aj:klaust os_on av_stem epic unaugmented | analysis -epic -unaugmented: klaust :klai/w:os_on:av_stem	#289
-greek	different	gener.index	o(/stis :wd:w(ntinou=n relative masc/fem/neut pl gen apocope bad late | analysis -apocope: 2w(ntinoun w(ntinou=n:o(/stis:relative:masc/fem/neut:gen:pl:late	#289
-greek	different	gener.index	para/basis :no:par-ba^si h_hs stem_acc fem poetic apocope | analysis -apocope: parbasi :para/basis:h_hs:fem:stem_acc:poetic	#289
-greek	different	gener.index	para/monos :aj:par-mon os_on apocope | analysis -apocope: parmon :para/monos:os_on	#289
-greek	different	gener.index	paraba/ths :no:par-bat hs_ou stem_acc masc apocope | analysis -apocope: parbat :paraba/ths:hs_ou:masc:stem_acc	#289
-greek	different	gener.index	parabato/s :aj:par-bat os_on suff_acc apocope | analysis -apocope: parbat :parabato/s:os_on:suff_acc	#289
-greek	different	gener.index	qri/c :wd:tri/xa c_xos fem acc sg dissimilation | analysis -dissimilation: 2trixa tri/xa:qri/c:c_xos:fem:acc:sg	#289
-greek	different	gener.index	qri/c :wd:tri/xas c_xos fem acc pl dissimilation | analysis -dissimilation: 2trixas tri/xas:qri/c:c_xos:fem:acc:pl	#289
-greek	different	gener.index	qri/c :wd:tri/xe c_xos fem nom/voc/acc dual dissimilation | analysis -dissimilation: 2trixe tri/xe:qri/c:c_xos:fem:nom/voc/acc:dual	#289
-greek	different	gener.index	qri/c :wd:tri/xes c_xos fem nom/voc pl dissimilation | analysis -dissimilation: 2trixes tri/xes:qri/c:c_xos:fem:nom/voc:pl	#289
-greek	different	gener.index	qri/c :wd:tri/xesi c_xos fem dat pl dissimilation poetic | analysis -dissimilation: 2trixesi tri/xesi:qri/c:c_xos:fem:dat:pl:poetic	#289
-greek	different	gener.index	qri/c :wd:tri/xesin c_xos fem dat pl dissimilation nu_movable poetic | analysis -dissimilation: 2trixesin tri/xesin:qri/c:c_xos:fem:dat:pl:nu_movable:poetic	#289
-greek	different	gener.index	qri/c :wd:tri/xessi c_xos fem dat pl epic aeolic dissimilation | analysis -dissimilation: 2trixessi tri/xessi:qri/c:c_xos:fem:dat:pl:epic:aeolic	#289
-greek	different	gener.index	qri/c :wd:tri/xessin c_xos fem dat pl epic aeolic dissimilation nu_movable | analysis -dissimilation: 2trixessin tri/xessin:qri/c:c_xos:fem:dat:pl:epic:aeolic:nu_movable	#289
-greek	different	gener.index	qri/c :wd:tri/xoii+n c_xos fem gen/dat dual epic dissimilation | analysis -dissimilation: 2trixoiin tri/xoii+n:qri/c:c_xos:fem:gen/dat:dual:epic	#289
-greek	different	gener.index	qri/c :wd:trixi/ c_xos fem dat sg dissimilation | analysis -dissimilation: 2trixi trixi/:qri/c:c_xos:fem:dat:sg	#289
-greek	different	gener.index	qri/c :wd:trixo/s c_xos fem gen sg dissimilation | analysis -dissimilation: 2trixos trixo/s:qri/c:c_xos:fem:gen:sg	#289
-greek	different	gener.index	qri/c :wd:trixoi=n c_xos fem gen/dat dual dissimilation | analysis -dissimilation: 2trixoin trixoi=n:qri/c:c_xos:fem:gen/dat:dual	#289
-greek	different	gener.index	qri/c :wd:trixw=n c_xos fem gen pl dissimilation | analysis -dissimilation: 2trixwn trixw=n:qri/c:c_xos:fem:gen:pl	#289
-greek	different	gener.index	sautou= :no:saut art_adj gen dat acc suff_acc | analysis -accusative -dative -genitive: saut :sautou=:art_adj:suff_acc	#289
-greek	different	gener.index	sautou= :no:se-aut art_adj gen dat acc suff_acc | analysis -accusative -dative -genitive: seaut :sautou=:art_adj:suff_acc	#289
-greek	different	gener.index	sautou= :no:se-wt art_adj gen dat acc suff_acc ionic | analysis -accusative -dative -genitive: sewt :sautou=:art_adj:ionic:suff_acc	#289
-greek	different	gener.index	toiou=tos :wd:toioutousi/ art_adj masc acc dat iota_intens | analysis -accusative -dative: 2toioutousi toioutousi/:toiou=tos:art_adj:masc:iota_intens	#289
 greek	different	nomind	kefal :kefalh/:h_hs:fem:epic:suff_acc | analysis +epic	#289
 greek	no-class	gener.index	*)ameinokle/os :no:*)ameino kleos_klehs masc suff_acc	accepted: *)ameinoklh=s has the forms (#277)
 greek	no-class	gener.index	*fru=nis :no:*fru_n is_ios masc pers_name	#287
@@ -206,7 +138,6 @@ greek	no-class	vbind	lex :le/xomai:reg_conj:mp	accepted: another record gives th
 greek	no-class	vbind	peran :perai/nw:late	accepted: the LSJ has no second aorist of this verb (#277)
 greek	no-class	vbind	plinq :plinqo/omai:ow_denom:mp	accepted: another record gives this lemma its forms (#277)
 greek	no-class	vbind	prof :profa/w:aw_denom	accepted: a derivation would give false readings (#277)
-greek	not-ascii	gener.index	ku/klios :aj:kukli os_on Εur.	#282
 greek	not-in-analysis	gener.index	-i)xnia/zw :aj:i)xniast os_on azw comp_only	#279
 greek	not-in-analysis	gener.index	-kli/nw :aj:kli^n hs_es inw comp_only	#279
 greek	not-in-analysis	gener.index	-komi/zw :aj:komi^d hs_es izw comp_only	#279
@@ -245,21 +176,16 @@ greek	unknown-label	gener.index	*plut.	#282
 greek	unknown-label	gener.index	*sappho	#282
 greek	unknown-label	gener.index	*t.	#282
 greek	unknown-label	gener.index	*theocr	#282
-greek	unknown-label	gener.index	1sg	#282
-greek	unknown-label	gener.index	2sg	#282
-greek	unknown-label	gener.index	3sg	#282
 greek	unknown-label	gener.index	Aesch.	#282
 greek	unknown-label	gener.index	Anth.	#282
 greek	unknown-label	gener.index	Apoll.	#282
 greek	unknown-label	gener.index	Ar.	#282
 greek	unknown-label	gener.index	Arist.	#282
-greek	unknown-label	gener.index	Attic	#282
 greek	unknown-label	gener.index	Boeotian	#282
 greek	unknown-label	gener.index	Com.	#282
 greek	unknown-label	gener.index	Cret.	#282
 greek	unknown-label	gener.index	Delph.	#282
 greek	unknown-label	gener.index	DiogL	#282
-greek	unknown-label	gener.index	Doric	#282
 greek	unknown-label	gener.index	Eur.	#282
 greek	unknown-label	gener.index	Hdt.	#282
 greek	unknown-label	gener.index	Hes.	#282
@@ -286,15 +212,12 @@ greek	unknown-label	gener.index	Thuc.	#282
 greek	unknown-label	gener.index	Xen.	#282
 greek	unknown-label	gener.index	a_as	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	adscript	#282
-greek	unknown-label	gener.index	aeoli	#282
 greek	unknown-label	gener.index	alcae.	#282
-greek	unknown-label	gener.index	amsc	#282
 greek	unknown-label	gener.index	anth	#282
 greek	unknown-label	gener.index	anth.	#282
 greek	unknown-label	gener.index	aor_2	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	arcadian	#282
 greek	unknown-label	gener.index	aristoph	#282
-greek	unknown-label	gener.index	augment	#282
 greek	unknown-label	gener.index	bad	#282
 greek	unknown-label	gener.index	barbarism	#282
 greek	unknown-label	gener.index	boeotian	#282
@@ -302,28 +225,20 @@ greek	unknown-label	gener.index	building_name	#282
 greek	unknown-label	gener.index	buildingname	#282
 greek	unknown-label	gener.index	cj	#282
 greek	unknown-label	gener.index	comic	#282
-greek	unknown-label	gener.index	compar	#282
 greek	unknown-label	gener.index	contract	#282
 greek	unknown-label	gener.index	cret	#282
 greek	unknown-label	gener.index	d	#282
-greek	unknown-label	gener.index	dimunitive	#282
 greek	unknown-label	gener.index	dus_pref	#282
 greek	unknown-label	gener.index	eas_eantos	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	error	#282
 greek	unknown-label	gener.index	etc.	#282
 greek	unknown-label	gener.index	ethnic	#282
-greek	unknown-label	gener.index	fem.	#282
 greek	unknown-label	gener.index	festival	#282
 greek	unknown-label	gener.index	gc_ggos	accepted: a class of records that are left as they are (#277)
-greek	unknown-label	gener.index	geog__name	#282
-greek	unknown-label	gener.index	geog_nae	#282
-greek	unknown-label	gener.index	geog_nameo	#282
-greek	unknown-label	gener.index	geogn_name	#282
 greek	unknown-label	gener.index	god_name	#282
 greek	unknown-label	gener.index	group	#282
 greek	unknown-label	gener.index	group_name	#282
 greek	unknown-label	gener.index	groupname	#282
-greek	unknown-label	gener.index	has	#282
 greek	unknown-label	gener.index	has_accent	#282
 greek	unknown-label	gener.index	has_redupl	#282
 greek	unknown-label	gener.index	hebr	#282
@@ -332,16 +247,11 @@ greek	unknown-label	gener.index	hom_hymn	#282
 greek	unknown-label	gener.index	hs_entos	#287
 greek	unknown-label	gener.index	hs_eous	accepted: a class of records that are left as they are (#277)
 greek	unknown-label	gener.index	i	#282
-greek	unknown-label	gener.index	imper	#282
-greek	unknown-label	gener.index	impf	#282
-greek	unknown-label	gener.index	ioni	#282
-greek	unknown-label	gener.index	irreg_sup	#282
 greek	unknown-label	gener.index	is_astro	#282
 greek	unknown-label	gener.index	is_building	#282
 greek	unknown-label	gener.index	is_constitution	#282
 greek	unknown-label	gener.index	is_epithet	#282
 greek	unknown-label	gener.index	is_ethnic	#282
-greek	unknown-label	gener.index	is_etnic	#282
 greek	unknown-label	gener.index	is_festival	#282
 greek	unknown-label	gener.index	is_god	#282
 greek	unknown-label	gener.index	is_ios	#287
@@ -356,8 +266,6 @@ greek	unknown-label	gener.index	language	#282
 greek	unknown-label	gener.index	late_attic	#282
 greek	unknown-label	gener.index	lesbian	#282
 greek	unknown-label	gener.index	lyric	#282
-greek	unknown-label	gener.index	mas	#282
-greek	unknown-label	gener.index	mas/fem/neut	#282
 greek	unknown-label	gener.index	medieval	#282
 greek	unknown-label	gener.index	mosch.	#282
 greek	unknown-label	gener.index	needs_accent	#282
@@ -369,33 +277,21 @@ greek	unknown-label	gener.index	other_rule	accepted: written by the source prepa
 greek	unknown-label	gener.index	pamphylian	#282
 greek	unknown-label	gener.index	pap	#282
 greek	unknown-label	gener.index	patron	#282
-greek	unknown-label	gener.index	perfp_vowel	#282
-greek	unknown-label	gener.index	pers_nameo	#282
 greek	unknown-label	gener.index	place	#282
 greek	unknown-label	gener.index	place_name	#282
 greek	unknown-label	gener.index	plato	#282
-greek	unknown-label	gener.index	ple	#282
-greek	unknown-label	gener.index	poet	#282
 greek	unknown-label	gener.index	pr	#282
 greek	unknown-label	gener.index	pt	#282
 greek	unknown-label	gener.index	rarely	#282
 greek	unknown-label	gener.index	rel	#282
 greek	unknown-label	gener.index	role_name	#282
 greek	unknown-label	gener.index	soph.	#282
-greek	unknown-label	gener.index	stem-acc	#282
-greek	unknown-label	gener.index	stem_ac	#282
-greek	unknown-label	gener.index	stem_accc	#282
-greek	unknown-label	gener.index	super	#282
-greek	unknown-label	gener.index	tem_acc	#282
 greek	unknown-label	gener.index	theocr.	#282
 greek	unknown-label	gener.index	thuc	#282
 greek	unknown-label	gener.index	title	#282
 greek	unknown-label	gener.index	tragic	#282
-greek	unknown-label	gener.index	uaugmented	#282
-greek	unknown-label	gener.index	unasp_prev	#282
 greek	unknown-label	gener.index	w	#282
 greek	unknown-label	gener.index	xrw|	#282
-greek	unknown-label	gener.index	Εur.	#282
 greek	whole-form	nomind	*makedonisti *makedonisti/:*makedonisti/:adverb	accepted: other entries give the forms (#278)
 greek	whole-form	nomind	*xaleb *xa/leb:*xa/lebos:indecl_noun:masc:sg:pers_name	accepted: other entries give the forms (#278)
 greek	whole-form	nomind	*xaleb :*xa/lebos:indecl_noun:masc:sg:pers_name	accepted: a form without its accent (#278)

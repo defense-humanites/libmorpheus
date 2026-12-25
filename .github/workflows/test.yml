@@ -146,7 +146,7 @@ jobs:
           test -d build/runtime-data-test/Greek
           test -f build/runtime-data-test/MORPHEUS-DATA.txt
           cmake -E sha256sum build/runtime-data-test/gener.index | \
-            grep -F '4e0df64c8ba5f4e94b30c6e554c5a6fa7bfc9c3a24d9b07641728b9497f2d181'
+            grep -F '276e11c69714fd6529a6c4d28caac472779f784773b5f4cc0a4f2f04ed46ecd0'
 
   release:
     if: >-
@@ -450,7 +450,7 @@ jobs:
             --output ../../../build/node-data-gener-acquired
           cmake -E sha256sum \
             ../../../build/node-data-gener-acquired/gener.index | \
-            grep -F '4e0df64c8ba5f4e94b30c6e554c5a6fa7bfc9c3a24d9b07641728b9497f2d181'
+            grep -F '276e11c69714fd6529a6c4d28caac472779f784773b5f4cc0a4f2f04ed46ecd0'
 
       - name: Test the data acquisition package
         working-directory: bindings/js/data
@@ -482,7 +482,7 @@ jobs:
             --output ../../../build/data-runtime-gener-acquired
           cmake -E sha256sum \
             ../../../build/data-runtime-gener-acquired/gener.index | \
-            grep -F '4e0df64c8ba5f4e94b30c6e554c5a6fa7bfc9c3a24d9b07641728b9497f2d181'
+            grep -F '276e11c69714fd6529a6c4d28caac472779f784773b5f4cc0a4f2f04ed46ecd0'
           node data.js --dataset perseids --languages lat --subset runtime \
             --with-gener --output ../../../build/data-runtime-latin-acquired
           cmake -E sha256sum \

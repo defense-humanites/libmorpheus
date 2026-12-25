@@ -25,6 +25,10 @@ the corpus.
   (ἀλάλυγξ), the compounds of παῖς (ἀγλαόπαις), the plural of Χόες, Βεθήλ, the singular
   of Ἀκτορίων, ἔσκυλκε… 36 lemmas have an analysis and a paradigm for the first time.
   The Greek generation index changes with them.
+- The same data have the labels that 163 Greek entries lacked, though their source gives
+  them (`lost-labels`, #280): genders (χαλκῆς, from χαλκεύς, is no longer feminine),
+  misspelled labels (ἠμπέσχε is a third person), `apocope` and `dissimilation`. λιπεῖν
+  is only a form of λείπω. Paradigms lose 1,884 wrong forms, such as ἀφηλικεστατώτατος.
 - From WebAssembly binding 0.7.1, `createMorpheus()` finds `morpheus.wasm` in the
   production build of a bundler that renames it, such as Vite. It asked for the
   former name, and failed with HTTP 404 unless `moduleUrl` was given. The build no

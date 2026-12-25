@@ -22,7 +22,7 @@ export const MORPHEUS_DATASETS = {
     // sources that they read beside the dataset, and of the files they write,
     // relative to the Greek stemlib.
     corrections: {
-      names: ["undeclared-classes", "compound-verbs", "mislabeled-records", "unread-entries"],
+      names: ["undeclared-classes", "compound-verbs", "mislabeled-records", "unread-entries", "lost-labels"],
       sourcePrefix: "stemlib/Greek/",
       targetPrefix: "Greek/",
       sources: {
@@ -37,16 +37,16 @@ export const MORPHEUS_DATASETS = {
       files: {
         "rule_files/stemtypes.table": "7f1263895e296a2edaa29e8a0ba9df113075fbfcbd7e057e3d51406abdc9b179",
         "endtables/indices/nendind": "9b1f9c317b050538d32636f2bb7ca4d0be1cd014d540903f501d01a95b02920d",
-        "steminds/nomind": "f530caeaf20351ae3f742addf58d15171727d99b4cd1794963f6c96d2b60d859",
+        "steminds/nomind": "7a931a98ccfe0f3bc2901150ca9bc6bf3a06463f76393b8e772a1f2e849d8e97",
         "endtables/out/as_a.out": "d8ec5205ba712ebe5057785c8329711494bb9aee72bd88dd78e5241ccf2843b2",
         "endtables/out/hs_h.out": "833f1ccb3ecc1662fc2b6d16a8fcb310f9ee3a31b5cef39d68c2de39fcaa0d79",
         "endtables/out/aCs_a.out": "35f4167f4f73d833d1b4d61c986c274613b8d6a9fe61674eb816a6cc1f94fc52",
         "endtables/out/i_iou.out": "f4eb4ee39da0c28fdaf379aff59825cc6c677ccfb56a10462de4343d5bf1f07a",
         "endtables/out/wCs_w.out": "e3579f5b77253ebfb772ebcbbe93b99ee033c322c83628cf33d5c1efab017558",
         "endtables/out/wn_nos_irr.out": "21c0d11576b88d17ce2f70dd66075f1d731313300c78e1f166beb26febd9a780",
-        "steminds/nomind.lindex": "21730d166c841453396f05cffcb41782013d87bd84c8f70ccfcb170ac72357cc",
-        "steminds/vbind": "f0657a5eefa38061d35d441a2b8b345da74037b77d45b1464a03f919c1a2fc4f",
-        "steminds/vbind.lindex": "b6da86cbbdd24d4c175dc7279026bfde8fc0325105a9d3a74b5edddb229316bb",
+        "steminds/nomind.lindex": "2696ed6990ed74d4ad2c9e7c754f84250d7e6171c5f53f62fee4e9c33b1201b4",
+        "steminds/vbind": "3ac6c76af7035fccd7ebda3499bf10bf4b7b0b2eefb3c2a82cba9ac28f671940",
+        "steminds/vbind.lindex": "09cb1fb652f0c1b1d636e12bf65f029f02418223eabb444951816b8be4a08393",
         "stemsrc/vbs.cmp.ml": "9c9c576c88e0ba0640fec9d609a5e33d2332767ae65aaf50300b69f80685ce07",
         "endtables/out/aor2_pass.out": "900bdc61a65d60d891aa956a641df7e4ba43b13f76aae5c26c1f991d2882491d",
         "derivs/indices/derivind": "f3f821d0a25ac10f7ef55c78ff94cc0bca4c06196171f21130b79ee51697c06c",
