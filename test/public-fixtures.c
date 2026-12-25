@@ -219,6 +219,24 @@ main(void)
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
   assert(analysis_count(context,"a(napinw",
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
+  /* Compounds that had no reading, or a wrong one (issues #296, #305). */
+  {
+    static const struct { const char *word, *lemma; } words[] = {
+      { "sugkaqupokri/nw", "su/n-kaqupokri/nomai" },
+      { "a)ntikaqupoba/llw", "a)nti/,kata/-u(poba/llw" },
+      { "a)mbh/seo", "a)nabai/nw" }, { "a)nh/usen", "a)nau/w" },
+      { "e)phu/thse", "e)paute/w" }, { "e)phu+/thse", "e)paute/w" }
+    };
+    size_t i;
+
+    for(i=0;i<sizeof words/sizeof words[0];i++)
+      assert(lemma_count(context,words[i].word,0,words[i].lemma) > 0);
+    /* Prose has no such apocope. */
+    assert(lemma_count(context,"a)mbh/seo",MORPHEUS_OPTION_DIALECT_PROSE,
+                       "a)nabai/nw") == 0);
+    /* kata- cannot give way to the preverb of another entry. */
+    assert(lemma_count(context,"proskakta/menai",0,"pro/s-ktei/nw") == 0);
+  }
   /* A word in a vowel without its breathing has the readings of both (issue
    * #298), even when it is found as it is. */
   {

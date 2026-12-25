@@ -45,6 +45,14 @@ the corpus.
 
 ### Fixed
 
+- Greek compounds that had no reading are found (#296, #305): those of three preverbs,
+  the last of them rough, `sugkaqupokri/nw`, where the engine expected `sugkatupokri/nw`;
+  whole forms after a preverb in apocope, `a)mba=te`, unless prose is asked for; and the
+  verbs in ἀϋ-, `a)nh/usen`, `e)phu/thse`. `proskakta/menai` is no longer a form of
+  προσκτείνω. These forms are rare: of the 1,228,287 words of the Greek treebanks, 5
+  change, and none loses a lemma.
+- Generation spells these compounds in the same way, and puts the augment on a third
+  preverb: `suneph/nestan` of συνεπανίστημι, which has 408 new forms.
 - When the entries of one stem are too long to be joined, analysis fails with
   `MORPHEUS_INTERNAL_ERROR`. It left out those that did not fit, and their readings,
   without an error. The scansion of a text that has such a word fails too. The published

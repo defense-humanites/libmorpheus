@@ -552,6 +552,9 @@ static
 void comp_preverb(char *pb, int unasp, MorphFlags *oddpb)
 {
 	char *s;
+	char *next;
+	char joined[MAXWORDSIZE];
+	char rest[MAXWORDSIZE];
 	int together = 0;
 	gk_string  Gstr;
 	int added_aug = 0;
@@ -585,8 +588,22 @@ void comp_preverb(char *pb, int unasp, MorphFlags *oddpb)
 /*
 			rstprevb(s,pb,morphflags_of(&Gstr));
 */
-			restore_preverb(s,pb,&Gstr,++together);
-			Xstrncpy(pb,s,MAXWORDSIZE);
+			/*
+			 * Join the next preverb alone: with those after it,
+			 * the breathing by which it takes them in its turn
+			 * would be lost (su/n,kata/,u(po/: sugkaqup-).
+			 */
+			next = strchr(s,',');
+			Xstrncpy(rest,next ? next : "",MAXWORDSIZE);
+			if( next ) *next = 0;
+			Xstrncpy(joined,s,MAXWORDSIZE);
+			restore_preverb(joined,pb,&Gstr,++together);
+			if( !Xstrncat(joined,rest,sizeof joined) ) {
+				morpheus_runtime_error_record(
+					MORPHEUS_RUNTIME_ERROR_INTERNAL);
+				return;
+			}
+			Xstrncpy(pb,joined,MAXWORDSIZE);
 
 			s = pb;
 

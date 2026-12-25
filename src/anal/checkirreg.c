@@ -98,7 +98,8 @@ int try_irregvb(gk_word *Gkword)
 	}
 	
 	if( has_morphflag(morphflags_of(prvb_gstr_of(&Workword)), APOCOPE )) {
-		if( AndDialect(dialect_of(&Workword),(Dialect)(PROSE)) > 0 )
+		/* Only when prose is asked for: no dialect at all is any. */
+		if( dialect_of(&Workword) & PROSE )
 			goto finish;
 	}
 /*
@@ -297,7 +298,8 @@ int CheckIrregForm(gk_word *Gkword, char *stem, char *stemkeys)
 	set_stem(&StemForms,stem);
 
 	if( * prevb ) {
-		pbptr =is_substring(stemkeys,"pb:");
+		/* A blank has taken the place of the colon of "pb:". */
+		pbptr =is_substring("pb",stemkeys);
 		if( pbptr == NULL )  {
 			char merged[LONGSTRING];
 			if (!Xstrncpy(merged,stemkeys,sizeof merged) ||
