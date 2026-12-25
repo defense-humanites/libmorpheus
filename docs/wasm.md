@@ -135,8 +135,8 @@ above in the `emscripten/emsdk:4.0.15` container and uploads `morpheus.mjs`,
 
 The module validates the same required files as the native library when a
 context is opened (`rule_files/*.table`, `steminds/{nomind,vbind}{,.lindex}`,
-`endtables/indices/{nendind,vbendind}`, `derivs/indices/derivind`, and
-`stemsrc/vbs.cmp.ml`, plus `rule_files/ppasslist.table` for Greek) and then reads
+`endtables/indices/{nendind,vbendind}`, `derivs/indices/derivind`,
+`stemsrc/vbs.cmp.ml` except for Italian, plus `rule_files/ppasslist.table` for Greek) and then reads
 lazily, by stem class and analysis path, `endtables/out/*.out`, plus the index for
 generation, `gener.index` at the stemlib root for Greek and in `Latin/` for Latin.
 A missing lazy file surfaces as an internal error on the forms that need it.

@@ -72,9 +72,7 @@ export async function greekRuntimeFiles(stemlibPath) {
   );
   await listDirectory("endtables/indices");
   await listDirectory("endtables/out");
-  paths.push("derivs/indices/derivind");
-  // Not every stemlib ships the list of compound verbs.
-  if (await exists(`${directory}/stemsrc/vbs.cmp.ml`)) paths.push("stemsrc/vbs.cmp.ml");
+  paths.push("derivs/indices/derivind", "stemsrc/vbs.cmp.ml");
   const files = paths.map((path) => `Greek/${path}`);
   // Analysis-only stemlibs have no generation index.
   if (await exists(`${stemlibPath}/gener.index`)) files.push("gener.index");

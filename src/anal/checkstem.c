@@ -218,12 +218,7 @@ comstemtypes(char *stem, char *stemkeys, char *endkeys)
 			        tmp,cstemtype,sizeof tmp) ||
 			    !morpheus_runtime_string_append(tmp,":",sizeof tmp) ||
 			    (*stembuf && !morpheus_runtime_string_append(
-			        tmp,stembuf,sizeof tmp))) {
-				/* The entries that do not fit would be lost. */
-				morpheus_runtime_error_record(
-					MORPHEUS_RUNTIME_ERROR_INTERNAL);
-				return(0);
-			}
+			        tmp,stembuf,sizeof tmp))) return(0);
 		}
 		while(! isspace((unsigned char)*s) && *s ) s++;
 		while( isspace((unsigned char)*s) ) s++;

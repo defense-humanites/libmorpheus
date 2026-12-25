@@ -3,7 +3,10 @@
 /* The fields and the entries of a stem index, those too long for their buffer. */
 
 #include <assert.h>
+#include <errno.h>
+#include <stdio.h>
 #include <string.h>
+#include <sys/stat.h>
 
 #include <gkstring.h>
 #include <endtags.h>
@@ -13,6 +16,7 @@
 #include "../src/anal/checkstem.proto.h"
 #include "../src/anal/checkstring.proto.h"
 #include "../src/gkends/endindex.proto.h"
+#include "../src/morphlib/retrentry.proto.h"
 #include "../src/morphlib/runtime_context.h"
 #include "../src/morphlib/runtime_context_internal.h"
 
@@ -92,6 +96,35 @@ check_long_line(size_t length, morpheus_runtime_error expected)
 	morpheus_runtime_context_clear_error(morpheus_runtime_context_current());
 }
 
+/* The same in a stem index, which is read from its file. */
+static void
+check_long_index_line(size_t length, morpheus_runtime_error expected)
+{
+	/* A context keeps an index open: each length has its own. */
+	char name[40];
+	char path[60];
+	char stem[] = "a";
+	char keys[LONGSTRING];
+	FILE *file;
+	size_t i;
+
+	snprintf(name,sizeof name,"stem-fields-%zu",length);
+	snprintf(path,sizeof path,"Greek/%s",name);
+	assert(mkdir("Greek",0777) == 0 || errno == EEXIST);
+	file = fopen(path,"w");
+	assert(file);
+	fputs("a ",file);
+	for (i = 0; i < length; i++) fputc('k',file);
+	fputc('\n',file);
+	assert(fclose(file) == 0);
+	morpheus_runtime_context_current()->language = GREEK;
+	assert(ChckFullIndex(stem,keys,name,0,strncmp));
+	assert(morpheus_runtime_context_error(morpheus_runtime_context_current()) ==
+	       expected);
+	morpheus_runtime_context_clear_error(morpheus_runtime_context_current());
+	assert(remove(path) == 0);
+}
+
 /* A word of which the normalization leaves nothing is not read past its end. */
 static void
 check_empty_word(void)
@@ -109,6 +142,7 @@ main(void)
 {
 	morpheus_runtime_context *context = morpheus_runtime_context_create();
 	morpheus_runtime_context *previous;
+	char root[] = ".";
 	size_t length;
 
 	assert(context);
@@ -124,6 +158,10 @@ main(void)
 	check_joined_entries(70,0);
 	check_long_line(LONGSTRING - 1,MORPHEUS_RUNTIME_ERROR_NONE);
 	check_long_line(LONGSTRING,MORPHEUS_RUNTIME_ERROR_INTERNAL);
+	context->stemlib_path = root;
+	check_long_index_line(LONGSTRING - 1,MORPHEUS_RUNTIME_ERROR_NONE);
+	check_long_index_line(LONGSTRING,MORPHEUS_RUNTIME_ERROR_INTERNAL);
+	context->stemlib_path = NULL;
 	check_empty_word();
 	morpheus_runtime_context_activate(previous);
 	morpheus_runtime_context_destroy(context);

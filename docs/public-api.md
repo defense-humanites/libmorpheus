@@ -52,7 +52,7 @@ requires another ABI review.
 | `MORPHEUS_NO_MEMORY` | Allocation failed. |
 | `MORPHEUS_INPUT_TOO_LONG` | Input or constructed stemlib path exceeds capacity. |
 | `MORPHEUS_OUT_OF_RANGE` | Result index is invalid. |
-| `MORPHEUS_INTERNAL_ERROR` | Internal state or arithmetic failure, or more entries for one stem than the engine can join (changed data only). |
+| `MORPHEUS_INTERNAL_ERROR` | Internal state or arithmetic failure, or more entries for one stem than the engine can join (changed data only). A word that gives it in a text makes the scansion of the whole text fail. |
 | `MORPHEUS_BUFFER_TOO_SMALL` | Caller storage is too small. |
 | `MORPHEUS_STEMLIB_ERROR` | Required language data is absent, unreadable, or empty. |
 | `MORPHEUS_RESULT_LIMIT_EXCEEDED` | A generation request matched more records than its configured limit. |

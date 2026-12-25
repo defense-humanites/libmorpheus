@@ -107,12 +107,12 @@ export const REQUIRED_STEMLIB_FILES = Object.freeze({
     "steminds/nomind.lindex",
     "steminds/vbind",
     "steminds/vbind.lindex",
-    "stemsrc/vbs.cmp.ml",
     "endtables/indices/nendind",
     "endtables/indices/vbendind",
     "derivs/indices/derivind",
   ]),
-  greek: Object.freeze(["rule_files/ppasslist.table"]),
+  greek: Object.freeze(["stemsrc/vbs.cmp.ml", "rule_files/ppasslist.table"]),
+  latin: Object.freeze(["stemsrc/vbs.cmp.ml"]),
 });
 
 /** Directory name of each language inside a stemlib root. */
@@ -896,6 +896,7 @@ export class Morpheus {
     if (!directory) throw new RangeError(`unknown language: ${language}`);
     const files = [...REQUIRED_STEMLIB_FILES.common];
     if (language === MorpheusLanguage.Greek) files.push(...REQUIRED_STEMLIB_FILES.greek);
+    if (language === MorpheusLanguage.Latin) files.push(...REQUIRED_STEMLIB_FILES.latin);
     return files.map((file) => `${directory}/${file}`);
   }
 

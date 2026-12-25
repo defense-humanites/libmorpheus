@@ -11,10 +11,11 @@ the corpus.
 
 ### Changed
 
-- **A stem library without `stemsrc/vbs.cmp.ml`, the list of compound verbs, is refused
-  when the context opens**, with `MORPHEUS_STEMLIB_ERROR`. It opened, and the first
-  compound failed with `MORPHEUS_INTERNAL_ERROR` (#290). `Morpheus.requiredFiles()` of the
-  WebAssembly binding lists the file. The data that the packages acquire have it.
+- **A Greek or Latin stem library without `stemsrc/vbs.cmp.ml`, the list of compound
+  verbs, is refused when the context opens**, with `MORPHEUS_STEMLIB_ERROR`. It opened,
+  and the first compound failed with `MORPHEUS_INTERNAL_ERROR` (#290).
+  `Morpheus.requiredFiles()` of the WebAssembly binding lists the file. The data that the
+  packages acquire have it.
 - WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
   bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
@@ -26,8 +27,8 @@ the corpus.
 
 - When the entries of one stem are too long to be joined, analysis fails with
   `MORPHEUS_INTERNAL_ERROR`. It left out those that did not fit, and their readings,
-  without an error. The published data do not reach this limit, which concerns those who
-  add entries (#299).
+  without an error. The scansion of a text that has such a word fails too. The published
+  data do not reach this limit, which concerns those who add entries (#299).
 - Analyzing in Latin a word of which nothing is left, such as `+`, no longer reads memory
   that was never written (#294). Nor does generation read past an ending that is
   shorter than what a record asks for (#302). No result changes.

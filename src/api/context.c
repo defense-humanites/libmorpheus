@@ -92,7 +92,6 @@ static morpheus_status validate_stemlib(const char *root, int language)
     NOMINDEX ".lindex",
     VBINDEX,
     VBINDEX ".lindex",
-    CMPVBLIST,
     NENDLIST,
     VENDLIST,
     DERENDLIST
@@ -104,6 +103,13 @@ static morpheus_status validate_stemlib(const char *root, int language)
   for(i=0;i<sizeof required_files/sizeof required_files[0];i++) {
     morpheus_status status=morpheus_validate_stemlib_file(
         root,directory,required_files[i]);
+    if(status != MORPHEUS_OK) return(status);
+  }
+  /* Analysis fails on the first compound without it. No package acquires
+   * Italian data: they still open without the list. */
+  if(language != ITALIAN) {
+    morpheus_status status=morpheus_validate_stemlib_file(
+        root,directory,CMPVBLIST);
     if(status != MORPHEUS_OK) return(status);
   }
   if(language == GREEK)
