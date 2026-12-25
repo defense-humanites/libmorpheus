@@ -146,7 +146,7 @@ static void check_rules(morpheus_context *greek, morpheus_context *latin)
   };
   static const char *const in_latin[][2]={
     {"maior","-u"},{"cuius","-u"},{"tenuia","uuuu"},{"bijugis","uu?"},
-    {"uua","?u"},{"uulnus","-u"},{"seruata","--?"},{"siluae","--"},
+    {"uua","-?"},{"uulnus","-u"},{"seruata","--?"},{"siluae","--"},
     {"uoluit","uuu"},{"iam","u"},{"Iulus","u-u"},{"Iuppiter","-uu"},
     {"Iovis","u?"},{"Ioue","uu"},
     {"obicit","-?u"},{"abluo","-u-"},{"oblitus","--u"},{"abrumpo","---"},

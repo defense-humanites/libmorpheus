@@ -227,6 +227,10 @@ int checkcrasis(gk_word *Gkword)
 	if( cur_lang() == LATIN )
 	{
 		Xstrncpy(saveword, string, MAXWORDSIZE);
+		/* NOSSE is not nosse when the case counts. */
+		if (prntflags_of(Gkword) & STRICT_CASE)
+			for (i = 0; string[i]; i++)
+				if (isupper((unsigned char)string[i])) return(0);
 		for (i = 0; i < MAXWORDSIZE;  i ++)
 		{
 			if (string[i] == 0)

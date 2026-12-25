@@ -15,28 +15,45 @@ int main(void)
     /* Nonzero tail makes a missing moved terminator fail deterministically. */
     memset(word,'!',sizeof word);
     strcpy(word,inputs[i]);
-    assert(morpheus_latin_expand_ex(word,sizeof word));
+    assert(morpheus_latin_expand_ex(word,sizeof word,0));
     assert(!strcmp(word,expected[i]));
     assert(word[strlen(expected[i])+1] == '!');
   }
   for (i = 0; i < sizeof unchanged/sizeof unchanged[0]; ++i) {
     strcpy(word,unchanged[i]);
-    assert(!morpheus_latin_expand_ex(word,sizeof word));
+    assert(!morpheus_latin_expand_ex(word,sizeof word,0));
     assert(!strcmp(word,unchanged[i]));
   }
   {
     char fits[6] = "exta";
     char full[5] = "exta";
     char unterminated[4] = { 'e','x','t','a' };
-    assert(morpheus_latin_expand_ex(fits,sizeof fits));
+    assert(morpheus_latin_expand_ex(fits,sizeof fits,0));
     assert(!strcmp(fits,"exsta"));
-    assert(!morpheus_latin_expand_ex(full,sizeof full));
+    assert(!morpheus_latin_expand_ex(full,sizeof full,0));
     assert(!strcmp(full,"exta"));
-    assert(!morpheus_latin_expand_ex(unterminated,sizeof unterminated));
+    assert(!morpheus_latin_expand_ex(unterminated,sizeof unterminated,0));
     assert(!memcmp(unterminated,"exta",sizeof unterminated));
   }
-  assert(!morpheus_latin_expand_ex(NULL,sizeof word));
-  assert(!morpheus_latin_expand_ex(word,0));
+  strcpy(word,"exulto");
+  assert(!morpheus_latin_expand_ex(word,sizeof word,0));
+  assert(morpheus_latin_expand_ex(word,sizeof word,1));
+  assert(!strcmp(word,"exsulto"));
+  {
+    static const struct { const char *u, *v; int changes; } inner[] = {
+      { "ceruical", "cervical", 1 }, { "uua", "uva", 1 },
+      { "animaduersuum", "animadversuum", 1 }, { "aqua", "aqua", 0 },
+      { "uenio", "uenio", 0 }, { "seruaui", "servavi", 2 }, { "u", "u", 0 },
+      { "uu", "uu", 0 }, { "", "", 0 }
+    };
+    for (i = 0; i < sizeof inner/sizeof inner[0]; ++i) {
+      strcpy(word,inner[i].u);
+      assert(morpheus_latin_inner_u_to_v(word) == inner[i].changes);
+      assert(!strcmp(word,inner[i].v));
+    }
+  }
+  assert(!morpheus_latin_expand_ex(NULL,sizeof word,0));
+  assert(!morpheus_latin_expand_ex(word,0,0));
   {
     const char final_i[2] = { 'i','\0' };
     const char poisoned_final_i[3] = { 'i','\0','!' };

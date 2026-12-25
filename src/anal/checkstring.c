@@ -287,7 +287,14 @@ void end_phrase(gk_word * checkw,gk_word * Gkword)
 void checkstring1(gk_word *Gkword)
 {
 
-	if( workword_of(Gkword)[0] == '\'' ) { /* check for prodelision */
+	if( workword_of(Gkword)[0] == '\'' && cur_lang() == LATIN ) {
+		/* An opening quotation mark: Greek aphaeresis put e) here. */
+		char unquoted[MAXWORDSIZE];
+
+		Xstrncpy(unquoted,workword_of(Gkword)+1,MAXWORDSIZE);
+		set_workword(Gkword,unquoted);
+		checkstring2(Gkword);
+	} else if( workword_of(Gkword)[0] == '\'' ) { /* check for prodelision */
 		char savework[MAXWORDSIZE];
 		int n = 0;
 		
@@ -1071,6 +1078,17 @@ static int check_spellings(gk_word *Gkword, int first_j, int changed, int nested
       }
     }
     Xstrcpy(workword,saveword);
+    /* u2v() leaves the u of ceruical, and that of uua. */
+    if( !nested && !totanal_of(Gkword) &&
+	morpheus_latin_inner_u_to_v(workword) ) {
+      set_workword(Gkword,workword);
+      rval = check_spellings(Gkword,first_j,changed,1);
+      if( rval ) {
+	set_workword(Gkword,saveword);
+	return(rval);
+      }
+    }
+    Xstrcpy(workword,saveword);
   }
   /* If we're out of ideas in Italian, turn all u's to v's. */
   else if ( (cur_lang() == ITALIAN) && !totanal_of(Gkword)) {
@@ -1154,10 +1172,12 @@ static int check_spellings(gk_word *Gkword, int first_j, int changed, int nested
    try putting in an 's' */
   if (cur_lang() == LATIN)
   {
-    if (strncmp(workword_of(Gkword), "ex", 2) == 0)
+    /* The word itself, not the last spelling tried, whose i may be a j. */
+    if (strncmp(saveword, "ex", 2) == 0)
     {
-      Xstrcpy(workword, workword_of(Gkword));
-      if (morpheus_latin_expand_ex(workword,sizeof workword))
+      Xstrcpy(workword, saveword);
+      if (morpheus_latin_expand_ex(workword,sizeof workword,
+                                   !totanal_of(Gkword)))
       {
 	  set_workword(Gkword, workword);
 	  rval = check_spellings(Gkword,first_j,changed,1);
