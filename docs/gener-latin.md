@@ -48,7 +48,7 @@ them: the preparer skips them.
 | 69 | The class of 63 other records (*Antagoras*, *Adiatorix*, *progener*), `:wd:` for four whole forms (*nostras*, *sion*), and two records with a stray word. | [`latin-unread-entries`](analysis-data-corrections.md#latin-unread-entries), and the headword of the others. |
 | 5 | *Herbesus* takes its headword, and *Arista.rete* loses its point. `L.junius` and `Sex.aurelius` are left out: *Iunius* and *Aurelius* have their own records. | The same. |
 | 23 | The gender of *compos*, *lis*, *cancer*…, and misspelled labels: `poet`, `syncop`, `fut perf`. | [`latin-lost-labels`](analysis-data-corrections.md#latin-lost-labels). |
-| 6 | *Academicus*, *Cyclops*, *Epicureus*, and *Quiris* have their singular again, and the adjectives *Stoicus* and *Vestalis* their other genders: the label `is_group` only gave the plural. | The rule of the [Greek patches](gener-data-patches.md#current-patches). |
+| 6 | *Academicus*, *Cyclops*, *Epicureus*, and *Quiris* now have their singular, and the adjectives *Stoicus* and *Vestalis* their other genders: the label `is_group` only gave the plural. | The rule of the [Greek patches](gener-data-patches.md#current-patches). |
 | 131 | The labels of *fero*, *fio*, *inquam*, and *ite*; *animal* and the other neuters in -*al* and -*ar*; the compounds of *eo*; *vis*, *pes*, *os*, *idem*, *uter*; *natus*; the names with an HTML entity; the words that only false compounds named. | [`latin-wrong-records`](analysis-data-corrections.md#latin-wrong-records). |
 
 ## The preparation
