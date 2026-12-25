@@ -241,13 +241,13 @@ def synthetic_dataset(files: dict[str, bytes], license_text: bytes, name: str = 
 
 
 DATA_FILES = {
-    "Greek/rule_files/ending": b"ending",
+    "Greek/rule_files/ending.table": b"ending",
     "Greek/steminds/nomind": b"nomind",
     "Greek/steminds/nomind.lindex": b"lindex",
     "Greek/endtables/out/os_ou.out": b"table",
     "Greek/derivs/indices/derivind": b"deriv",
     "Greek/stemsrc/nom01": b"source",
-    "Latin/rule_files/ending": b"latin ending",
+    "Latin/rule_files/ending.table": b"latin ending",
     "Latin/stemsrc/vbs.cmp.ml": b"compounds",
     "Latin/stemsrc/ls.nom": b"lexicon",
 }
@@ -291,7 +291,7 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         )
         written = sorted(str(path.relative_to(output)) for path in output.rglob("*") if path.is_file())
         self.assertEqual(written, [
-            "Latin/rule_files/ending", "Latin/stemsrc/vbs.cmp.ml",
+            "Latin/rule_files/ending.table", "Latin/stemsrc/vbs.cmp.ml",
             "MORPHEUS-DATA.json", "UPSTREAM-LICENSE", "stemlib-manifest.json",
         ])
         self.assertEqual(receipt["languages"], ["lat"])
@@ -299,7 +299,7 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         manifest = json.loads((output / "stemlib-manifest.json").read_text())
         self.assertEqual(manifest["schema"], 1)
         self.assertIsNone(manifest["corrections"])
-        self.assertEqual([entry["path"] for entry in manifest["files"]], ["Latin/rule_files/ending", "Latin/stemsrc/vbs.cmp.ml"])
+        self.assertEqual([entry["path"] for entry in manifest["files"]], ["Latin/rule_files/ending.table", "Latin/stemsrc/vbs.cmp.ml"])
         self.assertEqual(manifest["files"][1]["sha256"], sha256(b"compounds"))
 
     def test_full_subset_keeps_only_the_selected_languages(self) -> None:
@@ -307,7 +307,7 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         receipt = acquire_data("synthetic", output, languages=["lat"], fetch=self.fetch, datasets=self.datasets)
         written = sorted(path.relative_to(output).as_posix() for path in output.rglob("*") if path.is_file())
         self.assertEqual(written, [
-            "Latin/rule_files/ending", "Latin/stemsrc/ls.nom", "Latin/stemsrc/vbs.cmp.ml",
+            "Latin/rule_files/ending.table", "Latin/stemsrc/ls.nom", "Latin/stemsrc/vbs.cmp.ml",
             "MORPHEUS-DATA.json", "UPSTREAM-LICENSE",
         ])
         self.assertEqual(receipt["languages"], ["lat"])
@@ -319,8 +319,8 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertFalse(is_language_file("Greek/stemsrc/nom01", ["lat"]))
 
     def test_rejects_a_tampered_tree_and_rolls_back(self) -> None:
-        tampered, _ = synthetic_dataset({**DATA_FILES, "Greek/rule_files/ending": b"changed"}, b"MIT-like license\n")
-        _, compressed = synthetic_dataset({**DATA_FILES, "Greek/rule_files/ending": b"changed"}, b"MIT-like license\n")
+        tampered, _ = synthetic_dataset({**DATA_FILES, "Greek/rule_files/ending.table": b"changed"}, b"MIT-like license\n")
+        _, compressed = synthetic_dataset({**DATA_FILES, "Greek/rule_files/ending.table": b"changed"}, b"MIT-like license\n")
         fetch = Fetcher({self.definition.archive_url: Response(200, compressed)})
         output = self.parent / "data"
         with self.assertRaisesRegex(AcquisitionError, "digest mismatch"):
@@ -376,10 +376,14 @@ class DataAcquisitionTest(TemporaryDirectoryTest):
         self.assertFalse(is_runtime_file("Latin/gener.index", ["grc"]))
         self.assertFalse(is_runtime_file("Greek/gener.index", ["grc"]))
         self.assertFalse(is_runtime_file("Greek/stemsrc/nom01", ["grc"]))
-        self.assertFalse(is_runtime_file("Latin/rule_files/ending", ["grc"]))
+        # Files of the published data that no function of the library opens.
+        for path in ("Greek/stemsrc/lemlist", "Greek/rule_files/raw_prev.bak", "Greek/rule_files/conseuph.old",
+                     "Greek/rule_files/vowcontr.old", "Latin/rule_files/rawprev.src", "Latin/rule_files/viprevb"):
+            self.assertFalse(is_runtime_file(path, ["grc", "lat"]), path)
+        self.assertFalse(is_runtime_file("Latin/rule_files/ending.table", ["grc"]))
         self.assertEqual(
             list(select_files(DATA_FILES, "runtime", ("grc",))),
-            ["Greek/rule_files/ending", "Greek/steminds/nomind", "Greek/steminds/nomind.lindex",
+            ["Greek/rule_files/ending.table", "Greek/steminds/nomind", "Greek/steminds/nomind.lindex",
              "Greek/endtables/out/os_ou.out", "Greek/derivs/indices/derivind"],
         )
         with self.assertRaisesRegex(ValueError, "unsupported subset"):

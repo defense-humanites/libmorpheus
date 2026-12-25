@@ -295,12 +295,12 @@ GENERATION_INDICES: MappingProxyType[str, tuple[str, str]] = MappingProxyType({
 # The subset of a stemlib that the libmorpheus runtime reads: what open()
 # validates (the rule tables, the stem indices and their pre-index sidecars,
 # the ending and derivation indices) plus what analysis and generation read
-# lazily (the ending tables by stem class, the compound verb list, the
-# dictionary entries, and the generation indices).
+# lazily (the ending tables by stem class, the compound verb list, and the
+# generation indices).
 _RUNTIME_FILE = re.compile(
-    r"^(?:rule_files/[^/]+|steminds/(?:nomind|vbind)(?:\.lindex)?"
+    r"^(?:rule_files/[^/]+\.table|steminds/(?:nomind|vbind)(?:\.lindex)?"
     r"|endtables/(?:indices|out)/[^/]+|derivs/indices/derivind"
-    r"|stemsrc/(?:vbs\.cmp\.ml|lemlist))$"
+    r"|stemsrc/vbs\.cmp\.ml)$"
 )
 
 

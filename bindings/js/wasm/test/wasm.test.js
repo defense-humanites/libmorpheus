@@ -358,7 +358,7 @@ test("in-memory stemlib written from host bytes", async () => {
   const entries = listFiles(latinDirectory)
     .filter((path) =>
       /\/(rule_files|steminds|endtables\/(indices|out)|derivs\/indices)\//.test(path) ||
-      /\/stemsrc\/(vbs\.cmp\.ml|lemlist)$/.test(path)
+      /\/stemsrc\/vbs\.cmp\.ml$/.test(path)
     )
     .map((path) => [`Latin/${relative(latinDirectory, path)}`, readFileSync(path)]);
   const root = morpheus.writeStemlib(entries, "/memory-stemlib");
@@ -382,7 +382,7 @@ test("in-memory and mounted stemlibs give identical analyses", async () => {
   const entries = listFiles(latinDirectory)
     .filter((path) =>
       /\/(rule_files|steminds|endtables\/(indices|out)|derivs\/indices)\//.test(path) ||
-      /\/stemsrc\/(vbs\.cmp\.ml|lemlist)$/.test(path)
+      /\/stemsrc\/vbs\.cmp\.ml$/.test(path)
     )
     .map((path) => [`Latin/${relative(latinDirectory, path)}`, readFileSync(path)]);
   const memory = morpheus.open({

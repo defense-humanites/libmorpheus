@@ -43,7 +43,8 @@ standalone acquisition package, which contains no data itself:
 npx @libmorpheus/data --dataset perseids --subset runtime --manifest --output ./stemlib
 ```
 
-`--subset runtime` writes only the files the runtime reads and `--manifest` adds a
+`--subset runtime` writes only the files the runtime reads (not `stemsrc/lemlist`,
+the list of the Greek headwords, which data 0.5.0 still included), and `--manifest` adds a
 `stemlib-manifest.json` with every file's path, size and SHA-256, and the names
 of the corrections applied, for
 `fetchStemlib()`, bundlers and `writeStemlib()` callers. The command is the

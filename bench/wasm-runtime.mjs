@@ -59,7 +59,7 @@ export async function greekRuntimeFiles(stemlibPath) {
     const entries = await readdir(`${directory}/${relative}`, { withFileTypes: true });
     paths.push(
       ...entries
-        .filter((entry) => entry.isFile())
+        .filter((entry) => entry.isFile() && !/\.(?:old|bak)$/.test(entry.name))
         .map((entry) => `${relative}/${entry.name}`)
         .sort(),
     );
@@ -74,10 +74,8 @@ export async function greekRuntimeFiles(stemlibPath) {
   await listDirectory("endtables/indices");
   await listDirectory("endtables/out");
   paths.push("derivs/indices/derivind");
-  for (const optional of ["stemsrc/vbs.cmp.ml", "stemsrc/lemlist"]) {
-    // Not every stemlib ships both source-derived indices.
-    if (await exists(`${directory}/${optional}`)) paths.push(optional);
-  }
+  // Not every stemlib ships the list of compound verbs.
+  if (await exists(`${directory}/stemsrc/vbs.cmp.ml`)) paths.push("stemsrc/vbs.cmp.ml");
   const files = paths.map((path) => `Greek/${path}`);
   // Analysis-only stemlibs have no generation index.
   if (await exists(`${stemlibPath}/gener.index`)) files.push("gener.index");
