@@ -32,6 +32,14 @@ the corpus.
 - With the next Greek generation index, 35 lemmas have their singular: Σάτυρος, Στωϊκός,
   Ἀντιγονίδης, Γοργών… The source labels them as groups, and generation only gave the
   plural (#286).
+- Greek headwords without their breathing are corrected (`wrong-headwords`, #291):
+  ἰσόδομος, ὑφαίμων, Ἱεραπολίτης… are analyzed. Those that repeated a right one are gone,
+  such as `*euripi/dhs`.
+- The active participles of the Greek future perfect are participles, and no longer
+  indicatives (`future-perfect-participles`, #303).
+- Generation no longer gives the forms of three doubtful patches: `dein-`
+  under δινεύω, `melitt-` under μελιτόομαι, and `sten-` under στείνω (#304). Analysis never
+  read them under these lemmas.
 - From WebAssembly binding 0.7.1, `createMorpheus()` finds `morpheus.wasm` in the
   production build of a bundler that renames it, such as Vite. It asked for the
   former name, and failed with HTTP 404 unless `moduleUrl` was given. The build no

@@ -36,8 +36,8 @@ and the number and the digest of the files that they change or add. `files` is
 still the tree as published, and `subset` is what was written. With `--manifest`,
 `stemlib-manifest.json` names them too. To cite corrected data, give their names
 with the revision: "Alpheios, revision `4632415`, with the corrections
-`undeclared-classes`, `compound-verbs`, `mislabeled-records`, `unread-entries`, and
-`lost-labels` of libmorpheus".
+`undeclared-classes`, `compound-verbs`, `mislabeled-records`, `unread-entries`,
+`lost-labels`, `wrong-headwords`, and `future-perfect-participles` of libmorpheus".
 
 The command writes the data as published, and the receipt has `null`, with
 `--no-corrections`, in JavaScript `corrections: false`, and in Python
@@ -270,6 +270,47 @@ themselves. The forms that only came from the lost labels are gone from both, su
   are undecided;
 - three records with two voices (φθίω, ὀπίζομαι, τέρσομαι), and those on which the source
   and the index disagree without a clear error: κλαυστός, κεφαλή, ἱερῇς, κατωτέρω, ἐρινύω.
+
+## `wrong-headwords`
+
+**The error.** Some Greek headwords have no breathing on their first vowel, or a stray
+grave accent. The right spelling of the word does
+not find them, and generation gives forms that are not Greek.
+
+**The correction**, of 45 entries:
+
+- 16 headwords take their breathing, or its usual place: ἰσόδομος, ἰσόδουλος, ἰσοδρομέω,
+  ὑφαίμων, Ἑπτανομίς, Ἱεραπολίτης, Εὐωνυμῖται, Ἰαλύσσιος… So does ὀδελός, the Doric form
+  of ὀβελός;
+- 22 others are taken out, for another entry already has the right spelling: `*euripi/dhs`,
+  `*aqhnai=os`, `iso/dromos`, `o/)mbros`… So are five forms of ἀββᾶ, Ἰάποδες, ἐάω, and
+  μιμνῄσκω.
+
+**Evidence.** The breathing is that of the same word, or of its first element, in another
+record of the sources: ἰσο-, ἑπτα-, Ἱεράπολις, εὐώνυμος, Ἰάλυσος, ὕφαιμος, ὀβελός. Where
+none has it, the entry is left alone.
+
+**Effect**, over the 63,492 distinct forms: Ἐρωτικῷ and Ἐρωτικῶν gain the name
+Ἐρωτικός, five forms of ὄμβρος are no longer read twice, and Αἶνον has its lemma in the
+usual spelling. Nothing else changes. Ten headwords, all rare, have an analysis for the first time.
+
+**Left as they are**: 17 names of places and peoples whose breathing the sources do not establish
+(`*agi/sumba`, `*erbita`, `*orre/a`…), `*ullu/rioi`, `ikati/deios`, and the entries with
+another stray sign (`*fu/tai\on`, `*sab&gt;o/koi`, `*kaip/.wnos`).
+
+## `future-perfect-participles`
+
+**The error.** The fifth line of `endtables/source/fut_perf.end` is
+`@wn_ousa_on fut_perf futperf ind act`. These are the endings of a participle, but the line
+calls them indicatives, with a case and a gender.
+
+**The correction** makes participles of the 59 endings of `fut_perf.out`, of 156, that are
+indicatives and have a case. **Evidence**: the last line of the same file has `part` for the
+middle participles, and an indicative has no case.
+
+**Effect**, over the 63,492 distinct forms: 17 have a participle in place of this
+indicative, as κατάξοντες or κατηγορήσων. No spelling changes, in analysis or in
+generation, which uses the same table.
 
 ## All together
 

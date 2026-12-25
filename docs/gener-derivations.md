@@ -304,8 +304,8 @@ median and 218 ms at the 99th percentile, against 23 ms and 124 ms before.
 Generation then came to give more of what analysis recognizes: by default the other
 rules of a part that the tables give the verb, Attic προὔ-, ξυ- in nominals, and
 more of the preverb variants; and, on an exhaustive request, all the rest
-([public-api.md](public-api.md#greek-lemma-generation)). The index has 217,367
-records instead of 180,521, under 106,589 keys; 18,735 of the prepared
+([public-api.md](public-api.md#greek-lemma-generation)). The index has 217,325
+records instead of 180,521, under 106,566 keys; 18,735 of the prepared
 records have the key `other_rule`.
 
 Over the lemmas of the index, without its 509 reserved keys, and the 18,963 other

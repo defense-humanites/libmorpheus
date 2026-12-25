@@ -65,11 +65,11 @@ endforeach()
 file(SHA256 "${first_source}" source_sha256)
 file(SHA256 "${first_index}" index_sha256)
 if(NOT source_sha256 STREQUAL
-   "9a29ca37b8ac5ca9d1a162e8d932ece317635cb66e73414e1f64e947fa945dc5")
+   "e21567317aab7d6a2c0ca90ad1b03c21c3de3330f119d9837aa684315d9c7963")
   message(FATAL_ERROR "complete prepared corpus changed: ${source_sha256}")
 endif()
 if(NOT index_sha256 STREQUAL
-   "d458b6f6a7f471a3b139934dd06425098aad72ddffd947b79e8d6a5ddc2715f7")
+   "ce684c1e49c240e3d65b34d7953767a6f0d06a0905b0ec2dcabe2559853b60b3")
   message(FATAL_ERROR "complete generation index changed: ${index_sha256}")
 endif()
 
@@ -122,7 +122,7 @@ endif()
 
 execute_process(
   COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_GENER_INDEX_READER_TEST}"
-          "${first_index}" 106589 108348 217367
+          "${first_index}" 106566 108326 217325
   RESULT_VARIABLE reader_result
   OUTPUT_VARIABLE reader_output
   ERROR_VARIABLE reader_error

@@ -99,7 +99,7 @@ the complete source contents, so a line insertion, removal, or replacement
 cannot silently preserve an exception at a stale location. CI enforces the
 category counts, source order, selected paths, and uniqueness of locations.
 
-These entries are observations, not corrections. The seven
+These entries are observations, not corrections. Four of the seven
 `invalid_derivation` entries are corrected by the reviewed patches of
 [gener-data-patches.md](gener-data-patches.md), which supersede them when the
 preparer runs with `--patches`. The corpus preparer's explicit
@@ -121,19 +121,19 @@ their canonical lemma and complete ordered sequences of structured records are
 identical. The first occurrence is retained; distinct blocks for the same key
 and repeated records within one block are preserved.
 
-The qualified corpus contains 108,784 non-empty blocks before this rule and
-108,348 afterward, so 436 redundant blocks are removed. The resulting index
-contains 106,589 canonical keys and 217,367 records: 106,080 lemmas with
-212,435 records, and 509 reserved keys with the 4,932 records whose stems
+The qualified corpus contains 108,762 non-empty blocks before this rule and
+108,326 afterward, so 436 redundant blocks are removed. The resulting index
+contains 106,566 canonical keys and 217,325 records: 106,057 lemmas with
+212,393 records, and 509 reserved keys with the 4,932 records whose stems
 occur only in compounds. CI prepares and indexes the 49 sources twice,
 requires byte-for-byte reproducibility, and freezes the SHA-256 of both the
-328,060-line prepared corpus (`9a29ca37…`) and the final index
-(`d458b6f6…`).
+328,018-line prepared corpus (`e2156731…`) and the final index
+(`ce684c1e…`).
 
 These figures include the default principal parts described in
 [Greek generation derivations](gener-derivations.md#default-principal-parts),
 the [compound-only records](gener-derivations.md#compound-only-records) under
-their reserved keys, the 211 [data patches](gener-data-patches.md) and the
+their reserved keys, the 266 [data patches](gener-data-patches.md) and the
 [corrected stem alterations](gener-derivations.md#corrected-stem-alterations).
 Prepared with `--historical`, which adds no default, keeps the compound-only
 records under their lemma, applies no patch and keeps the historical expansion, the corpus
