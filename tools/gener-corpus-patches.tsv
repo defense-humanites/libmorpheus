@@ -67,7 +67,9 @@ stemsrc/nom.proper	942	2a676e4aaa0c8d1045850c9e8461c890ce5ddd835b5f2a6bc3b92c9e0
 stemsrc/nom.proper	1003	777c3e10713408a8860d5a92d1ba6eddcddc92aa8bef70c1a42ec5993919f78f	:no:*galeri h_hs fem geog_name
 stemsrc/nom.proper	1542	6bf7eab4fb5c147e7cd00649cb01c73813b91b55f4598f2f080bb3bdde1d063f	:no:*eu)ru klehs_kleous masc
 stemsrc/nom.proper	1745	76ccf3ad92ec69d637347f174d287696daa3d6208e01d788e5b518c1277b2b22	:no:*foufeti os_ou masc pers_name
+stemsrc/nom.proper	1922	8e17a697578b723c190474f8853fdf5a9aafdaeefe85e932e414dd7781d3d9f9	:no:*leont is_idos fem suff_acc
 stemsrc/nom.proper	1934	8263ff7c707d59b9398dd94530ac783c727faafeb34755b90e6e0fad431d6e83	:wd:*(onw=rem irreg_decl3 masc acc sg
+stemsrc/nom.proper	2077	407bde1ec146960e91cbfe6aca08982c1714c609eb35c7108ee83635828f6ea2	:no:*falisk os_ou masc stem_acc
 stemsrc/nom.proper	2328	ffafffc7540f66eb6378b44106b306e66f4451bbf3a63affd6461de54f9de6dd	:aj:*yolo hs_es
 stemsrc/nom.proper	2386	749526b70e400b5fa9dce8eaaa61449bbe2438b552f4a70fcd780d77b773c043	:no:*pamul hs_ou masc pers_name
 stemsrc/nom.proper	2404	26b561d121ee76960a680355e6960ac97535948d5583d35369a3381662c8a309	:aj:*tufwnei os_h_on stem_acc
@@ -86,6 +88,7 @@ stemsrc/nom.proper	3479	3b761bd651bcb762100ec1a6c0b6a389c68f67ae21dce17c2ccd915c
 stemsrc/nom.proper	3870	c3986214bebfe94d88dc2d09239bdf2a1de9d01d258c7563a0e628fe13044f4f	:no:*sodomi_t hs_ou masc stem_acc is_ethnic
 stemsrc/nom.proper	4087	4b0bbcb43fae73bbcd9cd8d8a89c1865a0bec8194a605eb282e1dcf4dde9c6f5	:no:*)antioxei a_hs fem geog_name
 stemsrc/nom.proper	4218	85438b7b6868285adb971f7cf6e75a3706e67077f12ee3c6f9352b00ad29dc7a	:no:*)aktoriw n_nos masc sg pers_name || :no:*)aktoriw n_nos masc pl pers_name
+stemsrc/nom.proper	4803	05f0991d9b397d66e2fa5bbd1e2b39ff40763feaa1f999407478496f8eddc10d	:no:*kaisa r_ros masc
 stemsrc/nom.proper	7941	501496a92c6fe8e8b8de771d89fa808c94d485ffa5b4e2af1ab87c60879f5591	:no:*)ammat as_a masc stem_acc
 stemsrc/nom.proper	9307	8cab970897ebf02636e2d7706889bc367c01ea88b98999e2b6e1dabf5a432e88	:no:*gorg wn_onos fem suff_acc
 stemsrc/nom.proper	9771	d1205d6a6b68da4251a4de441da8890233da6dafa7d775223662d7e5824676e2	:no:*malaxi hs_ou masc stem_acc

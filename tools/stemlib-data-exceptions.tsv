@@ -37,20 +37,17 @@ greek	different	gener.index	*dio/skoroi :no:*dios-kor os_ou masc is_group | anal
 greek	different	gener.index	*dio/skoroi :no:*dios-kour os_ou masc ionic is_group | analysis -group_name: *dioskour :*dio/skoroi:os_ou:masc:ionic	#286
 greek	different	gener.index	*dio/skoroi :no:dios-kor os_ou masc is_group | analysis -group_name: dioskor :*dio/skoroi:os_ou:masc	#286
 greek	different	gener.index	*dio/skoroi :no:dios-kour os_ou masc ionic is_group | analysis -group_name: dioskour :*dio/skoroi:os_ou:masc:ionic	#286
-greek	different	gener.index	*fali/skos :no:*falisk os_ou masc is_group stem_acc | analysis -group_name: *falisk :*fali/skos:os_ou:masc:stem_acc	#286
 greek	different	gener.index	*fetialioi :no:*fhtial eus_ews masc is_group | analysis -group_name: *fhtial :*fetialioi:eus_ews:masc	#286
 greek	different	gener.index	*fetialioi :no:*fitial eus_ews masc suff_acc is_group | analysis -group_name: *fitial :*fetialioi:eus_ews:masc:suff_acc	#286
 greek	different	gener.index	*fhtia/lis :no:*fhtial is_ews masc is_group | analysis -group_name: *fhtial :*fhtia/lis:is_ews:masc	#286
 greek	different	gener.index	*garizei/n :wd:*garizei/n irreg_decl3 neut nom voc acc gen dat sg geog_name | analysis -accusative -dative -genitive -nominative -vocative: 2*garizein *garizei/n:*garizei/n:irreg_decl3:neut:sg:geog_name	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*gumnosofistai/ :no:*gumno-sofist hs_ou masc suff_acc pl is_group | analysis -group_name: *gumnosofist :*gumnosofistai/:hs_ou:masc:pl:suff_acc	#286
 greek	different	gener.index	*kafarnaou/m :wd:*kafarnaou/m irreg_decl3 masc nom voc acc gen dat sg geog_name | analysis -accusative -dative -genitive -nominative -vocative: 2*kafarnaoum *kafarnaou/m:*kafarnaou/m:irreg_decl3:masc:sg:geog_name	accepted: an indeclinable form is read without a case
-greek	different	gener.index	*kai=sar :no:*kaisa r_ros masc is_group | analysis -group_name: *kaisa :*kai=sar:r_ros:masc	#286
 greek	different	gener.index	*kainini/ths :no:*kainini_t hs_ou masc stem_acc is_group | analysis -group_name: *kaininit *kainini_t:*kainini/ths:hs_ou:masc:stem_acc	#286
 greek	different	gener.index	*kh/rukes :no:*khru c_kos masc pl is_group | analysis -group_name: *khru :*kh/rukes:c_kos:masc:pl	#286
 greek	different	gener.index	*kourh=tes :no:*kourh s_tos fem stem_acc is_group | analysis -group_name: *kourh :*kourh=tes:s_tos:fem:stem_acc	#286
 greek	different	gener.index	*la/rhs :no:*larh s_tos masc is_group | analysis -group_name: *larh :*la/rhs:s_tos:masc	#286
 greek	different	gener.index	*la/rhs :no:*larht hs_ou masc gen pl is_group | analysis -group_name: *larht :*la/rhs:hs_ou:masc:gen:pl	#286
-greek	different	gener.index	*leonti/s :no:*leont is_idos fem suff_acc is_group | analysis -group_name: *leont :*leonti/s:is_idos:fem:suff_acc	#286
 greek	different	gener.index	*limnai=os :aj:*limnai os_h_on stem_acc is_group | analysis -group_name: *limnai :*limnai=os:os_h_on:stem_acc	#286
 greek	different	gener.index	*maneqw/n :wd:*maneqw= irreg_decl3 nom acc gen dat sg masc | analysis -accusative -dative -genitive -nominative: 2*maneqw *maneqw=:*maneqw/n:irreg_decl3:masc:sg	accepted: an indeclinable form is read without a case
 greek	different	gener.index	*melxisede/k :wd:*melxisede/k indecl masc nom gen voc acc dat sg pers_name | analysis -accusative -dative -genitive -nominative -vocative: 2*melxisedek *melxisede/k:*melxisede/k:indecl:masc:sg:pers_name	accepted: an indeclinable form is read without a case

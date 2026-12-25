@@ -127,13 +127,13 @@ contains 106,589 canonical keys and 217,367 records: 106,080 lemmas with
 212,435 records, and 509 reserved keys with the 4,932 records whose stems
 occur only in compounds. CI prepares and indexes the 49 sources twice,
 requires byte-for-byte reproducibility, and freezes the SHA-256 of both the
-328,060-line prepared corpus (`9a29ca37…`) and the final index
-(`d458b6f6…`).
+328,060-line prepared corpus (`b1cbd788…`) and the final index
+(`5f618bf5…`).
 
 These figures include the default principal parts described in
 [Greek generation derivations](gener-derivations.md#default-principal-parts),
 the [compound-only records](gener-derivations.md#compound-only-records) under
-their reserved keys, the 211 [data patches](gener-data-patches.md) and the
+their reserved keys, the 214 [data patches](gener-data-patches.md) and the
 [corrected stem alterations](gener-derivations.md#corrected-stem-alterations).
 Prepared with `--historical`, which adds no default, keeps the compound-only
 records under their lemma, applies no patch and keeps the historical expansion, the corpus

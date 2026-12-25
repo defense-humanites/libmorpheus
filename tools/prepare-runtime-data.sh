@@ -107,7 +107,7 @@ cat > "$temporary_directory/MORPHEUS-DATA.txt" <<EOF
 Prepared locally by libmorpheus tools/prepare-runtime-data.sh.
 Source dataset: alpheios-project/morpheus, pinned by this source checkout.
 Languages: Ancient Greek analysis and experimental Greek generation.
-Generation index SHA-256: d458b6f6a7f471a3b139934dd06425098aad72ddffd947b79e8d6a5ddc2715f7
+Generation index SHA-256: 5f618bf5b99ffb946aa12145d7c9ffc2696b5e58f3781b60bc59fb74177debf6
 
 This directory contains upstream linguistic data and a derived index. Review
 the upstream licensing evidence before redistributing it. See:

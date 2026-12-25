@@ -86,7 +86,7 @@ ENDED = (('a)fhlikestatw/tata', 'a)fh=lic'), ('kte/reis', 'kte/rea'), ('lipei=n'
 # The lines of a numeral are for its three genders, though they follow a neuter.
 GENDERS = ('triakontate/ssarsi', 'triakontate/ssares')
 # Names of groups: the headword is a singular, which generation gives, or a plural.
-GROUPS = (('*sa/turos', True), ('*stwiko/s', True), ('*neapoli/ths', True), ('*nu/mfai', False), ('*dio/skoroi', False))
+GROUPS = (('*sa/turos', True), ('*stwiko/s', True), ('*kai=sar', True), ('*neapoli/ths', True), ('*nu/mfai', False), ('*dio/skoroi', False))
 UNCHANGED = ('*kai=sar', '*kai/saros')
 
 definition = DATASETS['alpheios']
