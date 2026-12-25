@@ -113,7 +113,7 @@ typedef struct {
 	const char *stem;
 	Dialect dialect;
 	GeogRegion region;
-	int flags;		/* 1: contracted, 2: syncope */
+	int flags;		/* 1: contracted, 2: syncope, 4: unaugmented */
 } joined_record;
 
 static gk_analysis joined(const joined_record *records, const int *order, int count)
@@ -136,6 +136,9 @@ static gk_analysis joined(const joined_record *records, const int *order, int co
 		set_geogregion(stem_gstr_of(&record),from->region);
 		if (from->flags & 1) add_morphflag(flags,CONTRACTED);
 		if (from->flags & 2) add_morphflag(flags,SYNCOPE);
+		/* On a stem, it asks for an indicative. */
+		if (from->flags & 4)
+			add_morphflag(morphflags_of(ends_gstr_of(&record)),UNAUGMENTED);
 		assert(AddAnalysis(&word,&record) == !i);
 	}
 	assert(totanal_of(&word) == 1);
@@ -147,12 +150,13 @@ static gk_analysis joined(const joined_record *records, const int *order, int co
 static int joined_flags(gk_analysis *reading)
 {
 	return !!has_morphflag(morphflags_of(reading),CONTRACTED) +
-	       2*!!has_morphflag(morphflags_of(reading),SYNCOPE);
+	       2*!!has_morphflag(morphflags_of(reading),SYNCOPE) +
+	       4*!!has_morphflag(morphflags_of(reading),UNAUGMENTED);
 }
 
 static void check_joined_records(void)
 {
-	enum { STEMS = 2, SETS = 4, RECORDS_JOINED = STEMS*DIALECT_SETS*SETS };
+	enum { STEMS = 2, SETS = 8, RECORDS_JOINED = STEMS*DIALECT_SETS*SETS };
 	static const int orders[6][3] = {
 		{ 0, 1, 2 }, { 0, 2, 1 }, { 1, 0, 2 }, { 1, 2, 0 }, { 2, 0, 1 }, { 2, 1, 0 }
 	};
@@ -195,6 +199,9 @@ static void check_joined_flags(void)
 		{ { { "al", IONIC, 0, 1 }, { "al", EPIC, 0, 3 } }, 2, 1 },
 		{ { { "al", IONIC, 0, 1 }, { "al", EPIC, 0, 0 },
 		    { "al", IONIC|EPIC, 0, 1 } }, 3, 1 },
+		/* A form found with its augment is not without one. */
+		{ { { "al", IONIC, 0, 4 }, { "al", IONIC, 0, 1 } }, 2, 1 },
+		{ { { "al", IONIC, 0, 4 }, { "al", EPIC, 0, 4 } }, 2, 4 },
 		/* The ordinary form speaks alone. */
 		{ { { "al", IONIC, 0, 3 }, { "al", 0, 0, 1 } }, 2, 1 }
 	};

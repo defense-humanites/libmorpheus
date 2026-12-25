@@ -311,6 +311,8 @@ int testcrasis(gk_word *Gkword, const char *mungedword,
 		for(i=0;i<nanals;i++) {
 			curanal = analysis_of(&tmpGkword)+i;
 			add_dialect(curanal,possdial);
+			/* Its flags are true in that dialect too. */
+			note_flags(curanal);
 		}
 		CpGkAnal(Gkword,&tmpGkword);
 	}

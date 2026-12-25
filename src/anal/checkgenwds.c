@@ -221,14 +221,23 @@ static uint32_t flag_dialects(gk_analysis *anal)
 	return(dialect_of(anal) ? (uint16_t)dialect_of(anal) : ANY_DIALECT);
 }
 
-/* Each flag of an analysis that comes from one record is true wherever it is. */
-static void note_flags(gk_analysis *anal)
+/*
+ * Note where each flag of an analysis that comes from one record is true: in
+ * all its dialects. Of UNAUGMENTED, note where it is false. The search gives
+ * it to all that it finds once it no longer asks for an augment, the forms
+ * that have one included (e)/eipen), so that it only holds where no record is
+ * found without it.
+ */
+void note_flags(gk_analysis *anal)
 {
 	int flag;
 
-	for(flag=1;flag<=MORPHFLAG_MAX;flag++)
+	for(flag=1;flag<=MORPHFLAG_MAX;flag++) {
+		const int has = has_morphflag(morphflags_of(anal),flag) != 0;
+
 		anal->gs_flag_dialects[flag-1] =
-		    has_morphflag(morphflags_of(anal),flag) ? flag_dialects(anal) : 0;
+		    has != (flag == UNAUGMENTED) ? flag_dialects(anal) : 0;
+	}
 }
 
 /* Give an analysis the flags that are true in every dialect that it has. */
@@ -237,11 +246,14 @@ static void settle_flags(gk_analysis *anal)
 	const uint32_t dialects = flag_dialects(anal);
 	int flag;
 
-	for(flag=1;flag<=MORPHFLAG_MAX;flag++)
-		if( (anal->gs_flag_dialects[flag-1] & dialects) == dialects )
+	for(flag=1;flag<=MORPHFLAG_MAX;flag++) {
+		const uint32_t noted = anal->gs_flag_dialects[flag-1] & dialects;
+
+		if( flag == UNAUGMENTED ? !noted : noted == dialects )
 			add_morphflag(morphflags_of(anal),flag);
 		else
 			zap_morphflag(morphflags_of(anal),flag);
+	}
 }
 
 /*
@@ -266,22 +278,18 @@ static int keep_uncovered(gk_analysis *anal, gk_analysis *other)
 
 /*
  * A fixed order of the analyses that are joined, by what else they may differ
- * in: the longest stem, which has the most marks of quantity, then the last in
- * the order of the letters, which puts a smooth breathing before a rough one.
+ * in: the longest stem, which has the most accents and marks of quantity, then
+ * the last in the order of the letters, which puts a smooth breathing before a
+ * rough one; then the crasis.
  */
 static int text_order(gk_analysis *one, gk_analysis *other)
 {
 	const size_t length = strlen(stem_of(one));
 	const size_t other_length = strlen(stem_of(other));
-	int order;
+	const int stems = strcmp(stem_of(other),stem_of(one));
 
 	if( length != other_length ) return(length > other_length ? -1 : 1);
-	if( (order = strcmp(stem_of(other),stem_of(one))) ) return(order);
-	if( (order = strcmp(suffix_of(one),suffix_of(other))) ) return(order);
-	if( (order = strcmp(crasis_of(one),crasis_of(other))) ) return(order);
-	if( (order = strcmp(rawprvb_of(one),rawprvb_of(other))) ) return(order);
-	if( (order = strcmp(dictform_of(one),dictform_of(other))) ) return(order);
-	return(memcmp(domains_of(one),domains_of(other),sizeof domains_of(one)));
+	return(stems ? stems : strcmp(crasis_of(one),crasis_of(other)));
 }
 
 /*
@@ -320,8 +328,10 @@ static void unite(gk_analysis *anal, gk_analysis *other)
 /*
  * Add an analysis to those of the same form, of which there is one at least.
  * There is one analysis for each set of marks, with the dialects that only
- * it gives the form. What it says does not depend on the order in which the
- * records are read. added is the first free place, where the analysis is.
+ * it gives the form. Its marks, dialects, and flags do not depend on the order
+ * in which the records are read, nor do its stem, its crasis, and its regions
+ * when all the records have the same marks. added is the first free place,
+ * where the analysis is.
  */
 static void join_equiv_anals(gk_word *Gkword, int added)
 {

@@ -46,10 +46,10 @@ the corpus.
   added or lost.
 - **The flags of a reading that unites several entries no longer depend on the order of
   the entries** (#201). It had those of the first one read. It now has the flags that are
-  true in each of its dialects, whichever entry says so. Most of the changes add one:
-  `person-name` to Ἕκτωρ, `unaugmented` to ἔην, `no-comparison` to *ago*; and *primus* is
-  a superlative, as one of its two entries says. When entries differ, a reading may be both
-  `has-augment` and `unaugmented`. The stem is the one with the most marks of quantity. No
+  true in each of its dialects, whichever entry says so, but for `unaugmented`, which all
+  of them must say. Most of the changes add one: `person-name` to Ἕκτωρ, `contracted` to
+  ἀνδρῶν, `no-comparison` to *ago*; and *primus* is a superlative, as one of its two
+  entries says. The stem is the longest, with its accents and marks of quantity. No
   reading is added or lost.
 - WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
   bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
