@@ -60,8 +60,8 @@ npx @libmorpheus/data@0.6.0 --dataset perseids --languages lat \
 - **More words are read**: ἀλάλυγξ, ἀγλαόπαις, *Antagoras*, *progener*. They are rare.
 - **Readings that the sources of the data do not have disappear**: λιπεῖν is only a form of λείπω, and no longer of λιπάω; ὄμβρος is no longer read twice. Three words lose every analysis: their editions write them without a breathing, or with a misplaced one.
 - **ἑστήξουσα** and the like are participles, and no longer indicatives.
-- ***revertit*** is under `reverto`, and no longer `revorto`: if you store lemmas, [compare them](#compare-your-results).
-- **Generation** gives Σάτυρος, Καῖσαρ, and *Cyclops* their singular again, and no longer the forms of λιπάω that came from a wrong dialect.
+- **Some lemmas change their name**: *revertit* is under `reverto`, and no longer `revorto`, and 47 Greek names without a right breathing are corrected or taken out. `iso/domos` is now `i)so/domos`, and `*euripi/dhs` gives way to `*eu)ripi/dhs`. If you store lemmas, [compare them](#compare-your-results).
+- **Generation** gives Σάτυρος, Καῖσαρ, and *Cyclops* their singular, which was missing, and no longer the forms of λιπάω that came from a wrong dialect.
 
 Keep the data and the index of the same version together.:in[python node]{ The commands of the Python and Node.js packages 0.8.0 still acquire the former data, those of 0.5.0.}:in[python]{ The option `--gener-index` refuses the new index: acquire both with the command above.} The subset `runtime` no longer has `Greek/stemsrc/lemlist`, which the library does not read: take the whole data if you read this file yourself.
 
