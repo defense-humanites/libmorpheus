@@ -43,7 +43,8 @@ The Alpheios `stemsrc` files also contain `is_group` stem annotations. Its
 distributed precompiled text indexes omit those annotations, so the runtime
 cannot recover them from `steminds/nomind`. Preserving that classification in
 public analyses requires rebuilding the stem indexes with an extended format;
-it must not be inferred from lemma spelling or plurality.
+it must not be inferred from lemma spelling or plurality. The generation index has them,
+but for the headwords that are singulars ([data patches](gener-data-patches.md#current-patches)).
 
 ## Portability guards
 
