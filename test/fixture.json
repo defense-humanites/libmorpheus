@@ -192,7 +192,7 @@
     "opts": [
       "-n"
     ],
-    "expected": "e)pei\\\n<NL>V e)pei=,e)/peimi1  pres ind act 2nd sg\t\tunasp_preverb\tirreg_mi</NL><NL>V e)/pei,e)/peimi2  pres ind act 2nd sg\t\tunasp_preverb\tirreg_mi</NL><NL>N e)/pei,e)/pos  neut nom/voc/acc dual\tattic epic\tcontr\ths_eos</NL><NL>N e)/pei+,e)/pos  neut dat sg\tepic ionic\t\ths_eos</NL><NL>N e)/pei,e)/pos  neut dat sg\t\tcontr\ths_eos</NL><NL>N e)pei/,e)pei/ \t\tindeclform\tconj</NL>\n"
+    "expected": "e)pei\\\n<NL>V e)pei=,e)/peimi1  pres ind act 2nd sg\t\t\tirreg_mi</NL><NL>V e)/pei,e)/peimi2  pres ind act 2nd sg\t\t\tirreg_mi</NL><NL>N e)/pei,e)/pos  neut nom/voc/acc dual\tattic epic\tcontr\ths_eos</NL><NL>N e)/pei+,e)/pos  neut dat sg\tepic ionic\t\ths_eos</NL><NL>N e)/pei,e)/pos  neut dat sg\t\tcontr\ths_eos</NL><NL>N e)pei/,e)pei/ \t\tindeclform\tconj</NL>\n"
   },
   {
     "input": "de\\",

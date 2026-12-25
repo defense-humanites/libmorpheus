@@ -220,7 +220,9 @@ collect_form(const gk_word *form, void *state)
 	mixed = !morpheus_generation_form_dialect(form,&dialect);
 	record->dialect = morpheus_public_dialect((uint32_t)dialect);
 	record->geographic_region =
-	    morpheus_public_region((uint32_t)geogregion_of(form));
+	    morpheus_public_region((uint32_t)(geogregion_of(form) |
+	        geogregion_of(stem_gstr_of(form)) |
+	        geogregion_of(ends_gstr_of(form))));
 	record->person = morpheus_public_person((uint32_t)person_of(info));
 	record->number = morpheus_public_number((uint32_t)number_of(info));
 	record->gender = morpheus_public_gender((uint32_t)gender_of(info));

@@ -213,6 +213,14 @@ printf("rval b %d irrform [%s] irkkeys [%s]\n", rval , irrform, IrrKeys[0] );
 	if( *IrrForms[1] )
 		rval += ChckIrrLemms(&Workword,IrrForms[1],IrrKeys[1]);
 
+	/*
+	 * No rough breathing is lost before a smooth one: a)/peimi. With several
+	 * preverbs, the flag may be of one of them, before another that is rough.
+	 */
+	if( getbreath(IrrForms[0]) == SMOOTHBR && ! strchr(fullpreverb,',') ) {
+		zap_morphflag(morphflags_of(prvb_gstr_of(&Workword)),UNASP_PREVERB);
+		zap_morphflag(morphflags_of(stem_gstr_of(&Workword)),UNASP_PREVERB);
+	}
 	rval += ChckIrrLemms(&Workword,IrrForms[0],IrrKeys[0]);
 
 

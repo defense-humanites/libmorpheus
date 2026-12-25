@@ -89,10 +89,12 @@ static int IndeclWorks(gk_word *Gkword, char *keys)
 	 */
 	gk_string word_flags = {0};
 	gk_string stem_flags = {0};
+	gk_string preverb_flags = {0};
 	char *odd_keys = oddkeys_of(Gkword);
 
 	set_morphflags(&word_flags,morphflags_of(Gkword));
 	set_morphflags(&stem_flags,morphflags_of(stem_gstr_of(Gkword)));
+	set_morphflags(&preverb_flags,morphflags_of(prvb_gstr_of(Gkword)));
 
 /*
 printf("keys [%s] workword [%s]\n", keys, workword ); getchar();
@@ -112,5 +114,6 @@ printf("keys [%s] workword [%s]\n", keys, workword ); getchar();
 	}
 	set_gwmorphflags(Gkword,morphflags_of(&word_flags));
 	set_morphflags(stem_gstr_of(Gkword),morphflags_of(&stem_flags));
+	set_morphflags(prvb_gstr_of(Gkword),morphflags_of(&preverb_flags));
 	return(rval);
 }

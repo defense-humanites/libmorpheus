@@ -251,6 +251,13 @@ static void join_equiv_anals(gk_word *Gkword, int added)
 		    usage_marks(anals+added) == usage_marks(anals+i) ) break;
 	if( i < added ) {
 		/*
+		 * A reading is of a region when all its records are of one.
+		 */
+		const GeogRegion regions =
+		    geogregion_of(anals+i) && geogregion_of(anals+added) ?
+		    geogregion_of(anals+i) | geogregion_of(anals+added) : 0;
+
+		/*
 		 * grc 3/10/91:  if an analysis has no dialects set, then this form
 		 * can appear in any dialect.  don't add false constraints here.
 		 *
@@ -264,6 +271,7 @@ static void join_equiv_anals(gk_word *Gkword, int added)
 			else
 				dialect_of(anals+place) |= dialect_of(anals+added);
 		}
+		geogregion_of(anals+place) = regions;
 	} else {
 		totanal_of(Gkword)++;
 		morpheus_runtime_context_current()->analysis_total_analyses++;
@@ -344,6 +352,8 @@ int AddAnalysis(gk_word *Gkword, gk_word *gkform)
 		anal_capacity_of(Gkword) = capacity * 2;
 	}
 	curanal = analysis_of(Gkword) + totanal_of(Gkword);
+	/* A reading that was joined to another one has left itself here. */
+	memset(curanal,0,sizeof *curanal);
 	
 	if( crasis_of(gkform)[0] ) {
 		set_crasis(curanal,crasis_of(gkform));
@@ -374,7 +384,9 @@ printf("lemam now [%s]\n", lemma_of(curanal) );
 	
 	forminfo_of(curanal) = forminfo_of(gkform);
 
-	set_geogregion(curanal,geogregion_of(gkform));
+	set_geogregion(curanal,geogregion_of(gkform)|
+	                       geogregion_of(stem_gstr_of(gkform))|
+	                       geogregion_of(ends_gstr_of(gkform)));
 /*
 	add_geogregion(curanal,geogregion_of(Gkword));
 */
@@ -387,8 +399,6 @@ printf("lemam now [%s]\n", lemma_of(curanal) );
 	if( Has_apocope(morphflags_of(prvb_gstr_of(gkform))) ) {
  		if((dialect_of(Gkword) & HOMERIC ) )
 			add_dialect(curanal,(Dialect)HOMERIC);
-		if( dialect_of(Gkword) != HOMERIC )
-			add_morphflag(morphflags_of(curanal),POETIC);
 	}
 	
 	/*
@@ -435,6 +445,9 @@ printf("lemam now [%s]\n", lemma_of(curanal) );
 	add_morphflags((gk_string *)curanal,morphflags_of(prvb_gstr_of(gkform)));
 	add_morphflags((gk_string *)curanal,morphflags_of(stem_gstr_of(gkform)));
 	add_morphflags((gk_string *)curanal,morphflags_of(ends_gstr_of(gkform)));
+	if( Has_apocope(morphflags_of(prvb_gstr_of(gkform))) &&
+	    dialect_of(Gkword) != HOMERIC )
+		add_morphflag(morphflags_of(curanal),POETIC);
 /*
 printf("analysis [%s] [%o]", rawword_of(curanal), dialect_of(curanal) );
 PrntAWord(curanal,Gkword,lemma_of(curanal),stdout);
