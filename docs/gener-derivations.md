@@ -66,9 +66,9 @@ active derivation types under the historical parser:
 The historical program reports missing rule files for these records. The
 supported preparer likewise rejects them with source locations. It does not
 silently split commas, substitute similarly named types, or reinterpret an
-unreferenced rule file. All seven are now corrected by reviewed data patches,
-one line each, with their evidence and an upstream report:
-[gener-data-patches.md](gener-data-patches.md).
+unreferenced rule file. Reviewed data patches correct four of them, one line each, with
+their evidence and an upstream report. The other three (lines 6,272, 15,142, and 22,130)
+are left as they are: [gener-data-patches.md](gener-data-patches.md).
 
 ## Default principal parts
 
@@ -304,8 +304,8 @@ median and 218 ms at the 99th percentile, against 23 ms and 124 ms before.
 Generation then came to give more of what analysis recognizes: by default the other
 rules of a part that the tables give the verb, Attic προὔ-, ξυ- in nominals, and
 more of the preverb variants; and, on an exhaustive request, all the rest
-([public-api.md](public-api.md#greek-lemma-generation)). The index has 217,367
-records instead of 180,521, under 106,589 keys; 18,735 of the prepared
+([public-api.md](public-api.md#greek-lemma-generation)). The index has 217,324
+records instead of 180,521, under 106,564 keys; 18,735 of the prepared
 records have the key `other_rule`.
 
 Over the lemmas of the index, without its 509 reserved keys, and the 18,963 other

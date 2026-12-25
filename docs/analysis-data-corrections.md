@@ -36,8 +36,8 @@ and the number and the digest of the files that they change or add. `files` is
 still the tree as published, and `subset` is what was written. With `--manifest`,
 `stemlib-manifest.json` names them too. To cite corrected data, give their names
 with the revision: "Alpheios, revision `4632415`, with the corrections
-`undeclared-classes`, `compound-verbs`, `mislabeled-records`, `unread-entries`, and
-`lost-labels` of libmorpheus".
+`undeclared-classes`, `compound-verbs`, `mislabeled-records`, `unread-entries`,
+`lost-labels`, `wrong-headwords`, and `future-perfect-participles` of libmorpheus".
 
 The command writes the data as published, and the receipt has `null`, with
 `--no-corrections`, in JavaScript `corrections: false`, and in Python
@@ -271,19 +271,82 @@ themselves. The forms that only came from the lost labels are gone from both, su
 - three records with two voices (φθίω, ὀπίζομαι, τέρσομαι), and those on which the source
   and the index disagree without a clear error: κλαυστός, κεφαλή, ἱερῇς, κατωτέρω, ἐρινύω.
 
+## `wrong-headwords`
+
+**The error.** Some Greek headwords have no breathing on their first vowel, or have it after
+the capital, where the engine does not look (`*a)ttiki/wn`), or a stray grave accent. The
+right spelling of the word does not find them, and generation gives forms that are not Greek.
+
+**The correction**, of 55 entries:
+
+- 24 headwords take their breathing, or its usual place: ἰσόδομος, ἰσόδουλος, ἰσοδρομέω,
+  ὑφαίμων, Ἑπτανομίς, Ἱεραπολίτης, Ἰαλύσσιος, Ἀσσώριον, Ἀττικίων… So do ὀδελός, the Doric
+  form of ὀβελός, and the stem of Ἀραός;
+- 23 others are taken out, for another entry already has the right spelling: `*euripi/dhs`,
+  `*aqhnai=os`, `iso/dromos`, `*o)lumpia/s`… So are five forms of ἀββᾶ, Ἰάποδες, ἐάω, and
+  μιμνῄσκω.
+
+**Evidence.** The breathing is that of the same word, or of its first element, in another
+record of the sources: ἰσο-, ἑπτα-, Ἱεράπολις, εὐώνυμος, Ἰάλυσος, Ἄσσωρος, ὕφαιμος, ὀβελός.
+Where none has it, the entry is left alone.
+
+**Effect**, over the 63,492 distinct forms, 19 of which change:
+
+- 15, of ὄμβρος, Ὀλυμπιάς, and Ὀλυμπιακός, are no longer read twice;
+- Ἐρωτικῷ and Ἐρωτικῶν gain the name Ἐρωτικός, and Ἀννίβαν a reading without dialect;
+- Αἶνον has its lemma in the usual spelling. Fifteen headwords, all rare, have the first
+  analysis of their forms.
+
+Ἀμφοτερός and Ἴφικλος lose a plural, since the entry with the right spelling is only for the
+singular of the man.
+
+**Left as they are**:
+
+- 15 names of places and peoples whose breathing the sources do not establish
+  (`*agi/sumba`, `*orre/a`…). For `*erbita`, the source itself says that it varies;
+- `*ullu/rioi`, `ikati/deios`, and the entries with another stray sign (`*fu/tai\on`,
+  `*sab&gt;o/koi`, `*kaip/.wnos`);
+- four entries with the breathing after the capital, whose forms another entry gives:
+  Ἁλοσύδνη, Ἄϊδος, Ἱππῶναξ, and Ἄτλαν, which has no accent.
+
+## `future-perfect-participles`
+
+**The error.** The fifth line of `endtables/source/fut_perf.end` is
+`@wn_ousa_on fut_perf futperf ind act`. These are the endings of a participle, but the line
+calls them indicatives, with a case and a gender. It also lacks `stem_acc`, which the present
+and the future have: ἑστήξων had the neuter ἕστηξον.
+
+**The correction** makes participles of the 59 endings of `fut_perf.out`, of 156, that are
+indicatives and have a case, and those in -ων and -ον keep the accent of the stem.
+**Evidence**: the last line of the same file has `part` for the middle participles, and an
+indicative has no case. The accent is that of `w_stem.out`, whose 59 participles have the
+same endings.
+
+**Effect**, over the 63,492 distinct forms: 15 have a participle in place of this
+indicative, as κατάξοντες or κατηγορήσων. Two imperatives, ἄθρησον and ὑπούργησον, lose this
+false reading. Generation, which uses the same table, gives ἑστῆξον and τεθνῆξον, and no
+longer ἕστηξον and τέθνηξον.
+
 ## All together
 
-Before `unread-entries`, over the 1,228,287 words, against the data as published:
+Over the 1,228,287 words, with the seven corrections, against the data as published:
 
 | | Words |
 | --- | ---: |
-| gain their first analysis | 348 |
-| gain the lemma that the annotators chose | 585 |
-| lose that lemma | 0 |
-| lose every analysis | 0 |
-| lose another lemma | 77 |
+| gain their first analysis | 350 |
+| gain the lemma that the annotators chose | 586 |
+| lose that lemma | 5 |
+| lose every analysis | 3 |
+| lose another lemma | 268 |
 
-The 77 are the 60 compounds that change names, and the 17 νεών.
+Of the 268, 60 are the compounds that change names, and 17 are νεών. The others are mostly
+λιπεῖν and its compounds, no longer under λιπάω, and the words that were read twice, as
+ὄμβρος and Ὀλυμπιάς.
+
+The five that lose the annotators' lemma are no loss of a right reading: λιπεῖν, three
+times under λιπάω in one treebank, and two words that the edition writes without a breathing,
+or with a misplaced one, `*iapetou=` and `ea)/twsan`. The same two and `*oixalih=i` have no
+analysis any more, since the entries that were spelled in this way are gone.
 
 `analysis_data_corrections`, in CTest, checks an example of each correction with
 the engine, in the data as published and as corrected.

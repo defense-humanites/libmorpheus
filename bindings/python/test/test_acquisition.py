@@ -421,7 +421,7 @@ class CorrectionsTest(TemporaryDirectoryTest):
         receipt = acquire_data("alpheios", output, manifest=True, fetch=self.fetch())
         pins = {f"Greek/{path}": digest for path, digest in definition.corrections.files.items()}
         self.assertEqual(receipt["files"], {"count": definition.file_count, "treeSha256": definition.tree_sha256})
-        self.assertEqual(receipt["corrections"]["names"], ["undeclared-classes", "compound-verbs", "mislabeled-records", "unread-entries", "lost-labels"])
+        self.assertEqual(receipt["corrections"]["names"], ["undeclared-classes", "compound-verbs", "mislabeled-records", "unread-entries", "lost-labels", "wrong-headwords", "future-perfect-participles"])
         self.assertEqual(receipt["corrections"]["count"], len(pins))
         root = UPSTREAM / definition.data_prefix
         published = {path.relative_to(root).as_posix(): sha256(path.read_bytes()) for path in root.rglob("*") if path.is_file()}

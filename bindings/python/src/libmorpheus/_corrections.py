@@ -257,12 +257,79 @@ _LOST_LABELS = (
         ("ei)wq", ":ei)/wqa:perf_act:plup"),
     )),
 )
+#: Greek headwords without their breathing, or with a stray mark: the index, the
+#: key and the entry, then what they should be, or None where the right entry is
+#: already there.
+_WRONG_HEADWORDS = (
+    ("nomind", "*)olumpia", ":*o)lumpia/s:s_dos:fem:stem_acc", "*)olumpia", None),
+    ("nomind", "*)olumpiak", ":*o)lumpiako/s:os_h_on:suff_acc", "*)olumpiak", None),
+    ("nomind", "*a)dou", "*a)dou_:*a)dou=oi:os_ou:masc:pl", "*)adou", "*)adou_:*)adou=oi:os_ou:masc:pl"),
+    ("nomind", "*a)gei", ":*a)/geion:os_ou:neut", "*)agei", ":*)/ageion:os_ou:neut"),
+    ("nomind", "*a)ra", ":*)arao/s:os_ou:masc:suff_acc:pers_name", "*)ara", ":*)arao/s:os_ou:masc:suff_acc:pers_name"),
+    ("nomind", "*a)reopagitik", ":*a)reopagitiko/s:os_h_on:suff_acc", "*a)reopagitik", None),
+    ("nomind", "*a)ttiki", ":*a)ttiki/wn:wn_onos:masc:stem_acc:diminutive", "*)attiki", ":*)attiki/wn:wn_onos:masc:stem_acc:diminutive"),
+    ("nomind", "*ai)d", "*ai_)d:*ai=)dis:is_idos:fem", "*ai)d", "*ai_)d:*ai)=dis:is_idos:fem"),
+    ("nomind", "*ai)n", "*ai_)n:*ai=)nos:os_ou:masc", "*ai)n", "*ai_)n:*ai)=nos:os_ou:masc"),
+    ("nomind", "*aiginhtik", ":*aiginhtiko/s:os_h_on:suff_acc", "*aiginhtik", None),
+    ("nomind", "*aigobol", ":*ai/gobo/los:os_ou:masc:sg:stem_acc:pers_name", "*aigobol", None),
+    ("nomind", "*amfigen", ":*amfigeneu/s:eus_ews:masc:suff_acc", "*)amfigen", ":*)amfigeneu/s:eus_ews:masc:suff_acc"),
+    ("nomind", "*amfoter", ":*amfotero/s:os_ou:masc:suff_acc:pers_name", "*amfoter", None),
+    ("nomind", "*amuni", ":*amuni/as:hs_ou:masc:pers_name", "*amuni", None),
+    ("nomind", "*annib", ":*anni/bas:hs_ou:masc:stem_acc", "*)annib", ":*)anni/bas:hs_ou:masc:stem_acc"),
+    ("nomind", "*aqhnai", ":*aqhnai=os:os_h_on:stem_acc", "*aqhnai", None),
+    ("nomind", "*asswri", ":*assw/rion:os_ou:neut", "*)asswri", ":*)assw/rion:os_ou:neut"),
+    ("nomind", "*eptanom", ":*eptanomi/s:is_idos:fem:suff_acc", "*(eptanom", ":*(eptanomi/s:is_idos:fem:suff_acc"),
+    ("nomind", "*ermai", ":*ermai/a:a_hs:fem:stem_acc", "*(ermai", ":*(ermai/a:a_hs:fem:stem_acc"),
+    ("nomind", "*erwtik", ":*erwtiko/s:os_h_on:suff_acc", "*)erwtik", ":*)erwtiko/s:os_h_on:suff_acc"),
+    ("nomind", "*eu)rut", "*eu\\)rut:*eu\\)rutos:os_ou:masc:sg:pers_name", "*eu)rut", None),
+    ("nomind", "*eudwr", "*eu\\dwr:*eu\\/dwros:os_ou:masc:sg:pers_name", "*eudwr", None),
+    ("nomind", "*euripid", ":*euripi/dhs:hs_ou:masc:stem_acc", "*euripid", None),
+    ("nomind", "*euwnumit", "*euwnumi_t:*euwnumi=tai:h_hs:fem:pl", "*eu)wnumit", "*eu)wnumi_t:*eu)wnumi=tai:h_hs:fem:pl"),
+    ("nomind", "*exin", "*exi_n:*exi=nos:os_ou:masc:stem_acc", "*)exin", "*)exi_n:*)exi=nos:os_ou:masc:stem_acc"),
+    ("nomind", "*i)ermanik", ":*i)ermaniko/s:os_ou:masc:suff_acc", "*)iermanik", ":*)iermaniko/s:os_ou:masc:suff_acc"),
+    ("nomind", "*ia)", ":*)ia/podes:pous_podos:masc", "*ia)", None),
+    ("nomind", "*ialussi", ":*ialu/ssios:os_ou:masc", "*)ialussi", ":*)ialu/ssios:os_ou:masc"),
+    ("nomind", "*iapet", ":*iapeto/s:os_ou:masc:suff_acc", "*iapet", None),
+    ("nomind", "*ierapolit", "*ierapoli_t:*ierapoli/ths:hs_ou:masc:stem_acc", "*(ierapolit", "*(ierapoli_t:*(ierapoli/ths:hs_ou:masc:stem_acc"),
+    ("nomind", "*ifikl", ":*i/fiklos:os_ou:masc", "*ifikl", None),
+    ("nomind", "*kadousi", "*kadou\\si:*kadou\\sioi:os_ou:masc:pl", "*kadousi", None),
+    ("nomind", "*ogxhst", ":*ogxhsto/s:os_ou:masc:suff_acc", "*ogxhst", None),
+    ("nomind", "*oixali", ":*oixalieu/s:eus_ews:masc:sg:suff_acc:pers_name", "*oixali", None),
+    ("nomind", "*olumpiak", ":*olumpiako/s:os_h_on:suff_acc", "*olumpiak", None),
+    ("nomind", "*wrwp", ":*wrwpo/s:os_ou:masc:suff_acc", "*wrwp", None),
+    ("nomind", "2*abba", ":a)bba=:indecl", "2*abba", None),
+    ("nomind", "2*abba", ":a)bba=:indecl_noun:masc:sg", "2*abba", None),
+    ("nomind", "2*erebosde", "*erebo/sde:*erebo/sde:adverb", "2*)erebosde", "*)erebo/sde:*)erebo/sde:adverb"),
+    ("nomind", "isodeci", ":isode/cios:os_on", "i)sodeci", ":i)sode/cios:os_on"),
+    ("nomind", "isodendr", ":iso/dendros:os_on", "isodendr", None),
+    ("nomind", "isodiait", ":isodi/aitos:os_on", "isodiait", None),
+    ("nomind", "isodiastat", ":isodia/statos:os_on", "i)sodiastat", ":i)sodia/statos:os_on"),
+    ("nomind", "isodoc", ":iso/docos:os_on", "i)sodoc", ":i)so/docos:os_on"),
+    ("nomind", "isodom", ":iso/domos:os_on", "i)sodom", ":i)so/domos:os_on"),
+    ("nomind", "isodoul", ":iso/doulos:os_on", "i)sodoul", ":i)so/doulos:os_on"),
+    ("nomind", "isodrom", ":iso/dromos:os_on", "isodrom", None),
+    ("nomind", "o)mbr", ":o/)mbros:os_ou:masc", "o)mbr", None),
+    ("nomind", "odel", ":o)belo/s:os_ou:masc:doric:suff_acc", "o)del", ":o)belo/s:os_ou:masc:doric:suff_acc"),
+    ("nomind", "optik", ":optiko/s:os_h_on:suff_acc", "optik", None),
+    ("nomind", "ufaim", ":ufai/mwn:wn_on", "u(faim", ":u(fai/mwn:wn_on"),
+    ("vbind", "1ea)twsan", "ea)/twsan:e)a/w:aw_pr:a_stem:pres:imperat:act:3rd:pl:attic", "1ea)twsan", None),
+    ("vbind", "1ememneato", "ememne/ato:mimnh/skw:perfp_vow:plup:mp:3rd:pl:ionic", "1ememneato", None),
+    ("vbind", "3isodrom", ":isodrome/w:ew_denom", "3i)sodrom", ":i)sodrome/w:ew_denom"),
+    ("vbind", "isodrom", ":isodrome/w:ew_pr:ew_denom", "i)sodrom", ":i)sodrome/w:ew_pr:ew_denom"),
+)
 
 # Fields of a compiled ending record.
 _TABLE_MAGIC = 44440001
 # After the ending: its form, its stem type, its flags, and its domains.
 _RECORD_SIZE = 18 + 12 + 21
 _DECLENSIONS = {"noun1": 0o10100, "noun2": 0o10200, "noun3": 0o10400}
+#: Of the form of a record: its mood, two values of it, and its cases.
+_MOOD_BITS = 0b1111 << 3
+_INDICATIVE = 1 << 3
+_PARTICIPLE = 6 << 3
+_CASE_BITS = 0xFF << 17
+#: Among its flags, the accent on the stem.
+_STEM_ACCENT = 1 << 5
 _NUMBERS = {"sg": 1, "dual": 2, "pl": 4}
 _CASES = {"nom": 1, "gen": 2, "dat": 4, "acc": 8, "voc": 16}
 _GENDERS = {"masc": 1, "fem": 2, "neut": 4}
@@ -537,28 +604,43 @@ def _replace_once(path: str, text: str, error: str, correct: str) -> str:
     return text.replace(error, correct)
 
 
+def _entries_of(text: str) -> dict[str, list[str]]:
+    """The entries of a stem index, by key."""
+    return {key: entries for key, *entries in (line.split(" ") for line in text.split("\n") if line)}
+
+
+def _replace_entry(
+    name: str, lines: dict[str, list[str]], key: str, entry: str | None, new_key: str, new_entry: str | None,
+) -> None:
+    """Replace an entry, or add it if ``entry`` is None, or remove it if ``new_entry`` is."""
+    if entry is not None:
+        entries = lines.get(key, [])
+        if entries.count(entry) != 1:
+            raise ValueError(f"{name} does not have the entry {key} {entry} as expected")
+        entries.remove(entry)
+        if not entries:
+            del lines[key]
+    if new_entry is None:
+        return
+    entries = lines.get(new_key, [])
+    if new_entry in entries:
+        raise ValueError(f"{name} already has the entry {new_key} {new_entry}")
+    lines[new_key] = sorted([*entries, new_entry])
+
+
+def _index_text(lines: Mapping[str, list[str]]) -> str:
+    """The text of a stem index, in the order of the engine, where an iota
+    subscript is an iota. The sort is stable, and leaves the lines of the
+    published index where they are."""
+    return "\n".join(" ".join([key, *lines[key]]) for key in sorted(lines, key=lambda key: key.replace("|", "i")))
+
+
 def _move_entries(name: str, text: str, declared: set[str]) -> str:
     """One stem index, with the entries that analysis did not find put in their place."""
-    lines = {key: entries for key, *entries in (line.split(" ") for line in text.split("\n") if line)}
-
-    def replace(key: str, entry: str | None, new_key: str, new_entry: str | None) -> None:
-        if entry is not None:
-            entries = lines.get(key, [])
-            if entries.count(entry) != 1:
-                raise ValueError(f"{name} does not have the entry {key} {entry} as expected")
-            entries.remove(entry)
-            if not entries:
-                del lines[key]
-        if new_entry is None:
-            return
-        entries = lines.get(new_key, [])
-        if new_entry in entries:
-            raise ValueError(f"{name} already has the entry {new_key} {new_entry}")
-        lines[new_key] = sorted([*entries, new_entry])
-
+    lines = _entries_of(text)
     for index, *change in _MOVED_ENTRIES:
         if index == name:
-            replace(*change)
+            _replace_entry(name, lines, *change)
     if name == "nomind":
         for stem_type, records in _MISSPELLED_CLASSES.items():
             for key, lemma in records:
@@ -569,11 +651,8 @@ def _move_entries(name: str, text: str, declared: set[str]) -> str:
                 if len(found) != 1:
                     raise ValueError(f"{name} has no single entry of {lemma} without a class")
                 stem, _, *keys = found[0].split(":")
-                replace(key, found[0], key, ":".join([stem, lemma, stem_type, *keys]))
-    # The order of the engine, where an iota subscript is an iota. The sort is
-    # stable, and leaves the lines of the published index where they are.
-    ordered = sorted(lines, key=lambda key: key.replace("|", "i"))
-    return "\n".join(" ".join([key, *lines[key]]) for key in ordered) + ("\n" if text.endswith("\n") else "")
+                _replace_entry(name, lines, key, found[0], key, ":".join([stem, lemma, stem_type, *keys]))
+    return _index_text(lines)
 
 
 def _correct_unread_entries(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
@@ -614,6 +693,40 @@ def _restore_labels(files: Mapping[str, bytes], sources: Mapping[str, bytes]) ->
         corrected[path] = text.encode("latin-1")
         corrected[f"{path}.lindex"] = _index_lines(text)
     return corrected
+
+
+def _correct_headwords(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Greek indices with the headwords that lacked their breathing."""
+    del sources
+    corrected = {}
+    for name in ("nomind", "vbind"):
+        path = f"steminds/{name}"
+        lines = _entries_of(_read(files, path))
+        for index, *change in _WRONG_HEADWORDS:
+            if index == name:
+                _replace_entry(name, lines, *change)
+        text = _index_text(lines)
+        corrected[path] = text.encode("latin-1")
+        corrected[f"{path}.lindex"] = _index_lines(text)
+    return corrected
+
+
+def _correct_future_perfect(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The endings of the future perfect, where the active participles are indicatives."""
+    del sources
+    path = "endtables/out/fut_perf.out"
+    table = bytearray(files[path])
+    width = struct.unpack_from("<I", table, 4)[0]
+    for at in range(8, len(table), width + _RECORD_SIZE):
+        form = struct.unpack_from("<I", table, at + width)[0]
+        # Only a participle has a case.
+        if form & _CASE_BITS and form & _MOOD_BITS == _INDICATIVE:
+            struct.pack_into("<I", table, at + width, form ^ _INDICATIVE | _PARTICIPLE)
+            # Those in -ων and -ον keep the accent of the stem, as in the other tables.
+            if table[at:table.index(0, at)] in (b"wn", b"on"):
+                flags = struct.unpack_from("<I", table, at + width + 18)[0]
+                struct.pack_into("<I", table, at + width + 18, flags | _STEM_ACCENT)
+    return {path: bytes(table)}
 
 
 # Latin ---------------------------------------------------------------------
@@ -1274,6 +1387,8 @@ RULES = {
     "mislabeled-records": _correct_labels,
     "unread-entries": _correct_unread_entries,
     "lost-labels": _restore_labels,
+    "wrong-headwords": _correct_headwords,
+    "future-perfect-participles": _correct_future_perfect,
     "latin-classes-without-endings": _complete_latin_classes,
     "latin-unknown-classes": _correct_latin_classes,
     "latin-mislabeled-records": _correct_latin_labels,

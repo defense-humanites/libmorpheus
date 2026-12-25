@@ -264,11 +264,81 @@ const LOST_LABELS = [
   ]],
 ];
 
+/**
+ * Greek headwords without their breathing, or with a stray mark: the index, the
+ * key and the entry, then what they should be, or null where the right entry is
+ * already there.
+ */
+const WRONG_HEADWORDS = [
+  ["nomind", "*)olumpia", ":*o)lumpia/s:s_dos:fem:stem_acc", "*)olumpia", null],
+  ["nomind", "*)olumpiak", ":*o)lumpiako/s:os_h_on:suff_acc", "*)olumpiak", null],
+  ["nomind", "*a)dou", "*a)dou_:*a)dou=oi:os_ou:masc:pl", "*)adou", "*)adou_:*)adou=oi:os_ou:masc:pl"],
+  ["nomind", "*a)gei", ":*a)/geion:os_ou:neut", "*)agei", ":*)/ageion:os_ou:neut"],
+  ["nomind", "*a)ra", ":*)arao/s:os_ou:masc:suff_acc:pers_name", "*)ara", ":*)arao/s:os_ou:masc:suff_acc:pers_name"],
+  ["nomind", "*a)reopagitik", ":*a)reopagitiko/s:os_h_on:suff_acc", "*a)reopagitik", null],
+  ["nomind", "*a)ttiki", ":*a)ttiki/wn:wn_onos:masc:stem_acc:diminutive", "*)attiki", ":*)attiki/wn:wn_onos:masc:stem_acc:diminutive"],
+  ["nomind", "*ai)d", "*ai_)d:*ai=)dis:is_idos:fem", "*ai)d", "*ai_)d:*ai)=dis:is_idos:fem"],
+  ["nomind", "*ai)n", "*ai_)n:*ai=)nos:os_ou:masc", "*ai)n", "*ai_)n:*ai)=nos:os_ou:masc"],
+  ["nomind", "*aiginhtik", ":*aiginhtiko/s:os_h_on:suff_acc", "*aiginhtik", null],
+  ["nomind", "*aigobol", ":*ai/gobo/los:os_ou:masc:sg:stem_acc:pers_name", "*aigobol", null],
+  ["nomind", "*amfigen", ":*amfigeneu/s:eus_ews:masc:suff_acc", "*)amfigen", ":*)amfigeneu/s:eus_ews:masc:suff_acc"],
+  ["nomind", "*amfoter", ":*amfotero/s:os_ou:masc:suff_acc:pers_name", "*amfoter", null],
+  ["nomind", "*amuni", ":*amuni/as:hs_ou:masc:pers_name", "*amuni", null],
+  ["nomind", "*annib", ":*anni/bas:hs_ou:masc:stem_acc", "*)annib", ":*)anni/bas:hs_ou:masc:stem_acc"],
+  ["nomind", "*aqhnai", ":*aqhnai=os:os_h_on:stem_acc", "*aqhnai", null],
+  ["nomind", "*asswri", ":*assw/rion:os_ou:neut", "*)asswri", ":*)assw/rion:os_ou:neut"],
+  ["nomind", "*eptanom", ":*eptanomi/s:is_idos:fem:suff_acc", "*(eptanom", ":*(eptanomi/s:is_idos:fem:suff_acc"],
+  ["nomind", "*ermai", ":*ermai/a:a_hs:fem:stem_acc", "*(ermai", ":*(ermai/a:a_hs:fem:stem_acc"],
+  ["nomind", "*erwtik", ":*erwtiko/s:os_h_on:suff_acc", "*)erwtik", ":*)erwtiko/s:os_h_on:suff_acc"],
+  ["nomind", "*eu)rut", "*eu\\)rut:*eu\\)rutos:os_ou:masc:sg:pers_name", "*eu)rut", null],
+  ["nomind", "*eudwr", "*eu\\dwr:*eu\\/dwros:os_ou:masc:sg:pers_name", "*eudwr", null],
+  ["nomind", "*euripid", ":*euripi/dhs:hs_ou:masc:stem_acc", "*euripid", null],
+  ["nomind", "*euwnumit", "*euwnumi_t:*euwnumi=tai:h_hs:fem:pl", "*eu)wnumit", "*eu)wnumi_t:*eu)wnumi=tai:h_hs:fem:pl"],
+  ["nomind", "*exin", "*exi_n:*exi=nos:os_ou:masc:stem_acc", "*)exin", "*)exi_n:*)exi=nos:os_ou:masc:stem_acc"],
+  ["nomind", "*i)ermanik", ":*i)ermaniko/s:os_ou:masc:suff_acc", "*)iermanik", ":*)iermaniko/s:os_ou:masc:suff_acc"],
+  ["nomind", "*ia)", ":*)ia/podes:pous_podos:masc", "*ia)", null],
+  ["nomind", "*ialussi", ":*ialu/ssios:os_ou:masc", "*)ialussi", ":*)ialu/ssios:os_ou:masc"],
+  ["nomind", "*iapet", ":*iapeto/s:os_ou:masc:suff_acc", "*iapet", null],
+  ["nomind", "*ierapolit", "*ierapoli_t:*ierapoli/ths:hs_ou:masc:stem_acc", "*(ierapolit", "*(ierapoli_t:*(ierapoli/ths:hs_ou:masc:stem_acc"],
+  ["nomind", "*ifikl", ":*i/fiklos:os_ou:masc", "*ifikl", null],
+  ["nomind", "*kadousi", "*kadou\\si:*kadou\\sioi:os_ou:masc:pl", "*kadousi", null],
+  ["nomind", "*ogxhst", ":*ogxhsto/s:os_ou:masc:suff_acc", "*ogxhst", null],
+  ["nomind", "*oixali", ":*oixalieu/s:eus_ews:masc:sg:suff_acc:pers_name", "*oixali", null],
+  ["nomind", "*olumpiak", ":*olumpiako/s:os_h_on:suff_acc", "*olumpiak", null],
+  ["nomind", "*wrwp", ":*wrwpo/s:os_ou:masc:suff_acc", "*wrwp", null],
+  ["nomind", "2*abba", ":a)bba=:indecl", "2*abba", null],
+  ["nomind", "2*abba", ":a)bba=:indecl_noun:masc:sg", "2*abba", null],
+  ["nomind", "2*erebosde", "*erebo/sde:*erebo/sde:adverb", "2*)erebosde", "*)erebo/sde:*)erebo/sde:adverb"],
+  ["nomind", "isodeci", ":isode/cios:os_on", "i)sodeci", ":i)sode/cios:os_on"],
+  ["nomind", "isodendr", ":iso/dendros:os_on", "isodendr", null],
+  ["nomind", "isodiait", ":isodi/aitos:os_on", "isodiait", null],
+  ["nomind", "isodiastat", ":isodia/statos:os_on", "i)sodiastat", ":i)sodia/statos:os_on"],
+  ["nomind", "isodoc", ":iso/docos:os_on", "i)sodoc", ":i)so/docos:os_on"],
+  ["nomind", "isodom", ":iso/domos:os_on", "i)sodom", ":i)so/domos:os_on"],
+  ["nomind", "isodoul", ":iso/doulos:os_on", "i)sodoul", ":i)so/doulos:os_on"],
+  ["nomind", "isodrom", ":iso/dromos:os_on", "isodrom", null],
+  ["nomind", "o)mbr", ":o/)mbros:os_ou:masc", "o)mbr", null],
+  ["nomind", "odel", ":o)belo/s:os_ou:masc:doric:suff_acc", "o)del", ":o)belo/s:os_ou:masc:doric:suff_acc"],
+  ["nomind", "optik", ":optiko/s:os_h_on:suff_acc", "optik", null],
+  ["nomind", "ufaim", ":ufai/mwn:wn_on", "u(faim", ":u(fai/mwn:wn_on"],
+  ["vbind", "1ea)twsan", "ea)/twsan:e)a/w:aw_pr:a_stem:pres:imperat:act:3rd:pl:attic", "1ea)twsan", null],
+  ["vbind", "1ememneato", "ememne/ato:mimnh/skw:perfp_vow:plup:mp:3rd:pl:ionic", "1ememneato", null],
+  ["vbind", "3isodrom", ":isodrome/w:ew_denom", "3i)sodrom", ":i)sodrome/w:ew_denom"],
+  ["vbind", "isodrom", ":isodrome/w:ew_pr:ew_denom", "i)sodrom", ":i)sodrome/w:ew_pr:ew_denom"],
+];
+
 // Fields of a compiled ending record.
 const TABLE_MAGIC = 44440001;
 // After the ending: its form, its stem type, its flags, and its domains.
 const RECORD_SIZE = 18 + 12 + 21;
 const DECLENSIONS = { noun1: 0o10100, noun2: 0o10200, noun3: 0o10400 };
+// Of the form of a record: its mood, two values of it, and its cases.
+const MOOD_BITS = 0b1111 << 3;
+const INDICATIVE = 1 << 3;
+const PARTICIPLE = 6 << 3;
+const CASE_BITS = 0xff << 17;
+// Among its flags, the accent on the stem.
+const STEM_ACCENT = 1 << 5;
 const NUMBERS = { sg: 1, dual: 2, pl: 4 };
 const CASES = { nom: 1, gen: 2, dat: 4, acc: 8, voc: 16 };
 const GENDERS = { masc: 1, fem: 2, neut: 4 };
@@ -556,28 +626,45 @@ function replaceOnce(path, text, error, correct) {
   return text.replace(error, () => correct);
 }
 
-/** One stem index, with the entries that analysis did not find put in their place. */
-function moveEntries(name, text, declared) {
-  const ending = text.endsWith("\n") ? "\n" : "";
-  const lines = new Map(text.split("\n").filter(Boolean).map((line) => {
+/** The entries of a stem index, by key. */
+function entriesOf(text) {
+  return new Map(text.split("\n").filter(Boolean).map((line) => {
     const [key, ...entries] = line.split(" ");
     return [key, entries];
   }));
-  const replace = (key, entry, newKey, newEntry) => {
-    if (entry !== null) {
-      const entries = lines.get(key) ?? [];
-      if (entries.filter((other) => other === entry).length !== 1) {
-        throw new Error(`${name} does not have the entry ${key} ${entry} as expected`);
-      }
-      if (entries.length === 1) lines.delete(key);
-      else lines.set(key, entries.filter((other) => other !== entry));
+}
+
+/** Replaces an entry, or adds it if `entry` is null, or removes it if `newEntry` is. */
+function replaceEntry(name, lines, key, entry, newKey, newEntry) {
+  if (entry !== null) {
+    const entries = lines.get(key) ?? [];
+    if (entries.filter((other) => other === entry).length !== 1) {
+      throw new Error(`${name} does not have the entry ${key} ${entry} as expected`);
     }
-    if (newEntry === null) return;
-    const entries = lines.get(newKey) ?? [];
-    if (entries.includes(newEntry)) throw new Error(`${name} already has the entry ${newKey} ${newEntry}`);
-    lines.set(newKey, [...entries, newEntry].sort(compare));
-  };
-  for (const [index, ...change] of MOVED_ENTRIES) if (index === name) replace(...change);
+    if (entries.length === 1) lines.delete(key);
+    else lines.set(key, entries.filter((other) => other !== entry));
+  }
+  if (newEntry === null) return;
+  const entries = lines.get(newKey) ?? [];
+  if (entries.includes(newEntry)) throw new Error(`${name} already has the entry ${newKey} ${newEntry}`);
+  lines.set(newKey, [...entries, newEntry].sort(compare));
+}
+
+/**
+ * The text of a stem index, in the order of the engine, where an iota subscript is
+ * an iota. The sort is stable, and leaves the lines of the published index where
+ * they are.
+ */
+function indexText(lines) {
+  const order = (key) => key.replaceAll("|", "i");
+  return [...lines.keys()].sort((left, right) => compare(order(left), order(right)))
+    .map((key) => [key, ...lines.get(key)].join(" ")).join("\n");
+}
+
+/** One stem index, with the entries that analysis did not find put in their place. */
+function moveEntries(name, text, declared) {
+  const lines = entriesOf(text);
+  for (const [index, ...change] of MOVED_ENTRIES) if (index === name) replaceEntry(name, lines, ...change);
   if (name === "nomind") {
     for (const [type, records] of Object.entries(MISSPELLED_CLASSES)) {
       for (const [key, lemma] of records) {
@@ -587,15 +674,11 @@ function moveEntries(name, text, declared) {
         });
         if (found.length !== 1) throw new Error(`${name} has no single entry of ${lemma} without a class`);
         const [stem, , ...keys] = found[0].split(":");
-        replace(key, found[0], key, [stem, lemma, type, ...keys].join(":"));
+        replaceEntry(name, lines, key, found[0], key, [stem, lemma, type, ...keys].join(":"));
       }
     }
   }
-  // The order of the engine, where an iota subscript is an iota. The sort is
-  // stable, and leaves the lines of the published index where they are.
-  const order = (key) => key.replaceAll("|", "i");
-  return [...lines.keys()].sort((left, right) => compare(order(left), order(right)))
-    .map((key) => [key, ...lines.get(key)].join(" ")).join("\n") + ending;
+  return indexText(lines);
 }
 
 /** The Greek indices with the entries that analysis did not find. */
@@ -641,6 +724,39 @@ function restoreLabels(files) {
     corrected.set(`${path}.lindex`, indexLines(text));
   }
   return corrected;
+}
+
+/** The Greek indices with the headwords that lacked their breathing. */
+function correctHeadwords(files) {
+  const corrected = new Map();
+  for (const name of ["nomind", "vbind"]) {
+    const path = `steminds/${name}`;
+    const lines = entriesOf(read(files, path));
+    for (const [index, ...change] of WRONG_HEADWORDS) if (index === name) replaceEntry(name, lines, ...change);
+    const text = indexText(lines);
+    corrected.set(path, encode(text));
+    corrected.set(`${path}.lindex`, indexLines(text));
+  }
+  return corrected;
+}
+
+/** The endings of the future perfect, where the active participles are indicatives. */
+function correctFuturePerfect(files) {
+  const path = "endtables/out/fut_perf.out";
+  const table = Buffer.from(files.get(path));
+  const width = table.readUInt32LE(4);
+  for (let at = 8; at < table.length; at += width + RECORD_SIZE) {
+    const form = table.readUInt32LE(at + width);
+    // Only a participle has a case.
+    if (form & CASE_BITS && (form & MOOD_BITS) === INDICATIVE) {
+      table.writeUInt32LE((form ^ INDICATIVE) | PARTICIPLE, at + width);
+      // Those in -ων and -ον keep the accent of the stem, as in the other tables.
+      if (["wn", "on"].includes(table.toString("latin1", at, table.indexOf(0, at)))) {
+        table.writeUInt32LE(table.readUInt32LE(at + width + 18) | STEM_ACCENT, at + width + 18);
+      }
+    }
+  }
+  return new Map([[path, table]]);
 }
 
 // Latin ----------------------------------------------------------------------
@@ -1376,6 +1492,8 @@ export const RULES = {
   "mislabeled-records": correctLabels,
   "unread-entries": correctUnreadEntries,
   "lost-labels": restoreLabels,
+  "wrong-headwords": correctHeadwords,
+  "future-perfect-participles": correctFuturePerfect,
   "latin-classes-without-endings": completeLatinClasses,
   "latin-unknown-classes": correctLatinClasses,
   "latin-mislabeled-records": correctLatinLabels,

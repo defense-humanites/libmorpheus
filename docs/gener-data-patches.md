@@ -51,7 +51,7 @@ historical index (`5aa76d8c…`).
 
 ## Current patches
 
-There are 214 patches. 105 give a record the labels that it lacks, as
+There are 287 patches. 105 give a record the labels that it lacks, as
 [`lost-labels`](analysis-data-corrections.md#lost-labels) does: 45 lines `@` that lose
 the gender of the record before them, ten forms of ναῦς without a gender, the two lines
 of κεφαλῆφιν, which the index of analysis has feminine and genitive, and 48 misspelled
@@ -75,6 +75,9 @@ lemmas whose singular another record gives (Ῥωμαῖος, Περσείδης
 a number of their own. The plurals of the 38 headwords no longer have the flag
 `group-name`, as in analysis.
 
+76 correct 47 headwords without their breathing, or with a misplaced or stray mark, and
+seven single records, as [`wrong-headwords`](analysis-data-corrections.md#wrong-headwords) does.
+
 Five correct a record that analysis also reads wrongly,
 and give it the correction that the
 [analysis data](analysis-data-corrections.md#mislabeled-records) have, with its
@@ -88,52 +91,37 @@ evidence:
 | `stemsrc/nom.irreg:1395` (τις) | `:wd:a)/tta indef_pron enclitic neut nom acc pl epic` | `:wd:a)/tta indef_pron neut nom acc pl attic` |
 | `stemsrc/vbs.irreg:18` (εἰμί) | `:vb:e)a_si irreg_mi pres ind act pl enclitic 3rd epic` | `:vb:e)/a_si irreg_mi pres ind act pl 3rd epic` |
 
-The other seven correct the `invalid_derivation` exceptions of the corpus
+Four others correct `invalid_derivation` exceptions of the corpus
 ([gener-derivations.md](gener-derivations.md#invalid-source-records)). Their
 evidence is first the reading that the Alpheios analysis index
 (`steminds/vbind`) gives the same stem: the historical analysis build parsed
 some of these lines more leniently than the generation preparer does. A patch
-is **confirmed** when that index, or an identical record elsewhere in the
-sources, gives the patched reading. It is **conjectural** when the analysis
-index does not know the stem under that lemma, so that only the neighbouring
-records support the reading; the forms such a patch adds do not analyze back to
-their lemma.
+needs that index, or an identical record elsewhere in the sources, to give the patched
+reading.
 
-| Source | Original | Patched | Status | Reason and evidence |
-| --- | --- | --- | --- | --- |
-| `stemsrc/nom.proper:7941` (Ἀμμάτας) | `:de:*)ammat as_a masc stem_acc` | `:no:*)ammat as_a masc stem_acc` | Confirmed | `as_a` is a noun declension, not a derivation type. The same record is in `nom.proper:3864` as `:no:`. |
-| `stemsrc/vbs.simp.ml:3928` (βεβόλημαι) | `:de:bol e_stem,epic` | `:de:bol e_stem epic` | Confirmed | The comma joins the key `epic` to the derivation type. Analysis reads `bebolh :bebo/lhmai:perfp_vow:e_stem:epic`. |
-| `stemsrc/vbs.simp.ml:6272` (δινεύω) | `:de:dein ew late` | `:de:dein ew_denom late` | Conjectural | `ew` names no derivation type. The line closes the lemma's `:de:di_n ew_denom` group (δινέω), whose type is the only one that `ew` begins. The analysis index knows no `dein` stem for δινεύω. |
-| `stemsrc/vbs.simp.ml:9214` (ἔχω) | `:de:e)x  reg_conj,syll_aug` | `:de:e)x reg_conj syll_aug` | Confirmed | The comma joins the key `syll_aug` to the derivation type. Analysis reads `e)x :e)/xw:w_stem:reg_conj:syll_augment`. |
-| `stemsrc/vbs.simp.ml:15142` (μελιτόομαι) | `:de: melitt ow_denom` | `:de:melitt ow_denom` | Conjectural | The space after `:de:` empties the stem and shifts the tokens. The analysis index knows only `melit :melito/omai:ow_pr:ow_denom`. |
-| `stemsrc/vbs.simp.ml:22130` (στείνω) | `:de:sten w_stem mp` | `:vs:sten w_stem mp` | Conjectural | `w_stem` is a stem type, which belongs on a `:vs:` record, as in the neighbouring στένω block (`:vs:sten w_stem`). The analysis index gives `sten` to στένω (`sten :ste/nw:w_stem`), not to στείνω. |
-| `stemsrc/vbs.simp.ml:25428` (φράσσω) | `:de:farg numi,poetic` | `:de:farg numi poetic` | Confirmed | The comma joins the key `poetic` to the derivation type. Analysis reads `fargn :fra/ssw:umi_pr:numi:poetic`. |
+| Source | Original | Patched | Reason and evidence |
+| --- | --- | --- | --- |
+| `stemsrc/nom.proper:7941` (Ἀμμάτας) | `:de:*)ammat as_a masc stem_acc` | `:no:*)ammat as_a masc stem_acc` | `as_a` is a noun declension, not a derivation type. The same record is in `nom.proper:3864` as `:no:`. |
+| `stemsrc/vbs.simp.ml:3928` (βεβόλημαι) | `:de:bol e_stem,epic` | `:de:bol e_stem epic` | The comma joins the key `epic` to the derivation type. Analysis reads `bebolh :bebo/lhmai:perfp_vow:e_stem:epic`. |
+| `stemsrc/vbs.simp.ml:9214` (ἔχω) | `:de:e)x  reg_conj,syll_aug` | `:de:e)x reg_conj syll_aug` | The comma joins the key `syll_aug` to the derivation type. Analysis reads `e)x :e)/xw:w_stem:reg_conj:syll_augment`. |
+| `stemsrc/vbs.simp.ml:25428` (φράσσω) | `:de:farg numi,poetic` | `:de:farg numi poetic` | The comma joins the key `poetic` to the derivation type. Analysis reads `fargn :fra/ssw:umi_pr:numi:poetic`. |
 
-The three conjectural patches keep the source's own content and make the
-smallest edit that lets the preparer read the line:
+The three other `invalid_derivation` lines are left as they are, and give no form. Until
+data 0.5.0, a patch read each of them in the way that needed the smallest change, but
+analysis did not know the forms that they added:
 
-- **δινεύω.** The block has two groups, `:de:di_n euw` (δινεύω) and
-  `:de:di_n ew_denom` (δινέω, the variant that LSJ gives under δινεύω). The
-  broken line follows the second group, and `ew` is a prefix of `ew_denom`,
-  not of `euw`; the patch therefore reads it as a late spelling of δινέω,
-  not of δινεύω. Neither δεινέω nor δεινεύω is in LSJ. The patch adds 853
-  forms.
-- **μελιτόομαι.** Removing the stray space is the only edit that makes the
-  line parse. The source records `melitt-` beside `meli^t-`, but the analysis
-  index has only the latter.
-- **στείνω.** The patch corrects the record kind: a middle-passive present on
-  the stem `sten`, under στείνω, as the source has it. Whether that stem
-  belongs under στείνω rather than under στένω is not a question the patch
-  settles.
-
-Each of the three is reviewed again if Alpheios corrects the line, or as soon
-as better evidence turns up.
+- `stemsrc/vbs.simp.ml:6272`: `:de:dein ew late`, under δινεύω. `ew` names no type of
+  derivation. The patch read `ew_denom`. Neither δεινέω nor δεινεύω is in the LSJ.
+- `:15142`: `:de: melitt ow_denom`, under μελιτόομαι. The space empties the stem. Analysis
+  only knows `melit` under this lemma.
+- `:22130`: `:de:sten w_stem mp`, under στείνω. `w_stem` is not a type of derivation, and
+  analysis has the stem `sten` under στένω.
 
 ## Effect
 
 The five records of the first table add one lemma, καυχός, whose forms were under χαλκός, and
-no record. Over the whole Alpheios index, the other seven add 16 records, one lemma
-(βεβόλημαι) and 3,365 generated forms. They change nothing else and add no
+no record. The four patches of `invalid_derivation` lines add the lemma βεβόλημαι and 757 generated
+forms. They change nothing else and add no
 skipped record. The Ἀμμάτας block becomes identical to its correct twin and is
 merged with it. Its stem class has no ending table in the data as published, so
 its single record is skipped there; the
@@ -142,10 +130,7 @@ its single record is skipped there; the
 | Lemma | Forms before | After | Restored |
 | --- | ---: | ---: | --- |
 | ἔχω | 3,518 | 3,899 | the present system: ἔχω, εἶχον, ἔχεσκον… |
-| μελιτόομαι | 1,715 | 3,355 | the `melitt-` spelling, beside `meli^t-` |
-| δινεύω | 2,739 | 3,592 | the late `dein-` spelling |
 | φράσσω | 2,310 | 2,610 | the poetic present φάργνυμι |
-| στείνω | 252 | 367 | στένομαι, as the source records it |
 | βεβόλημαι | — | 76 | the epic perfect, absent until now |
 
 The corpus test now requires ἔχω to gain exactly its four present and
@@ -162,6 +147,10 @@ the wrong tenses of ἔχω and ἀμπέχω. They add eight, most of them for 
 ἱπποχάρμαι instead of ἱππόχαρμαι. Analysis reads them all back but ἠμπέσχεν, since it knows
 this verb form only as the source writes it, without the final nu. The index has seven
 records less, the Doric, Aeolic, and Ionic derivations of λιπάω.
+
+The 76 patches of `wrong-headwords` rename 24 lemmas, whose forms are the same but for the
+breathing, and take out 23 others that repeated a lemma with its right spelling. The index
+has 25 lemmas less, since Αἶνος and Ἀννίβας were there twice.
 
 The 44 patches of `is_group` add 907 forms, with the `exhaustive` option, and take none
 out. Analysis reads them all back.
@@ -195,7 +184,8 @@ welcome but not required. The text below is ready for that, as an issue on
 >   stem was meant for στένω;
 > - `vbs.simp.ml:25428`: `:de:farg numi,poetic` → `:de:farg numi poetic`.
 >
-> libmorpheus applies these corrections when it prepares its generation index
+> libmorpheus applies four of these corrections, and not those of lines 6272, 15142, and
+> 22130 of `vbs.simp.ml`, when it prepares its generation index
 > (`tools/gener-corpus-patches.tsv`, documented in
 > `docs/gener-data-patches.md`) and will drop each one once the upstream
 > source carries it.
@@ -209,7 +199,7 @@ Perseus.
 ## Adding a patch
 
 A patch corrects one line, keeps the source's content when the intent is not
-certain, and comes with its status, reason and evidence in the table above.
+certain, and comes with its reason and evidence in the table above.
 Adding one takes these steps:
 
 1. Add the line to `tools/gener-corpus-patches.tsv`, in source order; the
