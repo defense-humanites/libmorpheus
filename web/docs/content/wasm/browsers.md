@@ -103,6 +103,6 @@ The worker sends its errors back, so that the page never waits for an answer tha
 
 ## What the reader downloads
 
-Latin is 3 MiB of data, Greek 7 MiB, and the generation indexes 6 and 16 MiB more. Compressed with gzip, Latin is about 0.6 MB, Greek 1.5 MB, and their indexes 1.3 and 3.1 MB. Each file is a request, 121 of them for Latin and 161 for Greek: `fetchStemlib()` makes a few at a time, which its option `concurrency` sets, and HTTP/2 or later carries them on one connection. Serve them compressed, at an address that changes with their version, and let the browser keep them: `Cache-Control: max-age=31536000, immutable`. Load the data when the reader first needs them, not with the page.
+Latin is 3 MiB of data, Greek 6 MiB, and the generation indexes 6 and 16 MiB more. Compressed with gzip, Latin is about 0.6 MB, Greek 1.3 MB, and their indexes 1.3 and 3.1 MB. Each file is a request, 119 of them for Latin and 157 for Greek: `fetchStemlib()` makes a few at a time, which its option `concurrency` sets, and HTTP/2 or later carries them on one connection. Serve them compressed, at an address that changes with their version, and let the browser keep them: `Cache-Control: max-age=31536000, immutable`. Load the data when the reader first needs them, not with the page.
 
 The module uses neither threads nor shared memory, and so needs none of the headers that isolate a page.

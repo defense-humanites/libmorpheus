@@ -16,7 +16,7 @@ The code contains no vocabulary: the lemmas, stems, and endings are in a stem li
 | Ancient Greek | yes | yes |
 | Latin | no | yes |
 | Generation, with the index | yes | Latin only |
-| Files that the runtime reads | 7 MiB | 3 MiB for Latin, 7 MiB for Greek |
+| Files that the runtime reads | 6 MiB | 3 MiB for Latin, 7 MiB for Greek |
 | Generation index | 16 MiB | 6 MiB |
 
 **For Greek, take `alpheios`**, the reference of this project: it is the one that is still maintained. **For Latin, take `perseids`.** An application for both acquires both, each in its directory, and opens a context on each.
@@ -51,13 +51,21 @@ The commands correct a few errors of the stem libraries that can be proved from 
 | Greek, of Alpheios | `undeclared-classes` | Ἀπόλλων, Βαραββᾶς, and the other nouns of six classes |
 | | `compound-verbs` | The right name of about fifty compound verbs: ἐξέδειρε is `e)kde/rw` |
 | | `mislabeled-records` | νεῶν, ships, in Attic; ἔασι, and four other records |
+| | `unread-entries` (0.6.0) | ἀλάλυγξ, ἀγλαόπαις, Βεθήλ, and other entries that were never found |
+| | `lost-labels` (0.6.0) | The gender, the dialect, or the person that the source gives: λιπεῖν is only a form of λείπω |
+| | `wrong-headwords` (0.6.0) | The breathing of ἰσόδομος, Ἱεραπολίτης, and other headwords |
+| | `future-perfect-participles` (0.6.0) | ἑστήξουσα as a participle |
 | Latin | `latin-classes-without-endings` | *obses*, *praeses*, *concors*, *discors*, and the like |
 | | `latin-unknown-classes` | *crater*, *onager*, *character*, *paterfamilias* |
 | | `latin-mislabeled-records` | *itur*, *eatur*, *ibitur*, *iretur* |
 | | `latin-empty-stem` | *ens*, *entis* |
 | | `latin-ending-tables` | The imperatives *amator*, *amantor*, the supine, *audaci*, *acris* |
 | | `latin-wrong-records` | *ferrem* as a subjunctive, *natus* under *nascor*, *animalia* under *animal* |
-| | `latin-compound-verbs` | The right name of some compounds: *redeunt* is `redeo`, and *senatat* no form of *senator* |
+| | `latin-compound-verbs` | The right name of some compounds: *redeunt* is `redeo`, and *senatat* no form of *senator*. Since 0.6.0, *revertit* is `reverto`, and no longer `revorto` |
+| | `latin-unread-entries` (0.6.0) | *Antagoras* and 56 other names in *-as*, *Adiatorix*, *progener* |
+| | `latin-lost-labels` (0.6.0) | The gender of *lis*, *compos*, and some others |
+
+The corrections marked 0.6.0 come with this version of `@libmorpheus/data`.:in[python node]{ The commands of the Python and Node.js packages 0.8.0 do not make them yet, but these packages read the data that `npx @libmorpheus/data@0.6.0` acquires.}
 
 They add words, repair names, and remove a few wrong readings; the rest of the data is as its publisher has it. The Greek data of Perseids are not corrected. [The rules and their evidence](https://github.com/defense-humanites/libmorpheus/blob/main/docs/analysis-data-corrections.md) are in the repository, with the errors of the sources that they let show. The receipt and the manifest name the corrections, and you [cite them](/reference/versions#cite-and-report) with the revision.
 

@@ -45,7 +45,7 @@ For another platform, or to change the code, [build from source](/c/building).
 
 ## The data
 
-The library has no data. This command writes a [stem library](/guide/stem-data) for Greek to `morpheus-data`. It needs Node.js, Bun, or [Deno](/packages/data); the `libmorpheus-data` command of the [Python package](/packages/python) does the same, except for the generation index:
+The library has no data. This command writes a [stem library](/guide/stem-data) for Greek to `morpheus-data`. It needs Node.js, Bun, or [Deno](/packages/data); the `libmorpheus-data` command of the [Python package](/packages/python) does nearly the same, without the generation index, and with [fewer corrections](/guide/stem-data#corrections) in its version 0.8.0:
 
 ```sh
 npx @libmorpheus/data --dataset alpheios --with-gener \

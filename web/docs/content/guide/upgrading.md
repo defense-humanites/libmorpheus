@@ -39,9 +39,31 @@ npm writes `^0.8.0`, for example, in `package.json`. Before 1.0.0, this stands f
 :::
 
 - **The library.**:in[python node]{ Upgrading the package, even to a patch, does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library works with the new one without being compiled again, as long as the ABI is the same. But one linked with `-rpath`, as [Install and link](/c/install-and-link#with-pkg-config) does, looks in the directory that it was given: put the new library there, in place of the old one, or link the program again.}
-- **The data.** Those that you have still work, but if you acquired them before 0.9.0, **acquire them again** to have their [corrections](/guide/stem-data#corrections), in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
+- **The data.** Those that you have still work, but if you acquired them before 0.9.0, **acquire them again** to have their [corrections](/guide/stem-data#corrections), in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have. [Data 0.6.0](#the-data-of-libmorpheus-data-0-6-0) has more of them.
 
 **To obtain the same results again**, for a publication or a test, keep the exact versions, patches included:in[python]{: `pip freeze` lists them for a `requirements.txt`}:in[node wasm]{: `package-lock.json` has them, and `npm ci` installs them}, with [the receipts](/guide/publish-your-results) of the library and of the data.
+
+## The data of `@libmorpheus/data` 0.6.0
+
+This version of the data tool changes no code: the packages and the library stay the same. To have its [corrections](/guide/stem-data#corrections), acquire the data again:
+
+```sh
+npx @libmorpheus/data@0.6.0 --dataset alpheios --with-gener \
+  --output ./greek-data-0.6.0
+npx @libmorpheus/data@0.6.0 --dataset perseids --languages lat \
+  --with-gener --output ./latin-data-0.6.0
+```
+
+:in[wasm]{Add `--subset runtime --manifest` if you serve the files to a browser. }Of the 1,228,287 words of the Greek corpus that [Coverage](/guide/coverage) describes, 1,713 change, and 184 of the 272,029 Latin ones:
+
+- **Most of these changes are of a gender or a dialect**: ναῦς is feminine in all its readings. The lemmas stay the same.
+- **More words are read**: ἀλάλυγξ, ἀγλαόπαις, *Antagoras*, *progener*. They are rare.
+- **Readings that the sources of the data do not have disappear**: λιπεῖν is only a form of λείπω, and no longer of λιπάω; ὄμβρος is no longer read twice. Three words lose every analysis: their editions write them without a breathing, or with a misplaced one.
+- **ἑστήξουσα** and the like are participles, and no longer indicatives.
+- **Some lemmas change their name**: *revertit* is under `reverto`, and no longer `revorto`, and 37 Greek names without a right breathing are corrected or taken out. `iso/domos` is now `i)so/domos`, and `*euripi/dhs` gives way to `*eu)ripi/dhs`. If you store lemmas, [compare them](#compare-your-results).
+- **Generation** gives Σάτυρος, Καῖσαρ, and *Cyclops* their singular, which was missing, and no longer the forms of λιπάω that came from a wrong dialect.
+
+Keep the data and the index of the same version together.:in[python node]{ The commands of the Python and Node.js packages 0.8.0 still acquire the former data, those of 0.5.0.}:in[python]{ The option `--gener-index` refuses the new index: acquire both with the command above.} The subset `runtime` no longer has `Greek/stemsrc/lemlist`, which the library does not read: take the whole data if you read this file yourself.
 
 ## From 0.9.1 to 0.10.0
 

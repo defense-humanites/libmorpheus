@@ -10,6 +10,9 @@ import { readFileSync } from "node:fs";
 
 const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const pinned = manifest.devDependencies;
+// The Node.js binding pins a data package of its own, which may be an earlier one.
+const node = JSON.parse(readFileSync(
+  new URL("../node_modules/@libmorpheus/node/package.json", import.meta.url), "utf8"));
 
 export const VERSIONS = {
   native: manifest.documents.native,
@@ -18,4 +21,5 @@ export const VERSIONS = {
   node: pinned["@libmorpheus/node"],
   wasm: pinned["@libmorpheus/wasm"],
   data: pinned["@libmorpheus/data"],
+  nodeData: node.dependencies["@libmorpheus/data"],
 };

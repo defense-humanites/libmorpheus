@@ -91,7 +91,7 @@ The command writes `morpheus-data`. `--with-gener` adds the index that [generati
 :::
 
 ::: for c
-The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js, Bun, or [Deno](/packages/data) where you prepare the data; your program does not. The `libmorpheus-data` command of the [Python package](/packages/python) does the same without them, except for the index.
+The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js, Bun, or [Deno](/packages/data) where you prepare the data; your program does not. The `libmorpheus-data` command of the [Python package](/packages/python) does nearly the same without them: it does not prepare the index, and its version 0.8.0 makes [fewer corrections](/guide/stem-data#corrections).
 :::
 
 Latin has data of its own, which [Latin](/guide/latin) acquires. [Stem data](/guide/stem-data) describes both.

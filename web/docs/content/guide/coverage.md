@@ -9,7 +9,7 @@ keywords: "recall, unknown words, unrecognized, missing, vocabulary, accuracy, c
 
 Over 1.2 million words of Greek, from Homer to the fifteenth century, the analyzer leaves five words in a thousand without analysis; over 270,000 words of Latin, eleven. This page gives the figures by genre and by work, and says what the missing words are.
 
-They were measured with the native library 0.9.0, its default options, and the stem libraries that the packages acquire, [with their corrections](/guide/stem-data#corrections): Alpheios for Greek, Perseids for Latin. [Another measure](#the-right-lemma) says how often the right lemma is among those proposed.
+They were measured with the native library 0.9.0, its default options, and the stem libraries that `@libmorpheus/data` 0.5.0 acquires, [with their corrections](/guide/stem-data#corrections): Alpheios for Greek, Perseids for Latin. [Another measure](#the-right-lemma) says how often the right lemma is among those proposed.
 
 ## By genre
 
