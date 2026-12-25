@@ -348,7 +348,11 @@ firstline = 0;
 		if( ! comp && isspace((unsigned char)*(buf+slen)) ) {
 			a = buf+slen;
 			while(isspace((unsigned char)*a)) a++;
-			Xstrncpy(keys,a,LONGSTRING);
+			/* Only the end of the line may be left out. */
+			if (!Xstrncpy(keys,a,LONGSTRING) &&
+			    strcspn(a,"\n") >= LONGSTRING)
+				morpheus_runtime_error_record(
+					MORPHEUS_RUNTIME_ERROR_INTERNAL);
 			rval = 1;
 			break;
 		} else if (comp < 0 ) {

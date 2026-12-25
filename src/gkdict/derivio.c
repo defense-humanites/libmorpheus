@@ -564,6 +564,7 @@ printf("curstemkyes [%s] %o\n", tmp1 , has_morphflag(morphflags_of(gstr),R_E_I_A
 			keylen = snprintf(tmp2,sizeof tmp2,"%s:%s%s",stembuf,lemma,tmp1);
 			if( keylen < 0 || keylen >= (int)sizeof tmp2 ) {
 				morpheus_runtime_diagnostic("derivation key is too long\n");
+				morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
 				continue;
 			}
 /*
@@ -574,6 +575,7 @@ printf("about to add [%s]\n", tmp2 );
 			if( used >= LONGSTRING ||
 			    (size_t)keylen + (used != 0) >= LONGSTRING - used ) {
 				morpheus_runtime_diagnostic("derivation key buffer is full\n");
+				morpheus_runtime_error_record(MORPHEUS_RUNTIME_ERROR_INTERNAL);
 				continue;
 			}
 			if( used ) rkeys[used++] = ' ';

@@ -135,14 +135,12 @@ above in the `emscripten/emsdk:4.0.15` container and uploads `morpheus.mjs`,
 
 The module validates the same required files as the native library when a
 context is opened (`rule_files/*.table`, `steminds/{nomind,vbind}{,.lindex}`,
-`endtables/indices/{nendind,vbendind}`, plus `rule_files/ppasslist.table` for
-Greek) and then reads lazily, by stem class and analysis path,
-`endtables/out/*.out`, `derivs/indices/derivind`, and `stemsrc/vbs.cmp.ml`
-(compound verbs), plus
-the index for generation, `gener.index` at the stemlib root for Greek and in
-`Latin/` for Latin. A missing lazy file surfaces
-as an internal error on the forms that need it. Generation fails with a
-stemlib error when `stemsrc/vbs.cmp.ml` or `gener.index` is missing, but only
+`endtables/indices/{nendind,vbendind}`, `derivs/indices/derivind`,
+`stemsrc/vbs.cmp.ml` except for Italian, plus `rule_files/ppasslist.table` for Greek) and then reads
+lazily, by stem class and analysis path, `endtables/out/*.out`, plus the index for
+generation, `gener.index` at the stemlib root for Greek and in `Latin/` for Latin.
+A missing lazy file surfaces as an internal error on the forms that need it.
+Generation fails with a stemlib error when `gener.index` is missing, but only
 skips, and counts, the records whose ending table is. Applications therefore
 ship the whole set. Measured on the Perseids stemlib, that is about 3 MiB for
 Latin and 7 MiB for Greek. Under Node.js the facade mounts a host directory

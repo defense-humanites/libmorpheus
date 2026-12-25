@@ -105,6 +105,13 @@ static morpheus_status validate_stemlib(const char *root, int language)
         root,directory,required_files[i]);
     if(status != MORPHEUS_OK) return(status);
   }
+  /* Analysis fails on the first compound without it. No package acquires
+   * Italian data: they still open without the list. */
+  if(language != ITALIAN) {
+    morpheus_status status=morpheus_validate_stemlib_file(
+        root,directory,CMPVBLIST);
+    if(status != MORPHEUS_OK) return(status);
+  }
   if(language == GREEK)
     return(morpheus_validate_stemlib_file(root,directory,PPASSLIST));
   return(MORPHEUS_OK);

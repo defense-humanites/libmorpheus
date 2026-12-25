@@ -965,7 +965,8 @@ endstrcmp(char *wendstr, char *haveendstr)
 		wlen = Xstrlen(wendstr);
 		hp = haveendstr;
 		sp = tmp;
-		for(i=0;i<wlen;) {
+		/* Beyond the end of a shorter ending, the buffer holds another one. */
+		for(i=0;i<wlen && *hp;) {
 			if( ! isalpha((unsigned char)*hp) && *(wendstr+i) != *hp ) {
 				hp++;
 				continue;

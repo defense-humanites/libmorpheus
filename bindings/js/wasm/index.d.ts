@@ -94,6 +94,7 @@ export const MorpheusCompatFlag: Readonly<{
 export const REQUIRED_STEMLIB_FILES: Readonly<{
   common: readonly string[];
   greek: readonly string[];
+  latin: readonly string[];
 }>;
 
 export const LANGUAGE_DIRECTORIES: Readonly<Record<MorpheusLanguage, string>>;

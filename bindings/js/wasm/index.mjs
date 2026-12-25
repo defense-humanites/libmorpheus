@@ -91,10 +91,9 @@ export const MorpheusCompatFlag = Object.freeze({
 
 /**
  * Files that `open()` requires under `<root>/<Language>/`. The analyzer also
- * reads lazily, by stem class and analysis path: `endtables/out/*.out`,
- * `derivs/indices/derivind`, and `stemsrc/vbs.cmp.ml` (compound verbs);
- * generation reads
- * `<root>/gener.index` for Greek and `<root>/Latin/gener.index` for Latin.
+ * reads `endtables/out/*.out` lazily, by stem class and analysis path;
+ * generation reads `<root>/gener.index` for Greek and
+ * `<root>/Latin/gener.index` for Latin.
  */
 export const REQUIRED_STEMLIB_FILES = Object.freeze({
   common: Object.freeze([
@@ -112,7 +111,8 @@ export const REQUIRED_STEMLIB_FILES = Object.freeze({
     "endtables/indices/vbendind",
     "derivs/indices/derivind",
   ]),
-  greek: Object.freeze(["rule_files/ppasslist.table"]),
+  greek: Object.freeze(["stemsrc/vbs.cmp.ml", "rule_files/ppasslist.table"]),
+  latin: Object.freeze(["stemsrc/vbs.cmp.ml"]),
 });
 
 /** Directory name of each language inside a stemlib root. */
@@ -896,6 +896,7 @@ export class Morpheus {
     if (!directory) throw new RangeError(`unknown language: ${language}`);
     const files = [...REQUIRED_STEMLIB_FILES.common];
     if (language === MorpheusLanguage.Greek) files.push(...REQUIRED_STEMLIB_FILES.greek);
+    if (language === MorpheusLanguage.Latin) files.push(...REQUIRED_STEMLIB_FILES.latin);
     return files.map((file) => `${directory}/${file}`);
   }
 

@@ -7,6 +7,7 @@
 
 #include "../src/gkdict/derivio.proto.h"
 #include "../src/morphlib/runtime_context.h"
+#include "../src/morphlib/runtime_context_internal.h"
 
 static void
 initialize_reduplication_buffers(void)
@@ -15,6 +16,26 @@ initialize_reduplication_buffers(void)
 	char keys[LONGSTRING] = { 0 };
 
 	assert(checkaugredup(stem,keys) >= 0);
+}
+
+/* The keys that do not fit after `used` others are not left out in silence. */
+static void
+check_joined_derivations(size_t used, int fit)
+{
+	char suffixes[] = ":aor1:ew_denom :reg_fut:ew_denom";
+	char stem[] = "fil";
+	char suffix[] = "hs";
+	char lemmas[] = ":file/w:ew_denom";
+	char none[] = "";
+	char keys[LONGSTRING] = { 0 };
+
+	memset(keys,'k',used);
+	assert(checkcomderivs(suffixes,stem,suffix,lemmas,keys,none,none) ==
+	       (fit ? 2 : 0));
+	assert(!fit || strstr(keys + used,":file/w:"));
+	assert(morpheus_runtime_context_error(morpheus_runtime_context_current()) ==
+	       (fit ? MORPHEUS_RUNTIME_ERROR_NONE : MORPHEUS_RUNTIME_ERROR_INTERNAL));
+	morpheus_runtime_context_clear_error(morpheus_runtime_context_current());
 }
 
 int
@@ -39,6 +60,10 @@ main(void)
 	assert(stemstr_in_cache("shared-stem",keys));
 	assert(!strcmp(keys,"greek-keys"));
 	initialize_reduplication_buffers();
+	morpheus_runtime_context_set_diagnostics(greek,0);
+	check_joined_derivations(0,1);
+	check_joined_derivations(LONGSTRING - 200,1);
+	check_joined_derivations(LONGSTRING - 10,0);
 
 	morpheus_runtime_context_activate(latin);
 	assert(!stemstr_in_cache("shared-stem",keys));

@@ -52,7 +52,7 @@ requires another ABI review.
 | `MORPHEUS_NO_MEMORY` | Allocation failed. |
 | `MORPHEUS_INPUT_TOO_LONG` | Input or constructed stemlib path exceeds capacity. |
 | `MORPHEUS_OUT_OF_RANGE` | Result index is invalid. |
-| `MORPHEUS_INTERNAL_ERROR` | Internal state or arithmetic failure. |
+| `MORPHEUS_INTERNAL_ERROR` | Internal state or arithmetic failure, or more entries for one stem than the engine can join (changed data only). A word that gives it in a text makes the scansion of the whole text fail. |
 | `MORPHEUS_BUFFER_TOO_SMALL` | Caller storage is too small. |
 | `MORPHEUS_STEMLIB_ERROR` | Required language data is absent, unreadable, or empty. |
 | `MORPHEUS_RESULT_LIMIT_EXCEEDED` | A generation request matched more records than its configured limit. |
@@ -466,8 +466,9 @@ mirror the data or are left for later:
 The context loads and validates `<stemlib_path>/gener.index` on its first generation call and retains it for
 warm lookups. The index is derived stem data and is not part of the installed
 C ABI package. Its absence does not affect analysis calls; generation reports
-`MORPHEUS_STEMLIB_ERROR` until a valid index is deployed, and also when
-`Greek/stemsrc/vbs.cmp.ml`, the list of compound verbs, is missing or empty.
+`MORPHEUS_STEMLIB_ERROR` until a valid index is deployed. Without
+`Greek/stemsrc/vbs.cmp.ml`, the list of compound verbs, no context opens since native
+release 0.11.0; before, analysis failed on the first compound.
 
 ### Latin lemma generation
 

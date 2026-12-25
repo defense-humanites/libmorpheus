@@ -2,9 +2,9 @@
 //
 // The subset of a stemlib that the libmorpheus runtime reads: what open()
 // validates (the rule tables, the stem indices and their pre-index sidecars,
-// the ending and derivation indices) plus what analysis and generation read
-// lazily (the ending tables by stem class, the compound verb list, and the
-// generation indices). The historical sources under stemsrc/, the index
+// the ending and derivation indices, and the compound verb list) plus what
+// analysis and generation read lazily (the ending tables by stem class and
+// the generation indices). The historical sources under stemsrc/, the index
 // production scripts, the old copies of the rule tables and the per-dataset
 // extras are not read at run time.
 
