@@ -41,7 +41,7 @@ COMPOUNDS = (
 # whether it is enclitic, that it had and that it has now.
 RECORDS = (
     ('new/n', 'nau=s', (('attic',), False), None),
-    ('new=n', 'nau=s', None, (('attic',), False)),
+    ('new=n', 'nau=s', None, (('attic', 'ionic', 'doric', 'epic'), False)),
     ('kauxo/s', 'xalko/s', ((), False), None),
     ('kauxo/s', 'kauxo/s', None, ((), False)),
     ('a)/tta', 'tis', (('epic',), True), (('attic',), False)),
@@ -67,6 +67,24 @@ PERFECT = ('e)/skulken', 'sku/llw')
 SPARED = (('e)/rrei', 'r(e/w'), ('qarrhte/on', 'qarshte/on'), ('*)aktori/wne', '*)aktori/wn'), ('*tufw=nos', '*tufw=n'), ('*xa/leb', '*xa/lebos'))
 # A form with a wrong accent, that the entry of the nominative must not bring.
 WRONG = '*tufw=nwn'
+# Labels that the source gives and that the entry lacked: a form, its lemma, and
+# the field of the reading that it completes, before and after.
+LABELS = (
+    # a gender that the lines after the first one of a record lost
+    ('new/s', 'nau=s', 'genders', (), ('feminine',)),
+    ('xalkh=s', 'xalkeu/s', 'genders', ('feminine', 'masculine'), ('masculine',)),
+    # a misspelled label: ioni, geog__name, 3sg, impf, imper
+    ('ko/teron', 'po/teros', 'dialects', (), ('ionic',)),
+    ('*)antio/xeian', '*)antio/xeia', 'morph_flags', (), ('geographic-name',)),
+    ('h)mpe/sxe', 'a)mpe/xw', 'person', None, 'third'),
+    ('u(poaktai/nonto', 'u(poaktai/nomai', 'tense', None, 'imperfect'),
+    ('e)/reio', 'e)rw=', 'mood', None, 'imperative'),
+)
+# Forms that only came from the lost labels: a superlative of a superlative, a noun
+# in -ea with the plural of a feminine, λιπεῖν as an Ionic form of λιπάω.
+ENDED = (('a)fhlikestatw/tata', 'a)fh=lic'), ('kte/reis', 'kte/rea'), ('lipei=n', 'lipa/w'))
+# The lines of a numeral are for its three genders, though they follow a neuter.
+GENDERS = ('triakontate/ssarsi', 'triakontate/ssares')
 UNCHANGED = ('*kai=sar', '*kai/saros')
 
 definition = DATASETS['alpheios']
@@ -126,6 +144,17 @@ with m.Library(library_path) as library:
         for form, lemma in SPARED:
             check(lemma in lemmas(after, form), f'{form} loses {lemma}')
             check(len(after.analyze(form)) == len(before.analyze(form)), f'{form} has other readings')
+        for form, lemma, field, old, new in LABELS:
+            readings = [{str(getattr(reading, field)) if isinstance(getattr(reading, field), str) else getattr(reading, field) and tuple(map(str, getattr(reading, field)))
+                         for reading in context.analyze(form) if reading.lemma == lemma} for context in (before, after)]
+            check(old in readings[0] and old not in readings[1] and new in readings[1], f'{form} of {lemma}: {readings}, not {old} and then {new}')
+        for form, lemma in ENDED:
+            generated = {generation.surface.replace('^', '').replace('_', '') for generation in after.generate(lemma, m.GenerationOptions(exhaustive=True))}
+            check(lemma in lemmas(before, form), f'{form} did not have the lemma {lemma}')
+            check(lemma not in lemmas(after, form) and form not in generated, f'{form} is still a form of {lemma}')
+        form, lemma = GENDERS
+        genders = {gender for reading in after.analyze(form) if reading.lemma == lemma for gender in reading.genders}
+        check(genders == {'masculine', 'feminine', 'neuter'}, f'{form} is only {genders}')
         # An uncontracted subjunctive is a form of the dialects.
         for context, ordinary in ((before, True), (after, False)):
             readings = [reading for reading in context.analyze('fane/wsi') if reading.lemma == 'fai/nw']
@@ -136,4 +165,4 @@ with m.Library(library_path) as library:
 
 if failures:
     sys.exit('\n'.join(failures))
-print(f'{len(WORDS)} classes, {len(COMPOUNDS)} compound verbs, {len(RECORDS)} records, and {len(UNREAD)} unread entries read as corrected')
+print(f'{len(WORDS)} classes, {len(COMPOUNDS)} compound verbs, {len(RECORDS)} records, {len(UNREAD)} unread entries, and {len(LABELS)} labels read as corrected')

@@ -145,6 +145,118 @@ _MOVED_ENTRIES = (
 #: The class that the entry of the perfects in -λκα lacks, and a type declared twice.
 _PERFECT_STEM = ("\nulk :ullw\n", "\nulk :perf_act:ullw\n")
 _DECLARED_TWICE = "illw 037 reg_deriv\n"
+#: Greek entries that lack labels which their source gives them: the index, the
+#: labels, then the key and the entry of each one.
+_LOST_LABELS = (
+    ("nomind", "fem", (
+        ("*)wreiqui", ":*)wrei/quia:a_hs"), ("2naun", "nau=n:nau=s:irreg_decl3:acc:sg:attic"),
+        ("2naus", "nau=s:nau=s:irreg_decl3:acc:pl:attic"), ("2naus", "nau=s:nau=s:irreg_decl3:nom:sg:attic"),
+        ("2nausi", "nausi/:nau=s:irreg_decl3:dat:pl:attic"),
+        ("2nausin", "nausi/n:nau=s:irreg_decl3:dat:pl:attic:nu_movable"),
+        ("2nees", "ne/es:nau=s:irreg_decl3:nom:pl:attic"),
+        ("2neoin", "neoi=n:nau=s:irreg_decl3:gen/dat:dual:attic"),
+        ("2newn", "new=n:nau=s:irreg_decl3:gen:pl:attic"), ("2news", "new/s:nau=s:irreg_decl3:gen:sg:attic"),
+        ("2nhes", "nh=es:nau=s:irreg_decl3:nom:pl:attic"), ("2nhi", "nhi/:nau=s:irreg_decl3:dat:sg:attic"),
+        ("a)nqrwp", ":a)nqrwpe/h:eh_ehs:ionic"), ("a)pori", ":a)pori/a:h_hs:ionic"),
+        ("a)rthri", ":a)rthri/a:h_hs:ionic"), ("h(b", ":h(/bh:h_hs:doric"), ("i)te", ":i)te/a:h_hs:ionic"),
+        ("li", "li_:li/s2:s_tos:acc:sg"), ("mast", ":ma/stis:is_ews:acc:sg:*od."),
+        ("mast", ":ma/stis:is_ews:dat:sg:*il."), ("nwxeli", ":nwxeli/a:h_hs:ionic"),
+        ("swfrosun", ":swfrosu/nh:h_hs:doric"), ("u(peropli", ":u(peropli/a:h_hs:dat:pl:epic"),
+    )),
+    ("nomind", "masc", (
+        ("*)ifitiw", ":*)ifiti/wn:n_nos"), ("*)ifitiw", ":*)ifiti/wn:n_nos:sg"),
+        ("*boukefal", ":*boukefa/las:hs_ou:gen:sg:doric:stem_acc"),
+        ("a)ristotexn", ":a)ristote/xnhs:hs_ou:voc:sg"),
+        ("a)rxier", ":a)rxiereu/s:eus_ews:gen:sg:ionic:suff_acc"), ("gel", ":ge/lws:aos_aou:acc:sg"),
+        ("gel", ":ge/lws:aos_aou:dat:sg:epic"), ("i(pparx", ":i(ppa/rxhs:hs_ou:gen:sg:ionic"),
+        ("polu", ":polu/pous2:pous_podos:acc:pl"), ("polu", ":polu/pous2:pous_podos:nom:pl"),
+        ("stigmati", ":stigmati/as:hs_ou:ionic"), ("xalk", ":xalkeu/s:eus_ews:acc:pl:epic:suff_acc"),
+        ("xalk", ":xalkeu/s:eus_ews:nom:pl:attic:suff_acc"),
+        ("xalk", ":xalkeu/s:eus_ews:nom:pl:epic:suff_acc"), ("xalk", ":xalkeu/s:eus_ews:nom:pl:suff_acc"),
+    )),
+    ("nomind", "neut", (
+        ("e)pihr", ":e)pi/hra:os_ou:sg:poetic"), ("e)reb", ":e)/rebos:hs_eos:gen:ionic"),
+        ("kter", ":kte/rea:hs_eos"), ("qu", ":qu/os:hs_eos:epic"), ("qu", ":qu/os:hs_eos:epic:*hes."),
+        ("thlikout", ":thlikou=tos:art_adj:dat"),
+    )),
+    ("nomind", "masc/fem", (
+        ("eu)n", ":eu)=nis1:is_idos:pl"),
+    )),
+    ("nomind", "masc/neut", (
+        ("ple", ":ple/ws:ws_wn:dat:sg"),
+    )),
+    ("nomind", "masc/fem/neut", (
+        ("2w(ntinwn", "w(ntinw=n:o(/stis:relative:gen:pl:late"), ("trof", ":tro/fis:is_ews:gen:sg"),
+    )),
+    ("nomind", "geog_name", (
+        ("*)antigoni", ":*)antigoni/a:h_hs:fem"), ("*)antioxei", ":*)antio/xeia:a_hs:fem"),
+        ("*galeri", ":*galeri/a:h_hs:fem"), ("*gisxal", ":*gi/sxala:os_ou:neut:pl"),
+        ("*puqi", ":*pu/qia:os_ou:neut:pl"), ("2*puqoi", "*pu_qoi=:*puqw/:adverb"),
+    )),
+    ("nomind", "pers_name", (
+        ("*foufeti", ":*foufe/tios:os_ou:masc"), ("*pamul", ":*pamu/lhs:hs_ou:masc"),
+    )),
+    ("nomind", "irreg_superl", (
+        ("a)fhlikestat", ":a)fh=lic:os_h_on"), ("e)leuqerikowtat", ":e)leuqeriko/s:os_h_on"),
+        ("e)mmetrwtat", ":e)/mmetros:os_h_on"),
+    )),
+    ("nomind", "stem_acc", (
+        ("a)ntiper", ":a)ntipe/ra:h_hs:fem"), ("a)ntiper", ":a)ntipe/ra:h_hs:fem:epic"),
+        ("gowd", ":gow/dhs:hs_es"), ("i(ppoxarm", ":i(ppoxa/rmhs:hs_ou:masc"),
+    )),
+    ("nomind", "irreg_comp", (
+        ("e)mmetrwter", ":e)/mmetros:os_h_on"),
+    )),
+    ("nomind", "aeolic", (
+        ("2e)ndoi", "e)/ndoi:e)/ndoi:adverb:doric"),
+    )),
+    ("nomind", "ionic", (
+        ("khlwnhi", ":kh/lwn:os_ou:neut"), ("koter", ":po/teros:os_h_on"),
+    )),
+    ("nomind", "diminutive", (
+        ("nhpiax", ":nhpi/axos:os_on:epic"), ("qrani", "qra_ni:qra=nos:os_ou:neut:*ar.:stem_acc"),
+        ("qulaki", "qu_laki:qula/kion:os_ou:neut"), ("xameun", ":xameu/nh:is_idos:fem:*theocr.:suff_acc"),
+    )),
+    ("nomind", "poetic", (
+        ("2speatessi", "spea/tessi:spe/os:hs_eos:neut:dat:pl"),
+    )),
+    ("nomind", "gen:dat:acc", (
+        ("ai)gilo", ":ai)gi/lwy:y_pos:masc:ant_acc"), ("saut", ":sautou=:art_adj:suff_acc"),
+        ("seaut", ":sautou=:art_adj:suff_acc"), ("sewt", ":sautou=:art_adj:ionic:suff_acc"),
+    )),
+    ("vbind", "3rd:sg", (
+        ("1doi", "doi=:di/dwmi:omi_aor:aor:opt:act:comp_only:late"),
+        ("1h)mpesxe", "h)mpe/sxe:a)mpe/xw:aor2:aor:ind:act"),
+    )),
+    ("vbind", "1st:sg", (
+        ("1e)leusiw", "e)leusi/w:e)leu/qw:reg_fut:fut:ind:act:doric"),
+        ("1e)pieisomai", "e)piei/somai:e)piei/somai:reg_fut:fut:ind:mid:epic"),
+        ("1h)mpesxon", "h)mpe/sxon:a)mpe/xw:aor2:aor:ind:act"),
+    )),
+    ("vbind", "imperat", (
+        ("1e)reio", "e)/reio:e)rw=:ath_secondary:aor:mid:2nd:sg:epic"),
+    )),
+    ("vbind", "2nd:sg", (
+        ("1i)e", ":ei)=mi:irreg_mi:pres:imperat:act:late"),
+    )),
+    ("vbind", "imperf", (
+        ("1u(poaktainonto", "u(poaktai/nonto:u(poaktai/nomai:w_stem:ind:mp:3rd:pl"),
+        ("h)x", "h)=x:e)/xw:w_stem:ind:act:doric:has_augment"),
+    )),
+    ("vbind", "doric", (
+        ("3a(l", ":h(lo/w:ow_denom:comp_only"), ("a(l", ":h(lo/w:ow_pr:ow_denom:comp_only"),
+    )),
+    ("vbind", "has_augment", (
+        ("a)pekatestaq", ":a)pokaqi/sthmi:aor_pass:ind:late:double_aug"),
+        ("e)w|gnu", ":oi)/gw:w_stem:syll_augment:late"),
+    )),
+    ("vbind", "attic", (
+        ("3lip", ":lipa/w:aw_denom:late"), ("lip", ":lipa/w:aw_pr:aw_denom:late"),
+    )),
+    ("vbind", "unaugmented", (
+        ("ei)wq", ":ei)/wqa:perf_act:plup"),
+    )),
+)
 
 # Fields of a compiled ending record.
 _TABLE_MAGIC = 44440001
@@ -479,6 +591,28 @@ def _correct_unread_entries(files: Mapping[str, bytes], sources: Mapping[str, by
         ("rule_files/derivtypes.table", _DECLARED_TWICE, ""),
     ):
         corrected[path] = _replace_once(path, _read(files, path), error, correct).encode("latin-1")
+    return corrected
+
+
+def _restore_labels(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Greek indices with the labels that the sources give, and that their entries lack."""
+    del sources
+    corrected = {}
+    for name in ("nomind", "vbind"):
+        path = f"steminds/{name}"
+        lines = {key: entries for key, *entries in (line.split(" ") for line in _read(files, path).split("\n"))}
+        for index, labels, records in _LOST_LABELS:
+            if index != name:
+                continue
+            for key, entry in records:
+                entries = lines.get(key, [])
+                if entry not in entries:
+                    raise ValueError(f"{name} does not have the entry {key} {entry} as expected")
+                # Once only: the index may repeat it, or have it with these labels already.
+                lines[key] = sorted({*entries, f"{entry}:{labels}"} - {entry})
+        text = "\n".join(" ".join([key, *entries]) for key, entries in lines.items())
+        corrected[path] = text.encode("latin-1")
+        corrected[f"{path}.lindex"] = _index_lines(text)
     return corrected
 
 
@@ -1139,6 +1273,7 @@ RULES = {
     "compound-verbs": _correct_compound_verbs,
     "mislabeled-records": _correct_labels,
     "unread-entries": _correct_unread_entries,
+    "lost-labels": _restore_labels,
     "latin-classes-without-endings": _complete_latin_classes,
     "latin-unknown-classes": _correct_latin_classes,
     "latin-mislabeled-records": _correct_latin_labels,

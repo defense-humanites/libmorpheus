@@ -36,8 +36,8 @@ and the number and the digest of the files that they change or add. `files` is
 still the tree as published, and `subset` is what was written. With `--manifest`,
 `stemlib-manifest.json` names them too. To cite corrected data, give their names
 with the revision: "Alpheios, revision `4632415`, with the corrections
-`undeclared-classes`, `compound-verbs`, `mislabeled-records`, and `unread-entries` of
-libmorpheus".
+`undeclared-classes`, `compound-verbs`, `mislabeled-records`, `unread-entries`, and
+`lost-labels` of libmorpheus".
 
 The command writes the data as published, and the receipt has `null`, with
 `--no-corrections`, in JavaScript `corrections: false`, and in Python
@@ -217,6 +217,59 @@ which patches do not cover. ἔσκυλκε is thus analyzed, and not generated.
   classes ([#287](https://github.com/defense-humanites/libmorpheus/issues/287));
 - the optative of ἀνίημι, which `aor opt ind` loses. The stem of the record is `a)nies`,
   and would give ἀνιέσαιμι, not the ἀνέσαιμι of the *Iliad*.
+
+## `lost-labels`
+
+**The error.** 92 entries of the stem indices lack a label that their source gives them:
+
+| Label | Entries | Why it is lost |
+| --- | ---: | --- |
+| A gender | 48 | A line `@` adds an ending or a dialect to the record before it, and inherits what a comma joins to its class, but not the gender when a space comes before it: `:no:xalk eus_ews suff_acc masc`, then `@ nom pl attic`. ναῦς has no gender in its Attic forms, whose lines do not give it |
+| The cases of σαυτοῦ and αἰγίλωψ | 4 | The source has three, in a form that the indexer dropped |
+| Any other | 40 | The source misspells it: `ioni`, `dimunitive`, `geog__name`, `stem_accc`, `impf`, `3sg` |
+
+An entry without its gender has every gender of its class: χαλκῆς, the plural of χαλκεύς,
+was also feminine. Without its person, ἠμπέσχε had none.
+
+**The correction** adds the labels to the entry, and nothing else. An entry that has then
+become the same as another one is there once.
+
+**Evidence.** The labels are those of the source record. A misspelled one is taken for
+the label of the engine that it resembles and that fits the word: `super` and `compar`,
+on a stem in -τατ- or -τερ-, are `irreg_superl` and `irreg_comp`, since `superl` and
+`comp` would add the suffix again. For the gender of ναῦς, the evidence is its other
+records in the same file.
+
+**Effect**, over the 63,492 distinct forms of the Greek treebanks: 70 change.
+
+- No form gains a lemma, and none loses its last reading. 36 have fewer readings, most
+  often because one now covers the other: νεῶν had one without a gender, and one with it.
+- λιπεῖν and its compounds are no longer forms of λιπάω, but only of λείπω: the source
+  has λιπάω `late Attic`, and this was an Ionic form.
+- The readings of ἀναλῶσαι… as compounds of ἡλόω, "to nail", are now Doric, as the
+  source has `a(l`. Those of ἀναλίσκω are the same.
+
+The [generation patches](gener-data-patches.md#current-patches) correct the records
+themselves. The forms that only came from the lost labels are gone from both, such as
+ἀφηλικεστατώτατος, the superlative of a superlative.
+
+**Left as they are**:
+
+- `apocope`, `dissimilation`, and `unasp_preverb`, which 58 entries lack (κάδ, ἀμβολή,
+  τριχός). The engine would also give them to the other readings of the word: τρίχα, "in
+  three", would have the dissimilation of θρίξ;
+- the lines `@` of μέγας (`dual`, `pl`, `voc`) and those of τέσσαρες and its compounds
+  (`end:rsi dat pl`), which follow a masculine or a neuter, and are for the three genders;
+- the lines `@` for one ending and nothing else, as `@ end:ew` of Ἀΐδης. The index of
+  analysis does not keep this limit, so the entry has the whole paradigm. With its gender, it
+  would hide the more precise readings;
+- the cases of Ῥαχήλ, Ἡσαῦ, Θεοφανῶ, and τοιουτουσί, where those of the source look
+  incomplete or wrong; Παραύαιος, whose headword and label disagree on the accent;
+- names of authors, regions, or months, and notes (`rarely`, `needs_accent`). A few
+  resemble a label of the engine (`laconian`, `boeotian`, and `laconia`, `boeotia`), and
+  are undecided;
+- three records with two voices (φθίω, ὀπίζομαι, τέρσομαι), and those on which the source
+  and the index disagree without a clear error: κλαυστός, κεφαλή, ἱερῇς, κατωτέρω, ἐρινύω.
 
 ## All together
 
