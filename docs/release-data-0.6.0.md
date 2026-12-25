@@ -82,7 +82,7 @@ analyses and some paradigms.
   data again, with `--with-gener` for generation. Keep the data and the index of one
   version together: they are corrected in the same way.
 - An application that stores lemma names must look some of them up again. *revorto* is now
-  *reverto*. 47 Greek names without their breathing, or with a misplaced one or a stray
+  *reverto*. 37 Greek names without their breathing, or with a misplaced one or a stray
   sign, are corrected or taken out: `iso/domos` is now `i)so/domos`, and `*euripi/dhs` gives
   way to `*eu)ripi/dhs`. Generation no longer knows the former Greek names. Nor does it know
   `Arista.rete`, `L.junius`, and `Sex.aurelius` in Latin.
