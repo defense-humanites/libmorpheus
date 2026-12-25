@@ -46,11 +46,12 @@ check_word_once(char *string, PrntFlags prntflags)
   return(Gkword);
 }
 
+/* The first breathing of a word, or 0. */
 static int
-has_breath(const char *word)
+first_breath(const char *word)
 {
   for(;*word;word++)
-    if(Is_breath(*word)) return(1);
+    if(Is_breath(*word)) return(*word);
   return(0);
 }
 
@@ -61,9 +62,11 @@ has_breath(const char *word)
 static size_t
 breath_place(const char *word)
 {
-  const char *first=word[1] == 'i' ? "aeou" : word[1] == 'u' ? "aeohw" : "";
+  const char *first;
 
-  return(word[0] && strchr(first,word[0]) && word[2] != DIAERESIS ? 2 : 1);
+  if(!word[0]) return(1);
+  first=word[1] == 'i' ? "aeou" : word[1] == 'u' ? "aeohw" : "";
+  return(strchr(first,word[0]) && word[2] != DIAERESIS ? 2 : 1);
 }
 
 #define MAX_BREATH_TRIES 4
@@ -132,7 +135,8 @@ same_reading(gk_analysis *one, gk_analysis *other)
 
 /*
  * Add the readings of one word that another does not have after those of the
- * latter. A reading that both have is that of the search with a breathing.
+ * latter. A reading that both have is that of the search with a breathing,
+ * and with that of the lemma: h(gei=to, under h(ge/omai, and not h)gei=to.
  * Returns 0, with an error recorded, when there is no memory for them.
  */
 static int
@@ -156,7 +160,14 @@ take_analyses(gk_word *word, gk_word *other)
   for(i=0;i<added;i++) {
     for(j=0;j<kept && !same_reading(all+j,analysis_of(other)+i);j++) ;
     if(j == kept) all[count++]=analysis_of(other)[i];
-    else if(!has_breath(rawword_of(all+j))) all[j]=analysis_of(other)[i];
+    else {
+      const int found=first_breath(rawword_of(all+j));
+
+      if(!found || (found != first_breath(lemma_of(all+j)) &&
+                    first_breath(rawword_of(analysis_of(other)+i)) ==
+                    first_breath(lemma_of(all+j))))
+        all[j]=analysis_of(other)[i];
+    }
   }
   set_totanal(word,count);
   return(1);
@@ -184,7 +195,7 @@ morpheus_check_word(char *string, PrntFlags prntflags)
   int i;
 
   if(!word || cur_lang() == LATIN || !(prntflags & IGNORE_ACCENTS) ||
-     (totanal_of(word) && has_breath(string)))
+     (totanal_of(word) && first_breath(string)))
     return(word);
 
   Xstrncpy(bare,string,sizeof bare);

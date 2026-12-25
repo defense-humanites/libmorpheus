@@ -222,6 +222,25 @@ main(void)
                                MORPHEUS_VOICE_NONE) > 0);
     /* What the search finds with and without a breathing is given once. */
     assert(analysis_count(context,"estin",MORPHEUS_OPTION_IGNORE_ACCENTS) == 1);
+    /* With the breathing of its lemma, when both find it. */
+    {
+      morpheus_result *result=NULL;
+      morpheus_analysis analysis;
+      size_t count;
+
+      assert(morpheus_analyze(context,(const uint8_t *)"hgeito",6,
+                              MORPHEUS_OPTION_IGNORE_ACCENTS,&result) ==
+             MORPHEUS_OK);
+      count=morpheus_result_count(result);
+      assert(count);
+      while(count--) {
+        analysis.struct_size=sizeof analysis;
+        assert(morpheus_result_get(result,count,&analysis) == MORPHEUS_OK);
+        assert(strcmp(analysis.lemma,"h(ge/omai") ||
+               !strcmp(analysis.raw,"h(geito"));
+      }
+      morpheus_result_free(result);
+    }
     /* With its breathing, a name has the readings of that one alone. */
     assert(lemma_voice_count(context,"*)ellas",MORPHEUS_OPTION_IGNORE_ACCENTS,
                              "*(ella/s",MORPHEUS_VOICE_NONE) == 0);
