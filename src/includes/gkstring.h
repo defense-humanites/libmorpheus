@@ -58,6 +58,8 @@ typedef struct {
 	char 		st_workword[MAXWORDSIZE];
 	char 		st_crasis[MAXWORDSIZE];
 	char 		z[MAXWORDSIZE];
+	/* The dialects in which each flag, from 1, is true: unite() joins them. */
+	uint32_t	gs_flag_dialects[MORPHFLAG_MAX];
 } gk_analysis;
 
 struct gk_word;
