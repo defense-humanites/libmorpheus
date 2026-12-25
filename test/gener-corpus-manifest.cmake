@@ -9,11 +9,11 @@ if(MORPHEUS_GENER_CORPUS_LANGUAGE STREQUAL "greek")
   # All, then invalid derivations, invalid records, orphan continuations,
   # orphan requests, zero-output continuations, zero-output requests.
   set(expected_exceptions "99;7;3;1;15;18;55")
-  set(expected_patches 287)
+  set(expected_patches 288)
 elseif(MORPHEUS_GENER_CORPUS_LANGUAGE STREQUAL "latin")
   set(expected_counts 11 4)
   set(expected_exceptions "6;0;6;0;0;0;0")
-  set(expected_patches 208)
+  set(expected_patches 310)
 else()
   message(FATAL_ERROR
     "unknown generation-corpus language: ${MORPHEUS_GENER_CORPUS_LANGUAGE}")

@@ -119,7 +119,7 @@ the [compound-only stems](gener-derivations.md#compound-only-records) apart,
 is:
 
 ```text
-0970e4dbd8a1542940eb95ee174d01d4285447c37ac3ef896830bf3fbc1c7e9e
+daaeecf5eddb7dd09812db54d0e740c1ddd639ebed75fa8a8f72e2933edca18d
 ```
 
 Native 0.8.0 and `@libmorpheus/data` 0.4.0 prepare
@@ -148,7 +148,7 @@ npx @libmorpheus/data --dataset perseids --languages lat --with-gener \
 It writes `Latin/gener.index`, whose SHA-256 is:
 
 ```text
-a90c1f6f88a50a4711a831b888c10178073328b0fcb422a67ede411f16c8aba1
+d3c6a63f932c2a508e1f159f73b3e0f3fb9b95f2b8c04debc5af6c901714b4ec
 ```
 
 `morpheus-latin-data` serves both analysis and experimental generation. Native

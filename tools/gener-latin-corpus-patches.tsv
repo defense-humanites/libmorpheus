@@ -3,56 +3,62 @@
 # path relative to Latin stemlib root	line	SHA-256 of trimmed source line	replacement
 stemsrc/ls.nom	6671	a95c96cc03ea1e7e8d31c10cac01a8f732ac6a8791c9fcbe6c406fdd8533f4ef	:aj:albi^co^lor 0_adj3
 stemsrc/ls.nom	7478	3b46d0bf87ea645fc4af21251cca1ca9efdc57186606bdcda039b2659f2b273b	:wd:a^li^quantum adverb || :le:aliquando || :wd:a^li^quando_ adverb || :le:concolor || :aj:conco^lor 0_adj3 || :le:discolor || :aj:disco^lor 0_adj3 || :le:decies || :wd:decie_s adverb || :le:deforis || :wd:defori_s adverb || :le:ador || :wd:a^dor irreg_nom3 neut nom/voc/acc sg || :le:aliger || :aj:a_lig er_era_erum || :le:astriger || :aj:astrig er_era_erum || :le:circuitor || :no:circu^i^t or_oLris masc || :le:conflator || :no:confla_t or_oLris masc || :le:devorsor || :no:de_vors or_oLris masc || :le:proceres || :no:pro^cer 0_is masc pl || :le:cena || :no:coen a_ae fem
-stemsrc/ls.nom	8060	aaedd9ff2b5310c3764971ba4edb0de2bd74dc9af727158004288b9c51378be3	:no:altar 0_is neut nom/voc/acc sg || :no:alta_r e_is neut gen/dat/abl sg || :no:alta_r e_is neut pl
-stemsrc/ls.nom	8071	aaedd9ff2b5310c3764971ba4edb0de2bd74dc9af727158004288b9c51378be3	:no:altar 0_is neut nom/voc/acc sg || :no:alta_r e_is neut gen/dat/abl sg || :no:alta_r e_is neut pl
-stemsrc/ls.nom	11007	3a3a38d425186550c68cd5f8c535814da37af66505bd076e1bcae0d76b059520	:no:a^ni^ma^l 0_is neut nom/voc/acc sg || :no:a^ni^ma_l e_is neut gen/dat/abl sg || :no:a^ni^ma_l e_is neut pl
-stemsrc/ls.nom	12963	58c7fec094b0db41b2d2a5ecc3c8a3b9a848a5977acfbb1899236c8205ec50a1	:no:A^polli^nar 0_is neut nom/voc/acc sg || :no:A^polli^na_r e_is neut gen/dat/abl sg || :no:A^polli^na_r e_is neut pl
+stemsrc/ls.nom	8060	aaedd9ff2b5310c3764971ba4edb0de2bd74dc9af727158004288b9c51378be3	:no:altar 0_is neut nom/voc/acc sg || :no:alta_r e_is neut gen abl/dat sg || :no:alta_r e_is neut pl
+stemsrc/ls.nom	8071	aaedd9ff2b5310c3764971ba4edb0de2bd74dc9af727158004288b9c51378be3	:no:altar 0_is neut nom/voc/acc sg || :no:alta_r e_is neut gen abl/dat sg || :no:alta_r e_is neut pl
+stemsrc/ls.nom	11007	3a3a38d425186550c68cd5f8c535814da37af66505bd076e1bcae0d76b059520	:no:a^ni^ma^l 0_is neut nom/voc/acc sg || :no:a^ni^ma_l e_is neut gen abl/dat sg || :no:a^ni^ma_l e_is neut pl
+stemsrc/ls.nom	12963	58c7fec094b0db41b2d2a5ecc3c8a3b9a848a5977acfbb1899236c8205ec50a1	:no:A^polli^nar 0_is neut nom/voc/acc sg || :no:A^polli^na_r e_is neut gen abl/dat sg || :no:A^polli^na_r e_is neut pl
 stemsrc/ls.nom	18964	309ade118741e13442c5de9cef25078d5579e09f57412177eb6ca688aec51d5b	:aj:a_tri^-co^lor 0_adj3
 stemsrc/ls.nom	19936	ac9f1377079988bdc0fe9148db0895a367fb3aabad25ea143acf201eeb2d2cd5	:aj:auri^-co^lor 0_adj3
-stemsrc/ls.nom	20996	2a3909e12ab09b93ea71426421169fd443885242e99f5709d3a42fe046222309	:no:Baccha_nal 0_is neut nom/voc/acc sg || :no:Baccha_na_l e_is neut gen/dat/abl sg || :no:Baccha_na_l e_is neut pl
-stemsrc/ls.nom	20997	baeb7b18a30df3971d202360ef9a3c6481ede9500a5ec61c64e97e284c2b993c	:no:bacca_nal 0_is neut nom/voc/acc sg orth || :no:bacca_na_l e_is neut gen/dat/abl sg orth || :no:bacca_na_l e_is neut pl orth
-stemsrc/ls.nom	23686	e6b73aa0cbafb156e1dc2f92c716a72c1b7c386cc2e14def8398aa43025ea1aa	:no:bi^dental 0_is neut nom/voc/acc sg || :no:bi^denta_l e_is neut gen/dat/abl sg || :no:bi^denta_l e_is neut pl
-stemsrc/ls.nom	28468	9fd6e48905fab4f2b88081dc111510e8843b09e12d684f38edfa7e32678cafe4	:no:calcar 0_is neut nom/voc/acc sg || :no:calca_r e_is neut gen/dat/abl sg || :no:calca_r e_is neut pl
+stemsrc/ls.nom	20996	2a3909e12ab09b93ea71426421169fd443885242e99f5709d3a42fe046222309	:no:Baccha_nal 0_is neut nom/voc/acc sg || :no:Baccha_na_l e_is neut gen abl/dat sg || :no:Baccha_na_l e_is neut pl
+stemsrc/ls.nom	20997	baeb7b18a30df3971d202360ef9a3c6481ede9500a5ec61c64e97e284c2b993c	:no:bacca_nal 0_is neut nom/voc/acc sg orth || :no:bacca_na_l e_is neut gen abl/dat sg orth || :no:bacca_na_l e_is neut pl orth
+stemsrc/ls.nom	23686	e6b73aa0cbafb156e1dc2f92c716a72c1b7c386cc2e14def8398aa43025ea1aa	:no:bi^dental 0_is neut nom/voc/acc sg || :no:bi^denta_l e_is neut gen abl/dat sg || :no:bi^denta_l e_is neut pl
+stemsrc/ls.nom	28468	9fd6e48905fab4f2b88081dc111510e8843b09e12d684f38edfa7e32678cafe4	:no:calcar 0_is neut nom/voc/acc sg || :no:calca_r e_is neut gen abl/dat sg || :no:calca_r e_is neut pl
 stemsrc/ls.nom	29743	50733fb8a9eb78f7175d1006cfa09a51ea702450422c7c960c6f2ffd6cd304ae	:no:campt eLr_eLris masc
+stemsrc/ls.nom	29901	949ffdd473978eea4b25ac419abd93c7c38d7a204ac056adc97f35309ec20030	:no:canc er_ri masc
 stemsrc/ls.nom	33222	80a458dbae589dc0c3383c1f0e10a3b5f3da8c40661a4a46d46211511c492cc3	:no:ca^the^t eLr_eLris masc
 stemsrc/ls.nom	33788	510e831e3cbf59204c16fb887919be0f152684239d286e8130dd3a9b9fc7b023	:no:caut eLr_eLris masc
-stemsrc/ls.nom	35616	b3db1ca736422a9e3e220b225b8cd9cbfc21bb29a4c912766edae7058be7a318	:no:cervi_cal 0_is neut nom/voc/acc sg || :no:cervi_ca_l e_is neut gen/dat/abl sg || :no:cervi_ca_l e_is neut pl
+stemsrc/ls.nom	35616	b3db1ca736422a9e3e220b225b8cd9cbfc21bb29a4c912766edae7058be7a318	:no:cervi_cal 0_is neut nom/voc/acc sg || :no:cervi_ca_l e_is neut gen abl/dat sg || :no:cervi_ca_l e_is neut pl
 stemsrc/ls.nom	36256	4f2be18c7d7222a76a3763c7d3ded969e8ef27357ff482ab0ad250882b18fc6c	:no:cha^ract eLr_eLris masc
 stemsrc/ls.nom	39817	5122c8cc7d20b91b75f9c9384ca28c37f051d762f067c04178dc43a416f8cc50	:no:cli_mact eLr_eLris masc
 stemsrc/ls.nom	40049	1298b4fba272ca127f39a23263f350c31db553b499f83c63a2266966247d2c45	:no:Clo_st eLr_eLris masc
-stemsrc/ls.nom	42033	9ddedbfeefd61e4b29539d8a85d62f9977ffbc2612bf7fdf27d581137c6e1ef3	:no:co^lumbar 0_is neut nom/voc/acc sg || :no:co^lumba_r e_is neut gen/dat/abl sg || :no:co^lumba_r e_is neut pl
-stemsrc/ls.nom	42128	a885a59440ef95f77d16f3570524e4b2656e63872092ccd7782a70aca557a40f	:no:co^lumnar 0_is neut nom/voc/acc sg || :no:co^lumna_r e_is neut gen/dat/abl sg || :no:co^lumna_r e_is neut pl
+stemsrc/ls.nom	42033	9ddedbfeefd61e4b29539d8a85d62f9977ffbc2612bf7fdf27d581137c6e1ef3	:no:co^lumbar 0_is neut nom/voc/acc sg || :no:co^lumba_r e_is neut gen abl/dat sg || :no:co^lumba_r e_is neut pl
+stemsrc/ls.nom	42128	a885a59440ef95f77d16f3570524e4b2656e63872092ccd7782a70aca557a40f	:no:co^lumnar 0_is neut nom/voc/acc sg || :no:co^lumna_r e_is neut gen abl/dat sg || :no:co^lumna_r e_is neut pl
 stemsrc/ls.nom	50223	30e1efbda15cea052cea2efa623577cd03068b71e15649f45e28ad61112cd6f9	:no:cra_t eLr_eLris masc
-stemsrc/ls.nom	51564	b9bb7fdf29738c06bae83773edb7b9aead345748f66d8c27788dc29d8ac2bfce	:no:cu^bi^tal 0_is neut nom/voc/acc sg || :no:cu^bi^ta_l e_is neut gen/dat/abl sg || :no:cu^bi^ta_l e_is neut pl
+stemsrc/ls.nom	51564	b9bb7fdf29738c06bae83773edb7b9aead345748f66d8c27788dc29d8ac2bfce	:no:cu^bi^tal 0_is neut nom/voc/acc sg || :no:cu^bi^ta_l e_is neut gen abl/dat sg || :no:cu^bi^ta_l e_is neut pl
 stemsrc/ls.nom	61004	7341ad9fbcb2c3359a24c4374c8c1c39f72f7956737b411e935c0c8899e7c32a	#noanalysis-stem:di-spergo adverb
 stemsrc/ls.nom	61006	17133c79304fb555d9c1755ec4b6759f86a599d7dde526b3fa8ce770afaea952	#noanalysis-stem:di-spargo adverb orth
 stemsrc/ls.nom	61629	889f9977fa01fee39db17b6cece55c62a7b9ce5b7586d57af388df7dd3d36ba0	:aj:di_versi^-co^lor 0_adj3
 stemsrc/ls.nom	61630	b2ce37b758a3f9e7be9f3d4718b9a01deeed1b28872fa06bcf346dc52a1ba810	:aj:di_vorsi^-co^lor 0_adj3 orth
+stemsrc/ls.nom	61647	9276693142e9513db924338e45c961508e6164dfe1c8c3decd4ae6fe4c4e6a9f	:aj:di_v es_itis masc fem neut
 stemsrc/ls.nom	66734	ceb5132e531e798336d69fa5f75e5750864a5ee13b73f253dbf1e1447b6506b2	:no:- ens_entis neut
-stemsrc/ls.nom	70803	2ab767475cff86529c6491af38936176da203554e074acd56586e428dc30d3f0	:no:exemplar 0_is neut nom/voc/acc sg || :no:exempla_r e_is neut gen/dat/abl sg || :no:exempla_r e_is neut pl
+stemsrc/ls.nom	67217	bf14f7421ecf49d13c8b765139436212afda3ccada2c22f20b55f76f7dd3545a	:aj:E^pi^cu_re_ us_a_um
+stemsrc/ls.nom	70803	2ab767475cff86529c6491af38936176da203554e074acd56586e428dc30d3f0	:no:exemplar 0_is neut nom/voc/acc sg || :no:exempla_r e_is neut gen abl/dat sg || :no:exempla_r e_is neut pl
 stemsrc/ls.nom	72031	a30ff4c448afad72da8bfb4f5471e285c274be6081f367c0dae21765b6a58621	#noanalysis-stem:expor s_dis_adj
-stemsrc/ls.nom	73255	2ecc21e80a05924add6c746d3e03113b9f731cbd07de7cdc1d70ab89084cd351	:no:Fa_gu_tal 0_is neut nom/voc/acc sg || :no:Fa_gu_ta_l e_is neut gen/dat/abl sg || :no:Fa_gu_ta_l e_is neut pl
-stemsrc/ls.nom	74535	ab9d0bb3ee9b361381f2f3eee23e024c2d993afb1f9707726f2480d47eb26868	:no:fe_mi^nal 0_is neut nom/voc/acc sg || :no:fe_mi^na_l e_is neut gen/dat/abl sg || :no:fe_mi^na_l e_is neut pl
+stemsrc/ls.nom	73255	2ecc21e80a05924add6c746d3e03113b9f731cbd07de7cdc1d70ab89084cd351	:no:Fa_gu_tal 0_is neut nom/voc/acc sg || :no:Fa_gu_ta_l e_is neut gen abl/dat sg || :no:Fa_gu_ta_l e_is neut pl
+stemsrc/ls.nom	74535	ab9d0bb3ee9b361381f2f3eee23e024c2d993afb1f9707726f2480d47eb26868	:no:fe_mi^nal 0_is neut nom/voc/acc sg || :no:fe_mi^na_l e_is neut gen abl/dat sg || :no:fe_mi^na_l e_is neut pl
 stemsrc/ls.nom	76693	dcb4e6e57629bcbe852cca0964cbdc1a091fb10a9ff7e2e02d3045693f672db6	:aj:flucti^-co^lor 0_adj3
-stemsrc/ls.nom	78641	cbb7612001ed88b013e8d09ff871d386ef90403a1602a8de01b0ceb8b91c1c5d	:no:Frutinal 0_is neut nom/voc/acc sg || :no:Frutina_l e_is neut gen/dat/abl sg || :no:Frutina_l e_is neut pl
-stemsrc/ls.nom	80959	38f62eb806df1db47b14b16f3047b4554a0ae6db733fa906f6333cb2070e36ad	:no:ge^mellar 0_is neut nom/voc/acc sg || :no:ge^mella_r e_is neut gen/dat/abl sg || :no:ge^mella_r e_is neut pl
+stemsrc/ls.nom	78641	cbb7612001ed88b013e8d09ff871d386ef90403a1602a8de01b0ceb8b91c1c5d	:no:Frutinal 0_is neut nom/voc/acc sg || :no:Frutina_l e_is neut gen abl/dat sg || :no:Frutina_l e_is neut pl
+stemsrc/ls.nom	80959	38f62eb806df1db47b14b16f3047b4554a0ae6db733fa906f6333cb2070e36ad	:no:ge^mellar 0_is neut nom/voc/acc sg || :no:ge^mella_r e_is neut gen abl/dat sg || :no:ge^mella_r e_is neut pl
 stemsrc/ls.nom	84719	711cae595e82fd32fc05f9eb3919f4a4c0b2693c1adbe70168ebb9d850cf9ceb	:no:ha_ge_t eLr_eLris masc
 stemsrc/ls.nom	84888	e082457c0026d89452ad60ffd9edd12b0c0a78de058bf6548393e53d02216f83	:no:halt eLr_eLris masc
 stemsrc/ls.nom	85065	7bb4ef4183b2967a9942c38e88002f431b4c3275b8971baee6f585c73a9a6f15	:no:a^re_n a_ae fem orth || :le:arena || :no:a^re_n a_ae fem
+stemsrc/ls.nom	92971	f41d35bee71292e9e361f275a66222c778cf060c1a4c4ae216ab947754fbaa42	:aj:impar 0_is masc fem neut
+stemsrc/ls.nom	92972	72177f6c9b1b99e9b31ca54f272ba64e7ea28b2dd1d62a2be33be6d11061bb39	:aj:inpar 0_is masc fem neut orth
 stemsrc/ls.nom	104650	8b9842d742730b9b0bf6f42e254448e9776220ad4b08287067da842601274735	:aj:i_ri^co^lor 0_adj3
-stemsrc/ls.nom	106238	f04bf90ed57cea972e109456dae5d6e7f8f492d7f5933f5929fe64b96ec31b9e	:no:Ja_nu^al 0_is neut nom/voc/acc sg || :no:Ja_nu^a_l e_is neut gen/dat/abl sg || :no:Ja_nu^a_l e_is neut pl
+stemsrc/ls.nom	106238	f04bf90ed57cea972e109456dae5d6e7f8f492d7f5933f5929fe64b96ec31b9e	:no:Ja_nu^al 0_is neut nom/voc/acc sg || :no:Ja_nu^a_l e_is neut gen abl/dat sg || :no:Ja_nu^a_l e_is neut pl
 stemsrc/ls.nom	108051	aa556b0931a26d6749084ff8380dcc4f8a62766697ae5ca5cd8691719c24bafa	:aj:lacti^co^lor 0_adj3
 stemsrc/ls.nom	109140	634f8ef4d0711ee0b49abd8cc4253d0c781ff265be4166715a67216eb69013c6	:no:La_ni^v ius_i neut orth
-stemsrc/ls.nom	109390	fed4798a270b9487327952623eabddc3cc6b512df85f2534fc004821744ca56a	:no:la^que^ar 0_is neut nom/voc/acc sg || :no:la^que^a_r e_is neut gen/dat/abl sg || :no:la^que^a_r e_is neut pl
-stemsrc/ls.nom	110072	038ba0baf3f49698bd327ea9b9acc5ed5ceb9e5c913deadf654c775a7358209d	:no:La^ti^ar 0_is neut nom/voc/acc sg || :no:La^ti^a_r e_is neut gen/dat/abl sg || :no:La^ti^a_r e_is neut pl
+stemsrc/ls.nom	109390	fed4798a270b9487327952623eabddc3cc6b512df85f2534fc004821744ca56a	:no:la^que^ar 0_is neut nom/voc/acc sg || :no:la^que^a_r e_is neut gen abl/dat sg || :no:la^que^a_r e_is neut pl
+stemsrc/ls.nom	110072	038ba0baf3f49698bd327ea9b9acc5ed5ceb9e5c913deadf654c775a7358209d	:no:La^ti^ar 0_is neut nom/voc/acc sg || :no:La^ti^a_r e_is neut gen abl/dat sg || :no:La^ti^a_r e_is neut pl
 stemsrc/ls.nom	110666	51b23741be3b21b0fb67431c4d2e590009a94d10fb1b42261e03bd7f62b527c5	:no:Le_and er_ri masc
-stemsrc/ls.nom	115229	82d4091e4ed46b2a06ce1789569ef3a2754ac48075f4e6a1fd57547f8498d5df	:no:lu_car 0_is neut nom/voc/acc sg || :no:lu_ca_r e_is neut gen/dat/abl sg || :no:lu_ca_r e_is neut pl
-stemsrc/ls.nom	115969	abecb2f9b9e34dae0328569ec72024473b7d2ef6e1242b94dc49f49e7867b5d3	:no:lu^pa_nar 0_is neut nom/voc/acc sg || :no:lu^pa_na_r e_is neut gen/dat/abl sg || :no:lu^pa_na_r e_is neut pl
-stemsrc/ls.nom	116019	4a7c2412aaa36685c263ae6345fd705751a60973da078f261bf97bee45fafd7f	:no:Lu^percal 0_is neut nom/voc/acc sg || :no:Lu^perca_l e_is neut gen/dat/abl sg || :no:Lu^perca_l e_is neut pl
+stemsrc/ls.nom	114054	5ddf844e739c38785babfd524f32fb7810df65f1848384f82d83d4effccc12e3	:no:li_ s_tis fem
+stemsrc/ls.nom	115229	82d4091e4ed46b2a06ce1789569ef3a2754ac48075f4e6a1fd57547f8498d5df	:no:lu_car 0_is neut nom/voc/acc sg || :no:lu_ca_r e_is neut gen abl/dat sg || :no:lu_ca_r e_is neut pl
+stemsrc/ls.nom	115969	abecb2f9b9e34dae0328569ec72024473b7d2ef6e1242b94dc49f49e7867b5d3	:no:lu^pa_nar 0_is neut nom/voc/acc sg || :no:lu^pa_na_r e_is neut gen abl/dat sg || :no:lu^pa_na_r e_is neut pl
+stemsrc/ls.nom	116019	4a7c2412aaa36685c263ae6345fd705751a60973da078f261bf97bee45fafd7f	:no:Lu^percal 0_is neut nom/voc/acc sg || :no:Lu^perca_l e_is neut gen abl/dat sg || :no:Lu^perca_l e_is neut pl
 stemsrc/ls.nom	116359	9382e115a3e2ac013af42fc2b905eb4f2b2386713fb5ba9a13dc2f4ddfaada7c	:no:lu_t eLr_eLris masc
 stemsrc/ls.nom	123173	b72c4b0baee7c83a8640ffab45ed99c8d00ff97285b6e3ea795082a49669af7d	:no:Me^nand er_ri masc
-stemsrc/ls.nom	125552	2eeed41db99cbe3e5cdd75383d83ba42e47c058679c53bbc8c0fcbf9b87364fb	:no:Mi^nerval 0_is neut nom/voc/acc sg || :no:Mi^nerva_l e_is neut gen/dat/abl sg || :no:Mi^nerva_l e_is neut pl
-stemsrc/ls.nom	125836	b3023e558ee516635ed2edf8262d4d12820f429a497adcbfaf5e56207a835606	:no:mi^nu_tal 0_is neut nom/voc/acc sg || :no:mi^nu_ta_l e_is neut gen/dat/abl sg || :no:mi^nu_ta_l e_is neut pl
+stemsrc/ls.nom	125552	2eeed41db99cbe3e5cdd75383d83ba42e47c058679c53bbc8c0fcbf9b87364fb	:no:Mi^nerval 0_is neut nom/voc/acc sg || :no:Mi^nerva_l e_is neut gen abl/dat sg || :no:Mi^nerva_l e_is neut pl
+stemsrc/ls.nom	125836	b3023e558ee516635ed2edf8262d4d12820f429a497adcbfaf5e56207a835606	:no:mi^nu_tal 0_is neut nom/voc/acc sg || :no:mi^nu_ta_l e_is neut gen abl/dat sg || :no:mi^nu_ta_l e_is neut pl
 stemsrc/ls.nom	126482	2a81afd03e85240ce8a98834436439828e7856c930e8af53a78ebbde2746882e	:no:mne_st eLr_eLris masc
 stemsrc/ls.nom	126487	fcc2c88b2831dede21da7548814fcf7ce2ee86305336488d629cbb9d48ec4dfb	:no:Mne_st eLr_eLris masc
 stemsrc/ls.nom	128852	56cb3404b5dc2cdd1f49081f9527f2dab26368e84603b8337b2738d3ca736e6c	:aj:multi^co^lor 0_adj3
@@ -61,41 +67,58 @@ stemsrc/ls.nom	134566	620fe169cee95be52618ed6f27d02d0e07b97601ee31d32e0b1dfafff3
 stemsrc/ls.nom	140261	dd36c20cc86033980bf2407741461eb52710aee134af1e09803af66c5aaca294	:aj:omni^co^lor 0_adj3
 stemsrc/ls.nom	140447	8ebb97e21c209604243943d85e6bd262101275c8fc927c5f4c3328803993bc98	:no:o^na^g er_ri masc
 stemsrc/ls.nom	143109	91aa2bbc26d462e4756e3e9094a528760590ef80ca10bc3d0a04e840ad4892b6	:aj:ostri^co^lor 0_adj3
-stemsrc/ls.nom	144373	ece9ed3b1724ff4ed2d6f7c695a04c0cda03af8962f67e792901fb68b26df36e	:no:Pa^la_tu^ar 0_is neut nom/voc/acc sg || :no:Pa^la_tu^a_r e_is neut gen/dat/abl sg || :no:Pa^la_tu^a_r e_is neut pl
-stemsrc/ls.nom	144403	e7407048c49e2cb995797c9603febfc5655446b8945ae42633761af95ee81efe	:no:pa^le^ar 0_is neut nom/voc/acc sg || :no:pa^le^a_r e_is neut gen/dat/abl sg || :no:pa^le^a_r e_is neut pl
+stemsrc/ls.nom	144373	ece9ed3b1724ff4ed2d6f7c695a04c0cda03af8962f67e792901fb68b26df36e	:no:Pa^la_tu^ar 0_is neut nom/voc/acc sg || :no:Pa^la_tu^a_r e_is neut gen abl/dat sg || :no:Pa^la_tu^a_r e_is neut pl
+stemsrc/ls.nom	144403	e7407048c49e2cb995797c9603febfc5655446b8945ae42633761af95ee81efe	:no:pa^le^ar 0_is neut nom/voc/acc sg || :no:pa^le^a_r e_is neut gen abl/dat sg || :no:pa^le^a_r e_is neut pl
 stemsrc/ls.nom	145263	de98991a62144d1cf11d067fde60be6b947b527a137179362665e8af49278079	:no:pandect eLr_eLris masc
 stemsrc/ls.nom	145700	67120f0efe6a2b70be0c2fbdd024f9a37089c53bda16e9c61707c8d98a4e4f28	:no:panth eLr_eLris masc
+stemsrc/ls.nom	152282	8935b17eab2e94c0e5de7370ce78431f2058136a864cf2bb0d0248fac5830ee1	:aj:per-no x_ctis masc fem neut
+stemsrc/ls.nom	152486	e7d96cded439724e8088a71e28731e6770710a8eb80cb13f1e0ee07019448cb4	:aj:perpe s_tis masc fem neut
 stemsrc/ls.nom	154346	fdc5f76c7978e9b5cd7d6f362b0a8f715b87fa2a9aa5ba29874690ebb17458b0	:no:pha^g er_ri masc
 stemsrc/ls.nom	154347	00b7d43957694aa69d77593cace4d72842f670f796f1b6df84f39924aafee180	:no:pa^g er_ri masc orth
 stemsrc/ls.nom	156343	8d2a1729f70e71a94e4139248a2bc7205682352da2fd2ca3012c420e28997550	:no:phy_se_t eLr_eLris masc
-stemsrc/ls.nom	159939	122534321a3cca1361e33f45a03f66bd5f4506052c07eed798a79404b43a3fb3	:no:Po_mo_nal 0_is neut nom/voc/acc sg || :no:Po_mo_na_l e_is neut gen/dat/abl sg || :no:Po_mo_na_l e_is neut pl
-stemsrc/ls.nom	162373	b5d60dbd8cc7e255f1eff4b3eeece936d460a11c81841c9938986a7af60273cf	:no:praeductal 0_is neut nom/voc/acc sg || :no:praeducta_l e_is neut gen/dat/abl sg || :no:praeducta_l e_is neut pl
+stemsrc/ls.nom	159939	122534321a3cca1361e33f45a03f66bd5f4506052c07eed798a79404b43a3fb3	:no:Po_mo_nal 0_is neut nom/voc/acc sg || :no:Po_mo_na_l e_is neut gen abl/dat sg || :no:Po_mo_na_l e_is neut pl
+stemsrc/ls.nom	162373	b5d60dbd8cc7e255f1eff4b3eeece936d460a11c81841c9938986a7af60273cf	:no:praeductal 0_is neut nom/voc/acc sg || :no:praeducta_l e_is neut gen abl/dat sg || :no:praeducta_l e_is neut pl
 stemsrc/ls.nom	164490	7c466bc2176334a59469b579b128f44b167decb68fb6972423f331626f853ecc	:no:pre_st eLr_eLris masc
+stemsrc/ls.nom	164997	6bd4ab907c65baaf9b9df8245ef70354284969a19786206fdfe96f85984b45ca	:aj:Pri_verna_ s_tis masc fem neut is_ethnic
+stemsrc/ls.nom	164998	aac50b3808205146762641be1cd4d7751bba3e6a64f1822370d6bf2ea4225814	:aj:Pri_uerna_ s_tis masc fem neut is_ethnic
+stemsrc/ls.nom	166003	13fc407e60f73462966ee1c369e90dc01bbe5681e3a008ba07c372a9db747b64	:no:pro_-ge^ner 0_i masc
 stemsrc/ls.nom	168975	8745469a8a54dcfe981035a10cae8499a39cd3016824856a3c0262c4e30f29af	:aj:pu^do_ri^-co^lor 0_adj3
-stemsrc/ls.nom	169125	35468d0a9cf3d58b540e2ac1d76acde193bd30e697f98f11f2c5aa2c9842f988	:no:pu^gillar 0_is neut nom/voc/acc sg || :no:pu^gilla_r e_is neut gen/dat/abl sg || :no:pu^gilla_r e_is neut pl
-stemsrc/ls.nom	169570	e58bf5a304fa2c7116dafb6403dcfe61bce75e8b6141d90c1aa8a5c21d60194e	:no:pulvi_nar 0_is neut nom/voc/acc sg || :no:pulvi_na_r e_is neut gen/dat/abl sg || :no:pulvi_na_r e_is neut pl
-stemsrc/ls.nom	169571	73942dbfd7f79cd1fc68d53c0ede1b9f1d09c33923be6d8d37b0a96f647ca244	:no:pului_nar 0_is neut nom/voc/acc sg || :no:pului_na_r e_is neut gen/dat/abl sg || :no:pului_na_r e_is neut pl
-stemsrc/ls.nom	169572	282ee64132b33ffe9350aead30420b6b563428d8b08a98f0259d85d55fc24795	:no:polvi_nar 0_is neut nom/voc/acc sg orth || :no:polvi_na_r e_is neut gen/dat/abl sg orth || :no:polvi_na_r e_is neut pl orth
-stemsrc/ls.nom	170140	9c355718fc126cf90b2db5d944a6b9dd3c3129dc5651201946e8a0ab7c634473	:no:pu^te^al 0_is neut nom/voc/acc sg || :no:pu^te^a_l e_is neut gen/dat/abl sg || :no:pu^te^a_l e_is neut pl
-stemsrc/ls.nom	170914	213f0c67994ef31dbede35c6225dbcacf1e024ea182809ce6f158999dab997a3	:no:qua_^drantal 0_is neut nom/voc/acc sg || :no:qua_^dranta_l e_is neut gen/dat/abl sg || :no:qua_^dranta_l e_is neut pl
-stemsrc/ls.nom	172008	e120888ec3c8a30dbf789da258a4a06f8ea8c9ef91d167b1572bfa0338ae3711	:no:quincu^pe^dal 0_is neut nom/voc/acc sg || :no:quincu^pe^da_l e_is neut gen/dat/abl sg || :no:quincu^pe^da_l e_is neut pl
-stemsrc/ls.nom	172216	988bca03755c08b3743e78579e10c08d90b1adca3a891c60ffe1d3cf7b250ca8	:no:quinque^pe^dal 0_is neut nom/voc/acc sg || :no:quinque^pe^da_l e_is neut gen/dat/abl sg || :no:quinque^pe^da_l e_is neut pl
-stemsrc/ls.nom	190271	ba493d34cc5bfd437c9d994cb34891c75957e11344f2aad7b0da87db61dff709	:no:so^li^ar 0_is neut nom/voc/acc sg || :no:so^li^a_r e_is neut gen/dat/abl sg || :no:so^li^a_r e_is neut pl
+stemsrc/ls.nom	169125	35468d0a9cf3d58b540e2ac1d76acde193bd30e697f98f11f2c5aa2c9842f988	:no:pu^gillar 0_is neut nom/voc/acc sg || :no:pu^gilla_r e_is neut gen abl/dat sg || :no:pu^gilla_r e_is neut pl
+stemsrc/ls.nom	169570	e58bf5a304fa2c7116dafb6403dcfe61bce75e8b6141d90c1aa8a5c21d60194e	:no:pulvi_nar 0_is neut nom/voc/acc sg || :no:pulvi_na_r e_is neut gen abl/dat sg || :no:pulvi_na_r e_is neut pl
+stemsrc/ls.nom	169571	73942dbfd7f79cd1fc68d53c0ede1b9f1d09c33923be6d8d37b0a96f647ca244	:no:pului_nar 0_is neut nom/voc/acc sg || :no:pului_na_r e_is neut gen abl/dat sg || :no:pului_na_r e_is neut pl
+stemsrc/ls.nom	169572	282ee64132b33ffe9350aead30420b6b563428d8b08a98f0259d85d55fc24795	:no:polvi_nar 0_is neut nom/voc/acc sg orth || :no:polvi_na_r e_is neut gen abl/dat sg orth || :no:polvi_na_r e_is neut pl orth
+stemsrc/ls.nom	170140	9c355718fc126cf90b2db5d944a6b9dd3c3129dc5651201946e8a0ab7c634473	:no:pu^te^al 0_is neut nom/voc/acc sg || :no:pu^te^a_l e_is neut gen abl/dat sg || :no:pu^te^a_l e_is neut pl
+stemsrc/ls.nom	170914	213f0c67994ef31dbede35c6225dbcacf1e024ea182809ce6f158999dab997a3	:no:qua_^drantal 0_is neut nom/voc/acc sg || :no:qua_^dranta_l e_is neut gen abl/dat sg || :no:qua_^dranta_l e_is neut pl
+stemsrc/ls.nom	172008	e120888ec3c8a30dbf789da258a4a06f8ea8c9ef91d167b1572bfa0338ae3711	:no:quincu^pe^dal 0_is neut nom/voc/acc sg || :no:quincu^pe^da_l e_is neut gen abl/dat sg || :no:quincu^pe^da_l e_is neut pl
+stemsrc/ls.nom	172216	988bca03755c08b3743e78579e10c08d90b1adca3a891c60ffe1d3cf7b250ca8	:no:quinque^pe^dal 0_is neut nom/voc/acc sg || :no:quinque^pe^da_l e_is neut gen abl/dat sg || :no:quinque^pe^da_l e_is neut pl
+stemsrc/ls.nom	172462	4bd10839a44e12cf6ff58df1f3e7f3ef576e3a0f524aaf1a3dd4ff923de59e3d	:no:Qui^ri_ s_tis masc
+stemsrc/ls.nom	189329	0d35c6ad0e8287e06ca5cf1eaa459f9d8f035ab5a3cc44bc87233aa4aad4f591	:wd:si^on irreg_nom2 neut nom/voc/acc sg
+stemsrc/ls.nom	189330	c824829731e315ae05fee6017bbafec546a86e8fd4a2d154d537b179ed770b24	:wd:si^i irreg_nom2 neut gen sg
+stemsrc/ls.nom	189331	0d784e647ce36d9247049b7884bb50570505468a1baae69f9126aa68fbc045d3	:wd:si^o irreg_nom2 neut dat/abl sg
+stemsrc/ls.nom	190271	ba493d34cc5bfd437c9d994cb34891c75957e11344f2aad7b0da87db61dff709	:no:so^li^ar 0_is neut nom/voc/acc sg || :no:so^li^a_r e_is neut gen abl/dat sg || :no:so^li^a_r e_is neut pl
 stemsrc/ls.nom	191248	bb4166a70e819839db20f85c00ab15f2d50000a8f1316c1e4f972938117f3147	:no:So_t eLr_eLris masc
 stemsrc/ls.nom	191913	e48421baaa7d362241f8e7bb45b9882593c8254e474e182427a47ef614ebb6bd	:no:sphinct eLr_eLris masc
 stemsrc/ls.nom	192069	34424c793ca7c03d72e5be805bdc71f8cbca040bbe06d5d0299196fc6cd177aa	:no:spint eLr_eLris neut
 stemsrc/ls.nom	192079	60a61c10ad3aa62c7b2d45037af577ae86a1eab7ec4540e1d2da79432b34885c	:no:Spinth eLr_eLris masc
 stemsrc/ls.nom	193127	8f3e6f0abc6559a44378dbfa5fec7a56a29c2c1a9ace4d4aa219ff41d0d390a1	:no:sta^t eLr_eLris masc
-stemsrc/ls.nom	195903	0f469e5cf58fb466286d46eea24a4d8d03f98ff39af8ffd1fe726b6c32ae52ca	:no:subli^-gar 0_is neut nom/voc/acc sg || :no:subli^-ga_r e_is neut gen/dat/abl sg || :no:subli^-ga_r e_is neut pl
-stemsrc/ls.nom	207192	d06c533f2d31268199a3905f5ab9c57358dabf27ab422dfe974a4188957402b7	:no:torcu^lar 0_is neut nom/voc/acc sg || :no:torcu^la_r e_is neut gen/dat/abl sg || :no:torcu^la_r e_is neut pl
-stemsrc/ls.nom	208786	f8302c1d3eb88ab876db75f466c0724bc9ff7fc19932e8e6d163633c3921bdcc	:no:tri^bu_nal 0_is neut nom/voc/acc sg || :no:tri^bu_na_l e_is neut gen/dat/abl sg || :no:tri^bu_na_l e_is neut pl
+stemsrc/ls.nom	194043	d4b9b8a03b578d6111e68d31e07581ee8fddefcafa0fdc81afbfa5560f9172ac	:aj:Sto_i^c us_a_um
+stemsrc/ls.nom	195903	0f469e5cf58fb466286d46eea24a4d8d03f98ff39af8ffd1fe726b6c32ae52ca	:no:subli^-gar 0_is neut nom/voc/acc sg || :no:subli^-ga_r e_is neut gen abl/dat sg || :no:subli^-ga_r e_is neut pl
+stemsrc/ls.nom	207192	d06c533f2d31268199a3905f5ab9c57358dabf27ab422dfe974a4188957402b7	:no:torcu^lar 0_is neut nom/voc/acc sg || :no:torcu^la_r e_is neut gen abl/dat sg || :no:torcu^la_r e_is neut pl
+stemsrc/ls.nom	208786	f8302c1d3eb88ab876db75f466c0724bc9ff7fc19932e8e6d163633c3921bdcc	:no:tri^bu_nal 0_is neut nom/voc/acc sg || :no:tri^bu_na_l e_is neut gen abl/dat sg || :no:tri^bu_na_l e_is neut pl
 stemsrc/ls.nom	208787	8e92ea3f38e17f3b6db09f16f393e09c197454677720e4d50d82d9e88ce6316a	#noanalysis-stem:tri^bu_nal is_is neut nom voc acc pl
+stemsrc/ls.nom	210540	a6ca787333583789c75b79d98fbb295edcee475622bce8c849aa0b1e1780e6d9	:aj:tru x_cis masc fem neut
 stemsrc/ls.nom	212910	d4690b77520fded754a3eed3e1ef054494102d502504c41c2672738fc64b68f4	:aj:u_ni^-co^lor 0_adj3
-stemsrc/ls.nom	214874	62f10237e3e9a9295d9c5007a5a1360cf85c0462b4f9515ca168492474523b5a	:no:vecti_gal 0_is neut nom/voc/acc sg || :no:vecti_ga_l e_is neut gen/dat/abl sg || :no:vecti_ga_l e_is neut pl
+stemsrc/ls.nom	214874	62f10237e3e9a9295d9c5007a5a1360cf85c0462b4f9515ca168492474523b5a	:no:vecti_gal 0_is neut nom/voc/acc sg || :no:vecti_ga_l e_is neut gen abl/dat sg || :no:vecti_ga_l e_is neut pl
+stemsrc/ls.nom	216915	c35b001efeb8565f01c587d1972f86d32a7a3876a15072268a8ff516348773de	:aj:Vesta_l is_e
 stemsrc/ls.nom	221011	132fd36d471fa7941bb332616454bf07351a2945221bc870ca46e4fde5fc23e0	:no:zost eLr_eLris masc
 stemsrc/ls.nom	221016	e97cfa5617e13a8aec32aa9a341c70f8fef72960b7bc9e1a432d0fcec66a74f7	:no:Zost eLr_eLris masc
+stemsrc/nom.02	39	f439df332ff01f3c5cfaf901f1d0f8be121ed03902de915727200641cdfb0a2c	:aj:compo s_tis masc fem neut
+stemsrc/nom.02	99	cc32f4e6c5ae573e7928341bf318555c16d46738d60998ea56d45f9a6fbc61f6	:aj:inson s_tis masc fem neut
+stemsrc/nom.04	69	68d595b56c56cdfe57518f43af687824af3adc45b5b8e1c3a7299843e2f42304	:no:Academic us_a_um
+stemsrc/nom.04	117	8d3dd816eb71ae72bfa3b4a04b4fc1bcc7f99c99881f6cc9c345cbf6a51d394f	:no:Cyclop s_is masc
 stemsrc/nom.04	162	b0b004339d7bab7b045e94de667db5a4d953229501a5bf2e4af5361ef7b13277	:no:Hieremi as_ae masc pers_name
 stemsrc/nom.04	217	793bd27ece3ac9ed04e11e89615f5d1fe36b3c67ed86cc5d569984c351ee098f	:no:Ezechi as_ae masc pers_name
+stemsrc/nom.cic.pname	748	94714dece871cd599285433f0c20c41a12f0b37419c08208e40d8838703067e8	:no:Adiatori x_gis masc
 stemsrc/nom.cic.pname	949	971bf74d81d21110d729242494653d213018a534b4c8c0e44ac31105b7122e30	:no:Arsino e_es fem
 stemsrc/nom.irreg	882	38e639c9944c1cccc13c92800ac1a79c61cb6bc3e9f38d36802523143c2aa916	:wd:ei_dem pron3 masc/fem/neut dat sg
 stemsrc/nom.irreg	893	f1d352f995f6c47ee2dcde60aea75982dc8f56a9f1b1a9fae5a6be0e87e51246	:wd:ii_sdem pron3 masc/fem/neut dat/abl pl
@@ -109,27 +132,103 @@ stemsrc/nom.irreg	1161	0b4dfff5c37ae2e09a53c251ff1281e017541252dd858241d20aafdf9
 stemsrc/nom.irreg	1191	e066756b82da7d3cbe9d0176044a8e14865025f368228e6db193612ba2e20837	:wd:utrum irreg_adj1 neut nom/voc/acc sg
 stemsrc/nom.irreg	1238	152203529d22d9b53e8ca83b80e3d36fb3b2377273927b9a868f07621fbe0562	:wd:vi_s irreg_nom3 fem nom/voc sg
 stemsrc/nom.irreg	1240	ef44632043b8979bc412207950800116b2b6249574d6fbd63448eaaff5cab35f	:wd:vi_ irreg_nom3 fem dat sg || :wd:vi_ irreg_nom3 fem abl sg
+stemsrc/nom.latin.bas	302	4457f2a719c6698adb5a30b6f55bea983df5812e26eb88ef4f6db345b762342b	:aj:anc eps_ipitis masc fem neut
+stemsrc/nom.latin.bas	554	dccb0fff0fbc61cd48c69c8532ac211f4e8635cd9b23f6db1e47317f70dfc649	:wd:di_vom irreg_nom2 poetic gen masc pl
 stemsrc/nom.latin.bas	669	0b20720d627460028327c61edded99b409632510f199daac41aeb71df4e75398	:wd:paterfamilias irreg_nom3 nom masc sg
 stemsrc/nom.latin.bas	670	5a8caf0747556f4cc8186d342cc3874026e340a15ab60c9f31dd45447dfd2e24	:wd:patresfamilias irreg_nom3 nom masc pl
 stemsrc/nom.latin.bas	671	a23ab66bef9f05f87e08be6045dc01d38ee9a519e1be5491813756010cc0590e	:wd:materfamilias irreg_nom3 nom fem sg
 stemsrc/nom.latin.bas	672	b666ebb1bafed00fa56237e03f3ad8e5825e9621bdecbfb39ad7546538c64c3d	:wd:matresfamilias irreg_nom3 nom fem pl
+stemsrc/nom.latin.bas	750	927c0091f04c262bc7d9fa92137c0d6296ad107310c0595f333802d4de58e1cc	:no:Hercu^l es_is masc nom
+stemsrc/nom.latin.bas	815	68c9a33d341941bd4fad5a9645ac82c4664ab20ecf8cf1f244e1162084ec2b7f	:aj:inop s_is masc fem neut
 stemsrc/nom.latin.bas	948	f8daca953eab15361c149ae43d8d853caf516644840ea7ab08ff9566842fcd59	#noanalysis-stem:merc es_idis fem
 stemsrc/nom.latin.bas	990	e403be794e74d98d59c31c8c4f9f5b00098a7368e70b40f64d65ecafff6ac444	:vs:na_t pp4
 stemsrc/nom.latin.bas	991	8929d1c268ef29be6a2104f381165fe7a63a6d103dbba82bcaa11345d64a81dc	:vs:gna_t pp4
+stemsrc/nom.latin.bas	1027	c227152fb4b8353837f2db5e8e9e43bb58eba58a4615c4ff8a471de8038eb2eb	:wd:nihil indecl neut sg
+stemsrc/nom.latin.bas	1028	0b48f76208f2c6286a11ac1875ab7e579f946c42f0106983040851f6a7764a1a	:wd:ni_l indecl neut sg
+stemsrc/nom.latin.bas	1038	899d7a6099273eb5633914faa3e93ee0f43f52683a7d8b5587618b3e2178ec37	:wd:nostras irreg_adj3 nom masc fem sg
+stemsrc/nom.latin.bas	1435	5a7b8e8a65ae52ced9d9f6e186073c3a58d23fb08492da20a2144427831b6bb3	:aj:son s_tis masc fem neut
 stemsrc/nom.livy	9	475f1a55a65b6588a66b899c959f70cb6095f52cb9e6d054e487940c1d84b35a	:wd:Abel irreg_nom3 nom voc acc gen abl dat sg masc pers_name
+stemsrc/nom.livy	387	022408459639a0818be7227edbeab1a59c4fe7a5789fccdbbd18e050ff439627	:no:Boiori x_cis masc
+stemsrc/nom.livy	441	3f600cbf736604dde99fb857310e6b710b2877438dfbc7a43928a0fb6da89d3e	:no:Li_ber tas_tatis fem
 stemsrc/nom.livy	790	4589967b0dd7dc629cd391d4b280b3bbdc868a46e5a2c5b35e618bb12f49ab58	:no:Thrae x_cis masc fem group
-stemsrc/nom.livy	1388	9fc2245223a926339c5437edb51892147a057f2296a311af861b56112ef81798	#noanalysis-stem:Herbesus
+stemsrc/nom.livy	1100	4380c7461764dbbdcc4e25b2e7ee0d450ed3dbf2713cfb365d477ab78ef43d7c	:no:Euct us_i masc pers_name
+stemsrc/nom.livy	1388	9fc2245223a926339c5437edb51892147a057f2296a311af861b56112ef81798	:le:Herbesus
+stemsrc/nom.livy	1402	f869758ccdc3663e2f8a57882fe84e193feb8062f452ba915d686ee00ab350f3	:aj:Ilerg es_eLtis masc fem neut
 stemsrc/nom.livy	1460	6c500a0ab0a09d2dbca839a8488f921ad520d6577a32098dd0c3248274cf6d80	:no:Menig e_es fem geog_name
+stemsrc/nom.smithbio.latin	882	d5f9abb53475de39bbf8c0ab8fb198bdec8995b4128f3de0273b46df5c4920e6	:no:Amelesagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	1176	89e0e23495383303751bf7f1dd7b4f857a32b4faa258ea1d44db6079f9c3aca4	:no:Antagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	1637	a15cd711188acf84b59d4b7b2a3fbc5415b367f71c1cac85506218d58ad2047b	:le:Aristarete
+stemsrc/nom.smithbio.latin	1638	63a06cc9f9957c8770114ffaa6807c1a902c68d6ed07cd4f8369ce20b3dda738	:no:Aristaret e_es fem pers_name
+stemsrc/nom.smithbio.latin	1650	c23aadad112309fa16bcd2882c0eceaefdcef82fbbc76de007e67caa9d32b58d	:no:Aristagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	3446	0faf7c32b0ea21f6d622b0a7b066f7b19edf92ae539a2002b936983b80490192	:no:Chrysolor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	3920	7486e6cf58a87ec33df2de518ce87a4f4027160943ea5615bb47ae40b164dd04	:no:Crinagor as_ae masc pers_name
 stemsrc/nom.smithbio.latin	4002	e10abcd7f50af1b3ded01dc180854ca021891572419b74f20faa422ace3b0b51	:le:Curtius
 stemsrc/nom.smithbio.latin	4003	906fa446cdc7a730b2cdfc9d11a59d7ecfbce94d605a507f501c11e068e75b04	:no:Curt ius_i masc pers_name
+stemsrc/nom.smithbio.latin	4125	62b6d3b2c474987a6d28a048559354a8fcb4788fb5fc345b82c407a3e991dece	:no:Damagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	4309	7595c44b14224c80283ba3eaa2d66010832ef4588f958845127fda67a7610e62	:no:Demagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	5592	c7aba48b97920d0ab9c1a928be5b836a4b9a70a6ee184bb86af6a6c17b437213	:no:Evagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	6095	961db9073ec64f2dfc4cf0af55a853175eacc04d6af8d7d983406a76b24d5bab	:no:Gor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	6156	a8164b4680e4b439336b1665c01ef669c578d7648e95af0cf56ab5721ebb71e1	:no:Gregor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	6261	a5b12cad5d0054f633a3f9a0838abb2ceeb51148f07c827f3830cacf5711a4b6	:no:Harpocr as_ae masc pers_name
+stemsrc/nom.smithbio.latin	6411	438813f8151c164efeaa619031b27009ceaf17d528359dda77f4b2047a007374	:no:Heragor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	6568	e4b665284788bf7a1111e71c4ee02fd4ae4160025f6ea37df30858702e72892f	:no:Hippagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	6996	fae0bfffc6395fd6164907bbfbe026d576a45697f671e1f34fd68b75e1cfae92	:no:Isagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	7004	d1416e09bb5f88c66424adfc972c65e4c9d0b6e27301a3f9b50a5a088da8e2b0	:no:Ischagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	7135	4afee7f2ccd0935de1c582fdb0e304c9f5b1076602aaee3c5043d8746b9d3d00	#noanalysis-stem:no:L.jun ius_i masc pers_name
+stemsrc/nom.smithbio.latin	7211	9d765eaabb458635bdc98a8a3be3d7c7870c5569923889ec266f3d3617ebbe3d	:no:Lagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	7280	89f1e9b3d9dc6096a7d6e26b6e3814b0b4d773d3d7c3ea7a479a9e81a1e64d09	:no:Laogor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	7426	1cb6c0f141f6832d2703152e1be462908b31abe093b4827a64d23376e0e6587e	:no:Leogor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	8642	5527fea5a50cf0a239b7049e52d4acffbd5d67c8cad07850ad178125e4150eba	:no:Molpagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	8983	1da5dea35218a2082001184faad0965ee387c94a987ea9e5bd67ce032170f292	:no:Nicagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	9500	b0fde2a655061bbc95dd35b789a42ffd920baf786ff5dd4f64d778c55fc52a99	:no:Orthagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	9896	68a8b38da10bf083f36ef14f0ca7796d93fe9e414fcb4dd6ecb5314fc4e359a7	:no:Pausir as_ae masc pers_name
+stemsrc/nom.smithbio.latin	9953	c57784037fec612d5571ad0704642492b189e3ad661d56204dfe4cf0f8fbb61a	:no:Peithagor as_ae masc pers_name
 stemsrc/nom.smithbio.latin	10375	8e4afb69b954bac1854675666c2e6d339613ad3ce424ca2f244e811045f4f59c	#noanalysis-stem:Philomelus
 stemsrc/nom.smithbio.latin	10389	45d352e01fe870898ab805848886b58d3cf81bc038568a14f824d55bc9e5e6cb	:le:Philomusus
 stemsrc/nom.smithbio.latin	10390	2d6945a4e565377fa282fcd02fecccc67b43c366e6442668bfff504b3b30e244	:no:Philomus us_i masc pers_name
+stemsrc/nom.smithbio.latin	11220	faf215283a5a4dabf7c23ddb6c865edc8d60b4daa7c181d5c2286d0e29d43a74	:no:Pter as_ae masc pers_name
+stemsrc/nom.smithbio.latin	11791	1c0e859e1a46fde650f8af7d4b466457d962d22eb71330227465e7b9e772e5ae	:no:Saur as_ae masc pers_name
+stemsrc/nom.smithbio.latin	11840	3dd7e49b5f26e8b2f76f4d423129c4f12de69d0815917e3ca6e1646bd3d2d331	:no:Scir as_ae masc pers_name
+stemsrc/nom.smithbio.latin	11975	31a35b245a6751dd1ba7d879dc7da7bd4e7fa0e4d14e5acee67d433639982622	#noanalysis-stem:no:Sex.aurel ius_i masc pers_name
+stemsrc/nom.smithbio.latin	12343	8f6c7e08bb689b91c48f5c7286cac86c4704179dcf4fa2a39665baf9edd280fe	:no:Stesagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	12450	57712c65732c646a18d6149b935ddbcd38d7d7501096041f2e7ea326aebfe2c7	:no:Syadr as_ae masc pers_name
+stemsrc/nom.smithbio.latin	12848	4f88ec1e0441e551af979fc5cf1454041388935a06891e713b5df8cbc533ef90	:no:Themistagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	13099	73dc0b11d064a389a2c78722fbb8ec02c47df669fad03f721ea13aacce5f5aa3	:no:Timagor as_ae masc pers_name
+stemsrc/nom.smithbio.latin	13974	50d0b09654757ce41d7988de0e37ab332f994caf3c866b94caa26709d78db341	:no:Zonar as_ae masc pers_name
+stemsrc/nom.smithgeo	1607	dec8a6f2d4927bc9317c78230e425b8100f682f8e590b72f6397f0129bf9bc96	:no:Athyr as_ae masc
+stemsrc/nom.smithgeo	1887	4fe66183418a1132b8d30e1e614a94607d9fb197e6ec5eb4829bddd894107fc4	:no:Babr as_ae masc
+stemsrc/nom.smithgeo	2079	64f246e4ca1e4037275db7ccda8c76b0aa1aa9bb36c401aef0ad1bc1ed9b9536	:no:Baphyr as_ae masc
+stemsrc/nom.smithgeo	2822	23b70e266392ec38966f6075e9c29e6f8a7dd454ad5679edcbefab37e2ef0b41	:no:Buphr as_ae masc
+stemsrc/nom.smithgeo	3380	87e8a911a3006333fe2c3a605b73f8b157c3803a82c1bc2f13ad356f30db980b	:no:Carcor as_ae masc
+stemsrc/nom.smithgeo	3929	6bc4676971c51728ce3fa4ae93630d2ba7a8b60c1eb3b3bc6852490311652784	:no:Chabor as_ae masc
+stemsrc/nom.smithgeo	4168	c98774e9a8a2214f79a156648b6cb1bec517e5fedc5e600021c9fa7bae6a0f82	:no:Chrysocer as_ae masc
+stemsrc/nom.smithgeo	5408	5f9b4ab2071dcf94abec4fc17bdc002b4d1eb37cc2bae054507d99e2a69ff570	:no:Dar as_ae masc
+stemsrc/nom.smithgeo	5962	5ff8a3088f2fba01bbb2d569bc91419fa0d53e88828e4a66ef6258ec06e57f44	:no:Dyr as_ae masc
+stemsrc/nom.smithgeo	6623	7ea52ba994f9dcde1fb4e695221eeeb2adb665a3ce8d60496e378f4f8424a1b3	:no:Evor as_ae masc
+stemsrc/nom.smithgeo	9244	a57356fd7e12e1d3cea9f9fb33b7f87c73224a52fbb381cbc1323a14945a27bb	:no:Locr as_ae masc
+stemsrc/nom.smithgeo	9452	e736fa4f8d9e6fe146052072a271587089a2a0c4781d81b0d86dc4dd88d0e203	:no:Macar as_ae masc
+stemsrc/nom.smithgeo	9616	4066b577a11a81552504644a835be8aca9c8a01120b795585623e826f7427292	:no:Magor as_ae masc
+stemsrc/nom.smithgeo	10769	c63f259b674cc36c43d9f1ef7f63d6da1401f9e3ec96fa0dab340c72a3732765	:no:Mysocar as_ae masc
+stemsrc/nom.smithgeo	11321	96b648334627d373e939584348c386122c7c93d196732d5535d945f0b56a9672	:no:Ochr as_ae masc
+stemsrc/nom.smithgeo	11376	d61a58b21f45bfeb70d351e0033dd02840d2ce2af0514597b7bb631cea87ec4b	:no:Oenobar as_ae masc
+stemsrc/nom.smithgeo	11526	f2b747fad4df74e0aa83d47b056880636db98b45d258a95e7655da76c6415b5e	:no:Omir as_ae masc
+stemsrc/nom.smithgeo	11840	b9afe0defcc32e786191739c90fbe9a88c38352639aeec4e8cff23f0dbce5f53	:no:Ottorocorr as_ae masc
+stemsrc/nom.smithgeo	12142	86f69bbe685bea55af30a80e2463fa88225d593362ca9c6de956a1608ae9d267	:no:Parachoatr as_ae masc
+stemsrc/nom.smithgeo	13221	397b64b1246e284dbc9ce1be860bc29e4191641e1101514da91689aab6aab6e2	:no:Pr as_ae masc
+stemsrc/nom.smithgeo	13415	31a62297bea54d22267f1e6afa12ddf94529e33867db6dfef6e440a3fd92e39d	:no:Pydar as_ae masc
+stemsrc/nom.smithgeo	14376	2f2e371830278457441ebd4bf579569ea132c80d440b6bf41620637ac60309bc	:no:Saocor as_ae masc
+stemsrc/nom.smithgeo	14764	91c1a053fc8fc108039330c2295f89dcea86f05d163c2157b0bb4771c1679f57	:no:Scyr as_ae masc
+stemsrc/nom.smithgeo	16186	69ff2908156d8945735d5fa47e0120dcd3e19f386655620d8fb3ce1dbc6f09e4	:no:Tamyr as_ae masc
+stemsrc/nom.smithgeo	16286	bc74b303f695b5754ac96e2f59ce55126ebc81229b15e8b2006203950a824cea	:no:Tarsur as_ae masc
+stemsrc/nom.smithgeo	16666	5edc8eedd20f230b0cbe805a94decade7c2b322888d5cd934b63ddfdcc655f6d	:no:Tharr as_ae masc
 stemsrc/vbs.irreg	37	cd1905338a27c27da439f5c6544375cc3a25ee28b19d506f08a3dadf8a28e212	:vb:i_tur irreg_pp1 3rd sg pres ind pass
 stemsrc/vbs.irreg	42	0721e646749f63d9cc99795c2fb45fd4ce20ff5ef05f92bdd719a49941550a13	:vb:i_te irreg_pp1 2nd pl pres imperat act
+stemsrc/vbs.irreg	50	e36cafe418659c0aa099f90f5b64e0084a3d626259c07260b42bc518cf636997	:vb:i_sse irreg_pp2 perf inf act syncope
 stemsrc/vbs.irreg	128	a56a6884ed44c50e559efb0caae7d742f2de934d8ce12baa31d20380f61d3481	:vb:eatur   irreg_pp1 pres subj pass 3rd sg
 stemsrc/vbs.irreg	141	52624131cc1ac04ef37289d9f96a6d44280b87628d59b4f0bb6e025b0c4090db	:vb:i_bitur   irreg_pp1 fut ind pass 3rd sg
 stemsrc/vbs.irreg	186	c961817dccdb2e445125754af325d4f5390f2cb71aef73b151c45026ebba9891	:vb:i_retur   irreg_pp1 imperf subj pass 3rd sg
+stemsrc/vbs.irreg	216	b922b783d2d2988c446fb38c14612abad152b1ca66eab4c8e74925460ea6b2a3	:vb:de_-peri_sse irreg_pp2 perf inf act syncope
+stemsrc/vbs.irreg	372	eb3953daca70bd1253b571cb49dade4c8a85bc62d46cf0e26dbe996f2842c61d	:vb:dis-peri_sse irreg_pp2 perf inf act syncope
 stemsrc/vbs.irreg	531	56fac25500f7bd0d4029de100d1a84b19c9f418c0855cec311bcfb6d0cb24243	:vb:auferre irreg_pp1 pres ind pass 2nd sg
 stemsrc/vbs.irreg	538	9f0821289e78d03a29ca0d0a311380ce1319877a2c8b0eb46f5aaa75ea5e720f	:vb:auferrem irreg_pp1 imperf subj act 1st sg
 stemsrc/vbs.irreg	539	7573f8faf2685cd62f2d747833c91ca17861c9bce92020659b628e86dbf771b2	:vb:auferre_s irreg_pp1 imperf subj act 2nd sg
@@ -203,9 +302,12 @@ stemsrc/vbs.latin	14480	1ed085fea70daf0b010ec17eedd234378ab08989a5e5b2078c369b21
 stemsrc/vbs.latin	15360	7c500bd2b5f95bc081ae81232f689f16eaefde0929f966ad4b8717bc99a83062	:vs:su^b- conj4 imperf ind late || :vs:su^b- conj4 fut ind late
 stemsrc/vbs.latin.bas	327	8c0218d560c4510faf1bdc02c0d592a86a4b41b01e63f1d593304b16e4b4722d	:de:e_ne^c are_vb
 stemsrc/vbs.latin.bas	387	a2f5d4a972a2ed3502029bf6b8c988317743a45c2b396d2d3db99d2e82609816	:vs:explicu perfstem
+stemsrc/vbs.latin.bas	400	0801de96e6c839550c95741468597aa481cac527e854bfef636a092698939032	:vb:faxo perfstem 1st sg futperf indic act
 stemsrc/vbs.latin.bas	499	23a7b396f044ac8e015cb107d460038c07e7dea9feca7f9320bbaad8799b92c3	:vb:inquie_bat irreg_pp1 3rd sg imperf ind act
+stemsrc/vbs.latin.bas	569	e623d1547d3df98e56f9bc3ccc5f41e5ef4cf387e808dce4c27f50469c4a74bb	:vs:lo^c conj3 dep
 stemsrc/vbs.latin.bas	629	aa041fe36257761918eafc05005057abab4e3b798427478dd5af2cb59b3d23d1	:vs:neca_t pp4 no_comp
 stemsrc/vbs.latin.bas	740	856c9885769240c4e1017299f21c92c8595f97185c265b93f7193991440bec3d	#noanalysis-stem:pepuls perfstem no_comp
 stemsrc/vbs.latin.bas	834	528884e11283f7d2563ac1127a100adbf9668a3f43dff6cb694f9133e9633021	#noanalysis-stem:rapt perfstem no_comp
+stemsrc/vbs.latin.bas	875	d5741c19fd40ec49d04a999c708f70353be3b30a0824f670713089e38f6aceb7	:vb:saevisse perfstem inf act syncope
 stemsrc/vbs.latin.bas	886	46398ad840eb7012575d54eb92f5aa72a371fefac217655add1535ab29b9ace4	:de:si^l ire_vb comp_only
 stemsrc/vbs.latin.bas	989	a560b7b86926b31c51ca2bb9dfff6c103e03765c87cd367ccbed0ed8b52199de	:vs:subrept pp4 orth

@@ -64,17 +64,17 @@ foreach(suffix IN ITEMS txt mgi)
   set(sha256_${suffix} "${first}")
 endforeach()
 if(NOT sha256_txt STREQUAL
-   "c099861cad5ef27f8e7e501efa7cf5e12c99267b1129b382e4d2e196d417bf0c")
+   "427fcfd9a07fa116cc01bb16a8be5aa1d2b2f8c269fd70a273ebcbfc14c42430")
   message(FATAL_ERROR "Latin prepared corpus changed: ${sha256_txt}")
 endif()
 if(NOT sha256_mgi STREQUAL
-   "a90c1f6f88a50a4711a831b888c10178073328b0fcb422a67ede411f16c8aba1")
+   "d3c6a63f932c2a508e1f159f73b3e0f3fb9b95f2b8c04debc5af6c901714b4ec")
   message(FATAL_ERROR "Latin generation index changed: ${sha256_mgi}")
 endif()
 
 execute_process(
   COMMAND ${MORPHEUS_TEST_LAUNCHER} "${MORPHEUS_GENER_INDEX_READER_TEST}"
-          "${work}/first.mgi" 58540 60033 77626 stella
+          "${work}/first.mgi" 58539 60031 77623 stella
   RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error
 )
 if(NOT result EQUAL 0)

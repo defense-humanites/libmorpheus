@@ -23,16 +23,16 @@ repository, which holds the Latin sources. The index is prepared from the
 published files, so that the data package obtains the same bytes;
 `test/gener-latin-published-sources.cmake` undoes the corrections for the tests.
 
-The index has 58,529 keys, 60,020 blocks, and 77,068 records. CI prepares it
-twice, and freezes the SHA-256 of the prepared corpus (`c099861c…`) and of the
-index (`a90c1f6f…`).
+The index has 58,539 keys, 60,031 blocks, and 77,623 records. CI prepares it
+twice, and freezes the SHA-256 of the prepared corpus (`427fcfd9…`) and of the
+index (`d3c6a63f…`).
 
 ### Exceptions and patches
 
 Six records have no stem, and `tools/gener-latin-corpus-exceptions.tsv` lists
 them: the preparer skips them.
 
-`tools/gener-latin-corpus-patches.tsv` corrects 208 lines, by the mechanism of
+`tools/gener-latin-corpus-patches.tsv` corrects 310 lines, by the mechanism of
 [gener-data-patches.md](gener-data-patches.md#mechanism):
 
 | Lines | Correction | Evidence |
@@ -40,11 +40,15 @@ them: the preparer skips them.
 | 53 | The class of a record that names one that does not exist: *crater*, *onager*, *multicolor*, *paterfamilias*, *Abel*. | The correction that analysis has: [`latin-unknown-classes`](analysis-data-corrections.md#latin-unknown-classes). |
 | 1 | `:no: ens_entis neut` is `:no:- ens_entis neut`: the stem of *ens* is empty. | [`latin-empty-stem`](analysis-data-corrections.md#latin-empty-stem). |
 | 4 | *itur*, *eatur*, *ibitur*, *iretur* are not for compounds only. | [`latin-mislabeled-records`](analysis-data-corrections.md#latin-mislabeled-records). |
-| 3 | *expors* with the genitive *expordis*, *merces* with *mercidis*, and *Herbesus* without a class are left out. *merces, mercedis* has another record. | The first two are left out of analysis too. |
+| 2 | *expors* with the genitive *expordis* and *merces* with *mercidis* are left out. *merces, mercedis* has another record. | They are left out of analysis too. |
 | 6 | *prodero*, *proderis*… are verb forms (`:vb:`), not words without inflection (`:wd:`). | The other tenses of *prosum*, in the same block. |
 | 3 | A supine `/ityp`, left by the extraction from the dictionary, under *cubo*, *ingemisco* and *prosilio*, is left out. | The slash. *cubo* has `cubit` in another record. |
 | 2 | The adverbs *dispergo* and *dispargo* are left out. | The dictionary has only the verb, of which the extraction misread the entry. |
 | 5 | `vbs.latin.bas`: `:de:` for `:vs:` or the reverse (*eneco*, *explicui*, *silio*), and a class that does not exist (*necatum*, *subreptum*). | The tag that the class takes everywhere else. This repository has corrected its own copy in the same way. |
+| 69 | The class of 63 other records (*Antagoras*, *Adiatorix*, *progener*), `:wd:` for four whole forms (*nostras*, *sion*), and two records with a stray word. | [`latin-unread-entries`](analysis-data-corrections.md#latin-unread-entries), and the headword of the others. |
+| 5 | *Herbesus* takes its headword, and *Arista.rete* loses its point. `L.junius` and `Sex.aurelius` are left out: *Iunius* and *Aurelius* have their own records. | The same. |
+| 23 | The gender of *compos*, *lis*, *cancer*…, and misspelled labels: `poet`, `syncop`, `fut perf`. | [`latin-lost-labels`](analysis-data-corrections.md#latin-lost-labels). |
+| 6 | *Academicus*, *Cyclops*, *Epicureus*, and *Quiris* have their singular again, and the adjectives *Stoicus* and *Vestalis* their other genders: the label `is_group` only gave the plural. | The rule of the [Greek patches](gener-data-patches.md#current-patches). |
 | 131 | The labels of *fero*, *fio*, *inquam*, and *ite*; *animal* and the other neuters in -*al* and -*ar*; the compounds of *eo*; *vis*, *pes*, *os*, *idem*, *uter*; *natus*; the names with an HTML entity; the words that only false compounds named. | [`latin-wrong-records`](analysis-data-corrections.md#latin-wrong-records). |
 
 ## The preparation
@@ -165,7 +169,7 @@ the endings in the data: with the data as published (`--no-corrections`), it has
 neither *amator* nor *audaci*, and analysis does not read all the forms that the
 corrected records give.
 
-A record is skipped, and counted, when its class has no table of endings: 99
+A record is skipped, and counted, when its class has no table of endings: 34
 over the whole lexicon, `ior_ius_comp` under *bonus* for one.
 
 ## Measures
@@ -183,9 +187,12 @@ the same features. The 1,747 others are all known:
 
 | Forms | Lemma | Reason |
 | ---: | --- | --- |
-| 1,636 | *reverto* | Analysis gives its compounds the name *revorto*, which is the other name of the verb in the list. |
+| 1,636 | *revorto* | Analysis gives its forms the name *reverto*, the other name of the verb in the list. |
 | 72 | *similis*, *primus* | Two records differ only by the degree that they give the superlative; analysis keeps one of them. |
 | 39 | 7 others | A name with a point (`L.junius`), or a spelling that analysis gives to a commoner word (*Dites*). |
+
+These figures are those of data 0.5.0, but for the choice of *reverto*. The names with a point,
+and 62 of the names without a form, have been corrected since.
 
 185 names have no form: their class has no table of endings, or they are those
 that the published list of compounds gives to no verb.

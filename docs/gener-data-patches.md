@@ -51,7 +51,7 @@ historical index (`5aa76d8c…`).
 
 ## Current patches
 
-There are 287 patches. 105 give a record the labels that it lacks, as
+There are 288 patches. 105 give a record the labels that it lacks, as
 [`lost-labels`](analysis-data-corrections.md#lost-labels) does: 45 lines `@` that lose
 the gender of the record before them, ten forms of ναῦς without a gender, the two lines
 of κεφαλῆφιν, which the index of analysis has feminine and genitive, and 48 misspelled
@@ -64,15 +64,15 @@ tidy a record that already gave the right forms: `sg … pl` in ᾐδέατε
 (`stemsrc/vbs.irreg:1283`), `mid … act` in the future infinitive of οἶδα (`:1269`), and
 two records on one line for σῴζω (`stemsrc/vbs.simp.ml:22881`).
 
-44 take the label `is_group` out of the records of 38 headwords. The source gives it to
+45 take the label `is_group` out of the records of 39 headwords. The source gives it to
 peoples, families, schools, and gods who come in number, and a record that has it and no
 number only gives the plural. But these headwords are singulars, as Σάτυρος, Στωϊκός, or
 Νεαπολίτης, and generation never gave them: the paradigm of Σάτυρος lacked Σάτυρος.
 Analysis reads their singular, since its index does not have this label. The rule is only
 this: the headword is a singular nominative that analysis reads, and that no record
-generates. The label stays on plural headwords (Νύμφαι, Ἡρακλεΐδαι, Διόσκουροι), on the
+generates, or an adjective of which no record generates the feminine singular (Λιμναῖος). The label stays on plural headwords (Νύμφαι, Ἡρακλεΐδαι, Διόσκουροι), on the
 lemmas whose singular another record gives (Ῥωμαῖος, Περσείδης), and on the records with
-a number of their own. The plurals of the 38 headwords no longer have the flag
+a number of their own. The plurals of the 39 headwords no longer have the flag
 `group-name`, as in analysis.
 
 76 correct 47 headwords without their breathing, or with a misplaced or stray mark, and
@@ -152,7 +152,7 @@ The 76 patches of `wrong-headwords` rename 24 lemmas, whose forms are the same b
 breathing, and take out 23 others that repeated a lemma with its right spelling. The index
 has 25 lemmas less, since Αἶνος and Ἀννίβας were there twice.
 
-The 44 patches of `is_group` add 907 forms, with the `exhaustive` option, and take none
+The 45 patches of `is_group` add 951 forms, with the `exhaustive` option, and take none
 out. Analysis reads them all back.
 
 ## Upstream report
