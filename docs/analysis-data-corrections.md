@@ -329,17 +329,24 @@ longer ἕστηξον and τέθνηξον.
 
 ## All together
 
-Before `unread-entries`, over the 1,228,287 words, against the data as published:
+Over the 1,228,287 words, with the seven corrections, against the data as published:
 
 | | Words |
 | --- | ---: |
-| gain their first analysis | 348 |
-| gain the lemma that the annotators chose | 585 |
-| lose that lemma | 0 |
-| lose every analysis | 0 |
-| lose another lemma | 77 |
+| gain their first analysis | 350 |
+| gain the lemma that the annotators chose | 586 |
+| lose that lemma | 5 |
+| lose every analysis | 3 |
+| lose another lemma | 268 |
 
-The 77 are the 60 compounds that change names, and the 17 νεών.
+Of the 268, 60 are the compounds that change names, and 17 are νεών. The others are mostly
+λιπεῖν and its compounds, no longer under λιπάω, and the words that were read twice, as
+ὄμβρος and Ὀλυμπιάς.
+
+The five that lose the annotators' lemma are no loss of a right reading: λιπεῖν, three
+times under λιπάω in one treebank, and two words that the edition writes without a breathing,
+or with a misplaced one, `*iapetou=` and `ea)/twsan`. The same two and `*oixalih=i` have no
+analysis any more, since the entries that were spelled in this way are gone.
 
 `analysis_data_corrections`, in CTest, checks an example of each correction with
 the engine, in the data as published and as corrected.
