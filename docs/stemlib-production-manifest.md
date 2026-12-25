@@ -213,7 +213,8 @@ production stages and creates one deterministic gzip-compressed tar archive per
 language. The packager verifies every selected byte against the schema-2
 production receipt. It retains the generated binary tables and indexes,
 derivation ASCII tables needed by generation, rule inputs, rebuilt irregular
-stems, and the lazily loaded `vbs.cmp.ml` and Greek `lemlist` runtime inputs. It
+stems, the lazily loaded `vbs.cmp.ml`, and the Greek `lemlist`, which the runtime
+does not read. It
 does not retain table sources, editable ending ASCII, logs, or lexical assembly
 intermediates.
 

@@ -43,9 +43,8 @@ async function exists(path) {
 /**
  * Relative paths the Greek runtime can read, under `<stemlibPath>/Greek/`:
  * every rule table, the four stem indices, the ending indices, every ending
- * table, the derivation index and the compound-verb and dictionary-entry
- * indices under `stemsrc/`, plus `<stemlibPath>/gener.index` when it has been
- * prepared.
+ * table, the derivation index and `stemsrc/vbs.cmp.ml`, the list of compound
+ * verbs, plus `<stemlibPath>/gener.index` when it has been prepared.
  *
  * @param {string} stemlibPath
  * @returns {Promise<readonly string[]>}
@@ -55,16 +54,16 @@ export async function greekRuntimeFiles(stemlibPath) {
   /** @type {string[]} */
   const paths = [];
   /** @param {string} relative */
-  const listDirectory = async (relative) => {
+  const listDirectory = async (relative, extension = "") => {
     const entries = await readdir(`${directory}/${relative}`, { withFileTypes: true });
     paths.push(
       ...entries
-        .filter((entry) => entry.isFile())
+        .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
         .map((entry) => `${relative}/${entry.name}`)
         .sort(),
     );
   };
-  await listDirectory("rule_files");
+  await listDirectory("rule_files", ".table");
   paths.push(
     "steminds/nomind",
     "steminds/nomind.lindex",
@@ -74,10 +73,8 @@ export async function greekRuntimeFiles(stemlibPath) {
   await listDirectory("endtables/indices");
   await listDirectory("endtables/out");
   paths.push("derivs/indices/derivind");
-  for (const optional of ["stemsrc/vbs.cmp.ml", "stemsrc/lemlist"]) {
-    // Not every stemlib ships both source-derived indices.
-    if (await exists(`${directory}/${optional}`)) paths.push(optional);
-  }
+  // Not every stemlib ships the list of compound verbs.
+  if (await exists(`${directory}/stemsrc/vbs.cmp.ml`)) paths.push("stemsrc/vbs.cmp.ml");
   const files = paths.map((path) => `Greek/${path}`);
   // Analysis-only stemlibs have no generation index.
   if (await exists(`${stemlibPath}/gener.index`)) files.push("gener.index");

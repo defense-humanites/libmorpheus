@@ -46,7 +46,9 @@ const FIXTURE_FILES = [
   ["Greek/rule_files/stemtypes.table", "greek stemtypes\n"],
   ["Greek/endtables/out/os_ou.out", "greek endtable\n"],
   ["Greek/stemsrc/nom01", "greek source, not read at run time\n"],
-  ["Greek/stemsrc/lemlist", "greek lemlist\n"],
+  ["Greek/stemsrc/lemlist", "greek headwords, not read at run time\n"],
+  ["Greek/stemsrc/vbs.cmp.ml", "greek compounds\n"],
+  ["Greek/rule_files/conseuph.old", "an old copy\n"],
   ["Greek/makefile", "all:\n"],
   ["Latin/steminds/nomind", "latin nomind\n"],
   ["Latin/rule_files/stemtypes.table", "latin stemtypes\n"],
@@ -162,7 +164,7 @@ test("the runtime subset keeps only what the runtime reads, for the selected lan
       "Greek/rule_files/stemtypes.table",
       "Greek/steminds/nomind",
       "Greek/steminds/nomind.lindex",
-      "Greek/stemsrc/lemlist",
+      "Greek/stemsrc/vbs.cmp.ml",
     ];
     assert.deepEqual(receipt.languages, ["grc"]);
     assert.equal(receipt.subset.name, "runtime");
@@ -192,13 +194,18 @@ test("the runtime subset of a dataset is what the WebAssembly facade validates a
     "rule_files/derivtypes.table", "rule_files/domainlist.table", "rule_files/raw_preverbs.table",
     "rule_files/ppasslist.table", "steminds/nomind", "steminds/nomind.lindex", "steminds/vbind",
     "steminds/vbind.lindex", "endtables/indices/nendind", "endtables/indices/vbendind",
-    "derivs/indices/derivind", "endtables/out/aor1.out", "stemsrc/vbs.cmp.ml", "stemsrc/lemlist",
+    "derivs/indices/derivind", "endtables/out/aor1.out", "stemsrc/vbs.cmp.ml",
   ];
   for (const path of required) {
     assert.equal(isRuntimeFile(`Greek/${path}`, ["grc"]), true, path);
     assert.equal(isRuntimeFile(`Latin/${path}`, ["lat"]), true, path);
     assert.equal(isRuntimeFile(`Latin/${path}`, ["grc"]), false, path);
   }
+  // Files of the published data that no function of the library opens.
+  for (const path of [
+    "Greek/stemsrc/lemlist", "Greek/rule_files/raw_prev.bak", "Greek/rule_files/conseuph.old",
+    "Greek/rule_files/vowcontr.old", "Latin/rule_files/rawprev.src", "Latin/rule_files/viprevb",
+  ]) assert.equal(isRuntimeFile(path, ["grc", "lat"]), false, path);
   assert.equal(isRuntimeFile("gener.index", ["grc"]), true);
   assert.equal(isRuntimeFile("Latin/gener.index", ["lat"]), true);
   assert.equal(isRuntimeFile("Latin/gener.index", ["grc"]), false);
@@ -229,7 +236,7 @@ test("a failed acquisition leaves no output behind", async () => {
         { dataset: "perseids", output },
         { datasets: { perseids: { ...definition, fileCount: definition.fileCount + 1 } }, fetch: async () => new Response(compressed) },
       ),
-      /expected 11/,
+      /expected 13/,
     );
     await assert.rejects(readdir(output), { code: "ENOENT" });
   });

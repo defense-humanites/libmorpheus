@@ -293,7 +293,7 @@ with `--wasm-data memfs,nodefs` (default both):
 
 - `memfs`: the Greek runtime subset of the stemlib (`rule_files/`, the stem
   and ending indices, `endtables/out/`, `derivs/indices/derivind`,
-  `stemsrc/{vbs.cmp.ml,lemlist}`, and `gener.index` when present) is read once
+  `stemsrc/vbs.cmp.ml`, and `gener.index` when present) is read once
   by the main thread and written into each instance's memory. Every `read()`
   the runtime makes is a copy inside the module; no system call is involved.
   This is the placement a server deployment should use.

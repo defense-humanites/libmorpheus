@@ -137,8 +137,8 @@ The module validates the same required files as the native library when a
 context is opened (`rule_files/*.table`, `steminds/{nomind,vbind}{,.lindex}`,
 `endtables/indices/{nendind,vbendind}`, plus `rule_files/ppasslist.table` for
 Greek) and then reads lazily, by stem class and analysis path,
-`endtables/out/*.out`, `derivs/indices/derivind`, `stemsrc/vbs.cmp.ml`
-(compound verbs) and `stemsrc/lemlist` (dictionary entries), plus
+`endtables/out/*.out`, `derivs/indices/derivind`, and `stemsrc/vbs.cmp.ml`
+(compound verbs), plus
 the index for generation, `gener.index` at the stemlib root for Greek and in
 `Latin/` for Latin. A missing lazy file surfaces
 as an internal error on the forms that need it. Generation fails with a
