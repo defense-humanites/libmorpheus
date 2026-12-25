@@ -45,8 +45,9 @@ the corpus.
 - *revertit* and the other forms of the verb are read under *reverto*, no longer *revorto*.
   Generation still accepts both (#275).
 - The next `runtime` subset leaves out six files that the runtime never opens, of which
-  `Greek/stemsrc/lemlist` is the only large one: the Greek files take 399 KB less, 119 KB
-  once compressed, and the Latin ones 557 bytes less (#283). A program that reads
+  `Greek/stemsrc/lemlist` is the only large one: the Greek files of Alpheios take 399 KB
+  less (119 KB once compressed), those of Perseids 590 KB less (176 KB), and the Latin ones
+  557 bytes less (#283). A program that reads
   `lemlist` itself needs the full subset.
 - Generation no longer gives the forms of three doubtful patches: `dein-`
   under δινεύω, `melitt-` under μελιτόομαι, and `sten-` under στείνω (#304). Analysis never

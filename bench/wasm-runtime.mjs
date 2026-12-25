@@ -43,9 +43,8 @@ async function exists(path) {
 /**
  * Relative paths the Greek runtime can read, under `<stemlibPath>/Greek/`:
  * every rule table, the four stem indices, the ending indices, every ending
- * table, the derivation index and the compound-verb and dictionary-entry
- * indices under `stemsrc/`, plus `<stemlibPath>/gener.index` when it has been
- * prepared.
+ * table, the derivation index and `stemsrc/vbs.cmp.ml`, the list of compound
+ * verbs, plus `<stemlibPath>/gener.index` when it has been prepared.
  *
  * @param {string} stemlibPath
  * @returns {Promise<readonly string[]>}
@@ -55,16 +54,16 @@ export async function greekRuntimeFiles(stemlibPath) {
   /** @type {string[]} */
   const paths = [];
   /** @param {string} relative */
-  const listDirectory = async (relative) => {
+  const listDirectory = async (relative, extension = "") => {
     const entries = await readdir(`${directory}/${relative}`, { withFileTypes: true });
     paths.push(
       ...entries
-        .filter((entry) => entry.isFile() && !/\.(?:old|bak)$/.test(entry.name))
+        .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
         .map((entry) => `${relative}/${entry.name}`)
         .sort(),
     );
   };
-  await listDirectory("rule_files");
+  await listDirectory("rule_files", ".table");
   paths.push(
     "steminds/nomind",
     "steminds/nomind.lindex",
