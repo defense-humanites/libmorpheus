@@ -205,7 +205,11 @@ main(void)
     static const struct { const char *word; const char *lemma; } names[] = {
       { "*aqhnai", "*)aqh=nai" }, { "*odusseus", "*)odusseu/s" },
       { "*ellas", "*(ella/s" }, { "*ellas", "e)llo/s" },
-      { "*rodos", "*(ro/dos" }, { "uios", "ui(o/s" }, { "uikon", "u(iko/s" }
+      { "*rodos", "*(ro/dos" }, { "uiou", "ui(o/s" }, { "uikon", "u(iko/s" },
+      /* The breathing of a diphthong is on its second vowel. */
+      { "*aiantos", "*ai)/as" }, { "*eurwphs", "*eu)rw/ph" },
+      { "*uiou", "ui(o/s" }, { "*oi", "o(" },
+      { "*aidou", "*(/aidhs" }, { "rhtwr", "r(h/twr" }
     };
     size_t i;
 

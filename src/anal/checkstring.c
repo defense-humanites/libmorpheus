@@ -46,12 +46,48 @@ check_word_once(char *string, PrntFlags prntflags)
   return(Gkword);
 }
 
-/* The breathing of a capital comes after the asterisk: *)aqh=nai. */
-static void
-add_missing_breath(char *word, int breath)
+/* Whether the word begins with a diphthong, whose breathing is on its second
+ * vowel. */
+static int
+starts_with_diphthong(const char *word)
 {
-  if(word[0] == '*') cinsert(breath,word+1);
-  else addbreath(word,breath);
+  if(!word[0] || !word[1] || word[2] == DIAERESIS) return(0);
+  if(word[1] == 'i') return(strchr("aeou",word[0]) != NULL);
+  return(word[1] == 'u' && strchr("aeohw",word[0]) != NULL);
+}
+
+#define MAX_BREATH_TRIES 4
+
+/*
+ * The spellings to try for a Greek word without its breathing, which is
+ * shorter than MAXWORDSIZE-1. A capital has it after the asterisk
+ * (*)aqh=nai) or, in a diphthong, after the second vowel (*ai)/as): the data
+ * write names in both ways, as *(/aidhs.
+ */
+static int
+breath_tries(const char *word, char tries[MAX_BREATH_TRIES][MAXWORDSIZE])
+{
+  static const char breaths[]={ ')', '(' };
+  const int capital=word[0] == '*';
+  int count=0;
+  size_t i;
+
+  /* ui(o/s, where addbreath() has two vowels, as in u(i+ko/s. */
+  if(!strncmp(word,"ui",2) && starts_with_diphthong(word)) {
+    strcpy(tries[count],word);
+    cinsert('(',tries[count++]+2);
+  }
+  for(i=0;i<sizeof breaths;i++) {
+    strcpy(tries[count],word);
+    if(capital || word[0] == 'r') cinsert(breaths[i],tries[count]+1);
+    else addbreath(tries[count],breaths[i]);
+    count++;
+    if(capital && starts_with_diphthong(word+1)) {
+      strcpy(tries[count],word);
+      cinsert(breaths[i],tries[count++]+3);
+    }
+  }
+  return(count);
 }
 
 /*
@@ -86,45 +122,39 @@ morpheus_check_word(char *string, PrntFlags prntflags)
     return(NULL);
   }
   gk_word *word=check_word_once(string,prntflags);
-  gk_word *rough;
-  char retry[MAXWORDSIZE];
-  int name;
+  gk_word *next;
+  char bare[MAXWORDSIZE];
+  char tries[MAX_BREATH_TRIES][MAXWORDSIZE];
+  int count;
+  int all;
+  int i;
 
   if(!word || totanal_of(word) || cur_lang() == LATIN ||
      !(prntflags & IGNORE_ACCENTS))
     return(word);
 
-  Xstrncpy(retry,string,sizeof retry);
+  Xstrncpy(bare,string,sizeof bare);
   /* addbreath() looks for the breathing's place in the first letters. */
-  stripmarks(retry);
-  stripbreath(retry);
-  if(is_blank(retry)) return(word);
-  name=retry[0] == '*' && Is_vowel(retry[1]);
-  FreeGkword(word);
-  if(!strncmp(retry,"ui",2) && retry[2] != DIAERESIS) {
-    /* ui(o/s, where addbreath() has two vowels, as in u(i+ko/s. */
-    cinsert('(',retry+2);
-    word=check_word_once(retry,prntflags);
-    if(!word || totanal_of(word)) return(word);
-    FreeGkword(word);
-    stripbreath(retry);
-  }
-  add_missing_breath(retry,')');
-  word=check_word_once(retry,prntflags);
+  stripmarks(bare);
+  stripbreath(bare);
+  if(is_blank(bare) || strlen(bare)+1 >= sizeof bare) return(word);
   /*
-   * Ordinary words stop at the first breathing that is found. For a name,
-   * that would be the wrong word too often: *ellas is a form of e)llo/s.
+   * Ordinary words stop at the first breathing that is found. For a name in a
+   * vowel, that would be the wrong word too often: *ellas is a form of
+   * e)llo/s.
    */
-  if(!word || (totanal_of(word) && !name)) return(word);
-
-  stripbreath(retry);
-  add_missing_breath(retry,'(');
-  rough=check_word_once(retry,prntflags);
-  if(!rough || !totanal_of(word) || !take_analyses(word,rough)) {
-    FreeGkword(word);
-    return(rough);
+  all=bare[0] == '*' && Is_vowel(bare[1]);
+  count=breath_tries(bare,tries);
+  for(i=0;i<count && (all || !totanal_of(word));i++) {
+    next=check_word_once(tries[i],prntflags);
+    if(!next || !totanal_of(word) || !take_analyses(word,next)) {
+      FreeGkword(word);
+      word=next;
+      if(!word) return(NULL);
+    } else
+      FreeGkword(next);
   }
-  FreeGkword(rough);
+  if(all) SortAnals(analysis_of(word),totanal_of(word));
   return(word);
 }
 

@@ -17,11 +17,11 @@ the corpus.
   `Morpheus.requiredFiles()` of the WebAssembly binding lists the file. The data that the
   packages acquire have it.
 - **With `MORPHEUS_OPTION_IGNORE_ACCENTS`, a name in a vowel is found without its
-  breathing**: `*aqhnai`, `*odusseus`, `*ellas`. The breathing to try was put before the
+  breathing**: `*aqhnai`, `*eurwph`, `*ellas`. The breathing to try was put before the
   asterisk, and the word searched as a common noun. Such a name has the readings of both
-  breathings, since the first one found is often another word (ἐλλός for Ἑλλάς). So are
-  names in rho found (`*rodos`), and υἱός without its breathing has all its cases
-  (`uiou`, `uion`). Without the option, nothing changes (#298).
+  breathings, since the first one found is often another word (ἐλλός for Ἑλλάς). Words in
+  rho are found too (`*rodos`, `rhtwr`), and υἱός has all its cases (`uiou`, `uion`).
+  Without the option, nothing changes (#298).
 - WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
   bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
