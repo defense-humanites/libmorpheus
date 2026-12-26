@@ -27,7 +27,7 @@ jobs:
   qualify-data:
     name: Test the package
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     outputs:
       package-version: ${{ steps.metadata.outputs.package-version }}
       tarball: ${{ steps.tarball.outputs.name }}
@@ -91,7 +91,7 @@ jobs:
           RELEASE_SHA: ${{ steps.metadata.outputs.release-sha }}
         with:
           script: |
-            const deadline = Date.now() + 20 * 60 * 1000
+            const deadline = Date.now() + 30 * 60 * 1000
             while (Date.now() < deadline) {
               const result = await github.rest.actions.listWorkflowRuns({
                 owner: context.repo.owner,

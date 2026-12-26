@@ -27,7 +27,7 @@ jobs:
   build-python:
     name: Build and test the wheel and the source distribution
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Check out the binding tag
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -87,7 +87,7 @@ jobs:
           RELEASE_SHA: ${{ steps.metadata.outputs.release-sha }}
         with:
           script: |
-            const deadline = Date.now() + 15 * 60 * 1000
+            const deadline = Date.now() + 30 * 60 * 1000
             while (Date.now() < deadline) {
               const result = await github.rest.actions.listWorkflowRuns({
                 owner: context.repo.owner,
