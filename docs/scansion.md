@@ -3,8 +3,8 @@
 # Scansion
 
 `morpheus_scan()` judges the syllables of a Greek or Latin text, and scans
-hexameters, pentameters and iambic trimeters. [The C API](public-api.md#scansion)
-describes the calls. This page says what the judgements rest on, where the costs
+hexameters, pentameters and iambic trimeters. [The C
+API](https://libmorpheus.humanites.fr/c/api#morpheus_scan) describes the calls. This page says what the judgements rest on, where the costs
 come from, how good the result is, and what it cannot do.
 
 ## What was there before

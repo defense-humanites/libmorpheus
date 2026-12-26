@@ -7,63 +7,49 @@
 The shared library hides every other symbol, and both headers are C-compatible
 from C++.
 
+This page holds the contract of these functions and the evidence behind it, for the
+code beside it. The documentation site tells how to use them, in the last release:
+
+| To | See |
+| --- | --- |
+| install the library and write a program | [Install and link](https://libmorpheus.humanites.fr/c/install-and-link) |
+| look up a function or a structure | [C API](https://libmorpheus.humanites.fr/c/api), [Records and ABI](https://libmorpheus.humanites.fr/c/records-and-abi) |
+| free what the library returns, and use threads | [Memory and ownership](https://libmorpheus.humanites.fr/c/memory-and-ownership), [Contexts and threads](https://libmorpheus.humanites.fr/guide/contexts) |
+| act on a status | [Errors](https://libmorpheus.humanites.fr/guide/errors) |
+| choose the options of an analysis | [Analysis options](https://libmorpheus.humanites.fr/guide/analysis-options) |
+| generate forms | [Generation](https://libmorpheus.humanites.fr/guide/generation), [Compound verbs](https://libmorpheus.humanites.fr/guide/compound-verbs) |
+| scan verse | [Scansion](https://libmorpheus.humanites.fr/guide/scansion) |
+
 ## Versioning
 
 The current project version is 0.10.0, the SONAME major is 1, and
-`MORPHEUS_ABI_VERSION` is 2. Version 0.4.0 adds opt-in, non-installed stemlib
-production and qualification infrastructure: the public C declarations and
-symbol set remain identical to 0.3.2. The generation surface remains
-experimental, but its additions remain covered by the same ABI 2 compatibility
-contract.
-
-Call `morpheus_abi_version()` after dynamically loading the library and compare
-it with the header constant. `morpheus_analysis_size()` returns the producing
-library's native record size for FFI consumers. Within ABI 2, removing or
-changing a function, reassigning a constant, or changing the record layout
-requires another ABI review.
+`MORPHEUS_ABI_VERSION` is 2. Within ABI 2, removing or changing a function,
+reassigning a constant, or changing the record layout requires another ABI
+review. The generation and scansion functions are experimental: their results may
+change, but their declarations are covered by the same contract.
 
 ## Ownership and concurrency
 
-- `morpheus_open()` and `morpheus_open_path()` return owned opaque contexts;
-  release them with `morpheus_close()`.
-- `morpheus_analyze()` returns an owned result, including when its count is
-  zero; release it with `morpheus_result_free()`.
-- `morpheus_generate()` returns an owned generation result, including when its
-  count is zero; release it with `morpheus_generation_result_free()`.
-- `morpheus_scan()` returns an owned scansion result, including when its count
-  is zero; release it with `morpheus_scansion_result_free()`.
-- `morpheus_compat_analyze()` returns an owned compatibility output; release it
-  with `morpheus_compat_output_free()`.
+- The caller owns every context and every result, empty ones included, and frees
+  each with the function made for it. Each of these functions accepts `NULL`.
+- A result does not depend on its context after a successful call.
 - Distinct contexts may be used concurrently. Calls on one context, including
   destruction, must be serialized.
 - A context opened before a `fork()` can be used in every process it is left
   to, if no other thread was using it at the time of the fork.
-- Results remain independent of their context after a successful call.
-- All documented `*_free(NULL)` operations and `morpheus_close(NULL)` are
-  no-ops.
 
 ## Status values
 
-| Status | Meaning |
-| --- | --- |
-| `MORPHEUS_OK` | Success and documented ownership transfer. |
-| `MORPHEUS_INVALID_ARGUMENT` | Invalid pointer, input, language, or option combination. |
-| `MORPHEUS_ABI_MISMATCH` | Header ABI or configuration size mismatch. |
-| `MORPHEUS_NO_MEMORY` | Allocation failed. |
-| `MORPHEUS_INPUT_TOO_LONG` | Input or constructed stemlib path exceeds capacity. |
-| `MORPHEUS_OUT_OF_RANGE` | Result index is invalid. |
-| `MORPHEUS_INTERNAL_ERROR` | Internal state or arithmetic failure, or more entries for one stem than the engine can join (changed data only). A word that gives it in a text makes the scansion of the whole text fail. |
-| `MORPHEUS_BUFFER_TOO_SMALL` | Caller storage is too small. |
-| `MORPHEUS_STEMLIB_ERROR` | Required language data is absent, unreadable, or empty. |
-| `MORPHEUS_RESULT_LIMIT_EXCEEDED` | A generation request matched more records than its configured limit. |
+The header lists the values of `morpheus_status`. Programs should branch on the
+number, and not on the text of `morpheus_status_message()`.
 
-`morpheus_status_message()` returns borrowed static diagnostic text. Programs
-should branch on the numeric status.
+`MORPHEUS_INTERNAL_ERROR` also tells, since native release 0.11.0, that one stem has more
+entries than the engine can join, which only changed data can cause. A word that gives
+it in a text makes the scansion of the whole text fail.
 
-Contexts created by `morpheus_open()` and `morpheus_open_path()` do not write
-to standard output or standard error: failures are reported only through
-status codes. The compatibility API keeps the historical analyzer's messages on
-standard error, as `cruncher` always printed them.
+Contexts do not write to standard output or standard error. The compatibility API
+keeps the historical analyzer's messages on standard error, as `cruncher` always
+printed them.
 
 ## Function reference
 
@@ -104,9 +90,6 @@ standard error, as `cruncher` always printed them.
 | `morpheus_compat_output_analysis_count()` | Returns the analysis count before formatting. |
 | `morpheus_compat_output_lemma_count()` | Returns the distinct-lemma count. |
 | `morpheus_compat_output_free()` | Destroys compatibility output. |
-
-Analysis inputs are explicit-length byte sequences. They need not end in NUL,
-but an embedded NUL is invalid.
 
 A Latin word is read in several spellings: *u* as *v*, *i* as *j*, without its
 enclitic. No more than 1,000 are tried, and a word that reaches this limit keeps
@@ -253,22 +236,9 @@ indicative of εἰμί and φημί, and the data add φής. They also mark as
 enclitic the infinitive ἐμεν, the epic ἐασι and the imperative φαθι, which
 generation leaves without an accent; texts write ἔμεν and ἔασι.
 
-Generation thus returns what the tables give, not what texts attest. It
-serves to find the forms of a lemma in a text, to precompute a form-to-lemma
-table, and to check the stem data; it does not give a reference paradigm,
-which an application must select with other sources. A generated form may
-also belong to another lemma: Doric ἄγγελον, an aorist of ἀγγέλλω, is also
-the accusative of ἄγγελος. To search a text by lemma, generate the
-candidate forms, then confirm each match by analysis.
-
-Generated forms are isolated words with their own accent. To look up
-running text in them, normalize the text as analysis does before it looks
-a word up (grave accents, elision, enclitics). Besides turning grave
-accents into acute, two steps matter: remove the second accent that an
-enclitic puts on the word before it (τοῦτό, εἶναί), and remove the
-diaeresis, which editions and the stem data write differently (πάϊς, ὀΐω,
-νηΐ; ἀολλέες, which generation writes `a)olle/+es`). Crasis (κἀγώ, τοὔργον)
-needs a table of its own.
+Generation thus returns what the tables give, not what texts attest, and a generated
+form may also belong to another lemma: Doric ἄγγελον, an aorist of ἀγγέλλω, is also
+the accusative of ἄγγελος.
 
 #### Measures
 
@@ -327,51 +297,35 @@ variants of several preverbs that analysis cannot read. On another sample of 60 
 with data 0.6.0, the forms without any reading go from 4,820 of 329,087 to 1,061 of
 325,188, all of them of one verb, προσεπιρρέω.
 
-`morpheus_generate()` accepts an explicit-length Greek Beta Code lemma. It
-applies the generation-index canonicalisation rules (initial `!`, hyphens,
-quantity marks, and diaeresis marks are removed), preserves duplicate
-morphological interpretations and dual forms by default, and returns records
-in a deterministic total order. Results own all text and remain valid after
-their context is closed.
+#### Requests
+
+`morpheus_generate()` applies the canonicalisation rules of the generation index to the
+lemma: an initial `!`, hyphens, quantity marks, and diaeresis marks are removed. It
+preserves duplicate morphological interpretations and dual forms by default, and
+returns records in a deterministic total order.
+
+The default limit was 4,096 records before 0.6.0. It has been 65,536 since, which is also
+the maximum. Dialect-neutral forms match any requested dialect, and forms of mixed dialects
+none. `MORPHEUS_GENERATION_EXCLUDE_DUALS` conflicts with an explicit dual-number
+filter. Versions before 0.6.0 reject `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`, and
+versions before 0.9.0 `MORPHEUS_GENERATION_EXHAUSTIVE`.
+
+A record that the engine cannot generate is
+[skipped](https://libmorpheus.humanites.fr/guide/generation#skipped-records), whole,
+instead of failing the request.
+Allocation failures still fail it, and so does a data file that is there but cannot be
+opened or read, when the process has no file descriptor left for example:
+`MORPHEUS_STEMLIB_ERROR`, and the same context can be used again.
 
 #### Homographs
 
-The data number homographs, as LSJ has (A) and (B), with a digit and no mark:
-`le/gw2`, `o(do/s1` and `o(do/s2`. Often a lemma also has the bare name, and is
-not the commoner: `w(/ra` has only Ionic forms, and `w(/ra2` the Attic ones. A
-name without a number stands for all of them: `o(do/s` gives the forms of the
-lemma and of the compound of that name, if any, and of each numbered homograph,
-each under its own lemma. Code that wants one of them asks for it by its number,
-or keeps the forms of its lemma: `o(do/s1` gives its own alone. Latin does the
-same, though it numbers with a mark: `amicus`, the noun, also gives `amicus#1`,
-the adjective. Before 0.9.0, a bare name that a lemma had gave that lemma
-alone.
+The data number homographs with a digit and no mark in Greek (`le/gw2`, `o(do/s1`), and
+with a mark in Latin (`amicus#1`). A name without a number stands for all of them, the
+lemma and the compound of that name included, each under its own lemma. The bare name is
+not always the commoner word: `w(/ra` has only Ionic forms, and `w(/ra2` the Attic ones.
+Before 0.9.0, a bare name that a lemma had gave that lemma alone.
 
-Pass `NULL` options for defaults, including a 65,536-record limit (4,096 before
-0.6.0, which many compound verbs exceed). A non-NULL
-`morpheus_generation_options` must set
-`MORPHEUS_GENERATION_OPTIONS_VERSION`, its complete `struct_size`, and may set
-a limit up to `MORPHEUS_GENERATION_MAX_LIMIT` (65,536). Zero trait fields mean
-no filter. Equality-valued traits select one value; dialect, region, gender,
-case, and voice fields accept their documented masks. Dialect-neutral forms
-match any requested dialect, and forms of mixed dialects none. `MORPHEUS_GENERATION_EXCLUDE_DUALS` removes dual
-records and conflicts with an explicit dual-number filter.
-`MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` returns a compound verb's
-plain forms without its [preverb variants](#compound-verbs); versions before
-0.6.0 reject it. `MORPHEUS_GENERATION_EXHAUSTIVE` adds all that analysis
-recognizes; versions before 0.9.0 reject it, and it changes nothing in Latin.
-
-A lemma has one or more source records in the index. A record that the
-engine cannot generate — for example, one whose stem class has no ending table
-in the stemlib, or whose forced ending matches no table cell — is skipped
-instead of failing the request, and none of its forms are returned.
-`morpheus_generation_result_skipped_records()` reports how many records were
-skipped; it counts records, not forms, and does not depend on the filters. A
-result with no records and a nonzero skipped count is a lemma whose records
-all failed, not an absent one. Allocation failures still fail the request, and
-so does a data file that is there but cannot be opened or read, when the
-process has no file descriptor left for example: `MORPHEUS_STEMLIB_ERROR`, and
-the same context can be used again.
+#### Surfaces
 
 Generated surfaces omit the hyphen that marks the stem boundary in the stem
 source: `a)nqr-w/pwn` is returned as `a)nqrw/pwn`. Where πρό, περί or προτί,
@@ -383,15 +337,9 @@ returned as `proe/hke`, περιέχω as `perie/xw`, προΐσχω as `proi/+s
 
 ### Compound verbs
 
-Analysis does not store compound verbs: it removes a preverb from the word,
-analyzes the simple verb, then names the compound after
-`stemsrc/vbs.cmp.ml`. Generation composes them the same way.
-`morpheus_generate()` accepts the compound lemmas that analysis reports:
-
-- a compound the list names: `a)podi/dwmi` for ἀπέδωκε;
-- preverbs and a verb the list does not join, which analysis names with a
-  hyphen: `a)mfi/-lu/w` for ἀμφέλυσε, canonically `a)mfi/lu/w`;
-- outer preverbs before a listed compound: `a)nti/-paradi/dwmi`.
+Generation composes a compound as analysis names it, after `stemsrc/vbs.cmp.ml`: a name
+of the list (`a)podi/dwmi`), or preverbs that a hyphen joins to a verb (`a)mfi/-lu/w`,
+canonically `a)mfi/lu/w`) or to a listed compound (`a)nti/-paradi/dwmi`).
 
 The compound's records are the simple verb's verb records with the preverbs,
 as analysis applies them; the engine places the augment between preverb and
@@ -494,18 +442,9 @@ of each language, and `Latin/stemsrc/vbs.cmp.ml`. A library without this index
 gives `MORPHEUS_STEMLIB_ERROR`, and so does the index of the other language at
 its place.
 
-- The lemma is in Latin letters, with *v* and *j* as the data have them.
-- A name without a number stands for its [homographs](#homographs) too: the
-  result has the forms of the lemma of that name, if any, and of each numbered
-  homograph, under its own lemma. `dico` gives those of `dico#1` and `dico#2`,
-  and `amicus` those of the noun and of the adjective `amicus#1`.
-- A compound has the forms that join its preverb as its name does (*affert*,
-  *attulit*) and, as preverb variants, those of the other spellings that analysis
-  reads (*adfert*, *adtulit*). `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`
-  leaves the latter out.
-- Surfaces mark the quantities as the data do, with `_` and `^`.
-- Augments, movable ν, accents, and duals are Greek, and Latin has none of the
-  passes above.
+[Generation](https://libmorpheus.humanites.fr/guide/generation#latin) tells how to use it. Surfaces mark the
+quantities as the data do, with `_` and `^`. Augments, movable ν, accents, and duals are
+Greek, and Latin has none of the passes above.
 
 [Latin generation](gener-latin.md) gives the corpus, the rules, what is left out,
 and the measures.
@@ -517,78 +456,12 @@ and the measures.
 > may change from one version to the next. [How it works and how far it can be
 > trusted](scansion.md) is measured.
 
-`morpheus_scan()` takes a text in the language of the context, Greek in Beta
-Code or Latin in ASCII, and returns syllables. Italian contexts are refused, as
-is a byte outside ASCII: a text in Greek script fails with
-`MORPHEUS_INVALID_ARGUMENT`. Punctuation ends a word: take the brackets of an
-editor out of the text first. Write names with their capital, for the stem library
-knows `Troia` and not `troia`.
-
-`morpheus_scansion_options` has a version, `MORPHEUS_SCANSION_OPTIONS_VERSION`, and its
-own size, as the generation options do. `NULL` stands for the defaults.
-
-| Field | Meaning |
-| --- | --- |
-| `meter` | `MORPHEUS_METER_NONE`, `_HEXAMETER`, `_PENTAMETER` or `_IAMBIC_TRIMETER`. |
-| `flags` | `MORPHEUS_SCANSION_SPELLING_ONLY` judges without analyzing the words. |
-| `result_limit` | The most scansions wanted: zero for `MORPHEUS_SCANSION_DEFAULT_LIMIT` (4), at most `MORPHEUS_SCANSION_MAX_LIMIT` (16). |
-
-**Without a meter**, the text may be verse or prose, up to
-`MORPHEUS_SCANSION_TEXT_CAPACITY` bytes, and the result has one scansion. A syllable
-whose weight the words leave open is `MORPHEUS_WEIGHT_EITHER`. An unknown word is
-judged by habit, with `MORPHEUS_EVIDENCE_NONE`. Latin vowels are
-elided as in verse.
-
-**With a meter**, the text is one verse. The result has the scansions that fit,
-the likeliest first, and none when the words do not fit. No two have the same
-weights. `penalty` adds up what is unusual in a scansion, in hundredths of a
-natural logarithm: an event seen once in twenty costs about 300. The first
-scansion is *sure*, in the sense in which [its quality](scansion.md#quality) is
-measured, when both hold:
-
-- it costs 900 at most: above that, the verse is irregular, its text is damaged,
-  or it is of another meter;
-- the next one, if there is one, costs at least 300 more.
-
-Ask for two scansions at least to tell.
-
-Each `morpheus_syllable` gives its place in the text (`offset` and `length` for
-the vowel, `word_offset` and `word_length` for the word), the `quantity` of the
-vowel and the `evidence` for it, the `weight` of the syllable, its `foot` (in a
-trimeter, its metron; in a pentameter, the third and the sixth are half feet), and `flags` that name what happens to it. `foot` is zero
-for a syllable that is not heard. Offsets are bytes of the text that was given.
-A word of 60 signs or more, the accents included but not `_` and `^`, fails with `MORPHEUS_INPUT_TOO_LONG`, as it does in
-analysis.
-
-| `evidence` | The quantity rests on |
-| --- | --- |
-| `MORPHEUS_EVIDENCE_TEXT` | a mark of the text itself, `_` or `^` |
-| `MORPHEUS_EVIDENCE_SPELLING` | the letter, a diphthong, a circumflex, an iota subscript |
-| `MORPHEUS_EVIDENCE_ACCENT` | the place of the Greek accent |
-| `MORPHEUS_EVIDENCE_MARKED` | a mark of the stem library |
-| `MORPHEUS_EVIDENCE_UNMARKED` | the lack of one in a word that it has: most often a short vowel |
-| `MORPHEUS_EVIDENCE_READINGS` | nothing: the readings of the word disagree, or the poets do (*mihi*, *illius*) |
-| `MORPHEUS_EVIDENCE_METER` | the meter alone |
-| `MORPHEUS_EVIDENCE_NONE` | nothing: the word is unknown |
-
-`MORPHEUS_QUANTITY_UNKNOWN` is also the answer for an unmarked vowel in a closed
-syllable, because the stem library often leaves out the mark there.
-
-| `flags` | Meaning |
-| --- | --- |
-| `MORPHEUS_SYLLABLE_ELIDED` | not heard; the weight is `MORPHEUS_WEIGHT_NONE` |
-| `MORPHEUS_SYLLABLE_PRODELISION` | the *e* of Latin *est* or *es*, lost (with `_ELIDED`) |
-| `MORPHEUS_SYLLABLE_SYNIZESIS` | two vowels that make one syllable; with `_ELIDED`, the last of a word and the first of the next, as in ἢ οὐχ |
-| `MORPHEUS_SYLLABLE_CORREPTION` | a long vowel shortened before a vowel |
-| `MORPHEUS_SYLLABLE_HIATUS` | a final vowel kept before that of the next word |
-| `MORPHEUS_SYLLABLE_CLOSED` | heavy by position |
-| `MORPHEUS_SYLLABLE_STOP_AND_LIQUID` | followed by consonants that may close it or not; `_CLOSED` is set too if they do |
-| `MORPHEUS_SYLLABLE_LENGTHENED` | heavy for the meter only |
-| `MORPHEUS_SYLLABLE_SHORTENED` | light for the meter only, though its vowel is long or consonants close it |
-| `MORPHEUS_SYLLABLE_VERSE_END` | the last of a verse, whose weight is free |
-
-The program `scando`, installed beside `cruncher`, prints the same judgements for
-each line of its input; `scando -h` lists its options.
+The header gives the rules of the call, of its options, and of each field, and
+[Scansion](https://libmorpheus.humanites.fr/guide/scansion) tells how to read the result, and when a scansion is
+sure. Two flags also set another one: `MORPHEUS_SYLLABLE_PRODELISION` comes with
+`_ELIDED`, and `MORPHEUS_SYLLABLE_STOP_AND_LIQUID` with `_CLOSED` when the consonants
+close the syllable. `MORPHEUS_QUANTITY_UNKNOWN` is also the answer for an unmarked vowel
+in a closed syllable, because the stem library often leaves out the mark there.
 
 ## Normalized analysis values
 
@@ -629,12 +502,6 @@ its preverb, stem and ending. For the same form, they are usually the same: see
 [generation](#greek-lemma-generation). Stem
 flags such as the irregular comparative and superlative markers therefore set
 the generated record's degree as they set the analysis's.
-
-The Node.js binding exposes the same indices through `MorpheusMorphFlag` and
-returns either the public byte vector (`analyzeRaw()` and `generateRaw()`) or
-stable names (`analyze()` and `generate()`); the Python binding returns the
-byte vector from `analyze_raw()` and `generate_raw()` and the names from
-`analyze()` and `generate()`, and `has_morph_flag()` accepts either.
 
 ### What the flags do not say
 
@@ -677,30 +544,17 @@ The flags do not depend on the order of the entries in the data. The stem, the c
 the region might, for entries that also differ by a mark of usage. No form of the Greek
 or Latin treebanks shows it. The order of the readings in a result does depend on it.
 
-## Fixed-capacity text
-
-Every text field is NUL-terminated. At most `capacity - 1` bytes are copied.
-`morpheus_result_truncated_fields()` reports any truncated field; zero means all
-text was complete. The bindings' semantic APIs return named truncated fields,
-while their raw APIs preserve the mask.
-
 ## Request options
 
-Options are scoped to one `morpheus_analyze()` call. State is restored before
-returning on success or failure.
+[Analysis options](https://libmorpheus.humanites.fr/guide/analysis-options) describes them. They are scoped to one
+`morpheus_analyze()` call: state is restored before returning on success or failure.
+Dialect options are converted to the internal mask by the bridge and are invalid for
+Latin or Italian contexts. Unknown option bits are invalid. `MORPHEUS_OPTION_QUICK` looks
+for the indeclinables, then the nominals, then the verbs.
 
-| Option | Effect |
-| --- | --- |
-| `MORPHEUS_OPTION_STRICT_CASE` | Requires the requested capitalization path. |
-| `MORPHEUS_OPTION_IGNORE_ACCENTS` | Compares forms without their accents. A Greek word in a vowel without its breathing (`en`, `*aqhnai`) has the readings of both breathings. Any other Greek word not found as it is written is searched again with each. |
-| `MORPHEUS_OPTION_VERBS_ONLY` | Restricts results to verbal forms. |
-| `MORPHEUS_OPTION_NO_CRASIS` | Disables crasis expansion. |
-| `MORPHEUS_OPTION_QUICK` | Stops after the first successful dictionary class: indeclinables, nominals, then verbs. Each spelling tried (lowercase, crasis) has its own search. |
-| `MORPHEUS_OPTION_HQ_DICTIONARY` | Uses the optional HQ dictionary backend. |
-| `MORPHEUS_OPTION_DIALECT_*` | Combines one or more public Greek dialect masks. |
-
-Dialect options are converted to the internal mask by the bridge and are
-invalid for Latin or Italian contexts. Unknown option bits are invalid.
+Since native release 0.11.0, `MORPHEUS_OPTION_IGNORE_ACCENTS` gives a Greek word in a vowel
+without its breathing (`en`, `*aqhnai`) the readings of both breathings. Any other Greek
+word not found as it is written is searched again with each.
 
 ## Stemlib validation
 
@@ -711,8 +565,8 @@ integrity check for distributed data.
 
 ## Historical compatibility API
 
-The compatibility API exists for `cruncher` behavior and migration testing.
-Include `<morpheus/compat.h>` explicitly. Its formatter flags retain their
-historical octal layout, and the implementation remains on the MPL side of the
-licensing boundary. New integrations should include only
+`<morpheus/compat.h>` exists for `cruncher` behavior and migration testing:
+[cruncher and the compatibility API](https://libmorpheus.humanites.fr/c/cruncher) describes it. Its formatter flags
+retain their historical octal layout, and the implementation remains on the MPL side
+of the licensing boundary. New integrations should include only
 `<morpheus/morpheus.h>` and use structured results.

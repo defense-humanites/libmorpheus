@@ -2,6 +2,10 @@
 
 # Platform support
 
+The documentation site tells [where the library and each package
+run](https://libmorpheus.humanites.fr/reference/platforms). This page tells how that is tested, and what the
+compiled stem libraries require of a platform.
+
 The runtime has explicit continuous-integration targets for its supported
 native-package and container platforms:
 
@@ -14,7 +18,8 @@ native-package and container platforms:
 | macOS arm64 | Yes | Yes | Native Apple Silicon runner |
 
 The Alpine jobs build the minimal `runtime` image, whose build runs the test
-suite, and smoke-test `cruncher` in it. The macOS job compiles with AppleClang,
+suite, and smoke-test `cruncher` in it. They also check the digest of the `gener.index`
+that the image holds beside the Alpheios data. The macOS job compiles with AppleClang,
 executes the complete CTest suite, and runs the Node.js binding's tests against
 the generated `libmorpheus.dylib`.
 
@@ -74,23 +79,3 @@ stem-type table loader refuses an unknown stem class instead of leaving its
 all-ones failure value to the sign of `long` (issue #37). Big-endian
 targets and non-8-bit-byte C implementations are not currently supported.
 See [wasm.md](wasm.md) for the WebAssembly qualification.
-
-## Local checks
-
-On Apple Silicon:
-
-```sh
-cmake --preset dev
-cmake --build --preset dev
-ctest --preset dev
-```
-
-For Alpine, the Dockerfile runs the suite during the build:
-
-```sh
-docker build --target runtime -t morpheus .
-```
-
-The build uses the canonical runtime-data preparer and embeds its validated
-Alpheios `gener.index` beside the Greek stemlib. Platform CI checks the index
-digest and analyzes a form with `cruncher` on both Alpine architectures.
