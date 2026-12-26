@@ -62,65 +62,8 @@ greek	different	gener.index	*qeofanw/ :wd:*qeofanw= w_oos fem gen acc sg late | 
 greek	different	gener.index	*qespia/dhs :no:*qespiad hs_ou masc is_group | analysis -group_name: *qespiad :*qespia/dhs:hs_ou:masc	accepted: a plural headword, a record with its own number, or one whose singular another record gives (#286)
 greek	different	gener.index	*satilai=os :no:*satilai os_h_on is_group | analysis -group_name: *satilai :*satilai=os:os_h_on	accepted: analysis does not read this headword as it is spelled (#286)
 greek	different	gener.index	*sau/lios :wd:*saou/l irreg_decl3 masc nom voc acc gen dat sg geog_name | analysis -accusative -dative -genitive -nominative -vocative: 2*saoul *saou/l:*sau/lios:irreg_decl3:masc:sg:geog_name	accepted: an indeclinable form is read without a case
-greek	different	gener.index	-tre/fw :aj:tref hs_es reg_conj comp_only dissimilation | analysis -dissimilation: tref :tre/fw:hs_es:reg_conj:comp_only	#289
-greek	different	gener.index	a)/mpalos :no:a)m-pal os_ou masc apocope | analysis -apocope: a)mpal :a)/mpalos:os_ou:masc	#289
-greek	different	gener.index	a)/mpwtis :no:a)m-pwt is_ews fem apocope | analysis -apocope: a)mpwt :a)/mpwtis:is_ews:fem	#289
-greek	different	gener.index	a)/ntitos :aj:a)n-ti^t os_on poetic apocope | analysis -apocope: a)ntit :a)/ntitos:os_on:poetic	#289
-greek	different	gener.index	a)mbola/s :no:a)m-bola s_dos stem_acc fem apocope | analysis -apocope: a)mbola :a)mbola/s:s_dos:fem:stem_acc	#289
-greek	different	gener.index	a)na/ :wd:a)/g prep apocope epic | analysis -apocope: 2a)g a)/g:a)na/:prep:epic	#289
-greek	different	gener.index	a)na/ :wd:a)/m prep apocope epic | analysis -apocope: 2a)m a)/m:a)na/:prep:epic	#289
-greek	different	gener.index	a)na/dhma :no:a)n-dh ma_matos neut apocope | analysis -apocope: a)ndh :a)na/dhma:ma_matos:neut	#289
-greek	different	gener.index	a)na/krisis :no:a)g-kris is_ews fem poetic apocope | analysis -apocope: a)gkris :a)na/krisis:is_ews:fem:poetic	#289
-greek	different	gener.index	a)na/krousis :no:a)gkrous is_ews fem apocope | analysis -apocope: a)gkrous :a)na/krousis:is_ews:fem	#289
-greek	different	gener.index	a)na/miga :wd:a)/mmiga adverb apocope poetic | analysis -apocope: 2a)mmiga a)/mmiga:a)na/miga:adverb:poetic	#289
-greek	different	gener.index	a)na/pneuma :no:a)m-pneu ma_matos neut poetic apocope | analysis -apocope: a)mpneu :a)na/pneuma:ma_matos:neut:poetic	#289
-greek	different	gener.index	a)na/qema :no:a)n-qe ma_matos neut apocope poetic | analysis -apocope: a)nqe :a)na/qema:ma_matos:neut:poetic	#289
-greek	different	gener.index	a)nabato/s :aj:a)m-ba^t os_on epic apocope | analysis -apocope: a)mbat :a)nabato/s:os_on:epic	#289
-greek	different	gener.index	a)nabato/s :aj:a)m-ba^t os_on epic suff_acc apocope | analysis -apocope: a)mbat :a)nabato/s:os_on:epic:suff_acc	#289
-greek	different	gener.index	a)nabo/ama :no:a)m-boa_ ma_matos neut apocope | analysis -apocope: a)mboa a)mboa_:a)nabo/ama:ma_matos:neut	#289
-greek	different	gener.index	a)nabolh/ :no:a)m-bol h_hs suff_acc fem poetic apocope | analysis -apocope: a)mbol :a)nabolh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)nade/smh :no:a)n-de ma_matos neut poetic apocope | analysis -apocope: a)nde :a)nade/smh:ma_matos:neut:poetic	#289
-greek	different	gener.index	a)nafugh/ :no:a)m-fu^g h_hs suff_acc fem poetic apocope | analysis -apocope: a)mfug :a)nafugh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)napausth/rios :aj:a)mpausthri os_on ionic apocope | analysis -apocope: a)mpausthri :a)napausth/rios:os_on:ionic	#289
-greek	different	gener.index	a)napnoh/ :no:a)m-pno h_hs fem suff_acc apocope poetic | analysis -apocope: a)mpno :a)napnoh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)naptuxh/ :no:a)m-ptu^x h_hs suff_acc fem poetic apocope | analysis -apocope: a)mptux :a)naptuxh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)nasxeto/s :aj:a)n-sxet os_on suff_acc epic apocope | analysis -apocope: a)nsxet :a)nasxeto/s:os_on:epic:suff_acc	#289
-greek	different	gener.index	a)natolh/ :no:a)n-tol h_hs suff_acc fem poetic apocope | analysis -apocope: a)ntol :a)natolh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)natolh/ :no:a)n-toli h_hs suff_acc fem poetic apocope | analysis -apocope: a)ntoli :a)natolh/:h_hs:fem:suff_acc:poetic	#289
-greek	different	gener.index	a)nth/lios :aj:a)nt-hli os_on unasp_preverb | analysis -unasp_preverb: a)nthli :a)nth/lios:os_on	#289
-greek	different	gener.index	da/is :wd:da/i+ s_tos,fem,epic,apocope, dat sg *il. | analysis -apocope: 2dai da/i+:da/i+s:s_tos:fem:dat:sg:epic:*il.	#289
-greek	different	gener.index	da/is :wd:da/i+n s_tos,fem,epic,apocope, acc sg *call. | analysis -apocope: 2dain da/i+n:da/i+s:s_tos:fem:acc:sg:epic:*call.	#289
 greek	different	gener.index	feidw/ :no:feid w_oos end:ous fem | analysis -feminine: feid :feidw/:w_oos	accepted: a line for one ending, whose limit the index of analysis does not keep (#280)
-greek	different	gener.index	ka/n :wd:ka/n prep apocope poetic | analysis -apocope: 2kan ka/n:ka/n:prep:poetic	#289
-greek	different	gener.index	kaqo/ti :wd:kato/ti adverb ionic unasp_preverb | analysis -unasp_preverb: 2katoti kato/ti:kaqo/ti:adverb:ionic	#289
-greek	different	gener.index	kata/ :wd:ka/d prep apocope poetic | analysis -apocope: 2kad ka/d:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/g prep apocope poetic | analysis -apocope: 2kag ka/g:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/k prep apocope poetic | analysis -apocope: 2kak ka/k:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/l prep apocope poetic | analysis -apocope: 2kal ka/l:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/m prep apocope poetic | analysis -apocope: 2kam ka/m:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/p prep apocope poetic | analysis -apocope: 2kap ka/p:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/r prep apocope poetic | analysis -apocope: 2kar ka/r:kata/:prep:poetic	#289
-greek	different	gener.index	kata/ :wd:ka/t prep apocope poetic | analysis -apocope: 2kat ka/t:kata/:prep:poetic	#289
-greek	different	gener.index	kato/ti :wd:kat-o/ti adverb ionic unasp_preverb | analysis -unasp_preverb: 2katoti kato/ti:kato/ti:adverb:ionic	#289
 greek	different	gener.index	klai/w :aj:klaust os_on av_stem epic unaugmented | analysis -epic -unaugmented: klaust :klai/w:os_on:av_stem	#289
-greek	different	gener.index	o(/stis :wd:w(ntinou=n relative masc/fem/neut pl gen apocope bad late | analysis -apocope: 2w(ntinoun w(ntinou=n:o(/stis:relative:masc/fem/neut:gen:pl:late	#289
-greek	different	gener.index	para/basis :no:par-ba^si h_hs stem_acc fem poetic apocope | analysis -apocope: parbasi :para/basis:h_hs:fem:stem_acc:poetic	#289
-greek	different	gener.index	para/monos :aj:par-mon os_on apocope | analysis -apocope: parmon :para/monos:os_on	#289
-greek	different	gener.index	paraba/ths :no:par-bat hs_ou stem_acc masc apocope | analysis -apocope: parbat :paraba/ths:hs_ou:masc:stem_acc	#289
-greek	different	gener.index	parabato/s :aj:par-bat os_on suff_acc apocope | analysis -apocope: parbat :parabato/s:os_on:suff_acc	#289
-greek	different	gener.index	qri/c :wd:tri/xa c_xos fem acc sg dissimilation | analysis -dissimilation: 2trixa tri/xa:qri/c:c_xos:fem:acc:sg	#289
-greek	different	gener.index	qri/c :wd:tri/xas c_xos fem acc pl dissimilation | analysis -dissimilation: 2trixas tri/xas:qri/c:c_xos:fem:acc:pl	#289
-greek	different	gener.index	qri/c :wd:tri/xe c_xos fem nom/voc/acc dual dissimilation | analysis -dissimilation: 2trixe tri/xe:qri/c:c_xos:fem:nom/voc/acc:dual	#289
-greek	different	gener.index	qri/c :wd:tri/xes c_xos fem nom/voc pl dissimilation | analysis -dissimilation: 2trixes tri/xes:qri/c:c_xos:fem:nom/voc:pl	#289
-greek	different	gener.index	qri/c :wd:tri/xesi c_xos fem dat pl dissimilation poetic | analysis -dissimilation: 2trixesi tri/xesi:qri/c:c_xos:fem:dat:pl:poetic	#289
-greek	different	gener.index	qri/c :wd:tri/xesin c_xos fem dat pl dissimilation nu_movable poetic | analysis -dissimilation: 2trixesin tri/xesin:qri/c:c_xos:fem:dat:pl:nu_movable:poetic	#289
-greek	different	gener.index	qri/c :wd:tri/xessi c_xos fem dat pl epic aeolic dissimilation | analysis -dissimilation: 2trixessi tri/xessi:qri/c:c_xos:fem:dat:pl:epic:aeolic	#289
-greek	different	gener.index	qri/c :wd:tri/xessin c_xos fem dat pl epic aeolic dissimilation nu_movable | analysis -dissimilation: 2trixessin tri/xessin:qri/c:c_xos:fem:dat:pl:epic:aeolic:nu_movable	#289
-greek	different	gener.index	qri/c :wd:tri/xoii+n c_xos fem gen/dat dual epic dissimilation | analysis -dissimilation: 2trixoiin tri/xoii+n:qri/c:c_xos:fem:gen/dat:dual:epic	#289
-greek	different	gener.index	qri/c :wd:trixi/ c_xos fem dat sg dissimilation | analysis -dissimilation: 2trixi trixi/:qri/c:c_xos:fem:dat:sg	#289
-greek	different	gener.index	qri/c :wd:trixo/s c_xos fem gen sg dissimilation | analysis -dissimilation: 2trixos trixo/s:qri/c:c_xos:fem:gen:sg	#289
-greek	different	gener.index	qri/c :wd:trixoi=n c_xos fem gen/dat dual dissimilation | analysis -dissimilation: 2trixoin trixoi=n:qri/c:c_xos:fem:gen/dat:dual	#289
-greek	different	gener.index	qri/c :wd:trixw=n c_xos fem gen pl dissimilation | analysis -dissimilation: 2trixwn trixw=n:qri/c:c_xos:fem:gen:pl	#289
 greek	different	gener.index	toiou=tos :wd:toioutousi/ art_adj masc acc dat iota_intens | analysis -accusative -dative: 2toioutousi toioutousi/:toiou=tos:art_adj:masc:iota_intens	#289
 greek	different	gener.index	xalko/s :no:xalk os_ou end:ofi masc | analysis -masculine: xalk :xalko/s:os_ou	accepted: a line for one ending, whose limit the index of analysis does not keep (#280)
 greek	different	nomind	kefal :kefalh/:h_hs:fem:epic:suff_acc | analysis +epic	#289

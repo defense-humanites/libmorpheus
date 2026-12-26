@@ -80,6 +80,13 @@ LABELS = (
     ('u(poaktai/nonto', 'u(poaktai/nomai', 'tense', None, 'imperfect'),
     ('e)/reio', 'e)rw=', 'mood', None, 'imperative'),
 )
+# Labels of the preverb and of the stem, that the engine must keep for the entry that has
+# them: a form, the label, the lemmas that have it, and those of the other readings.
+OWN_LABELS = (
+    ('tri/xa', 'dissimilation', {'qri/c'}, {'tri/xa'}), ('trixw=n', 'dissimilation', {'qri/c'}, {'trixo/w'}),
+    ('ka/r', 'apocope', {'kata/'}, {'ka/r'}), ('a)ntolai/', 'apocope', {'a)natolh/'}, set()),
+    ('a)nth/lioi', 'unaspirated-preverb', {'a)nth/lios'}, set()),
+)
 # Forms that only came from the lost labels: a superlative of a superlative, a noun
 # in -ea with the plural of a feminine, λιπεῖν as an Ionic form of λιπάω.
 ENDED = (('a)fhlikestatw/tata', 'a)fh=lic'), ('kte/reis', 'kte/rea'), ('lipei=n', 'lipa/w'))
@@ -156,6 +163,10 @@ with m.Library(library_path) as library:
             readings = [{str(getattr(reading, field)) if isinstance(getattr(reading, field), str) else getattr(reading, field) and tuple(map(str, getattr(reading, field)))
                          for reading in context.analyze(form) if reading.lemma == lemma} for context in (before, after)]
             check(old in readings[0] and old not in readings[1] and new in readings[1], f'{form} of {lemma}: {readings}, not {old} and then {new}')
+        for form, label, own, others in OWN_LABELS:
+            check(not any(label in map(str, reading.morph_flags) for reading in before.analyze(form)), f'{form} already had {label}')
+            found = {has: {reading.lemma for reading in after.analyze(form) if (label in map(str, reading.morph_flags)) == has} for has in (True, False)}
+            check(found == {True: own, False: others}, f'{form}: {label} under {found[True]}, and not under {found[False]}')
         for form, lemma in ENDED:
             generated = {generation.surface.replace('^', '').replace('_', '') for generation in after.generate(lemma, m.GenerationOptions(exhaustive=True))}
             check(lemma in lemmas(before, form), f'{form} did not have the lemma {lemma}')

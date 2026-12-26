@@ -535,7 +535,7 @@ entries. `unaugmented` is the exception: all the entries that a reading unites m
 | `raw-preverb`, `elided-preverb`, `syllabic-augment`, and Latin `has-preverb` | Generation leaves the first two out of nearly all Greek forms where analysis gives them, and the others out of some. |
 | `poetic` | A preverb in apocope makes a form poetic. With `MORPHEUS_OPTION_DIALECT_HOMERIC` alone, only the spellings that the table of preverbs marks keep the flag: `ka/bbale` does, `ka/tqane` does not. |
 | `unaspirated-preverb` | In a compound of ὑπό or ὑπέρ, it may belong to the preverb before them: `katupe/reisi`. |
-| `apocope`, `dissimilation`, `unaspirated-preverb` | Data 0.6.0 leave them out of the analysis of 57 entries, since earlier engines gave them to the other readings of the same word too (#289). |
+| `apocope`, `dissimilation`, `unaspirated-preverb` | Data 0.6.0 leave them out of the analysis of 57 entries, since earlier engines gave them to the other readings of the same word too (#289). Data 0.7.0 have them: do not read them with an engine before 0.11.0. |
 | `enclitic`, and any flag of an entry | An error of the data stays: νῦν is `enclitic`. |
 | `stem`, `crasis` | One text for all the entries that a reading unites: the longest stem, and the first crasis in the order of the beta code. It may not be the only one possible. |
 | `geographic_region` | A reading has a region only when all its entries have one. Nearly all are `laconia`, from endings in the data. |
