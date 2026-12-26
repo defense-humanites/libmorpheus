@@ -73,7 +73,9 @@ the corpus.
 - The scansion tries *pariete*, *parietibus* with their *i* as a consonant, as it does
   *abiete* and *genua*: it marked the letter after it. The penalty of *Aeneid* II, 442 goes
   from 1205 to 725. Two more verses of the *Aeneid* have a sure scansion, and none loses it;
-  the *Metamorphoses* and Lucan do not change (#306).
+  the *Metamorphoses* and Lucan do not change (#306). Alone, *pariete* now has the long *e*
+  of the data, as *abiete* already had, where the wrong mark left it in doubt. This *e* is
+  short: the data are to be corrected.
 - When the entries of one stem are too long to be joined, analysis fails with
   `MORPHEUS_INTERNAL_ERROR`. It left out those that did not fit, and their readings,
   without an error. The scansion of a text that has such a word fails too. The published
