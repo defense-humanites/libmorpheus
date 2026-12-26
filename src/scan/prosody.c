@@ -388,13 +388,12 @@ static size_t add_glides(const prosody_word *word, prosody_reading *readings,
       return(2);
     }
   }
-  /* abiete, ariete, genua, tenuia: -bj-, -rj-, -nv- make three syllables of a
+  /* abiete, ariete, pariete, genua, tenuia: -bj-, -rj-, -nv- make three syllables of a
    * word that would not enter the verse. */
   if(starts_any(word,0,hardened) && count < room) {
-    letter=word->letters[0] == 'p' ? 4 : 3;
+    letter=word->letters[0] == 'a' ? 2 : 3;
     readings[count]=readings[0];
-    readings[count].marks[letter-(word->letters[0] == 'a')]=
-        PROSODY_CONSONANT;
+    readings[count].marks[letter]=PROSODY_CONSONANT;
     readings[count].cost+=300;
     count++;
   }
