@@ -25,12 +25,12 @@ from ._abi import (
 )
 from ._types import (
     Analysis,
+    AnalysisOption,
     Generation,
     GenerationOptions,
     Generations,
     Language,
     Meter,
-    Option,
     RawAnalysis,
     RawGeneration,
     ScansionOptions,
@@ -421,21 +421,23 @@ class Context:
         self._lock = RLock()
 
     def analyze(
-        self, beta_code: str, options: Option = Option.NONE
+        self, beta_code: str, options: AnalysisOption = AnalysisOption.NONE
     ) -> tuple[Analysis, ...]:
         return self._analyze(beta_code, options, _named_analysis)
 
     def analyze_raw(
-        self, beta_code: str, options: Option = Option.NONE
+        self, beta_code: str, options: AnalysisOption = AnalysisOption.NONE
     ) -> tuple[RawAnalysis, ...]:
         return self._analyze(beta_code, options, _raw_analysis_from)
 
-    def _analyze(self, beta_code: str, options: Option, build: Callable) -> tuple:
+    def _analyze(self, beta_code: str, options: AnalysisOption, build: Callable) -> tuple:
         encoded, buffer = encoded_buffer(beta_code, "Beta Code input")
         try:
             option_value = operator.index(options)
         except TypeError:
-            raise TypeError(f"options must be one or more of Option, not {options!r}") from None
+            raise TypeError(
+                f"options must be one or more of AnalysisOption, not {options!r}"
+            ) from None
         if option_value < 0 or option_value > (1 << 64) - 1:
             raise ValueError("analysis options exceed uint64")
         with self._lock:

@@ -39,6 +39,12 @@ the corpus.
 - **Forms have the regions that the data give them**, `laconia` or `boeotia`, in analysis and
   in generation: `geographic_region` was always empty, and a request with one returned
   nothing (#301).
+- The options of `analyze()` have the name `AnalysisOption` in Python, and
+  `MorpheusAnalysisOption` in Node.js and WebAssembly, like those of generation and
+  scansion. `Option` and `MorpheusOption` are deprecated, and stay as other names of the
+  same objects until the next major version. In Python, `repr()` and the pickled values
+  have the new name, which an earlier version of the package cannot load. C does not
+  change (#229). The next versions of the bindings will have these names.
 - **Four labels of Greek readings are no longer lost, or false** (#297): `has-augment`, when
   another augment comes first in the tables, `a)=gon`; `poetic`, after a preverb in apocope,
   `ka/tqane`; `unaspirated-preverb`, which whole forms with a smooth breathing had,

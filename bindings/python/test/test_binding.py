@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from libmorpheus import (
+    AnalysisOption,
     GenerationOptions,
     Generations,
     Language,
@@ -70,8 +71,8 @@ class BindingTest(unittest.TestCase):
     def test_preserves_multiple_analyses_nulls_masks_and_dual(self) -> None:
         with Library(self.library_path) as library:
             with library.context("fixture-stemlib", Language.GREEK) as context:
-                raw = context.analyze_raw("bi/ou", Option.STRICT_CASE)
-                analyses = context.analyze("bi/ou", Option.STRICT_CASE)
+                raw = context.analyze_raw("bi/ou", AnalysisOption.STRICT_CASE)
+                analyses = context.analyze("bi/ou", AnalysisOption.STRICT_CASE)
 
         self.assertEqual(len(raw), 2)
         self.assertEqual(len(analyses), 2)
@@ -89,6 +90,9 @@ class BindingTest(unittest.TestCase):
         self.assertTrue(has_morph_flag(analyses, "rare"))
         self.assertFalse(has_morph_flag(analyses, "enclitic"))
         self.assertEqual(raw[1].truncated_fields, int(TruncatedField.LEMMA))
+
+    def test_keeps_the_former_name_of_the_options(self) -> None:
+        self.assertIs(Option, AnalysisOption)
 
     def test_scans_and_names_the_syllables(self) -> None:
         with Library(self.library_path) as library:
@@ -234,8 +238,8 @@ class BindingTest(unittest.TestCase):
 
         with Library(self.library_path) as library:
             with library.context("fixture-stemlib", Language.GREEK) as context:
-                analyses = context.analyze("bi/ou", Option.STRICT_CASE)
-                raw_analyses = context.analyze_raw("bi/ou", Option.STRICT_CASE)
+                analyses = context.analyze("bi/ou", AnalysisOption.STRICT_CASE)
+                raw_analyses = context.analyze_raw("bi/ou", AnalysisOption.STRICT_CASE)
                 generations = context.generate("lo/gos")
                 raw_generations = context.generate_raw("lo/gos")
 
@@ -288,7 +292,7 @@ class BindingTest(unittest.TestCase):
         context.close()
         context.close()
         with self.assertRaisesRegex(RuntimeError, "context is closed"):
-            context.analyze("bi/ou", Option.STRICT_CASE)
+            context.analyze("bi/ou", AnalysisOption.STRICT_CASE)
         library.close()
         library.close()
         with self.assertRaisesRegex(RuntimeError, "library is closed"):
@@ -313,7 +317,7 @@ class BindingTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "NUL byte"):
                     context.analyze("bi\0ou")
                 with self.assertRaisesRegex(ValueError, "exceed uint64"):
-                    context.analyze("bi/ou", Option(1 << 64))
+                    context.analyze("bi/ou", AnalysisOption(1 << 64))
                 with self.assertRaisesRegex(ValueError, "NUL byte"):
                     context.generate("lo\0gos")
                 for value in (-1, True, 65_537):

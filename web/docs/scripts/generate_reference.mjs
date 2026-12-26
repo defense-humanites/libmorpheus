@@ -73,6 +73,10 @@ function pythonEnums(source) {
     }
     enums.set(name, members);
   }
+  // A former name of a class, kept beside the new one.
+  for (const [, name, other] of source.matchAll(/^(\w+) = (\w+)$/gm)) {
+    if (enums.has(other)) enums.set(name, enums.get(other));
+  }
   return enums;
 }
 
@@ -106,7 +110,9 @@ function constantCell(values, enums, declarations, group, key, prefix) {
   if (enums.get(python)?.get(key) !== value) {
     throw new Error(`Python: ${python}.${key} is not ${name} (${value})`);
   }
-  const block = declarations.match(new RegExp(`const ${js}: \\{([\\s\\S]*?)\\n\\};`))?.[1] ?? "";
+  // A former name is declared as the type of the new one.
+  const declaredAs = declarations.match(new RegExp(`const ${js}: typeof (\\w+);`))?.[1] ?? js;
+  const block = declarations.match(new RegExp(`const ${declaredAs}: \\{([\\s\\S]*?)\\n\\};`))?.[1] ?? "";
   const declared = block.match(new RegExp(`readonly ${pascal(key)}: (\\d+|bigint|number)`))?.[1];
   if (declared === undefined || (/^\d+$/.test(declared) && BigInt(declared) !== value)) {
     throw new Error(`Node.js: ${js}.${pascal(key)} is not ${name} (${value})`);

@@ -28,7 +28,8 @@ class Status(IntEnum):
     RESULT_LIMIT_EXCEEDED = 9
 
 
-class Option(IntFlag):
+class AnalysisOption(IntFlag):
+    """Options of analyze(), which combine with "|". `Option` is its former name, deprecated."""
     NONE = 0
     STRICT_CASE = 1 << 0
     IGNORE_ACCENTS = 1 << 1
@@ -46,6 +47,10 @@ class Option(IntFlag):
     DIALECT_PARADIGM = 128 << 16
     DIALECT_EPIC = 72 << 16
     DIALECT_PROSE = 256 << 16
+
+
+#: Deprecated: the former name of :class:`AnalysisOption`, which is the same class.
+Option = AnalysisOption
 
 
 class PartOfSpeech(IntEnum):

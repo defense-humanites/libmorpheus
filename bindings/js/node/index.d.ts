@@ -18,7 +18,8 @@ export declare const MorpheusStatus: {
 };
 export type MorpheusStatus = typeof MorpheusStatus[keyof typeof MorpheusStatus];
 
-export declare const MorpheusOption: {
+/** Bit flags customizing `analyze()`; combine with `|`. */
+export declare const MorpheusAnalysisOption: {
   readonly StrictCase: bigint; readonly IgnoreAccents: bigint;
   readonly VerbsOnly: bigint; readonly NoCrasis: bigint;
   readonly Quick: bigint; readonly HqDictionary: bigint;
@@ -28,6 +29,8 @@ export declare const MorpheusOption: {
   readonly DialectNonHomericEpic: bigint; readonly DialectParadigm: bigint;
   readonly DialectEpic: bigint; readonly DialectProse: bigint;
 };
+/** @deprecated Use `MorpheusAnalysisOption`, which is the same object. */
+export declare const MorpheusOption: typeof MorpheusAnalysisOption;
 
 export declare const MorpheusPartOfSpeech: {
   readonly Unknown: 0; readonly Noun: 1; readonly Verb: 2;
