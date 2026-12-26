@@ -304,8 +304,8 @@ lemma: an initial `!`, hyphens, quantity marks, and diaeresis marks are removed.
 preserves duplicate morphological interpretations and dual forms by default, and
 returns records in a deterministic total order.
 
-The default limit was 4,096 records before 0.6.0, and is 65,536 since, the largest one
-too. Dialect-neutral forms match any requested dialect, and forms of mixed dialects
+The default limit was 4,096 records before 0.6.0. It has been 65,536 since, which is also
+the maximum. Dialect-neutral forms match any requested dialect, and forms of mixed dialects
 none. `MORPHEUS_GENERATION_EXCLUDE_DUALS` conflicts with an explicit dual-number
 filter. Versions before 0.6.0 reject `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS`, and
 versions before 0.9.0 `MORPHEUS_GENERATION_EXHAUSTIVE`.
@@ -549,7 +549,8 @@ or Latin treebanks shows it. The order of the readings in a result does depend o
 [Analysis options](https://libmorpheus.humanites.fr/guide/analysis-options) describes them. They are scoped to one
 `morpheus_analyze()` call: state is restored before returning on success or failure.
 Dialect options are converted to the internal mask by the bridge and are invalid for
-Latin or Italian contexts. Unknown option bits are invalid.
+Latin or Italian contexts. Unknown option bits are invalid. `MORPHEUS_OPTION_QUICK` looks
+for the indeclinables, then the nominals, then the verbs.
 
 Since native release 0.11.0, `MORPHEUS_OPTION_IGNORE_ACCENTS` gives a Greek word in a vowel
 without its breathing (`en`, `*aqhnai`) the readings of both breathings. Any other Greek

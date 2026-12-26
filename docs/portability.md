@@ -18,8 +18,8 @@ native-package and container platforms:
 | macOS arm64 | Yes | Yes | Native Apple Silicon runner |
 
 The Alpine jobs build the minimal `runtime` image, whose build runs the test
-suite, and smoke-test `cruncher` in it, on the Alpheios data and their `gener.index`, of
-which they check the digest. The macOS job compiles with AppleClang,
+suite, and smoke-test `cruncher` in it. They also check the digest of the `gener.index`
+that the image holds beside the Alpheios data. The macOS job compiles with AppleClang,
 executes the complete CTest suite, and runs the Node.js binding's tests against
 the generated `libmorpheus.dylib`.
 

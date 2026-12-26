@@ -16,14 +16,16 @@ revisions that it takes, and how the generation index is prepared.
 | `perseids` | [perseids-tools/morpheus](https://github.com/perseids-tools/morpheus) | `ab6898ffed335fc6169fa02c9940657a9b5a78e0` | `stemlib/` |
 
 The commands correct a few errors of the data before they write them, and the
-receipt names the [corrections](analysis-data-corrections.md). A checkout has the data as
-they were published.
+receipt names the [corrections](analysis-data-corrections.md). A checkout does not have
+them: the submodule has the data of Alpheios as they were published, and `stemlib/` those
+of the Perseids revision, but for four Latin source files corrected since, which the
+library does not read.
 
 The native installer of the Node.js and Python bindings accepts only the archives
 whose SHA-256 the binding package carries, and extracts only safe archive entries.
 Bindings up to 0.7.0 compared the archive with the `.sha256` file published beside it,
-which whoever replaced one could replace too. The receipt records both the binding
-version and the installed native version.
+which whoever replaced one could replace too. Its receipt, `MORPHEUS-NATIVE.json`,
+records both the binding version and the installed native version.
 
 ## Prepare Greek generation data
 

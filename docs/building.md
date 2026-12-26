@@ -6,8 +6,10 @@ The documentation site tells how to [build the
 library](https://libmorpheus.humanites.fr/c/building), to [install it and link a
 program with it](https://libmorpheus.humanites.fr/c/install-and-link), and to use
 [`cruncher`](https://libmorpheus.humanites.fr/c/cruncher) and
-[`scando`](https://libmorpheus.humanites.fr/guide/scansion#from-the-command-line). This guide is for those who change the code: the presets,
-the stem libraries, the container image, the bindings, and the test suites.
+[`scando`](https://libmorpheus.humanites.fr/guide/scansion#from-the-command-line).
+
+This guide is for those who change the code: the presets, the stem libraries, the
+container image, the bindings, and the test suites.
 
 ## Build the native library
 
@@ -36,7 +38,8 @@ cmake --build --preset dev
 ctest --preset dev
 ```
 
-`-DMORPHEUS_BUILD_SCANDO=OFF` leaves out `scando`.
+The build also makes `cruncher` and `scando`; `-DMORPHEUS_BUILD_SCANDO=OFF` leaves out
+the latter.
 
 To use another compiled stemlib for the Alpheios fixture suite:
 
