@@ -150,8 +150,9 @@ of these letters, and gives the record the dialect and the flag of the rule.
 
 A table does not always say which verbs or which dialect take a rule. Analysis
 reads them all, since the text has chosen. For generation, the expansion marks
-the records of such a rule with the key `other_rule` (18,735 of them), which
-only an exhaustive request returns:
+the records of such a rule with the key `other_rule` (18,735 of them, of which 18,464
+stay in the index, once the repeated blocks are removed), which only an exhaustive request
+returns:
 
 - **a rule without dialect after another of the same stem class**. The aorist of
   `izw` has -ισ-, then -ιξ-, for the verbs whose stem ends in a velar (στηρίζω):
@@ -305,8 +306,8 @@ Generation then came to give more of what analysis recognizes: by default the ot
 rules of a part that the tables give the verb, Attic προὔ-, ξυ- in nominals, and
 more of the preverb variants; and, on an exhaustive request, all the rest
 ([public-api.md](public-api.md#greek-lemma-generation)). The index has 217,324
-records instead of 180,521, under 106,564 keys; 18,735 of the prepared
-records have the key `other_rule`.
+records instead of 180,521, under 106,564 keys; 18,464 of them have the key
+`other_rule`.
 
 Over the lemmas of the index, without its 509 reserved keys, and the 18,963 other
 names of the list of compounds:

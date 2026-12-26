@@ -139,8 +139,9 @@ The internal `morpheus_gener_index` reader loads one file into immutable owned
 memory and validates it completely before returning a handle. Validation covers
 the magic, version, language, exact section sizes, checksum, reserved fields,
 all string offsets and terminators, contiguous block and record ranges, record
-kinds, and strict byte ordering of canonical lemma keys. A failed validation
-never exposes a partial handle.
+kinds, and strict byte ordering of canonical lemma keys. It also refuses an empty lemma key,
+stem, or string of record keys, a lemma without a block, and a block without a record. A
+failed validation never exposes a partial handle.
 
 Lookup is a binary search over canonical keys. Successful lookups return
 zero-copy block and record views whose strings remain valid until the reader is
