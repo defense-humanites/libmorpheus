@@ -194,7 +194,7 @@ export const MorpheusStatus = {
   ResultLimitExceeded: 9,
 };
 
-export const MorpheusOption = {
+export const MorpheusAnalysisOption = {
   StrictCase: 1n << 0n,
   IgnoreAccents: 1n << 1n,
   VerbsOnly: 1n << 2n,
@@ -212,6 +212,8 @@ export const MorpheusOption = {
   DialectEpic: 72n << 16n,
   DialectProse: 256n << 16n,
 };
+/** @deprecated Use `MorpheusAnalysisOption`, which is the same object. */
+export const MorpheusOption = MorpheusAnalysisOption;
 
 export const MorpheusPartOfSpeech = {
   Unknown: 0, Noun: 1, Verb: 2, Adjective: 3, Adverb: 4, Article: 5,

@@ -23,6 +23,7 @@ import test from "node:test";
 import {
   ABI_VERSION,
   Morpheus,
+  MorpheusAnalysisOption,
   MorpheusCompatFlag,
   MorpheusError,
   MorpheusLanguage,
@@ -57,6 +58,10 @@ function listFiles(directory) {
   walk(directory);
   return files;
 }
+
+test("the former name of the analysis options is kept", () => {
+  assert.equal(MorpheusOption, MorpheusAnalysisOption);
+});
 
 test("module reports the expected ABI and layouts", async () => {
   const morpheus = await createMorpheus({ moduleUrl });
@@ -313,7 +318,7 @@ test("Greek analysis with option object and dialect filter", async () => {
     const strict = context.analyze("e)/dwken", { strictCase: true });
     assert.equal(strict.length, 1);
     assert.equal(strict[0].lemma, "di/dwmi");
-    const viaMask = context.analyze("e)/dwken", MorpheusOption.StrictCase);
+    const viaMask = context.analyze("e)/dwken", MorpheusAnalysisOption.StrictCase);
     assert.deepEqual(viaMask, strict);
     // The module would take them for 0, or for every option.
     for (const options of [1n << 64n, -1n, -1]) {
@@ -344,7 +349,7 @@ test("a capitalized word is also read in lowercase unless strictCase is set", as
       assert.deepEqual(context.analyze(word, { strictCase: false }), byDefault, word);
       const strict = context.analyze(word, { strictCase: true });
       assert.ok(!strict.some((analysis) => analysis.lemma === lemma), word);
-      assert.deepEqual(context.analyze(word, MorpheusOption.StrictCase), strict, word);
+      assert.deepEqual(context.analyze(word, MorpheusAnalysisOption.StrictCase), strict, word);
     }
   } finally {
     greek.close();

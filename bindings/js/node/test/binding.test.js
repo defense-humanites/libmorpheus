@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  MorpheusAnalysisOption,
   MorpheusDialect,
   MorpheusError,
   MorpheusLanguage,
@@ -17,6 +18,10 @@ import {
 const nativeLibrary = process.env.MORPHEUS_LIBRARY;
 const stemlib = process.env.MORPHEUS_STEMLIB;
 
+test("the former name of the analysis options is kept", () => {
+  assert.equal(MorpheusOption, MorpheusAnalysisOption);
+});
+
 test("analyzes Greek and preserves multiple semantic records", async () => {
   assert.ok(nativeLibrary);
   assert.ok(stemlib);
@@ -25,7 +30,7 @@ test("analyzes Greek and preserves multiple semantic records", async () => {
   try {
     const analyses = await context.analyze(
       "bi/ou",
-      MorpheusOption.StrictCase,
+      MorpheusAnalysisOption.StrictCase,
     );
     assert.equal(analyses.length, 4);
     assert.ok(analyses.every((analysis) => analysis.lemma.length > 0));
@@ -127,7 +132,7 @@ test("serializes calls and preserves experimental dual generation", async () => 
   const context = library.createContext(stemlib, MorpheusLanguage.Greek);
   try {
     const [analysis, generations] = await Promise.all([
-      context.analyze("du/o", MorpheusOption.StrictCase),
+      context.analyze("du/o", MorpheusAnalysisOption.StrictCase),
       context.generate("lo/gos"),
     ]);
     assert.ok(analysis.length > 0);
@@ -179,8 +184,8 @@ test("shares frozen name arrays between records and keeps raw records raw", asyn
     copy.push("neuter");
     assert.notDeepEqual(copy, singular[0].genders);
     // The named and raw views agree on the morph flags.
-    const analyses = await context.analyze("bi/ou", MorpheusOption.StrictCase);
-    const raw = await context.analyzeRaw("bi/ou", MorpheusOption.StrictCase);
+    const analyses = await context.analyze("bi/ou", MorpheusAnalysisOption.StrictCase);
+    const raw = await context.analyzeRaw("bi/ou", MorpheusAnalysisOption.StrictCase);
     assert.equal(analyses.length, raw.length);
     for (let index = 0; index < raw.length; index++) {
       assert.ok(Object.isFrozen(analyses[index].morphFlags));
@@ -211,7 +216,7 @@ test("decodes raw records from the addon's packed buffer", async () => {
   const library = new MorpheusLibrary(nativeLibrary);
   const context = library.createContext(stemlib, MorpheusLanguage.Greek);
   try {
-    const records = await context.analyzeRaw("bi/ou", MorpheusOption.StrictCase);
+    const records = await context.analyzeRaw("bi/ou", MorpheusAnalysisOption.StrictCase);
     assert.equal(records.length, 4);
     for (const record of records) {
       // struct_size is written by the library: the C ABI's record size, which
@@ -228,10 +233,10 @@ test("decodes raw records from the addon's packed buffer", async () => {
     // Each record owns its morph flags: one record's copy is independent of
     // the others' and of the buffer they were decoded from.
     records[0].morphFlags[0] ^= 0xff;
-    const again = await context.analyzeRaw("bi/ou", MorpheusOption.StrictCase);
-    assert.deepEqual(again[0].morphFlags, (await context.analyzeRaw("bi/ou", MorpheusOption.StrictCase))[0].morphFlags);
+    const again = await context.analyzeRaw("bi/ou", MorpheusAnalysisOption.StrictCase);
+    assert.deepEqual(again[0].morphFlags, (await context.analyzeRaw("bi/ou", MorpheusAnalysisOption.StrictCase))[0].morphFlags);
     assert.notDeepEqual(records[0].morphFlags, again[0].morphFlags);
-    const empty = await context.analyzeRaw("zzzzzz", MorpheusOption.StrictCase);
+    const empty = await context.analyzeRaw("zzzzzz", MorpheusAnalysisOption.StrictCase);
     assert.deepEqual(empty, []);
   } finally {
     await context.close();

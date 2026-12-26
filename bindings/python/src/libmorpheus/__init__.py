@@ -11,6 +11,7 @@ from ._acquisition import (
 from ._library import Context, Library, MorpheusError
 from ._types import (
     Analysis,
+    AnalysisOption,
     Case,
     Degree,
     Dialect,
@@ -48,6 +49,7 @@ __version__ = MORPHEUS_PYTHON_VERSION
 __all__ = [
     "AcquisitionError",
     "Analysis",
+    "AnalysisOption",
     "Case",
     "Context",
     "Degree",

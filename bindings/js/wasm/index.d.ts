@@ -30,7 +30,7 @@ export const MorpheusStatus: Readonly<{
 export type MorpheusStatus = typeof MorpheusStatus[keyof typeof MorpheusStatus];
 
 /** Bit flags customizing `analyze()`; combine with `|`. */
-export const MorpheusOption: Readonly<{
+export const MorpheusAnalysisOption: Readonly<{
   StrictCase: bigint;
   IgnoreAccents: bigint;
   VerbsOnly: bigint;
@@ -48,6 +48,8 @@ export const MorpheusOption: Readonly<{
   DialectEpic: bigint;
   DialectProse: bigint;
 }>;
+/** @deprecated Use `MorpheusAnalysisOption`, which is the same object. */
+export const MorpheusOption: typeof MorpheusAnalysisOption;
 
 export type MorpheusDialectOption =
   | "Aeolic"

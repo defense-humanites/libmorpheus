@@ -52,7 +52,7 @@ export const MorpheusStatus = Object.freeze({
 });
 
 /** Bit flags customizing `analyze()`. Combine with `|` (BigInt). */
-export const MorpheusOption = Object.freeze({
+export const MorpheusAnalysisOption = Object.freeze({
   StrictCase: 1n << 0n,
   IgnoreAccents: 1n << 1n,
   VerbsOnly: 1n << 2n,
@@ -70,6 +70,8 @@ export const MorpheusOption = Object.freeze({
   DialectEpic: 72n << 16n,
   DialectProse: 256n << 16n,
 });
+/** @deprecated Use `MorpheusAnalysisOption`, which is the same object. */
+export const MorpheusOption = MorpheusAnalysisOption;
 
 /** Flags for the historical text output of `analyzeCompat()`. */
 export const MorpheusCompatFlag = Object.freeze({
@@ -384,14 +386,14 @@ function normalizeAnalyzeOptions(options) {
     throw new TypeError("analyze options must be a bigint, number, or object");
   }
   let flags = 0n;
-  if (options.strictCase) flags |= MorpheusOption.StrictCase;
-  if (options.ignoreAccents) flags |= MorpheusOption.IgnoreAccents;
-  if (options.verbsOnly) flags |= MorpheusOption.VerbsOnly;
-  if (options.noCrasis) flags |= MorpheusOption.NoCrasis;
-  if (options.quick) flags |= MorpheusOption.Quick;
-  if (options.hqDictionary) flags |= MorpheusOption.HqDictionary;
+  if (options.strictCase) flags |= MorpheusAnalysisOption.StrictCase;
+  if (options.ignoreAccents) flags |= MorpheusAnalysisOption.IgnoreAccents;
+  if (options.verbsOnly) flags |= MorpheusAnalysisOption.VerbsOnly;
+  if (options.noCrasis) flags |= MorpheusAnalysisOption.NoCrasis;
+  if (options.quick) flags |= MorpheusAnalysisOption.Quick;
+  if (options.hqDictionary) flags |= MorpheusAnalysisOption.HqDictionary;
   for (const dialect of options.dialects ?? []) {
-    const flag = MorpheusOption[`Dialect${dialect}`];
+    const flag = MorpheusAnalysisOption[`Dialect${dialect}`];
     if (flag === undefined) throw new RangeError(`unknown dialect: ${dialect}`);
     flags |= flag;
   }
@@ -472,8 +474,8 @@ export class MorpheusContext {
 
   /**
    * Analyze one Beta Code form. `options` is a BigInt mask of
-   * `MorpheusOption`, or an object with camel-cased option names and a
-   * `dialects` array of `MorpheusOption` dialect suffixes.
+   * `MorpheusAnalysisOption`, or an object with camel-cased option names and a
+   * `dialects` array of `MorpheusAnalysisOption` dialect suffixes.
    */
   analyze(betaCode, options) {
     const context = this.#require();

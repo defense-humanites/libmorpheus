@@ -51,6 +51,10 @@ the corpus.
   ἀνδρῶν, `no-comparison` to *ago*; and *primus* is a superlative, as one of its two
   entries says. The stem is the longest, with its accents and marks of quantity. No
   reading is added or lost.
+- The options of `analyze()` have the name `AnalysisOption` in Python, and
+  `MorpheusAnalysisOption` in Node.js and WebAssembly, like those of generation and
+  scansion. `Option` and `MorpheusOption` are deprecated, and stay as other names of the
+  same objects until the next major version. C does not change (#229).
 - WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
   bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
