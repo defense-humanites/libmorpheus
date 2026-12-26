@@ -16,6 +16,16 @@ the corpus.
   prepare the data of `@libmorpheus/data` 0.6.0 instead of 0.5.0. They have the names
   `MorpheusAnalysisOption` and `AnalysisOption` (#229). C ABI 2 does not change.
 
+### Fixed
+
+- From `@libmorpheus/data` 0.7.0, and the next version of the Python package, *comedit* and the
+  other forms of the verb are read under *comedo*, and no longer `con-edo#1` (#295). *exedo*,
+  *ambedo*, and *interfundo* also have their names, where a part of their forms had one with a
+  hyphen.
+- The same data have a short *e* in *abiete*, *ariete*, *pariete*, and the other cases of these
+  nouns, but for their nominative (`latin-short-cases`, #327). *aries* is masculine. The Latin
+  generation index changes with them.
+
 ## [0.11.0] - 2026-12-26
 
 Target project version: **0.11.0**. C ABI: **2**. Shared-library SONAME: **1**.

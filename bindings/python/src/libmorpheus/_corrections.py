@@ -1325,8 +1325,14 @@ _LATIN_NOT_VERBS = frozenset({
     "ador", "aliquando", "autor", "circuitor", "concolor", "conflator", "devorsor", "discolor", "extremo",
     "immerito", "imparentem", "improviso", "incomitem", "intercisi", "intestato", "permulto", "semet", "supervacuo",
 })
-#: Verbs that the list names by a word of another kind, or by one of their forms.
+#: Verbs that the list names by a word of another kind, or by one of their forms, and keys
+#: without the number that the index gives the simple verb: analysis looks for ``ex-edo#1``.
+#: The keys of *adedo*, *obedo* and *subedo* stay without it: their name would also go to
+#: *adest*, *obesse*, *subesse*, which are forms of *adsum*, *obsum*, *subsum*.
 _LATIN_VERB_NAMES = {
+    "amb-edo ambedo": "amb-edo#1 ambedo",
+    "ex-edo exedo": "ex-edo#1 exedo",
+    "inter-fundo interfundo": "inter-fundo#1 interfundo",
     "de-sponso desponsor": "de-sponso desponso",
     "per-opto peroptato": "per-opto peropto",
     "pro-cito#2 procitant": "pro-cito#2 procito",
@@ -1353,8 +1359,8 @@ def _correct_latin_compounds(files: Mapping[str, bytes], sources: Mapping[str, b
             for line in _read(files, f"steminds/{name}").split("\n") for entry in line.split(" ")[1:] if ":" in entry
         }
     path = "stemsrc/vbs.cmp.ml"
-    # retroeo was in the index with the endings of audio, and not in the list.
-    kept = {"retro-eo#1 retroeo"}
+    # retroeo was in the index with the endings of audio, and comedo as con-edo: neither is in the list.
+    kept = {"con-edo#1 comedo", "retro-eo#1 retroeo"}
     for line in _read(files, path).split("\n"):
         if not line.strip() or line.startswith("#"):
             continue
@@ -1441,6 +1447,21 @@ _LATIN_LOST_LABELS = (
     )),
 )
 
+#: Three nouns with the long vowel of their nominative in all their cases: *abies*, *abietis*,
+#: whose *e* is short in the verse and in the dictionaries. As ``_LATIN_UNREAD``.
+_LATIN_SHORT_CASES = (
+    ("nomind", "abie", "abie_:abies:s_tis:fem", "abie", "abie_:abies:s_tis:fem:nom/voc:sg"),
+    ("nomind", "abie", None, "abie", ":abies:s_tis:fem:gen:acc:abl/dat:sg"),
+    ("nomind", "abie", None, "abie", ":abies:s_tis:fem:pl"),
+    # Its source has <gen>m.</gen>, and the nominative of its class has no quantity.
+    ("nomind", "ari", ":aries:es_eLtis:fem", "arie", "arie_:aries:s_tis:masc:nom/voc:sg"),
+    ("nomind", "arie", None, "arie", ":aries:s_tis:masc:gen:acc:abl/dat:sg"),
+    ("nomind", "arie", None, "arie", ":aries:s_tis:masc:pl"),
+    ("nomind", "parie", "parie_:paries:s_tis:masc", "parie", "parie_:paries:s_tis:masc:nom/voc:sg"),
+    ("nomind", "parie", None, "parie", ":paries:s_tis:masc:gen:acc:abl/dat:sg"),
+    ("nomind", "parie", None, "parie", ":paries:s_tis:masc:pl"),
+)
+
 
 def _correct_latin_unread(files: Mapping[str, bytes], sources: Mapping[str, bytes]) -> dict[str, bytes]:
     """The Latin indices with the entries that analysis did not find."""
@@ -1473,6 +1494,7 @@ RULES = {
     "latin-compound-verbs": _correct_latin_compounds,
     "latin-unread-entries": _correct_latin_unread,
     "latin-lost-labels": lambda files, sources: _restore_labels(files, _LATIN_LOST_LABELS),
+    "latin-short-cases": lambda files, sources: _change_entries(files, _LATIN_SHORT_CASES),
 }
 
 __all__ = ["RULES"]

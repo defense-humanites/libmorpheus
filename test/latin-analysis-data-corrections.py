@@ -56,6 +56,8 @@ WORDS = {
     'compounds, prodeo': ('prodeo', ('prodeunt',)),
     'compounds, revereor': ('revereor', ('reveretur',)),
     'compounds, reverto': ('reverto', ('revertit', 'reverti')),
+    'compounds, comedo': ('comedo', ('comedit', 'comedunt', 'comederunt', 'comesse')),
+    'compounds, exedo': ('exedo', ('exesa', 'exederunt')),
     # Entries that analysis never found, or found under another headword.
     'hs_ou, Antagoras': ('Antagoras', ('Antagoras', 'Antagorae', 'Antagoram')),
     'hs_ou, Athyras': ('Athyras', ('Athyras', 'Athyrae')),
@@ -98,7 +100,8 @@ FEATURES = (
 NO_MORE = (
     ('belle', 'bellum'), ('senatat', 'senator'), ('auret', 'auris'), ('audaca', 'audax'), ('tegiotote', 'tego'),
     ('tegitunto', 'tego'), ('ferreretur', 'fero'), ('sin', 'si'), ('pepulsi', 'pello'), ('redit', 're-eo#1'),
-    ('reveretur', 'reverendus'), ('Herbesum', 'Hegeas'),
+    ('reveretur', 'reverendus'), ('Herbesum', 'Hegeas'), ('comedit', 'con-edo#1'), ('exesa', 'ex-edo#1'),
+    ('interfusa', 'inter-fundo#1'),
 )
 # What two wrong entries of the index would give, and must not.
 LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi',
@@ -116,7 +119,7 @@ assert receipt['count'] == len(definition.corrections.files), receipt
 assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-classes',
                             'latin-mislabeled-records', 'latin-empty-stem', 'latin-ending-tables',
                             'latin-wrong-records', 'latin-compound-verbs',
-                            'latin-unread-entries', 'latin-lost-labels'], receipt
+                            'latin-unread-entries', 'latin-lost-labels', 'latin-short-cases'], receipt
 
 shutil.rmtree(work, ignore_errors=True)
 for name, tree in (('published', files), ('corrected', corrected)):
@@ -159,9 +162,15 @@ with m.Library(library_path) as library:
         for form in LEFT_OUT:
             check(not lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}')
         # A gender that the source gives, by m or f.
-        for form, lemma, gender in (('litem', 'lis', 'feminine'), ('cancrum', 'cancer', 'masculine')):
+        for form, lemma, gender in (('litem', 'lis', 'feminine'), ('cancrum', 'cancer', 'masculine'),
+                                    ('arietem', 'aries', 'masculine')):
             genders = {reading.genders for reading in after.analyze(form) if reading.lemma == lemma}
             check(genders == {(gender,)}, f'{form} of {lemma} is {genders}')
+        # The vowel of the nominative is long, and that of the other cases is short.
+        for form, stems in (('abies', {'abie_s'}), ('abiete', {'abiete'}), ('aries', {'arie_s'}),
+                            ('arietibus', {'arietibus'}), ('parietem', {'parietem'})):
+            found = {reading.workword for reading in after.analyze(form)}
+            check(found == stems, f'{form} is {found}')
         # A second record of Anio, without its mark, would replace the right one.
         check(after.analyze('Anienem') == before.analyze('Anienem') != (), 'Anienem changes')
         for form in UNCHANGED:

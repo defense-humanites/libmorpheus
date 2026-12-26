@@ -23,16 +23,16 @@ repository, which holds the Latin sources. The index is prepared from the
 published files, so that the data package obtains the same bytes;
 `test/gener-latin-published-sources.cmake` undoes the corrections for the tests.
 
-The index has 58,539 keys, 60,031 blocks, and 77,623 records. CI prepares it
-twice, and freezes the SHA-256 of the prepared corpus (`427fcfd9…`) and of the
-index (`d3c6a63f…`).
+The index has 58,539 keys, 60,031 blocks, and 77,629 records. CI prepares it
+twice, and freezes the SHA-256 of the prepared corpus (`4dffb5c0…`) and of the
+index (`6fa62f92…`).
 
 ### Exceptions and patches
 
 Six records have no stem, and `tools/gener-latin-corpus-exceptions.tsv` lists
 them: the preparer skips them.
 
-`tools/gener-latin-corpus-patches.tsv` corrects 310 lines, by the mechanism of
+`tools/gener-latin-corpus-patches.tsv` corrects 313 lines, by the mechanism of
 [gener-data-patches.md](gener-data-patches.md#mechanism):
 
 | Lines | Correction | Evidence |
@@ -49,6 +49,7 @@ them: the preparer skips them.
 | 5 | *Herbesus* takes its headword, and *Arista.rete* loses its point. `L.junius` and `Sex.aurelius` are left out: *Iunius* and *Aurelius* have their own records. | The same. |
 | 23 | The gender of *compos*, *lis*, *cancer*…, and misspelled labels: `poet`, `syncop`, `fut perf`. | [`latin-lost-labels`](analysis-data-corrections.md#latin-lost-labels). |
 | 6 | *Academicus*, *Cyclops*, *Epicureus*, and *Quiris* now have their singular, and the adjectives *Stoicus* and *Vestalis* their other genders: the label `is_group` only gave the plural. | The rule of the [Greek patches](gener-data-patches.md#current-patches). |
+| 3 | The *e* of *abies*, *aries*, and *paries*, long in the nominative alone, and the gender of *aries*. | [`latin-short-cases`](analysis-data-corrections.md#latin-short-cases). |
 | 131 | The labels of *fero*, *fio*, *inquam*, and *ite*; *animal* and the other neuters in -*al* and -*ar*; the compounds of *eo*; *vis*, *pes*, *os*, *idem*, *uter*; *natus*; the names with an HTML entity; the words that only false compounds named. | [`latin-wrong-records`](analysis-data-corrections.md#latin-wrong-records). |
 
 ## The preparation

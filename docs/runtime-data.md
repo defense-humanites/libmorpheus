@@ -89,7 +89,7 @@ npx @libmorpheus/data --dataset perseids --languages lat --with-gener \
 It writes `Latin/gener.index`, whose SHA-256 is:
 
 ```text
-d3c6a63f932c2a508e1f159f73b3e0f3fb9b95f2b8c04debc5af6c901714b4ec
+6fa62f92d39c96eae98e80e1470f42984250133800bb8309bc1ed342177fb342
 ```
 
 `morpheus-latin-data` serves both analysis and experimental generation. Native

@@ -587,15 +587,28 @@ Latin list
   of a preverb: *senator* as `se-nato`, *auris* as `a-uro`. Analysis read *senatat*
   as a form of *senator*, and *reveretur* as one of *reverendus*.
 
-**The correction** writes the list again, in order: 593 entries out of 960. It
+**The correction** writes the list again, in order: 594 entries out of 960. It
 keeps an entry when the verb index has a verb of that name, or, when no index has
 the name, when it ends as Latin verbs are cited; eighteen more, such as *aliquando*
 or *semet*, are listed as no verbs. Four entries that name a verb by another word
 are renamed (*desponsor* as *desponso*, *transitor* as *transito*, *peroptato* as
-*peropto*, *procitant* as *procito*), and *retroeo* is added. Where two names share a
+*peropto*, *procitant* as *procito*), and *retroeo* and
+*comedo* are added. Where two names share a
 key, the list keeps one. *reverto* and *revorto* both stay: analysis gives the
 first, which is the headword of the dictionaries (up to data 0.5.0, it gave the second),
 and generation knows both.
+
+**Compounds of *edo*.** The index numbers the verb "to eat", `edo#1`, and the list does not:
+`ex-edo exedo` never matched, and *exesa* was read as `ex-edo#1`. The keys of *exedo*, *ambedo*,
+and *interfundo* (`fundo#1`) have the number from data 0.7.0. *comedo* was not in the list at
+all: with native 0.11.0, which finds *comedit* (#295), it was `con-edo#1`. Over the 272,029 Latin
+words of the coverage corpora, 32 change a lemma, `con-edo#1` for *comedo*. 25 of them gain
+the one that the annotators chose; the 7 others are *comes*, "companion", which already had
+this second reading.
+
+*adedo*, *obedo*, and *subedo* have the same error, and keep it: their name would also go to
+*adest*, *obesse*, and *subesse*, which are forms of *adsum*, *obsum*, and *subsum*. With its
+hyphen, `ad-edo#1` is easy to leave out.
 
 ## The three corrections together
 
@@ -686,6 +699,27 @@ corpora](latin-annotated-corpora.md), one word gains its first right analysis, f
 lemma that the annotators chose, and 46 lose it: the annotators of these have *revorto*. Two
 others are Mount *Sion* read as the plant.
 
+## `latin-short-cases`
+
+**The error.** *abies*, *aries*, and *paries* have the long *e* of their nominative in all their
+cases. It is short in the others: *abiĕtis*, *ariĕtis*, *pariĕtis* (#327). *aries* is also
+feminine, where the line above it in the source has `<gen>m.</gen>`.
+
+**The correction** gives each noun three entries: the nominative and vocative singular with
+the long vowel, the other cases of the singular, and the plural. *aries* takes the class of the two
+others, `s_tis`: its own, `es_eLtis`, is made for *quies*, *quietis*, and has a long vowel in
+the endings themselves. It is masculine.
+
+**Evidence.** Lewis and Short, and Gaffiot, give *ăbĭēs, ĕtis* and *părĭēs, ĕtis*. For *aries*,
+the first quotes *āriĕtis* from Ennius and *āriĕtes* from Accius. In the *Aeneid*, the
+*Metamorphoses*, and Lucan, as Pedecerto scans them, the *e* is light in the 10 forms of the other
+cases, and the last syllable of the 15 nominatives is heavy.
+
+**Effect.** Alone, *abiete* and *pariete* are scanned with four short vowels. In the three poems,
+four more syllables are right, all in Lucan, and no verse is scanned otherwise. *arietem* is
+masculine. No lemma changes. *aries* gains the forms *arietium* and *arietīs* that the two others
+have, and loses the Greek accusative *arieta*.
+
 ## What was left as it is
 
 - **`no_comp`.** The data mark *dedi* so, since *abdo* has *abdidi*, but the engine
@@ -696,7 +730,7 @@ others are Mount *Sion* read as the plant.
   Generation, the inverse of analysis, gives these two kinds of perfect too.
 - ***fieri*** has the label of its ending, passive.
 - **Quantities and vocabulary.** A wrong vowel length does not stop an analysis,
-  and belongs with scansion. Words that are missing, such as *salem*,
+  and belongs with scansion. Only those of [three nouns](#latin-short-cases) are corrected. Words that are missing, such as *salem*,
   *vase* (the data have only *vasum*), or *veneunt*, are no errors of the records that are there.
 
 ## Adding a correction
