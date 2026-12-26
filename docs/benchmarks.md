@@ -577,7 +577,19 @@ baseline. Compared with `benchmark-0.9.1.json` (`complete` scope), seven result
 counts are identical. The four maximal generation rows change as expected, since
 ἵημι returns 2,959 records instead of 2,949. Warm analysis takes 60 to 68 % less time,
 and the maximal paradigm 33 to 36 % less. The
-[0.10.0 release decision](release-0.10.0.md#benchmark-evidence) reads it.
+[0.10.0 release decision](release-0.10.0.md#benchmark-evidence) reads it. It
+was the baseline of 0.11.0.
+
+The accepted 0.11.0 report is retained at
+[`bench/release-evidence/benchmark-0.11.0.json`](../bench/release-evidence/benchmark-0.11.0.json)
+with its companion SHA-256 file. It was produced on 2026-12-26 on the same
+host, through the tree's Node.js binding 0.8.0, from
+`80920a69462b105f3018b96c2bf8f1caa3999f49`, the commit that the 0.11.0
+preparation starts from, with the compiler, the system and the Node.js of the
+baseline. Compared with `benchmark-0.10.0.json` (`complete` scope), the result
+counts are identical, and no row differs by more than 9.1 %, as between two runs
+of the same commit. The
+[0.11.0 release decision](release-0.11.0.md#benchmark-evidence) reads it.
 **This report is the baseline of the next native release.**
 
 The wrapper refuses a dirty tracked worktree or submodule, an uninitialized or

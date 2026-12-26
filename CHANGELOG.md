@@ -9,6 +9,18 @@ the corpus.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-26
+
+Target project version: **0.11.0**. C ABI: **2**. Shared-library SONAME: **1**.
+
+This native release reads more words: Greek ones without accents or breathing, Latin ones
+with *u* for *v*. Its flags say more, and no longer depend on the order of the data.
+Generation gives the elided forms of ἀμφί, and leaves out forms that analysis does not read.
+The C ABI does not change. It is the release WebAssembly binding 0.8.0 is compiled from and
+declares. The releases published since 0.10.0 (WebAssembly 0.7.1, Node.js and Python 0.8.0,
+and `@libmorpheus/data` 0.6.0) are listed below; the Node.js and Python bindings will declare
+this release in their next versions.
+
 ### Changed
 
 - **A Greek or Latin stem library without `stemsrc/vbs.cmp.ml`, the list of compound
@@ -44,7 +56,8 @@ the corpus.
   scansion. `Option` and `MorpheusOption` are deprecated, and stay as other names of the
   same objects until the next major version. In Python, `repr()` and the pickled values
   have the new name, which an earlier version of the package cannot load. C does not
-  change (#229). The next versions of the bindings will have these names.
+  change (#229). WebAssembly binding 0.8.0 has the new name, and the next versions of the
+  two others will.
 - **Four labels of Greek readings are no longer lost, or false** (#297): `has-augment`, when
   another augment comes first in the tables, `a)=gon`; `poetic`, after a preverb in apocope,
   `ka/tqane`; `unaspirated-preverb`, which whole forms with a smooth breathing had,

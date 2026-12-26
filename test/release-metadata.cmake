@@ -738,3 +738,36 @@ if(MORPHEUS_PROJECT_VERSION STREQUAL "0.10.0")
     message(FATAL_ERROR "Accepted 0.10.0 benchmark digest differs")
   endif()
 endif()
+
+if(MORPHEUS_PROJECT_VERSION STREQUAL "0.11.0")
+  foreach(expected_minor_release_value IN ITEMS
+          "Previous release tag: `v0.10.0`"
+          "Benchmark evidence: **accepted**"
+          "80920a69462b105f3018b96c2bf8f1caa3999f49"
+          "8d19ce0f99969b13d2e65335b1478ea4dace2c2770a8937e150700b8ced48c58"
+          "This native release reads more words, and generates forms closer to what analysis reads.")
+    string(FIND "${release_decision}" "${expected_minor_release_value}"
+                minor_release_value_at)
+    if(minor_release_value_at EQUAL -1)
+      message(FATAL_ERROR
+        "release-0.11.0.md is missing: ${expected_minor_release_value}")
+    endif()
+  endforeach()
+  # The schema 3 report measured through the Node.js binding on the release
+  # candidate; it is the baseline of the next native release.
+  set(benchmark_path
+      "${MORPHEUS_SOURCE_DIR}/bench/release-evidence/benchmark-0.11.0.json")
+  set(benchmark_checksum
+      "8d19ce0f99969b13d2e65335b1478ea4dace2c2770a8937e150700b8ced48c58")
+  if(NOT EXISTS "${benchmark_path}" OR
+     NOT EXISTS "${benchmark_path}.sha256")
+    message(FATAL_ERROR "Accepted 0.11.0 benchmark evidence is missing")
+  endif()
+  file(SHA256 "${benchmark_path}" actual_benchmark_checksum)
+  file(READ "${benchmark_path}.sha256" recorded_benchmark_checksum)
+  if(NOT actual_benchmark_checksum STREQUAL benchmark_checksum OR
+     NOT recorded_benchmark_checksum MATCHES
+       "^${benchmark_checksum}  benchmark-0.11.0.json")
+    message(FATAL_ERROR "Accepted 0.11.0 benchmark digest differs")
+  endif()
+endif()

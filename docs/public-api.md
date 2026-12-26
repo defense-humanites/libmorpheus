@@ -22,7 +22,7 @@ code beside it. The documentation site tells how to use them, in the last releas
 
 ## Versioning
 
-The current project version is 0.10.0, the SONAME major is 1, and
+The current project version is 0.11.0, the SONAME major is 1, and
 `MORPHEUS_ABI_VERSION` is 2. Within ABI 2, removing or changing a function,
 reassigning a constant, or changing the record layout requires another ABI
 review. The generation and scansion functions are experimental: their results may
