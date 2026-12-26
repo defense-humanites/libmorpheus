@@ -199,7 +199,10 @@ reg_conj` under φέρω). Analysis reads φερτός as a lemma of its own, ne
 as a form of the verb, so generation returns it under that lemma only, and
 leaves out every `os_on` or `os_h_on` adjective record of a verb; the
 verbal adjective in -τέος, a `verb_adj2` record, stays with the verb, as
-analysis reads it.
+analysis reads it. Since native release 0.11.0, it also leaves out the other nouns
+and adjectives that a verb's derivation lists, those whose keys name one
+(`:aj:dra^n hs_es ainw` under δραίνω, `:no:blh s_tos e_stem` under βάλλω): analysis
+gives them to lemmas of their own, or does not read them.
 
 Analysis also reads an indicative imperfect, aorist or pluperfect without
 its augment, as Homeric or Ionic, for every verb. Generation returns these
@@ -319,6 +322,11 @@ those of the 120 compounds are forms of συναΐσσω and καταΐσσω. T
 `greek_generation_round_trip` reads the forms of 400 lemmas and of twenty reviewed
 words at each change.
 
+These measures were made for 0.9.0. Native release 0.11.0 no longer gives the variants of
+several preverbs that analysis cannot read. On another sample of 60 such compounds,
+with data 0.6.0, the forms without any reading go from 4,820 of 329,087 to 1,061 of
+325,188, all of them of one verb, προσεπιρρέω.
+
 `morpheus_generate()` accepts an explicit-length Greek Beta Code lemma. It
 applies the generation-index canonicalisation rules (initial `!`, hyphens,
 quantity marks, and diaeresis marks are removed), preserves duplicate
@@ -401,7 +409,9 @@ A compound also returns the variants of its preverbs, each with its flags.
 ὕββαλε: `apocope`, `poetic`), ἐς for εἰς (`short-eis`), ξυν- for συν-
 (`sigma-to-ci`), ἐνι- for ἐν-, ποτι- and προτι- for προσ-, πεδα- for μετα-,
 παραι-, ὑπαι-, ὑπειρ-, and the augment before the preverb in the augmented
-indicative (ἠνάβληντο, ἠφίει: `preverb-augment`). Three more come with them:
+indicative (ἠνάβληντο, ἠφίει: `preverb-augment`). Since native release 0.11.0, they also have
+the elided ἀμφ- before a vowel, the usual spelling before the augment (ἀμφέβαλε beside
+ἀμφιέβαλε: `elided-preverb`). Three more come with them:
 
 - the apocope of ἀνά, κατά and παρά before the consonants where the table has
   no spelling for it (`preverb2.c`; Smyth 75 D): ἀνστάντες, κάτθεσαν, παρθέμενοι;
@@ -429,7 +439,11 @@ A variant returns only the forms its flags change, with every reading of each
 (ξυνέβαλλον, first singular and third plural), and only those that the
 table spells so. In a compound of several preverbs, ἐς, ξυν-, ποτι- and the
 like may stand anywhere (ξυνεπέθετο), while the variants that depend on what
-follows are those of the last preverb, and no preverb is kept whole.
+follows are those of the last preverb, and no preverb is kept whole. The preverbs
+must also be ones that analysis finds in the word: the table has some variants at the
+beginning of a word only. So the augment stands before a second preverb for ἀνά
+(προσηνέβαλλον), and not for the others: παραλαμβάνω has ἐπαρελάμβανον, but
+προπαραλαμβάνω has no προεπαρελάμβανον.
 `MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS` leaves all the variants out, even
 from an exhaustive request. A paradigm for a reader wants it: some of the cuts
 meet no text but to be misread (ἀνδρῶν as ἀναδράω).
@@ -446,8 +460,9 @@ mirror the data or are left for later:
 
 - **Preverb variants.** Two kinds that depend on the following sounds are
   not generated: the dissimilated ἀμπ- (ἀμπέχω) and the elided forms that
-  the table lists for ἀμφί, ἀντί, περί and πρός (ἀμφ-, ἀντ-, περ-, προτ-),
-  which the engine would also produce before a consonant. In a compound of
+  the table lists for ἀντί, περί and πρός (ἀντ-, περ-, προτ-) where the engine would
+  keep the vowel, as before an ο (ἀντιοχεύομαι). Nor is the elided ἀμφ- with an augment
+  before it (ἠμφεγνόει, of ἀμφιγνοέω). In a compound of
   several preverbs, an outer one is neither cut nor unaspirated.
 - **Stems derived with their own preverb.** Analysis ignores the preverb of
   a stem derived from a `:de:` line (`:de:mel ew_denom mp pb:e)pi/` under

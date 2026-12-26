@@ -689,13 +689,16 @@ read_variants(morpheus_compound_table *table)
 			variant = 1;
 		}
 		/*
-		 * Dissimilation (a)mp-) and the elided forms of a)mfi/, a)nti/,
-		 * peri/ and pro/s depend on the sounds that follow, which analysis
-		 * checks and the engine does not: before a consonant they give forms
-		 * analysis rejects (a)/mfballe, a)mpi/balle).
+		 * Dissimilation (a)mp-) and the elided forms of a)nti/, peri/ and
+		 * pro/s depend on the sounds that follow, which analysis checks and
+		 * the engine does not: before a consonant they give forms analysis
+		 * rejects (a)mpi/balle). The elided a)mfi/ is the usual one before an
+		 * augment (a)mfe/bale), and variant_form() checks what follows.
 		 */
 		if (!variant || strstr(flags,"dissimilation") ||
-		    strstr(flags,"elide_preverb"))
+		    (strstr(flags,"elide_preverb") &&
+		     (strcmp(flags,"elide_preverb") || field_lengths[1] != 6 ||
+		      memcmp(fields[1],"a)mfi/",6))))
 			continue;
 		for (preverb = 0; preverb < table->preverb_count; preverb++) {
 			preverb_variants *list = table->variants + preverb;

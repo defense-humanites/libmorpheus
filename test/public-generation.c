@@ -369,6 +369,36 @@ static void flagged_surfaces(morpheus_context *context, const char *lemma,
   (void)flagged_records(context,lemma,0,flag,prefix,flagged,all_prefixed,NULL);
 }
 
+/*
+ * The spellings of a preverb that analysis reads: the elided a)mfi/ before a
+ * vowel alone, and, after another preverb, those that the table of raw
+ * preverbs has without a breathing (hn for a)na/, not e)par for para/).
+ */
+static void check_inner_preverbs(morpheus_context *context)
+{
+  size_t flagged;
+  int prefixed;
+
+  assert(default_records(context,"a)mfi/-lu/w","a)mfe/lue"));
+  assert(default_records(context,"a)mfi/-lu/w","a)mfie/lue"));
+  assert(!default_records(context,"a)mfi/-lu/w","a)/mflue"));
+  flagged_surfaces(context,"a)mfi/-lu/w",
+                   MORPHEUS_MORPH_FLAG_ELIDED_PREVERB,"a)mfe",&flagged,
+                   &prefixed);
+  assert(flagged && prefixed);
+  assert(default_records(context,"su/n,a)mfi/-lu/w","sunamfe/lue"));
+
+  assert(default_records(context,"paralu/w","e)pare/lue"));
+  assert(default_records(context,"su/n-paralu/w","sumpare/lue"));
+  assert(default_records(context,"su/n-paralu/w","cumpare/lue"));
+  assert(!default_records(context,"su/n-paralu/w","sunepare/lue"));
+  assert(default_records(context,"para/-a)nalu/w","parane/lue"));
+  assert(default_records(context,"para/-a)nalu/w","parhne/lue"));
+  /* After parai, the engine cuts the vowel of the next preverb. */
+  assert(default_records(context,"paralu/w","parai/lue"));
+  assert(!default_records(context,"para/-a)nalu/w","paraine/lue"));
+}
+
 /* Whether surface is generated as a first singular and as a third plural. */
 static void homograph_readings(morpheus_context *context, const char *lemma,
                                const char *surface, int *first_singular,
@@ -680,7 +710,9 @@ int main(int argc, char **argv)
                                &result)==MORPHEUS_OK);
       for(i=0;i!=morpheus_generation_result_count(result);i++) {
         assert(morpheus_generation_result_get(result,i,&item)==MORPHEUS_OK);
+        /* Nor do the noun and the adjective of its derivation. */
         if(item.part_of_speech!=MORPHEUS_PART_OF_SPEECH_ADJECTIVE) {
+          assert(item.part_of_speech==MORPHEUS_PART_OF_SPEECH_VERB);
           verb_forms++;
           continue;
         }
@@ -691,6 +723,11 @@ int main(int argc, char **argv)
       morpheus_generation_result_free(result);
       result=NULL;
     }
+    /* A noun that no derivation gives keeps its forms beside a verb's. */
+    assert(default_records(context,"homonym","lo/gos"));
+    assert(default_records(context,"homonym","lu/ei"));
+    assert(!default_records(context,"homonym","lo/gtos"));
+    check_inner_preverbs(context);
     assert(morpheus_generate(context,(const uint8_t *)"a)/bolos",8,NULL,
                              &result)==MORPHEUS_OK);
     assert(morpheus_generation_result_count(result));

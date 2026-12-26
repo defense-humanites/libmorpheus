@@ -17,6 +17,7 @@
 #include "../morphlib/numovable.proto.h"
 #include "../morphlib/preverb2.proto.h"
 #include "../morphlib/preverb3.proto.h"
+#include "../morphlib/setlang.proto.h"
 #include "../greeklib/addaccent.proto.h"
 #include "../greeklib/getbreath.proto.h"
 #include "../greeklib/getsyll.proto.h"
@@ -692,6 +693,59 @@ spelled_as_variant(const char *prefixes, const char *surface, int anywhere)
 }
 
 /*
+ * Whether analysis finds the preverbs of a form in its spelling: whether some
+ * beginning of it is these preverbs, and no others (is_preverb()). The engine
+ * spells a variant wherever the preverb stands, and the table of raw preverbs
+ * has some at the beginning of a word only, with their breathing (e)par for
+ * para/ with an augment, u(b for u(po/): sunepare/bainon, diu/bballe. It also
+ * cuts the vowel of the next preverb after parai (sumparaina/liske).
+ */
+static int
+preverbs_read(gk_word *form, const char *preverbs)
+{
+	char letters[MAXWORDSIZE];
+	char raw[MAXWORDSIZE];
+	char names[MAXWORDSIZE];
+	const char *cursor;
+	size_t length = 0;
+	size_t cut;
+
+	for (cursor = workword_of(form); *cursor && length + 1 < sizeof letters;
+	     cursor++)
+		if ((*cursor >= 'a' && *cursor <= 'z') || Is_breath(*cursor))
+			letters[length++] = *cursor;
+	for (cut = 1; cut < length; cut++) {
+		gk_string found = { 0 };
+
+		memcpy(raw,letters,cut);
+		raw[cut] = 0;
+		if (is_preverb(raw,names,&found) && !strcmp(names,preverbs))
+			return 1;
+	}
+	return 0;
+}
+
+/*
+ * Whether a form with an elided a)mfi/ is one that analysis reads: the engine
+ * also cuts the vowel before a consonant (a)/mfballe).
+ */
+static int
+elided_form(gk_word *form)
+{
+	const char *surface = workword_of(form);
+	char letters[MAXWORDSIZE];
+	const char *preverb;
+	size_t length = 0;
+
+	for (; *surface && length + 1 < sizeof letters; surface++)
+		if (*surface >= 'a' && *surface <= 'z')
+			letters[length++] = *surface;
+	letters[length] = 0;
+	preverb = strstr(letters,"amf");
+	return preverb && Is_vowel(preverb[3]);
+}
+
+/*
  * Whether analysis reads the cut preverb of a form (CombPbStemG() in
  * preverb2.c): not kaf- before a consonant (kaffronw=, for katafronw=), nor
  * an- or ap- after a preverb in -s (prosaplu/w, for prosapolu/w).
@@ -788,8 +842,12 @@ variant_form(const morpheus_preverb_variant *variant, const char *preverbs,
 	    !spelled_as_variant(variant->prefixes,workword_of(form),
 	                        several_preverbs))
 		return 0;
+	if (variant->prefixes && several_preverbs && !preverbs_read(form,preverbs))
+		return 0;
 	if (strstr(variant->keys,NU_MOVABLE_KEYS))
 		return nu_movable_form(form);
+	if (strstr(variant->keys,"elide_preverb") && !elided_form(form))
+		return 0;
 	if (strstr(variant->keys,"apocope") &&
 	    (!read_when_cut(form,preverbs) ||
 	     (!exhaustive && !usual_when_cut(form,preverbs))))
@@ -942,6 +1000,10 @@ append_field(char *text, size_t length, size_t size, unsigned long value)
  * reading (unaugmented lu=on, an imperfect, beside the participle lu=on).
  * A word without mood or case has its kind instead: w(/s is an adverb of its
  * own and the conjunction w(s with an accent.
+ *
+ * The hyphen that ends a stem in some sources does not count in Latin, where
+ * a form comes once: the result leaves it out, so that ne_quam and ne_-quam
+ * are one form.
  */
 static void
 form_reading(const gk_word *form, char *reading, size_t size)
@@ -955,9 +1017,14 @@ form_reading(const gk_word *form, char *reading, size_t size)
 		mood_of(info) || case_of(info) ? 0ul
 		                               : (unsigned long)stemtype_of(form)
 	};
-	size_t length = append_text(reading,0,size,workword_of(form));
+	const char *letter;
+	size_t length = 0;
 	size_t field;
 
+	for (letter = workword_of(form); *letter && length + 1 < size; letter++)
+		if (*letter != '-' || cur_lang() != LATIN)
+			reading[length++] = *letter;
+	reading[length] = 0;
 	for (field = 0; field != sizeof fields / sizeof *fields; field++)
 		length = append_field(reading,length,size,fields[field]);
 }
@@ -1445,23 +1512,59 @@ has_key(const char *keys, const char *token)
 }
 
 /*
- * An adjective record of the os_on or os_h_on class that a verb's
- * derivation lists: the verbal adjective in -to/s (:aj:fert os_on reg_conj
- * under fe/rw, :aj:krht os_on a_stem under kera/nnumi), and in the Alpheios
- * data two others (q-nhsim under qnh/skw, gna^f under kna/ptw). Analysis
- * never gives their forms to the verb: it reads ferto/s as a lemma of its
- * own, suffix-accented, which the index holds apart, and this record would
- * only add a recessive fe/rtos. The verbal adjective in -te/os is a
- * verb_adj2 record, the verb's as analysis reads it, and stays. A
- * suffix-accented record of the class would stay too; the data have none
- * under a verb.
+ * Whether keys name a derivation (a_stem, anw, izw...). In a noun or an
+ * adjective, only the lines of a verb's derivation do. Returns 0 when out of
+ * memory.
  */
 static int
-verbal_adjective_in_tos(const morpheus_gener_record_view *record)
+names_derivation(const char *keys, int *named)
 {
-	return record->kind == MORPHEUS_GENER_RECORD_ADJECTIVE &&
-	       (has_key(record->keys,"os_on") || has_key(record->keys,"os_h_on")) &&
-	       !has_key(record->keys,"suff_acc");
+	gk_string constraints = { 0 };
+	gk_word *word;
+	char *local = record_keys(keys,NULL,NULL);
+
+	*named = 0;
+	word = local ? CreatGkword(1) : NULL;
+	if (!word) {
+		free(local);
+		return 0;
+	}
+	ScanAsciiKeys(local,word,&constraints,NULL);
+	*named = derivtype_of(&constraints) != 0;
+	FreeGkword(word);
+	free(local);
+	return 1;
+}
+
+/*
+ * Whether a noun or adjective record of a verb is one that analysis never
+ * gives to the verb (*apart). Its derivation lists some:
+ * - the verbal adjective in -to/s (:aj:fert os_on reg_conj under fe/rw,
+ *   :aj:krht os_on a_stem under kera/nnumi), and in the Alpheios data two
+ *   others of its class (q-nhsim under qnh/skw, gna^f under kna/ptw). Analysis
+ *   reads ferto/s as a lemma of its own, suffix-accented, which the index
+ *   holds apart, and this record would only add a recessive fe/rtos;
+ * - other nouns and adjectives (blh s_tos under ba/llw, dra^n hs_es under
+ *   drai/nw, qhm wn_on under ti/qhmi, la^bht verb_adj1 under lamba/nw), which
+ *   the analysis index has among the verbs, where only verb forms are looked
+ *   for: analysis reads them under a lemma of their own, or not at all.
+ * The verbal adjective in -te/os is a verb_adj2 record, the verb's as analysis
+ * reads it, and stays. A suffix-accented record would stay too; the data have
+ * no other under a verb. Returns 0 when out of memory.
+ */
+static int
+nominal_of_verb(const morpheus_gener_record_view *record, int *apart)
+{
+	*apart = 0;
+	if ((record->kind != MORPHEUS_GENER_RECORD_ADJECTIVE &&
+	     record->kind != MORPHEUS_GENER_RECORD_NOUN) ||
+	    has_key(record->keys,"suff_acc") || has_key(record->keys,"verb_adj2"))
+		return 1;
+	if (has_key(record->keys,"os_on") || has_key(record->keys,"os_h_on")) {
+		*apart = record->kind == MORPHEUS_GENER_RECORD_ADJECTIVE;
+		return 1;
+	}
+	return names_derivation(record->keys,apart);
 }
 
 /* Whether a record is a clitic, which the clitic pass accents. */
@@ -1616,8 +1719,14 @@ generate_key(const generation_pass *pass, const char *key)
 			if (!pass->exhaustive &&
 			    has_key(record.keys,MORPHEUS_GENER_OTHER_RULE))
 				continue;
-			if (verbs && verbal_adjective_in_tos(&record))
-				continue;
+			if (verbs) {
+				int apart;
+
+				if (!nominal_of_verb(&record,&apart))
+					return MORPHEUS_GENERATION_NO_MEMORY;
+				if (apart)
+					continue;
+			}
 			if (find_record_preverb(record.keys,&own)) {
 				int belongs;
 
@@ -1749,6 +1858,7 @@ compound_variants(generation_pass *pass, const char *preverbs,
 			if (!last &&
 			    (strstr(keys,"apocope") || strstr(keys,"doubled_cons") ||
 			     strstr(keys,"prevb_augment") ||
+			     strstr(keys,"elide_preverb") ||
 			     strstr(keys,"unasp_preverb")))
 				continue;
 			if (pass->several_preverbs && strstr(keys,"raw_preverb"))

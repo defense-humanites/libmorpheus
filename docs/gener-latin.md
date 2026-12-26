@@ -192,7 +192,9 @@ the same features. The 1,747 others are all known:
 | 39 | 7 others | A name with a point (`L.junius`), or a spelling that analysis gives to a commoner word (*Dites*). |
 
 These figures are those of data 0.5.0, but for the choice of *reverto*. The names with a point,
-and 62 of the names without a form, have been corrected since.
+and 62 of the names without a form, have been corrected since. Native release 0.11.0 gives
+about 2 % fewer records: a compound no longer repeats a form of its own records that the data
+write with a hyphen at the end of the stem.
 
 185 names have no form: their class has no table of endings, or they are those
 that the published list of compounds gives to no verb.

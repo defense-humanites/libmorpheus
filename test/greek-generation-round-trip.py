@@ -38,6 +38,7 @@ GIVEN = {
     'katati/qhmi': 'kate/qhka ka/tqesan',
     'parati/qhmi': 'pare/qhke parqe/menoi',
     'kataba/llw': 'kate/balon ka/bbale',
+    'a)mfiba/llw': 'a)mfe/bale a)mfie/bale',
     'sunti/qhmi': 'sune/qesan cune/qento cu/nqesan',
     'sunepiti/qhmi': 'sunepe/qeto cunepe/qeto',
     'a)fikne/omai': 'a)fi/keto a)pi/keto',
