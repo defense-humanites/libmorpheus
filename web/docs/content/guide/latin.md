@@ -177,12 +177,12 @@ The examples below go on from one or the other, with `latin` open. Close it at t
 
 ## How Latin is written
 
-- ***u* and *v*, *i* and *j*.** The stem library writes `v` and `j`, and the analyzer reads most words in both spellings: *uirtus* has the lemma `virtus`, and *iam* the lemma `jam`. A few words need their *v*: *uua* has no analysis, and *siue* gives only *si*. If your text has the *v*, keep it. When you search for a lemma, spell it with *v* and *j*; `Iuppiter` is an exception.
+- ***u* and *v*, *i* and *j*.** The stem library writes `v` and `j`, and the analyzer reads most words in both spellings: *uirtus* has the lemma `virtus`, and *iam* the lemma `jam`. If your text has the *v*, keep it: a few words need it, as *sive*, since *siue* gives only *si*. When you search for a lemma, spell it with *v* and *j*; `Iuppiter` is an exception.
 - **Quantities.** Give the forms without macrons or breves: *virtūs* has no analysis. The results mark the long vowels with `_`.
 - **Diaereses.** Give the forms without them: *poëta* and *aër* have no analysis, and *poeta* and *aer* do.
 - **Capitals.** A word with a capital is also read as the same word in lowercase, unless [the option](/guide/analysis-options#capitals) requires the capital. It keeps its readings as a name: *Iam* gives `Ia` and `jam`. A proper noun needs its capital: *roma* is not found.
-- **Words all in capitals.** They are read in the same way, with *V* for both letters: *VIRTVS* is *virtus*, and *EVACVATVR* is *evacuatur*.
-- **Punctuation.** A comma, a question mark, a square bracket, or a straight quotation mark around the word does no harm: *nostra?* is *nostra*. Remove parentheses, single quotation marks, and the marks that are not ASCII, such as “ ” or an em dash: the word has no analysis with them.
+- **Words all in capitals.** They are read in the same way, with *V* or *U* for both letters: *VIRTVS* and *UIRTUS* are *virtus*, and *EVACVATVR* is *evacuatur*.
+- **Punctuation.** A comma, a question mark, a square bracket, or a straight quotation mark around the word does no harm: *nostra?* is *nostra*. Remove parentheses, single quotation marks, and the marks that are not ASCII, such as “ ” or an em dash: the word has no analysis with them. A single quotation mark is accepted at its beginning alone.
 - **[Enclitics](/guide/glossary#enclitic).** The analyzer removes *-que*, *-ne*, and the like: it analyzes *virumque* as *virum*. No field names the enclitic: to find it, compare the form with the workword, without its `_` and `^`.
 - **Ligatures.** Write `ae` and `oe`: *sæpe* has no analysis. [The function below](#clean-a-text) undoes them, with the macrons and the diaereses.
 - **Hyphens.** A lemma with a hyphen is a compound that the engine made up: *divisa* is under `divido`, and also under `dis-video`. Prefer the others, when there are any.

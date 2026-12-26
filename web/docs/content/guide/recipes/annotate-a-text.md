@@ -23,7 +23,7 @@ from functools import cache
 from pathlib import Path
 
 from greek_conversion import convert
-from libmorpheus import Option
+from libmorpheus import AnalysisOption
 
 WORD = re.compile(r"\w+[’᾽᾿']?")
 COLUMNS = [
@@ -37,7 +37,7 @@ def readings(word):
     form = convert(word, "greek", "beta-code")
     analyses = greek.analyze(form)
     if not analyses:
-        analyses = greek.analyze(form, Option.IGNORE_ACCENTS)
+        analyses = greek.analyze(form, AnalysisOption.IGNORE_ACCENTS)
     likely = [a for a in analyses if "-" not in a.lemma] or analyses
     rows = dict.fromkeys(
         (
@@ -84,7 +84,7 @@ print(*lines[:4], *lines[13:18], sep="\n")
 ```js [node]
 import { readFile, writeFile } from "node:fs/promises";
 import { convert } from "@humanities/greek-conversion";
-import { MorpheusOption } from "@libmorpheus/node";
+import { MorpheusAnalysisOption } from "@libmorpheus/node";
 
 const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 const COLUMNS = [
@@ -96,7 +96,10 @@ async function read(word) {
   const form = convert(word, "greek", "beta-code");
   let analyses = await greek.analyze(form);
   if (analyses.length === 0) {
-    analyses = await greek.analyze(form, MorpheusOption.IgnoreAccents);
+    analyses = await greek.analyze(
+      form,
+      MorpheusAnalysisOption.IgnoreAccents,
+    );
   }
   const likely = analyses.filter((a) => !a.lemma.includes("-"));
   const rows = (likely.length > 0 ? likely : analyses).map((a) => [

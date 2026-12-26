@@ -16,7 +16,7 @@ import re
 import unicodedata
 
 from greek_conversion import convert
-from libmorpheus import Option
+from libmorpheus import AnalysisOption
 
 WORD = re.compile(r"\w+[’᾽᾿']?")
 
@@ -25,7 +25,7 @@ def lemmas(word):
     form = convert(word, "greek", "beta-code")
     analyses = greek.analyze(form)
     if not analyses:
-        analyses = greek.analyze(form, Option.IGNORE_ACCENTS)
+        analyses = greek.analyze(form, AnalysisOption.IGNORE_ACCENTS)
     return {a.lemma for a in analyses}
 
 
@@ -59,7 +59,7 @@ for query in "φέρω", "λέγω", "φερω":
 
 ```js [node]
 import { convert } from "@humanities/greek-conversion";
-import { MorpheusOption } from "@libmorpheus/node";
+import { MorpheusAnalysisOption } from "@libmorpheus/node";
 
 const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 
@@ -67,7 +67,10 @@ async function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
   let analyses = await greek.analyze(form);
   if (analyses.length === 0) {
-    analyses = await greek.analyze(form, MorpheusOption.IgnoreAccents);
+    analyses = await greek.analyze(
+      form,
+      MorpheusAnalysisOption.IgnoreAccents,
+    );
   }
   return new Set(analyses.map((a) => a.lemma));
 }
@@ -285,7 +288,7 @@ This way finds less. It looks for the form as it is by itself, and so misses Φ�
 - remove the **diaeresis** on both sides, which editions and the stem library do not write alike;
 - put a word at the head of a sentence in **lowercase**.
 
-The forms of ἀμφι- before the augment are missing too: ἀμφεκάλυψε is not among the forms of ἀμφικαλύπτω ([Known limits](/guide/generation#known-limits)). No table has elisions or crases: analyze the words that end in an apostrophe, and those that you suspect.
+No table has elisions or crases: analyze the words that end in an apostrophe, and those that you suspect.
 
 ### A name and its homographs
 

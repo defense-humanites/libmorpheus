@@ -16,16 +16,16 @@ Each native release has an archive for three platforms, with its SHA-256 digest 
 
 | Platform | Archive |
 | --- | --- |
-| Linux x86-64, glibc | `libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz` |
-| Linux aarch64, glibc | `libmorpheus-0.10.0-Linux-aarch64-glibc.tar.gz` |
-| macOS arm64, from 11.0 | `libmorpheus-0.10.0-macOS-arm64.tar.gz` |
+| Linux x86-64, glibc | `libmorpheus-0.11.0-Linux-x86_64-glibc.tar.gz` |
+| Linux aarch64, glibc | `libmorpheus-0.11.0-Linux-aarch64-glibc.tar.gz` |
+| macOS arm64, from 11.0 | `libmorpheus-0.11.0-macOS-arm64.tar.gz` |
 
-Take them from the [releases](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.10.0), and extract one into `morpheus-native`, the directory that the examples use:
+Take them from the [releases](https://github.com/defense-humanites/libmorpheus/releases/tag/v0.11.0), and extract one into `morpheus-native`, the directory that the examples use:
 
 ```sh
 release=https://github.com/defense-humanites/libmorpheus/releases/download
-archive=libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz
-curl -LO "$release/v0.10.0/$archive" -LO "$release/v0.10.0/$archive.sha256"
+archive=libmorpheus-0.11.0-Linux-x86_64-glibc.tar.gz
+curl -LO "$release/v0.11.0/$archive" -LO "$release/v0.11.0/$archive.sha256"
 sha256sum --check "$archive.sha256"
 mkdir morpheus-native
 tar -xzf "$archive" --strip-components=1 -C morpheus-native
@@ -45,7 +45,7 @@ For another platform, or to change the code, [build from source](/c/building).
 
 ## The data
 
-The library has no data. This command writes a [stem library](/guide/stem-data) for Greek to `morpheus-data`. It needs Node.js, Bun, or [Deno](/packages/data); the `libmorpheus-data` command of the [Python package](/packages/python) does nearly the same, without the generation index, and with [fewer corrections](/guide/stem-data#corrections) in its version 0.8.0:
+The library has no data. This command writes a [stem library](/guide/stem-data) for Greek to `morpheus-data`. It needs Node.js, Bun, or [Deno](/packages/data); the `libmorpheus-data` command of the [Python package](/packages/python) does nearly the same, without the generation index:
 
 ```sh
 npx @libmorpheus/data --dataset alpheios --with-gener \

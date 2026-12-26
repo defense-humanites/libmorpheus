@@ -11,41 +11,57 @@ A new version may correct an analysis, and so change your results without an err
 
 ## Go to a new version
 
-**A minor version may change your results, and a patch version is not meant to**. From 0.8.0, for example, go to 0.8.1 as soon as it is out, and to 0.9.0 when you can compare your results.:in[python node wasm]{ These commands install the last patch of a minor version.}:in[python node]{ Then acquire the native library that the package declares:}:in[c]{ Extract the archive in a new directory:}
+**A minor version may change your results, and a patch version is not meant to**. From 0.9.0, for example, go to 0.9.1 as soon as it is out, and to 0.10.0 when you can compare your results.:in[python node wasm]{ These commands install the last patch of a minor version.}:in[python node]{ Then acquire the native library that the package declares:}:in[c]{ Extract the archive in a new directory:}
 
 ```sh [python]
-pip install --upgrade "libmorpheus~=0.8.0"
-libmorpheus-native --output morpheus-native-0.10.0
+pip install --upgrade "libmorpheus~=0.9.0"
+libmorpheus-native --output morpheus-native-0.11.0
 ```
 
 ```sh [node]
-npm install @libmorpheus/node@0.8
-npx libmorpheus-native --output morpheus-native-0.10.0
+npm install @libmorpheus/node@0.9
+npx libmorpheus-native --output morpheus-native-0.11.0
 ```
 
 ```sh [wasm]
-npm install @libmorpheus/wasm@0.7
+npm install @libmorpheus/wasm@0.8
 ```
 
 ```sh [c]
 # As in Getting started, with the archive of the new release
-mkdir morpheus-native-0.10.0
-tar -xzf libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz \
-  --strip-components=1 -C morpheus-native-0.10.0
+mkdir morpheus-native-0.11.0
+tar -xzf libmorpheus-0.11.0-Linux-x86_64-glibc.tar.gz \
+  --strip-components=1 -C morpheus-native-0.11.0
 ```
 
 ::: for node wasm
-npm writes `^0.8.0`, for example, in `package.json`. Before 1.0.0, this stands for the patches of 0.8 alone, which `npm update` then installs: you need no option to stay clear of 0.9.0.
+npm writes `^0.9.0`, for example, in `package.json`. Before 1.0.0, this stands for the patches of 0.9 alone, which `npm update` then installs: you need no option to stay clear of 0.10.0.
 :::
 
 - **The library.**:in[python node]{ Upgrading the package, even to a patch, does not replace it, and the package loads an older one without complaint, as long as its [ABI](/reference/versions#what-a-binding-declares) is the same: you would keep the former analyses. The command never writes over a directory, so give it a new one, and change the path in your program.}:in[wasm]{ It is compiled in the package, and changes with it: there is nothing else to acquire. Copy the module again where you serve it.}:in[c]{ A program linked to the shared library works with the new one without being compiled again, as long as the ABI is the same. But one linked with `-rpath`, as [Install and link](/c/install-and-link#with-pkg-config) does, looks in the directory that it was given: put the new library there, in place of the old one, or link the program again.}
-- **The data.** Those that you have still work, but if you acquired them before 0.9.0, **acquire them again** to have their [corrections](/guide/stem-data#corrections), in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have. [Data 0.6.0](#the-data-of-libmorpheus-data-0-6-0) has more of them.
+- **The data.** Those that you have still work, but **acquire them again** to have the [corrections](/guide/stem-data#corrections) of [data 0.6.0](#the-data-of-libmorpheus-data-0-6-0), in another new directory. `MORPHEUS-DATA.json`, beside them, gives the revision and the corrections that you have.
 
 **To obtain the same results again**, for a publication or a test, keep the exact versions, patches included:in[python]{: `pip freeze` lists them for a `requirements.txt`}:in[node wasm]{: `package-lock.json` has them, and `npm ci` installs them}, with [the receipts](/guide/publish-your-results) of the library and of the data.
 
+## From 0.10.0 to 0.11.0
+
+Native 0.11.0 comes with Python 0.9.0, Node.js 0.9.0, and WebAssembly 0.8.0.:in[python node]{ The commands of the package now acquire [the data of 0.6.0](#the-data-of-libmorpheus-data-0-6-0): take them with the library.} The speed is the same, but for Greek words without a breathing when the accents are ignored, which take about a quarter more time. The results change in these cases:
+
+- **Greek without accents.** When you [ignore the accents](/guide/analysis-options#accents), a word without its breathing is read with both: `*aqhnai`, `*ellas`, and `rhtwr` had no analysis, and `en` was not ἐν. The short words have more lemmas than before.
+- **Latin spellings.** *u* is read for *v* in more words (*ceruical*, *uua*), and *ex-* for *exs-* (*exultate*). `'rosa`, after a quotation mark, is *rosa*. *comedit* is read, under `con-edo#1` and `con-edo#2`, and *conedit*, which no text of [our corpora](/guide/coverage) has, no longer is.
+- **Rare Greek compounds** are read: those of three preverbs, or with a preverb cut short.
+- **The scansion** of *pariete*, *parietibus* tries their *i* as a consonant, as in *abiete*: two more verses of the *Aeneid* are sure.
+- **The flags are more complete.** Of 147,068 forms of the Greek corpora, 3,960 change, nearly all by a flag, a region, or the text of the stem: only 4 gain or lose a reading. A reading that unites several entries of the data now has the flags that are true in all its dialects, whatever the order of the entries. If you filter by a flag, read [what the flags do not say](/reference/morphology-flags#limits).
+- **The regions** of a form, such as `laconia`, are given: the field was always empty.
+- **Generation** gives the compounds of ἀμφί their elided forms, ἀμφέβαλε beside ἀμφιέβαλε, and no longer gives what analysis does not read: compounds of several preverbs, as προεπαρελάμβανον, and the nouns and adjectives that were under a verb. In Latin, most of the repeated forms are gone, with their flag `has-preverb`: do not use this flag to find the compounds.
+
+**A stem library without `stemsrc/vbs.cmp.ml`**, the list of compound verbs, is refused when it is opened. The data that the commands acquire have it.:in[wasm]{ If you choose the files that you load, add this one to [the others](/wasm/module-and-data#the-files).}
+
+:in[python]{**The options of an analysis** are the members of `AnalysisOption`. The former name, `Option`, still works, but an earlier version of the package cannot load the options that this one pickles.}:in[node wasm]{**The options of an analysis** are the members of `MorpheusAnalysisOption`. The former name, `MorpheusOption`, still works.}:in[wasm]{ `analyzeCompat()` is deprecated: use `analyze()`.}:in[c]{**[The compatibility API](/c/cruncher)** and the program `cruncher` are deprecated, and do not change: they stay in all the versions of ABI 2.}
+
 ## The data of `@libmorpheus/data` 0.6.0
 
-This version of the data tool changes no code: the packages and the library stay the same. To have its [corrections](/guide/stem-data#corrections), acquire the data again:
+To have the [corrections](/guide/stem-data#corrections) of this version, acquire the data again. They work with native 0.10.0 too.:in[python]{ `libmorpheus-data` makes the same ones from version 0.9.0 of the package, but does not prepare the index of generation, as this command does:}:in[node]{ `npx libmorpheus-data` does the same from version 0.9.0 of the package:}
 
 ```sh
 npx @libmorpheus/data@0.6.0 --dataset alpheios --with-gener \
@@ -63,7 +79,7 @@ npx @libmorpheus/data@0.6.0 --dataset perseids --languages lat \
 - **Some lemmas change their name**: *revertit* is under `reverto`, and no longer `revorto`, and 37 Greek names without a right breathing are corrected or taken out. `iso/domos` is now `i)so/domos`, and `*euripi/dhs` gives way to `*eu)ripi/dhs`. If you store lemmas, [compare them](#compare-your-results).
 - **Generation** gives Σάτυρος, Καῖσαρ, and *Cyclops* their singular, which was missing, and no longer the forms of λιπάω that came from a wrong dialect.
 
-Keep the data and the index of the same version together.:in[python node]{ The commands of the Python and Node.js packages 0.8.0 still acquire the former data, those of 0.5.0.}:in[python]{ The option `--gener-index` refuses the new index: acquire both with the command above.} The subset `runtime` no longer has `Greek/stemsrc/lemlist`, which the library does not read: take the whole data if you read this file yourself.
+Keep the data and the index of the same version together.:in[python]{ The option `--gener-index` of the package 0.9.0 takes the index of data 0.6.0 alone, and that of 0.8.0 the index of 0.5.0.} The subset `runtime` no longer has `Greek/stemsrc/lemlist`, which the library does not read: take the whole data if you read this file yourself.
 
 ## From 0.9.1 to 0.10.0
 

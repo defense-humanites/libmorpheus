@@ -35,7 +35,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
   --output ./morpheus-data
 ```
 
-:in[python]{Open it in place of `morpheus-data`: `greek = library.context("greek-data", Language.GREEK)`. On a computer without Node.js, the Python command can install an index prepared elsewhere, with `--gener-index`. For the Python package 0.8.0, prepare it with `npx @libmorpheus/data@0.5.0`: it refuses that of a later version. }A context reads the index at its first generation, then keeps it. Without it, generation fails, and analysis works.
+:in[python]{Open it in place of `morpheus-data`: `greek = library.context("greek-data", Language.GREEK)`. On a computer without Node.js, the Python command can install an index prepared elsewhere, with `--gener-index`. For the Python package 0.9.0, prepare it with `npx @libmorpheus/data@0.6.0`: it refuses that of another version. }A context reads the index at its first generation, then keeps it. Without it, generation fails, and analysis works.
 
 **Latin** has an index of its own, `Latin/gener.index`, which the same option prepares from the data of Perseids.:in[node wasm c]{ If you acquired them as [Latin](/guide/latin#acquire-the-latin-data) does, `latin-data` already has it.}
 
@@ -349,7 +349,7 @@ No request returns what analysis only tolerates in a text: a crasis, an iota ads
 
 ## All that analysis recognizes
 
-Analysis reads more than generation gives by default, since a text has chosen the form for it. :n[exhaustive / exhaustive / exhaustive / MORPHEUS_GENERATION_EXHAUSTIVE] asks for all that analysis recognizes of a Greek lemma by a preverb, a stem, and an ending, but for [one kind of compound forms](#known-limits). It adds:
+Analysis reads more than generation gives by default, since a text has chosen the form for it. :n[exhaustive / exhaustive / exhaustive / MORPHEUS_GENERATION_EXHAUSTIVE] asks for all that analysis recognizes of a Greek lemma by a preverb, a stem, and an ending, but for [a few compound forms](#known-limits). It adds:
 
 - the forms of **mixed dialects**, whose parts name dialects with nothing in common;
 - those of a rule that may be another verb's: νομίξω beside νομίσω, after στηρίξω;
@@ -452,10 +452,10 @@ The default gives the first three. The last joins a stem that the data give to e
 
 ## Known limits
 
-Of the words of the Perseus treebank (AGDT 2.1) whose lemma generation knows, 98.7 % are among the forms that it gives that lemma by default, and 98.8 % with an exhaustive request. Most of the others are another word for the data, as εἶπον, which is no form of λέγω, or a crasis, as κἀγώ. In the other direction, 99.9 % of the forms of 1,500 lemmas, and 97.6 % of those of 120 compounds, analyze back to their lemma with the same tense and mood.
+The figures of this section were measured with version 0.9.0. Of the words of the Perseus treebank (AGDT 2.1) whose lemma generation knows, 98.7 % are among the forms that it gives that lemma by default, and 98.8 % with an exhaustive request. Most of the others are another word for the data, as εἶπον, which is no form of λέγω, or a crasis, as κἀγώ. In the other direction, 99.9 % of the forms of 1,500 lemmas, and 97.6 % of those of 120 compounds, analyze back to their lemma with the same tense and mood.
 
 In Latin, generation gives every reading that analysis gives the words of seven annotated corpora, but for 7 of 233,718, and analysis reads back 99.97 % of the 5.4 million forms of the lexicon.
 
-**The forms of ἀμφι- elided before the augment are never given**, even by an exhaustive request: ἀμφικαλύπτω gives ἀμφιεκάλυψε, and not ἀμφεκάλυψε, which Homer has and analysis reads. [Compound verbs](/guide/compound-verbs#variants-of-the-preverb) has the other cases.
+**A few variants of a preverb are never given**, even by an exhaustive request, though analysis reads them: ἠμφεγνόει, of ἀμφιγνοέω, with an augment before the elided ἀμφ-, or the ἀμπ- of ἀμπέχω. [Compound verbs](/guide/compound-verbs#variants-of-the-preverb) has the other cases.
 
 The verbal adjective in -τός is a lemma of its own, and is not among the forms of its verb. The contract of generation describes every case, for [Greek](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#greek-lemma-generation) and for [Latin](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#latin-lemma-generation), and the measurements, for [Greek](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#measures) and for [Latin](https://github.com/defense-humanites/libmorpheus/blob/main/docs/gener-latin.md#measures), say how these figures were obtained.

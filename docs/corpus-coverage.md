@@ -3,7 +3,7 @@
 # Coverage of annotated corpora
 
 `tools/measure-corpus-coverage.py` counts the words of four public treebanks
-that the analyzer leaves without analysis. The [report](qualification/corpus-coverage-0.9.0.json)
+that the analyzer leaves without analysis. The [report](qualification/corpus-coverage-0.11.0.json)
 gives the counts for each work, with the digests of the library and of the
 data, and the [Coverage](https://libmorpheus.humanites.fr/guide/coverage) page
 of the site presents them. This document gives the rules of the measure.
@@ -88,7 +88,7 @@ The annotations play no part in this measure.
 
 `tools/measure-lemma-recall.py` takes the same options, reads the same words
 by the same rules, and looks for the lemma that the annotators chose among
-those of the analyses. Its [report](qualification/lemma-recall-0.9.0.json)
+those of the analyses. Its [report](qualification/lemma-recall-0.11.0.json)
 gives, for each group and each corpus:
 
 - `found`: the lemma is among those proposed;

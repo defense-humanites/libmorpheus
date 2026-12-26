@@ -31,8 +31,8 @@ deno add jsr:@libmorpheus/wasm     # Deno
 ```sh [c]
 # Linux x86-64; the releases page has the other archives
 release=https://github.com/defense-humanites/libmorpheus/releases/download
-archive=libmorpheus-0.10.0-Linux-x86_64-glibc.tar.gz
-curl -LO "$release/v0.10.0/$archive" -LO "$release/v0.10.0/$archive.sha256"
+archive=libmorpheus-0.11.0-Linux-x86_64-glibc.tar.gz
+curl -LO "$release/v0.11.0/$archive" -LO "$release/v0.11.0/$archive.sha256"
 sha256sum --check "$archive.sha256"
 mkdir morpheus-native
 tar -xzf "$archive" --strip-components=1 -C morpheus-native
@@ -91,7 +91,7 @@ The command writes `morpheus-data`. `--with-gener` adds the index that [generati
 :::
 
 ::: for c
-The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js, Bun, or [Deno](/packages/data) where you prepare the data; your program does not. The `libmorpheus-data` command of the [Python package](/packages/python) does nearly the same without them: it does not prepare the index, and its version 0.8.0 makes [fewer corrections](/guide/stem-data#corrections).
+The command writes `morpheus-data`, and `--with-gener` adds the index that [generation](/guide/generation) needs. The tool comes from npm, and needs Node.js, Bun, or [Deno](/packages/data) where you prepare the data; your program does not. The `libmorpheus-data` command of the [Python package](/packages/python) does nearly the same without them, but does not prepare the index.
 :::
 
 Latin has data of its own, which [Latin](/guide/latin) acquires. [Stem data](/guide/stem-data) describes both.

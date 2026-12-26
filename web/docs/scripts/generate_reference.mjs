@@ -147,7 +147,7 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
 :::
 
 ::: for wasm
-\`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusOption\`, and [\`@libmorpheus/wasm/names\`](/wasm/module-and-data#names-for-the-codes) the constants for the values of an analysis, with their names. Without it, write the codes below.
+\`@libmorpheus/wasm\` exports \`MorpheusLanguage\`, \`MorpheusStatus\`, and \`MorpheusAnalysisOption\`, and [\`@libmorpheus/wasm/names\`](/wasm/module-and-data#names-for-the-codes) the constants for the values of an analysis, with their names. Without it, write the codes below.
 :::
 `);
   for (const group of GROUPS) {
@@ -165,10 +165,10 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
     }\n\n</div>\n`);
   }
 
-  const options = ["Options", "OPTION", "Option", "MorpheusOption"];
+  const options = ["Options", "OPTION", "AnalysisOption", "MorpheusAnalysisOption"];
   const effects = {
     STRICT_CASE: "Requires the capitalization given",
-    IGNORE_ACCENTS: "Ignores the accents, and tries another breathing when the form is not found",
+    IGNORE_ACCENTS: "Ignores the accents, reads a word without a breathing with both, and tries the other breathing when the form is not found",
     VERBS_ONLY: "Returns only the analyses of verbs",
     NO_CRASIS: "Does not undo crasis",
     QUICK: "Stops at the first dictionary class that answers",
@@ -327,7 +327,7 @@ An analysis and a generated form carry flags that say how the form is made: its 
 
 :n[morph_flags / morphFlags / morphFlags / morph_flags] gives them by name in Python and Node.js. In WebAssembly, in C, and in the raw records, it is a set of bits on ${values.get("MORPHEUS_MORPH_FLAG_CAPACITY")} bytes: flag *n* is bit \`1 << (n % 8)\` of byte \`n / 8\`. [Reading an analysis](/guide/reading-an-analysis#flags) shows how to test one in each language.
 
-The examples are forms that the analysis flags so, with their lemmas. A dash means that this documentation has none to give: most of these flags come from the engine, and were on no analysis made with the published data. The data, not the library, decide which stems carry a flag such as \`late\` or \`rare\`.
+[The limits of the flags](#limits) are below the table. The examples are forms that the analysis flags so, with their lemmas. A dash means that this documentation has none to give: most of these flags come from the engine, and were on no analysis made with the published data. The data, not the library, decide which stems carry a flag such as \`late\` or \`rare\`.
 
 | Flag | Index | Meaning | Example |
 | --- | ---: | --- | --- |
@@ -339,6 +339,25 @@ The constant of a flag is its name in capitals after \`MORPHEUS_MORPH_FLAG\`: \`
         .map(([name, , key]) => `\`${name}\` is \`…_${key}\``).join(", and ")
     }.
 :::
+
+## What the flags do not say {#limits}
+
+The flags are clues from the data, and from the way in which the engine found the form. They do not describe it in full.
+
+**An absent flag denies nothing.** When several entries of a lemma give the same form with the same features, analysis makes one reading of them. The ordinary form, without a dialect, stands alone, and the flags of the others are left out. Otherwise, the reading keeps a flag if it is true in each of its dialects.
+
+**Look at all the readings of a form.** εἶπον has readings with \`has-augment\`, and others with \`unaugmented\`.
+
+| Flag | Limit |
+| --- | --- |
+| \`has-augment\`, \`unaugmented\` | A past indicative may have neither, when the data give the form with its augment: ᾔει, ἐπέθεσαν. A few rare readings have both. |
+| \`reduplication\` | πεφίληκα has it, and λέλυκα, whose stem is in the data, does not. Generation does not give it to the perfects. Some aorists have it: ἤγαγον. Find the perfects by their tense. |
+| \`has-preverb\` | Many Latin compounds have it on none of their generated forms: do not use it to find them. |
+| \`raw-preverb\`, \`elided-preverb\` | Generation gives them to few Greek forms, and analysis to many more. ἀμφέβαλε has the second in both. |
+| \`apocope\`, \`dissimilation\`, \`unaspirated-preverb\` | The data lack them for 57 entries. |
+| \`enclitic\` | The data give it to νῦν, by mistake. |
+
+[The contract of the library](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#what-the-flags-do-not-say) has the rules in full. A correction of the data or of the engine often changes a flag: compare them apart when you [upgrade](/guide/upgrading#compare-your-results).
 `,
   );
 
