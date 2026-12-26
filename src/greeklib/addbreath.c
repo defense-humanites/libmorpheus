@@ -34,7 +34,7 @@ void addbreath(char *w, int c)
  */
 		case 'w':
 		case 'h':
-			if( *(w+1) == 'u') {
+			if( *(w+1) == 'u' && *(w+2) != DIAERESIS ) {
 				w +=2;
 			} else {
 				w++;
