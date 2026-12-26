@@ -50,4 +50,23 @@ an unchanged runtime.
 
 ## Publication record
 
-Pending.
+- Tag: `wasm-v0.8.0`, created by the maintainer on 2026-12-26 on
+  `b44d010104ad1375f1a1e6091fcba28107758b7e`, the commit of `v0.11.0`.
+- Tagged qualification: [Linux CI](https://github.com/defense-humanites/libmorpheus/actions/runs/51969345993)
+  and [WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/51969345996),
+  both passed at their first attempt.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51969345989).
+  - npm accepted the version, with tarball integrity
+    `sha512-QOkDOBTLKka3fmHg6qF2bHsk9Zj46ISkcQFF0/id3rPMzvYfVeDkUHVoPbsU359Em7F0cVnNqBa4HKueONHrPg==`.
+  - The [`wasm-v0.8.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/wasm-v0.8.0)
+    carries the module files.
+- Module digests (`SHA256SUMS`):
+  `9ab218c00ee40f2f08b0356da1bbc3561ed6efada80a9107eb876e43967ab095`
+  (`morpheus.mjs`),
+  `09d265732e387853631864141762650cafdb735dc33d8a4d12580cd7ce3c4284`
+  (`morpheus.wasm`). The npm package holds the same two files.
+- npm check, under Node.js 22: `@libmorpheus/wasm@0.8.0` installed from npm reports
+  WebAssembly 0.8.0 and native 0.11.0, and gives the counts of
+  [release-0.11.0.md](release-0.11.0.md#publication-record).
+- JSR end-to-end check: to be done by the maintainer, from
+  `@libmorpheus/wasm@0.8.0` as JSR serves it, and recorded here.

@@ -60,4 +60,27 @@ As for 0.8.0, but for the first step:
 
 ## Publication record
 
-Not yet published.
+- Tag: `node-v0.9.0`, created by the maintainer on 2026-12-26 on
+  `01f6c1abfb47883c149f5ebefbc4c5b8d8786c3d`, the merge of this decision.
+- Platform qualification: the [run of 0.11.0](https://github.com/defense-humanites/libmorpheus/actions/runs/51966269817), on
+  `b44d0101`. The [run of the tag](https://github.com/defense-humanites/libmorpheus/actions/runs/51972350350) built nothing.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51972350462).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51972350437).
+- Tarball integrities on npm:
+
+  | Package | Integrity |
+  | --- | --- |
+  | `@libmorpheus/node` | `sha512-4I6Z/adXWCxXXW4nQjxtxFWmoDgovmrROEUcuaks/m4hf+SAzUOA0UztDHS26+HcfT590rYq4+s3OpvsBlAezg==` |
+  | `node-darwin-arm64` | `sha512-96/naajllRSwGKd7F0bf5q8Zn27xM4mKS05Cg0qcpo3a3v/5dDNSd9qa9v5Qjv519HvH7TackZYFk5HbDYLm9g==` |
+  | `node-linux-arm64-gnu` | `sha512-M75NP93cZ2DZpe2roMHYpj+aRATo4cyiCV/umngWCJCH6fixC70xY7HOm7wfQkfVEl8iecqvffFygRZOeJFO7Q==` |
+  | `node-linux-x64-gnu` | `sha512-Ss0eVAVfCP0jvoKXnTRAaFZRSzVOf4ggODE52klotxmYkn15D987xyNEDJ/7Yc4Gfc38RhwPeJWHevFdvTPkMA==` |
+- GitHub release: [`node-v0.9.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/node-v0.9.0),
+  published at 16:17 UTC with the four tarballs npm serves and `SHA256SUMS`.
+  The repository's latest release stays `v0.11.0`.
+- Published npm smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51974069185).
+- Check from npm, under Node.js 22: `@libmorpheus/node@0.9.0` installs the Linux
+  x86-64 addon and `@libmorpheus/data` 0.6.0. `libmorpheus-setup` acquires the `v0.11.0`
+  archive, and both datasets with their indexes (`daaeecf5…`, `d3c6a63f…`). Over them,
+  δίδωμι, καταβάλλω, λύω, ἵημι and ἀμφιβάλλω generate the counts of
+  [release-0.11.0.md](release-0.11.0.md#publication-record), and `*aqhnai`, `ceruical` and
+  *revertit* are read as the notes say.

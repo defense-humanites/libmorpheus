@@ -60,4 +60,22 @@ As for 0.8.0:
 
 ## Publication record
 
-Not yet published.
+- Tag: `python-v0.9.0`, created by the maintainer on 2026-12-26 on
+  `01f6c1abfb47883c149f5ebefbc4c5b8d8786c3d`, the merge of this decision.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51972331497),
+  with Python 3.11, 3.14 and 3.15.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/51972331496).
+  `libmorpheus` 0.9.0 is on PyPI.
+
+  | File | SHA-256 |
+  | --- | --- |
+  | `libmorpheus-0.9.0-py3-none-any.whl` | `db81f09f377b788fc1b26fac5921fb52d19f9b6cba4d83016945c0e18e16de67` |
+  | `libmorpheus-0.9.0.tar.gz` | `938be36274d6cd262f7141fe0dc8b56ed418769c9d0b161261df99a90b7d8838` |
+- GitHub release: [`python-v0.9.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/python-v0.9.0),
+  published at 16:15 UTC with the two distributions PyPI serves and
+  `SHA256SUMS`.
+- Published PyPI smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51973895823).
+- Check from PyPI under CPython 3.13: the wheel installed in an empty environment
+  reports binding 0.9.0, and `libmorpheus-setup` acquires the `v0.11.0` archive and the
+  Alpheios data. Over the data of the check from npm, it gives the same counts
+  ([release-node-0.9.0.md](release-node-0.9.0.md#publication-record)).

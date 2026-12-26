@@ -66,8 +66,8 @@ corpora that the project measures with, and the lemmas those of their readings:
   65,536. The exhaustive request, whose largest result is 61,233 in both versions,
   changes in the same way.
 - **Latin paradigms.** 3,407,614 records instead of 3,480,684. No spelling is lost,
-  but for the compounds of *edo*, now in *com-*. A compound no longer has the flag
-  `has-preverb` on every form: 844 compounds of the whole index have it on none
+  but for the compounds of *edo*, now in *com-*. More compounds have the flag
+  `has-preverb` on none of their forms: 844 in the whole index
   ([gener-latin.md](gener-latin.md)).
 
 A program that filters by a flag should read [what the flags do not
@@ -150,4 +150,28 @@ release.
 
 ## Publication record
 
-Pending.
+The tag was created by the maintainer on 2026-12-26 on `b44d0101`, the merge of
+this preparation. Its platform run built nothing: it took the packages of
+[run 51966269817](https://github.com/defense-humanites/libmorpheus/actions/runs/51966269817), dispatched on the same commit before the tag.
+[Linux CI](https://github.com/defense-humanites/libmorpheus/actions/runs/51967901700) and [WebAssembly](https://github.com/defense-humanites/libmorpheus/actions/runs/51967901659) passed at their first attempt.
+[The platform run](https://github.com/defense-humanites/libmorpheus/actions/runs/51967901675) published at its second: the first stopped waiting for
+Linux CI after ten minutes, and the job `thread-sanitizer` took eleven.
+
+| Asset | SHA-256 |
+|---|---|
+| `libmorpheus-0.11.0-Linux-x86_64-glibc.tar.gz` | `c0760515816409d82a068ea7557f081dbcf0a818125bc2c1f80c75d6e11fdf09` |
+| `libmorpheus-0.11.0-Linux-aarch64-glibc.tar.gz` | `e6eff3d11b5371e7d2b128f3533b3cd9655321f7d18ade3851f45b01f7037294` |
+| `libmorpheus-0.11.0-macOS-arm64.tar.gz` | `9e567eaf0bd4392aa1c7ecbe48c83f2b04f0a4f63faf3eb90d2efc43ea9c08ec` |
+| `benchmark-0.11.0.json` | `8d19ce0f99969b13d2e65335b1478ea4dace2c2770a8937e150700b8ced48c58` |
+
+After publication, the three archives were downloaded and checked against their
+sidecars; none holds linguistic data. The library of the Linux x86-64 one is, byte for
+byte, the one that the comparisons above were made with. Over the data of
+`@libmorpheus/data` 0.6.0, δίδωμι generates 3,322 records, καταβάλλω 6,673, λύω 2,233,
+ἵημι 2,900, and ἀμφιβάλλω 4,072; an exhaustive request gives 3,816, 11,723, 2,305, 2,941,
+and 8,491. The aarch64 and macOS archives were inspected, not run.
+
+WebAssembly binding 0.8.0 was tagged afterwards on the same commit
+([`release-wasm-0.8.0.md`](release-wasm-0.8.0.md)), then Python and Node.js 0.9.0
+on `01f6c1ab` ([`release-python-0.9.0.md`](release-python-0.9.0.md),
+[`release-node-0.9.0.md`](release-node-0.9.0.md)).
