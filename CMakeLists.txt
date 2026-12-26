@@ -1339,7 +1339,12 @@ if(BUILD_TESTING)
           "${PROJECT_SOURCE_DIR}/test/latin-analysis-data-corrections.py"
           "$<TARGET_FILE:morpheus>"
           "${PROJECT_SOURCE_DIR}"
+          "${CMAKE_CURRENT_BINARY_DIR}/test-gener-latin-corpus/first.mgi"
           "${CMAKE_CURRENT_BINARY_DIR}/test-latin-analysis-data-corrections"
+      )
+      set_tests_properties(
+        latin_analysis_data_corrections PROPERTIES
+        FIXTURES_REQUIRED latin_generation_index
       )
     endif()
   endif()

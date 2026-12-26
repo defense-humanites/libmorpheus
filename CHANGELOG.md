@@ -21,7 +21,8 @@ the corpus.
 - From `@libmorpheus/data` 0.7.0, and the next version of the Python package, *comedit* and the
   other forms of the verb are read under *comedo*, and no longer `con-edo#1` (#295). *exedo*,
   *ambedo*, and *interfundo* also have their names, where a part of their forms had one with a
-  hyphen.
+  hyphen. Generation changes too: it gives the forms of `comedo`, and no longer knows
+  `con-edo#1` or `ex-edo#1`.
 - The same data have a short *e* in *abiete*, *ariete*, *pariete*, and the other cases of these
   nouns, but for their nominative (`latin-short-cases`, #327). *aries* is masculine. The Latin
   generation index changes with them.

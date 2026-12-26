@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """The Latin corrections of the analysis data, read by the engine.
 
-Usage: latin-analysis-data-corrections.py LIBRARY SOURCE_DIR WORK_DIR
+Usage: latin-analysis-data-corrections.py LIBRARY SOURCE_DIR GENER_INDEX WORK_DIR
 
 The Python package corrects the Perseids Latin data in this repository as it
 does at acquisition, and the engine reads them: each class that had no table of
@@ -15,7 +15,7 @@ from pathlib import Path
 import shutil
 import sys
 
-library_path, source, work = sys.argv[1], *map(Path, sys.argv[2:])
+library_path, source, gener_index, work = sys.argv[1], *map(Path, sys.argv[2:])
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(source / 'bindings/python/src'))
 import libmorpheus as m  # noqa: E402
@@ -58,6 +58,7 @@ WORDS = {
     'compounds, reverto': ('reverto', ('revertit', 'reverti')),
     'compounds, comedo': ('comedo', ('comedit', 'comedunt', 'comederunt', 'comesse')),
     'compounds, exedo': ('exedo', ('exesa', 'exederunt')),
+    'compounds, ambedo': ('ambedo', ('ambesa',)),
     # Entries that analysis never found, or found under another headword.
     'hs_ou, Antagoras': ('Antagoras', ('Antagoras', 'Antagorae', 'Antagoram')),
     'hs_ou, Athyras': ('Athyras', ('Athyras', 'Athyrae')),
@@ -123,7 +124,7 @@ assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-clas
 
 shutil.rmtree(work, ignore_errors=True)
 for name, tree in (('published', files), ('corrected', corrected)):
-    for path, content in tree.items():
+    for path, content in {**tree, 'Latin/gener.index': gener_index.read_bytes()}.items():
         if path.startswith('Latin/'):
             (work / name / path).parent.mkdir(parents=True, exist_ok=True)
             (work / name / path).write_bytes(content)
@@ -166,6 +167,11 @@ with m.Library(library_path) as library:
                                     ('arietem', 'aries', 'masculine')):
             genders = {reading.genders for reading in after.analyze(form) if reading.lemma == lemma}
             check(genders == {(gender,)}, f'{form} of {lemma} is {genders}')
+        # Generation reads the same list. The name of adedo would also go to adest.
+        generated = {form.surface.replace('^', '').replace('_', '') for form in after.generate('comedo')}
+        check({'comedit', 'comesse', 'comederunt'} <= generated and not before.generate('comedo'), 'comedo does not generate its forms')
+        check(not after.generate('con-edo#1') and {form.lemma for form in after.generate('exedo')} == {'exedo'}, 'the former names are still there')
+        check('adsum' in lemmas(after, 'adest') and 'adedo' not in lemmas(after, 'adest'), 'adest is a form of adedo')
         # The vowel of the nominative is long, and that of the other cases is short.
         for form, stems in (('abies', {'abie_s'}), ('abiete', {'abiete'}), ('aries', {'arie_s'}),
                             ('arietibus', {'arietibus'}), ('parietem', {'parietem'})):

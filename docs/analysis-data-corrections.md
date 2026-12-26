@@ -606,9 +606,15 @@ words of the coverage corpora, 32 change a lemma, `con-edo#1` for *comedo*. 25 o
 the one that the annotators chose; the 7 others are *comes*, "companion", which already had
 this second reading.
 
+Generation reads the same list, and changes with it. `comedo` gave nothing, and gives 429 records;
+those of *exedo* and *ambedo* are all under these names, and no longer half under `exedo#1`;
+*interfundo* no longer has 409 of its forms twice. `con-edo#1` and `ex-edo#1`, the names that
+analysis gave, give nothing any more: ask for `comedo` and `exedo`.
+
 *adedo*, *obedo*, and *subedo* have the same error, and keep it: their name would also go to
 *adest*, *obesse*, and *subesse*, which are forms of *adsum*, *obsum*, and *subsum*. With its
-hyphen, `ad-edo#1` is easy to leave out.
+hyphen, `ad-edo#1` is easy to leave out. `inter-edo interest`, `in-calo incalanto`, and
+`pro-calo procalare` also lack a number, and stay: they name a verb by one of its forms.
 
 ## The three corrections together
 
@@ -711,14 +717,17 @@ others, `s_tis`: its own, `es_eLtis`, is made for *quies*, *quietis*, and has a 
 the endings themselves. It is masculine.
 
 **Evidence.** Lewis and Short, and Gaffiot, give *ăbĭēs, ĕtis* and *părĭēs, ĕtis*. For *aries*,
-the first quotes *āriĕtis* from Ennius and *āriĕtes* from Accius. In the *Aeneid*, the
+the source (`<itype>i^e_tis</itype>`) and Lewis and Short, from whom it comes, print a long *e*, but
+the dictionary quotes *āriĕtis* from Ennius and *āriĕtes* from Accius: the correction rests on the
+verse, not on the source. In the *Aeneid*, the
 *Metamorphoses*, and Lucan, as Pedecerto scans them, the *e* is light in the 10 forms of the other
 cases, and the last syllable of the 15 nominatives is heavy.
 
 **Effect.** Alone, *abiete* and *pariete* are scanned with four short vowels. In the three poems,
-four more syllables are right, all in Lucan, and no verse is scanned otherwise. *arietem* is
-masculine. No lemma changes. *aries* gains the forms *arietium* and *arietīs* that the two others
-have, and loses the Greek accusative *arieta*.
+four more syllables are right, all in Lucan, where the nominative *aries* now has its long
+vowel, and no verse is scanned otherwise. *arietem* is masculine. No lemma changes. With the class
+`s_tis`, *aries* gains *arietium* and *arietīs*, as the two others have them, which no source gives,
+and loses the Greek accusative *arieta*.
 
 ## What was left as it is
 
