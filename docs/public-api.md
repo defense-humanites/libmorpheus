@@ -602,9 +602,10 @@ bit `1 << (n % 8)`. The bridge translates each selected historical flag into
 this representation; raw engine bytes and sparse historical flag numbers are
 not returned.
 
-An analysis and a generated record carry the same flags for the same form:
-those of the word together with those of its preverb, stem and ending. Only
-`mixed-dialects` is proper to [generation](#greek-lemma-generation). Stem
+An analysis and a generated record have the flags of the word together with those of
+its preverb, stem and ending. For the same form, they are nearly always the same: see
+[the limits](#what-the-flags-do-not-say) below. Only `mixed-dialects` is proper to
+[generation](#greek-lemma-generation). Stem
 flags such as the irregular comparative and superlative markers therefore set
 the generated record's degree as they set the analysis's.
 
@@ -613,6 +614,36 @@ returns either the public byte vector (`analyzeRaw()` and `generateRaw()`) or
 stable names (`analyze()` and `generate()`); the Python binding returns the
 byte vector from `analyze_raw()` and `generate_raw()` and the names from
 `analyze()` and `generate()`, and `has_morph_flag()` accepts either.
+
+### What the flags do not say
+
+The flags are clues from the data and from the way in which the engine found the form.
+They are not a full description of it. This holds from native release 0.11.0, with data
+0.6.0.
+
+**An absent flag denies nothing.** When several entries of the data give the same form,
+analysis makes one reading of them, with the dialects of all. This reading has a flag when,
+for each of its dialects, one of these entries has it. What is true of one dialect only is
+left out, though generation, which gives each entry its record, has it there.
+
+**A flag that is present may come from one entry only**, when several are of the same
+dialects: *primus* is `irregular-superlative`, and a superlative, for one of its two
+entries. `unaugmented` is the exception: all the entries must agree.
+
+| Flag or field | Limit |
+| --- | --- |
+| `has-augment`, `unaugmented` | A few rare readings have both, such as `h)/noicen` in Ionic: 140 of the 257,979 readings of the forms of the Greek treebanks. |
+| `reduplication` | Analysis gives it to the perfects that it derives from the present, such as πεφίληκα, and not to those whose stem is in the data, such as λέλυκα. Generation never gives it to a perfect. Use the tense to find them. |
+| `poetic` | A preverb in apocope makes a form poetic (`ka/tqane`), unless `MORPHEUS_OPTION_DIALECT_HOMERIC` alone is asked for: it is ordinary there. |
+| `unaspirated-preverb` | In a compound of ὑπό or ὑπέρ, it may be of the preverb before them: `katupe/reisi`. |
+| `apocope`, `dissimilation`, `unaspirated-preverb` | Data 0.6.0 leave them out of the analysis of 57 entries, since earlier engines gave them to other words too (#289). |
+| `enclitic`, and any flag of an entry | An error of the data stays: νῦν is `enclitic`. |
+| `stem`, `crasis` | One text for all the entries of the reading: the longest stem, and the first crasis in alphabetical order. It may not be the only one possible. |
+| `geographic_region` | A reading has a region only when all its entries have one. Nearly all are `laconia`, from endings in the data. |
+
+The flags do not depend on the order of the entries. The stem, the crasis, and the region
+might, for entries that also differ by `late`, `poetic`, or another mark of usage. No entry
+of the data is known to do so.
 
 ## Fixed-capacity text
 
