@@ -8,6 +8,10 @@ description: "The historical program of Morpheus, kept as a client of the librar
 
 `cruncher` was the program of Morpheus, which read forms and printed their analyses. It is kept for the scripts that use it, and for comparison with other versions of Morpheus. A new program should use the structured results.
 
+::: warning Deprecated since 0.11.0
+`cruncher`, `<morpheus/compat.h>`, and `analyzeCompat()` in WebAssembly stay in all the versions of ABI 2. They will not be in ABI 3, which has no date. [Coming from another Morpheus](#coming-from-another-morpheus) tells how to replace them.
+:::
+
 ## cruncher
 
 It reads one form on each line of its standard input. The environment variable `MORPHLIB` gives the stem library:
@@ -100,6 +104,8 @@ corresponds to these fields:
 | `homeric ionic`, after the first tab | `dialect` |
 | `unaugmented`, after the second | `morph_flags` |
 | `aor2`, after the third | The classes of the stem and of the endings: no field |
+
+The record has the preverb, the augment, the stem, the suffix, and the ending of the form, but not the traits of each of them, which `-d`, `-i`, and `-p` write.
 
 Two habits of `cruncher` are for you to take up:
 

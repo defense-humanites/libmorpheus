@@ -565,6 +565,9 @@ integrity check for distributed data.
 
 ## Historical compatibility API
 
+Deprecated since 0.11.0: this API and `cruncher` stay in all the versions of ABI 2, and
+will not be in ABI 3, which has no date.
+
 `<morpheus/compat.h>` exists for `cruncher` behavior and migration testing:
 [cruncher and the compatibility API](https://libmorpheus.humanites.fr/c/cruncher) describes it. Its formatter flags
 retain their historical octal layout, and the implementation remains on the MPL side

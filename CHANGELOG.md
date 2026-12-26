@@ -81,6 +81,16 @@ the corpus.
   and so are faster and have its corrections of dialects and paradigms. C ABI 2 and
   `@libmorpheus/data` 0.5.0 do not change.
 
+### Deprecated
+
+- **The historical text interface is deprecated**: `<morpheus/compat.h>`, with its six
+  functions, `cruncher`, and `analyzeCompat()` with `MorpheusCompatFlag` in WebAssembly.
+  Nothing changes in this version. They stay in all those of ABI 2, and will not be in
+  ABI 3, which has no date. Use `morpheus_analyze()`, or `analyze()`: [Coming from another
+  Morpheus](https://libmorpheus.humanites.fr/c/cruncher#coming-from-another-morpheus)
+  tells which field has each part of the text. Two things have no field: the classes, and
+  the traits of each part of a form, which `cruncher` writes with `-d`, `-i` and `-p`.
+
 ### Fixed
 
 - Greek compounds that had no reading are found (#296, #305): those of three preverbs,

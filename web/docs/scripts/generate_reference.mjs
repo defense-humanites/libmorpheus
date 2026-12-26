@@ -502,6 +502,6 @@ ${
     compat.indexOf("typedef struct morpheus_compat_output"),
     compat.lastIndexOf("#ifdef __cplusplus"),
   ).replace(/MORPHEUS_API /g, "").trim();
-  out.push(`## Compatibility API\n\n\`<morpheus/compat.h>\` gives the text output of the historical \`cruncher\`, as [cruncher and the compatibility API](/c/cruncher) explains.\n\n\`\`\`c\n${declarations}\n\`\`\``);
+  out.push(`## Compatibility API\n\n\`<morpheus/compat.h>\` gives the text output of the historical \`cruncher\`, as [cruncher and the compatibility API](/c/cruncher) explains. It is deprecated since 0.11.0.\n\n\`\`\`c\n${declarations}\n\`\`\``);
   return `${out.join("\n")}\n`;
 }
