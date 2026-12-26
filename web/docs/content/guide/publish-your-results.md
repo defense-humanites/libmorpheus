@@ -13,7 +13,7 @@ An analysis is a proposal, and a count made from proposals needs a check. This p
 
 | Question | Answer | Where |
 | --- | --- | --- |
-| How many words have no analysis? | 0.5 % in Greek, 1.2 % in Latin, and far more in late texts | [Coverage](/guide/coverage) |
+| How many words have no analysis? | 0.5 % in Greek, 1.1 % in Latin, and far more in late texts | [Coverage](/guide/coverage) |
 | Is the right lemma among those proposed? | For 97 % of the words in Greek, 94 % in Latin, at least | [Coverage](/guide/coverage#the-right-lemma) |
 | Which one is it, when there are several? | The library does not say | [Annotate a text](/guide/recipes/annotate-a-text#choose-a-lemma) |
 | Is the right case, tense, or person among them? | Not measured | |
@@ -33,22 +33,22 @@ If you use the grammar, do the same for it: a genitive or an aorist that you cou
 
 Give the versions, the data with their revision and their corrections, the options, and what you did with several readings. The receipts beside the library and the data have the first ones:
 
-> The texts were analyzed with libmorpheus 0.10.0 and the Alpheios stem library (revision 4632415, with the corrections of @libmorpheus/data 0.6.0). Greek was converted to Beta Code with greek-conversion 1.0.0. A form without analysis was analyzed again without its accents. Lemmas with a hyphen were left out when a form had others. Of the 48,210 words, 312 had no analysis. When a word had several lemmas, […]. On a sample of 400 words drawn at random, […].
+> The texts were analyzed with libmorpheus 0.11.0 and the Alpheios stem library (revision 4632415, with the corrections of @libmorpheus/data 0.6.0). Greek was converted to Beta Code with greek-conversion 1.0.0. A form without analysis was analyzed again without its accents. Lemmas with a hyphen were left out when a form had others. Of the 48,210 words, 312 had no analysis. When a word had several lemmas, […]. On a sample of 400 words drawn at random, […].
 
-The figures and the sample here are examples: put yours.:in[python]{ The command of the Python package 0.8.0 makes the corrections of `@libmorpheus/data` 0.5.0: name this version if you used it.}:in[node]{ The commands of the Node.js package 0.8.0 are those of `@libmorpheus/data` 0.5.0: name this version if you used them.} If you generated forms, add the digest of the index, which `MORPHEUS-DATA.json` gives, and the filters and options of the request.
+The figures and the sample here are examples: put yours.:in[python]{ The command of the Python package 0.9.0 makes the corrections of `@libmorpheus/data` 0.6.0, and that of 0.8.0 those of 0.5.0: name the version that you used.}:in[node]{ The commands of the Node.js package 0.9.0 are those of `@libmorpheus/data` 0.6.0, and those of 0.8.0 are of 0.5.0: name the version that you used.} If you generated forms, add the digest of the index, which `MORPHEUS-DATA.json` gives, and the filters and options of the request.
 
 ## Cite
 
 **The software.** Give the version that you used:
 
-> Boquet, Antoine. *libmorpheus*. Version 0.10.0, 2026. https://github.com/defense-humanites/libmorpheus.
+> Boquet, Antoine. *libmorpheus*. Version 0.11.0, 2026. https://github.com/defense-humanites/libmorpheus.
 
 ```bibtex
 @software{libmorpheus,
   author  = {Boquet, Antoine},
   title   = {libmorpheus},
-  version = {0.10.0},
-  date    = {2026-12-22},
+  version = {0.11.0},
+  date    = {2026-12-26},
   url     = {https://github.com/defense-humanites/libmorpheus},
 }
 ```

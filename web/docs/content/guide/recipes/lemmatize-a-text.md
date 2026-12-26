@@ -16,7 +16,7 @@ import re
 import unicodedata
 
 from greek_conversion import convert
-from libmorpheus import Option
+from libmorpheus import AnalysisOption
 
 WORD = re.compile(r"\w+[’᾽᾿']?")
 
@@ -25,7 +25,7 @@ def lemmas(word):
     form = convert(word, "greek", "beta-code")
     analyses = greek.analyze(form)
     if not analyses:
-        analyses = greek.analyze(form, Option.IGNORE_ACCENTS)
+        analyses = greek.analyze(form, AnalysisOption.IGNORE_ACCENTS)
     # A lemma once, without the number that tells homographs apart
     found = dict.fromkeys(a.lemma.rstrip("0123456789#") for a in analyses)
     return [convert(lemma, "beta-code", "greek") for lemma in found]
@@ -46,7 +46,7 @@ for word in WORD.findall(text):
 
 ```js [node]
 import { convert } from "@humanities/greek-conversion";
-import { MorpheusOption } from "@libmorpheus/node";
+import { MorpheusAnalysisOption } from "@libmorpheus/node";
 
 const WORD = /[\p{L}\p{M}]+[’᾽᾿']?/gu;
 
@@ -54,7 +54,10 @@ async function lemmas(word) {
   const form = convert(word, "greek", "beta-code");
   let analyses = await greek.analyze(form);
   if (analyses.length === 0) {
-    analyses = await greek.analyze(form, MorpheusOption.IgnoreAccents);
+    analyses = await greek.analyze(
+      form,
+      MorpheusAnalysisOption.IgnoreAccents,
+    );
   }
   // A lemma once, without the number that tells homographs apart
   const found = analyses.map((a) => a.lemma.replace(/#?\d+$/, ""));

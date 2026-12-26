@@ -9,7 +9,7 @@ keywords: "recall, unknown words, unrecognized, missing, vocabulary, accuracy, c
 
 Over 1.2 million words of Greek, from Homer to the fifteenth century, the analyzer leaves five words in a thousand without analysis; over 270,000 words of Latin, eleven. This page gives the figures by genre and by work, and says what the missing words are.
 
-They were measured with the native library 0.9.0, its default options, and the stem libraries that `@libmorpheus/data` 0.5.0 acquires, [with their corrections](/guide/stem-data#corrections): Alpheios for Greek, Perseids for Latin. [Another measure](#the-right-lemma) says how often the right lemma is among those proposed.
+They were measured with the native library 0.11.0, its default options, and the stem libraries that `@libmorpheus/data` 0.6.0 acquires, [with their corrections](/guide/stem-data#corrections): Alpheios for Greek, Perseids for Latin. [Another measure](#the-right-lemma) says how often the right lemma is among those proposed.
 
 ## By genre
 
@@ -28,23 +28,23 @@ They were measured with the native library 0.9.0, its default options, and the s
 
 | Latin | Words | Without analysis | Of which capitalized |
 | --- | ---: | ---: | ---: |
-| Classical prose | 116,382 | 0.51 % | 31 % |
+| Classical prose | 116,382 | 0.49 % | 32 % |
 | Verse | 15,959 | 0.56 % | 39 % |
-| Vulgate | 110,230 | 1.20 % | 43 % |
-| Late prose | 29,458 | 3.77 % | 42 % |
-| All | 272,029 | 1.15 % | 40 % |
+| Vulgate | 110,230 | 1.17 % | 45 % |
+| Late prose | 29,458 | 3.73 % | 42 % |
+| All | 272,029 | 1.12 % | 41 % |
 
 Every occurrence counts: a word without analysis that comes ten times is ten words. The last column gives the share of these words that begin with a capital, most of them names. Sappho stands apart, because [her dialect](#what-is-missing) explains her figure; 1,592 other words of her fragments, damaged for the most part, were not counted.
 
 ## What is missing
 
-**Names, first of all.** They are half of the Greek words without analysis, Genesis aside. Genesis has a thousand more, mostly Hebrew names that its edition prints without accents or breathings: Αδαμ has no analysis, and Ἀδάμ has one.
+**Names, first of all.** They are half of the Greek words without analysis, Genesis aside. Genesis has a thousand more, mostly Hebrew names that its edition prints without accents or breathings: Αδαμ has no analysis, and Ἀδάμ has one. [Ignoring the accents](/guide/analysis-options#accents) finds Αδαμ too.
 
 **Common Latin words.** The vocabulary of Latin is smaller than that of Greek, and lacks words that a reader meets early: *nux*, *sal*, *acetum*, *macer*, *salto*. Petronius and Palladius, who write about food and farming, show it. The months must have their capital: *Februario* is found, and *februario* is not.
 
 **Greek and Latin that are not those of the dictionaries.** The chronicle of Sphrantzes has the words of the fifteenth century, such as κάστρον and νὰ. Egeria writes *ymni* for *hymni* and *michi* for *mihi*. In the *Thesmophoriazusae*, Aristophanes makes a Scythian speak broken Greek.
 
-**Accents and breathings that are not those of Attic.** Sappho's Aeolic draws the accent back, as in ἔγω and πόλυ, and has no rough breathing: ὔδωρ for ὕδωρ. With [`IGNORE_ACCENTS`](/guide/analysis-options), which also tries the other breathing, the words without analysis go from 24 % to 7 % of her text. Over the whole of the Greek, they go from 0.54 % to 0.39 %.
+**Accents and breathings that are not those of Attic.** Sappho's Aeolic draws the accent back, as in ἔγω and πόλυ, and has no rough breathing: ὔδωρ for ὕδωρ. With [`IGNORE_ACCENTS`](/guide/analysis-options), which also tries the other breathing, the words without analysis go from 24 % to 7 % of her text. Over the whole of the Greek, they go from 0.54 % to 0.36 %.
 
 **Misprints**, of the edition or of its digitization. A list of the words without analysis is a good way to find them.
 
@@ -67,7 +67,7 @@ An analysis is of use if the right lemma is among those that it proposes. The an
 
 | Latin | Right lemma proposed | One lemma only | Lemmas for a word |
 | --- | ---: | ---: | ---: |
-| Classical prose | 94.6 % | 65 % | 1.45 |
+| Classical prose | 94.6 % | 65 % | 1.46 |
 | Verse | 97.4 % | 63 % | 1.49 |
 | Vulgate | 94.8 % | 70 % | 1.36 |
 | Late prose | 91.3 % | 64 % | 1.39 |
@@ -104,7 +104,7 @@ The numbers are those of the books or chapters that the treebanks give; some are
 | Sophocles | 40,535 | 0.04 % |
 | Euripides, Medea | 7,947 | 0.24 % |
 | Ezechiel, Exagoge | 1,601 | 0.69 % |
-| Aristophanes, Acharnians | 7,093 | 0.89 % |
+| Aristophanes, Acharnians | 7,093 | 0.87 % |
 | Aristophanes, Thesmophoriazusae | 7,172 | 2.61 % |
 | Menander, Dyskolos | 6,232 | 0.27 % |
 | Herodotus, 1 and 4-8 | 83,770 | 0.19 % |
@@ -136,7 +136,7 @@ The numbers are those of the books or chapters that the treebanks give; some are
 | Chion, Letters | 4,764 | 0.10 % |
 | Longus | 571 | 0.88 % |
 | Aesop | 10,539 | 0.27 % |
-| Apollodorus, 1 | 1,066 | 0.09 % |
+| Apollodorus, 1 | 1,066 | 0.19 % |
 | Septuagint, Genesis | 16,766 | 6.30 % |
 | New Testament | 132,384 | 0.55 % |
 | Julian | 1,241 | 0.00 % |
@@ -154,18 +154,18 @@ The numbers are those of the books or chapters that the treebanks give; some are
 | Cicero, Against Catiline 1-2 | 5,509 | 0.13 % |
 | Cicero, On Duties 1 | 10,022 | 0.11 % |
 | Cicero, Letters to Atticus 1-7 | 40,138 | 0.21 % |
-| Sallust, Catiline | 10,567 | 0.46 % |
+| Sallust, Catiline | 10,567 | 0.44 % |
 | Augustus, Res gestae | 2,541 | 1.30 % |
-| Petronius, 26-78 | 11,121 | 2.21 % |
-| Tacitus, Histories 1 | 2,876 | 0.56 % |
-| Suetonius, Augustus | 6,934 | 0.55 % |
+| Petronius, 26-78 | 11,121 | 2.18 % |
+| Tacitus, Histories 1 | 2,876 | 0.52 % |
+| Suetonius, Augustus | 6,934 | 0.46 % |
 | Virgil, Aeneid 6.1-295 | 2,186 | 0.59 % |
 | Propertius, 1 | 4,366 | 0.55 % |
 | Ovid, Metamorphoses 1 | 4,062 | 0.69 % |
 | Phaedrus, 1-3 | 5,345 | 0.45 % |
-| New Testament | 110,230 | 1.20 % |
-| Palladius, 1-3 | 11,938 | 2.05 % |
-| Egeria | 17,520 | 4.94 % |
+| New Testament | 110,230 | 1.17 % |
+| Palladius, 1-3 | 11,938 | 1.97 % |
+| Egeria | 17,520 | 4.93 % |
 
 ## How it was measured
 

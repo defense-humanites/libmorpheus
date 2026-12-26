@@ -53,7 +53,7 @@ Give the lemma as analysis writes it, hyphen included. A name that analysis neve
 for lemma in "a)podi/dwmi", "a)mfi/-lu/w", "a)po/-di/dwmi":
     print(lemma, len(greek.generate(lemma)))
 # → a)podi/dwmi 3597
-# → a)mfi/-lu/w 2374
+# → a)mfi/-lu/w 2515
 # → a)po/-di/dwmi 0
 ```
 
@@ -62,7 +62,7 @@ for (const lemma of ["a)podi/dwmi", "a)mfi/-lu/w", "a)po/-di/dwmi"]) {
   console.log(lemma, (await greek.generate(lemma)).length);
 }
 // → a)podi/dwmi 3597
-// → a)mfi/-lu/w 2374
+// → a)mfi/-lu/w 2515
 // → a)po/-di/dwmi 0
 ```
 
@@ -77,7 +77,7 @@ for (int i = 0; i < 3; i++) {
   morpheus_generation_result_free(forms);
 }
 // → a)podi/dwmi 3597
-// → a)mfi/-lu/w 2374
+// → a)mfi/-lu/w 2515
 // → a)po/-di/dwmi 0
 ```
 
@@ -138,4 +138,4 @@ In a compound of several preverbs, ἐς, ξυν-, ποτι-, and the like may s
 
 The [exhaustive option](/guide/generation#all-that-analysis-recognizes) adds the variants that analysis finds whatever the verb: ἀπ- cut before any consonant (ἀπδίδωμι), the preverb kept whole (συνβάλλω, flagged `raw-preverb`), and a consonant doubled after it (συμββάλλω, `doubled-consonant`). Homer has some of these forms, as ἐπιήνδανε; most are in no text.
 
-Two variants that analysis reads are not generated: the dissimilated ἀμπ-, as in ἀμπέχω, and the elided ἀμφ-, ἀντ-, περ-, and προτ- where the engine would keep the vowel. This leaves out common forms of the verbs in ἀμφι-: ἀμφεκάλυψε, which Homer has, is analyzed under ἀμφικαλύπτω, but not generated, and its lemma gives ἀμφιεκάλυψε, [an error to correct](https://github.com/defense-humanites/libmorpheus/issues/243). The ordinary elision, as in ἀπέδωκε, is generated. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.
+Before a vowel, a compound of ἀμφί has both spellings: ἀμφεκάλυψε, which Homer has, flagged `elided-preverb`, and ἀμφιεκάλυψε, which analysis also accepts. Three variants that analysis reads are not generated: the dissimilated ἀμπ-, as in ἀμπέχω; the elided ἀντ-, περ-, and προτ- where the engine would keep the vowel, as before an ο; and the elided ἀμφ- with an augment before it, as in ἠμφεγνόει. [The contract of generation](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#compound-verbs) gives the limits in full.

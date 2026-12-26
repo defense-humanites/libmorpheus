@@ -82,7 +82,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from greek_conversion import convert
-from libmorpheus import Language, Library, Option
+from libmorpheus import AnalysisOption, Language, Library
 
 THREADS = 4
 WORD = re.compile(r"\w+[’᾽᾿']?")
@@ -95,7 +95,7 @@ def readings(context, word):
     analyses = context.analyze(form)
     accents = "yes" if analyses else "no"
     if not analyses:
-        analyses = context.analyze(form, Option.IGNORE_ACCENTS)
+        analyses = context.analyze(form, AnalysisOption.IGNORE_ACCENTS)
     likely = [a for a in analyses if "-" not in a.lemma] or analyses
     rows = dict.fromkeys(
         (
@@ -159,7 +159,7 @@ import { convert } from "@humanities/greek-conversion";
 import {
   MorpheusLanguage,
   MorpheusLibrary,
-  MorpheusOption,
+  MorpheusAnalysisOption,
 } from "@libmorpheus/node";
 import { nativeLibraryPath } from "@libmorpheus/node/native";
 
@@ -175,7 +175,10 @@ async function readings(context, word) {
   let analyses = await context.analyze(form);
   const accents = analyses.length > 0 ? "yes" : "no";
   if (analyses.length === 0) {
-    analyses = await context.analyze(form, MorpheusOption.IgnoreAccents);
+    analyses = await context.analyze(
+      form,
+      MorpheusAnalysisOption.IgnoreAccents,
+    );
   }
   const likely = analyses.filter((a) => !a.lemma.includes("-"));
   const rows = (likely.length > 0 ? likely : analyses).map((a) =>

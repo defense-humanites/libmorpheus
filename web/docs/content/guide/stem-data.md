@@ -65,7 +65,7 @@ The commands correct a few errors of the stem libraries that can be proved from 
 | | `latin-unread-entries` (0.6.0) | *Antagoras* and 56 other names in *-as*, *Adiatorix*, *progener* |
 | | `latin-lost-labels` (0.6.0) | The gender of *lis*, *compos*, and some others |
 
-The corrections marked 0.6.0 come with this version of `@libmorpheus/data`.:in[python node]{ The commands of the Python and Node.js packages 0.8.0 do not make them yet, but these packages read the data that `npx @libmorpheus/data@0.6.0` acquires.}
+The corrections marked 0.6.0 come with this version of `@libmorpheus/data`.:in[python node]{ The commands of the Python and Node.js packages make them from version 0.9.0.}
 
 They add words, repair names, and remove a few wrong readings; the rest of the data is as its publisher has it. The Greek data of Perseids are not corrected. [The rules and their evidence](https://github.com/defense-humanites/libmorpheus/blob/main/docs/analysis-data-corrections.md) are in the repository, with the errors of the sources that they let show. The receipt and the manifest name the corrections, and you [cite them](/reference/versions#cite-and-report) with the revision.
 

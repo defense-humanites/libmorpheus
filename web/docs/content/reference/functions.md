@@ -23,10 +23,10 @@ class Library:
 
 class Context:
     def analyze(
-        self, beta_code: str, options: Option = Option.NONE
+        self, beta_code: str, options: AnalysisOption = AnalysisOption.NONE
     ) -> tuple[Analysis, ...]: ...
     def analyze_raw(
-        self, beta_code: str, options: Option = Option.NONE
+        self, beta_code: str, options: AnalysisOption = AnalysisOption.NONE
     ) -> tuple[RawAnalysis, ...]: ...
     def generate(
         self, lemma: str, options: GenerationOptions = ...
@@ -170,11 +170,11 @@ void morpheus_scansion_result_free(morpheus_scansion_result *result);
 ## Options of an analysis
 
 ::: for python
-The members of `Option`, which combine with `|`: [Values and codes](/reference/values#options) lists them.
+The members of `AnalysisOption`, which combine with `|`: [Values and codes](/reference/values#options) lists them.
 :::
 
 ::: for node
-The members of `MorpheusOption`, of type `bigint`, which combine with `|`: [Values and codes](/reference/values#options) lists them.
+The members of `MorpheusAnalysisOption`, of type `bigint`, which combine with `|`: [Values and codes](/reference/values#options) lists them.
 :::
 
 ::: for wasm
@@ -190,7 +190,7 @@ interface MorpheusAnalyzeOptions {
 }
 ```
 
-Or the members of `MorpheusOption`, which combine with `|`: [Values and codes](/reference/values#options) lists them.
+Or the members of `MorpheusAnalysisOption`, which combine with `|`: [Values and codes](/reference/values#options) lists them.
 :::
 
 ::: for c

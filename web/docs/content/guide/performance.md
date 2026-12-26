@@ -11,7 +11,7 @@ One context analyzes about 9,000 distinct Greek forms a second, and four context
 
 ## Analysis
 
-Words a second, warm, with the native library 0.10.0 and the WebAssembly module of the same version, over the 22,581 distinct forms of Thucydides and the Alpheios stem library. On a Mac with an Apple Silicon processor of 12 cores:
+Version 0.11.0 has the speed of 0.10.0, but for Greek words without a breathing when the accents are ignored: both breathings are tried, which takes about a quarter more time. Words a second, warm, with the native library 0.10.0 and the WebAssembly module of the same version, over the 22,581 distinct forms of Thucydides and the Alpheios stem library. On a Mac with an Apple Silicon processor of 12 cores:
 
 | | 1 context | 2 contexts | 4 contexts |
 | --- | ---: | ---: | ---: |
