@@ -104,9 +104,11 @@ which this version corrects (#201), and:
 - SONAME major: **1**
 - Previous release tag: `v0.10.0`
 - Benchmark evidence: **accepted**
-- Pre-release platform qualification: pending, on the merge of this preparation
-- Tagged Linux CI: pending
-- Tagged platform run and release publication: pending
+- Pre-release platform qualification: **[passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51966269817)** on the merge of the
+  preparation, `b44d0101`
+- Tagged Linux CI: **[passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51967901700)**
+- Tagged platform run and release publication: **[passed](https://github.com/defense-humanites/libmorpheus/actions/runs/51967901675)**, at the second
+  attempt
 
 ## Benchmark evidence
 
