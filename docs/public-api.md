@@ -629,7 +629,7 @@ returning on success or failure.
 | Option | Effect |
 | --- | --- |
 | `MORPHEUS_OPTION_STRICT_CASE` | Requires the requested capitalization path. |
-| `MORPHEUS_OPTION_IGNORE_ACCENTS` | Enables accent-insensitive fallback. |
+| `MORPHEUS_OPTION_IGNORE_ACCENTS` | Compares forms without their accents. A Greek word in a vowel without its breathing (`en`, `*aqhnai`) has the readings of both breathings. Any other Greek word not found as it is written is searched again with each. |
 | `MORPHEUS_OPTION_VERBS_ONLY` | Restricts results to verbal forms. |
 | `MORPHEUS_OPTION_NO_CRASIS` | Disables crasis expansion. |
 | `MORPHEUS_OPTION_QUICK` | Stops after the first successful dictionary class: indeclinables, nominals, then verbs. Each spelling tried (lowercase, crasis) has its own search. |

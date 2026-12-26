@@ -200,6 +200,52 @@ main(void)
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
   assert(analysis_count(context,"a(napinw",
                         MORPHEUS_OPTION_IGNORE_ACCENTS) > 0);
+  /* A word in a vowel without its breathing has the readings of both (issue
+   * #298), even when it is found as it is. */
+  {
+    static const struct { const char *word; const char *lemma; } names[] = {
+      { "*aqhnai", "*)aqh=nai" }, { "*odusseus", "*)odusseu/s" },
+      { "*ellas", "*(ella/s" }, { "*ellas", "e)llo/s" },
+      { "*rodos", "*(ro/dos" }, { "uiou", "ui(o/s" }, { "uikon", "u(iko/s" },
+      /* The breathing of a diphthong is on its second vowel. */
+      { "*aiantos", "*ai)/as" }, { "*eurwphs", "*eu)rw/ph" },
+      { "*uiou", "ui(o/s" }, { "*oi", "o(" },
+      { "*aidou", "*(/aidhs" }, { "rhtwr", "r(h/twr" },
+      { "en", "e)n" }, { "en", "ei)mi/" }, { "ws", "w(s" }, { "oi", "o(" },
+      { "hu+te", "h)u/te" }
+    };
+    size_t i;
+
+    for(i=0;i<sizeof names/sizeof names[0];i++)
+      assert(lemma_voice_count(context,names[i].word,
+                               MORPHEUS_OPTION_IGNORE_ACCENTS,names[i].lemma,
+                               MORPHEUS_VOICE_NONE) > 0);
+    /* What the search finds with and without a breathing is given once. */
+    assert(analysis_count(context,"estin",MORPHEUS_OPTION_IGNORE_ACCENTS) == 1);
+    /* With the breathing of its lemma, when both find it. */
+    {
+      morpheus_result *result=NULL;
+      morpheus_analysis analysis;
+      size_t count;
+
+      assert(morpheus_analyze(context,(const uint8_t *)"hgeito",6,
+                              MORPHEUS_OPTION_IGNORE_ACCENTS,&result) ==
+             MORPHEUS_OK);
+      count=morpheus_result_count(result);
+      assert(count);
+      while(count--) {
+        analysis.struct_size=sizeof analysis;
+        assert(morpheus_result_get(result,count,&analysis) == MORPHEUS_OK);
+        assert(strcmp(analysis.lemma,"h(ge/omai") ||
+               !strcmp(analysis.raw,"h(geito"));
+      }
+      morpheus_result_free(result);
+    }
+    /* With its breathing, a name has the readings of that one alone. */
+    assert(lemma_voice_count(context,"*)ellas",MORPHEUS_OPTION_IGNORE_ACCENTS,
+                             "*(ella/s",MORPHEUS_VOICE_NONE) == 0);
+    assert(analysis_count(context,"*ellas",0) == 0);
+  }
   assert(part_of_speech_count(context,"du/o",strict,
                               MORPHEUS_PART_OF_SPEECH_NUMERAL) == 1);
   assert(part_of_speech_count(context,"tou=",strict,

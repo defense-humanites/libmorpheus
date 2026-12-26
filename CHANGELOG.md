@@ -16,6 +16,13 @@ the corpus.
   and the first compound failed with `MORPHEUS_INTERNAL_ERROR` (#290).
   `Morpheus.requiredFiles()` of the WebAssembly binding lists the file. The data that the
   packages acquire have it.
+- **With `MORPHEUS_OPTION_IGNORE_ACCENTS`, a Greek word in a vowel without its breathing
+  has the readings of both.** Names were not found, since the breathing to try was put
+  before the asterisk: `*aqhnai`, `*eurwph`, `*ellas`. Other words stopped at the first
+  one found: `en` was only a form of εἰμί, and never ἐν, nor `ws` ὡς. Words in rho are
+  found too (`*rodos`, `rhtwr`). So the option finds the right lemma more often, among
+  more lemmas: 2.5 for a common word in a vowel, instead of 1.6. Without the option,
+  nothing changes (#298).
 - WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
   bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
