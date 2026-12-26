@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(
   libmorpheus
-  VERSION 0.10.0
+  VERSION 0.11.0
   DESCRIPTION "Modernization of the Morpheus morphological analyzer"
   LANGUAGES C
 )
