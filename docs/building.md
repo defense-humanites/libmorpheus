@@ -2,20 +2,17 @@
 
 # Building libmorpheus from source
 
-This guide collects the build, installation and qualification details that
-the [README](../README.md) summarizes. Applications that only need to analyze
-forms can instead install one of the
-[distributions](../README.md#distributions).
+The documentation site tells how to [build the
+library](https://libmorpheus.humanites.fr/c/building), to [install it and link a
+program with it](https://libmorpheus.humanites.fr/c/install-and-link), and to use
+[`cruncher`](https://libmorpheus.humanites.fr/c/cruncher) and
+[`scando`](https://libmorpheus.humanites.fr/guide/scansion#from-the-command-line). This guide is for those who change the code: the presets,
+the stem libraries, the container image, the bindings, and the test suites.
 
 ## Build the native library
 
-### Requirements
-
-- CMake 3.25 or newer;
-- Ninja;
-- a C17 compiler.
-
-### Steps and options
+CMake 3.25 or newer, Ninja, and a C17 compiler are required. The runtime build consumes
+compiled stemlibs and does not require Flex.
 
 The `alpheios-project` reference stemlib is a pinned Git submodule, so clone recursively:
 
@@ -39,9 +36,7 @@ cmake --build --preset dev
 ctest --preset dev
 ```
 
-This produces `build/dev/libmorpheus.so` (or the platform equivalent) and, by
-default, `build/dev/cruncher` and `build/dev/scando`. The runtime build consumes compiled stemlibs and
-does not require Flex.
+`-DMORPHEUS_BUILD_SCANDO=OFF` leaves out `scando`.
 
 To use another compiled stemlib for the Alpheios fixture suite:
 
@@ -71,75 +66,6 @@ ctest --preset release
 
 The Release tests also install into a clean prefix and verify the public package
 boundary.
-
-## Install and consume from C
-
-Install the development build into the prefix of your choice:
-
-```sh
-cmake --install build/dev --prefix /chosen/prefix
-```
-
-The installation contains the shared library, `morpheus/morpheus.h`, the
-`Morpheus::morpheus` CMake target, `libmorpheus.pc`, `cruncher`, and `scando`.
-Runtime data is not installed with the library.
-
-With CMake:
-
-```cmake
-find_package(Morpheus 0.1 CONFIG REQUIRED)
-target_link_libraries(my_analyzer PRIVATE Morpheus::morpheus)
-```
-
-With `pkg-config`:
-
-```sh
-cc analyzer.c $(pkg-config --cflags --libs libmorpheus)
-```
-
-Minimal API use:
-
-```c
-#include <stdint.h>
-#include <morpheus/morpheus.h>
-
-int main(void) {
-  morpheus_config config = {
-    MORPHEUS_ABI_VERSION,
-    sizeof config,
-    "/path/to/stemlib",
-    MORPHEUS_LANGUAGE_GREEK
-  };
-  morpheus_context *context = NULL;
-  morpheus_result *result = NULL;
-
-  if (morpheus_open(&config, &context) == MORPHEUS_OK &&
-      morpheus_analyze(
-        context,
-        (const uint8_t *)"a)/nqrwpos",
-        sizeof "a)/nqrwpos" - 1,
-        MORPHEUS_OPTION_STRICT_CASE,
-        &result
-      ) == MORPHEUS_OK) {
-    for (size_t i = 0; i < morpheus_result_count(result); i++) {
-      morpheus_analysis analysis;
-      if (morpheus_result_get(result, i, &analysis) == MORPHEUS_OK) {
-        /* analysis.lemma, analysis.stem, morphology fields, ... */
-      }
-    }
-  }
-
-  morpheus_result_free(result);
-  morpheus_close(context);
-  return 0;
-}
-```
-
-Results preserve Morpheus ordering and duplicates. The caller owns every
-successful result until `morpheus_result_free()`. Distinct contexts may run
-concurrently; calls on one context must be serialized. The
-[public API reference](public-api.md) documents the complete ABI, error
-statuses, ownership rules, and buffer contracts.
 
 ## Prepare the runtime data
 
@@ -235,35 +161,11 @@ docker build --target runtime -t morpheus .
 printf 'a)/nqrwpos\n' | docker run --rm -i morpheus -S
 ```
 
-## `cruncher`
-
-The historical command-line interface remains available as a compatibility
-client of the library. It reads `MORPHLIB` as before:
-
-```sh
-printf 'a)/nqrwpos\n' | \
-  MORPHLIB="$PWD/vendor/alpheios-morpheus/dist/stemlib" \
-  build/dev/cruncher -S
-```
-
-Retained options include `-L` for Latin, `-S` for non-strict case, `-n` to
-ignore accents, `-d` for database format, `-e` for numeric feature indices,
-`-k` to retain Beta Code, `-l` for lemma-only output, and `-V` for verbs only.
+## What `cruncher` returns
 
 `cruncher` returns 1 when it cannot start, or when its output could not be
-written, a closed standard output included. A word without analysis, or that the library refuses, is reported on
-standard error and does not change what it returns.
-
-## `scando`
-
-`scando` scans one verse on each line, as [`scansion.md`](scansion.md) explains:
-
-```sh
-printf 'Arma virumque cano, Troiae qui primus ab oris\n' | \
-  MORPHLIB="$PWD/stemlib" build/dev/scando -L -m hexameter -n 2
-```
-
-`scando -h` lists its options. `-DMORPHEUS_BUILD_SCANDO=OFF` leaves it out.
+written, a closed standard output included. A word without analysis, or that the
+library refuses, is reported on standard error and does not change what it returns.
 
 ## The bindings
 
