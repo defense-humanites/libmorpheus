@@ -52,6 +52,25 @@ lemma_voice_count(morpheus_context *context, const char *word,
 }
 
 static size_t
+lemma_count(morpheus_context *context, const char *word,
+            morpheus_options options, const char *lemma)
+{
+  morpheus_result *result = NULL;
+  morpheus_analysis analysis;
+  size_t found = 0;
+  size_t i;
+
+  assert(morpheus_analyze(context,(const uint8_t *)word,strlen(word),options,
+                          &result) == MORPHEUS_OK);
+  for(i=0;i<morpheus_result_count(result);i++) {
+    assert(morpheus_result_get(result,i,&analysis) == MORPHEUS_OK);
+    found+=!strcmp(analysis.lemma,lemma);
+  }
+  morpheus_result_free(result);
+  return found;
+}
+
+static size_t
 part_of_speech_count(morpheus_context *context, const char *word,
                      morpheus_options options,
                      morpheus_part_of_speech part_of_speech)
@@ -382,6 +401,33 @@ main(void)
 
     for(i=0;i<sizeof words/sizeof words[0];i++)
       analysis_count(context,words[i],0);
+  }
+  /* Compounds and spellings that had no reading (issue #295). */
+  {
+    static const struct { const char *word, *lemma; } words[] = {
+      { "comedit", "con-edo#1" }, { "comesse", "con-edo#1" },
+      { "cones", "consum" }, { "reinuenit", "re-invenio" },
+      { "ceruical", "cervical" }, { "Ceruicalque", "cervical" },
+      { "CERUICAL", "cervical" }, { "UUAE", "uva" },
+      { "centumuiros", "centumviri" }, { "uua", "uva" },
+      { "exculptionibus", "exsculptio" }, { "expatiatur", "exspatior" },
+      { "expatiatur", "expatior" }, { "exultate", "exsulto" },
+      { "'rosa", "rosa" }
+    };
+    size_t i;
+
+    for(i=0;i<sizeof words/sizeof words[0];i++)
+      assert(lemma_count(context,words[i].word,0,words[i].lemma) > 0);
+    /* es is of sum, and exit of exeo alone. */
+    assert(lemma_count(context,"comes",0,"consum") == 0);
+    assert(lemma_count(context,"exit",0,"exeo") ==
+           analysis_count(context,"exit",0));
+    /* Greek aphaeresis is not Latin: 'clamavit is clamavit. */
+    assert(analysis_count(context,"'clamavit",0) ==
+           analysis_count(context,"clamavit",0));
+    assert(analysis_count(context,"nosse",strict) > 0);
+    assert(analysis_count(context,"NOSSE",strict) == 0);
+    assert(analysis_count(context,"NOSSE",0) > 0);
   }
   /*
    * A capital V is first read as a consonant before a vowel, which it never

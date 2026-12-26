@@ -16,7 +16,7 @@
  * The most spellings of one word that are tried, each with the search of its
  * enclitics, its preverbs and its j's. Made-up words could have millions. The
  * forms of the treebanks that have an analysis take 96 at most, with an
- * enclitic added (Conuiuendumcumque); those without one, some 300.
+ * enclitic added (Expoliauicumque); those without one, some 300.
  */
 #define MORPHEUS_SPELLING_LIMIT 1000
 
@@ -28,9 +28,13 @@ morpheus_latin_can_retry_j(const char *position)
          position[2] != '\0' && strchr("aeiou",position[1]) != NULL;
 }
 
-/* Expand the historical ex[cpt] spelling without reading stale tail bytes. */
+/*
+ * Expand the historical ex[cpt] spelling without reading stale tail bytes:
+ * expecto, exspecto. With vowels, exulto and exsulto too: this makes many a
+ * wrong word (exit, ex-sit), and is for those that have no reading.
+ */
 static inline int
-morpheus_latin_expand_ex(char *word, size_t capacity)
+morpheus_latin_expand_ex(char *word, size_t capacity, int vowels)
 {
   char *end;
   size_t length;
@@ -41,13 +45,35 @@ morpheus_latin_expand_ex(char *word, size_t capacity)
   length = (size_t)(end-word);
   if (length < 3 || length >= capacity-1 ||
       word[0] != 'e' || word[1] != 'x' ||
-      (word[2] != 'c' && word[2] != 'p' && word[2] != 't'))
+      !strchr(vowels ? "cptaeiou" : "cpt",word[2]))
     return 0;
 
   /* The terminator must move too; one extra byte is needed for the s. */
   memmove(word+3,word+2,length-2+1);
   word[2] = 's';
   return 1;
+}
+
+/*
+ * Spell as v, in place, each u that a vowel follows, but the first letter, one
+ * after a q, and one before another u: ceruical, centumuiros, uua, CERUICAL.
+ * Returns how many there were.
+ */
+static inline int
+morpheus_latin_inner_u_to_v(char *word)
+{
+  int changes = 0;
+  size_t i;
+
+  if (!word[0]) return 0;
+  for (i = 1; word[i]; i++) {
+    if (!word[i+1] || !strchr("aeioAEIO",word[i+1]) || word[i-1] == 'q' ||
+        word[i-1] == 'Q' || (word[i] != 'u' && word[i] != 'U'))
+      continue;
+    word[i] = word[i] == 'u' ? 'v' : 'V';
+    changes++;
+  }
+  return changes;
 }
 
 /* Whether the word has two letters or more, and no small one. */

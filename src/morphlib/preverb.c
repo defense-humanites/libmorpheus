@@ -394,6 +394,13 @@ static void restore_preverb(char *word, char *prevb, gk_string *gstr,
 				case 'n':
 					*t = '_';
 					break;
+				case 'e':
+					/* comedo, come_sse, but not the es of sum */
+					if( word[1] == 'd' ||
+					    (word[1] == '_' &&
+					     (word[2] == 'd' || word[2] == 's')) )
+						*t = 'm';
+					break;
 				default:
 					break;
 			}
