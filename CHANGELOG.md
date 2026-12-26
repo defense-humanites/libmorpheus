@@ -11,7 +11,7 @@ the corpus.
 
 ### Changed
 
-- `@libmorpheus/data` 0.7.0, and the next version of the Python package, give 57 Greek entries
+- `@libmorpheus/data` 0.7.0 (`docs/release-data-0.7.0.md`), and the next version of the Python package, give 57 Greek entries
   the flags `apocope`, `dissimilation`, or `unaspirated-preverb`, which only generation had
   (`lost-labels`, #289): κάδ, ἀμβολή, τριχός. They need native 0.11.0: an earlier one also gives
   these flags to other words, as `dissimilation` to τρίχα, "in three".
