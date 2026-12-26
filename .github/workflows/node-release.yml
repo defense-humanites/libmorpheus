@@ -27,7 +27,7 @@ jobs:
   qualify-node:
     name: Collect and test the four packages
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     outputs:
       package-version: ${{ steps.metadata.outputs.package-version }}
     steps:
@@ -117,7 +117,7 @@ jobs:
                 workflow: 'platform.yml', label: 'platform qualification',
               })
             }
-            const deadline = Date.now() + 15 * 60 * 1000
+            const deadline = Date.now() + 30 * 60 * 1000
             while (Date.now() < deadline) {
               let pending = false
               for (const item of required) {

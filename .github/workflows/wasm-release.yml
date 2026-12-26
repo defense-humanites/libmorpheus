@@ -28,7 +28,7 @@ jobs:
     name: Build reproducibly and test the package
     runs-on: ubuntu-latest
     container: emscripten/emsdk:4.0.15
-    timeout-minutes: 40
+    timeout-minutes: 60
     outputs:
       binding-version: ${{ steps.metadata.outputs.binding-version }}
     defaults:
@@ -123,7 +123,7 @@ jobs:
               { workflow: 'test.yml', label: 'Linux CI' },
               { workflow: 'wasm.yml', label: 'WebAssembly qualification' },
             ]
-            const deadline = Date.now() + 20 * 60 * 1000
+            const deadline = Date.now() + 30 * 60 * 1000
             while (Date.now() < deadline) {
               let pending = false
               for (const item of required) {
