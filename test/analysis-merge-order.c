@@ -105,12 +105,15 @@ static unsigned expected_readings(const int *kinds, int count)
 }
 
 /*
- * Records with the same marks are one reading, of a region when all of them
- * are of one, whatever their order (issue #301).
+ * Records with the same marks are one reading, whatever their order. It has
+ * the flags that are true in each of its dialects, whichever record says so
+ * (issue #201), and a region when all of them have one (issue #301).
  */
 typedef struct {
+	const char *stem;
 	Dialect dialect;
 	GeogRegion region;
+	int flags;		/* 1: contracted, 2: syncope, 4: unaugmented */
 } joined_record;
 
 static gk_analysis joined(const joined_record *records, const int *order, int count)
@@ -123,12 +126,19 @@ static gk_analysis joined(const joined_record *records, const int *order, int co
 	for (i = 0; i < count; i++) {
 		const joined_record *from = records+order[i];
 		gk_word record = { 0 };
+		MorphFlags *flags = morphflags_of(stem_gstr_of(&record));
 
 		set_rawword(&record,"alpha");
 		set_workword(&record,"alpha");
 		set_lemma(&record,"alpha");
+		set_stem(&record,from->stem);
 		set_dialect(stem_gstr_of(&record),from->dialect);
 		set_geogregion(stem_gstr_of(&record),from->region);
+		if (from->flags & 1) add_morphflag(flags,CONTRACTED);
+		if (from->flags & 2) add_morphflag(flags,SYNCOPE);
+		/* On a stem, it asks for an indicative. */
+		if (from->flags & 4)
+			add_morphflag(morphflags_of(ends_gstr_of(&record)),UNAUGMENTED);
 		assert(AddAnalysis(&word,&record) == !i);
 	}
 	assert(totanal_of(&word) == 1);
@@ -137,21 +147,33 @@ static gk_analysis joined(const joined_record *records, const int *order, int co
 	return reading;
 }
 
+static int joined_flags(gk_analysis *reading)
+{
+	return !!has_morphflag(morphflags_of(reading),CONTRACTED) +
+	       2*!!has_morphflag(morphflags_of(reading),SYNCOPE) +
+	       4*!!has_morphflag(morphflags_of(reading),UNAUGMENTED);
+}
+
 static void check_joined_records(void)
 {
-	static const joined_record records[] = {
-		{ IONIC, 1 }, { EPIC, 2 }, { DORIC, 1 }, { 0, 0 }, { ATTIC, 2 }
-	};
+	enum { STEMS = 2, SETS = 8, RECORDS_JOINED = STEMS*DIALECT_SETS*SETS };
 	static const int orders[6][3] = {
 		{ 0, 1, 2 }, { 0, 2, 1 }, { 1, 0, 2 }, { 1, 2, 0 }, { 2, 0, 1 }, { 2, 1, 0 }
 	};
+	joined_record records[RECORDS_JOINED];
 	int set[3];
+	int i;
 
-	for (set[0] = 0; set[0] < 5; set[0]++)
-		for (set[1] = set[0]+1; set[1] < 5; set[1]++)
-			for (set[2] = set[1]+1; set[2] < 5; set[2]++) {
+	for (i = 0; i < RECORDS_JOINED; i++) {
+		records[i].stem = i%STEMS ? "a_l" : "al";
+		records[i].dialect = dialects[i/STEMS%DIALECT_SETS];
+		records[i].flags = i/STEMS/DIALECT_SETS;
+		records[i].region = (GeogRegion)(i%3);
+	}
+	for (set[0] = 0; set[0] < RECORDS_JOINED; set[0]++)
+		for (set[1] = set[0]; set[1] < RECORDS_JOINED; set[1]++)
+			for (set[2] = set[1]; set[2] < RECORDS_JOINED; set[2]++) {
 				gk_analysis first = { 0 };
-				int i;
 
 				for (i = 0; i < 6; i++) {
 					const int order[3] = { set[orders[i][0]],
@@ -159,22 +181,46 @@ static void check_joined_records(void)
 					gk_analysis one = joined(records,order,3);
 
 					if (!i) first = one;
+					assert(!strcmp(stem_of(&one),stem_of(&first)));
 					assert(dialect_of(&one) == dialect_of(&first));
 					assert(geogregion_of(&one) == geogregion_of(&first));
+					assert(joined_flags(&one) == joined_flags(&first));
 				}
 			}
-	{
-		const int pair[2] = { 0, 1 };
-		gk_analysis one = joined(records,pair,2);
+}
 
-		assert(dialect_of(&one) == (IONIC|EPIC));
-		assert(geogregion_of(&one) == 3);
+static void check_joined_flags(void)
+{
+	static const struct { joined_record records[3]; int count; int flags; } cases[] = {
+		/* In every dialect, two records add up. */
+		{ { { "al", 0, 0, 1 }, { "al", 0, 0, 2 } }, 2, 3 },
+		/* What is true of one dialect only is not said of both. */
+		{ { { "al", IONIC, 0, 1 }, { "al", EPIC, 0, 2 } }, 2, 0 },
+		{ { { "al", IONIC, 0, 1 }, { "al", EPIC, 0, 3 } }, 2, 1 },
+		{ { { "al", IONIC, 0, 1 }, { "al", EPIC, 0, 0 },
+		    { "al", IONIC|EPIC, 0, 1 } }, 3, 1 },
+		/* A form found with its augment is not without one. */
+		{ { { "al", IONIC, 0, 4 }, { "al", IONIC, 0, 1 } }, 2, 1 },
+		{ { { "al", IONIC, 0, 4 }, { "al", EPIC, 0, 4 } }, 2, 4 },
+		/* The ordinary form speaks alone. */
+		{ { { "al", IONIC, 0, 3 }, { "al", 0, 0, 1 } }, 2, 1 }
+	};
+	static const int order[3] = { 0, 1, 2 };
+	size_t i;
+
+	for (i = 0; i < sizeof cases/sizeof cases[0]; i++) {
+		gk_analysis one = joined(cases[i].records,order,cases[i].count);
+
+		assert(joined_flags(&one) == cases[i].flags);
 	}
 	{
-		const int pair[2] = { 1, 3 };
-		gk_analysis one = joined(records,pair,2);
+		static const joined_record breathings[] = {
+			{ "a(lu", IONIC, 1, 0 }, { "a)lu", EPIC, 2, 0 }
+		};
+		gk_analysis one = joined(breathings,order,2);
 
-		assert(!dialect_of(&one) && !geogregion_of(&one));
+		assert(!strcmp(stem_of(&one),"a)lu"));
+		assert(geogregion_of(&one) == 3);
 	}
 }
 
@@ -209,6 +255,7 @@ int main(void)
 	assert(context);
 	morpheus_runtime_context_activate(context);
 	check_joined_records();
+	check_joined_flags();
 	check_joined_crasis();
 	for (count = 1; count <= RECORDS; count++) {
 		long total = 1;

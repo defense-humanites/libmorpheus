@@ -213,6 +213,49 @@ static void drop_anal(gk_word *Gkword, int dropped)
 	memset(anals+totanal_of(Gkword),0,sizeof *anals);
 }
 
+/* No dialect named, which is all of them: a bit that no dialect has. */
+#define ANY_DIALECT UINT32_C(0x10000)
+
+static uint32_t flag_dialects(gk_analysis *anal)
+{
+	return(dialect_of(anal) ? (uint16_t)dialect_of(anal) : ANY_DIALECT);
+}
+
+/*
+ * Note where each flag of an analysis that comes from one record is true: in
+ * all its dialects. Of UNAUGMENTED, note where it is false. The search gives
+ * it to all that it finds once it no longer asks for an augment, the forms
+ * that have one included (e)/eipen), so that it only holds where no record is
+ * found without it.
+ */
+void note_flags(gk_analysis *anal)
+{
+	int flag;
+
+	for(flag=1;flag<=MORPHFLAG_MAX;flag++) {
+		const int has = has_morphflag(morphflags_of(anal),flag) != 0;
+
+		anal->gs_flag_dialects[flag-1] =
+		    has != (flag == UNAUGMENTED) ? flag_dialects(anal) : 0;
+	}
+}
+
+/* Give an analysis the flags that are true in every dialect that it has. */
+static void settle_flags(gk_analysis *anal)
+{
+	const uint32_t dialects = flag_dialects(anal);
+	int flag;
+
+	for(flag=1;flag<=MORPHFLAG_MAX;flag++) {
+		const uint32_t noted = anal->gs_flag_dialects[flag-1] & dialects;
+
+		if( flag == UNAUGMENTED ? !noted : noted == dialects )
+			add_morphflag(morphflags_of(anal),flag);
+		else
+			zap_morphflag(morphflags_of(anal),flag);
+	}
+}
+
 /*
  * Take from an analysis what another one of the same form says with fewer
  * marks: a form that is Ionic without a mark need not be Ionic and late too.
@@ -229,16 +272,66 @@ static int keep_uncovered(gk_analysis *anal, gk_analysis *other)
 	if( ! dialect_of(anal) ) return(1);
 	if( ! (dialect_of(anal) & ~dialect_of(other)) ) return(0);
 	dialect_of(anal) &= ~dialect_of(other);
+	settle_flags(anal);
 	return(1);
+}
+
+/*
+ * A fixed order of the analyses that are joined, by what else they may differ
+ * in: the longest stem, which has the most accents and marks of quantity, then
+ * the last in the order of the letters, which puts a smooth breathing before a
+ * rough one; then the crasis.
+ */
+static int text_order(gk_analysis *one, gk_analysis *other)
+{
+	const size_t length = strlen(stem_of(one));
+	const size_t other_length = strlen(stem_of(other));
+	const int stems = strcmp(stem_of(other),stem_of(one));
+
+	if( length != other_length ) return(length > other_length ? -1 : 1);
+	return(stems ? stems : strcmp(crasis_of(one),crasis_of(other)));
+}
+
+/*
+ * Join two analyses that have the same marks of usage in the first one.
+ *
+ * grc 3/10/91:  if an analysis has no dialects set, then this form
+ * can appear in any dialect.  don't add false constraints here.
+ *
+ * It is the ordinary form then, and the other one that a dialect makes alike:
+ * it stands alone. Of two others, the reading has the dialects of both, and
+ * the flags that are true in each of these dialects, whichever record says so
+ * (issue #201). The same goes for regions: it has some when both have.
+ */
+static void unite(gk_analysis *anal, gk_analysis *other)
+{
+	const GeogRegion regions = geogregion_of(anal) && geogregion_of(other) ?
+	    geogregion_of(anal) | geogregion_of(other) : 0;
+
+	if( ! dialect_of(anal) != ! dialect_of(other) ) {
+		if( dialect_of(anal) ) *anal = *other;
+	} else {
+		const Dialect dialects = dialect_of(anal) | dialect_of(other);
+		uint32_t flags[MORPHFLAG_MAX];
+		int i;
+
+		for(i=0;i<MORPHFLAG_MAX;i++)
+			flags[i] = anal->gs_flag_dialects[i] | other->gs_flag_dialects[i];
+		if( text_order(anal,other) > 0 ) *anal = *other;
+		memcpy(anal->gs_flag_dialects,flags,sizeof flags);
+		dialect_of(anal) = dialects;
+		settle_flags(anal);
+	}
+	geogregion_of(anal) = regions;
 }
 
 /*
  * Add an analysis to those of the same form, of which there is one at least.
  * There is one analysis for each set of marks, with the dialects that only
- * it gives the form: the marks and dialects do not depend on the order in
- * which the records are read. The stem and the other flags are still those of
- * the first record, or of one without a dialect. added is the first free
- * place, where the analysis is.
+ * it gives the form. Its marks, dialects, and flags do not depend on the order
+ * in which the records are read, nor do its stem, its crasis, and its regions
+ * when all the records have the same marks. added is the first free place,
+ * where the analysis is.
  */
 static void join_equiv_anals(gk_word *Gkword, int added)
 {
@@ -250,28 +343,8 @@ static void join_equiv_anals(gk_word *Gkword, int added)
 		if( equiv_anal(anals+added,anals+i) &&
 		    usage_marks(anals+added) == usage_marks(anals+i) ) break;
 	if( i < added ) {
-		/*
-		 * A reading is of a region when all its records are of one.
-		 */
-		const GeogRegion regions =
-		    geogregion_of(anals+i) && geogregion_of(anals+added) ?
-		    geogregion_of(anals+i) | geogregion_of(anals+added) : 0;
-
-		/*
-		 * grc 3/10/91:  if an analysis has no dialects set, then this form
-		 * can appear in any dialect.  don't add false constraints here.
-		 *
-		 * The new one replaces the other then, stem and flags included: it
-		 * is the ordinary form, the other one that a dialect makes alike.
-		 */
 		place = i;
-		if( dialect_of(anals+place) ) {
-			if( ! dialect_of(anals+added) )
-				anals[place] = anals[added];
-			else
-				dialect_of(anals+place) |= dialect_of(anals+added);
-		}
-		geogregion_of(anals+place) = regions;
+		unite(anals+place,anals+added);
 	} else {
 		totanal_of(Gkword)++;
 		morpheus_runtime_context_current()->analysis_total_analyses++;
@@ -463,6 +536,7 @@ printf("ends: "); PrntAGstr(ends_gstr_of(curanal),stdout);
 
 printf("\n");
 */
+	note_flags(curanal);
 	/*
 	 * if this is just a duplicate of some other analysis, do not
 	 * increment totanal_of(Gkword) -- thus leaving this redundant
