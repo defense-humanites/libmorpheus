@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "libmorpheus"
-version = "0.8.0"
+version = "0.9.0"
 description = "Morphological analysis, generation, and scansion for Ancient Greek and Latin"
 readme = "README.md"
 requires-python = ">=3.11"

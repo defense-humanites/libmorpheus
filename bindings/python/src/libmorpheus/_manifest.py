@@ -66,15 +66,15 @@ def _native_target(system: str, machine: str, name: str, suffix: str, library: s
 NATIVE_TARGETS: tuple[NativeTarget, ...] = (
     _native_target(
         "linux", "x86_64", "linux-x86_64-glibc", "Linux-x86_64-glibc", "lib/libmorpheus.so",
-        "56a572e94c0488d65e2fb5f23230f90a3debe74928834683b3ca4f698b8e340e",
+        "c0760515816409d82a068ea7557f081dbcf0a818125bc2c1f80c75d6e11fdf09",
     ),
     _native_target(
         "linux", "aarch64", "linux-aarch64-glibc", "Linux-aarch64-glibc", "lib/libmorpheus.so",
-        "3ec44085d91a9c5cb2a7846083941367728548fc4311534c3019dd6f11cc0e0b",
+        "e6eff3d11b5371e7d2b128f3533b3cd9655321f7d18ade3851f45b01f7037294",
     ),
     _native_target(
         "darwin", "arm64", "macos-arm64", "macOS-arm64", "lib/libmorpheus.dylib",
-        "60307a2f9cd7141a7b7a7b5bd8bd06772bb3768a532b434b02ea8b9e5601d457",
+        "9e567eaf0bd4392aa1c7ecbe48c83f2b04f0a4f63faf3eb90d2efc43ea9c08ec",
     ),
 )
 

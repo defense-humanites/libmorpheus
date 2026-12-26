@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Antoine Boquet
 /// <reference lib="esnext.disposable" />
 
-export declare const MORPHEUS_NODE_VERSION = "0.8.0";
+export declare const MORPHEUS_NODE_VERSION = "0.9.0";
 
 export declare const MorpheusLanguage: {
   readonly Greek: 0; readonly Latin: 1; readonly Italian: 2;
