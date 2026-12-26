@@ -35,7 +35,7 @@ Give the versions, the data with their revision and their corrections, the optio
 
 > The texts were analyzed with libmorpheus 0.11.0 and the Alpheios stem library (revision 4632415, with the corrections of @libmorpheus/data 0.6.0). Greek was converted to Beta Code with greek-conversion 1.0.0. A form without analysis was analyzed again without its accents. Lemmas with a hyphen were left out when a form had others. Of the 48,210 words, 312 had no analysis. When a word had several lemmas, […]. On a sample of 400 words drawn at random, […].
 
-The figures and the sample here are examples: put yours.:in[python]{ The command of the Python package 0.9.0 makes the corrections of `@libmorpheus/data` 0.6.0, and that of 0.8.0 those of 0.5.0: name the version that you used.}:in[node]{ The commands of the Node.js package 0.9.0 are those of `@libmorpheus/data` 0.6.0, and those of 0.8.0 are of 0.5.0: name the version that you used.} If you generated forms, add the digest of the index, which `MORPHEUS-DATA.json` gives, and the filters and options of the request.
+The figures and the sample here are examples: put yours.:in[python]{ The command of the Python package 0.9.0 makes the corrections of `@libmorpheus/data` 0.6.0, and that of 0.8.0 those of 0.5.0: name the version that you used.}:in[node]{ The commands of the Node.js package 0.9.0 make the corrections of `@libmorpheus/data` 0.6.0, and those of 0.8.0 the corrections of 0.5.0: name the version that you used.} If you generated forms, add the digest of the index, which `MORPHEUS-DATA.json` gives, and the filters and options of the request.
 
 ## Cite
 

@@ -168,7 +168,7 @@ Two voices are the sum of two others: the medio-passive, 6, has the bits of the 
   const options = ["Options", "OPTION", "AnalysisOption", "MorpheusAnalysisOption"];
   const effects = {
     STRICT_CASE: "Requires the capitalization given",
-    IGNORE_ACCENTS: "Ignores the accents, and tries another breathing when the form is not found",
+    IGNORE_ACCENTS: "Ignores the accents, reads a word without a breathing with both, and tries the other breathing when the form is not found",
     VERBS_ONLY: "Returns only the analyses of verbs",
     NO_CRASIS: "Does not undo crasis",
     QUICK: "Stops at the first dictionary class that answers",

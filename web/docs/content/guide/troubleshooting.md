@@ -18,7 +18,7 @@ The result is empty, and no error says why. Look at the word itself, as your pro
 | **Is in Greek script**: λόγος | [Convert it](/guide/greek-text#convert-a-text) to Beta Code: `lo/gos`. |
 | **Has a sign around it**: “ ”, « », parentheses, a dash | [Take it out](/guide/greek-text#what-the-analyzer-reads-of-a-text). |
 | **Has another apostrophe**: `a)p’` | Write the ASCII one, `'`, as greek-conversion does. |
-| **Is all in capitals**: ΑΝΘΡΩΠΟΣ | Write it in lowercase, and [ignore the accents](/guide/analysis-options#capitals). |
+| **Is all in capitals**: ΑΝΘΡΩΠΟΣ | [Ignore the accents](/guide/analysis-options#capitals). If you write it in lowercase, keep the first capital of a name. |
 | **Has no accents or breathings**, or not those of Attic | [Ignore the accents](/guide/analysis-options#accents). |
 | **Has a macron, a diaeresis, or a ligature**, in Latin: *virtūs*, *poëta*, *sæpe* | [Clean it](/guide/latin#clean-a-text). |
 | **Is a name without its capital**: *roma*, `a)qh=nai` | Give it its capital: the analyzer tries a capital word in lowercase, and not the reverse. |

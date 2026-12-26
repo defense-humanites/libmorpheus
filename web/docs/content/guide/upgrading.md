@@ -45,16 +45,17 @@ npm writes `^0.9.0`, for example, in `package.json`. Before 1.0.0, this stands f
 
 ## From 0.10.0 to 0.11.0
 
-Native 0.11.0 comes with Python 0.9.0, Node.js 0.9.0, and WebAssembly 0.8.0.:in[python node]{ The commands of the package now acquire [the data of 0.6.0](#the-data-of-libmorpheus-data-0-6-0): take them with the library.} The speed is the same. The results change in these cases:
+Native 0.11.0 comes with Python 0.9.0, Node.js 0.9.0, and WebAssembly 0.8.0.:in[python node]{ The commands of the package now acquire [the data of 0.6.0](#the-data-of-libmorpheus-data-0-6-0): take them with the library.} The speed is the same, but for Greek words without a breathing when the accents are ignored, which take about a quarter more time. The results change in these cases:
 
 - **Greek without accents.** When you [ignore the accents](/guide/analysis-options#accents), a word without its breathing is read with both: `*aqhnai`, `*ellas`, and `rhtwr` had no analysis, and `en` was not ἐν. The short words have more lemmas than before.
-- **Latin spellings.** *u* is read for *v* in more words (*ceruical*, *uua*), and *ex-* for *exs-* (*exultate*). *comedit* is read, under `con-edo#1`, and *conedit*, which no text of [our corpora](/guide/coverage) has, no longer is.
+- **Latin spellings.** *u* is read for *v* in more words (*ceruical*, *uua*), and *ex-* for *exs-* (*exultate*). `'rosa`, after a quotation mark, is *rosa*. *comedit* is read, under `con-edo#1` and `con-edo#2`, and *conedit*, which no text of [our corpora](/guide/coverage) has, no longer is.
 - **Rare Greek compounds** are read: those of three preverbs, or with a preverb cut short.
+- **The scansion** of *pariete*, *parietibus* tries their *i* as a consonant, as in *abiete*: two more verses of the *Aeneid* are sure.
 - **The flags are more complete.** Of 147,068 forms of the Greek corpora, 3,960 change, nearly all by a flag, a region, or the text of the stem: only 4 gain or lose a reading. A reading that unites several entries of the data now has the flags that are true in all its dialects, whatever the order of the entries. If you filter by a flag, read [what the flags do not say](/reference/morphology-flags#limits).
 - **The regions** of a form, such as `laconia`, are given: the field was always empty.
 - **Generation** gives the compounds of ἀμφί their elided forms, ἀμφέβαλε beside ἀμφιέβαλε, and no longer gives what analysis does not read: compounds of several preverbs, as προεπαρελάμβανον, and the nouns and adjectives that were under a verb. In Latin, most of the repeated forms are gone, with their flag `has-preverb`: do not use this flag to find the compounds.
 
-**A stem library without `stemsrc/vbs.cmp.ml`**, the list of compound verbs, is refused when it is opened. The data that the commands acquire have it.:in[wasm]{ If you choose the files that you load, take those of `Morpheus.requiredFiles()`, which now lists it.}
+**A stem library without `stemsrc/vbs.cmp.ml`**, the list of compound verbs, is refused when it is opened. The data that the commands acquire have it.:in[wasm]{ If you choose the files that you load, add this one to [the others](/wasm/module-and-data#the-files).}
 
 :in[python]{**The options of an analysis** are the members of `AnalysisOption`. The former name, `Option`, still works, but an earlier version of the package cannot load the options that this one pickles.}:in[node wasm]{**The options of an analysis** are the members of `MorpheusAnalysisOption`. The former name, `MorpheusOption`, still works.}:in[wasm]{ `analyzeCompat()` is deprecated: use `analyze()`.}:in[c]{**[The compatibility API](/c/cruncher)** and the program `cruncher` are deprecated, and do not change: they stay in all the versions of ABI 2.}
 

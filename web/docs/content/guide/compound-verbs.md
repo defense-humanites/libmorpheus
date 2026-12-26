@@ -88,6 +88,7 @@ A compound of one preverb also comes with the variants that analysis accepts, ea
 | Variant | Example | Flag |
 | --- | --- | --- |
 | Apocope | κάββαλε, from καταβάλλω | `apocope` |
+| ἀμφ- for ἀμφι-, before a vowel | ἀμφέβαλε, from ἀμφιβάλλω | `elided-preverb` |
 | ἐς for εἰς | ἐσβάλλω | `short-eis` |
 | ξυν- for συν- | ξυνέβαλον | `sigma-to-ci` |
 | ἐνι- for ἐν-, ποτι- and προτι- for προσ-, πεδα- for μετα- | ποτιβάλλω | `en-to-eni`, `pros-to-poti`, `pros-to-proti`, `meta-to-peda` |
@@ -96,7 +97,7 @@ A compound of one preverb also comes with the variants that analysis accepts, ea
 | The preverb without aspiration, in Ionic | ἀπίκετο, from ἀφικνέομαι | `unaspirated-preverb` |
 | προὔ- for προε-, in Attic | προὔβαλλον | none |
 
-:n[exclude_preverb_variants / excludePreverbVariants / MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS] leaves them all out:
+:n[exclude_preverb_variants / excludePreverbVariants / MORPHEUS_GENERATION_EXCLUDE_PREVERB_VARIANTS] leaves them all out. For ἀμφί, it then leaves ἀμφιέβαλε alone, and not ἀμφέβαλε, the usual form:
 
 ```python
 from libmorpheus import GenerationOptions

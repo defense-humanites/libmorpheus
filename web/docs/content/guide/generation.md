@@ -452,7 +452,7 @@ The default gives the first three. The last joins a stem that the data give to e
 
 ## Known limits
 
-These figures were measured with version 0.9.0. Of the words of the Perseus treebank (AGDT 2.1) whose lemma generation knows, 98.7 % are among the forms that it gives that lemma by default, and 98.8 % with an exhaustive request. Most of the others are another word for the data, as εἶπον, which is no form of λέγω, or a crasis, as κἀγώ. In the other direction, 99.9 % of the forms of 1,500 lemmas, and 97.6 % of those of 120 compounds, analyze back to their lemma with the same tense and mood.
+The figures of this section were measured with version 0.9.0. Of the words of the Perseus treebank (AGDT 2.1) whose lemma generation knows, 98.7 % are among the forms that it gives that lemma by default, and 98.8 % with an exhaustive request. Most of the others are another word for the data, as εἶπον, which is no form of λέγω, or a crasis, as κἀγώ. In the other direction, 99.9 % of the forms of 1,500 lemmas, and 97.6 % of those of 120 compounds, analyze back to their lemma with the same tense and mood.
 
 In Latin, generation gives every reading that analysis gives the words of seven annotated corpora, but for 7 of 233,718, and analysis reads back 99.97 % of the 5.4 million forms of the lexicon.
 
