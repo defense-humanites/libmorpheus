@@ -51,6 +51,23 @@ the corpus.
   ἀνδρῶν, `no-comparison` to *ago*; and *primus* is a superlative, as one of its two
   entries says. The stem is the longest, with its accents and marks of quantity. No
   reading is added or lost.
+- **Generation gives the compounds of ἀμφί their elided forms**, with the flag
+  `elided-preverb`: ἀμφέβαλε, ἀμφεκάλυψε, ἄμφεπε, beside ἀμφιέβαλε (#243). Without the
+  preverb variants, nothing is added. These compounds have about a quarter more forms.
+- **Generation no longer gives forms of compounds of several preverbs that analysis
+  cannot read** (#304): two augments (προεπαρελάμβανον), a spelling that stands only at
+  the beginning of a word (διύββαλλε), or ἐνι- between two preverbs (προενικατοίκιζε).
+  προσηνέβαλλον, which analysis reads, stays.
+- **Generation no longer gives a verb the nouns and adjectives of its derivation**, which
+  analysis never gives to it: βλής under βάλλω, δράνης under δραίνω (#279). The verbal
+  adjective in -τέος stays. The verb λαμβάνω loses λαβητέος, which the data file
+  otherwise, and that no analysis reads. 13 verbs change.
+- **A hyphen in a Latin stem no longer makes the same form come twice** (#300): `nequam`
+  gave *nēquam* from `ne_quam` and from `ne_-quam`. A compound no longer repeats a form of
+  its own records either: 103,034 records fewer, of 5,808,341, and no spelling lost. Nearly
+  all had the flag `has-preverb`, which 844 compounds, such as *abbrevio*, no longer have
+  on any form. 2,203 records still repeat another, where the data have two stems for one
+  form, as in *assideo*.
 - WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
   bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0

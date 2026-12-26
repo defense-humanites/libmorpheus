@@ -428,6 +428,32 @@ static void check_flags_distinguish(morpheus_context *context)
   morpheus_generation_result_free(result);
 }
 
+/*
+ * The hyphen that parts a stem in some sources distinguishes nothing: the data
+ * have both ne_quam and ne_-quam, which the result spells alike.
+ */
+static void check_hyphens(morpheus_context *context)
+{
+  morpheus_generation_result *result=generate(context,"nequam",NULL);
+  const size_t total=morpheus_generation_result_count(result);
+  size_t i;
+  size_t j;
+
+  assert(total);
+  for(i=0;i<total;i++) {
+    morpheus_generation first;
+
+    assert(morpheus_generation_result_get(result,i,&first)==MORPHEUS_OK);
+    for(j=i+1;j<total;j++) {
+      morpheus_generation second;
+
+      assert(morpheus_generation_result_get(result,j,&second)==MORPHEUS_OK);
+      assert(memcmp(&first,&second,sizeof first));
+    }
+  }
+  morpheus_generation_result_free(result);
+}
+
 static void check_compounds(morpheus_context *context)
 {
   morpheus_generation_options options=default_options();
@@ -566,6 +592,7 @@ int main(int argc, char **argv)
   check_compounds(context);
   check_variants_only_add(context);
   check_flags_distinguish(context);
+  check_hyphens(context);
   check_options(context);
   assert(!count(context,"nullumverbum"));
 

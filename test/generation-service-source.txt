@@ -64,6 +64,13 @@
 :vs:paideu w_stem
 :aj:paideut os_on reg_conj
 :aj:paideut verb_adj2
+:no:paideu s_tos e_stem masc
+:aj:paideu hs_es ainw
+
+:le:homonym
+:vs:lu w_stem
+:no:log os_ou masc
+:no:log s_tos e_stem masc
 
 :le:xalko/s
 :no:xalk os_ou suff_acc,masc
