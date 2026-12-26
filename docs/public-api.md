@@ -603,7 +603,7 @@ this representation; raw engine bytes and sparse historical flag numbers are
 not returned.
 
 An analysis and a generated record have the flags of the word together with those of
-its preverb, stem and ending. For the same form, they are nearly always the same: see
+its preverb, stem and ending. For the same form, they are usually the same: see
 [the limits](#what-the-flags-do-not-say) below. Only `mixed-dialects` is proper to
 [generation](#greek-lemma-generation). Stem
 flags such as the irregular comparative and superlative markers therefore set
@@ -621,29 +621,38 @@ The flags are clues from the data and from the way in which the engine found the
 They are not a full description of it. This holds from native release 0.11.0, with data
 0.6.0.
 
-**An absent flag denies nothing.** When several entries of the data give the same form,
-analysis makes one reading of them, with the dialects of all. This reading has a flag when,
-for each of its dialects, one of these entries has it. What is true of one dialect only is
-left out, though generation, which gives each entry its record, has it there.
+**An absent flag denies nothing.** Several entries of a lemma may give the same form with
+the same features. When they also agree on the class of the stem and on the marks of usage
+(`late`, `poetic`…), analysis makes one reading of them:
 
-**A flag that is present may come from one entry only**, when several are of the same
+- If one of the entries has no dialect, it is the ordinary form, and it stands alone: the
+  flags, stem, and crasis of the entries that have a dialect are left out.
+- Otherwise, the reading has the dialects of all, and a flag when, for each of these
+  dialects, one of the entries has it. A flag that is true in only some of them is left out.
+  Generation, which gives each entry its record, has it there.
+
+**Look at all the readings of a form.** Entries that differ more stay apart: εἶπον has
+readings with `has-augment`, and others that are `unaugmented`.
+
+**A flag that is present may come from one entry only**, when several entries have the same
 dialects: *primus* is `irregular-superlative`, and a superlative, for one of its two
-entries. `unaugmented` is the exception: all the entries must agree.
+entries. `unaugmented` is the exception: all the entries that a reading unites must agree.
 
 | Flag or field | Limit |
 | --- | --- |
-| `has-augment`, `unaugmented` | A few rare readings have both, such as `h)/noicen` in Ionic: 140 of the 257,979 readings of the forms of the Greek treebanks. |
-| `reduplication` | Analysis gives it to the perfects that it derives from the present, such as πεφίληκα, and not to those whose stem is in the data, such as λέλυκα. Generation never gives it to a perfect. Use the tense to find them. |
-| `poetic` | A preverb in apocope makes a form poetic (`ka/tqane`), unless `MORPHEUS_OPTION_DIALECT_HOMERIC` alone is asked for: it is ordinary there. |
-| `unaspirated-preverb` | In a compound of ὑπό or ὑπέρ, it may be of the preverb before them: `katupe/reisi`. |
-| `apocope`, `dissimilation`, `unaspirated-preverb` | Data 0.6.0 leave them out of the analysis of 57 entries, since earlier engines gave them to other words too (#289). |
+| `has-augment`, `unaugmented` | A past indicative may have neither, when the data give the form or the stem with its augment: ἦν, ᾔει, ἐπέθεσαν. A few rare readings have both, such as `h)/noicen` in Ionic: 140 of the 257,979 readings of the forms of the Greek treebanks. |
+| `reduplication` | Analysis gives it to the perfects that it derives from the present, such as πεφίληκα, and not to those whose stem is in the data, such as λέλυκα. Generation does not give it to the perfects. Some aorists have it too: ἤγαγον. Use the tense to find the perfects. |
+| `raw-preverb`, `elided-preverb`, `syllabic-augment`, and Latin `has-preverb` | Generation often leaves them out where analysis gives them. |
+| `poetic` | A preverb in apocope makes a form poetic. With `MORPHEUS_OPTION_DIALECT_HOMERIC` alone, only the spellings that the table of preverbs marks keep the flag: `ka/bbale` does, `ka/tqane` does not. |
+| `unaspirated-preverb` | In a compound of ὑπό or ὑπέρ, it may belong to the preverb before them: `katupe/reisi`. |
+| `apocope`, `dissimilation`, `unaspirated-preverb` | Data 0.6.0 leave them out of the analysis of 57 entries, since earlier engines gave them to the other readings of the same word too (#289). |
 | `enclitic`, and any flag of an entry | An error of the data stays: νῦν is `enclitic`. |
-| `stem`, `crasis` | One text for all the entries of the reading: the longest stem, and the first crasis in alphabetical order. It may not be the only one possible. |
+| `stem`, `crasis` | One text for all the entries that a reading unites: the longest stem, and the first crasis in the order of the beta code. It may not be the only one possible. |
 | `geographic_region` | A reading has a region only when all its entries have one. Nearly all are `laconia`, from endings in the data. |
 
-The flags do not depend on the order of the entries. The stem, the crasis, and the region
-might, for entries that also differ by `late`, `poetic`, or another mark of usage. No entry
-of the data is known to do so.
+The flags do not depend on the order of the entries in the data. The stem, the crasis, and
+the region might, for entries that also differ by a mark of usage. No form of the Greek
+treebanks shows it. The order of the readings in a result does depend on it.
 
 ## Fixed-capacity text
 
