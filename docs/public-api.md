@@ -319,11 +319,11 @@ same tense and mood, on samples (seed 78):
 One form in three of the two last was read in the third line, and in the second
 for the exhaustive request. The failures gather in a few verbs: four fifths of
 those of the 120 compounds are forms of συναΐσσω and καταΐσσω. The test
-`greek_generation_round_trip` reads the forms of 400 lemmas and of twenty reviewed
-words at each change.
+`greek_generation_round_trip` reads the forms of 400 lemmas and of 28 reviewed words
+at each change.
 
-These measures were made for 0.9.0. Native release 0.11.0 no longer gives the variants of
-several preverbs that analysis cannot read. On another sample of 60 such compounds,
+These measures were made for 0.9.0. Native release 0.11.0 no longer gives most of the
+variants of several preverbs that analysis cannot read. On another sample of 60 such compounds,
 with data 0.6.0, the forms without any reading go from 4,820 of 329,087 to 1,061 of
 325,188, all of them of one verb, προσεπιρρέω.
 

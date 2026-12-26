@@ -429,8 +429,8 @@ static void check_flags_distinguish(morpheus_context *context)
 }
 
 /*
- * Nor does the hyphen that ends a stem in some sources: the data have both
- * ne_quam and ne_-quam, which the result spells alike.
+ * The hyphen that parts a stem in some sources distinguishes nothing: the data
+ * have both ne_quam and ne_-quam, which the result spells alike.
  */
 static void check_hyphens(morpheus_context *context)
 {

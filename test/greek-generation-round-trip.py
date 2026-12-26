@@ -43,6 +43,10 @@ GIVEN = {
     'sunepiti/qhmi': 'sunepe/qeto cunepe/qeto',
     'a)fikne/omai': 'a)fi/keto a)pi/keto',
     'proba/llw': 'proe/ballon prou)/ballon prou)ba/lleto',
+    # Several preverbs: each of their variants has to read back.
+    'sumparabai/nw': 'sumpare/bainon cumpare/bainon',
+    'prosanaba/llw': 'prosane/ballon proshne/ballon',
+    'proegkatalei/pw': 'proegkate/lipon',
     'proe/xw': 'proe/xein prou)/xein',
     'su/mmaxos': 'su/mmaxos cumma/xwn',
     # Homographs that the data number: le/gw2, ce/nos1 and 2, o(do/s1 and 2, w(/ra2.

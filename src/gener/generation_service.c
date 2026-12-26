@@ -1001,9 +1001,9 @@ append_field(char *text, size_t length, size_t size, unsigned long value)
  * A word without mood or case has its kind instead: w(/s is an adverb of its
  * own and the conjunction w(s with an accent.
  *
- * The hyphen that ends a stem in some sources does not count in Latin, where
- * a form comes once: the result leaves it out, so that ne_quam and ne_-quam
- * are one form.
+ * The hyphen that parts a stem in some sources (ne_-quam, ab-solv) does not
+ * count in Latin, where a form already given is left out: the result does not
+ * have it, so that ne_quam and ne_-quam are one form.
  */
 static void
 form_reading(const gk_word *form, char *reading, size_t size)
@@ -1862,6 +1862,12 @@ compound_variants(generation_pass *pass, const char *preverbs,
 			     strstr(keys,"unasp_preverb")))
 				continue;
 			if (pass->several_preverbs && strstr(keys,"raw_preverb"))
+				continue;
+			/*
+			 * Analysis finds eni between two preverbs, and then reads
+			 * nothing: proenikatoi/kize, of proegkatoiki/zw.
+			 */
+			if (!last && cursor != preverbs && strstr(keys,"en_to_eni"))
 				continue;
 			if (!pass->exhaustive && sounds_make(variants + variant))
 				continue;

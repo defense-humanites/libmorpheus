@@ -193,8 +193,10 @@ the same features. The 1,747 others are all known:
 
 These figures are those of data 0.5.0, but for the choice of *reverto*. The names with a point,
 and 62 of the names without a form, have been corrected since. Native release 0.11.0 gives
-about 2 % fewer records: a compound no longer repeats a form of its own records that the data
-write with a hyphen at the end of the stem.
+about 2 % fewer records: a compound no longer repeats a form of its own records whose stem
+the data write with a hyphen (`ab-solv`). Nearly all the records left out had the flag
+`has-preverb`, and the one that stays does not. So the flag does not tell the compounds: 844
+of them have it on no form.
 
 185 names have no form: their class has no table of endings, or they are those
 that the published list of compounds gives to no verb.
