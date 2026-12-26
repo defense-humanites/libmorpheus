@@ -73,7 +73,10 @@ export const MorpheusAnalysisOption = Object.freeze({
 /** @deprecated Use `MorpheusAnalysisOption`, which is the same object. */
 export const MorpheusOption = MorpheusAnalysisOption;
 
-/** Flags for the historical text output of `analyzeCompat()`. */
+/**
+ * Flags for the historical text output of `analyzeCompat()`.
+ * @deprecated With `analyzeCompat()`: use `analyze()`.
+ */
 export const MorpheusCompatFlag = Object.freeze({
   BufferAnalyses: 0o10,
   CheckPreverb: 0o20,
@@ -523,6 +526,7 @@ export class MorpheusContext {
   /**
    * Run the historical text analyzer (`cruncher` output). Returns the text
    * together with the engine's analysis and lemma counts.
+   * @deprecated Use `analyze()`. It will not be in the version of the package for ABI 3.
    */
   analyzeCompat(betaCode, flags = MorpheusCompatFlag.PerseusFormat | MorpheusCompatFlag.StrictCase) {
     const context = this.#require();

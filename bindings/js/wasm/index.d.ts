@@ -75,7 +75,10 @@ export interface MorpheusAnalyzeOptions {
   dialects?: readonly MorpheusDialectOption[];
 }
 
-/** Flags for the historical text output of `analyzeCompat()`. */
+/**
+ * Flags for the historical text output of `analyzeCompat()`.
+ * @deprecated With `analyzeCompat()`: use `analyze()`.
+ */
 export const MorpheusCompatFlag: Readonly<{
   BufferAnalyses: number;
   CheckPreverb: number;
@@ -178,6 +181,7 @@ export interface MorpheusGenerationOptions {
   degree?: number;
 }
 
+/** @deprecated With `analyzeCompat()`: use `analyze()`. */
 export interface MorpheusCompatOutput {
   readonly text: string;
   readonly analysisCount: number;
@@ -282,6 +286,7 @@ export class MorpheusContext {
   readonly language: MorpheusLanguage;
   readonly closed: boolean;
   analyze(betaCode: string, options?: bigint | number | MorpheusAnalyzeOptions): MorpheusRawAnalysis[];
+  /** @deprecated Use `analyze()`. It will not be in the version of the package for ABI 3. */
   analyzeCompat(betaCode: string, flags?: number): MorpheusCompatOutput;
   generate(lemma: string, options?: MorpheusGenerationOptions): MorpheusGenerations;
   scan(text: string, options?: MorpheusScansionOptions): MorpheusScansion[];

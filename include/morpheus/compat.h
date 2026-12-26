@@ -3,6 +3,11 @@
 #ifndef MORPHEUS_COMPAT_H
 #define MORPHEUS_COMPAT_H
 
+/*
+ * Deprecated since 0.11.0: this header stays in all the versions of ABI 2, and will not be
+ * in ABI 3. Use morpheus_analyze() in <morpheus/morpheus.h>.
+ */
+
 #include <morpheus/morpheus.h>
 
 #ifdef __cplusplus
