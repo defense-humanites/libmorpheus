@@ -13,8 +13,8 @@ the corpus.
 
 Target project version: **0.11.0**. C ABI: **2**. Shared-library SONAME: **1**.
 
-This native release reads more words: Greek ones without accents or breathing, Latin ones
-with *u* for *v*. Its flags say more, and no longer depend on the order of the data.
+This native release reads more words: with the option that ignores accents, Greek ones without
+their breathing; Latin ones with *u* for *v*. Its flags say more, and no longer depend on the order of the data.
 Generation gives the elided forms of ἀμφί, and leaves out forms that analysis does not read.
 The C ABI does not change. It is the release WebAssembly binding 0.8.0 is compiled from and
 declares. The releases published since 0.10.0 (WebAssembly 0.7.1, Node.js and Python 0.8.0,

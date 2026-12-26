@@ -3,8 +3,8 @@
 # libmorpheus 0.11.0
 
 This native release reads more words, and generates forms closer to what analysis reads.
-It finds Greek words written without accents or breathing, and Latin ones that spell *v* as
-*u*. Its flags say more, and no longer depend on the order of the data. It is the release
+With the option that ignores accents, it finds Greek words written without their breathing;
+it finds Latin ones that spell *v* as *u*. Its flags say more, and no longer depend on the order of the data. It is the release
 WebAssembly binding 0.8.0 is compiled from and declares
 ([release-wasm-0.8.0.md](release-wasm-0.8.0.md)).
 
@@ -13,7 +13,8 @@ WebAssembly binding 0.8.0 is compiled from and declares
 - **Greek without accents** (#298). With `MORPHEUS_OPTION_IGNORE_ACCENTS`, a word in a vowel
   without its breathing has the readings of both: `*aqhnai`, `*ellas`, and `en`, which was
   only a form of εἰμί.
-- **Latin spellings** (#295): `ceruical`, `UUA`, `expatiaveritis`, `exultate`, `comedit`.
+- **Latin spellings** (#295): `ceruical`, `UUA`, `expatiaveritis`, `exultate`. The compounds of
+  *edo* are in *com-*, `comedit`, and no longer in *con-*.
 - **Greek compounds** (#296, #305): those of three preverbs, the last of them rough, whole
   forms after a preverb in apocope, and the verbs in ἀϋ-.
 - **Labels** (#201, #297, #301). A reading that unites several entries has the flags that
@@ -26,6 +27,9 @@ WebAssembly binding 0.8.0 is compiled from and declares
 - **Scansion** (#306): *parietibus* with its *i* as a consonant.
 - **Robustness** (#290, #294, #299, #302). A stem library without its list of compound verbs
   is refused when the context opens. Two reads of memory out of place are corrected.
+
+It also announces an end (#329): the historical text interface, `<morpheus/compat.h>` and
+`cruncher`, is deprecated. Nothing changes in it, and it stays in all the versions of ABI 2.
 
 The version is a minor one: labels and paradigms change for callers that give no option. No
 function, type or constant changes.
@@ -52,17 +56,19 @@ corpora that the project measures with, and the lemmas those of their readings:
 - **Greek analyses, ignoring accents.** 104 forms have their first reading, and none loses a
   lemma. These forms are written with their breathings: the option brings much more to a text
   without them.
-- **Latin analyses.** 46 forms have their first reading, 59 a new lemma, and none loses one. 9
-  others have more readings of the lemma that they had (*extinguit*).
+- **Latin analyses.** 59 forms have a new lemma, for 46 of them with their first reading, and
+  none loses one. 9 others have more readings of the lemma that they had (*extinguit*). No
+  text of the corpora has `conedit`, which is no longer read.
 - **Greek paradigms.** By default, 43,300,015 records instead of 43,368,510. 12,615 of the
   15,150 lemmas only gain a region in some records. 2,218 keep their number of records, and
-  gain flags: in a sample of 70, `has-augment` alone. 102 have more records, 81 of them
-  compounds of ἀμφί, and 215 fewer. The largest result stays at 50,039, under the limit of
+  nearly all of them only gain `has-augment`. 102 have more records, most of them compounds
+  of ἀμφί, and 215 fewer. The largest result stays at 50,039, under the limit of
   65,536. The exhaustive request, whose largest result is 61,233 in both versions,
   changes in the same way.
-- **Latin paradigms.** 3,407,614 records instead of 3,480,684. No spelling is lost.
-  The name of a compound no longer has the flag `has-preverb` on every form: 844 compounds
-  have it on none ([gener-latin.md](gener-latin.md)).
+- **Latin paradigms.** 3,407,614 records instead of 3,480,684. No spelling is lost,
+  but for the compounds of *edo*, now in *com-*. A compound no longer has the flag
+  `has-preverb` on every form: 844 compounds of the whole index have it on none
+  ([gener-latin.md](gener-latin.md)).
 
 A program that filters by a flag should read [what the flags do not
 say](public-api.md#what-the-flags-do-not-say). One that chooses its data files itself
@@ -82,9 +88,9 @@ the archives of this release: they can be written only once it is published
 
 ## Known limits
 
-Those of [0.9.0](release-0.9.0.md#known-limits), and:
+Those of [0.9.0](release-0.9.0.md#known-limits), but for the first, on the order of the entries,
+which this version corrects (#201), and:
 
-- Generation gives ἐπαφίημι and its compounds an augment that analysis does not read (`e)phf-`).
 - The elided ἀμφ- with an augment before it (ἠμφεγνόει) is read, and not generated.
 - *comedit* is read under the name `con-edo#1` until the data name the compound.
 - *abies*, *aries* and *paries* have a long *e* in the data where verse has it short (#327).
@@ -132,10 +138,10 @@ baseline. All the result counts equal the baseline's.
 This is the second of two runs on the same commit, seven minutes apart, and the only one
 retained. The first gave 91 µs (+16.5 %) for the first row, whose start had also taken
 twice as long, 2,549 µs (−4.7 %) for `cruncher-cold`, and 4,285 µs (+8.0 %) for the maximal
-generation with one context: such differences are those between two runs. Instructions were
+generation with one context, among others: such differences are those between two runs. Instructions were
 counted too, with Callgrind on Linux, on the two versions built by the same compiler.
-`cruncher` executes 0.9 % more of them on the words of the test corpus, 21 times over, and a
-warm generation 1.4 % more for ἵημι and 0.5 % more for καταβάλλω. Speed is that of 0.10.0.
+The new one executes about 1 % more of them, or less, for `cruncher` on the words of the test
+corpus and for the generation of ἵημι and καταβάλλω. Speed is that of 0.10.0.
 
 Peak RSS stays within 8.4 %.
 

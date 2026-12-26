@@ -9,8 +9,8 @@ contract and, in its last section, the publication.
 ## Why a new version
 
 - The module shares the runtime of native 0.11.0
-  ([release-0.11.0.md](release-0.11.0.md)): Greek words are found without their accents or
-  their breathing, Latin ones with *u* for *v*; flags and regions say more; generation gives
+  ([release-0.11.0.md](release-0.11.0.md)): with `ignoreAccents`, Greek words are found
+  without their breathing; Latin ones are found with *u* for *v*; flags and regions say more; generation gives
   ἀμφέβαλε, and leaves out forms that analysis does not read.
 - `MorpheusAnalysisOption` is the name of the options of `analyze()` (#229), like
   `MorpheusCompatFlag` for those of `analyzeCompat()`. `MorpheusOption` is deprecated, and stays
@@ -18,6 +18,7 @@ contract and, in its last section, the publication.
 - `Morpheus.requiredFiles()` lists `stemsrc/vbs.cmp.ml`, without which a stem library is now
   refused when it opens (#290). A program that chooses the files that it loads must have it;
   those that `@libmorpheus/data` writes do.
+- `analyzeCompat()` and `MorpheusCompatFlag` are deprecated (#329), without any change.
 
 The minor version follows the project's rule within 0.x: labels and paradigms change for
 callers that give no option. The records of `analyze()`, `generate()` and `scan()` keep their
