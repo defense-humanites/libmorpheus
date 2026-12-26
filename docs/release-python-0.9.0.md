@@ -14,7 +14,10 @@ intended contract and, in its last section, the publication.
   - Flags are more complete, and a few wrong ones are gone. The geographic region is no
     longer always empty.
   - Generation gives the elided forms of ἀμφί, and leaves out forms that analysis does not
-    read. In Latin, `has-preverb` no longer marks every form of a compound.
+    read, and the nouns and adjectives under a verb. In Latin, more compounds have
+    `has-preverb` on none of their forms.
+  - A stem library without `stemsrc/vbs.cmp.ml` is refused when it opens. Those that
+    the package acquires have the file.
   - `libmorpheus-native` and `libmorpheus-setup` acquire the `v0.11.0` archives.
 - **The data of `@libmorpheus/data` 0.6.0** ([release-data-0.6.0.md](release-data-0.6.0.md)), which
   this package prepares itself, with the same corrections.
@@ -24,9 +27,11 @@ intended contract and, in its last section, the publication.
     for Greek and `d3c6a63f…` for Latin, and refuses the former ones.
   - *revertit* is under *reverto*, and 37 Greek names without a right breathing are corrected
     or taken out.
+  - `libmorpheus-data --subset runtime` leaves out the files that the runtime never opens,
+    of which `stemsrc/lemlist`. `libmorpheus-setup` still writes the full subset.
 - **The options of `analyze()` are named `AnalysisOption`** (#229). `Option` is
   deprecated, and stays as another name of the same object until the next major version. `repr()` and
-  the pickled values have the new name, which an earlier version cannot load.
+  the pickled options have the new name, which an earlier version cannot load.
 
 The minor version follows the project's rule within 0.x: labels and paradigms change
 for callers that give no option. No function is added, changed or removed.
