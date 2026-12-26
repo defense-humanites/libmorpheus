@@ -435,7 +435,9 @@ class Context:
         try:
             option_value = operator.index(options)
         except TypeError:
-            raise TypeError(f"options must be one or more of AnalysisOption, not {options!r}") from None
+            raise TypeError(
+                f"options must be one or more of AnalysisOption, not {options!r}"
+            ) from None
         if option_value < 0 or option_value > (1 << 64) - 1:
             raise ValueError("analysis options exceed uint64")
         with self._lock:

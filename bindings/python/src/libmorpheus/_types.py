@@ -28,8 +28,8 @@ class Status(IntEnum):
     RESULT_LIMIT_EXCEEDED = 9
 
 
-#: Options of ``analyze()``, which combine with ``|``.
 class AnalysisOption(IntFlag):
+    """Options of analyze(), which combine with "|". `Option` is its former name, deprecated."""
     NONE = 0
     STRICT_CASE = 1 << 0
     IGNORE_ACCENTS = 1 << 1
