@@ -593,8 +593,9 @@ internal identifiers. No stemlib record number is a supported ABI value.
 
 Two text fields of `morpheus_analysis` are reserved, and always empty: `english_form` and
 `domains`. The stem library labels some stems with the authors or the kinds of text where a
-dictionary finds them (`*pind.`, `*trag.`), but the engine does not give these labels to a
-reading.
+dictionary finds them (`*pind.`, `*trag.`), but the library does not copy these labels into
+the record. Only the detailed text of the compatibility API (`cruncher -d`) has them, with
+the stem.
 
 ## Public traits
 
