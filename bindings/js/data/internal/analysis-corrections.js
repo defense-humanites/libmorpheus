@@ -262,6 +262,47 @@ const LOST_LABELS = [
   ["vbind", "unaugmented", [
     ["ei)wq", ":ei)/wqa:perf_act:plup"],
   ]],
+  // Up to native 0.10.0, the engine also gave these to the other readings of the word.
+  ["nomind", "unasp_preverb", [
+    ["2katoti", "kato/ti:kaqo/ti:adverb:ionic"], ["2katoti", "kato/ti:kato/ti:adverb:ionic"],
+    ["a)nthli", ":a)nth/lios:os_on"],
+  ]],
+  ["vbind", "dissimilation", [
+    ["tref", ":tre/fw:hs_es:reg_conj:comp_only"],
+  ]],
+  ["nomind", "apocope", [
+    ["2a)g", "a)/g:a)na/:prep:epic"], ["2a)m", "a)/m:a)na/:prep:epic"],
+    ["2a)mmiga", "a)/mmiga:a)na/miga:adverb:poetic"], ["2dai", "da/i+:da/i+s:s_tos:fem:dat:sg:epic:*il."],
+    ["2dain", "da/i+n:da/i+s:s_tos:fem:acc:sg:epic:*call."], ["2kad", "ka/d:kata/:prep:poetic"],
+    ["2kag", "ka/g:kata/:prep:poetic"], ["2kak", "ka/k:kata/:prep:poetic"], ["2kal", "ka/l:kata/:prep:poetic"],
+    ["2kam", "ka/m:kata/:prep:poetic"], ["2kan", "ka/n:ka/n:prep:poetic"], ["2kap", "ka/p:kata/:prep:poetic"],
+    ["2kar", "ka/r:kata/:prep:poetic"], ["2kat", "ka/t:kata/:prep:poetic"],
+    ["2w(ntinoun", "w(ntinou=n:o(/stis:relative:masc/fem/neut:gen:pl:late"],
+    ["a)gkris", ":a)na/krisis:is_ews:fem:poetic"], ["a)gkrous", ":a)na/krousis:is_ews:fem"],
+    ["a)mbat", ":a)nabato/s:os_on:epic"], ["a)mbat", ":a)nabato/s:os_on:epic:suff_acc"],
+    ["a)mboa", "a)mboa_:a)nabo/ama:ma_matos:neut"], ["a)mbol", ":a)nabolh/:h_hs:fem:suff_acc:poetic"],
+    ["a)mbola", ":a)mbola/s:s_dos:fem:stem_acc"], ["a)mfug", ":a)nafugh/:h_hs:fem:suff_acc:poetic"],
+    ["a)mpal", ":a)/mpalos:os_ou:masc"], ["a)mpausthri", ":a)napausth/rios:os_on:ionic"],
+    ["a)mpneu", ":a)na/pneuma:ma_matos:neut:poetic"], ["a)mpno", ":a)napnoh/:h_hs:fem:suff_acc:poetic"],
+    ["a)mptux", ":a)naptuxh/:h_hs:fem:suff_acc:poetic"], ["a)mpwt", ":a)/mpwtis:is_ews:fem"],
+    ["a)nde", ":a)nade/smh:ma_matos:neut:poetic"], ["a)ndh", ":a)na/dhma:ma_matos:neut"],
+    ["a)nqe", ":a)na/qema:ma_matos:neut:poetic"], ["a)nsxet", ":a)nasxeto/s:os_on:epic:suff_acc"],
+    ["a)ntit", ":a)/ntitos:os_on:poetic"], ["a)ntol", ":a)natolh/:h_hs:fem:suff_acc:poetic"],
+    ["a)ntoli", ":a)natolh/:h_hs:fem:suff_acc:poetic"], ["parbasi", ":para/basis:h_hs:fem:stem_acc:poetic"],
+    ["parbat", ":paraba/ths:hs_ou:masc:stem_acc"], ["parbat", ":parabato/s:os_on:suff_acc"],
+    ["parmon", ":para/monos:os_on"],
+  ]],
+  ["nomind", "dissimilation", [
+    ["2trixa", "tri/xa:qri/c:c_xos:fem:acc:sg"], ["2trixas", "tri/xas:qri/c:c_xos:fem:acc:pl"],
+    ["2trixe", "tri/xe:qri/c:c_xos:fem:nom/voc/acc:dual"], ["2trixes", "tri/xes:qri/c:c_xos:fem:nom/voc:pl"],
+    ["2trixesi", "tri/xesi:qri/c:c_xos:fem:dat:pl:poetic"],
+    ["2trixesin", "tri/xesin:qri/c:c_xos:fem:dat:pl:nu_movable:poetic"],
+    ["2trixessi", "tri/xessi:qri/c:c_xos:fem:dat:pl:epic:aeolic"],
+    ["2trixessin", "tri/xessin:qri/c:c_xos:fem:dat:pl:epic:aeolic:nu_movable"],
+    ["2trixi", "trixi/:qri/c:c_xos:fem:dat:sg"], ["2trixoiin", "tri/xoii+n:qri/c:c_xos:fem:gen/dat:dual:epic"],
+    ["2trixoin", "trixoi=n:qri/c:c_xos:fem:gen/dat:dual"], ["2trixos", "trixo/s:qri/c:c_xos:fem:gen:sg"],
+    ["2trixwn", "trixw=n:qri/c:c_xos:fem:gen:pl"],
+  ]],
 ];
 
 /**

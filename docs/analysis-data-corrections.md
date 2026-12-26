@@ -220,11 +220,12 @@ which patches do not cover. ἔσκυλκε is thus analyzed, and not generated.
 
 ## `lost-labels`
 
-**The error.** 92 entries of the stem indices lack a label that their source gives them:
+**The error.** 149 entries of the stem indices lack a label that their source gives them:
 
 | Label | Entries | Why it is lost |
 | --- | ---: | --- |
 | A gender | 48 | A line `@` adds an ending or a dialect to the record before it, and inherits what a comma joins to its class, but not the gender when a space comes before it: `:no:xalk eus_ews suff_acc masc`, then `@ nom pl attic`. ναῦς has no gender in its Attic forms, whose lines do not give it |
+| `apocope`, `dissimilation`, `unasp_preverb` | 57 | The indexer of Alpheios did not know them. The engine does: κάδ, ἀμβολή, τριχός |
 | The cases of σαυτοῦ and αἰγίλωψ | 4 | The source has three, in a form that the indexer dropped |
 | Any other | 40 | The source misspells it: `ioni`, `dimunitive`, `geog__name`, `stem_accc`, `impf`, `3sg` |
 
@@ -249,15 +250,25 @@ records in the same file.
 - The readings of ἀναλῶσαι… as compounds of ἡλόω, "to nail", are now Doric, as the
   source has `a(l`. Those of ἀναλίσκω are the same.
 
+**`apocope`, `dissimilation`, and `unasp_preverb` need native 0.11.0** (#289), and come with data
+0.7.0. An earlier engine also gives them to the other readings of the word: τρίχα, "in three",
+would have the dissimilation of θρίξ. With 0.11.0, over the 147,068 distinct forms of the
+Greek corpora, 46 change, by this flag alone, and only in the readings of the entry that has it. Generation
+already had these labels.
+
+As for a verb whose preverb is in apocope (κάββαλε), a reading with `apocope` that names no
+dialect is `homeric` when a request for analysis includes Homeric forms: ἀντολαί, κάδ, and even
+ὡντινοῦν, which the source calls late. Without this option, it still names no dialect, and
+generation never adds this one.
+
 The [generation patches](gener-data-patches.md#current-patches) correct the records
 themselves. The forms that only came from the lost labels are gone from both, such as
 ἀφηλικεστατώτατος, the superlative of a superlative.
 
 **Left as they are**:
 
-- `apocope`, `dissimilation`, and `unasp_preverb`, which 57 entries lack (κάδ, ἀμβολή,
-  τριχός). Up to native 0.10.0, the engine would also give them to the other readings of
-  the word: τρίχα, "in three", would have the dissimilation of θρίξ;
+- the Ionic stem of καθηγεμών, `kathgem`, for which the source writes `unasp_prev`: neither
+  index has the label;
 - the lines `@` of μέγας (`dual`, `pl`, `voc`) and those of τέσσαρες and its compounds
   (`end:rsi dat pl`), which follow a masculine or a neuter, and are for the three genders;
 - the lines `@` for one ending and nothing else, as `@ end:ew` of Ἀΐδης. The index of
