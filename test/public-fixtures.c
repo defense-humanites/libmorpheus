@@ -237,6 +237,22 @@ main(void)
     /* kata- cannot give way to the preverb of another entry. */
     assert(lemma_count(context,"proskakta/menai",0,"pro/s-ktei/nw") == 0);
   }
+  /* Flags that depended on the way that led to the reading (issue #297). */
+  assert(flag_count(context,"a)=gon",0,"a)/gw",
+                    MORPHEUS_MORPH_FLAG_HAS_AUGMENT) > 0);
+  assert(flag_count(context,"a)/pesti",0,"a)/peimi1",
+                    MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB) == 0);
+  assert(lemma_count(context,"a)/pesti",0,"a)/peimi1") > 0);
+  assert(flag_count(context,"a)pei=men",0,"a)fi/hmi",
+                    MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB) > 0);
+  assert(flag_count(context,"katupe/rkeitai",0,"kata/-u(pe/rkeimai",
+                    MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB) > 0);
+  assert(flag_count(context,"katupe/reisi",0,"kata/,u(pe/r-ei)=mi",
+                    MORPHEUS_MORPH_FLAG_UNASPIRATED_PREVERB) > 0);
+  assert(flag_count(context,"ka/tqane",0,"kataqnh/skw",
+                    MORPHEUS_MORPH_FLAG_POETIC) > 0);
+  assert(flag_count(context,"ka/tqesan",MORPHEUS_OPTION_DIALECT_HOMERIC,
+                    "katati/qhmi",MORPHEUS_MORPH_FLAG_POETIC) == 0);
   /* A word in a vowel without its breathing has the readings of both (issue
    * #298), even when it is found as it is. */
   {

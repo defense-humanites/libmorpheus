@@ -104,6 +104,102 @@ static unsigned expected_readings(const int *kinds, int count)
 	return expected;
 }
 
+/*
+ * Records with the same marks are one reading, of a region when all of them
+ * are of one, whatever their order (issue #301).
+ */
+typedef struct {
+	Dialect dialect;
+	GeogRegion region;
+} joined_record;
+
+static gk_analysis joined(const joined_record *records, const int *order, int count)
+{
+	gk_word word = { 0 };
+	gk_analysis reading;
+	int i;
+
+	set_rawword(&word,"alpha");
+	for (i = 0; i < count; i++) {
+		const joined_record *from = records+order[i];
+		gk_word record = { 0 };
+
+		set_rawword(&record,"alpha");
+		set_workword(&record,"alpha");
+		set_lemma(&record,"alpha");
+		set_dialect(stem_gstr_of(&record),from->dialect);
+		set_geogregion(stem_gstr_of(&record),from->region);
+		assert(AddAnalysis(&word,&record) == !i);
+	}
+	assert(totanal_of(&word) == 1);
+	reading = analysis_of(&word)[0];
+	ReleaseGkAnalStorage(&word);
+	return reading;
+}
+
+static void check_joined_records(void)
+{
+	static const joined_record records[] = {
+		{ IONIC, 1 }, { EPIC, 2 }, { DORIC, 1 }, { 0, 0 }, { ATTIC, 2 }
+	};
+	static const int orders[6][3] = {
+		{ 0, 1, 2 }, { 0, 2, 1 }, { 1, 0, 2 }, { 1, 2, 0 }, { 2, 0, 1 }, { 2, 1, 0 }
+	};
+	int set[3];
+
+	for (set[0] = 0; set[0] < 5; set[0]++)
+		for (set[1] = set[0]+1; set[1] < 5; set[1]++)
+			for (set[2] = set[1]+1; set[2] < 5; set[2]++) {
+				gk_analysis first = { 0 };
+				int i;
+
+				for (i = 0; i < 6; i++) {
+					const int order[3] = { set[orders[i][0]],
+					    set[orders[i][1]], set[orders[i][2]] };
+					gk_analysis one = joined(records,order,3);
+
+					if (!i) first = one;
+					assert(dialect_of(&one) == dialect_of(&first));
+					assert(geogregion_of(&one) == geogregion_of(&first));
+				}
+			}
+	{
+		const int pair[2] = { 0, 1 };
+		gk_analysis one = joined(records,pair,2);
+
+		assert(dialect_of(&one) == (IONIC|EPIC));
+		assert(geogregion_of(&one) == 3);
+	}
+	{
+		const int pair[2] = { 1, 3 };
+		gk_analysis one = joined(records,pair,2);
+
+		assert(!dialect_of(&one) && !geogregion_of(&one));
+	}
+}
+
+/* The crasis of a reading that is joined to another does not stay behind. */
+static void check_joined_crasis(void)
+{
+	gk_word word = { 0 };
+	int i;
+
+	set_rawword(&word,"alpha");
+	for (i = 0; i < 3; i++) {
+		gk_word record = { 0 };
+
+		set_rawword(&record,"alpha");
+		set_workword(&record,"alpha");
+		set_lemma(&record,i < 2 ? "alpha" : "beta");
+		if (i < 2) set_crasis(&record,"w)=");
+		AddAnalysis(&word,&record);
+	}
+	assert(totanal_of(&word) == 2);
+	assert(!strcmp(crasis_of(analysis_of(&word)),"w)="));
+	assert(!crasis_of(analysis_of(&word)+1)[0]);
+	ReleaseGkAnalStorage(&word);
+}
+
 int main(void)
 {
 	morpheus_runtime_context *context = morpheus_runtime_context_create();
@@ -112,6 +208,8 @@ int main(void)
 
 	assert(context);
 	morpheus_runtime_context_activate(context);
+	check_joined_records();
+	check_joined_crasis();
 	for (count = 1; count <= RECORDS; count++) {
 		long total = 1;
 		long sequence;

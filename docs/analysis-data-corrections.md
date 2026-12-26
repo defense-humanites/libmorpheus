@@ -256,8 +256,8 @@ themselves. The forms that only came from the lost labels are gone from both, su
 **Left as they are**:
 
 - `apocope`, `dissimilation`, and `unasp_preverb`, which 58 entries lack (κάδ, ἀμβολή,
-  τριχός). The engine would also give them to the other readings of the word: τρίχα, "in
-  three", would have the dissimilation of θρίξ;
+  τριχός). Up to native 0.10.0, the engine would also give them to the other readings of
+  the word: τρίχα, "in three", would have the dissimilation of θρίξ;
 - the lines `@` of μέγας (`dual`, `pl`, `voc`) and those of τέσσαρες and its compounds
   (`end:rsi dat pl`), which follow a masculine or a neuter, and are for the three genders;
 - the lines `@` for one ending and nothing else, as `@ end:ew` of Ἀΐδης. The index of

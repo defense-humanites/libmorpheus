@@ -516,6 +516,7 @@ int add_augment(gk_word *gkform, MorphFlags *mf, int maxaugs)
 	bool syllabic;
 	char * res;
 	int rval = 0;
+	int i;
 	gk_string SaveGstr;
 	gk_string * tmpgstr;
 
@@ -558,7 +559,10 @@ int add_augment(gk_word *gkform, MorphFlags *mf, int maxaugs)
 
 	rval = augmentit(gkform,syllabic,maxaugs);
 
+	/* Each way to put the augment is a form: h)=gon and a)=gon. */
 	add_morphflag(morphflags_of(stem_gstr_of(gkform)),HAS_AUGMENT);
+	for(i=1;i<rval;i++)
+		add_morphflag(morphflags_of(stem_gstr_of(gkform+i)),HAS_AUGMENT);
 
 	return(rval);
 }

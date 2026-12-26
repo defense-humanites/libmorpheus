@@ -36,6 +36,14 @@ the corpus.
   a false one (#295).
 - The Latin contractions follow `MORPHEUS_OPTION_STRICT_CASE`: `NOSSE` is no longer read
   as *nosse* with it (#295).
+- **Forms have the regions that the data give them**, `laconia` or `boeotia`, in analysis and
+  in generation: `geographic_region` was always empty, and a request with one returned
+  nothing (#301).
+- **Four labels of Greek readings are no longer lost, or false** (#297): `has-augment`, when
+  another augment comes first in the tables, `a)=gon`; `poetic`, after a preverb in apocope,
+  `ka/tqane`; `unaspirated-preverb`, which whole forms with a smooth breathing had,
+  `a)/peimi`, `sunapie/nai`; and `crasis`, which could pass from one reading to another. No reading is
+  added or lost.
 - WebAssembly binding 0.7.1 (`docs/release-wasm-0.7.1.md`) corrects 0.7.0 for the
   bundlers (see below). Its module is that of 0.7.0, compiled from native 0.10.0.
 - Node.js binding 0.8.0 (`docs/release-node-0.8.0.md`) and Python binding 0.8.0
