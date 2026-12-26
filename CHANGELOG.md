@@ -11,8 +11,8 @@ the corpus.
 
 ### Changed
 
-- `@libmorpheus/data` 0.7.0, and the next version of the Python package, give 57 Greek entries
-  the flags `apocope`, `dissimilation`, or `unaspirated-preverb`, which only generation had
+- `@libmorpheus/data` 0.7.0 (`docs/release-data-0.7.0.md`), and the next version of the Python
+  package, give 57 Greek entries the flags `apocope`, `dissimilation`, or `unaspirated-preverb`, which only generation had
   (`lost-labels`, #289): κάδ, ἀμβολή, τριχός. They need native 0.11.0: an earlier one also gives
   these flags to other words, as `dissimilation` to τρίχα, "in three".
 - Node.js binding 0.9.0 (`docs/release-node-0.9.0.md`) and Python binding 0.9.0
@@ -26,7 +26,8 @@ the corpus.
   other forms of the verb are read under *comedo*, and no longer `con-edo#1` (#295). *exedo*,
   *ambedo*, and *interfundo* also have their names, where a part of their forms had one with a
   hyphen. Generation changes too: it gives the forms of `comedo`, and no longer knows
-  `con-edo#1` or `ex-edo#1`.
+  `con-edo#1`, `ex-edo#1`, `amb-edo#1`, or `inter-fundo#1`, nor `exedo#1`, `ambedo#1`, or
+  `interfundo#1`.
 - The same data have a short *e* in *abiete*, *ariete*, *pariete*, and the other cases of these
   nouns, but for their nominative (`latin-short-cases`, #327). *aries* is masculine. The Latin
   generation index changes with them.

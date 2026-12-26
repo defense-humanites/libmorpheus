@@ -27,7 +27,7 @@ Bindings up to 0.7.0 compared the archive with the `.sha256` file published besi
 which whoever replaced one could replace too. Its receipt, `MORPHEUS-NATIVE.json`,
 records both the binding version and the installed native version.
 
-From `@libmorpheus/data` 0.7.0, the Greek data need native 0.11.0. An earlier engine gives the
+From `@libmorpheus/data` 0.7.0, the Greek data of `alpheios` need native 0.11.0. An earlier engine gives the
 flags `apocope`, `dissimilation`, and `unaspirated-preverb` of 57 entries to the other readings of
 the same word too ([`lost-labels`](analysis-data-corrections.md#lost-labels)).
 
