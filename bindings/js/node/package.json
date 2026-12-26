@@ -1,6 +1,6 @@
 {
   "name": "@libmorpheus/node",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Morphological analysis, generation, and scansion for Ancient Greek and Latin, in Node.js",
   "type": "module",
   "types": "./index.d.ts",
@@ -62,9 +62,9 @@
     "@libmorpheus/data": "0.6.0"
   },
   "optionalDependencies": {
-    "@libmorpheus/node-darwin-arm64": "0.8.0",
-    "@libmorpheus/node-linux-arm64-gnu": "0.8.0",
-    "@libmorpheus/node-linux-x64-gnu": "0.8.0"
+    "@libmorpheus/node-darwin-arm64": "0.9.0",
+    "@libmorpheus/node-linux-arm64-gnu": "0.9.0",
+    "@libmorpheus/node-linux-x64-gnu": "0.9.0"
   },
   "scripts": {
     "test": "node --test test/*.test.js"
