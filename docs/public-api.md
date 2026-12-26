@@ -631,8 +631,10 @@ the same features. When they also agree on the class of the stem and on the mark
   dialects, one of the entries has it. A flag that is true in only some of them is left out.
   Generation, which gives each entry its record, has it there.
 
-**Look at all the readings of a form.** Entries that differ more stay apart: εἶπον has
-readings with `has-augment`, and others that are `unaugmented`.
+**Look at all the readings of a form.** Those that differ in more stay apart, even from one
+entry: the engine reads εἶπον with an augment (`has-augment`), and without one
+(`unaugmented`). An entry with more marks of usage is dropped, though, when one with fewer
+covers its dialects.
 
 **A flag that is present may come from one entry only**, when several entries have the same
 dialects: *primus* is `irregular-superlative`, and a superlative, for one of its two
@@ -642,7 +644,7 @@ entries. `unaugmented` is the exception: all the entries that a reading unites m
 | --- | --- |
 | `has-augment`, `unaugmented` | A past indicative may have neither, when the data give the form or the stem with its augment: ἦν, ᾔει, ἐπέθεσαν. A few rare readings have both, such as `h)/noicen` in Ionic: 140 of the 257,979 readings of the forms of the Greek treebanks. |
 | `reduplication` | Analysis gives it to the perfects that it derives from the present, such as πεφίληκα, and not to those whose stem is in the data, such as λέλυκα. Generation does not give it to the perfects. Some aorists have it too: ἤγαγον. Use the tense to find the perfects. |
-| `raw-preverb`, `elided-preverb`, `syllabic-augment`, and Latin `has-preverb` | Generation often leaves them out where analysis gives them. |
+| `raw-preverb`, `elided-preverb`, `syllabic-augment`, and Latin `has-preverb` | Generation leaves the first two out of nearly all Greek forms where analysis gives them, and the others out of some. |
 | `poetic` | A preverb in apocope makes a form poetic. With `MORPHEUS_OPTION_DIALECT_HOMERIC` alone, only the spellings that the table of preverbs marks keep the flag: `ka/bbale` does, `ka/tqane` does not. |
 | `unaspirated-preverb` | In a compound of ὑπό or ὑπέρ, it may belong to the preverb before them: `katupe/reisi`. |
 | `apocope`, `dissimilation`, `unaspirated-preverb` | Data 0.6.0 leave them out of the analysis of 57 entries, since earlier engines gave them to the other readings of the same word too (#289). |
@@ -652,7 +654,7 @@ entries. `unaugmented` is the exception: all the entries that a reading unites m
 
 The flags do not depend on the order of the entries in the data. The stem, the crasis, and
 the region might, for entries that also differ by a mark of usage. No form of the Greek
-treebanks shows it. The order of the readings in a result does depend on it.
+or Latin treebanks shows it. The order of the readings in a result does depend on it.
 
 ## Fixed-capacity text
 
