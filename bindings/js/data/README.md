@@ -47,6 +47,10 @@ npx @libmorpheus/data --dataset perseids --languages lat --with-gener \
   --subset runtime --manifest --output ./latin-data
 ```
 
+The Greek data need the native library 0.11.0, or `@libmorpheus/wasm` 0.8.0. An earlier one
+reads them, but gives a few words a flag that belongs to another: τρίχα, "in three", the
+`dissimilation` of θρίξ.
+
 It also runs with `bunx @libmorpheus/data` and `deno run -A
 jsr:@libmorpheus/data`.
 

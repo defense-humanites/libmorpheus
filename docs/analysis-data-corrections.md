@@ -253,9 +253,13 @@ records in the same file.
 **`apocope`, `dissimilation`, and `unasp_preverb` need native 0.11.0** (#289), and come with data
 0.7.0. An earlier engine also gives them to the other readings of the word: τρίχα, "in three",
 would have the dissimilation of θρίξ. With 0.11.0, over the 147,068 distinct forms of the
-Greek corpora, 46 change, by this flag alone, and only in the readings of the entry that has it. As
-for a verb whose preverb is in apocope (κάββαλε), a reading so labelled is `homeric` when the
-request asks for Homeric or epic forms. Generation already had these labels.
+Greek corpora, 46 change, by this flag alone, and only in the readings of the entry that has it. Generation
+already had these labels.
+
+As for a verb whose preverb is in apocope (κάββαλε), a reading with `apocope` that names no
+dialect is `homeric` when a request for analysis includes Homeric forms: ἀντολαί, κάδ, and even
+ὡντινοῦν, which the source calls late. Without this option, it still names no dialect, and
+generation never adds this one.
 
 The [generation patches](gener-data-patches.md#current-patches) correct the records
 themselves. The forms that only came from the lost labels are gone from both, such as
