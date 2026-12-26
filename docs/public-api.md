@@ -591,6 +591,11 @@ The record does not expose stem-type or derivation-type numbers. The public
 part-of-speech classification replaces the useful lexical portion of those
 internal identifiers. No stemlib record number is a supported ABI value.
 
+Two text fields of `morpheus_analysis` are reserved, and always empty: `english_form` and
+`domains`. The stem library labels some stems with the authors or the kinds of text where a
+dictionary finds them (`*pind.`, `*trag.`), but the engine does not give these labels to a
+reading.
+
 ## Public traits
 
 `morph_flags` is an 11-byte public bitset covering

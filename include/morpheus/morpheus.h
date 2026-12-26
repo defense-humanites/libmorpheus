@@ -310,8 +310,10 @@ typedef struct {
   char ending[MORPHEUS_TEXT_CAPACITY];
   char crasis[MORPHEUS_TEXT_CAPACITY];
   char dictionary_form[MORPHEUS_TEXT_CAPACITY];
+  /** Reserved: always empty. */
   char english_form[MORPHEUS_TEXT_CAPACITY];
   char raw_preverb[MORPHEUS_TEXT_CAPACITY];
+  /** Reserved: always empty. */
   char domains[MORPHEUS_DOMAIN_CAPACITY];
   uint8_t morph_flags[MORPHEUS_MORPH_FLAG_CAPACITY];
 } morpheus_analysis;
