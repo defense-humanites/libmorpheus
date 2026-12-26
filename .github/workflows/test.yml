@@ -493,7 +493,7 @@ jobs:
             --with-gener --output ../../../build/data-runtime-latin-acquired
           cmake -E sha256sum \
             ../../../build/data-runtime-latin-acquired/Latin/gener.index | \
-            grep -F 'd3c6a63f932c2a508e1f159f73b3e0f3fb9b95f2b8c04debc5af6c901714b4ec'
+            grep -F '6fa62f92d39c96eae98e80e1470f42984250133800bb8309bc1ed342177fb342'
           node --input-type=module -e '
             import { MorpheusLanguage, MorpheusLibrary } from "../node/index.js";
             const library = new MorpheusLibrary(process.env.MORPHEUS_LIBRARY);

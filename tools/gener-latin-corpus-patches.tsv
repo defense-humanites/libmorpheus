@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: MPL-2.0
 # Reviewed corrections of the Latin generation-corpus source lines; see docs/gener-data-patches.md.
 # path relative to Latin stemlib root	line	SHA-256 of trimmed source line	replacement
+stemsrc/ls.nom	282	f457051ea0d30f01c18103b8ef4831fa3df46a9f826f62a73ebd84d6de6d985b	:no:a^bi^e_ s_tis fem nom/voc sg || :no:a^bi^e^ s_tis fem gen acc abl/dat sg || :no:a^bi^e^ s_tis fem pl
 stemsrc/ls.nom	6671	a95c96cc03ea1e7e8d31c10cac01a8f732ac6a8791c9fcbe6c406fdd8533f4ef	:aj:albi^co^lor 0_adj3
 stemsrc/ls.nom	7478	3b46d0bf87ea645fc4af21251cca1ca9efdc57186606bdcda039b2659f2b273b	:wd:a^li^quantum adverb || :le:aliquando || :wd:a^li^quando_ adverb || :le:concolor || :aj:conco^lor 0_adj3 || :le:discolor || :aj:disco^lor 0_adj3 || :le:decies || :wd:decie_s adverb || :le:deforis || :wd:defori_s adverb || :le:ador || :wd:a^dor irreg_nom3 neut nom/voc/acc sg || :le:aliger || :aj:a_lig er_era_erum || :le:astriger || :aj:astrig er_era_erum || :le:circuitor || :no:circu^i^t or_oLris masc || :le:conflator || :no:confla_t or_oLris masc || :le:devorsor || :no:de_vors or_oLris masc || :le:proceres || :no:pro^cer 0_is masc pl || :le:cena || :no:coen a_ae fem
 stemsrc/ls.nom	8060	aaedd9ff2b5310c3764971ba4edb0de2bd74dc9af727158004288b9c51378be3	:no:altar 0_is neut nom/voc/acc sg || :no:alta_r e_is neut gen abl/dat sg || :no:alta_r e_is neut pl
 stemsrc/ls.nom	8071	aaedd9ff2b5310c3764971ba4edb0de2bd74dc9af727158004288b9c51378be3	:no:altar 0_is neut nom/voc/acc sg || :no:alta_r e_is neut gen abl/dat sg || :no:alta_r e_is neut pl
 stemsrc/ls.nom	11007	3a3a38d425186550c68cd5f8c535814da37af66505bd076e1bcae0d76b059520	:no:a^ni^ma^l 0_is neut nom/voc/acc sg || :no:a^ni^ma_l e_is neut gen abl/dat sg || :no:a^ni^ma_l e_is neut pl
 stemsrc/ls.nom	12963	58c7fec094b0db41b2d2a5ecc3c8a3b9a848a5977acfbb1899236c8205ec50a1	:no:A^polli^nar 0_is neut nom/voc/acc sg || :no:A^polli^na_r e_is neut gen abl/dat sg || :no:A^polli^na_r e_is neut pl
+stemsrc/ls.nom	15724	072bdbd8c5e9e0e2b3af8b3344491190cc02f82c70f7a5da564ebe53f9ebc843	:no:a^ri^e_ s_tis masc nom/voc sg || :no:a^ri^e^ s_tis masc gen acc abl/dat sg || :no:a^ri^e^ s_tis masc pl
 stemsrc/ls.nom	18964	309ade118741e13442c5de9cef25078d5579e09f57412177eb6ca688aec51d5b	:aj:a_tri^-co^lor 0_adj3
 stemsrc/ls.nom	19936	ac9f1377079988bdc0fe9148db0895a367fb3aabad25ea143acf201eeb2d2cd5	:aj:auri^-co^lor 0_adj3
 stemsrc/ls.nom	20996	2a3909e12ab09b93ea71426421169fd443885242e99f5709d3a42fe046222309	:no:Baccha_nal 0_is neut nom/voc/acc sg || :no:Baccha_na_l e_is neut gen abl/dat sg || :no:Baccha_na_l e_is neut pl
@@ -71,6 +73,7 @@ stemsrc/ls.nom	144373	ece9ed3b1724ff4ed2d6f7c695a04c0cda03af8962f67e792901fb68b2
 stemsrc/ls.nom	144403	e7407048c49e2cb995797c9603febfc5655446b8945ae42633761af95ee81efe	:no:pa^le^ar 0_is neut nom/voc/acc sg || :no:pa^le^a_r e_is neut gen abl/dat sg || :no:pa^le^a_r e_is neut pl
 stemsrc/ls.nom	145263	de98991a62144d1cf11d067fde60be6b947b527a137179362665e8af49278079	:no:pandect eLr_eLris masc
 stemsrc/ls.nom	145700	67120f0efe6a2b70be0c2fbdd024f9a37089c53bda16e9c61707c8d98a4e4f28	:no:panth eLr_eLris masc
+stemsrc/ls.nom	146581	241dffee5576f0dc074837fd4134a9ad91c8923ad75107a619d234172067b558	:no:pa^ri^e_ s_tis masc nom/voc sg || :no:pa^ri^e^ s_tis masc gen acc abl/dat sg || :no:pa^ri^e^ s_tis masc pl
 stemsrc/ls.nom	152282	8935b17eab2e94c0e5de7370ce78431f2058136a864cf2bb0d0248fac5830ee1	:aj:per-no x_ctis masc fem neut
 stemsrc/ls.nom	152486	e7d96cded439724e8088a71e28731e6770710a8eb80cb13f1e0ee07019448cb4	:aj:perpe s_tis masc fem neut
 stemsrc/ls.nom	154346	fdc5f76c7978e9b5cd7d6f362b0a8f715b87fa2a9aa5ba29874690ebb17458b0	:no:pha^g er_ri masc

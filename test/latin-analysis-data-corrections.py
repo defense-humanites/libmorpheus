@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """The Latin corrections of the analysis data, read by the engine.
 
-Usage: latin-analysis-data-corrections.py LIBRARY SOURCE_DIR WORK_DIR
+Usage: latin-analysis-data-corrections.py LIBRARY SOURCE_DIR GENER_INDEX WORK_DIR
 
 The Python package corrects the Perseids Latin data in this repository as it
 does at acquisition, and the engine reads them: each class that had no table of
@@ -15,7 +15,7 @@ from pathlib import Path
 import shutil
 import sys
 
-library_path, source, work = sys.argv[1], *map(Path, sys.argv[2:])
+library_path, source, gener_index, work = sys.argv[1], *map(Path, sys.argv[2:])
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(source / 'bindings/python/src'))
 import libmorpheus as m  # noqa: E402
@@ -56,6 +56,9 @@ WORDS = {
     'compounds, prodeo': ('prodeo', ('prodeunt',)),
     'compounds, revereor': ('revereor', ('reveretur',)),
     'compounds, reverto': ('reverto', ('revertit', 'reverti')),
+    'compounds, comedo': ('comedo', ('comedit', 'comedunt', 'comederunt', 'comesse')),
+    'compounds, exedo': ('exedo', ('exesa', 'exederunt')),
+    'compounds, ambedo': ('ambedo', ('ambesa',)),
     # Entries that analysis never found, or found under another headword.
     'hs_ou, Antagoras': ('Antagoras', ('Antagoras', 'Antagorae', 'Antagoram')),
     'hs_ou, Athyras': ('Athyras', ('Athyras', 'Athyrae')),
@@ -98,7 +101,8 @@ FEATURES = (
 NO_MORE = (
     ('belle', 'bellum'), ('senatat', 'senator'), ('auret', 'auris'), ('audaca', 'audax'), ('tegiotote', 'tego'),
     ('tegitunto', 'tego'), ('ferreretur', 'fero'), ('sin', 'si'), ('pepulsi', 'pello'), ('redit', 're-eo#1'),
-    ('reveretur', 'reverendus'), ('Herbesum', 'Hegeas'),
+    ('reveretur', 'reverendus'), ('Herbesum', 'Hegeas'), ('comedit', 'con-edo#1'), ('exesa', 'ex-edo#1'),
+    ('interfusa', 'inter-fundo#1'),
 )
 # What two wrong entries of the index would give, and must not.
 LEFT_OUT = ('expors', 'expordis', 'expordia', 'mercidis', 'mercidi',
@@ -116,11 +120,11 @@ assert receipt['count'] == len(definition.corrections.files), receipt
 assert receipt['names'] == ['latin-classes-without-endings', 'latin-unknown-classes',
                             'latin-mislabeled-records', 'latin-empty-stem', 'latin-ending-tables',
                             'latin-wrong-records', 'latin-compound-verbs',
-                            'latin-unread-entries', 'latin-lost-labels'], receipt
+                            'latin-unread-entries', 'latin-lost-labels', 'latin-short-cases'], receipt
 
 shutil.rmtree(work, ignore_errors=True)
 for name, tree in (('published', files), ('corrected', corrected)):
-    for path, content in tree.items():
+    for path, content in {**tree, 'Latin/gener.index': gener_index.read_bytes()}.items():
         if path.startswith('Latin/'):
             (work / name / path).parent.mkdir(parents=True, exist_ok=True)
             (work / name / path).write_bytes(content)
@@ -159,9 +163,20 @@ with m.Library(library_path) as library:
         for form in LEFT_OUT:
             check(not lemmas(after, form), f'{form} gives {sorted(lemmas(after, form))}')
         # A gender that the source gives, by m or f.
-        for form, lemma, gender in (('litem', 'lis', 'feminine'), ('cancrum', 'cancer', 'masculine')):
+        for form, lemma, gender in (('litem', 'lis', 'feminine'), ('cancrum', 'cancer', 'masculine'),
+                                    ('arietem', 'aries', 'masculine')):
             genders = {reading.genders for reading in after.analyze(form) if reading.lemma == lemma}
             check(genders == {(gender,)}, f'{form} of {lemma} is {genders}')
+        # Generation reads the same list. The name of adedo would also go to adest.
+        generated = {form.surface.replace('^', '').replace('_', '') for form in after.generate('comedo')}
+        check({'comedit', 'comesse', 'comederunt'} <= generated and not before.generate('comedo'), 'comedo does not generate its forms')
+        check(not after.generate('con-edo#1') and {form.lemma for form in after.generate('exedo')} == {'exedo'}, 'the former names are still there')
+        check('adsum' in lemmas(after, 'adest') and 'adedo' not in lemmas(after, 'adest'), 'adest is a form of adedo')
+        # The vowel of the nominative is long, and that of the other cases is short.
+        for form, stems in (('abies', {'abie_s'}), ('abiete', {'abiete'}), ('aries', {'arie_s'}),
+                            ('arietibus', {'arietibus'}), ('parietem', {'parietem'})):
+            found = {reading.workword for reading in after.analyze(form)}
+            check(found == stems, f'{form} is {found}')
         # A second record of Anio, without its mark, would replace the right one.
         check(after.analyze('Anienem') == before.analyze('Anienem') != (), 'Anienem changes')
         for form in UNCHANGED:

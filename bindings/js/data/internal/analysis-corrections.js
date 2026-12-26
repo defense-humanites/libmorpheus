@@ -1429,8 +1429,16 @@ const LATIN_NOT_VERBS = new Set([
   "ador", "aliquando", "autor", "circuitor", "concolor", "conflator", "devorsor", "discolor", "extremo", "immerito",
   "imparentem", "improviso", "incomitem", "intercisi", "intestato", "permulto", "semet", "supervacuo",
 ]);
-/** Verbs that the list names by a word of another kind, or by one of their forms. */
+/**
+ * Verbs that the list names by a word of another kind, or by one of their forms, and keys
+ * without the number that the index gives the simple verb: analysis looks for `ex-edo#1`.
+ * The keys of adedo, obedo and subedo stay without it: their name would also go to adest,
+ * obesse, subesse, which are forms of adsum, obsum, subsum.
+ */
 const LATIN_VERB_NAMES = {
+  "amb-edo ambedo": "amb-edo#1 ambedo",
+  "ex-edo exedo": "ex-edo#1 exedo",
+  "inter-fundo interfundo": "inter-fundo#1 interfundo",
   "de-sponso desponsor": "de-sponso desponso",
   "per-opto peroptato": "per-opto peropto",
   "pro-cito#2 procitant": "pro-cito#2 procito",
@@ -1459,8 +1467,8 @@ function correctLatinCompounds(files) {
     ))
   );
   const path = "stemsrc/vbs.cmp.ml";
-  // retroeo was in the index with the endings of audio, and not in the list.
-  const kept = new Set(["retro-eo#1 retroeo"]);
+  // retroeo was in the index with the endings of audio, and comedo as con-edo: neither is in the list.
+  const kept = new Set(["con-edo#1 comedo", "retro-eo#1 retroeo"]);
   for (const source of read(files, path).split("\n")) {
     if (source.trim() === "" || source.startsWith("#")) continue;
     const line = words(source).join(" ");
@@ -1550,6 +1558,23 @@ const LATIN_LOST_LABELS = [
   ]],
 ];
 
+/**
+ * Three nouns with the long vowel of their nominative in all their cases: abies, abietis,
+ * whose e is short in the verse and in the dictionaries. As `LATIN_UNREAD`.
+ */
+const LATIN_SHORT_CASES = [
+  ["nomind", "abie", "abie_:abies:s_tis:fem", "abie", "abie_:abies:s_tis:fem:nom/voc:sg"],
+  ["nomind", "abie", null, "abie", ":abies:s_tis:fem:gen:acc:abl/dat:sg"],
+  ["nomind", "abie", null, "abie", ":abies:s_tis:fem:pl"],
+  // Its source has <gen>m.</gen>, and the nominative of its class has no quantity.
+  ["nomind", "ari", ":aries:es_eLtis:fem", "arie", "arie_:aries:s_tis:masc:nom/voc:sg"],
+  ["nomind", "arie", null, "arie", ":aries:s_tis:masc:gen:acc:abl/dat:sg"],
+  ["nomind", "arie", null, "arie", ":aries:s_tis:masc:pl"],
+  ["nomind", "parie", "parie_:paries:s_tis:masc", "parie", "parie_:paries:s_tis:masc:nom/voc:sg"],
+  ["nomind", "parie", null, "parie", ":paries:s_tis:masc:gen:acc:abl/dat:sg"],
+  ["nomind", "parie", null, "parie", ":paries:s_tis:masc:pl"],
+];
+
 /** The Latin indices with the entries that analysis did not find. */
 function correctLatinUnread(files) {
   const names = Object.entries(LATIN_NAMES_IN_AS).flatMap(([keys, stems]) =>
@@ -1581,4 +1606,5 @@ export const RULES = {
   "latin-compound-verbs": correctLatinCompounds,
   "latin-unread-entries": correctLatinUnread,
   "latin-lost-labels": (files) => restoreLabels(files, LATIN_LOST_LABELS),
+  "latin-short-cases": (files) => changeEntries(files, LATIN_SHORT_CASES),
 };

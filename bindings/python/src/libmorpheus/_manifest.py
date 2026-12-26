@@ -31,7 +31,7 @@ DATA_MANIFEST_FILE = "stemlib-manifest.json"
 GENER_INDEX_SHA256 = "daaeecf5eddb7dd09812db54d0e740c1ddd639ebed75fa8a8f72e2933edca18d"
 #: The same for the Latin index, prepared from the pinned Perseids revision
 #: (``Latin/gener.index``).
-LATIN_GENER_INDEX_SHA256 = "d3c6a63f932c2a508e1f159f73b3e0f3fb9b95f2b8c04debc5af6c901714b4ec"
+LATIN_GENER_INDEX_SHA256 = "6fa62f92d39c96eae98e80e1470f42984250133800bb8309bc1ed342177fb342"
 
 
 @dataclass(frozen=True)
@@ -204,6 +204,7 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
                 "latin-compound-verbs",
                 "latin-unread-entries",
                 "latin-lost-labels",
+                "latin-short-cases",
             ),
             source_prefix="stemlib/Latin/",
             target_prefix="Latin/",
@@ -212,11 +213,11 @@ DATASETS: MappingProxyType[str, Dataset] = MappingProxyType({
                 "rule_files/stemtypes.table": "18fce70165760d6dc565c833cb545ce546cde8e452f8c17dae311a528433253e",
                 "endtables/indices/nendind": "2c3c2d397e7935c9a20853a71bbc309dacb8e246b04e89fca3cbb28fbf7f9e88",
                 "endtables/indices/vbendind": "7f315ed8168c69b4f0eb9077bc36dc7c34cc4713cc4c874a3ed622ec00e90206",
-                "steminds/nomind": "05a14c25c7f133260130bdb5ed13fa017544f01502a51a9c8ed717a0bb991461",
-                "steminds/nomind.lindex": "35e56b69802bacb25159c4db0096d29ce7da38c341054c34d081bc6069a9870b",
+                "steminds/nomind": "884674a7a1a976e3fa383ca73425377c4d449dec7ed85455685dcfd49d7d2dea",
+                "steminds/nomind.lindex": "22b7ff6cac7fdfe9891ed39a8ec1ea74143f97fe6af301b18d48f91b5c283493",
                 "steminds/vbind": "319a3eb3c8c4c3d962ff0c3a44df177ffa3eeacf0b4e67c2006aa2e9f5f3ac70",
                 "steminds/vbind.lindex": "52b14a364d24b10bef8bec824108562146d85c4addbd11d3e7ea2e89ec689c57",
-                "stemsrc/vbs.cmp.ml": "de8f6f4f15cbe4265737bffb33b7c8b2f05fccdc7cd1c4f70657fcccc25ebb48",
+                "stemsrc/vbs.cmp.ml": "4ce221e29da5c035c93a56297b5fa88ca8c26896696e73dee0f999222d9a8c3b",
                 "endtables/out/0_a_um.out": "7999a5652ca8c3ed2c0babe87278dc89c136f776929e2b978854ddf2d48c27d8",
                 "endtables/out/0_adj3.out": "1d12d2aa2a9c303c4c7ffb2eaa4e4906993a96151bc182b4a5f70bda26a971ea",
                 "endtables/out/0_i.out": "62f87efe2e8b46d3d83a07f537acf7e2fb7ed4a0d7ddbd656b1065361199d2ad",

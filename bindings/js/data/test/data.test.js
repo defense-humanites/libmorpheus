@@ -365,6 +365,7 @@ test("the Latin corrections change the pinned files and no other", async () => {
       "latin-compound-verbs",
       "latin-unread-entries",
       "latin-lost-labels",
+      "latin-short-cases",
     ]);
     const pins = Object.entries(definition.corrections.files);
     assert.equal(receipt.corrections.count, pins.length);
