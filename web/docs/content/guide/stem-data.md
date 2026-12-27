@@ -52,7 +52,7 @@ The commands correct a few errors of the stem libraries that can be proved from 
 | | `compound-verbs` | The right name of about fifty compound verbs: ἐξέδειρε is `e)kde/rw` |
 | | `mislabeled-records` | νεῶν, ships, in Attic; ἔασι, and four other records |
 | | `unread-entries` (0.6.0) | ἀλάλυγξ, ἀγλαόπαις, Βεθήλ, and other entries that were never found |
-| | `lost-labels` (0.6.0) | The gender, the dialect, or the person that the source gives: λιπεῖν is only a form of λείπω |
+| | `lost-labels` (0.6.0) | The gender, the dialect, or the person that the source gives: λιπεῖν is only a form of λείπω. Since 0.7.0, the flags `apocope`, `dissimilation`, and `unaspirated-preverb`: κάδ, ἀμβολή, τριχός |
 | | `wrong-headwords` (0.6.0) | The breathing of ἰσόδομος, Ἱεραπολίτης, and other headwords |
 | | `future-perfect-participles` (0.6.0) | ἑστήξουσα as a participle |
 | Latin | `latin-classes-without-endings` | *obses*, *praeses*, *concors*, *discors*, and the like |
@@ -61,17 +61,18 @@ The commands correct a few errors of the stem libraries that can be proved from 
 | | `latin-empty-stem` | *ens*, *entis* |
 | | `latin-ending-tables` | The imperatives *amator*, *amantor*, the supine, *audaci*, *acris* |
 | | `latin-wrong-records` | *ferrem* as a subjunctive, *natus* under *nascor*, *animalia* under *animal* |
-| | `latin-compound-verbs` | The right name of some compounds: *redeunt* is `redeo`, and *senatat* no form of *senator*. Since 0.6.0, *revertit* is `reverto`, and no longer `revorto` |
+| | `latin-compound-verbs` | The right name of some compounds: *redeunt* is `redeo`, and *senatat* no form of *senator*. Since 0.6.0, *revertit* is `reverto`, and no longer `revorto`; since 0.7.0, *comedit* is `comedo` |
 | | `latin-unread-entries` (0.6.0) | *Antagoras* and 56 other names in *-as*, *Adiatorix*, *progener* |
 | | `latin-lost-labels` (0.6.0) | The gender of *lis*, *compos*, and some others |
+| | `latin-short-cases` (0.7.0) | The short *e* of *abiete*, *ariete*, *pariete*, and the gender of *aries* |
 
-The corrections marked 0.6.0 come with this version of `@libmorpheus/data`.:in[python node]{ The commands of the Python and Node.js packages make them from version 0.9.0.}
+The corrections marked 0.6.0 or 0.7.0 come with that version of `@libmorpheus/data`, and the later ones.:in[python node]{ The commands of the Python and Node.js packages make the first ones from version 0.9.0, and the others from 0.10.0.} Those of 0.7.0 for Greek [need the library 0.11.0](/guide/upgrading#the-data-of-libmorpheus-data-0-7-0).
 
 They add words, repair names, and remove a few wrong readings; the rest of the data is as its publisher has it. The Greek data of Perseids are not corrected. [The rules and their evidence](https://github.com/defense-humanites/libmorpheus/blob/main/docs/analysis-data-corrections.md) are in the repository, with the errors of the sources that they let show. The receipt and the manifest name the corrections, and you [cite them](/reference/versions#cite-and-report) with the revision.
 
 ## The generation index
 
-`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the dataset, Alpheios for Greek and Perseids for Latin, whose index is `Latin/gener.index`. The Greek one also needs the derivation rules of Perseids, which Alpheios does not have: the receipt names their revision, under `supportSource`. The indexes are published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. It always has its corrections, even with `--no-corrections`. Use the index that the same version of the packages prepared: the Python command refuses another.
+`gener.index` lists the stems of each lemma, as generation needs them. It is made from the sources of the dataset, Alpheios for Greek and Perseids for Latin, whose index is `Latin/gener.index`. The Greek one also needs the derivation rules of Perseids, which Alpheios does not have: the receipt names their revision, under `supportSource`. The indexes are published nowhere: `--with-gener` prepares it, and checks that it obtains the index with which the release was qualified. It always has its corrections, even with `--no-corrections`. Use the index that the same version of the packages prepared: the Python command refuses an index that it does not know.
 
 ## Open a directory
 
