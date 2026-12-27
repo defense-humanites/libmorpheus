@@ -64,7 +64,7 @@ npx libmorpheus-data --dataset perseids --languages lat --with-gener \
   --output ./latin-data
 ```
 
-Binding `0.9.0` currently
+Binding `0.10.0` currently
 acquires native runtime `0.11.0`, which is published for Linux (x86-64 and
 aarch64, with glibc) and macOS on Apple Silicon.
 

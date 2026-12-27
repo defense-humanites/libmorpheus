@@ -11,9 +11,12 @@ the corpus.
 
 ### Changed
 
-- `@libmorpheus/data` 0.7.0 (`docs/release-data-0.7.0.md`), and the next version of the Python
-  package, give 57 Greek entries the flags `apocope`, `dissimilation`, or `unaspirated-preverb`, which only generation had
-  (`lost-labels`, #289): κάδ, ἀμβολή, τριχός. They need native 0.11.0: an earlier one also gives
+- Node.js binding 0.10.0 (`docs/release-node-0.10.0.md`) and Python binding 0.10.0
+  (`docs/release-python-0.10.0.md`) prepare the data of `@libmorpheus/data` 0.7.0 instead of
+  0.6.0. They still declare native release 0.11.0.
+- `@libmorpheus/data` 0.7.0 (`docs/release-data-0.7.0.md`), and version 0.10.0 of the Python
+  package, give 57 Greek entries the flags `apocope`, `dissimilation`, or `unaspirated-preverb`,
+  which only generation had (`lost-labels`, #289): κάδ, ἀμβολή, τριχός. They need native 0.11.0: an earlier one also gives
   these flags to other words, as `dissimilation` to τρίχα, "in three".
 - Node.js binding 0.9.0 (`docs/release-node-0.9.0.md`) and Python binding 0.9.0
   (`docs/release-python-0.9.0.md`) declare native release 0.11.0 instead of 0.10.0, and
@@ -22,12 +25,12 @@ the corpus.
 
 ### Fixed
 
-- From `@libmorpheus/data` 0.7.0, and the next version of the Python package, *comedit* and the
+- From `@libmorpheus/data` 0.7.0, and version 0.10.0 of the Python package, *comedit* and the
   other forms of the verb are read under *comedo*, and no longer `con-edo#1` (#295). *exedo*,
   *ambedo*, and *interfundo* also have their names, where a part of their forms had one with a
   hyphen. Generation changes too: it gives the forms of `comedo`, and no longer knows
-  `con-edo#1`, `ex-edo#1`, `amb-edo#1`, or `inter-fundo#1`, nor `exedo#1`, `ambedo#1`, or
-  `interfundo#1`.
+  `con-edo#1`, `ex-edo#1`, `amb-edo#1`, or `inter-fundo#1`, nor `conedo#1`, `exedo#1`,
+  `ambedo#1`, or `interfundo#1`. `con-edo` alone gives the other verb, `con-edo#2`.
 - The same data have a short *e* in *abiete*, *ariete*, *pariete*, and the other cases of these
   nouns, but for their nominative (`latin-short-cases`, #327). *aries* is masculine. The Latin
   generation index changes with them.

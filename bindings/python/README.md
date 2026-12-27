@@ -54,7 +54,7 @@ does not contain, the native library and the stems and endings that it reads,
 verifies them, and writes them to `morpheus-native` and `morpheus-data`.
 `alpheios` is for Greek, and `perseids` for Latin.
 
-Python binding `0.9.0` targets
+Python binding `0.10.0` targets
 native runtime `0.11.0`, which is published for Linux (x86-64 and aarch64, with
 glibc) and macOS on Apple Silicon. There is none for Windows, where the one for
 Linux works in WSL 2. Take Ubuntu 24.04 there: Ubuntu 22.04 has Python 3.10.
