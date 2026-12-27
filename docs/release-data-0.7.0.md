@@ -105,6 +105,6 @@ As for 0.6.0, `data-release.yml` does the following:
   from npm acquired both datasets with `--subset runtime --with-gener`. The two
   indexes have the digests given above, and the files are those with which the
   effect was measured.
-- The step that publishes to JSR succeeded in the same workflow. End-to-end
-  check from JSR (with Deno): to be done by the maintainer, and recorded
-  here.
+- The step that publishes to JSR succeeded in the same workflow. On
+  2026-12-27, the maintainer reported that `@libmorpheus/data@0.7.0`, as JSR
+  serves it, works.
