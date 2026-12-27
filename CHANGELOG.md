@@ -29,8 +29,8 @@ the corpus.
   other forms of the verb are read under *comedo*, and no longer `con-edo#1` (#295). *exedo*,
   *ambedo*, and *interfundo* also have their names, where a part of their forms had one with a
   hyphen. Generation changes too: it gives the forms of `comedo`, and no longer knows
-  `con-edo#1`, `ex-edo#1`, `amb-edo#1`, or `inter-fundo#1`, nor `exedo#1`, `ambedo#1`, or
-  `interfundo#1`.
+  `con-edo#1`, `ex-edo#1`, `amb-edo#1`, or `inter-fundo#1`, nor `conedo#1`, `exedo#1`,
+  `ambedo#1`, or `interfundo#1`. `con-edo` alone gives the other verb, `con-edo#2`.
 - The same data have a short *e* in *abiete*, *ariete*, *pariete*, and the other cases of these
   nouns, but for their nominative (`latin-short-cases`, #327). *aries* is masculine. The Latin
   generation index changes with them.

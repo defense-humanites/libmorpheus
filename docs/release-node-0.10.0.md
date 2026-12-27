@@ -13,8 +13,10 @@ publication.
   - 57 Greek entries have the flag `apocope`, `dissimilation`, or `unaspirated-preverb`: κάδ,
     ἀμβολή, τριχός. When a request for analysis includes Homeric forms, a reading with
     `apocope` that names no dialect is `homeric`.
-  - *comedit* is read under *comedo*, and no longer `con-edo#1`. *exedo*, *ambedo*, and
-    *interfundo* have their name on all their forms, in analysis and in generation.
+  - *comedit* is read under *comedo*, and no longer `con-edo#1`; it keeps its second reading,
+    `con-edo#2`. *exedo*, *ambedo*, and *interfundo* no longer have a part of their forms under
+    another name. Generation no longer knows `conedo#1`, and `con-edo` alone gives the other
+    verb.
   - The *e* of *abiete*, *ariete*, and *pariete* is short. *aries* is masculine.
 - The native library stays **0.11.0**, which these data need.
 
@@ -33,8 +35,10 @@ wrong flag with native 0.10.0.
 
 As for 0.9.0, but for the first step:
 
-1. A platform run passes on the merge of this decision, dispatched before the tag, and the tag
-   takes its three addons. That of `v0.11.0` cannot serve: the data package has changed since.
+1. A platform run, with `package_artifacts`, passes on `d5f7233d` or later, dispatched before the
+   tag, and the tag takes its three addons: this preparation only changes paths that
+   `.github/scripts/qualified-run.cjs` allows. The run of `v0.11.0` cannot serve: the data
+   package, among others, has changed since.
 2. Tagged Linux CI passes on the exact commit.
 3. `node-release.yml` verifies that `v0.11.0` is published.
 4. It publishes the three platform packages before the facade, through npm OIDC
