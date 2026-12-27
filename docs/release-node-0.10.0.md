@@ -51,4 +51,28 @@ As for 0.9.0, but for the first step:
 
 ## Publication record
 
-Not yet published.
+- Tag: `node-v0.10.0`, created by the maintainer on 2026-12-27 on
+  `f152ad24`, the merge of this decision.
+- Platform qualification: [run 52101419961](https://github.com/defense-humanites/libmorpheus/actions/runs/52101419961), dispatched on
+  the same commit, passed at the first attempt. The
+  [run of the tag](https://github.com/defense-humanites/libmorpheus/actions/runs/52103151748) took its packages.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/52103151688).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/52103151725).
+- Tarball integrities on npm:
+
+  | Package | Integrity |
+  | --- | --- |
+  | `@libmorpheus/node` | `sha512-exWdVdDYFc6zBb5eBnmrj/NWMJNQSCsvRwx3k0MZsQOaDKrRE0Gcg379uAPpZrIQxPns5W4xRn9fQIGAL4FO6g==` |
+  | `node-darwin-arm64` | `sha512-XYo+H2N+rQ7srQ7DdjVCReAURmCA5EASdChXnfH1aNHOLGAFKu8pzpqub64MTfFuJDvz7waVpu5de9F2Z8uxag==` |
+  | `node-linux-arm64-gnu` | `sha512-BdcEdaGN6/PPyDQelOvssBQa7la5PcPrYP+NhlM+NIQFT+98xe5HptGED+cpZxzKiyYWQUMqdatw3lfF8VfLJw==` |
+  | `node-linux-x64-gnu` | `sha512-FyRsStr43PX0DqxeIv9QkKM2sxK+6/lxb+KKThMvDAlmqzYYO2H3qMMGPu4mfddUfiriuNmINTon887AA7DTkw==` |
+- GitHub release: [`node-v0.10.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/node-v0.10.0),
+  published at 11:53 UTC with the four tarballs and `SHA256SUMS`. The repository's
+  latest release stays `v0.11.0`.
+- Published npm smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/52104529372).
+- Check from npm, under Node.js 22: `@libmorpheus/node@0.10.0` installs the Linux
+  x86-64 addon and `@libmorpheus/data` 0.7.0. Its commands acquire the `v0.11.0`
+  archive, and both datasets with their indexes (`daaeecf5…`, `6fa62f92…`). δίδωμι
+  generates 3,322 records, καταβάλλω 6,673, λύω 2,233, ἵημι 2,900, and ἀμφιβάλλω
+  4,072, as [with data 0.6.0](release-0.11.0.md#publication-record);
+  `comedo` 429, and `con-edo#1` none.

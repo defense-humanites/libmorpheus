@@ -35,7 +35,7 @@ npx @libmorpheus/data --dataset alpheios --with-gener \
   --output ./morpheus-data
 ```
 
-:in[python]{Open it in place of `morpheus-data`: `greek = library.context("greek-data", Language.GREEK)`. On a computer without Node.js, the Python command can install an index prepared elsewhere, with `--gener-index`. For the Python package 0.9.0, prepare it with `npx @libmorpheus/data@0.6.0`: it refuses that of another version. }A context reads the index at its first generation, then keeps it. Without it, generation fails, and analysis works.
+:in[python]{Open it in place of `morpheus-data`: `greek = library.context("greek-data", Language.GREEK)`. On a computer without Node.js, the Python command can install an index prepared elsewhere, with `--gener-index`. For the Python package 0.10.0, prepare it with `npx @libmorpheus/data@0.7.0`: it refuses an index that it does not know. }A context reads the index at its first generation, then keeps it. Without it, generation fails, and analysis works.
 
 **Latin** has an index of its own, `Latin/gener.index`, which the same option prepares from the data of Perseids.:in[node wasm c]{ If you acquired them as [Latin](/guide/latin#acquire-the-latin-data) does, `latin-data` already has it.}
 

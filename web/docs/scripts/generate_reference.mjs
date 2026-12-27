@@ -354,7 +354,7 @@ The flags are clues from the data, and from the way in which the engine found th
 | \`reduplication\` | πεφίληκα has it, and λέλυκα, whose stem is in the data, does not. Generation does not give it to the perfects. Some aorists have it: ἤγαγον. Find the perfects by their tense. |
 | \`has-preverb\` | Many Latin compounds have it on none of their generated forms: do not use it to find them. |
 | \`raw-preverb\`, \`elided-preverb\` | Generation gives them to few Greek forms, and analysis to many more. ἀμφέβαλε has the second in both. |
-| \`apocope\`, \`dissimilation\`, \`unaspirated-preverb\` | The data lack them for 57 entries. |
+| \`apocope\`, \`dissimilation\`, \`unaspirated-preverb\` | Before data 0.7.0, analysis did not give them to 57 entries. The Greek data of 0.7.0 need the library 0.11.0. |
 | \`enclitic\` | The data give it to νῦν, by mistake. |
 
 [The contract of the library](https://github.com/defense-humanites/libmorpheus/blob/main/docs/public-api.md#what-the-flags-do-not-say) has the rules in full. A correction of the data or of the engine often changes a flag: compare them apart when you [upgrade](/guide/upgrading#compare-your-results).

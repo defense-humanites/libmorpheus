@@ -90,4 +90,21 @@ As for 0.6.0, `data-release.yml` does the following:
 
 ## Publication record
 
-Not yet published.
+- Tag: `data-v0.7.0`, created by the maintainer on 2026-12-27 on
+  `d5f7233dde95715b77fc7a618fa27e14daf42b75`, the merge of #337.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/52094790893).
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/52094790668).
+  - npm accepted the version, with tarball integrity
+    `sha512-9UaWm0Ng4wwZ9+mS0dXeF5N2pcKVG0bWbhKe7E1a+KVZmXBelpbQl2gNOpTWraunCibto+bP5oSIdXz27JVEAg==`.
+  - The [`data-v0.7.0` pre-release](https://github.com/defense-humanites/libmorpheus/releases/tag/data-v0.7.0)
+    carries `libmorpheus-data-0.7.0.tgz` and `SHA256SUMS`. The tarball's
+    SHA-256 is
+    `96d0bd755f05859b56176bef8e1c4cc98ecf86f5f0edafcc8bc606b44f164736`, and
+    npm serves the same file.
+- npm check, with downloads: the command of `@libmorpheus/data@0.7.0` installed
+  from npm acquired both datasets with `--subset runtime --with-gener`. The two
+  indexes have the digests given above, and the files are those with which the
+  effect was measured.
+- The step that publishes to JSR succeeded in the same workflow. End-to-end
+  check from JSR (with Deno): to be done by the maintainer, and recorded
+  here.

@@ -48,4 +48,20 @@ As for 0.9.0:
 
 ## Publication record
 
-Not yet published.
+- Tag: `python-v0.10.0`, created by the maintainer on 2026-12-27 on
+  `f152ad24`, the merge of this decision.
+- Tagged Linux CI: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/52103151351),
+  with Python 3.11, 3.14 and 3.15.
+- Publication workflow: [passed at the first attempt](https://github.com/defense-humanites/libmorpheus/actions/runs/52103151400).
+  `libmorpheus` 0.10.0 is on PyPI.
+
+  | File | SHA-256 |
+  | --- | --- |
+  | `libmorpheus-0.10.0-py3-none-any.whl` | `3e1e563cee4f5078031bcd431803d87f8b3ab0594ee8f3087979dd75552d13ee` |
+  | `libmorpheus-0.10.0.tar.gz` | `fd89e9cc51b6d3fbe87da09ffe9b754319abd26aaef5f860f7a88174acf05312` |
+- GitHub release: [`python-v0.10.0`](https://github.com/defense-humanites/libmorpheus/releases/tag/python-v0.10.0),
+  published at 11:51 UTC with the two distributions and `SHA256SUMS`.
+- Published PyPI smoke test: [passed](https://github.com/defense-humanites/libmorpheus/actions/runs/52104242021).
+- Check from PyPI under CPython 3.13: the wheel installed in an empty environment
+  acquires the `v0.11.0` archive and the Alpheios data. Over the data of the check from
+  npm, it gives the same readings and the same counts.
