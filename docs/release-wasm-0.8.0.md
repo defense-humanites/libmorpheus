@@ -68,5 +68,5 @@ an unchanged runtime.
 - npm check, under Node.js 22: `@libmorpheus/wasm@0.8.0` installed from npm reports
   WebAssembly 0.8.0 and native 0.11.0, and gives the counts of
   [release-0.11.0.md](release-0.11.0.md#publication-record).
-- JSR end-to-end check: to be done by the maintainer, from
-  `@libmorpheus/wasm@0.8.0` as JSR serves it, and recorded here.
+- JSR check: on 2026-12-27, the maintainer reported that
+  `@libmorpheus/wasm@0.8.0`, as JSR serves it, works.
